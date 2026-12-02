@@ -1,0 +1,2334 @@
+{
+ "tema_id": "T11",
+ "generador": "agente-r1 (claude-sonnet subagente, playbook v0)",
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Álgebra lineal esencial",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Interpretar vectores y matrices como transformaciones",
+    "Calcular productos matriz-vector, determinante y valores/vectores propios con intuición geométrica"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Cálculo y gradientes",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Derivar con la regla de la cadena",
+    "Interpretar el gradiente como dirección de máximo ascenso"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Probabilidad esencial",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Aplicar la regla de Bayes",
+    "Explicar la verosimilitud y la estimación por máxima verosimilitud"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "NumPy y pandas",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Operar con arreglos vectorizados (broadcasting, indexación)",
+    "Cargar, limpiar, agrupar y unir tablas con pandas"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Flujo de un proyecto de ML",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Distinguir aprendizaje supervisado, no supervisado y profundo",
+    "Ejecutar el ciclo cargar-dividir-entrenar-predecir-medir"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Regresión lineal y descenso de gradiente",
+   "prerrequisitos": [
+    "c1",
+    "c2",
+    "c5"
+   ],
+   "objetivos": [
+    "Ajustar una regresión lineal minimizando el error cuadrático",
+    "Implementar descenso de gradiente y elegir la tasa de aprendizaje"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Regresión logística",
+   "prerrequisitos": [
+    "c3",
+    "c6"
+   ],
+   "objetivos": [
+    "Explicar sigmoide, log-odds y entropía cruzada",
+    "Entrenar y leer un clasificador logístico"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Evaluación de modelos",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Separar train/validación/test sin fuga de datos",
+    "Aplicar validación cruzada y elegir métricas (precisión, recall, F1, ROC-AUC)"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Sesgo-varianza y regularización",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Diagnosticar subajuste y sobreajuste con curvas",
+    "Aplicar Ridge y Lasso y ajustar su hiperparámetro por validación cruzada"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Árboles de decisión y random forest",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Explicar cómo un árbol elige cortes",
+    "Entrenar un random forest e interpretar la importancia de variables"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Gradient boosting",
+   "prerrequisitos": [
+    "c10",
+    "c2"
+   ],
+   "objetivos": [
+    "Explicar el boosting como ajuste secuencial de residuos",
+    "Entrenar y afinar un modelo con XGBoost o HistGradientBoosting"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "SVM y kNN",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Explicar margen y trucos de kernel",
+    "Usar kNN y SVM sabiendo cuándo y por qué escalar variables"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Aprendizaje no supervisado: k-means y PCA",
+   "prerrequisitos": [
+    "c1",
+    "c4"
+   ],
+   "objetivos": [
+    "Agrupar datos con k-means y elegir k",
+    "Reducir dimensionalidad con PCA y leer la varianza explicada"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Ingeniería de features y pipelines",
+   "prerrequisitos": [
+    "c8",
+    "c13"
+   ],
+   "objetivos": [
+    "Codificar variables categóricas y tratar datos faltantes sin fuga",
+    "Construir un Pipeline de scikit-learn con validación cruzada"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Redes neuronales y retropropagación",
+   "prerrequisitos": [
+    "c2",
+    "c7",
+    "c9"
+   ],
+   "objetivos": [
+    "Explicar capas, activaciones y función de pérdida",
+    "Derivar y programar la retropropagación en un grafo de cómputo"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "PyTorch",
+   "prerrequisitos": [
+    "c15",
+    "c4"
+   ],
+   "objetivos": [
+    "Usar tensores, autograd, nn.Module y el ciclo de entrenamiento",
+    "Entrenar un MLP en PyTorch con GPU opcional"
+   ]
+  },
+  {
+   "id": "c17",
+   "titulo": "Redes convolucionales",
+   "prerrequisitos": [
+    "c16"
+   ],
+   "objetivos": [
+    "Explicar convolución, stride, padding y pooling",
+    "Entrenar una CNN de clasificación de imágenes"
+   ]
+  },
+  {
+   "id": "c18",
+   "titulo": "Secuencias y transformers (introducción)",
+   "prerrequisitos": [
+    "c17"
+   ],
+   "objetivos": [
+    "Explicar por qué las secuencias necesitan RNN o atención",
+    "Describir autoatención y construir un GPT pequeño"
+   ]
+  },
+  {
+   "id": "c19",
+   "titulo": "Proyecto final de ML de extremo a extremo",
+   "prerrequisitos": [
+    "c11",
+    "c14",
+    "c16"
+   ],
+   "objetivos": [
+    "Resolver un problema real de principio a fin con validación honesta",
+    "Documentar resultados, límites y consideraciones de equidad"
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "objetivo": "Tener el vocabulario matemático mínimo: transformaciones lineales, regla de la cadena, regla de Bayes.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+     "tipo": "video",
+     "titulo": "Essence of linear algebra",
+     "autor": "3Blue1Brown (Grant Sanderson)",
+     "idioma": "en",
+     "minutos": 150,
+     "costo_usd": 0,
+     "por_que": "Da la intuición geométrica de vectores, matrices, determinante y valores propios que PCA y las redes neuronales usarán después; ver capítulos 1-4, 6-7 y 9-10, no hace falta el resto.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=YG15m2VwSjA",
+     "tipo": "video",
+     "titulo": "Visualizing the chain rule and product rule | Chapter 4, Essence of calculus",
+     "autor": "3Blue1Brown (Grant Sanderson)",
+     "idioma": "en",
+     "minutos": 16,
+     "costo_usd": 0,
+     "por_que": "La regla de la cadena es la única pieza de cálculo que necesita la retropropagación; este capítulo la deja visual. Minutos observados (15:56 en los metadatos de la lista).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=HZGCoVF3YvM&pp=0gcJCdgAo7VqN5tD",
+     "tipo": "video",
+     "titulo": "Bayes theorem, the geometry of changing beliefs",
+     "autor": "3Blue1Brown (Grant Sanderson)",
+     "idioma": "en",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Intuición de la regla de Bayes para clasificación y verosimilitud; se queda en lo geométrico para no repetir la parte formal del libro.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-040",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://mml-book.github.io/book/mml-book.pdf",
+     "tipo": "libro",
+     "titulo": "Mathematics for Machine Learning",
+     "autor": "Marc Peter Deisenroth, A. Aldo Faisal, Cheng Soon Ong",
+     "idioma": "en",
+     "minutos": 150,
+     "costo_usd": 0,
+     "por_que": "Referencia formal y gratuita: leer solo 2.1-2.5 (sistemas lineales), 5.1-5.3 (gradientes) y 6.1-6.3 (probabilidad) para fijar notación; se consulta de nuevo en PCA y retropropagación.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-008",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Sin código de librerías: calcula a mano el gradiente de f(w)=(w*x-y)^2, comprueba el resultado con diferencias finitas en Python puro y resuelve 3 problemas de Bayes del libro."
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c4",
+    "c5"
+   ],
+   "objetivo": "Manejar NumPy y pandas con soltura y ejecutar un primer flujo completo de ML (cargar, dividir, entrenar, medir).",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=KytW151dpqU",
+     "tipo": "video",
+     "titulo": "¿Qué es el Machine Learning? ¿Y Deep Learning? Un mapa conceptual",
+     "autor": "DotCSV (Carlos Santana)",
+     "idioma": "es",
+     "minutos": 18,
+     "costo_usd": 0,
+     "por_que": "Mapa corto en español de supervisado, no supervisado y deep learning que ordena lo que viene; es el único recurso en español del tramo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-013",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://jakevdp.github.io/PythonDataScienceHandbook/index.html",
+     "tipo": "libro",
+     "titulo": "Python Data Science Handbook",
+     "autor": "Jake VanderPlas",
+     "idioma": "en",
+     "minutos": 120,
+     "costo_usd": 0,
+     "por_que": "Libro gratuito en línea: leer solo el capítulo 2 (NumPy: arreglos, broadcasting, máscaras); pandas se ve con Kaggle porque es más práctico y corto.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-014",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.kaggle.com/learn/pandas",
+     "tipo": "curso",
+     "titulo": "Pandas (Kaggle Learn): 6 lecciones",
+     "autor": "Kaggle Learn",
+     "idioma": "en",
+     "minutos": 240,
+     "costo_usd": 0,
+     "por_que": "Ejercicios interactivos de pandas (indexado, groupby, tipos y datos faltantes, renombrar y unir) con corrección inmediata; cubre la parte que el handbook no practica. Duración observada en búsqueda: unas 4 horas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-053"
+    },
+    {
+     "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+     "tipo": "curso",
+     "titulo": "Intro to Machine Learning (Kaggle Learn), solo lecciones 1-4",
+     "autor": "Kaggle Learn",
+     "idioma": "en",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Solo lecciones 1-4 (cómo funcionan los modelos, primer modelo, validación): da el primer flujo end-to-end con scikit-learn; sobreajuste y bosques se ven con más profundidad en los pasos 6 y 7.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-016",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Con el dataset Titanic (CSV de Kaggle): limpia faltantes con pandas, divide train/validación y entrena un DecisionTreeClassifier de scikit-learn; reporta la exactitud en validación."
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Ajustar una regresión lineal e implementar descenso de gradiente desde cero.",
+   "recursos": [
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/linear-regression",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Linear regression",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 120,
+     "costo_usd": 0,
+     "por_que": "Primer módulo de modelos con pérdida, gradiente y ajuste de hiperparámetros, con ejercicios en Colab; usa lo visto de cálculo en el paso 1.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-033",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=sDv4f4s2SB8",
+     "tipo": "video",
+     "titulo": "Gradient Descent, Step-by-Step",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 23,
+     "costo_usd": 0,
+     "por_que": "Recorre numéricamente un descenso de gradiente paso a paso, complemento visual al módulo anterior sin repetir su teoría.",
+     "senales": {
+      "vistas": 1800000,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-047",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Implementa en NumPy puro la regresión lineal con descenso de gradiente por lotes sobre datos sintéticos; grafica la pérdida por época y prueba tres tasas de aprendizaje (una divergente)."
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Explicar y entrenar una regresión logística, y por qué se optimiza con entropía cruzada.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=XepXtl9YKwc&xstg=CAMSEBUJ_b-oH-PhF0yjBgbwzzE%3D",
+     "tipo": "video",
+     "titulo": "Maximum Likelihood, clearly explained!!!",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Conecta la probabilidad del paso 1 con el criterio que optimiza la logística (verosimilitud).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-041",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ARfXDSkQf1Y",
+     "tipo": "video",
+     "titulo": "Odds and Log(Odds), Clearly Explained!!!",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Define odds y log-odds, que son la escala en la que la regresión logística es lineal.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-041",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=yIYKR4sgzI8&pp=0gcJCdgAo7VqN5tD",
+     "tipo": "video",
+     "titulo": "StatQuest: Logistic Regression",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Une las dos ideas previas en el modelo logístico, comparándolo con la regresión lineal del paso 3.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Logistic regression",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Añade pérdida logarítmica, regularización y ejercicios en Colab; agrega la práctica que los videos no tienen.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-033",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Entrena LogisticRegression de scikit-learn sobre el dataset de cáncer de mama (load_breast_cancer) y reimplementa el mismo modelo con descenso de gradiente en NumPy; compara coeficientes."
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Evaluar un clasificador sin engañarte: particiones, validación cruzada y métricas adecuadas.",
+   "recursos": [
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/overfitting",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Datasets, generalization, and overfitting",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 100,
+     "costo_usd": 0,
+     "por_que": "Explica por qué hay conjuntos de entrenamiento, validación y prueba y cómo se filtra información; base antes de las métricas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/classification",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Classification",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 120,
+     "costo_usd": 0,
+     "por_que": "Umbrales, matriz de confusión, precisión, recall, ROC y AUC con widgets interactivos; usa la logística del paso 4.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-033",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=fSytzGwwBVw&pp=0gcJCdgAo7VqN5tD",
+     "tipo": "video",
+     "titulo": "Machine Learning Fundamentals: Cross Validation",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Aporta la validación cruzada k-fold, que el módulo de Google no desarrolla.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-045",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Sobre un dataset desbalanceado (credit card fraud o breast cancer submuestreado): compara exactitud, F1 y ROC-AUC con cross_val_score estratificado de 5 folds e incluye un caso de fuga de datos a propósito."
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Diagnosticar subajuste y sobreajuste y controlarlos con regularización Ridge y Lasso.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/embed/EuBBz3bI-aA",
+     "tipo": "video",
+     "titulo": "Machine Learning Fundamentals: Bias and Variance",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Da el vocabulario de sesgo y varianza a partir de lo medido con validación en el paso 5.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Q81RR3yKn30",
+     "tipo": "video",
+     "titulo": "Regularization Part 1: Ridge (L2) Regression",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 21,
+     "costo_usd": 0,
+     "por_que": "Muestra cómo la penalización L2 reduce la varianza, que el paso 4 solo mencionó de pasada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-029",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=NGf0voTMlcs",
+     "tipo": "video",
+     "titulo": "Regularization Part 2: Lasso (L1) Regression",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega la penalización L1 y su efecto de selección de variables.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-029",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://statlearning.com",
+     "tipo": "libro",
+     "titulo": "An Introduction to Statistical Learning with Applications in Python (ISLP)",
+     "autor": "Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani, Jonathan Taylor",
+     "idioma": "en",
+     "minutos": 150,
+     "costo_usd": 0,
+     "por_que": "PDF gratuito del sitio de los autores: leer 2.2 (sesgo-varianza) y 6.1-6.2 (selección y regularización) y hacer el laboratorio de Ridge/Lasso; es la referencia rigurosa del paso.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-002",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Con el dataset de viviendas de California: dibuja curvas de validación para polinomios de grado 1-12, luego ajusta RidgeCV y LassoCV y compara coeficientes y error en test."
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Entender cómo crece un árbol y por qué un bosque aleatorio generaliza mejor.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=_L39rN6gz7Y&pp=0gcJCdgAo7VqN5tD",
+     "tipo": "video",
+     "titulo": "Decision and Classification Trees, Clearly Explained!!!",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 18,
+     "costo_usd": 0,
+     "por_que": "Explica impureza de Gini y cortes; es el bloque que el bosque reutiliza.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-049",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=J4Wdy0Wc_xQ",
+     "tipo": "video",
+     "titulo": "StatQuest: Random Forests Part 1 - Building, Using and Evaluating",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Añade bootstrap, aleatoriedad de variables y error out-of-bag sobre el árbol anterior.",
+     "senales": {
+      "vistas": 1500000,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018-02-05"
+     },
+     "obtenido_con": "q-021",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://course.fast.ai/Lessons/lesson6.html",
+     "tipo": "curso",
+     "titulo": "Practical Deep Learning for Coders - 6: Random forests",
+     "autor": "Jeremy Howard (fast.ai)",
+     "idioma": "en",
+     "minutos": 100,
+     "costo_usd": 0,
+     "por_que": "Construye un random forest desde cero y lo interpreta (importancia de variables, dependencia parcial); aporta implementación e interpretación.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-044",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "En el dataset de viviendas: entrena DecisionTreeRegressor con distintas profundidades y un RandomForestRegressor; grafica importancia de variables y error out-of-bag."
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Explicar el boosting y entrenar un modelo de gradient boosting afinado.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=3CC4N4z3GJc",
+     "tipo": "video",
+     "titulo": "Gradient Boost Part 1 (of 4): Regression Main Ideas",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Presenta el boosting como árboles que corrigen residuos, contrastando con el bagging del paso 7. Minutos observados (10:35).",
+     "senales": {
+      "vistas": 1000000,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-031"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=2xudPOBz-vs",
+     "tipo": "video",
+     "titulo": "Gradient Boost Part 2 (of 4): Regression Details",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 26,
+     "costo_usd": 0,
+     "por_que": "Muestra las fórmulas de residuos y tasa de aprendizaje; usa la derivada del paso 1.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-031",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=OtD8wVaFm6E",
+     "tipo": "video",
+     "titulo": "XGBoost Part 1 (of 4): Regression",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 25,
+     "costo_usd": 0,
+     "por_que": "Agrega regularización y poda de XGBoost, la variante que se usa en la práctica.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-031",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Entrena GradientBoostingRegressor y XGBoost en el dataset de viviendas; ajusta n_estimators, learning_rate y max_depth con validación cruzada y compara con el bosque del paso 7."
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Usar SVM y kNN entendiendo márgenes, kernels y la necesidad de escalar variables.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=efR1C6CvhmE",
+     "tipo": "video",
+     "titulo": "Support Vector Machines Part 1 (of 3): Main Ideas!!!",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Introduce el margen máximo y el clasificador de vectores de soporte.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-023",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Qc5IyLW_hns",
+     "tipo": "video",
+     "titulo": "Support Vector Machines Part 3: The Radial (RBF) Kernel (Part 3 of 3)",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Salta al kernel RBF, el más usado; se omite el polinomial para no repetir la idea de kernel.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-023",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=HVXime0nQeI",
+     "tipo": "video",
+     "titulo": "StatQuest: K-nearest neighbors, Clearly Explained",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Método basado en distancia que contrasta con la frontera de las SVM.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-032",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://hastie.su.domains/ISLP/ISLP_website.pdf.download.html",
+     "tipo": "libro",
+     "titulo": "An Introduction to Statistical Learning with Applications in Python (ISLP): descarga del PDF",
+     "autor": "Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani, Jonathan Taylor",
+     "idioma": "en",
+     "minutos": 100,
+     "costo_usd": 0,
+     "por_que": "Mismo libro del paso 6, ahora el capítulo 9 (SVM) y el laboratorio con kernels; no repite su material de regularización.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-034",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "En el dataset de dígitos (load_digits): compara kNN y SVC (kernel lineal y RBF) con y sin StandardScaler; busca C y gamma con GridSearchCV."
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Agrupar con k-means y reducir dimensionalidad con PCA.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=4b5d3muPQmA",
+     "tipo": "video",
+     "titulo": "StatQuest: K-means clustering",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Algoritmo de k-means y elección de k con el codo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-022",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=FgakZw6K1QQ",
+     "tipo": "video",
+     "titulo": "StatQuest: Principal Component Analysis (PCA), Step-by-Step",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 22,
+     "costo_usd": 0,
+     "por_que": "Explica PCA vía vectores propios de la covarianza, retomando el álgebra lineal del paso 1.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Lsue2gEM9D0",
+     "tipo": "video",
+     "titulo": "StatQuest: PCA in Python",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Lleva PCA a scikit-learn, con varianza explicada y gráfico de codo, sin repetir la teoría.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Aplica PCA a dígitos y proyecta a 2D; ejecuta k-means con k=2..12, grafica el codo y la silueta, y contrasta los clusters con las etiquetas reales."
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Preparar datos y crear features dentro de pipelines reproducibles y sin fuga.",
+   "recursos": [
+    {
+     "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
+     "tipo": "curso",
+     "titulo": "Intermediate Machine Learning (Kaggle Learn), solo lecciones 2-4 y 6",
+     "autor": "Kaggle Learn",
+     "idioma": "en",
+     "minutos": 150,
+     "costo_usd": 0,
+     "por_que": "Solo las lecciones de datos faltantes, variables categóricas, Pipelines y fuga de datos, con ejercicios; se omiten validación cruzada (paso 5) y XGBoost (paso 8) porque ya se vieron.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-054",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.kaggle.com/learn/feature-engineering",
+     "tipo": "curso",
+     "titulo": "Feature Engineering (Kaggle Learn), lecciones de información mutua, creación de features, clustering, PCA y target encoding",
+     "autor": "Kaggle Learn",
+     "idioma": "en",
+     "minutos": 180,
+     "costo_usd": 0,
+     "por_que": "Información mutua, features de clustering/PCA y target encoding; reutiliza k-means y PCA del paso 10 como generadores de features.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-018",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/numerical-data",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Working with numerical data",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Normalización, binning y outliers, que Kaggle toca poco.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/categorical-data",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Working with categorical data",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Codificación one-hot, hashing y cruces de variables para alta cardinalidad.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-033",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Reconstruye el flujo de viviendas con ColumnTransformer + Pipeline (imputación, one-hot, escalado, 3 features nuevas) y mide la mejora con validación cruzada."
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Entender una red neuronal y la retropropagación hasta poder programarla.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+     "tipo": "video",
+     "titulo": "Neural networks (lista de 3Blue1Brown), capítulos 1, 3 y 4",
+     "autor": "3Blue1Brown (Grant Sanderson)",
+     "idioma": "en",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Ver solo los capítulos 1, 3 y 4 (qué es una red, retropropagación intuitiva y por cálculo); se salta el capítulo 2 porque el descenso de gradiente ya se vio en el paso 3. Los capítulos 5-6 (transformers) se ven en el paso 15.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-005",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/neural-networks",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Neural networks",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Capas, activaciones y entrenamiento con playground interactivo; refuerza lo visto sin repetir la derivación.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-033",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+     "tipo": "video",
+     "titulo": "The spelled-out intro to neural networks and backpropagation: building micrograd",
+     "autor": "Andrej Karpathy",
+     "idioma": "en",
+     "minutos": 150,
+     "costo_usd": 0,
+     "por_que": "Programa retropropagación escalar desde cero; es el paso de la intuición al código y la mejor preparación para PyTorch.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-048",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Reproduce micrograd tú mismo (clase Value con +, *, tanh y backward) y entrena un MLP de 2 capas en un problema de dos lunas; verifica cada gradiente contra diferencias finitas."
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Usar PyTorch para entrenar redes: tensores, autograd, nn.Module y ciclo de entrenamiento.",
+   "recursos": [
+    {
+     "url": "https://www.learnpytorch.io/00_pytorch_fundamentals/",
+     "tipo": "libro",
+     "titulo": "00. PyTorch Fundamentals (Learn PyTorch for Deep Learning)",
+     "autor": "Daniel Bourke",
+     "idioma": "en",
+     "minutos": 120,
+     "costo_usd": 0,
+     "por_que": "Tensores y operaciones, equivalentes a NumPy del paso 2; es el arranque práctico de PyTorch.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-027",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.learnpytorch.io/01_pytorch_workflow/",
+     "tipo": "libro",
+     "titulo": "01. PyTorch Workflow Fundamentals",
+     "autor": "Daniel Bourke",
+     "idioma": "en",
+     "minutos": 120,
+     "costo_usd": 0,
+     "por_que": "Rehace la regresión lineal del paso 3 con autograd y el ciclo de entrenamiento: misma idea, ahora con la herramienta que se usará en lo que sigue.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-027",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.learnpytorch.io/02_pytorch_classification/",
+     "tipo": "libro",
+     "titulo": "02. PyTorch Neural Network Classification",
+     "autor": "Daniel Bourke",
+     "idioma": "en",
+     "minutos": 150,
+     "costo_usd": 0,
+     "por_que": "Clasificación con redes no lineales y métricas; no vuelve a explicar la logística.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-027",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://d2l.ai/chapter_multilayer-perceptrons/index.html",
+     "tipo": "libro",
+     "titulo": "Dive into Deep Learning: Multilayer Perceptrons",
+     "autor": "Aston Zhang, Zachary Lipton, Mu Li, Alexander Smola",
+     "idioma": "en",
+     "minutos": 180,
+     "costo_usd": 0,
+     "por_que": "MLP en PyTorch con dropout, weight decay e inicialización: profundiza en regularizar redes, tema que se apoya en el paso 6.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-035",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Entrena un MLP en Fashion-MNIST con un ciclo de entrenamiento propio (DataLoader, Adam, curva de validación) y supera 88 % de exactitud; prueba dropout y weight decay."
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c17"
+   ],
+   "objetivo": "Explicar y entrenar una red convolucional de imágenes.",
+   "recursos": [
+    {
+     "url": "https://d2l.ai/chapter_convolutional-neural-networks/index.html",
+     "tipo": "libro",
+     "titulo": "Dive into Deep Learning: Convolutional Neural Networks",
+     "autor": "Aston Zhang, Zachary Lipton, Mu Li, Alexander Smola",
+     "idioma": "en",
+     "minutos": 150,
+     "costo_usd": 0,
+     "por_que": "Convolución, relleno, stride, canales y pooling con código en PyTorch y LeNet.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-035",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=LxfUGhug-iQ",
+     "tipo": "video",
+     "titulo": "CS231n Winter 2016: Lecture 7: Convolutional Neural Networks",
+     "autor": "Stanford CS231n (Fei-Fei Li, Andrej Karpathy, Justin Johnson)",
+     "idioma": "en",
+     "minutos": 75,
+     "costo_usd": 0,
+     "por_que": "Clase de Stanford con la visión de arquitectura y de qué aprende cada capa; es de 2016 pero los fundamentos siguen vigentes.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-026",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.learnpytorch.io/03_pytorch_computer_vision/",
+     "tipo": "libro",
+     "titulo": "03. PyTorch Computer Vision",
+     "autor": "Daniel Bourke",
+     "idioma": "en",
+     "minutos": 180,
+     "costo_usd": 0,
+     "por_que": "Aplica lo anterior a imágenes con TinyVGG y Fashion-MNIST, comparando contra el MLP del paso 13.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-027",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Entrena una CNN pequeña en CIFAR-10 con aumento de datos y curva de validación, y reporta cuánto mejora frente al MLP del paso 13."
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c18"
+   ],
+   "objetivo": "Entender secuencias, atención y transformers a nivel introductorio, y construir un GPT pequeño.",
+   "recursos": [
+    {
+     "url": "https://d2l.ai/chapter_recurrent-neural-networks/index.html",
+     "tipo": "libro",
+     "titulo": "Dive into Deep Learning: Recurrent Neural Networks (modelos de secuencias)",
+     "autor": "Aston Zhang, Zachary Lipton, Mu Li, Alexander Smola",
+     "idioma": "en",
+     "minutos": 120,
+     "costo_usd": 0,
+     "por_que": "Leer solo modelos de secuencias, texto y RNN básicas: da la necesidad de atender a contexto largo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-035",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/llm",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Introduction to Large Language Models",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Vista general de tokens, embeddings y transformers antes de entrar al detalle técnico.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&vl=en",
+     "tipo": "video",
+     "titulo": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+     "autor": "3Blue1Brown",
+     "idioma": "en",
+     "minutos": 26,
+     "costo_usd": 0,
+     "por_que": "Mecanismo de atención visualizado; si hace falta, ver antes el capítulo 5 de la lista del paso 12. Fecha de publicación observada en búsqueda: 7 de abril de 2024.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-04-07"
+     },
+     "obtenido_con": "q-052",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+     "tipo": "video",
+     "titulo": "Let's build GPT: from scratch, in code, spelled out.",
+     "autor": "Andrej Karpathy",
+     "idioma": "en",
+     "minutos": 116,
+     "costo_usd": 0,
+     "por_que": "Programa un transformer decodificador completo en PyTorch; es el cierre práctico de la ruta.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-025",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Sigue la clase de Karpathy y entrena el GPT a nivel de carácter con el texto de tu elección; después cambia el número de cabezas y el tamaño de contexto y registra el efecto en la pérdida de validación."
+  },
+  {
+   "n": 16,
+   "conceptos": [
+    "c19"
+   ],
+   "objetivo": "Resolver un problema real de principio a fin con validación honesta y reflexionar sobre su uso responsable.",
+   "recursos": [
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Production ML systems",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Lo que ocurre después del notebook: datos cambiantes, monitoreo y despliegue; no se vio antes.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/fairness",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: ML fairness",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Sesgos en datos y evaluación de equidad para documentar los límites del modelo final.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-033",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Proyecto final: compite en https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques (q-043). Entrega un repositorio con EDA, Pipeline con validación cruzada, comparación de regresión regularizada, random forest, boosting y una red en PyTorch, ensamble, envío a Kaggle y un README con errores del modelo, riesgos y límites."
+  }
+ ],
+ "horas_totales": 122,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "Google Machine Learning Crash Course",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developers.google.com/machine-learning/crash-course",
+    "https://developers.google.com/machine-learning/crash-course/prereqs-and-prework",
+    "https://developers.google.com/machine-learning",
+    "https://developers.google.com/machine-learning/crash-course/exercises",
+    "https://developers.google.com/machine-learning/crash-course/framing/video-lecture",
+    "https://developers.google.com/machine-learning/crash-course/llm",
+    "https://developers.google.com/profile/badges/playlists/machine-learning-crash-course/llms",
+    "https://developers.google.com/machine-learning/crash-course/overfitting",
+    "https://developers.google.com/machine-learning/crash-course/production-ml-systems",
+    "https://developers.google.com/machine-learning/crash-course/numerical-data"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "Introduction to Statistical Learning with Python ISLP free book",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://link.springer.com/book/10.1007/978-3-031-38747-0",
+    "https://www.springer.com/book/9783031387463",
+    "https://www.kdnuggets.com/2023/07/introduction-statistical-learning-python-edition-free-book.html",
+    "https://statlearning.com",
+    "https://link.springer.com/doi/10.1007/978-3-031-38747-0",
+    "https://doi.org/10.1007/978-3-031-38747-0?nosfx=y",
+    "https://www.kdnuggets.com/?p=157692",
+    "https://github.com/carmancater/an-introduction-to-statistical-learning-with-applications-in-python",
+    "https://library.usi.edu/record/1470188",
+    "https://www.perlego.com/book/5160145/an-introduction-to-statistical-learning-with-applications-in-python-pdf",
+    "https://www.overdrive.com/media/10988532/an-introduction-to-statistical-learning",
+    "https://geo.fu-berlin.de/met/bibliothek/Ebooks/An-Introduction-to-Statistical-Learning_-with-Applications-in-Python/index.html",
+    "https://mitpressbookstore.mit.edu/book/9783031302756",
+    "https://sites.astro.caltech.edu/~george/ay119/An Introduction to Statistical Learning.pdf",
+    "https://link.springer.com/978-3-031-30275-6",
+    "https://www.booktopia.com.au/an-introduction-to-statistical-learning-gareth-james/ebook/9783031387470.html",
+    "https://www.slideshare.net/slideshow/an-introduction-to-statistical-learning-with-applications-in-python-gareth-james/276530534",
+    "https://www.adlibris.com/sv-FI/bok/introduction-to-statistical-learning-9783031387470",
+    "https://www.goodreads.com/book/show/178815107-an-introduction-to-statistical-learning"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "3Blue1Brown Essence of linear algebra playlist",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+    "https://www.youtube.com/c/3blue1brown/playlists",
+    "https://www.youtube.com/@3blue1brownespanol/videos",
+    "https://www.youtube.com/watch?v=kjBOesZCoqc",
+    "https://www.youtube.com/watch?v=XkY2DOUCWMU",
+    "https://www.youtube.com/c/3blue1brown?sub_confirmation=1",
+    "https://www.youtube.com/@3blue1brownespanol/posts",
+    "https://www.youtube.com/playlist?list=PLkoaXOTFHiqhVDo0nWybNmihCP_4BjOFR",
+    "https://m.youtube.com/watch?v=mc9w2iD3Gzs",
+    "https://www.youtube.com/watch?v=uPPekH7y110"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "Kaggle Learn Pandas course",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.kaggle.com/learn",
+    "https://www.kaggle.com/learn/python/pandas",
+    "https://www.kaggle.com/learn/pandas/discussion/576129",
+    "https://www.kaggle.com/learn/intermediate-machine-learning",
+    "https://www.kaggle.com/code/residentmario/creating-reading-and-writing",
+    "https://www.kaggle.com/datasets/js1js2js3js4js5/learn-pandas",
+    "https://www.kaggle.com/code/npscul/learn-pandas-100-exercises",
+    "https://www.kaggle.com/general/198508",
+    "https://www.kaggle.com/code/justinianus/learn-pandas",
+    "https://www.kaggle.com/discussions/getting-started/216493"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "3Blue1Brown neural networks deep learning chapter 1 backpropagation",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLcCe-ymWq77ow42k4-ZrLzlM3F7Ha7smT",
+    "https://www.youtube.com/watch?v=RcD_MqhCElw",
+    "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+    "https://www.youtube.com/@3blue1brownespanol/videos",
+    "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+    "https://youtube.com/watch?amp=&v=aircAruvnKk&vl=en",
+    "https://www.youtube.com/watch?v=jKCQsndqEGQ",
+    "https://www.youtube.com/c/3blue1brown",
+    "https://www.youtube.com/watch?v=QJoa0JYaX1I",
+    "https://www.youtube.com/watch?v=tc8RTtwvd5U"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "StatQuest gradient boosting machine learning playlist",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLeQrrVFybph3pJQPNFsElFfLyeqEFEssI",
+    "https://www.youtube.com/@statquest/playlists",
+    "https://www.youtube.com/c/joshstarmer/playlists",
+    "https://www.youtube.com/watch?v=8b1JEDvenQU",
+    "https://www.youtube.com/playlist?list=PLYDdz64BlY0Cc3HQ3SCaJXCnsoUxKfN2z",
+    "https://www.youtube.com/watch?v=1QH2lPIUaxg",
+    "https://www.youtube.com/watch?v=YRhxdVk_sIs",
+    "https://www.youtube.com/watch?v=Xl-yulnYZmI",
+    "https://www.youtube.com/watch?v=ohNenUNxXMQ",
+    "https://www.youtube.com/watch?v=2xudPOBz-vs"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "Karpathy Neural Networks Zero to Hero micrograd backpropagation",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/andrejkarpathy",
+    "https://www.youtube.com/watch?v=3BNiMRHM9Io",
+    "https://www.youtube.com/watch?v=V0ikUtJM18I",
+    "https://www.youtube.com/watch?v=PaCmpygFfXo",
+    "https://www.youtube.com/watch?v=q8SA3rM6ckI",
+    "https://www.youtube.com/watch?v=EpPF6_8DIkQ",
+    "https://www.youtube.com/watch?v=02nRHJ-DyY8",
+    "https://www.youtube.com/watch?v=P6sfmUTpUmc",
+    "https://www.youtube.com/watch?v=9E_Lxadx7dk",
+    "https://www.youtube.com/watch?v=CGtSxTGV9PE"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "Mathematics for Machine Learning book free PDF Deisenroth",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://mml-book.github.io/book/mml-book.pdf",
+    "https://mml-book.github.io/book/mml-book_printed.pdf",
+    "https://mml-book.com/",
+    "https://mml-book.github.io/neurips2020/07-autodiff.pdf",
+    "https://mml-book.github.io/slopes-expectations.html",
+    "https://mml-book.github.io/book/additional_chapters/integration-methods.pdf",
+    "https://arxiv.org/pdf/2302.05964",
+    "https://arxiv.org/pdf/2102.04883",
+    "https://arxiv.org/pdf/2604.11504"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "StatQuest Machine Learning playlist linear regression logistic regression cross validation bias variance",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=yIYKR4sgzI8",
+    "https://www.youtube.com/embed/EuBBz3bI-aA",
+    "https://www.youtube.com/c/joshstarmer/playlists",
+    "https://www.youtube.com/user/joshstarmer/videos",
+    "https://www.youtube.com/watch?v=yIYKR4sgzI8&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=Gv9_4yMHFhI",
+    "https://www.youtube.com/watch?v=NF5_btOaCig",
+    "https://www.youtube.com/playlist?list=PLblh5JKOoLUKxzEP5HA2d-Li7IJkHfXSe",
+    "https://www.youtube.com/watch?v=aFDOzpTeg0s",
+    "https://www.youtube.com/playlist?list=PLEiEAq2VkUULNa6MHQAZSOBxzB6HHFXj4"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "StatQuest Principal Component Analysis PCA step-by-step",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=FgakZw6K1QQ",
+    "https://www.youtube.com/watch?v=oRvgq966yZg",
+    "https://www.youtube.com/watch?v=Lsue2gEM9D0",
+    "https://www.youtube.com/watch?v=0Jp4gsfOLMs",
+    "https://www.youtube.com/watch?v=xyb2sY2FMYg",
+    "https://www.youtube.com/watch?v=_UVHneBUBW0",
+    "https://www.youtube.com/watch?v=tXXnxjj2wM4",
+    "https://www.youtube.com/watch?v=xr3whjZuOgY",
+    "https://www.youtube.com/watch?v=gS0gU3Eky5w",
+    "https://www.youtube.com/watch?v=hlaLh-chsyE"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "Dive into Deep Learning d2l.ai",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://d2l.ai/",
+    "https://d2l.ai/chapter_introduction/index.html",
+    "https://classic.d2l.ai/",
+    "http://preview.d2l.ai/d2l-en/master/",
+    "https://d2l.ai/pdf/parts/Dive-into-Deep-Learning-basics-pytorch.pdf",
+    "https://d2l.ai/pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf",
+    "https://d2l.ai/pdf/parts/Dive-into-Deep-Learning-language-models-pytorch.pdf",
+    "https://classic.d2l.ai/chapter_introduction/index.html",
+    "https://courses.d2l.ai/",
+    "http://preview.d2l.ai/d2l-en/master/chapter_preface/index.html"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "scikit-learn user guide supervised learning cross-validation tutorial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.cross_validate.html",
+    "https://scikit-learn.org/stable/user_guide.html",
+    "https://scikit-learn.org/1.1/model_selection.html",
+    "https://scikit-learn.org/stable/api/sklearn.model_selection.html",
+    "https://scikit-learn.org/1.4/tutorial/statistical_inference/model_selection.html",
+    "https://scikit-learn.org/0.20/user_guide.html",
+    "https://scikit-learn.org/1.5/modules/generated/sklearn.model_selection.cross_validate.html",
+    "https://scikit-learn.org/0.21/modules/generated/sklearn.model_selection.cross_validate.html",
+    "https://scikit-learn.org/1.1/modules/generated/sklearn.model_selection.cross_validate.html"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "DotCSV machine learning redes neuronales en español curso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=FVozZVUNOOA",
+    "https://www.youtube.com/watch?v=MRIv2IwFTPg",
+    "https://www.youtube.com/watch?v=KytW151dpqU",
+    "https://m.youtube.com/watch?v=jVV_WJFfX84",
+    "https://www.youtube.com/watch?v=uwbHOpp9xkc",
+    "https://www.youtube.com/watch?v=eNIqz_noix8",
+    "https://www.youtube.com/watch?v=f4TvUm45Ufc",
+    "https://www.youtube.com/watch?v=ayWgjMRE52o",
+    "https://www.youtube.com/playlist?list=PLgDThs_yvMdelBBziYKL5nW1MfbF6Z221",
+    "https://www.youtube.com/watch?v=Sb8XVheowVQ"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "Python Data Science Handbook NumPy pandas VanderPlas free online",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://jakevdp.github.io/PythonDataScienceHandbook/index.html",
+    "https://www.oreilly.com/library/view/python-data-science/9781491912126",
+    "https://raw.githubusercontent.com/jakevdp/PythonDataScienceHandbook/master/README.md",
+    "https://github.com/LouJay/PythonDataScienceHandbook",
+    "https://freecomputerbooks.com/Python-Data-Science-Handbook.html",
+    "https://www.oreilly.com/library/view/~/9781491912126/",
+    "https://find.library.upenn.edu/catalog/9979002165803681",
+    "https://www.oreilly.com/library/view/-/9781491912126/",
+    "https://www.oreilly.com/library/view/python-for-data/9781491912126/",
+    "https://search.library.wisc.edu/catalog/9912636405502121",
+    "https://www.oreilly.com/library/view/-/9781098121211",
+    "https://www.oreilly.com/library/view/python-data-science/9781098121211/part02.html",
+    "https://www.oreilly.com/library/view/python-data-science/9781491912126/ch02.html",
+    "https://www.oreilly.com/library/view/python-data-science/9781491912126/ch03.html",
+    "https://github.com/nmdoshi/PythonDataScienceHandbook",
+    "https://search.worldcat.org/title/1353837789",
+    "https://www.abebooks.com/Python-Data-Science-Handbook-Essential-Tools/32105757579/bd",
+    "https://www.oreilly.com/library/view/python-data-science/9781098121211/part03.html",
+    "https://ae.oreilly.com/Python_Data_Science_Handbook_ch1"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "fast.ai Practical Deep Learning for Coders course",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://course.fast.ai/",
+    "https://course20.fast.ai/",
+    "https://course-v3.fast.ai/index.html",
+    "https://www.fast.ai/posts/2022-07-21-dl-coders-22.html",
+    "https://course.fast.ai/Lessons/lesson1.html",
+    "https://course.fast.ai/Lessons/part2.html",
+    "https://www.fast.ai/",
+    "https://course17.fast.ai/",
+    "https://course18.fast.ai/",
+    "https://www.fast.ai/posts/2019-01-23-course-v3.html"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "Kaggle Learn Intro to Machine Learning decision trees model validation",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.kaggle.com/learn/intro-to-machine-learning",
+    "https://www.kaggle.com/code/dansbecker/model-validation",
+    "https://www.kaggle.com/code/lubomrstraka/intro-to-machine-learning-tutorial-summary",
+    "https://www.kaggle.com/discussions/getting-started/161285",
+    "https://www.kaggle.com/code/dmilla/introduction-to-decision-trees-titanic-dataset",
+    "https://www.kaggle.com/code/traiansf/introduction-to-machine-learning",
+    "https://www.kaggle.com/code/hamelg/python-for-data-29-decision-trees",
+    "https://www.kaggle.com/code/lavagod/intro-to-machine-learning-tutorial",
+    "https://www.kaggle.com/discussions/getting-started/575383",
+    "https://www.kaggle.com/discussions/getting-started/534366"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "Kaggle Learn Intermediate Machine Learning cross-validation XGBoost data leakage",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.kaggle.com/learn/intermediate-machine-learning",
+    "https://www.kaggle.com/code/alexisbcook/data-leakage/tutorial",
+    "https://www.kaggle.com/code/alexisbcook/cross-validation",
+    "https://www.kaggle.com/code/ahedjneed/capstone-kaggle-intermediate-ml-course-review",
+    "https://www.kaggle.com/discussions/getting-started/79624",
+    "https://www.kaggle.com/discussions/general/528430",
+    "https://www.kaggle.com/discussions/general/16927",
+    "https://www.kaggle.com/discussions/questions-and-answers/458674",
+    "https://www.kaggle.com/discussions/questions-and-answers/433122",
+    "https://www.kaggle.com/discussions/questions-and-answers/482805"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "Kaggle Learn Feature Engineering mutual information clustering PCA target encoding",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.kaggle.com/learn/feature-engineering",
+    "https://www.kaggle.com/code/ryanholbrook/feature-engineering-for-house-prices",
+    "https://www.kaggle.com/discussions/getting-started/266216",
+    "https://www.kaggle.com/c/playground-series-s6e3/writeups/1st-place-gpt5-4-gemini3-1-claudeopus4-6-kgm",
+    "https://www.kaggle.com/discussions/questions-and-answers/406087",
+    "https://www.kaggle.com/discussions/getting-started/569474",
+    "https://www.kaggle.com/discussions/getting-started/183076",
+    "https://www.kaggle.com/discussions/questions-and-answers/415909",
+    "https://www.kaggle.com/angantyr",
+    "https://www.kaggle.com/discussions/questions-and-answers/208436"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "libro machine learning gratis español open access Python scikit-learn",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://leanpub.com/aprendeml",
+    "https://www.github.com/JoaquinAmatRodrigo/cienciadedatos.net/blob/main/machine-learning-python.html",
+    "https://www.marcialpons.es/libros/python-machine-learning/9788426727206/",
+    "https://www.oreilly.com/library/view/introduccion-al-aprendizaje/9781098181703/preface01.html",
+    "https://biblioteca.izt.uam.mx/vufind/Record/ELB222698?lng=en",
+    "https://biblioteca.izt.uam.mx/vufind/Record/EBSCO_on1081043347?lng=en",
+    "https://www.perlego.com/es/book/996282/python-machine-learning-pdf",
+    "https://www.storytel.com/ae/books/python-machine-learning-823720",
+    "https://biblioteca.izt.uam.mx/vufind/Record/OR_on1139336072",
+    "https://www.datacamp.com/es/blog/the-15-best-data-machine-learning-books-to-read-in-2022",
+    "https://www.buscalibre.cl/libro-scikit-learn-in-details-deep-understanding/9781731040510/p/56661944",
+    "https://latam.casadellibro.com/libro-aprende-machine-learning-con-scikit-learn-keras-y-tensorflow-3-ed/9788441548046/13649525",
+    "https://catalogobiblio.unach.cl/vufind/Record/EIT2MLPYTSL/UserComments?lng=en",
+    "https://buscador.una.edu.ni/Record/elibro.ELB280024?lng=en",
+    "https://tienda.elsevier.com/books/practical-machine-learning-for-data-analysis-using-python/subasi/978-0-12-821379-7",
+    "https://www.oreilly.com/library/view/scikit-learn-machine/9781788833479/ch01s06.html",
+    "https://biblioteca.izt.uam.mx/vufind/Record/EBSCO_ocn878079040/Details",
+    "https://expeditiorepositorio.utadeo.edu.co/items/02a06151-0a2c-442a-89ee-987c084190ab/full",
+    "https://biblioteca.izt.uam.mx/vufind/Record/OR_ocn960211579/Details"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "Stanford CS229 Machine Learning lecture Andrew Ng full course",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLA89DCFA6ADACE599",
+    "https://youtube.com/playlist?cbrd=1&list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "https://www.youtube.com/watch?v=UzxYlbK2c7E",
+    "https://www.youtube.com/playlist?list=PL36862FE77EBAE2A0",
+    "https://www.youtube.com/watch?v=qyyJKd-zXRE",
+    "https://www.youtube.com/watch?v=5u4G23_OohI",
+    "https://www.youtube.com/watch?v=bUv9bfMPMb4",
+    "https://www.youtube.com/watch?v=RtxI449ZjSc",
+    "https://www.youtube.com/watch?v=ZZGTuAkF-Hw",
+    "https://www.youtube.com/watch?v=tojaGtMPo5U"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "StatQuest Random Forests Part 1 building using and evaluating",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=J4Wdy0Wc_xQ",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=J4Wdy0Wc_xQ",
+    "https://www.youtube.com/watch?v=6EXPYzbfLCE",
+    "https://www.youtube.com/c/joshstarmer/playlists",
+    "https://www.youtube.com/user/joshstarmer/videos",
+    "https://www.youtube.com/watch?v=wpNl-JwwplA",
+    "https://www.youtube.com/watch?v=E2LX_hUHMn0",
+    "https://www.youtube.com/watch?v=w5gB8zyLx-8",
+    "https://www.youtube.com/watch?v=EAJsJvF0O9U",
+    "https://www.youtube.com/watch?v=8g6Hw-7m1G8"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "StatQuest K-means clustering",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=4b5d3muPQmA",
+    "https://www.youtube.com/watch?v=7xHsRkOdVwo",
+    "https://www.youtube.com/watch?v=okqObNqpP2o",
+    "https://www.youtube.com/watch?v=_aWzGGNrcic",
+    "https://www.youtube.com/watch?v=5I3Ei69I40s",
+    "https://www.youtube.com/watch?v=CLKW6uWJtTc",
+    "https://www.youtube.com/watch?v=RDZUdRSDOok",
+    "https://www.youtube.com/watch?v=aiJ8II94qck",
+    "https://www.youtube.com/c/joshstarmer",
+    "https://www.youtube.com/watch?v=O6b2L_lYH9k"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "StatQuest Support Vector Machines main ideas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=efR1C6CvhmE",
+    "https://www.youtube.com/watch?v=Xl-yulnYZmI",
+    "https://www.youtube.com/watch?v=Qc5IyLW_hns",
+    "https://www.youtube.com/watch?v=54_KNIdPn6E",
+    "https://www.youtube.com/c/joshstarmer/playlists",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=Toet3EiSFcM",
+    "https://www.youtube.com/watch?v=7ar9P9jSae8",
+    "https://www.youtube.com/watch?v=_YPScrckx28",
+    "https://www.youtube.com/watch?v=N1vOgolbjSc"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "3Blue1Brown transformers attention GPT explained visually",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=KJtZARuO3JY",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=KJtZARuO3JY",
+    "https://www.youtube.com/watch?v=dMWzOf9VwD4",
+    "https://www.youtube.com/c/3blue1brown",
+    "https://www.youtube.com/clip/Ugkxq1BcLm1vOgPnVUXtsqHol9YNEeVcqmkt",
+    "https://www.youtube.com/clip/UgkxukYW0NEF2kH-d2SzK9_cCfbDpSQrackJ",
+    "https://www.youtube.com/watch?v=yMQPQuz5WpA",
+    "https://www.youtube.com/@3blue1brown/videos",
+    "https://www.youtube.com/watch?v=42L1q1Z4Ojc"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "Karpathy Let's build GPT from scratch in code spelled out",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+    "https://www.youtube.com/watch?v=Ts9151A9X94",
+    "https://www.youtube.com/@AndrejKarpathy/videos",
+    "https://www.youtube.com/playlist?list=PLDbgk_jPPZaDvtbw9USUw91AV85y0xX2S",
+    "https://www.youtube.com/watch?v=PaCmpygFfXo",
+    "https://www.youtube.com/watch?v=dMOptWCA5QM",
+    "https://www.youtube.com/watch?v=smabtB2zFu4",
+    "https://www.youtube.com/watch?v=JzB1P7C7dDQ",
+    "https://www.youtube.com/watch?v=FvaziuUT_to"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "Stanford CS231n convolutional neural networks for visual recognition lecture",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=LxfUGhug-iQ",
+    "https://www.youtube.com/watch?v=NfnWJUyUJYU",
+    "https://www.youtube.com/watch?v=gYpoJMlgyXA",
+    "https://www.youtube.com/watch?v=ByjaPdWXKJ4",
+    "https://www.youtube.com/watch?v=hd_KFJ5ktUc",
+    "https://www.youtube.com/watch?v=pA4BsUK3oP4",
+    "https://www.youtube.com/watch?v=yCC09vCHzF8",
+    "https://www.youtube.com/watch?v=ta5fdaqDT3M",
+    "https://www.youtube.com/watch?v=T7YkPWpwFD4",
+    "https://www.youtube.com/watch?v=ekyBklxwQMU"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "Learn PyTorch for deep learning free online book zero to mastery",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.learnpytorch.io/",
+    "https://www.learnpytorch.io/00_pytorch_fundamentals/",
+    "https://www.learnpytorch.io/pytorch_extra_resources/",
+    "https://www.learnpytorch.io/03_pytorch_computer_vision/",
+    "https://www.learnpytorch.io/01_pytorch_workflow/",
+    "https://www.learnpytorch.io/pytorch_cheatsheet/",
+    "https://www.learnpytorch.io/pytorch_2_intro/",
+    "https://www.learnpytorch.io/02_pytorch_classification/",
+    "https://www.learnpytorch.io/05_pytorch_going_modular/",
+    "https://www.learnpytorch.io/pytorch_most_common_errors/"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "3Blue1Brown Essence of calculus derivatives chain rule",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=YG15m2VwSjA",
+    "https://www.youtube.com/watch?v=WUvTyaaNkzM",
+    "https://music.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr",
+    "https://www.youtube.com/watch?v=CfW845LNObM",
+    "https://www.youtube.com/watch?v=kfF40MiS7zA",
+    "https://www.youtube.com/watch?v=S0_qX4VJhMQ",
+    "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+    "https://www.youtube.com/watch?v=PSzqoQ9J5yg",
+    "https://www.youtube.com/watch?v=rfG8ce4nNh0&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=BLkz5LGWihw&vl=fr"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "StatQuest Regularization Part 1 Ridge Lasso regression",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/embed/Xm2C_gTAl8c",
+    "https://www.youtube.com/watch?v=Q81RR3yKn30",
+    "https://www.youtube.com/watch?v=ctmNq7FgbvI",
+    "https://youtube.com/watch?amp=&v=Xm2C_gTAl8c&vl=en",
+    "https://www.youtube.com/watch?v=NGf0voTMlcs",
+    "https://www.youtube.com/watch?v=xyymDGReKdY",
+    "https://youtube.com/watch?pp=ygUVbGluZWFyIHJpZGdlIG5ldHdvcmtz&v=bOIPwdWso_0",
+    "https://www.youtube.com/watch?v=7yydPgvrj6E",
+    "https://www.youtube.com/watch?v=hrzx3FTL9aQ"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "StatQuest ROC and AUC confusion matrix sensitivity specificity",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://arxiv.org/pdf/2607.11938",
+    "https://arxiv.org/pdf/2103.16910",
+    "https://arxiv.org/pdf/2002.01964",
+    "https://arxiv.org/pdf/2106.00492",
+    "https://arxiv.org/pdf/2006.15069",
+    "https://arxiv.org/pdf/2201.08385",
+    "https://arxiv.org/pdf/2206.15114",
+    "https://clinicaltrials.gov/study/NCT06480734",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6939670"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "StatQuest Gradient Boost Part 1 Regression Main Ideas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=3CC4N4z3GJc",
+    "https://www.youtube.com/embed/KXOTSkPL2X4",
+    "https://www.youtube.com/playlist?list=PLeQrrVFybph3pJQPNFsElFfLyeqEFEssI",
+    "https://www.youtube.com/@statquest/playlists",
+    "https://www.youtube.com/watch?v=OtD8wVaFm6E",
+    "https://www.youtube.com/watch?v=zv1Ycq45cok",
+    "https://www.youtube.com/watch?v=Nol1hVtLOSg",
+    "https://www.youtube.com/watch?v=2xudPOBz-vs",
+    "https://www.youtube.com/watch?v=jxuNLH5dXCs",
+    "https://www.youtube.com/watch?v=aFDOzpTeg0s&vl=en"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "StatQuest K-nearest neighbors clearly explained",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=HVXime0nQeI",
+    "https://www.youtube.com/watch?v=UqYde-LULfs",
+    "https://www.youtube.com/watch?v=UR2ag4lbBtc",
+    "https://www.youtube.com/watch?v=zeFt_JCA3b4",
+    "https://www.youtube.com/watch?v=okqObNqpP2o",
+    "https://www.youtube.com/watch?v=cknOyih216M",
+    "https://www.youtube.com/watch?v=cbbsWt7oloU",
+    "https://www.youtube.com/watch?v=uL23NAeI5RY",
+    "https://www.youtube.com/watch?v=wTF6vzS9fy4",
+    "https://www.youtube.com/watch?v=j5trkIElkX8"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "https://developers.google.com/machine-learning/crash-course",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://developers.google.com/machine-learning/crash-course/linear-regression",
+    "https://developers.google.com/machine-learning/crash-course/logistic-regression",
+    "https://developers.google.com/machine-learning/crash-course/classification",
+    "https://developers.google.com/machine-learning/crash-course/numerical-data",
+    "https://developers.google.com/machine-learning/crash-course/categorical-data",
+    "https://developers.google.com/machine-learning/crash-course/overfitting",
+    "https://developers.google.com/machine-learning/crash-course/neural-networks",
+    "https://developers.google.com/machine-learning/crash-course/embeddings",
+    "https://developers.google.com/machine-learning/crash-course/llm",
+    "https://developers.google.com/machine-learning/crash-course/production-ml-systems",
+    "https://developers.google.com/machine-learning/crash-course/automl",
+    "https://developers.google.com/machine-learning/crash-course/fairness",
+    "https://developers.google.com/machine-learning/intro-to-ml"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "https://statlearning.com",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://hastie.su.domains/ISLP/ISLP_website.pdf.download.html"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "https://d2l.ai/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://d2l.ai/chapter_preliminaries/index.html",
+    "https://d2l.ai/chapter_linear-regression/index.html",
+    "https://d2l.ai/chapter_linear-classification/index.html",
+    "https://d2l.ai/chapter_multilayer-perceptrons/index.html",
+    "https://d2l.ai/chapter_builders-guide/index.html",
+    "https://d2l.ai/chapter_convolutional-neural-networks/index.html",
+    "https://d2l.ai/chapter_convolutional-modern/index.html",
+    "https://d2l.ai/chapter_recurrent-neural-networks/index.html",
+    "https://d2l.ai/chapter_transformers/index.html"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "https://www.kaggle.com/learn",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-037",
+   "consulta": "Kaggle Learn Intro to Deep Learning stochastic gradient descent overfitting dropout batch normalization",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.kaggle.com/learn/intro-to-deep-learning",
+    "https://www.kaggle.com/code/ryanholbrook/stochastic-gradient-descent",
+    "https://www.kaggle.com/learn/intro-to-machine-learning",
+    "https://www.kaggle.com/code/ryanholbrook/overfitting-and-underfitting",
+    "https://www.kaggle.com/discussions/general/97704",
+    "https://www.kaggle.com/learn/intro-to-deep-learning/discussion/292703",
+    "https://www.kaggle.com/discussions/general/420900",
+    "https://www.kaggle.com/discussions/getting-started/573146",
+    "https://www.kaggle.com/discussions/general/222637",
+    "https://www.kaggle.com/discussions/getting-started/212258"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "Mathematics for Machine Learning Coursera lectures or Spanish álgebra lineal para machine learning curso gratis",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLiiljHvN6z1_o1ztXTKWPrShrMrBLo5P3",
+    "https://www.youtube.com/watch?v=j2iC7NR7ji4",
+    "https://www.youtube.com/watch?v=u5DM0ljvljI",
+    "https://www.youtube.com/watch?v=hmytheoYMIY",
+    "https://www.youtube.com/watch?v=Rt6beTKDtqY",
+    "https://www.youtube.com/watch?v=mnhrQxdzHqE&pp=ygUII2FpbWF0aHM%3D",
+    "https://www.youtube.com/watch?v=pAhlplTowTA",
+    "https://www.youtube.com/watch?v=ETA9GR_rkj8",
+    "https://www.youtube.com/watch?v=bksu4Z0JFhc",
+    "https://www.youtube.com/watch?v=TR99AafKMHs"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "Machine Learning Crash Course Google en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developers.google.com/machine-learning/crash-course?hl=es",
+    "https://developers.google.com/machine-learning/crash-course/?amp=&amp=",
+    "https://developers.google.com/machine-learning/crash-course/ml-intro?hl=es-419",
+    "https://developers.google.com/machine-learning/crash-course/llm",
+    "https://developers.google.com/machine-learning/crash-course/next-steps",
+    "https://developers.google.com/machine-learning/foundational-courses",
+    "https://developers.google.com/machine-learning/crash-course/exercises?hl=es",
+    "https://developers.google.com/machine-learning/crash-course/next-steps?hl=es-419",
+    "https://developers.google.com/machine-learning/crash-course/prereqs-and-prework?hl=es",
+    "https://developers.google.com/machine-learning/crash-course/production-ml-systems"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "3Blue1Brown Bayes theorem geometry of changing beliefs",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=HZGCoVF3YvM&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=lG4VkPoG3ko",
+    "https://www.youtube.com/watch?v=U_85TaXbeIo",
+    "https://www.youtube.com/watch?a=&v=R13BD8qKeTg",
+    "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw/videos",
+    "https://www.youtube.com/watch?v=v9EFQFdco04",
+    "https://www.youtube.com/watch?v=oKfjY7aNODM",
+    "https://www.youtube.com/watch?v=H4qbYPPcZU8",
+    "https://www.youtube.com/live/dpDYPU6E5nY?pp=QAFIAQ%3D%3D",
+    "https://www.youtube.com/watch?v=nIjJ91BIp6U"
+   ]
+  },
+  {
+   "id": "q-041",
+   "consulta": "StatQuest Maximum Likelihood clearly explained",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=4KKV9yZCoM4",
+    "https://www.youtube.com/watch?v=p3T-_LMrvBc",
+    "https://www.youtube.com/watch?v=9Ahdh_8xAEI",
+    "https://www.youtube.com/watch?v=XepXtl9YKwc&xstg=CAMSEBUJ_b-oH-PhF0yjBgbwzzE%3D",
+    "https://www.youtube.com/watch?v=Dn6b9fCIUpM",
+    "https://www.youtube.com/watch?v=ARfXDSkQf1Y",
+    "https://www.youtube.com/watch?v=te_ZFL7eYWg",
+    "https://www.youtube.com/channel/UCtYLUTtgS3k1Fg4y5tAhLbw",
+    "https://www.youtube.com/watch?v=Pk7kDdWuG1Q",
+    "https://www.youtube.com/watch?v=tn896c3Kz-Q"
+   ]
+  },
+  {
+   "id": "q-042",
+   "consulta": "Kaggle Learn Computer Vision course convolutional classifier",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.kaggle.com/learn/computer-vision",
+    "https://www.kaggle.com/code/ryanholbrook/the-convolutional-classifier/data",
+    "https://www.kaggle.com/general/295720",
+    "https://www.kaggle.com/learn",
+    "https://www.kaggle.com/code/ryanholbrook/convolution-and-relu/tutorial",
+    "https://www.kaggle.com/datasets/muratkokludataset/pistachio-image-dataset",
+    "https://www.kaggle.com/datasets/muratkokludataset/pistachio-dataset",
+    "https://www.kaggle.com/general/228298",
+    "https://www.kaggle.com/c/computer-vision-training-camp-2020-starters",
+    "https://www.kaggle.com/datasets/valentynsichkar/mnist-preprocessed"
+   ]
+  },
+  {
+   "id": "q-043",
+   "consulta": "Kaggle competition House Prices Advanced Regression Techniques getting started",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques",
+    "https://www.kaggle.com/code/rangalamahesh/house-prices-advanced-regression-techniques",
+    "https://www.kaggle.com/discussions/getting-started/89311",
+    "https://www.kaggle.com/code/ryanholbrook/feature-engineering-for-house-prices",
+    "https://www.kaggle.com/code/souravhada/house-price-advanced-regression-techniques",
+    "https://www.kaggle.com/code/serkanp/house-prices-advanced-regression-techniques",
+    "https://www.kaggle.com/code/salmansajid05/house-prices-advanced-regression-techniques",
+    "https://www.kaggle.com/code/sheigoldberg/house-price-prediction-getting-started",
+    "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques-glob",
+    "https://www.kaggle.com/code/akhileshthite/house-prices-solution-for-beginners"
+   ]
+  },
+  {
+   "id": "q-044",
+   "consulta": "fast.ai Practical Deep Learning lesson 6 random forests how random forests really work",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://course.fast.ai/Lessons/lesson6.html",
+    "https://course.fast.ai/Lessons/Summaries/lesson6.html",
+    "https://course.fast.ai/index.html",
+    "https://course.fast.ai/Lessons/Summaries/lesson5.html",
+    "https://course.fast.ai/Resources/forums.html",
+    "https://course.fast.ai/Resources/book.html",
+    "https://course.fast.ai/Lessons/lesson5.html",
+    "https://course.fast.ai/Lessons/part2.html",
+    "https://course.fast.ai/Lessons/Summaries/lesson7.html",
+    "https://course.fast.ai/update_gcp.html"
+   ]
+  },
+  {
+   "id": "q-045",
+   "consulta": "StatQuest Machine Learning Fundamentals Cross Validation",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=fSytzGwwBVw&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=Kdsp6soqA7o&vl=en",
+    "https://arxiv.org/pdf/2309.11646",
+    "https://arxiv.org/pdf/1712.03792",
+    "https://arxiv.org/pdf/1905.11681",
+    "https://arxiv.org/pdf/2103.03122",
+    "https://arxiv.org/pdf/1903.07806",
+    "https://arxiv.org/pdf/2405.15332",
+    "https://arxiv.org/pdf/2307.08712"
+   ]
+  },
+  {
+   "id": "q-046",
+   "consulta": "StatQuest Neural Networks Pt. 1 inside the black box; Neural Networks Pt 2 backpropagation main ideas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=IN2XmBhILt4",
+    "https://www.youtube.com/watch?v=IN2XmBhILt4&pp=0gcJCdgAo7VqN5tD",
+    "https://arxiv.org/pdf/1911.12116",
+    "https://arxiv.org/pdf/2507.03885",
+    "https://www.biorxiv.org/content/10.1101/2022.03.15.484368.full.pdf",
+    "https://arxiv.org/pdf/1811.11987",
+    "https://arxiv.org/pdf/1905.00547",
+    "https://arxiv.org/pdf/1904.00296",
+    "https://arxiv.org/pdf/2406.12916"
+   ]
+  },
+  {
+   "id": "q-047",
+   "consulta": "StatQuest Gradient Descent Step-by-Step",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=X5NCFy1L0dk",
+    "https://www.youtube.com/watch?v=sDv4f4s2SB8",
+    "https://www.youtube.com/watch?v=wRCczEGBi1g",
+    "https://www.youtube.com/watch?v=Gbz8RljxIHo",
+    "https://www.youtube.com/watch?v=CIsm2gPAGx8",
+    "https://www.youtube.com/live/pXGBHV3y8rs",
+    "https://www.youtube.com/watch?v=0tu9qGSCHIo",
+    "https://www.youtube.com/watch?v=LUEqIijFwLY",
+    "https://m.youtube.com/watch?v=Q0TtSM9aRew&pp=0gcJCfcAhR29_xXO"
+   ]
+  },
+  {
+   "id": "q-048",
+   "consulta": "The spelled-out intro to neural networks and backpropagation: building micrograd",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=VMj-3S1tku0",
+    "https://www.youtube.com/watch?v=PaCmpygFfXo",
+    "https://www.youtube.com/watch?v=ajzTaISG3rY",
+    "https://www.youtube.com/@AndrejKarpathy/videos",
+    "https://www.youtube.com/watch?v=q8SA3rM6ckI",
+    "https://www.youtube.com/watch?v=9E_Lxadx7dk",
+    "https://www.youtube.com/watch?v=02nRHJ-DyY8",
+    "https://www.youtube.com/watch?v=-Pq50-SaXSQ",
+    "https://www.youtube.com/watch?v=d14TUNcbn1k",
+    "https://www.youtube.com/watch?v=fGDT63dZcvE"
+   ]
+  },
+  {
+   "id": "q-049",
+   "consulta": "StatQuest Decision and Classification Trees, Clearly Explained",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=J4Wdy0Wc_xQ",
+    "https://www.youtube.com/watch?v=_L39rN6gz7Y&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=ZVR2Way4nwQ&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=wpNl-JwwplA",
+    "https://www.youtube.com/watch?v=6fMWLNch5_c",
+    "https://www.youtube.com/watch?v=8b1JEDvenQU",
+    "https://www.youtube.com/watch?v=UhY5vPfQIrA&pp=ygUOI3RyZWVtbHVvbmR1bmc%3D",
+    "https://www.youtube.com/watch?v=J4Wdy0Wc_xQ&pp=0gcJCdgAo7VqN5tD"
+   ]
+  },
+  {
+   "id": "q-050",
+   "consulta": "StatQuest ROC and AUC, Clearly Explained",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=4jRBRDbJemM&vl=en",
+    "https://m.youtube.com/watch?v=qcvAqAH60Yw&pp=ygUGI2F1cm9j",
+    "https://www.youtube.com/watch?v=OAl6eAyP-yo",
+    "https://www.youtube.com/watch?v=QBVzZBsif20",
+    "https://www.youtube.com/watch?v=xU0ExUj0PZU",
+    "https://www.youtube.com/watch?v=5pRQZorYhzo",
+    "https://www.youtube.com/watch?v=kTRIXZcVTw4",
+    "https://www.youtube.com/watch?v=ppkOpF3DOAs",
+    "https://www.youtube.com/watch?v=liiVoYDbs1A",
+    "https://www.youtube.com/watch?v=A_ZKMsZ3f3o"
+   ]
+  },
+  {
+   "id": "q-051",
+   "consulta": "StatQuest Neural Networks Pt. 1: Inside the Black Box",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=uSHz9M9p514",
+    "https://www.youtube.com/watch?v=6OiFfdxhwn8",
+    "https://www.youtube.com/watch?v=sAV9FgVjz3A",
+    "https://www.youtube.com/watch?v=fluw0TToJQ4",
+    "https://www.youtube.com/shorts/e7wyNCNKZfI",
+    "https://www.youtube.com/watch?v=gOn8Po_NPe4",
+    "https://www.youtube.com/watch?v=Xl-yulnYZmI",
+    "https://www.youtube.com/post/UgkxwTSW1a9R-e6k1SmjdcwTEQ2jnvyjgWck",
+    "https://m.youtube.com/watch?pp=ygUGI3Z5cm5u&v=AsNTP8Kwu80",
+    "https://www.youtube.com/watch?v=_G1NBI3AW5Q&vl=en-US"
+   ]
+  },
+  {
+   "id": "q-052",
+   "consulta": "3Blue1Brown Attention in transformers, step-by-step Deep Learning Chapter 6",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=eMlx5fFNoYc&vl=en",
+    "https://www.youtube.com/clip/Ugkxq1BcLm1vOgPnVUXtsqHol9YNEeVcqmkt",
+    "https://www.youtube.com/clip/UgkxukYW0NEF2kH-d2SzK9_cCfbDpSQrackJ",
+    "https://www.youtube.com/@3blue1brown/videos",
+    "https://youtube.com/embed/eMlx5fFNoYc",
+    "https://www.youtube.com/playlist?list=PLcCe-ymWq77ow42k4-ZrLzlM3F7Ha7smT",
+    "https://www.youtube.com/watch?v=4w1xlFRfayM",
+    "https://www.youtube.com/watch?v=KJtZARuO3JY",
+    "https://www.youtube.com/c/3blue1brown",
+    "https://www.youtube.com/watch?v=bN6YylvZCzM"
+   ]
+  },
+  {
+   "id": "q-053",
+   "consulta": "kaggle.com/learn/pandas Learn Pandas Tutorials",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.kaggle.com/learn/pandas",
+    "https://www.kaggle.com/learn",
+    "https://www.kaggle.com/code/rajmehra03/a-complete-pandas-tutorial",
+    "https://www.kaggle.com/code/residentmario/creating-reading-and-writing",
+    "https://www.kaggle.com/code/prashant111/comprehensive-data-analysis-with-pandas",
+    "https://www.kaggle.com/code/iamramzanai/pandas-tutorial-beginner-to-advanced/notebook",
+    "https://www.kaggle.com/learn/pandas/discussion/576129",
+    "https://www.kaggle.com/code/justinianus/learn-pandas",
+    "https://www.kaggle.com/discussions/getting-started/524499",
+    "https://www.kaggle.com/discussions/general/562945"
+   ]
+  },
+  {
+   "id": "q-054",
+   "consulta": "Kaggle Intermediate Machine Learning missing values categorical variables pipelines lesson tutorial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.kaggle.com/learn/intermediate-machine-learning",
+    "https://www.kaggle.com/code/alexisbcook/missing-values",
+    "https://www.kaggle.com/getting-started/112221",
+    "https://www.kaggle.com/discussions/questions-and-answers/547524",
+    "https://www.kaggle.com/discussions/questions-and-answers/313496",
+    "https://www.kaggle.com/discussions/questions-and-answers/158863",
+    "https://www.kaggle.com/code/ahedjneed/capstone-kaggle-intermediate-ml-course-review",
+    "https://www.kaggle.com/questions-and-answers/71032",
+    "https://www.kaggle.com/discussions/getting-started/572848",
+    "https://www.kaggle.com/general/270792"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 50,
+  "usd": null,
+  "segundos": 788,
+  "fetches": 82
+ },
+ "notas": "Duracion 'extensa': ~122 h de contenido y practica a 10 h/semana. 'minutos' son estimados (minutos_estimado=true) salvo dos observados en resultados de busqueda (cadena de 3b1b 15:56 y Gradient Boost Part 1 10:35). 'vistas' solo donde un resultado de busqueda las mostro (valores aproximados citados por el buscador). Autor/titulo de los videos se confirmaron con oEmbed de YouTube (metadato, no fuente de URLs): se descarto el video 'But what is a GPT?' (yMQPQuz5WpA) porque oEmbed lo atribuyo a una resubida y no al canal oficial; por eso el paso 15 cita el capitulo 6 y remite al capitulo 5 dentro de la lista oficial del paso 12. Las paginas de capitulo de d2l.ai, y las de MLCC e ISLP (fetch q-033/q-034/q-035) vienen de la salida resumida del fetch, que resuelve enlaces relativos. El fetch de kaggle.com/learn no devolvio enlaces (q-036); las URLs de Kaggle salieron de busquedas. kaggle.com/learn/python/pandas es la URL literal de la busqueda. ISLP es gratuito en el sitio de los autores; la pagina no declara el precio de forma explicita. Espanol: solo hay un recurso (DotCSV); no se encontro un curso o libro abierto de ML en espanol con autoridad comparable, y el usuario prefiere ingles. StatQuest 'Neural Networks Pt.1' no aparecio en busqueda (q-051) y se omitio. fetches = 4 WebFetch + 36 consultas oEmbed de YouTube (titulo/autor, metadato) + 33 intentos de leer paginas de video con curl (bloqueadas por consentimiento, sin datos) + 9 curl de verificacion (titulos de Kaggle y vida de enlaces). Primera version usaba kaggle.com/learn/python/pandas, que resulto ser el curso de Python (titulo de la pagina); se reemplazo por kaggle.com/learn/pandas (q-053). Cursos largos de Kaggle citados solo por las lecciones del paso. Sesion sin pausas."
+}
