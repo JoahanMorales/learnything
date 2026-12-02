@@ -1,0 +1,2044 @@
+{
+ "tema_id": "T03",
+ "generador": "agente-r1 (claude-sonnet subagente, playbook v0)",
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Cultura DevOps y ciclo de entrega",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar el ciclo plan-codificar-construir-probar-desplegar-operar y qué problema resuelve cada práctica DevOps",
+    "Situar en ese ciclo las herramientas del curso (Git, Docker, CI/CD, Terraform, nube, Kubernetes, observabilidad)"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Linux para operaciones: servicios, logs y automatización",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Gestionar servicios con systemd (unit files, start/enable/status) y leer sus logs con journalctl",
+    "Automatizar tareas repetitivas con scripts Bash y tareas programadas",
+    "Administrar permisos y procesos de un servidor"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Redes para operaciones",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Explicar el modelo TCP/IP, puertos y rutas y calcular subredes CIDR",
+    "Entender la resolución DNS y sus registros",
+    "Diagnosticar conectividad con ip, ss, ping, traceroute, dig y curl"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Git y flujos de trabajo con ramas",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Versionar un proyecto con commits, ramas, merge y rebase y resolver conflictos",
+    "Colaborar con remotos y pull requests",
+    "Elegir un flujo de ramas que encaje con CI/CD"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Contenedores con Docker",
+   "prerrequisitos": [
+    "c2",
+    "c3"
+   ],
+   "objetivos": [
+    "Distinguir imagen, contenedor, volumen y red en Docker",
+    "Escribir un Dockerfile y ejecutar una aplicación multicontenedor con Docker Compose",
+    "Publicar una imagen en un registro"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Imágenes de contenedor eficientes y seguras",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Reducir el tamaño de una imagen con builds multi-stage y buen uso de capas y caché",
+    "Ejecutar contenedores como usuario no root y evitar secretos en la imagen"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Integración y despliegue continuos (CI/CD)",
+   "prerrequisitos": [
+    "c4",
+    "c5"
+   ],
+   "objetivos": [
+    "Escribir un workflow de GitHub Actions que pruebe, construya y publique una imagen",
+    "Separar integración continua de entrega/despliegue continuo y usar entornos y secretos"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Fundamentos de la nube y AWS: cuenta, regiones e IAM",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Explicar regiones, zonas de disponibilidad, modelo de responsabilidad compartida y facturación",
+    "Crear usuarios, grupos, roles y políticas IAM con mínimo privilegio y MFA",
+    "Configurar AWS CLI y alertas de presupuesto"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "AWS: red y cómputo (VPC, EC2, grupos de seguridad, balanceo)",
+   "prerrequisitos": [
+    "c8",
+    "c3"
+   ],
+   "objetivos": [
+    "Diseñar una VPC con subredes públicas y privadas, tablas de rutas e internet gateway",
+    "Lanzar instancias EC2 protegidas con grupos de seguridad y ponerlas detrás de un balanceador"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "AWS: almacenamiento, bases de datos y monitoreo base (S3, RDS, CloudWatch)",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Crear y asegurar buckets de S3",
+    "Entender instancias RDS, Multi-AZ y copias de seguridad",
+    "Leer métricas y crear alarmas en CloudWatch"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Infraestructura como código con Terraform: fundamentos",
+   "prerrequisitos": [
+    "c8",
+    "c9",
+    "c4"
+   ],
+   "objetivos": [
+    "Escribir configuración HCL con providers, resources, variables y outputs",
+    "Seguir el ciclo init-plan-apply-destroy y leer un plan",
+    "Explicar qué es el state y por qué importa"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Terraform en AWS: estado remoto y reutilización",
+   "prerrequisitos": [
+    "c11",
+    "c10"
+   ],
+   "objetivos": [
+    "Configurar un backend remoto en S3 con bloqueo de estado",
+    "Organizar la configuración con módulos y data sources",
+    "Reproducir una VPC con EC2 de forma idempotente y destruirla"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Kubernetes: arquitectura y objetos básicos",
+   "prerrequisitos": [
+    "c5",
+    "c9"
+   ],
+   "objetivos": [
+    "Describir el plano de control, nodos y el modelo declarativo de objetos",
+    "Desplegar un Pod y un Deployment en un clúster local con kubectl"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Kubernetes: operar aplicaciones (Deployments, Services, Ingress)",
+   "prerrequisitos": [
+    "c13"
+   ],
+   "objetivos": [
+    "Escalar, actualizar con rolling update y revertir un Deployment",
+    "Exponer una aplicación con Services y enrutarla con Ingress"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Observabilidad: métricas, dashboards y alertas",
+   "prerrequisitos": [
+    "c13",
+    "c10"
+   ],
+   "objetivos": [
+    "Diferenciar métricas, logs y trazas y definir qué monitorear",
+    "Instalar Prometheus y Grafana, consultar con PromQL y crear un dashboard y una alerta"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Seguridad básica en DevOps (DevSecOps)",
+   "prerrequisitos": [
+    "c6",
+    "c7",
+    "c8",
+    "c14"
+   ],
+   "objetivos": [
+    "Aplicar mínimo privilegio y MFA en cuentas y credenciales de CI",
+    "Escanear imágenes de contenedor y endurecer Kubernetes (RBAC, secretos, pod security)",
+    "Evitar credenciales de larga duración en pipelines con OIDC"
+   ]
+  },
+  {
+   "id": "c17",
+   "titulo": "Proyecto integrador de extremo a extremo",
+   "prerrequisitos": [
+    "c7",
+    "c12",
+    "c14",
+    "c15",
+    "c16"
+   ],
+   "objetivos": [
+    "Entregar una aplicación con infraestructura como código, pipeline CI/CD, contenedores, Kubernetes, monitoreo y controles de seguridad"
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1",
+    "c2"
+   ],
+   "objetivo": "Situar DevOps en el ciclo de entrega y manejar un servidor Linux como operador: automatizar con Bash y gestionar servicios y logs con systemd.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=GsufnYxrNi4",
+     "tipo": "video",
+     "titulo": "DevOps desde Cero: La Guía Definitiva para Entenderlo Todo",
+     "autor": "La Tecnología Avanza",
+     "idioma": "es",
+     "minutos": 23,
+     "costo_usd": 0,
+     "por_que": "Mapa mental de DevOps antes de tocar herramientas: da el vocabulario (ciclo de entrega, CI/CD, IaC, monitoreo) con el que se ordenan todos los pasos siguientes.",
+     "senales": {
+      "vistas": 3909,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-11-25"
+     },
+     "obtenido_con": "q-001"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ZidJzAf4VSw",
+     "tipo": "video",
+     "titulo": "Tutorial de inmersión al Terminal Linux y Bash Scripting",
+     "autor": "NullSafe Architect",
+     "idioma": "es",
+     "minutos": 53,
+     "costo_usd": 0,
+     "por_que": "Como ya sabes Linux básico, ve directo a permisos y procesos (min 22:50 y 28:45) y a Bash scripting (min 34:40); aporta la automatización con scripts que el resto del curso da por sabida.",
+     "senales": {
+      "vistas": 58746,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-08-09"
+     },
+     "obtenido_con": "q-022"
+    },
+    {
+     "url": "https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units-es",
+     "tipo": "articulo",
+     "titulo": "Cómo usar Systemctl para gestionar servicios y unidades de Systemd",
+     "autor": "DigitalOcean",
+     "idioma": "es",
+     "minutos": 25,
+     "costo_usd": 0,
+     "por_que": "Pasa de ejecutar scripts a mantenerlos como servicios: start/stop/enable/status y unidades, que es como correrán después Docker, kubelet y Prometheus en un servidor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-030",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs-es",
+     "tipo": "articulo",
+     "titulo": "Cómo usar Journalctl para ver y manipular los registros de Systemd",
+     "autor": "DigitalOcean",
+     "idioma": "es",
+     "minutos": 25,
+     "costo_usd": 0,
+     "por_que": "Complementa systemctl con el diagnóstico: filtrar logs por unidad, arranque, prioridad y tiempo; es la primera herramienta cuando un servicio falla.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-030",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Escribe un script Bash que haga respaldo comprimido de un directorio con fecha en el nombre y rote los 5 más recientes. Conviértelo en un servicio systemd (unit file) con un timer diario, actívalo con enable --now y demuestra con journalctl -u que corrió. Dibuja en una página el ciclo de entrega de una app web y marca dónde entrará cada herramienta del curso."
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Explicar cómo viaja una petición (TCP/IP, subred, DNS, puerto) y diagnosticar fallos de conectividad desde la terminal.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=iNh-62Mf0O4",
+     "tipo": "video",
+     "titulo": "Modelo de capas OSI y TCP/IP. Curso de redes desde 0 | Cap 12",
+     "autor": "NASeros",
+     "idioma": "es",
+     "minutos": 24,
+     "costo_usd": 0,
+     "por_que": "Base conceptual de capas y protocolos con la que se entiende cualquier diagnóstico posterior.",
+     "senales": {
+      "vistas": 203635,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-01-10"
+     },
+     "obtenido_con": "q-023"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=MkzFZqxHj7g",
+     "tipo": "video",
+     "titulo": "SUBNETTING CIDR | SUBNETEO | CÓMO CREAR SUBREDES MEDIANTE CIDR | DIRECCIONAMIENTO IP CLASE C",
+     "autor": "Informatica con Abaga Motu",
+     "idioma": "es",
+     "minutos": 16,
+     "costo_usd": 0,
+     "por_que": "Agrega el cálculo de máscaras y prefijos CIDR (/24, /26), que se usa tal cual al diseñar una VPC de AWS en el paso 9; el video anterior solo explica las capas.",
+     "senales": {
+      "vistas": 13156,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-06-01"
+     },
+     "obtenido_con": "q-045"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Allly1Ydglk",
+     "tipo": "video",
+     "titulo": "¿Cómo funciona DNS? Resolvers y servidores DNS",
+     "autor": "Manolo Tech",
+     "idioma": "es",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega la resolución de nombres (raíz, TLD, autoritativo, resolver), que no aparece en el modelo de capas y es causa frecuente de incidentes.",
+     "senales": {
+      "vistas": 9370,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-12-10"
+     },
+     "obtenido_con": "q-046"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=4_hTmUbpee4",
+     "tipo": "video",
+     "titulo": "Cómo ver la red en Linux: comandos que usan los administradores",
+     "autor": "LinuxManía",
+     "idioma": "es",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Lleva lo teórico a la terminal: ip, rutas y comprobación de conectividad en Fedora y Ubuntu; es la caja de herramientas de diagnóstico del resto del curso.",
+     "senales": {
+      "vistas": 373,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-03-09"
+     },
+     "obtenido_con": "q-047"
+    }
+   ],
+   "practica": "Divide la red 192.168.10.0/24 en 4 subredes iguales y anota rango, broadcast y máscara de cada una. Luego, desde tu Linux, traza una petición a un sitio real: ip route para la ruta por defecto, dig para el DNS, ping y traceroute para el camino, ss -tlnp para tus puertos abiertos y curl -v para ver el handshake HTTP. Escribe un diagnóstico de 10 líneas del recorrido."
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Versionar y colaborar con Git (ramas, merge, remotos, pull requests) y escoger un flujo de ramas adecuado para CI/CD.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=3GymExBkKjE",
+     "tipo": "video",
+     "titulo": "Curso COMPLETO de GIT y GITHUB desde CERO para PRINCIPIANTES",
+     "autor": "MoureDev by Brais Moure",
+     "idioma": "es",
+     "minutos": 305,
+     "costo_usd": 0,
+     "por_que": "Curso completo en español con comandos, ramas, conflictos, flujos colaborativos y pull requests; es la base que usarán los pipelines. Puedes acelerar lo que ya conozcas.",
+     "senales": {
+      "vistas": 1390314,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-02-16"
+     },
+     "obtenido_con": "q-021"
+    },
+    {
+     "url": "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Flujos-de-Trabajo-Ramificados",
+     "tipo": "articulo",
+     "titulo": "Git - Flujos de Trabajo Ramificados",
+     "autor": "Scott Chacon y Ben Straub (Pro Git)",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Lo que el curso no decide por ti: ramas de larga duración vs. ramas temáticas, que determinan cuándo corre CI y cuándo se despliega.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-029",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Ramas-Remotas",
+     "tipo": "articulo",
+     "titulo": "Git - Ramas Remotas",
+     "autor": "Scott Chacon y Ben Straub (Pro Git)",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Referencia oficial del modelo de ramas de seguimiento, push y fetch; aclara el funcionamiento exacto de los remotos sobre los que operará CI.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-029",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Crea un repositorio con una app pequeña (puede ser un servicio HTTP de 20 líneas) con ramas main y feature. Provoca a propósito un conflicto de merge y resuélvelo; abre un pull request contigo mismo en GitHub y proteja main exigiendo PR. Define por escrito tu flujo de ramas (qué rama dispara qué en CI) para reutilizarlo en el paso 6."
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Contenerizar una aplicación: construir imágenes con Dockerfile, ejecutar contenedores con volúmenes y redes y orquestar varios con Compose.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=wZnddhLrmiM",
+     "tipo": "video",
+     "titulo": "Curso de Docker desde cero hasta despliegue a producción",
+     "autor": "midudev",
+     "idioma": "es",
+     "minutos": 111,
+     "costo_usd": 0,
+     "por_que": "Curso reciente (2026) que va desde qué es un contenedor hasta imágenes, Docker Compose, Docker Hub y despliegue; da la base práctica para todo lo que sigue.",
+     "senales": {
+      "vistas": 182518,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-07-02"
+     },
+     "obtenido_con": "q-004"
+    },
+    {
+     "url": "https://docs.docker.com/build/concepts/dockerfile/",
+     "tipo": "articulo",
+     "titulo": "Dockerfile overview",
+     "autor": "Docker Inc.",
+     "idioma": "en",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Referencia oficial de instrucciones (FROM, RUN, COPY, CMD) y del contexto de build; consolida lo que el video muestra a ejemplos y sirve de consulta.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-019",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Contenerice la app del paso 3: escribe un Dockerfile, construye la imagen, córrela mapeando puerto y volumen. Crea un compose.yaml con la app más una base de datos (Postgres o Redis) y comprueba que se hablan por nombre de servicio. Sube la imagen a Docker Hub o a GHCR con un tag de versión."
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Producir imágenes pequeñas y menos vulnerables con multi-stage, usuario no root y buen uso de capas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=cLJlZDjFgds",
+     "tipo": "video",
+     "titulo": "Optimiza tus imágenes Docker con Multi- Stage Builds",
+     "autor": "Icono Training Consulting",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Demostración breve en español de multi-stage; el paso anterior construyó una imagen funcional, aquí se hace pequeña.",
+     "senales": {
+      "vistas": 124,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-04-07"
+     },
+     "obtenido_con": "q-043"
+    },
+    {
+     "url": "https://docs.docker.com/build/building/best-practices/",
+     "tipo": "articulo",
+     "titulo": "Building best practices",
+     "autor": "Docker Inc.",
+     "idioma": "en",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Guía oficial que agrega lo que el video no cubre: orden de capas y caché, .dockerignore, USER no root con UID fijo, imágenes base mínimas y manejo de secretos de build.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-026",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Toma la imagen del paso 4, mide su tamaño (docker images), reescribe el Dockerfile en multi-stage con base slim/distroless y USER no root, añade .dockerignore y compara tamaño y tiempo de rebuild tras cambiar una línea de código. Documenta la reducción en porcentaje."
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Automatizar pruebas, construcción y publicación de la imagen con un pipeline de GitHub Actions.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=sIhm4YOMK6Q",
+     "tipo": "video",
+     "titulo": "GitHub Actions TUTORIAL Desde Cero - Integración continua (CI/CD) gratis y fácil",
+     "autor": "midudev",
+     "idioma": "es",
+     "minutos": 117,
+     "costo_usd": 0,
+     "por_que": "Tutorial práctico en español de workflows, jobs, steps y secretos; convierte en automático lo hecho a mano en los pasos 3 a 5.",
+     "senales": {
+      "vistas": 132714,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-04-25"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://docs.github.com/es/enterprise-server@3.20/actions/get-started",
+     "tipo": "articulo",
+     "titulo": "Introducción al uso de acciones de GitHub (documentación oficial)",
+     "autor": "GitHub Docs",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Documentación oficial en español del modelo de Actions; fija la terminología que el video usa de manera informal.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://docs.github.com/en/actions/get-started/continuous-deployment",
+     "tipo": "articulo",
+     "titulo": "Continuous deployment with GitHub Actions",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega la mitad que el tutorial deja ligera: CD con entornos, aprobaciones y despliegues, que usaremos para llegar a AWS y Kubernetes.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "En tu repo: workflow que en cada pull request ejecuta pruebas y linter, y en cada merge a main construye la imagen y la publica en GHCR con el SHA como tag. Agrega un entorno 'staging' con aprobación manual (aún sin desplegar). Rompe una prueba a propósito y verifica que el PR queda bloqueado."
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Moverte en AWS: cuenta, regiones, facturación e IAM con mínimo privilegio, y operar desde la CLI.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Rr-0tZ9lPj8",
+     "tipo": "video",
+     "titulo": "Curso AWS desde CERO en ESPAÑOL - Amazon Web Services",
+     "autor": "Jean Reyes | DevOps | AWS",
+     "idioma": "es",
+     "minutos": 140,
+     "costo_usd": 0,
+     "por_que": "Introducción en español a AWS paso a paso: crear la cuenta, configuración básica y primeros servicios; sin repetir conceptos de redes ya vistos.",
+     "senales": {
+      "vistas": 6127,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-08-22"
+     },
+     "obtenido_con": "q-017"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=NH__nP8WjrY",
+     "tipo": "video",
+     "titulo": "Aprende AWS IAM Desde Cero | Curso Completo en ESPAÑOL!",
+     "autor": "Joan Amengual",
+     "idioma": "es",
+     "minutos": 82,
+     "costo_usd": 0,
+     "por_que": "IAM es la pieza que el curso general solo roza: usuarios, grupos, políticas, roles, MFA, access keys y CLI, necesarios antes de dar permisos a Terraform o a un pipeline.",
+     "senales": {
+      "vistas": 2224,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-05-13"
+     },
+     "obtenido_con": "q-017"
+    },
+    {
+     "url": "https://aws.amazon.com/es/blogs/aws-spanish/cloud-practitioner-essentials-completamente-en-espanol/",
+     "tipo": "articulo",
+     "titulo": "Cloud Practitioner Essentials completamente en español",
+     "autor": "Blog de Amazon Web Services en español",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Señala el curso oficial gratuito Cloud Practitioner Essentials (AWS Skill Builder) como vía opcional para reforzar y prepararse para la certificación; no se cuenta su duración.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-008",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Crea una cuenta con MFA en el usuario raíz, configura un presupuesto de 5 USD con alerta por correo, crea un usuario administrador IAM (no uses root), un grupo 'devops' con política de solo lectura y un rol asumible. Configura AWS CLI con aws configure/SSO y verifica con aws sts get-caller-identity. Revisa la capa gratuita y anota qué servicios te cobrarían."
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Diseñar una red en AWS (VPC con subredes públicas y privadas) y lanzar cómputo protegido con grupos de seguridad y balanceador.",
+   "recursos": [
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html",
+     "tipo": "articulo",
+     "titulo": "Subnet route tables - Amazon VPC",
+     "autor": "AWS Documentation",
+     "idioma": "en",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Aplica el CIDR y el ruteo del paso 2: qué hace pública o privada a una subred (ruta 0.0.0.0/0 hacia el internet gateway, NAT).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-018",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://docs.aws.amazon.com/es_es/AWSEC2/latest/UserGuide/working-with-security-groups.html",
+     "tipo": "articulo",
+     "titulo": "Trabajar con grupos de seguridad - Amazon EC2",
+     "autor": "AWS Documentation",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Explica el firewall con estado de las instancias EC2 (reglas de entrada y salida) y por qué evitar SSH abierto a 0.0.0.0/0.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-034",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+     "tipo": "articulo",
+     "titulo": "What is Elastic Load Balancing?",
+     "autor": "AWS Documentation",
+     "idioma": "en",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega el reparto de tráfico y health checks entre instancias, el último bloque de una arquitectura web básica de dos zonas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-031",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "En la consola construye: una VPC 10.0.0.0/16 con 2 subredes públicas y 2 privadas en dos zonas, internet gateway y NAT. Lanza dos EC2 (t3.micro) con nginx en las privadas, un Application Load Balancer en las públicas y un grupo de seguridad que solo deja entrar HTTP al balanceador. Comprueba el acceso por el DNS del ALB y que SSH no está expuesto. Haz un diagrama y apaga todo al terminar."
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Usar los servicios de datos y monitoreo base de AWS: S3, RDS y CloudWatch.",
+   "recursos": [
+    {
+     "url": "https://docs.aws.amazon.com/es_es/AmazonS3/latest/user-guide/create-configure-bucket.html",
+     "tipo": "articulo",
+     "titulo": "Creación, configuración y trabajo con buckets de Amazon S3",
+     "autor": "AWS Documentation",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Cubre buckets y objetos privados por defecto, versionado y políticas, que el paso 11 volverá a usar como backend de Terraform.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-033",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
+     "tipo": "articulo",
+     "titulo": "Introduction to backups - Amazon RDS",
+     "autor": "AWS Documentation",
+     "idioma": "en",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega la base de datos administrada: copias automáticas, ventanas de backup y relación con Multi-AZ, algo que no existe en los pasos anteriores.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-040",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html",
+     "tipo": "articulo",
+     "titulo": "Metrics concepts - Amazon CloudWatch",
+     "autor": "AWS Documentation",
+     "idioma": "en",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Introduce métricas, namespaces y dimensiones de CloudWatch, el monitoreo nativo que luego se contrastará con Prometheus.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-038",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Crea un bucket S3 privado con versionado y cifrado, sube un archivo y genera una URL prefirmada. Lanza una RDS PostgreSQL t3.micro en subred privada, conéctate desde una EC2 y toma un snapshot. Crea una alarma de CloudWatch por CPU > 70 % de la EC2 que mande un correo por SNS y dispárala con una carga (stress). Elimina RDS y snapshots al terminar."
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Describir infraestructura AWS en HCL y gestionarla con el ciclo init-plan-apply-destroy entendiendo el state.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=4ho0Hb0h39g",
+     "tipo": "video",
+     "titulo": "Terraform - Primeros pasos",
+     "autor": "DaveOps",
+     "idioma": "es",
+     "minutos": 123,
+     "costo_usd": 0,
+     "por_que": "Introducción en español a IaC y a Terraform (providers, resources, variables, state) para pasar de la consola manual del paso 8 a código.",
+     "senales": {
+      "vistas": 10601,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-09-01"
+     },
+     "obtenido_con": "q-006"
+    },
+    {
+     "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started",
+     "tipo": "curso",
+     "titulo": "Get Started - AWS (HashiCorp Developer)",
+     "autor": "HashiCorp",
+     "idioma": "en",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Pista oficial de 6 tutoriales (instalar, crear una EC2, cambiar y destruir, HCP Terraform); valida con la fuente oficial lo aprendido y está al día con las versiones actuales.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-007",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Reproduce con Terraform un subconjunto de lo que creaste a mano: un bucket S3 y una EC2 con grupo de seguridad. Usa variables y outputs, ejecuta plan, lee cada línea del plan, cambia el tipo de instancia y observa el diff, y destruye todo. Abre el archivo terraform.tfstate y explica en un párrafo qué guarda y por qué no debe subirse a Git."
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Trabajar en equipo con Terraform: estado remoto con bloqueo, módulos y una VPC reproducible.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=3YPsO9wu21k",
+     "tipo": "video",
+     "titulo": "Estado remoto de Terraform en AWS S3 y DynamoDB",
+     "autor": "The Automation Rules",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Explica en español por qué el estado local no sirve en equipo y cómo se arma el backend con S3 y DynamoDB; sigue directamente del state visto en el paso 10.",
+     "senales": {
+      "vistas": 991,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-07-13"
+     },
+     "obtenido_con": "q-042"
+    },
+    {
+     "url": "https://developer.hashicorp.com/terraform/language/backend/s3",
+     "tipo": "articulo",
+     "titulo": "Backend Type: s3",
+     "autor": "HashiCorp",
+     "idioma": "en",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Referencia vigente del backend S3: la fecha del video es de 2022 y hoy S3 ofrece bloqueo de estado nativo, así que conviene contrastar con la doc oficial.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-027",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=h5ymxSb8L2A",
+     "tipo": "video",
+     "titulo": "TERRAFORM con AWS: La GUÍA DEFINITIVA para Infraestructura como Código",
+     "autor": "DavinchiCoder",
+     "idioma": "es",
+     "minutos": 27,
+     "costo_usd": 0,
+     "por_que": "Aplica todo sobre AWS con un ejemplo de extremo a extremo (red y cómputo), cerrando el bloque de IaC con un caso completo.",
+     "senales": {
+      "vistas": 2430,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-06-03"
+     },
+     "obtenido_con": "q-006"
+    }
+   ],
+   "practica": "Escribe en Terraform la arquitectura del paso 8 (VPC con 2 subredes públicas y 2 privadas, ALB, 2 EC2) dividida en módulos network y compute, con backend remoto en S3. Aplícala, cambia una variable y vuelve a aplicar comprobando que sólo cambia lo necesario; luego terraform destroy. Guarda el código en tu repo y añade terraform fmt/validate al CI del paso 6."
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Entender la arquitectura de Kubernetes y desplegar tus primeros Pods y Deployments en un clúster local.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/playlist?list=PLQhxXeq1oc2k9MFcKxqXy5GV4yy7wqSma",
+     "tipo": "video",
+     "titulo": "Curso Kubernetes - De cero a experto, preparación CKA, CKS y CKAD, gratis y en español",
+     "autor": "Pabpereza",
+     "idioma": "es",
+     "minutos": 360,
+     "costo_usd": 0,
+     "por_que": "Lista de 17 videos en español, gratuita, que por su título lleva de cero a nivel de certificación; se toman los primeros videos de arquitectura, instalación local y objetos básicos. La duración total es una estimación porque la lista no mostró tiempos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://kubernetes.io/es/docs/concepts/overview/working-with-objects/kubernetes-objects/",
+     "tipo": "articulo",
+     "titulo": "Entender los Objetos de Kubernetes",
+     "autor": "Kubernetes (documentación oficial en español)",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Fuente oficial del modelo declarativo (spec y status), que el curso de video usa implícitamente.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/index.html",
+     "tipo": "curso",
+     "titulo": "Learn Kubernetes Basics",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Tutorial oficial guiado (crear clúster, desplegar, explorar, exponer, escalar, actualizar) que sirve como laboratorio práctico paralelo al video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Levanta un clúster local con kind o minikube. Despliega con kubectl un Pod y luego un Deployment con la imagen de tu pipeline; usa kubectl get, describe, logs y exec para inspeccionar. Borra un Pod y observa que el Deployment lo recrea. Escribe los manifiestos YAML en tu repo."
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Operar una aplicación en Kubernetes: actualizaciones sin caída, escalado, Services y Ingress.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+     "tipo": "articulo",
+     "titulo": "Deployments",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Profundiza lo que el paso 12 solo muestra: rolling updates, rollback, estrategia y escalado de un Deployment.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+     "tipo": "articulo",
+     "titulo": "Service",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 25,
+     "costo_usd": 0,
+     "por_que": "Explica cómo los Pods, que cambian de IP, se exponen de forma estable (ClusterIP, NodePort, LoadBalancer); es la red de la app dentro del clúster.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+     "tipo": "articulo",
+     "titulo": "Ingress",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega el enrutamiento HTTP/HTTPS hacia varios Services, que no cubre el Service por sí solo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Sobre tu clúster local: haz un Deployment de 3 réplicas de tu app, un Service y un Ingress (instala un ingress controller). Actualiza la imagen a una versión nueva con rolling update, introduce una imagen rota y revierte con kubectl rollout undo. Escala a 5 réplicas y comprueba el reparto de tráfico."
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Monitorear una aplicación: recoger métricas con Prometheus, graficar en Grafana y alertar.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=jtP6SEWiyhA",
+     "tipo": "video",
+     "titulo": "03 - Monitoreo con Prometheus y Grafana",
+     "autor": "Bloc De Notas",
+     "idioma": "es",
+     "minutos": 34,
+     "costo_usd": 0,
+     "por_que": "Introducción en español al stack Prometheus + Grafana: recolección por scraping, dashboards y alertas, a diferencia de CloudWatch del paso 9.",
+     "senales": {
+      "vistas": 1626,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-01-22"
+     },
+     "obtenido_con": "q-014"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=2-x2DiLMzXw",
+     "tipo": "video",
+     "titulo": "Monitoreo y observabilidad en KUBERNETES",
+     "autor": "Ariel DevOps",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Lleva el stack al clúster del paso 13 (monitoreo de pods y nodos), que el video anterior no cubre.",
+     "senales": {
+      "vistas": 3080,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-07-24"
+     },
+     "obtenido_con": "q-014"
+    },
+    {
+     "url": "https://prometheus.io/docs/prometheus/latest/getting_started/",
+     "tipo": "articulo",
+     "titulo": "Getting started (Prometheus)",
+     "autor": "Prometheus Authors",
+     "idioma": "en",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Documentación oficial vigente para practicar con PromQL, reglas y gráficos, contrastando con las capturas de los videos (que son de 2022 y 2024).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-015",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Instala Prometheus y Grafana (docker compose o Helm en tu clúster). Expón métricas /metrics en tu app (cliente Prometheus de tu lenguaje), crea un dashboard con tasa de peticiones, latencia p95 y errores, y una alerta cuando los errores superen 5 % durante 5 minutos. Provoca el fallo y confirma que la alerta se dispara."
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Aplicar controles de seguridad básicos a la cuenta, las imágenes, el clúster y el pipeline.",
+   "recursos": [
+    {
+     "url": "https://docs.aws.amazon.com/es_es/IAM/latest/UserGuide/best-practices.html",
+     "tipo": "articulo",
+     "titulo": "Prácticas recomendadas de seguridad en IAM",
+     "autor": "AWS Documentation",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Formaliza como checklist oficial lo visto en IAM (paso 7): evitar credenciales de larga duración, MFA, roles temporales, mínimo privilegio, y se aplica ahora a Terraform y CI.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-016",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://trivy.dev/docs/latest/guide/target/container_image/",
+     "tipo": "articulo",
+     "titulo": "Trivy - Container Image",
+     "autor": "Aqua Security",
+     "idioma": "en",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Herramienta concreta para escanear la imagen del paso 5 (vulnerabilidades y secretos) e integrarla como puerta en CI.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-036",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://kubernetes.io/docs/concepts/security/security-checklist/",
+     "tipo": "articulo",
+     "titulo": "Security Checklist (Kubernetes)",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Checklist oficial de RBAC, secretos, pod security y red del clúster del paso 13.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-025",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services",
+     "tipo": "articulo",
+     "titulo": "Configuring OpenID Connect in Amazon Web Services",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Elimina las claves de AWS guardadas como secretos del pipeline: GitHub se autentica con un rol de IAM de corta duración por OIDC.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-032",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Pasa una lista de verificación a tu proyecto: escanea la imagen con Trivy en el workflow y haz que falle con severidad HIGH/CRITICAL; reemplaza cualquier clave de AWS del pipeline por un rol IAM asumido vía OIDC con política mínima; en Kubernetes aplica un namespace con Pod Security 'restricted', un ServiceAccount con RBAC mínimo y un Secret montado como variable. Documenta cada control con evidencia."
+  },
+  {
+   "n": 16,
+   "conceptos": [
+    "c17"
+   ],
+   "objetivo": "Integrar todo el recorrido en un proyecto de extremo a extremo que se despliega, se observa y se puede destruir.",
+   "recursos": [
+    {
+     "url": "https://www.freecodecamp.org/news/how-to-build-a-production-ready-devops-pipeline-with-free-tools/",
+     "tipo": "articulo",
+     "titulo": "How to Build a Production-Ready DevOps Pipeline with Free Tools",
+     "autor": "freeCodeCamp",
+     "idioma": "en",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Guía completa que une Terraform, GitHub Actions y Kubernetes local; sirve de contraste para tu propia arquitectura, no de guía paso a paso.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-037",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Proyecto final: una aplicación web con base de datos, entregada así: repo con flujo de ramas, Dockerfile multi-stage, pipeline que prueba, escanea y publica la imagen, infraestructura de AWS (VPC, cómputo, almacenamiento) en Terraform con estado remoto, despliegue en Kubernetes (EKS, o clúster local si el costo lo impide), dashboards y alertas con Prometheus/Grafana y los controles de seguridad del paso 15. Entrega un README con diagrama, costos y un plan de destrucción, y haz una demostración de un cambio de código que llega a producción."
+  }
+ ],
+ "horas_totales": 122.7,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "curso DevOps completo en español desde cero freeCodeCamp [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLDbrnXa6SAzVkFJ-foUGcBpGL2ZkmkVll",
+    "https://www.youtube.com/playlist?list=PLbeeB5sVK4f5-vdytLYzIBa0X78GlEb9o",
+    "https://www.youtube.com/watch?v=ihPb7hIUcro",
+    "https://www.youtube.com/c/freeCodeCampEspa%C3%B1ol/videos",
+    "https://www.youtube.com/watch?v=AQN8n3oNgWQ",
+    "https://www.youtube.com/watch?v=GsufnYxrNi4",
+    "https://www.youtube.com/watch?v=fnuWc92A75o",
+    "https://www.youtube.com/c/freecodecampespanol",
+    "https://www.youtube.com/c/CulturaDevOps/playlists",
+    "https://www.youtube.com/playlist?list=PL3EazRnW1p-hRLor4yz4JDTSjwX6mLOpz"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "administración de redes Linux para operaciones TCP/IP DNS curso en español [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=_hAbuFi8TCc",
+    "https://www.youtube.com/watch?v=psjpXH4Sxes",
+    "https://www.youtube.com/watch?v=aGHr_gb4YQI",
+    "https://www.youtube.com/watch?v=gKu_chem97U",
+    "https://www.youtube.com/watch?v=hLQUowUoghw",
+    "https://www.youtube.com/watch?v=Gvm_l7usgSI",
+    "https://m.youtube.com/watch?pp=0gcJCccJAYcqIYzv&v=SRuLUDYNZ5U",
+    "https://www.youtube.com/watch?v=wh97ld_C6o4",
+    "https://www.youtube.com/playlist?list=PLts8p0-b9wstKF3CjviKulz34CU21XUhp",
+    "https://www.youtube.com/watch?v=GghRpHGi1oI"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "Pro Git libro en español git-scm [allowed_domains: git-scm.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://git-scm.com/book/es/v2",
+    "https://git-scm.com/book/tl/v2",
+    "https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Instalaci%C3%B3n-de-Git",
+    "https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Fundamentos-de-Git",
+    "https://git-scm.com/?hl=es",
+    "https://git-scm.com/book/es/v2/Git-y-Otros-Sistemas-Git-como-Cliente",
+    "https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-La-L%C3%ADnea-de-Comandos",
+    "https://git-scm.com/book/es/v2/Git-y-Otros-Sistemas-Resumen",
+    "https://git-scm.com/learn",
+    "https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Acerca-del-Control-de-Versiones"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "curso Docker en español contenedores desde cero [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLTDhSVtYdnF4qNqjJ_y1tVU-lKHTgkKW8",
+    "https://www.youtube.com/watch?v=aYwcDTJdczQ",
+    "https://www.youtube.com/watch?v=wZnddhLrmiM",
+    "https://www.youtube.com/watch?v=MIl-LJodYUU",
+    "https://www.youtube.com/playlist?list=PLu_htiBDhr8EpdB_xYvWGceFVpWGK8DkR",
+    "https://www.youtube.com/playlist?list=PL9k8nMt_92otYkJSUzpMDXZ_4yMqc7nEM",
+    "https://www.youtube.com/playlist?list=PLVyAISlzr0b0",
+    "https://www.youtube.com/watch?v=H1d_8Z6FVw4",
+    "https://www.youtube.com/playlist?list=PLQpe1zyko1phYOibEoOksV4QX0R0WpVln",
+    "https://www.youtube.com/playlist?list=PLO9JpmNAsqM5Fz4MSdjdXdmuK6jCpsbWa"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "Cultura DevOps roadmap Linux Git Docker Kubernetes Terraform AWS curso español [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/@CulturaDevOps",
+    "https://www.youtube.com/watch?v=NZthm8mlXJo&vl=es",
+    "https://www.youtube.com/@TheCloudXBerry",
+    "https://www.youtube.com/watch?v=SbFbQ-Eie-U",
+    "https://www.youtube.com/watch?v=9FiJ90uySx8",
+    "https://www.youtube.com/watch?v=OfVIYff3KqU",
+    "https://www.youtube.com/@LearnWithMithran",
+    "https://www.youtube.com/watch?v=TVjbiuepZG0",
+    "https://www.youtube.com/watch?v=DNiXLs8q2L0",
+    "https://www.youtube.com/watch?v=OvniV3gxpwQ"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "Terraform curso en español infraestructura como código AWS [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLeOszMAqAlIaJxJFOgwbj2GigdbNIj_NB",
+    "https://www.youtube.com/watch?v=h5ymxSb8L2A",
+    "https://www.youtube.com/watch?v=Y_6-9Et9LIQ",
+    "https://www.youtube.com/watch?v=4ho0Hb0h39g",
+    "https://www.youtube.com/watch?v=BJAq2aTtk1Q",
+    "https://www.youtube.com/watch?v=VOcK19qkOBM",
+    "https://www.youtube.com/playlist?list=PLMYuhsMV7lFc",
+    "https://www.youtube.com/watch?v=UKrf6qyfyoo",
+    "https://www.youtube.com/watch?v=SLB_c_ayRMo",
+    "https://www.youtube.com/watch?v=-0Qq-8aHC-Y&vl=es"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "Terraform tutorials get started AWS HashiCorp Developer [allowed_domains: developer.hashicorp.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developer.hashicorp.com/terraform/tutorials/aws-get-started",
+    "https://developer.hashicorp.com/terraform/tutorials",
+    "https://developer.hashicorp.com/tutorials",
+    "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-create",
+    "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli",
+    "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-hcp-terraform",
+    "https://developer.hashicorp.com/terraform/tutorials/developer-portal/developer-portal-get-started",
+    "https://developer.hashicorp.com/terraform/tutorials/cloud-get-started",
+    "https://developer.hashicorp.com/terraform/tutorials/cli",
+    "https://developer.hashicorp.com/terraform"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "AWS Cloud Practitioner Essentials curso gratuito en español Skill Builder [allowed_domains: explore.skillbuilder.aws, aws.amazon.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://aws.amazon.com/es/blogs/aws-spanish/cloud-practitioner-essentials-completamente-en-espanol/",
+    "https://aws.amazon.com/training/digital/",
+    "https://aws.amazon.com/blogs/training-and-certification/new-aws-cloud-practitioner-essentials/",
+    "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+    "https://aws.amazon.com/es/blogs/aws-spanish/aprenda-como-especializarse-en-soluciones-en-la-nube-cuando-y-donde-quiera/",
+    "https://aws.amazon.com/es/blogs/aws-spanish/diviertete-aprende-y-re-certificate-con-aws-cloud-quest-cloud-practitioner-ahora-disponible-en-espanol/",
+    "https://aws.amazon.com/training/classroom/",
+    "https://aws.amazon.com/es/blogs/training-and-certification/make-the-most-of-free-training-from-aws-training-and-certification/",
+    "https://aws.amazon.com/blogs/training-and-certification/cloud-practitioner-essentials-digital-course/",
+    "https://aws.amazon.com/blogs/training-and-certification/june-2025-new-offerings/"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "Kubernetes tutorial básico documentación oficial en español [allowed_domains: kubernetes.io]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/tutorials/",
+    "https://kubernetes.io/docs/home/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/index.html",
+    "https://kubernetes.io/docs/home/?path=users&amp=&persona=app-developer&amp=&level=foundational",
+    "https://v1-36.docs.kubernetes.io/docs/tutorials/kubernetes-basics/",
+    "https://kubernetes.io/es/readme/",
+    "https://v1-32.docs.kubernetes.io/docs/tutorials/kubernetes-basics/",
+    "https://kubernetes.io/es/docs/concepts/overview/working-with-objects/kubernetes-objects/",
+    "https://kubernetes.io/docs/tasks/debug/",
+    "https://kubernetes.io/docs/reference/"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "curso Kubernetes completo en español desde cero pods deployments services [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLQhxXeq1oc2k9MFcKxqXy5GV4yy7wqSma",
+    "https://www.youtube.com/watch?v=ZgLwBupMrco",
+    "https://www.youtube.com/playlist?list=PLDbrnXa6SAzXlv9_liW4Mo1ljpYJ28bDT",
+    "https://www.youtube.com/watch?v=eqxQGmem_bc&vl=es",
+    "https://www.youtube.com/playlist?list=PLHTJqGQlzqgFxdg9PkBxC9ZrluPmUslZg",
+    "https://www.youtube.com/playlist?list=PLrb1e2Mp6N_uJSNsV-7SqLFaBdImJsI5x",
+    "https://www.youtube.com/watch?v=r4lk4LSKmkY&pp=ygUVI2s4c3BhcmFwcmluY2lwaWFudGVz",
+    "https://www.youtube.com/watch?v=ETD_AfgG1JU",
+    "https://www.youtube.com/watch?v=xoTnQvKYQKg",
+    "https://www.youtube.com/playlist?list=PLu_htiBDhr8F64rkN5I6HUdlEYQV8ib7X"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "GitHub Actions documentación español inicio rápido CI/CD [allowed_domains: docs.github.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/actions",
+    "https://docs.github.com/en/actions/get-started/quickstart",
+    "https://docs.github.com/en/actions/get-started",
+    "https://docs.github.com/en/enterprise-cloud@latest/actions/get-started/quickstart",
+    "https://docs.github.com/es/enterprise-server@3.20/actions/get-started",
+    "https://docs.github.com/en/actions/get-started/understand-github-actions",
+    "https://docs.github.com/en",
+    "https://docs.github.com/en/actions/get-started/continuous-integration",
+    "https://docs.github.com/en/enterprise-cloud@latest/packages/quickstart",
+    "https://docs.github.com/en/actions/get-started/continuous-deployment"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "curso GitHub Actions en español CI/CD pipeline tutorial [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=sIhm4YOMK6Q",
+    "https://www.youtube.com/watch?v=0PbxpIao_EU&vl=es",
+    "https://www.youtube.com/playlist?list=PLsKjCgUpoLsgNjJKG-263NmpI1p2hmI0I",
+    "https://www.youtube.com/watch?v=Calg7Lxy74Y",
+    "https://www.youtube.com/watch?v=Rs3SBnED5QY&pp=ygUOI2dpdGh1Yl9hY3Rpb24%3D",
+    "https://www.youtube.com/watch?v=m9zY0nZI3dI",
+    "https://www.youtube.com/watch?v=MNBf-ylhtK0",
+    "https://www.youtube.com/watch?v=56kP5a6w_Kk",
+    "https://www.youtube.com/embed/R8_veQiYBjI",
+    "https://www.youtube.com/watch?v=hbeLqL6sjKA"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "curso Linux administración de sistemas permisos procesos systemd servicios en español [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=J3lLkRCr9ok",
+    "https://www.youtube.com/watch?v=gw6K0OF5fFY",
+    "https://www.youtube.com/watch?v=4xIsPJWf9l0",
+    "https://www.youtube.com/watch?v=kt5gxmnt1Eg",
+    "https://www.youtube.com/watch?v=rAYIVi_kKAc",
+    "https://www.youtube.com/watch?v=BQjZ2RKENrs",
+    "https://www.youtube.com/watch?v=gCSipg9Q_AQ",
+    "https://www.youtube.com/watch?v=ShJnFsaw0uQ",
+    "https://www.youtube.com/watch?v=xmpflzFZQF4",
+    "https://www.youtube.com/watch?v=7HpbUplD5iM"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "Prometheus Grafana monitoreo curso en español observabilidad [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=LPzrQZhGx-A",
+    "https://www.youtube.com/watch?v=jVYer6cFPSs",
+    "https://www.youtube.com/watch?v=B0UiboKrgEI",
+    "https://www.youtube.com/watch?v=kdTK4zFpf1s",
+    "https://www.youtube.com/watch?v=e5OLRY8iQ5M",
+    "https://www.youtube.com/watch?v=PCJwJpbln6Q&pp=ygUPI2V4cG9ydGVyc2FsZXJ0",
+    "https://www.youtube.com/watch?v=jtP6SEWiyhA",
+    "https://www.youtube.com/watch?v=2-x2DiLMzXw",
+    "https://www.youtube.com/watch?v=Dzl8sMqArhc",
+    "https://www.youtube.com/watch?v=-AGNFWanapQ"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "Prometheus overview documentation getting started [allowed_domains: prometheus.io, grafana.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://prometheus.io/docs/prometheus/latest/getting_started/",
+    "https://prometheus.io/docs/tutorials/getting_started/",
+    "https://next.prometheus.io/docs/prometheus/latest/getting_started/",
+    "https://prometheus.io/docs/introduction/overview/",
+    "https://next.prometheus.io/docs/introduction/first_steps/",
+    "https://prometheus.io/docs/introduction/faq/",
+    "https://next.prometheus.io/docs/introduction/faq/",
+    "https://grafana.com/docs/grafana/latest/fundamentals/getting-started/first-dashboards/get-started-grafana-prometheus/",
+    "https://grafana.com/docs/grafana/latest/fundamentals/intro-to-prometheus/",
+    "https://prometheus.io/docs/prometheus/latest/installation/"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "AWS IAM mejores prácticas de seguridad documentación guía del usuario [allowed_domains: docs.aws.amazon.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.aws.amazon.com/es_es/IAM/latest/UserGuide/best-practices.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html?secd_iam7=",
+    "https://docs.aws.amazon.com/es_es/prescriptive-guidance/latest/security-reference-architecture/iam-resources.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-controls-by-caf-capability/identity-and-access-controls.html",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/iam-policies-best-practices.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/data-protection.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/security-audit-guide.html",
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-iam-bestpractices.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/securing_access-keys.html"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "curso AWS completo en español EC2 S3 VPC IAM RDS práctico [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=LJRa_R3YsSE",
+    "https://www.youtube.com/watch?v=6y54BuAIQ1Q",
+    "https://www.youtube.com/watch?v=OtfemiDmXQs",
+    "https://www.youtube.com/watch?v=uvK4c3FOW5w",
+    "https://www.youtube.com/watch?v=FZp4fb5SoY4",
+    "https://www.youtube.com/watch?v=NH__nP8WjrY",
+    "https://www.youtube.com/watch?v=6Z1rm45yTiA",
+    "https://www.youtube.com/watch?v=Rr-0tZ9lPj8",
+    "https://www.youtube.com/playlist?list=PLawkeGVoE4_o",
+    "https://www.youtube.com/playlist?list=PL6zAoCQx46xVuPBM4AZgGN7VLvnTMZeAh"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "Amazon VPC cómo funciona subredes tabla de enrutamiento gateway de internet guía del usuario [allowed_domains: docs.aws.amazon.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.aws.amazon.com/es_es/vpc/latest/userguide/vpc-ug.pdf",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/internet-gateway-subnet.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/WorkWithRouteTables.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-scenarios.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-igw.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/gwlb-route.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc-route-table.html"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "Docker overview get started guide official documentation containers images Dockerfile [allowed_domains: docs.docker.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.docker.com/get-started/",
+    "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/",
+    "https://docs.docker.com/build/concepts/dockerfile/",
+    "https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/",
+    "https://docs.docker.com/get-started/docker_cheatsheet.pdf?pubDate=20250606",
+    "https://docs.docker.com/get-started/workshop/",
+    "https://docs.docker.com/learn/content/run-your-first-container/",
+    "https://docs.docker.com/get-started/part2/",
+    "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image.md",
+    "https://docs.docker.com/guides/?tags=labs"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "qué es DNS cómo funciona explicado Cloudflare Learning en español [allowed_domains: cloudflare.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.cloudflare.com/learning/dns/what-is-dns/",
+    "https://www.cloudflare.com/learning/dns/what-is-1.1.1.1/",
+    "https://www.cloudflare.com/learning/dns/dns-records/",
+    "https://www.cloudflare.com/learning/dns/glossary/primary-secondary-dns/",
+    "https://www.cloudflare.com/learning/access-management/what-is-dns-filtering/",
+    "https://www.cloudflare.com/learning/dns/dns-over-tls/",
+    "https://support.cloudflare.com/hc/es-es/articles/205177068-Paso-1-C%C3%B3mo-funciona-Cloudflare-",
+    "https://developers.cloudflare.com/learning-paths/cybersafe/concepts/what-is-dns/",
+    "https://www.cloudflare.com/es-es/impact-portal/getting-started/",
+    "https://www.cloudflare.com/learning/dns/what-is-anycast-dns/"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "curso Git y GitHub completo en español desde cero ramas merge pull request [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ZCiKsdoPfhY",
+    "https://www.youtube.com/watch?v=3GymExBkKjE",
+    "https://www.youtube.com/watch?v=GtBa8aIc_5c",
+    "https://www.youtube.com/watch?v=RD5mMp2wR78",
+    "https://www.youtube.com/watch?v=VeBFwIm7lSQ",
+    "https://www.youtube.com/watch?v=kkxChJUrVHs",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=tFr0Vg1q9Eg",
+    "https://www.youtube.com/watch?v=Apx1oe6SUug",
+    "https://www.youtube.com/watch?v=8V8xA_TRPXw",
+    "https://www.youtube.com/watch?v=niPExbK8lSw"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "curso Linux terminal comandos bash scripting para administradores y DevOps en español completo [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=ABgLEKFhlZE",
+    "https://www.youtube.com/watch?v=J3lLkRCr9ok",
+    "https://www.youtube.com/watch?v=ZidJzAf4VSw",
+    "https://www.youtube.com/watch?v=H4ayPYcZEfI",
+    "https://m.youtube.com/watch?v=XyxoGVCRJhE",
+    "https://www.youtube.com/watch?v=VTxQZtqsHAE",
+    "https://www.youtube.com/watch?v=wNOBH3IxhJ0",
+    "https://m.youtube.com/watch?v=QQGQDdETYWo",
+    "https://www.youtube.com/playlist?list=PLDbrnXa6SAzUsIAqsjVOeyagmmAvmwsG2",
+    "https://www.youtube.com/watch?v=lmYJoHlk6jk"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "curso redes de computadoras modelo OSI TCP/IP subnetting puertos explicado en español [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://youtube.com/playlist?cbrd=1&list=PLEoK7C0HvDQnkx_yBfuFCvF7ecfCKiWA_",
+    "https://www.youtube.com/playlist?list=PLEoK7C0HvDQnkx_yBfuFCvF7ecfCKiWA_",
+    "https://www.youtube.com/playlist?list=PLWkguCWKqN9MdQXjSM5DE17NU7_RQA_MH",
+    "https://www.youtube.com/watch?v=aVTwtJcRZDo",
+    "https://www.youtube.com/watch?v=iNh-62Mf0O4",
+    "https://www.youtube.com/watch?v=LUxeuFz_GQo",
+    "https://www.youtube.com/watch?v=U1VIJ9s1ia8",
+    "https://www.youtube.com/playlist?list=PLts8p0-b9wstKF3CjviKulz34CU21XUhp",
+    "https://www.youtube.com/watch?v=aLcUJjL765A",
+    "https://youtube.com/watch?pp=ygUWI2luZnJhZXN0cnVjdHVyYXlyZWRlcw%3D%3D&v=otIsgihqync"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "DevSecOps seguridad contenedores Trivy escaneo de imágenes Docker en español [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=nXTNEpLT3N4",
+    "https://www.youtube.com/watch?v=7sfbaIvIoJU",
+    "https://www.youtube.com/watch?v=gCecWrQTtvk",
+    "https://www.youtube.com/watch?v=CMH6YIHLvAw",
+    "https://www.youtube.com/watch?v=QXLpZruy6mM",
+    "https://www.youtube.com/watch?v=j7PpyBz7C7A",
+    "https://www.youtube.com/watch?v=rVUxdNLgQAI",
+    "https://www.youtube.com/watch?v=EwduKvCeFzw",
+    "https://www.youtube.com/watch?v=0hFXX3k2YnM",
+    "https://www.youtube.com/watch?v=Pw1t9k1XOTY"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "Kubernetes security checklist RBAC secrets pod security standards [allowed_domains: kubernetes.io]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/concepts/security/security-checklist/",
+    "https://v1-33.docs.kubernetes.io/docs/concepts/security/security-checklist/",
+    "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+    "https://kubernetes.io/docs/concepts/security/secrets-good-practices/",
+    "https://kubernetes.io/docs/concepts/security/",
+    "https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/",
+    "https://kubernetes.io/docs/concepts/security/application-security-checklist/",
+    "https://kubernetes.io/docs/concepts/configuration/secret/",
+    "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "Docker build best practices multi-stage builds security non-root user [allowed_domains: docs.docker.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.docker.com/build/building/best-practices/",
+    "https://docs.docker.com/guides/lab-building-images/",
+    "https://docs.docker.com/get-started/docker-concepts/building-images/multi-stage-builds/",
+    "https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/",
+    "https://docs.docker.com/build-cloud/optimization/",
+    "https://beta.docs.docker.com/develop/dev-best-practices/",
+    "https://docs.docker.com/dhi/how-to/use/",
+    "https://docs.docker.com/dhi/how-to/build/",
+    "https://docs.docker.com/offload/optimize/",
+    "https://docs.docker.com/v17.09/engine/reference/commandline/build"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "Terraform state remote backend S3 modules variables outputs tutorial [allowed_domains: developer.hashicorp.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developer.hashicorp.com/terraform/language/backend/s3",
+    "https://developer.hashicorp.com/terraform/tutorials/cloud/migrate-remote-s3-backend-hcp-terraform",
+    "https://developer.hashicorp.com/terraform/language/state/remote-state-data",
+    "https://developer.hashicorp.com/terraform/tutorials/configuration-language/data-sources?in=terraform%2Fconfiguration-language&utm_offer=ARTICLE_PAGE",
+    "https://developer.hashicorp.com/terraform/tutorials/certification-infra-professional/cert-pro-review",
+    "https://developer.hashicorp.com/terraform/tutorials/modules/module-object-attributes?in=terraform%2Fmodules",
+    "https://developer.hashicorp.com/terraform/tutorials/cloud/bulk-migrate-hcp",
+    "https://developer.hashicorp.com/terraform/language/backend/remote",
+    "https://developer.hashicorp.com/terraform/cdktf/concepts/variables-and-outputs",
+    "https://developer.hashicorp.com/terraform/language/backend/oss"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "Kubernetes Deployment ReplicaSet Service Ingress documentación en español conceptos [allowed_domains: kubernetes.io]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "https://kubernetes.io/docs/tutorials/services/connect-applications-service/",
+    "https://kubernetes.io/docs/concepts/workloads/",
+    "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/",
+    "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.26/#deploymentstrategy-v1-apps",
+    "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+    "https://kubernetes.io/docs/reference/kubernetes-api/apps/replica-set-v1/",
+    "https://kubernetes.io/docs/reference/kubernetes-api/apps/deployment-v1/",
+    "https://kubernetes.io/docs/concepts/services-networking/"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "Git Ramificaciones en Git ramas en un par de palabras básico de ramificación y fusión [allowed_domains: git-scm.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Procedimientos-B%C3%A1sicos-para-Ramificar-y-Fusionar",
+    "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Flujos-de-Trabajo-Ramificados",
+    "https://git-scm.com/book/es/v2/Ap%C3%A9ndice-C:-Comandos-de-Git-Ramificar-y-Fusionar",
+    "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Gesti%C3%B3n-de-Ramas",
+    "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Reorganizar-el-Trabajo-Realizado",
+    "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Ramas-Remotas",
+    "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Recapitulaci%C3%B3n.html",
+    "https://git-scm.com/book/es/v2/Git-en-entornos-distribuidos-Flujos-de-trabajo-distribuidos.html",
+    "https://git-scm.com/book/es/v2/Herramientas-de-Git-Subm%C3%B3dulos.html",
+    "https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Una-breve-historia-de-Git"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "journalctl systemctl systemd tutorial servicios logs Linux español [allowed_domains: digitalocean.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs-es",
+    "https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs",
+    "https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files",
+    "https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs-ru",
+    "https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units-es",
+    "https://www.digitalocean.com/community/tutorials/how-to-centralize-logs-with-journald-on-debian-10",
+    "https://www.digitalocean.com/community/tutorials/how-to-monitor-system-authentication-logs-on-ubuntu",
+    "https://www.digitalocean.com/community/tutorials/how-to-sandbox-processes-with-systemd-on-ubuntu-20-04",
+    "https://www.digitalocean.com/community/tutorials/haproxy-network-error-cannot-bind-socket",
+    "https://www.digitalocean.com/community/tutorials/linux-reboot-command"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "Amazon EC2 S3 RDS CloudWatch Elastic Load Balancing primeros pasos guía de introducción servicios básicos [allowed_domains: docs.aws.amazon.com, aws.amazon.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.aws.amazon.com/es_es/elasticloadbalancing/latest/userguide/elb-ug.pdf",
+    "https://docs.aws.amazon.com/pdfs/elasticloadbalancing/latest/userguide/elb-ug.pdf",
+    "https://aws.amazon.com/elasticloadbalancing/getting-started/",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+    "https://docs.aws.amazon.com/es_es/elasticloadbalancing/latest/network/elb-ng.pdf",
+    "https://aws.amazon.com/it/elasticloadbalancing/getting-started/?pg=ln&sec=hs",
+    "https://docs.aws.amazon.com/es_es/whitepapers/latest/aws-overview/aws-overview.pdf",
+    "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/lightsail-elastic-beanstalk-ec2.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "GitHub Actions security hardening secrets OIDC AWS deploy [allowed_domains: docs.github.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services",
+    "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services",
+    "https://docs.github.com/en/actions/concepts/security/openid-connect",
+    "https://docs.github.com/actions/deployment/security-hardening-your-deployments",
+    "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+    "https://docs.github.com/en/enterprise-cloud@latest/actions/reference/security/oidc",
+    "https://docs.github.com/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-cloud-providers",
+    "https://docs.github.com/en/enterprise-server@3.9/actions/security-guides/security-hardening-for-github-actions",
+    "https://docs.github.com/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-azure",
+    "https://docs.github.com/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-google-cloud-platform"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "Amazon S3 qué es buckets objetos guía del usuario [allowed_domains: docs.aws.amazon.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingBucket.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+    "https://docs.aws.amazon.com/es_es/AmazonS3/latest/user-guide/create-configure-bucket.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-buckets-s3.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/uploading-downloading-objects.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-data-inventory.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-management.html",
+    "https://docs.aws.amazon.com/es_es/mobile/sdkforxamarin/developerguide/s3.html"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "Amazon EC2 instancias grupos de seguridad guía del usuario qué es Amazon EC2 [allowed_domains: docs.aws.amazon.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.aws.amazon.com/es_es/AWSEC2/latest/UserGuide/working-with-security-groups.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html",
+    "https://docs.aws.amazon.com/es_es/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html",
+    "https://docs.aws.amazon.com/es_es/cli/latest/userguide/cli-services-ec2-sg.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-security-group.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/changing-security-group.html",
+    "https://docs.aws.amazon.com/managedservices/latest/userguide/about-security-groups.html",
+    "https://docs.aws.amazon.com/managedservices/latest/onboardingguide/about-security-groups.html",
+    "https://docs.aws.amazon.com/es_es/AmazonRDS/latest/UserGuide/Overview.RDSSecurityGroups.html",
+    "https://docs.aws.amazon.com/cli/v1/userguide/cli-services-ec2-sg.html"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "herramientas de red Linux ip ss dig curl traceroute tcpdump solución de problemas tutorial español [allowed_domains: digitalocean.com, redhat.com, ubuntu.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.digitalocean.com/community/tutorials/linux-commands",
+    "https://www.redhat.com/en/blog/7-great-network-commands",
+    "https://www.redhat.com/en/blog/troubleshoot-tcpdump",
+    "https://www.redhat.com/en/blog/introduction-using-tcpdump-linux-command-line",
+    "https://www.redhat.com/en/blog/five-network-commands",
+    "https://www.digitalocean.com/community/tutorials/how-to-use-netcat-to-establish-and-test-tcp-and-udp-connections",
+    "https://www.redhat.com/en/blog/network-packet-captures",
+    "https://www.redhat.com/en/blog/packet-sniffer-basics",
+    "https://www.redhat.com/en/blog/ss-command",
+    "https://www.redhat.com/en/blog/troubleshoot-packet-filters-network"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "Trivy documentation scanning container images vulnerabilities misconfiguration [allowed_domains: trivy.dev, aquasecurity.github.io]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://trivy.dev/docs/latest/guide/target/container_image/",
+    "http://trivy.dev/docs/v0.56/guide/target/container_image/",
+    "http://trivy.dev/docs/latest/scanner/misconfiguration/",
+    "https://aquasecurity.github.io/trivy/v0.32/docs/misconfiguration/scanning/",
+    "https://trivy.dev/docs/latest/guide/configuration/others/",
+    "https://trivy.dev/docs/latest/target/kubernetes/",
+    "https://trivy.dev/docs/latest/references/configuration/cli/trivy_image/",
+    "http://trivy.dev/docs/v0.57/references/configuration/cli/trivy_image/",
+    "https://trivy.dev/docs/latest/guide/coverage/iac/docker/",
+    "https://trivy.dev/docs/latest/getting-started/"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "freeCodeCamp español Docker Kubernetes Terraform CI/CD DevOps guía [allowed_domains: freecodecamp.org]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.freecodecamp.org/news/how-to-build-a-production-ready-devops-pipeline-with-free-tools/",
+    "https://www.freecodecamp.org/news/how-to-build-a-local-devops-homelab-with-docker-kubernetes-and-ansible/",
+    "https://www.freecodecamp.org/news/how-to-build-a-hybrid-cloud-platform-with-google-cloud-services-and-on-premise-k8s-infra/",
+    "https://www.freecodecamp.org/news/course-on-docker-and-kubernetes/",
+    "https://www.freecodecamp.org/news/how-to-build-a-production-ready-devsecops-platform-from-homelab-to-aws-full-book/",
+    "https://www.freecodecamp.org/news/learn-kubernetes-and-start-containerizing-your-applications/",
+    "https://www.freecodecamp.org/news/become-a-full-stack-developer-and-get-a-job/",
+    "https://www.freecodecamp.org/news/author/Osomudeya/",
+    "https://www.freecodecamp.org/news/build-ephemeral-pr-preview-environments-on-gke-with-github-actions-ingress-automatic-tls/",
+    "https://www.freecodecamp.org/news/how-to-sync-aws-secrets-manager-secrets-into-kubernetes-with-the-external-secrets-operator/"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "Amazon CloudWatch qué es métricas alarmas registros guía del usuario [allowed_domains: docs.aws.amazon.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/logging-monitoring-for-application-owners/cloudwatch.html",
+    "https://docs.aws.amazon.com/es_es/prescriptive-guidance/latest/amazon-rds-monitoring-alerting/cloudwatch-alarms.html",
+    "https://docs.aws.amazon.com/es_es/prescriptive-guidance/latest/logging-monitoring-for-application-owners/logging-monitoring-for-application-owners.pdf",
+    "https://docs.aws.amazon.com/es_es/autoscaling/application/userguide/cloudwatch-alarm-notifications.html",
+    "https://docs.aws.amazon.com/es_es/iot/latest/developerguide/monitoring-cloudwatch.html",
+    "https://docs.aws.amazon.com/es_es/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html",
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "Docker Compose documentation overview multi-container applications compose.yaml [allowed_domains: docs.docker.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.docker.com/compose/",
+    "https://docs.docker.com/get-started/docker-concepts/running-containers/multi-container-applications/",
+    "https://docs.docker.com/compose/intro/compose-application-model/",
+    "https://docs.docker.com/get-started/08_using_compose/",
+    "https://docs.docker.com/compose/?trk=article-ssr-frontend-pulse_little-text-block",
+    "https://docs.docker.com/guides/docker-compose/",
+    "https://docs.docker.com/get-started/workshop/08_using_compose/",
+    "https://docs.docker.com/guides/walkthroughs/multi-container-apps/",
+    "https://docs.docker.com/compose/intro/features-uses/",
+    "https://docs.docker.com/guides/lab-compose-quickstart/"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "Amazon RDS qué es instancias de base de datos Multi-AZ copias de seguridad guía del usuario [allowed_domains: docs.aws.amazon.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.aws.amazon.com/es_es/AmazonRDS/latest/UserGuide/USER_SQLServerMultiAZ.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ManagingAutomatedBackups.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ManagingManualBackups.html",
+    "https://docs.aws.amazon.com/es_es/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html",
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/rds-backup.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromMultiAZDBClusterSnapshot.html",
+    "https://docs.aws.amazon.com/es_es/AmazonRDS/latest/UserGuide/SQLServer.ReadReplicas.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_SQLServerMultiAZ.Recommendations.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/SQLServer.Procedural.Importing.html"
+   ]
+  },
+  {
+   "id": "q-041",
+   "consulta": "seguridad en Kubernetes RBAC secrets network policies pod security tutorial en español [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=2YVNUn_CHsc",
+    "https://www.youtube.com/watch?v=9e5hUZjJuow",
+    "https://www.youtube.com/watch?v=d9xfB5qaOfg",
+    "https://www.youtube.com/watch?v=ZFBC6dM9AoE",
+    "https://www.youtube.com/watch?v=18FEA5xXBGY",
+    "https://www.youtube.com/shorts/GZq-58QXNq8",
+    "https://www.youtube.com/watch?v=NjfCHNQR7-s",
+    "https://www.youtube.com/watch?v=54_gt6lOvf8",
+    "https://www.youtube.com/watch?v=hWj4y3Ok9Tg",
+    "https://www.youtube.com/watch?v=IOwBU6lC5Hk"
+   ]
+  },
+  {
+   "id": "q-042",
+   "consulta": "Terraform state remoto backend S3 módulos variables outputs tutorial en español [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=3YPsO9wu21k",
+    "https://www.youtube.com/watch?v=NOR2aGzr-nc",
+    "https://www.youtube.com/watch?v=o04xfWEouKM",
+    "https://www.youtube.com/watch?v=D1Zhx3IcMHw",
+    "https://www.youtube.com/watch?v=lwhW_JGstnM",
+    "https://www.youtube.com/watch?v=eQu3dHJNJa8",
+    "https://www.youtube.com/watch?v=lI7mo3Dk0mg",
+    "https://www.youtube.com/watch?v=4BLx3QEKOMs",
+    "https://www.youtube.com/watch?v=Hops7EMmwfQ",
+    "https://www.youtube.com/watch?v=RBW253A4SvY"
+   ]
+  },
+  {
+   "id": "q-043",
+   "consulta": "mejores prácticas Dockerfile multi-stage build imagen pequeña usuario no root tutorial español [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=cxcWdgo5XXo",
+    "https://www.youtube.com/watch?v=p1dwLKAxUxA",
+    "https://www.youtube.com/watch?v=eCYGUDkMuUs",
+    "https://m.youtube.com/watch?v=2QMoLyfIJx8",
+    "https://www.youtube.com/watch?v=cLJlZDjFgds",
+    "https://www.youtube.com/watch?v=YlVmVO0zAfw",
+    "https://www.youtube.com/watch?v=ckTWV7DEtHE",
+    "https://www.youtube.com/watch?v=YFZvdtxf7-Y",
+    "https://www.youtube.com/watch?v=pHtTqm7M79U",
+    "https://www.youtube.com/watch?v=xuqolj01D7M"
+   ]
+  },
+  {
+   "id": "q-044",
+   "consulta": "DevSecOps pipeline CI/CD seguridad secretos escaneo vulnerabilidades dependencias tutorial en español [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=KFkIFSRgimU",
+    "https://www.youtube.com/watch?v=mZoOnWjv_QM",
+    "https://www.youtube.com/watch?v=e4WbAD5MWiE",
+    "https://m.youtube.com/watch?v=gLJdrXPn0ns",
+    "https://www.youtube.com/watch?v=4x3XZcJkaCM",
+    "https://www.youtube.com/watch?v=u61_55jj3Pk",
+    "https://www.youtube.com/watch?v=53sOfVtcpF4",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=gLJdrXPn0ns",
+    "https://www.youtube.com/watch?v=k-uuPTLNXGM",
+    "https://www.youtube.com/watch?v=2F6AoV3BtNA"
+   ]
+  },
+  {
+   "id": "q-045",
+   "consulta": "subnetting paso a paso máscara de subred CIDR explicado en español [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=MkzFZqxHj7g",
+    "https://www.youtube.com/watch?v=Pr5JNAw9BQE",
+    "https://www.youtube.com/watch?v=gwQ5IsrP2sk",
+    "https://www.youtube.com/watch?v=rx9V8sRzxPc",
+    "https://www.youtube.com/shorts/xdFtZaixO7U",
+    "https://www.youtube.com/shorts/hs-CGAM8gZM",
+    "https://www.youtube.com/shorts/2AV6LtJMhyE",
+    "https://www.youtube.com/watch?v=Rk2qhIRJNZ0",
+    "https://www.youtube.com/watch?v=SJlUHN0RNAI",
+    "https://www.youtube.com/watch?v=PQLeOD83O2M"
+   ]
+  },
+  {
+   "id": "q-046",
+   "consulta": "cómo funciona DNS resolución de nombres registros A CNAME MX explicado en español [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=fJ1GmO2Q_R4",
+    "https://www.youtube.com/watch?v=0JbGNuNeJe4",
+    "https://www.youtube.com/shorts/ENgUt7sTY5Q",
+    "https://www.youtube.com/watch?v=Allly1Ydglk",
+    "https://www.youtube.com/watch?v=azv5aa9xySo",
+    "https://www.youtube.com/shorts/fuRVqK_RZbs",
+    "https://www.youtube.com/watch?v=gWBdU2fXstQ",
+    "https://www.youtube.com/watch?v=D-npCr46vWA",
+    "https://www.youtube.com/watch?v=9wS6PrP6v2w",
+    "https://www.youtube.com/watch?v=ZIkG9K8cAMo"
+   ]
+  },
+  {
+   "id": "q-047",
+   "consulta": "comandos de red Linux ip ss dig ping traceroute curl diagnóstico en español [allowed_domains: youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=f9ZBNe3yPGk",
+    "https://www.youtube.com/watch?v=TQOZc3WKUyA",
+    "https://www.youtube.com/watch?v=rCdQnnaWZlA",
+    "https://www.youtube.com/watch?v=S49gOs-q2LA",
+    "https://www.youtube.com/watch?v=75lCgcXP4dc",
+    "https://www.youtube.com/watch?v=4_hTmUbpee4",
+    "https://www.youtube.com/watch?v=tE1I076gLvc",
+    "https://www.youtube.com/shorts/OTLrn7O3xe8",
+    "https://www.youtube.com/watch?v=BviiL9_-RCI",
+    "https://www.youtube.com/watch?v=CqmK0hwbU5I"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 47,
+  "usd": null,
+  "segundos": 652,
+  "fetches": 68
+ },
+ "notas": "Sin temario publico propio del tema; el alcance sale del pedido (redes y Linux, Git, Docker, CI/CD, Terraform, AWS, Kubernetes, observabilidad, seguridad) y de la ruta que promociona el canal Cultura DevOps (Linux, Git, Docker, Kubernetes, Terraform, AWS, CI/CD, observabilidad, DevSecOps), vista solo en un resultado de busqueda. Metadatos de videos (titulo, autor, duracion, vistas, fecha) leidos con curl de la pagina del video en YouTube (68 consultas curl en total, incluidas listas y comprobacion de idioma); no son fuente de URLs: todas las URLs salen de los resultados de WebSearch del log. Likes no observados (null). Duraciones de articulos/documentacion y de la lista de Pabpereza (17 videos) son estimadas (minutos_estimado true); los pasos de practica suman 88 h, por eso el contenido es ~28 % de horas_totales. Idioma de cada pagina de documentacion comprobado con curl (html lang): las rutas sin es_es son en ingles. Ninguna pagina oficial de AWS Skill Builder se pudo usar (solo salio el blog en espanol que anuncia el curso gratuito Cloud Practitioner Essentials); el curso de pago no se uso, costo 0. Pro Git se etiqueta articulo (capitulos web), no libro, por los formatos pedidos. Seguridad de Kubernetes/Trivy/OIDC solo se encontro en ingles; se compensa con IAM en espanol y practica concreta. Limitaciones: contenido de la lista Pabpereza, de DaveOps y de los demas videos inferido de titulo y descripcion, no visto completo; EKS no se cubre con recurso propio (el proyecto final usa EKS o clúster local); entrada por fotos no aplica."
+}

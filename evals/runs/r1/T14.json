@@ -1,0 +1,1978 @@
+{
+ "tema_id": "T14",
+ "generador": "agente-r1 (claude-sonnet subagente, playbook v0)",
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Ética, marco legal y alcance autorizado",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar por qué solo se ataca lo autorizado por escrito (alcance y reglas de compromiso)",
+    "Distinguir un laboratorio legal (CTF, wargame, máquina propia) de un sistema ajeno"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Linux y línea de comandos para seguridad",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Navegar, buscar, filtrar y encadenar comandos en la terminal",
+    "Manejar permisos, procesos y SSH"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Redes aplicadas: TCP/IP, puertos y Wireshark",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Describir el handshake TCP y el papel de los puertos",
+    "Capturar y filtrar tráfico DNS/HTTP/TCP con Wireshark"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Reconocimiento y escaneo con nmap",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Descubrir hosts, puertos y servicios con nmap",
+    "Interpretar un escaneo y decidir el siguiente paso de enumeración"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "HTTP y proxy de interceptación (Burp Suite)",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Leer peticiones y respuestas HTTP",
+    "Interceptar y repetir peticiones con Burp",
+    "Ubicar las categorías del OWASP Top 10"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Inyección SQL",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Detectar y explotar SQLi en un laboratorio (UNION y blind)",
+    "Explicar la mitigación con consultas parametrizadas"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Cross-Site Scripting (XSS)",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Distinguir XSS reflejado, almacenado y DOM",
+    "Explotar XSS en laboratorios y explicar la defensa (codificación de salida, CSP)"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Autenticación y control de acceso",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Explotar fallos de autenticación (fuerza bruta, lógica) en laboratorio",
+    "Identificar IDOR y escalada horizontal/vertical"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Criptografía básica y hashes",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Diferenciar cifrado simétrico, asimétrico y hash",
+    "Crackear hashes con diccionario y resolver retos básicos de crypto"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Explotación con Metasploit (laboratorio)",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Elegir un exploit según el servicio detectado y obtener una shell en una máquina de laboratorio",
+    "Conocer el ciclo enumerar-explotar-post-explotar"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Escalada de privilegios en Linux",
+   "prerrequisitos": [
+    "c2",
+    "c10"
+   ],
+   "objetivos": [
+    "Encontrar vectores de escalada: SUID, sudo, cron, permisos",
+    "Usar GTFOBins y herramientas de enumeración en un laboratorio"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Escalada de privilegios en Windows",
+   "prerrequisitos": [
+    "c11"
+   ],
+   "objetivos": [
+    "Reconocer vectores en Windows (privilegios de token, servicios, credenciales)",
+    "Escalar en una máquina de laboratorio guiada"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Metodología CTF y categorías",
+   "prerrequisitos": [
+    "c4",
+    "c9"
+   ],
+   "objetivos": [
+    "Aplicar un método (enumerar, hipótesis, explotar, bandera) y distinguir las categorías web, crypto, forense, reversing y pwn",
+    "Resolver retos fáciles de picoGym / General Skills"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Forense digital básico",
+   "prerrequisitos": [
+    "c2",
+    "c3"
+   ],
+   "objetivos": [
+    "Analizar una imagen de disco, memoria o captura con herramientas libres",
+    "Extraer artefactos y banderas de retos forenses"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Ingeniería inversa y pwn básico",
+   "prerrequisitos": [
+    "c2",
+    "c13"
+   ],
+   "objetivos": [
+    "Inspeccionar un binario con strings, gdb o Ghidra",
+    "Explicar y explotar un desbordamiento de búfer simple en un reto"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Write-ups e informe",
+   "prerrequisitos": [
+    "c13"
+   ],
+   "objetivos": [
+    "Escribir un write-up reproducible (reconocimiento, explotación, bandera, lecciones)",
+    "Redactar hallazgos como un informe breve de pentest"
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Explicar con tus palabras qué hace legal a un hacker ético (autorización escrita, alcance, reglas de compromiso), conocer el panorama de la ruta y dejar listo un laboratorio propio.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=J5mUzc6rQOo",
+     "tipo": "video",
+     "titulo": "Hacking ético: ¿un servicio o un delito?",
+     "autor": "Rodolfo Herrera Bravo",
+     "idioma": "es",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Abre el curso con la línea legal: acceder sin autorización es delito aunque no causes daño; el permiso y el alcance es lo que convierte la actividad en un servicio. Es el filtro ético que todos los pasos siguientes dan por sentado.",
+     "senales": {
+      "vistas": 448,
+      "likes": 8,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-04-23"
+     },
+     "obtenido_con": "q-021"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=FZDamZiIOkE",
+     "tipo": "video",
+     "titulo": "Legislación penal en México en materia de ciberdelitos",
+     "autor": "Doc Merino",
+     "idioma": "es",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega el marco local (México) al video anterior, que es más general: qué conductas tipifica la ley penal, para que sepas qué línea no cruzar al practicar.",
+     "senales": {
+      "vistas": 428,
+      "likes": 11,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-02-11"
+     },
+     "obtenido_con": "q-021"
+    },
+    {
+     "url": "https://m.youtube.com/live/fUs1LM2b3JA",
+     "tipo": "video",
+     "titulo": "Aprende Hacking Ético desde 0 GRATIS | Cómo empezar en Ciberseguridad | Guía de Aprendiz",
+     "autor": "xerosec",
+     "idioma": "es",
+     "minutos": 67,
+     "costo_usd": 0,
+     "por_que": "Da el mapa de la ruta (Linux, redes, web, privesc, plataformas gratuitas) antes de entrar a cada tema; sin repetir ética ni técnica, solo orienta el orden que seguirás en los pasos 2 a 16.",
+     "senales": {
+      "vistas": 76776,
+      "likes": 4214,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-01-19"
+     },
+     "obtenido_con": "q-006"
+    }
+   ],
+   "practica": "1) Escribe una página 'mi regla de oro': solo atacas máquinas propias, laboratorios o plataformas legales con permiso (OverTheWire, PortSwigger, TryHackMe/HTB, picoCTF), con un ejemplo de carta de autorización y de alcance. 2) Instala VirtualBox y una VM Kali (o Parrot) y toma una instantánea. 3) Crea tu cuenta gratuita en TryHackMe y completa la sala 'Intro to Offensive Security' o 'Search Skills' de su ruta gratis."
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Moverte con soltura en la terminal Linux (archivos, permisos, procesos, redirecciones, SSH) y resolver los primeros niveles de Bandit.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=VfFGr0iGnYo",
+     "tipo": "video",
+     "titulo": "LINUX BASICO PARA HACKERS | COMANDOS INDISPENSABLES",
+     "autor": "SEGURIDAD CERO",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Da en español los comandos que usarás en todo lo demás (ls, find, grep, chmod, ssh, pipes), enfocados a seguridad; es la base práctica que Bandit exige.",
+     "senales": {
+      "vistas": 113997,
+      "likes": 3923,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-04-13"
+     },
+     "obtenido_con": "q-011"
+    },
+    {
+     "url": "https://overthewire.org/wargames/bandit/",
+     "tipo": "ejercicio",
+     "titulo": "OverTheWire Bandit (wargame de Linux para principiantes)",
+     "autor": "OverTheWire",
+     "idioma": "en",
+     "minutos": 300,
+     "costo_usd": 0,
+     "por_que": "Convierte el video en habilidad: cada nivel te obliga a usar un comando nuevo por SSH y el siguiente nivel solo se desbloquea con la contraseña encontrada. Gratis, legal y sin instalar nada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-035",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Resuelve Bandit del nivel 0 al 20 (ssh en el puerto 2220), guardando cada contraseña y anotando en un archivo qué comando resolvió cada nivel. Meta: usar find, grep, sort/uniq, base64 y file sin copiar soluciones."
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Explicar el handshake TCP y los puertos, y capturar y filtrar tráfico real (TCP, DNS, HTTP) con Wireshark.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=wnCddR6AfUQ",
+     "tipo": "video",
+     "titulo": "Conoce el PROTOCOLO TCP y aprende qué es 3 WAY HANDSHAKE",
+     "autor": "Silviacma",
+     "idioma": "es",
+     "minutos": 14,
+     "costo_usd": 0,
+     "por_que": "Como ya sabes redes básicas, va directo a lo que importa para escanear después: SYN, SYN-ACK, ACK y qué significa un puerto abierto o cerrado.",
+     "senales": {
+      "vistas": 5409,
+      "likes": 168,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-02-23"
+     },
+     "obtenido_con": "q-033"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=I7zlZ1bQuQQ",
+     "tipo": "video",
+     "titulo": "¡Wireshark desde CERO! Aprende a Analizar Tráfico de Red para principiantes.",
+     "autor": "ciberactualidad",
+     "idioma": "es",
+     "minutos": 13,
+     "costo_usd": 0,
+     "por_que": "Muestra la herramienta: instalar, elegir interfaz, capturar y aplicar filtros de visualización. Lo teórico del video anterior pasa a verse en paquetes reales.",
+     "senales": {
+      "vistas": 48379,
+      "likes": 1425,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-07-18"
+     },
+     "obtenido_con": "q-007"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=-nOuyxwg5ZI",
+     "tipo": "video",
+     "titulo": "Análisis de protocolos de red con Wireshark: TCP, DNS, HTTP y más...",
+     "autor": "Duriva",
+     "idioma": "es",
+     "minutos": 25,
+     "costo_usd": 0,
+     "por_que": "Profundiza lo que el video anterior solo introduce: seguir flujos TCP y leer DNS y HTTP, útil para detectar credenciales en claro y comprender qué envía nmap.",
+     "senales": {
+      "vistas": 1043,
+      "likes": 13,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-06-16"
+     },
+     "obtenido_con": "q-007"
+    },
+    {
+     "url": "https://tryhackme.com/resources/blog/free_path",
+     "tipo": "ejercicio",
+     "titulo": "TryHackMe: ruta gratuita (salas de redes y análisis de tráfico)",
+     "autor": "TryHackMe",
+     "idioma": "en",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Es la lista de salas gratuitas de TryHackMe; en su sección de redes están 'Introductory Networking' y 'Traffic Analysis Essentials', que ejercitan lo visto con máquinas guiadas y legales.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "En tu VM captura con Wireshark: (a) un handshake TCP completo contra un servidor propio (python3 -m http.server), (b) una consulta DNS y (c) una petición HTTP con un formulario de prueba que viaje en claro; identifica los flags SYN/ACK y el puerto. Después completa en TryHackMe las salas 'Introductory Networking' y 'Traffic Analysis Essentials' (las ubicas en la ruta gratis)."
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Descubrir hosts, puertos abiertos, servicios y versiones con nmap y decidir qué enumerar después.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=bYMR3HHUtWQ",
+     "tipo": "video",
+     "titulo": "El Mejor Tutorial de NMAP: Escanea PUERTOS y encuentra VULNERABILIDADES como un PRO!",
+     "autor": "AFS H4CK",
+     "idioma": "es",
+     "minutos": 14,
+     "costo_usd": 0,
+     "por_que": "Cubre los modos de escaneo (-sS, -sV, -sC, -p-) y scripts NSE en 14 minutos; se apoya directamente en el handshake que acabas de ver en Wireshark.",
+     "senales": {
+      "vistas": 3093,
+      "likes": 152,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-10-20"
+     },
+     "obtenido_con": "q-008"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=1qvnVN31PS0",
+     "tipo": "video",
+     "titulo": "Nmap Basic Port Scans - Jr Penetration Tester - TryHackMe - Español",
+     "autor": "Aioky Security",
+     "idioma": "es",
+     "minutos": 39,
+     "costo_usd": 0,
+     "por_que": "Explica en español, sobre una sala gratuita real, los tipos de escaneo TCP/UDP y por qué difieren; agrega práctica guiada sobre el video corto anterior.",
+     "senales": {
+      "vistas": 214,
+      "likes": 9,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-02-22"
+     },
+     "obtenido_con": "q-008"
+    },
+    {
+     "url": "https://tryhackme.com/resources/blog/free-tryhackme-training-to-learn-cyber-security-in-2026",
+     "tipo": "ejercicio",
+     "titulo": "TryHackMe: salas gratuitas de reconocimiento (Passive Recon, Active Recon, Nmap)",
+     "autor": "TryHackMe",
+     "idioma": "en",
+     "minutos": 150,
+     "costo_usd": 0,
+     "por_que": "La guía lista como gratuitas las salas Passive Recon, Active Recon, Nmap y Further Nmap, que dan máquinas legales donde escanear sin riesgo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Completa en TryHackMe las salas 'Passive Recon', 'Active Recon' y 'Nmap' (todas listadas como gratis en la guía). Luego escanea tu propia VM de laboratorio con nmap -sC -sV -p- y escribe una tabla puerto / servicio / versión / hipótesis de ataque."
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Entender HTTP lo suficiente para interceptar y modificar peticiones con Burp Suite, y ubicar las categorías del OWASP Top 10.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=DqNMVAUUa-E",
+     "tipo": "video",
+     "titulo": "Cómo Usar BURP SUITE (PROXY Web) en Kali Linux - Hacking Web Tutorial en Español",
+     "autor": "Contando Bits",
+     "idioma": "es",
+     "minutos": 13,
+     "costo_usd": 0,
+     "por_que": "Instala y configura el proxy, intercepta peticiones y las reenvía: es la herramienta con la que harás todos los laboratorios web siguientes.",
+     "senales": {
+      "vistas": 56073,
+      "likes": 1284,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-06-10"
+     },
+     "obtenido_con": "q-025"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=49Byc4PyY4E",
+     "tipo": "video",
+     "titulo": "Top 10 VULNERABILIDADES WEB - OWASP 2021",
+     "autor": "MS4 Security",
+     "idioma": "es",
+     "minutos": 16,
+     "costo_usd": 0,
+     "por_que": "Da el panorama de las diez categorías antes de profundizar en SQLi, XSS y control de acceso en los pasos 6 a 8; no repite técnica, solo ordena el mapa.",
+     "senales": {
+      "vistas": 9240,
+      "likes": 297,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-02-22"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://portswigger.net/web-security",
+     "tipo": "curso",
+     "titulo": "Web Security Academy (PortSwigger)",
+     "autor": "PortSwigger",
+     "idioma": "en",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Curso oficial y gratuito de los creadores de Burp: aquí haces tu primer laboratorio para comprobar que el proxy funciona y empiezas la ruta 'Server-side' que se retoma en los pasos 6 a 8.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-014",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Crea una cuenta gratuita en la Web Security Academy, instala Burp Community y navega un laboratorio con el proxy activo: captura la petición, mándala a Repeater y cambia un parámetro. Resuelve un laboratorio Apprentice cualquiera para verificar el flujo."
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Detectar y explotar inyección SQL (recuperar datos ocultos, UNION, saltar login, blind) y explicar cómo se previene.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=qLeeLRn9Z78",
+     "tipo": "video",
+     "titulo": "SQL INJECTION (SQLi) Explicado Paso a Paso | Ciberseguridad",
+     "autor": "El Pingüino de Mario",
+     "idioma": "es",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Explica en español la idea y una inyección completa en 11 minutos; prepara el vocabulario para el contenido más denso en inglés que sigue.",
+     "senales": {
+      "vistas": 72528,
+      "likes": 2829,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-03-14"
+     },
+     "obtenido_con": "q-038"
+    },
+    {
+     "url": "https://portswigger.net/web-security/sql-injection",
+     "tipo": "curso",
+     "titulo": "SQL injection (Web Security Academy)",
+     "autor": "PortSwigger",
+     "idioma": "en",
+     "minutos": 150,
+     "costo_usd": 0,
+     "por_que": "Referencia de la especialidad con laboratorios clasificados por dificultad (WHERE oculto, bypass de login, UNION, blind). Agrega sobre el video los tipos no triviales y la mitigación con consultas parametrizadas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Resuelve en la Web Security Academy los laboratorios Apprentice de SQLi ('retrieval of hidden data' y 'login bypass') y al menos dos de UNION. Escribe cómo corregirías cada consulta con parámetros."
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Distinguir XSS reflejado, almacenado y DOM, explotarlos en un laboratorio y explicar su defensa.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=dSUPfcEtxjk",
+     "tipo": "video",
+     "titulo": "La guía de XSS (Cross Site Scripting): Reflejado, Almacenado y DOM - Español",
+     "autor": "Omar Palomino",
+     "idioma": "es",
+     "minutos": 66,
+     "costo_usd": 0,
+     "por_que": "Explicación en español, con ejemplos, de los tres tipos de XSS y sus sinks; se apoya en Burp (paso 5) y es más extensa que el video corto de SQLi.",
+     "senales": {
+      "vistas": 15189,
+      "likes": 437,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-01-18"
+     },
+     "obtenido_con": "q-039"
+    },
+    {
+     "url": "https://portswigger.net/web-security/cross-site-scripting",
+     "tipo": "curso",
+     "titulo": "Cross-site scripting (Web Security Academy)",
+     "autor": "PortSwigger",
+     "idioma": "en",
+     "minutos": 150,
+     "costo_usd": 0,
+     "por_que": "Amplía el video con contextos de inyección, CSP y laboratorios graduados, incluida la defensa; es la parte práctica del tema.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-014",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Resuelve en PortSwigger: 'Reflected XSS into HTML context with nothing encoded', 'Stored XSS into HTML context with nothing encoded' y 'DOM XSS in document.write sink using source location.search'. Añade una nota de qué codificación de salida los habría evitado."
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Explotar fallos de autenticación y de control de acceso (fuerza bruta, lógica de 2FA, IDOR) y explicar cómo se corrigen.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=4ij6pNoTYmA",
+     "tipo": "video",
+     "titulo": "La Guía del IDOR Bug Bounty & Pentesting",
+     "autor": "El Mago",
+     "idioma": "es",
+     "minutos": 68,
+     "costo_usd": 0,
+     "por_que": "En español, explica IDOR y el control de acceso roto con casos prácticos; es el tema que más falla en aplicaciones reales (A01 del Top 10).",
+     "senales": {
+      "vistas": 4131,
+      "likes": 144,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-05-06"
+     },
+     "obtenido_con": "q-040"
+    },
+    {
+     "url": "https://portswigger.net/web-security/authentication",
+     "tipo": "curso",
+     "titulo": "Authentication vulnerabilities (Web Security Academy)",
+     "autor": "PortSwigger",
+     "idioma": "en",
+     "minutos": 100,
+     "costo_usd": 0,
+     "por_que": "Cubre contraseñas débiles, fuerza bruta y fallos en 2FA con laboratorios; complementa el video, que se centra en acceso y no en autenticación.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-015",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://portswigger.net/web-security/access-control",
+     "tipo": "curso",
+     "titulo": "Access control vulnerabilities and privilege escalation (Web Security Academy)",
+     "autor": "PortSwigger",
+     "idioma": "en",
+     "minutos": 100,
+     "costo_usd": 0,
+     "por_que": "Formaliza escalada horizontal y vertical y los fallos de múltiples pasos; el paso 8 cierra así los tres temas web antes de pasar a cripto.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-015",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Resuelve en PortSwigger al menos 2 laboratorios de autenticación (p. ej. username enumeration y 2FA simple) y 2 de control de acceso (p. ej. 'unprotected admin functionality' e IDOR de datos de otro usuario). Anota cuál es el control del lado del servidor que faltaba."
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Diferenciar cifrado simétrico, asimétrico y hash, crackear hashes con diccionario y resolver retos básicos de criptografía.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=EQsHGbp3TGc",
+     "tipo": "video",
+     "titulo": "Criptografia simétrica y asimétrica - Introducción a la seguridad informática - Parte #6",
+     "autor": "Ergo, Hackers.",
+     "idioma": "es",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Cubre en español el modelo claves compartida vs. par público/privado, que es la base de los retos de crypto.",
+     "senales": {
+      "vistas": 19141,
+      "likes": 435,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-04-30"
+     },
+     "obtenido_con": "q-016"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=fipFxCGfT5E",
+     "tipo": "video",
+     "titulo": "Password Cracking con Hashcat - Behackerpro",
+     "autor": "Behackerpro",
+     "idioma": "es",
+     "minutos": 21,
+     "costo_usd": 0,
+     "por_que": "Lleva los hashes a la práctica: identificar el tipo, ataque de diccionario y reglas con Hashcat, algo que verás en CTF y en post-explotación.",
+     "senales": {
+      "vistas": 9984,
+      "likes": 242,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-05-03"
+     },
+     "obtenido_con": "q-041"
+    },
+    {
+     "url": "https://cryptohack.org/courses/intro/",
+     "tipo": "ejercicio",
+     "titulo": "CryptoHack: curso de introducción y retos",
+     "autor": "CryptoHack",
+     "idioma": "en",
+     "minutos": 150,
+     "costo_usd": 0,
+     "por_que": "Plataforma gratuita de retos de criptografía; el curso Intro enseña codificación, XOR y matemáticas modulares resolviendo flags crypto{...}. Mide lo aprendido en los videos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-023",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Completa en CryptoHack el curso 'Introduction to CryptoHack' (retos de codificación, ASCII/hex/base64, XOR) y luego crackea con Hashcat o John un archivo de hashes MD5/SHA1 que generes tú con una wordlist (rockyou). Documenta el tiempo y por qué una contraseña con sal sería más difícil."
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Elegir un exploit según el servicio detectado, obtener una shell con Metasploit en una máquina de laboratorio y describir el ciclo de explotación.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/live/43wbfCsFefg",
+     "tipo": "video",
+     "titulo": "Aprende a Utilizar METASPLOIT Desde Cero en Menos de 30 Minutos",
+     "autor": "El Pingüino de Mario",
+     "idioma": "es",
+     "minutos": 27,
+     "costo_usd": 0,
+     "por_que": "Explica el framework (módulos, payloads, handlers) con base en los escaneos nmap del paso 4; es la introducción conceptual a la explotación.",
+     "senales": {
+      "vistas": 56849,
+      "likes": 1884,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-09-21"
+     },
+     "obtenido_con": "q-024"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Z8Zzf9juKx4",
+     "tipo": "video",
+     "titulo": "Metasploitable 2 Análisis y Explotación de Vulnerabilidades",
+     "autor": "Jan Jarlin",
+     "idioma": "es",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Aplica lo anterior a una máquina vulnerable de laboratorio, de enumeración a explotación, para que tengas un caso completo antes de hacerlo tú.",
+     "senales": {
+      "vistas": 507,
+      "likes": 9,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-04-09"
+     },
+     "obtenido_con": "q-024"
+    }
+   ],
+   "practica": "En tu red aislada (host-only) levanta Kali y Metasploitable 2, escanea con nmap, y explota al menos dos servicios con Metasploit (por ejemplo vsftpd 2.3.4 y samba). Luego, en Hack The Box 'Starting Point' Tier 0 (gratis) resuelve Meow, Fawn y Dancing, y en TryHackMe las salas 'Metasploit: Introduction' y 'Blue'. Anota nombre del módulo, CVE y por qué funcionó."
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Encontrar y usar vectores de escalada en Linux (SUID, sudo mal configurado, cron, permisos) en un laboratorio guiado.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=gJTJpUOWrv0",
+     "tipo": "video",
+     "titulo": "Escalamiento de Privilegios en Linux con TryHackMe – Parte 2 (SUID)",
+     "autor": "Seguridad & Hacking TV",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Muestra en español cómo se localiza y abusa un binario SUID en una sala de TryHackMe.",
+     "senales": {
+      "vistas": 1428,
+      "likes": 35,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-12-31"
+     },
+     "obtenido_con": "q-017"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=juvTujRVmsc",
+     "tipo": "video",
+     "titulo": "HACKING ÉTICO - Comando sudo -l para ESCALAR PRIVILEGIOS en LINUX",
+     "autor": "El Pingüino de Mario",
+     "idioma": "es",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega el segundo vector clásico (reglas de sudo) y cómo consultarlas con GTFOBins; no repite SUID.",
+     "senales": {
+      "vistas": 7623,
+      "likes": 324,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-04-03"
+     },
+     "obtenido_con": "q-017"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=6Ga2_S7h7Q8",
+     "tipo": "video",
+     "titulo": "Linux Privilege Escalation via Cron Jobs (Root in Minutes)",
+     "autor": "Redfox Cybersecurity",
+     "idioma": "en",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega el tercer vector (tareas cron mal configuradas), que no cubren los videos en español encontrados; está en inglés.",
+     "senales": {
+      "vistas": 454,
+      "likes": 3,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-11-01"
+     },
+     "obtenido_con": "q-017"
+    },
+    {
+     "url": "https://tryhackme.com/resources/blog/free-red-teaming-training-on-tryhackme-to-build-your-skills-in-2026",
+     "tipo": "ejercicio",
+     "titulo": "TryHackMe: salas gratuitas de escalada (Linux Privilege Escalation, Linux PrivEsc Arena)",
+     "autor": "TryHackMe",
+     "idioma": "en",
+     "minutos": 180,
+     "costo_usd": 0,
+     "por_que": "La guía lista como gratuitas 'Linux Privilege Escalation', 'Linux PrivEsc Arena' y 'Sudo Buffer Overflow': máquinas legales donde aplicar los tres vectores.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-026",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Completa en TryHackMe 'Linux Privilege Escalation' y 'Linux PrivEsc Arena': escala por al menos SUID, sudo y cron. Para cada una escribe: pista de enumeración (find / -perm -4000, sudo -l, cat /etc/crontab), exploit y mitigación."
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Reconocer los vectores de escalada en Windows (privilegios de token, servicios, credenciales) y escalar en una máquina guiada.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=biaFbiYPgfs",
+     "tipo": "video",
+     "titulo": "como escalar privilegios en windows | tryhackme ice",
+     "autor": "Ciber Hackish",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Recorre en español una escalada en Windows sobre una sala gratuita (Ice); el cambio de sistema operativo evita repetir el paso 11.",
+     "senales": {
+      "vistas": 1654,
+      "likes": 31,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-04-20"
+     },
+     "obtenido_con": "q-018"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=0ywXGqSt9sI",
+     "tipo": "video",
+     "titulo": "Ejemplo ESCALADA de PRIVILEGIOS en WINDOWS | Privilegio SeImpersonatePrivilege",
+     "autor": "El Pingüino de Mario",
+     "idioma": "es",
+     "minutos": 1,
+     "costo_usd": 0,
+     "por_que": "Resumen de un vector concreto muy frecuente (SeImpersonatePrivilege) que complementa el recorrido anterior.",
+     "senales": {
+      "vistas": 12263,
+      "likes": 837,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-07-04"
+     },
+     "obtenido_con": "q-018"
+    }
+   ],
+   "practica": "En TryHackMe completa 'Windows PrivEsc' y/o 'Ice' y 'Blue' (listadas como gratuitas en la guía). Para una de ellas escribe qué privilegio, servicio o credencial permitió la escalada y cómo se mitigaría."
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Aplicar un método de resolución de CTF (enumerar, hipótesis, explotar, bandera), distinguir las categorías web, crypto, forense, reversing y pwn, y resolver retos fáciles de picoGym.",
+   "recursos": [
+    {
+     "url": "https://m.youtube.com/live/2rnFmf4t5u8",
+     "tipo": "video",
+     "titulo": "FASE-CYBER: Metodología para Resolver Máquinas CTF en HTB",
+     "autor": "Academia de Ciberseguridad",
+     "idioma": "es",
+     "minutos": 21,
+     "costo_usd": 0,
+     "por_que": "Propone un método de fases para atacar una máquina CTF; ordena lo aprendido en los pasos 4 a 12 en un flujo repetible.",
+     "senales": {
+      "vistas": 370,
+      "likes": 15,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-03-19"
+     },
+     "obtenido_con": "q-037"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=xolchnlfPAk",
+     "tipo": "video",
+     "titulo": "Intro to CTF - Cryptography, Password Cracking, Log Analysis",
+     "autor": "club-eh | ethical hacking club",
+     "idioma": "en",
+     "minutos": 44,
+     "costo_usd": 0,
+     "por_que": "Muestra cómo se ven retos de varias categorías en un CTF universitario: cripto, cracking de contraseñas y análisis de logs. Está en inglés.",
+     "senales": {
+      "vistas": 2124,
+      "likes": 38,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-10-03"
+     },
+     "obtenido_con": "q-019"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=w_AU3Z723Ps",
+     "tipo": "video",
+     "titulo": "Resolviendo 3 Retos CTF de PicoCTF (Nivel Fácil) | CTF WALKTHROUGH",
+     "autor": "viepaix",
+     "idioma": "es",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Muestra en español tres retos fáciles de picoCTF resueltos de punta a punta, listo para que ahora tú hagas los tuyos.",
+     "senales": {
+      "vistas": 189,
+      "likes": 2,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-03-30"
+     },
+     "obtenido_con": "q-037"
+    }
+   ],
+   "practica": "En picoGym (play.picoctf.org, gratuito con cuenta) resuelve los retos de General Skills de nivel fácil, como 'Warmed Up', 'strings it', 'First Grep' y 'PW Crack 1', y un reto de cada categoría Web, Crypto y Forensics. Lleva una tabla categoría / técnica / herramienta. No consultes soluciones hasta intentarlo 30 minutos."
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Analizar evidencia forense básica (imagen de disco, archivos, memoria) con herramientas libres y extraer artefactos o banderas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=HNZ1RSLgdLY",
+     "tipo": "video",
+     "titulo": "Taller de Resolución de retos forenses en CTF's por Rafael López C0r0n4CON",
+     "autor": "AllPentesting",
+     "idioma": "es",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Taller en español sobre cómo se resuelven retos forenses de CTF (formatos de archivo, metadatos, volcados); es la parte forense de las categorías del paso 13.",
+     "senales": {
+      "vistas": 1513,
+      "likes": 27,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-04-20"
+     },
+     "obtenido_con": "q-020"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=iIJ2nFu1Pjc",
+     "tipo": "video",
+     "titulo": "AUTOPSY: análisis FORENSE de un disco paso a paso | Blue Team",
+     "autor": "Roger Biderbost",
+     "idioma": "es",
+     "minutos": 34,
+     "costo_usd": 0,
+     "por_que": "Agrega la herramienta Autopsy sobre una imagen de disco, con casos de recuperación de archivos, que el taller solo menciona.",
+     "senales": {
+      "vistas": 5191,
+      "likes": 187,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-02-22"
+     },
+     "obtenido_con": "q-020"
+    },
+    {
+     "url": "https://tryhackme.com/free-rooms",
+     "tipo": "ejercicio",
+     "titulo": "TryHackMe: salas gratuitas (más de 650)",
+     "autor": "TryHackMe",
+     "idioma": "en",
+     "minutos": 120,
+     "costo_usd": 0,
+     "por_que": "Catálogo de salas gratuitas; ahí encuentras las salas forenses indicadas en la práctica, que dan evidencia lista para analizar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Completa en TryHackMe las salas 'Intro to Digital Forensics' y 'Autopsy' (aparecen como gratuitas en la guía de 2026) y un reto de Forensics en picoGym. Documenta qué artefacto (metadato, archivo borrado, proceso) llevó a la bandera."
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Inspeccionar un binario (strings, gdb, Ghidra), entender un desbordamiento de búfer simple y resolver retos fáciles de reversing y pwn.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=aQICC0EtG90",
+     "tipo": "video",
+     "titulo": "INGENIERIA INVERSA USANDO GHIDRA (Herramienta de la NSA) | Tutorial",
+     "autor": "Mr Código Fuente",
+     "idioma": "es",
+     "minutos": 19,
+     "costo_usd": 0,
+     "por_que": "Primer paso en español de ingeniería inversa: cargar un binario en Ghidra, leer la lista de funciones y el pseudocódigo.",
+     "senales": {
+      "vistas": 60527,
+      "likes": 1951,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-08-31"
+     },
+     "obtenido_con": "q-030"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=C06r6DfCxpA",
+     "tipo": "video",
+     "titulo": "Aprende a Explotar un BUFFER OVERFLOW Paso a Paso | Preparación Certificación eCPPTv2",
+     "autor": "El Pingüino de Mario",
+     "idioma": "es",
+     "minutos": 31,
+     "costo_usd": 0,
+     "por_que": "Explica un desbordamiento de búfer paso a paso en una máquina vulnerable, la base del pwn; agrega sobre Ghidra la parte de explotación.",
+     "senales": {
+      "vistas": 16092,
+      "likes": 580,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-01-13"
+     },
+     "obtenido_con": "q-032"
+    },
+    {
+     "url": "https://pwn.college/ctf-archive/picoctf2019/",
+     "tipo": "ejercicio",
+     "titulo": "pwn.college: archivo de picoCTF 2019 (retos PWN y REV)",
+     "autor": "pwn.college",
+     "idioma": "en",
+     "minutos": 180,
+     "costo_usd": 0,
+     "por_que": "Archivo con retos PWN y REV de picoCTF 2019 (Vault Door, asm1, entre otros) que se ejecutan por SSH; la página muestra la lista sin login pero iniciarlos requiere cuenta gratuita.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-005",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Resuelve en pwn.college (archivo picoCTF 2019) retos fáciles de REV como 'asm1' y un 'Vault Door', usando strings, gdb o Ghidra, y un reto PWN básico si puedes. Escribe en 5 líneas por qué un buffer overflow permite sobrescribir la dirección de retorno."
+  },
+  {
+   "n": 16,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Resolver una máquina completa y redactar un write-up reproducible que una otra persona pueda seguir.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=fLhjvH1_YkI",
+     "tipo": "video",
+     "titulo": "Simple CTF - TryHackMe | Walkthrough en español | Dificultad: Fácil",
+     "autor": "xerosec",
+     "idioma": "es",
+     "minutos": 44,
+     "costo_usd": 0,
+     "por_que": "Muestra una máquina completa de punta a punta (enumeración, web, escalada) y cómo narrarla; cierra la ruta aplicando todo lo anterior.",
+     "senales": {
+      "vistas": 1759,
+      "likes": 63,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-06-29"
+     },
+     "obtenido_con": "q-029"
+    }
+   ],
+   "practica": "1) Resuelve la sala gratuita 'Simple CTF' de TryHackMe sin mirar el video hasta tener un avance propio. 2) Escribe un write-up en Markdown con: objetivo y alcance autorizado, reconocimiento (nmap), explotación, escalada, banderas, mitigaciones y lecciones. 3) Añade un write-up de un reto de picoGym o de un nivel de Bandit. Publica solo write-ups de plataformas que lo permiten (nunca máquinas activas de pago)."
+  }
+ ],
+ "horas_totales": 60.0,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "hacking ético ley delitos informáticos autorización pentesting alcance reglas de compromiso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.scribd.com/document/1028686606/Modulo-2",
+    "https://platzi.com/cursos/ethical-hacking/contratos-reglas-de-compromisos-clausula-de-no-com/",
+    "https://www.incibe.es/empresas/blog/el-hacking-etico-y-sus-beneficios-el-mundo-empresarial",
+    "https://www.sentinelone.com/es/cybersecurity-101/cybersecurity/ethical-hacker/",
+    "https://es.scribd.com/document/1000488404/CEH-Module2-Esp",
+    "https://core.ac.uk/download/344735201.pdf",
+    "https://revistas.uca.es/index.php/ciberdata/article/download/12418/12921/68930",
+    "https://www.aprender21.com/blog/hacking-etico-para-principiantes-guia",
+    "https://www.sentinelone.com/es/cybersecurity-101/cybersecurity/ethical-hacking/",
+    "https://www.telefonica.com/es/sala-comunicacion/blog/hacking-etico-que-es/",
+    "https://www.malwarebytes.com/es/cybersecurity/basics/what-is-ethical-hacking",
+    "https://repositorioinstitucional.buap.mx/bitstreams/e4ff8e85-b59b-465e-b3b3-47746966a289/download",
+    "https://www.ionos.com/es-us/digitalguide/servidores/seguridad/que-es-el-ethical-hacking.md",
+    "https://t4ifi.github.io/posts/hacking-etico-desde-cero-introduccion",
+    "https://leanpub.com/read/hacking-0x41/leanpub-auto-qu-es-hacking-hackers-y-ciberdelitos",
+    "https://actascoloquiogiannini.uchile.cl/index.php/RCHDT/article/download/67546/74234/270182",
+    "https://www.pandasecurity.com/es/mediacenter/hacker-sombrero-blanco/?amp=1"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "OverTheWire Bandit wargame",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://cs.carleton.edu/faculty/jondich/courses/comps_f24/assignments/01-otw-bandit.html",
+    "https://dev.to/didymus/engaging-in-overthewire-s-wargames-1hgp",
+    "https://cs.carleton.edu/faculty/jondich/courses/cs338_f24/assignments/03-bandit.html",
+    "https://amr-bash.github.io/docs/wargames/bandit/",
+    "https://www.github.com/shashankp914/Over-the-wire-wargames-Solutions",
+    "https://tech.yahoo.com/computing/articles/played-free-linux-skills-game-190016275.html",
+    "https://www.github.com/topics/wargames-bandit",
+    "https://home.adelphi.edu/~ni21347/cybersecgames/OverTheWire/Bandit/index.html",
+    "https://www.freecodecamp.org/news/improve-hacking-skills-by-playing-wargames/",
+    "https://www.freecodecamp.org/news/improve-you-cybersecurity-command-line-skills-bandit-overthewire-game-walkthrough/",
+    "https://charystag.github.io/tutorials/overthewire/bandit_challenge/print.html",
+    "https://tylerpacey.github.io/posts/OTW-Bandit-Intro/",
+    "https://dc20505.github.io/writeups/otw/bandit/",
+    "https://pauliusuk.github.io/posts/2024/bandit-overthewire.org",
+    "https://nyoshimizu.github.io/blog/2016/10/04/Bandit-Over-The-Wire",
+    "https://whoisjustinngo.github.io/posts/over-the-wire-bandit",
+    "https://infosecwriteups.com/overthewire-bandit-wargame-writeup-a6883440bbd6",
+    "https://axcheron.github.io/writeups/otw/bandit",
+    "https://infosecwriteups.com/over-the-wire-wargames-bandit-level-0-to-10-walkthrough-97015bfc6538",
+    "https://scottctaylor12.github.io/otw-bandit0-5.html",
+    "https://dog.nishinoo.people.aws.dev/tags/wargame",
+    "https://elvis.hcw.ac.at/wiki/index.php/OverTheWire_CTF_Wargames",
+    "https://ra2302.github.io/posts/OverTheWire",
+    "https://awesome.ecosyste.ms/projects/github.com%2Fnotmorphus%2Foverthewire-bandit",
+    "https://centlinux.com/overthewire-bandit-walkthrough/",
+    "https://awesome.ecosyste.ms/projects/github.com%2Fgiatraskon%2Foverthewire-wargames-solutions",
+    "https://dog.nishinoo.people.aws.dev/posts/bandit-wargame",
+    "https://hackerdna.com/blog/overthewire-wargames-guide"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "curso hacking ético desde cero S4vitar introducción",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=79JygZ7DUqw",
+    "https://www.youtube.com/watch?v=bquM3077ljk",
+    "https://www.youtube.com/watch?v=6RIF8-b94Ks",
+    "https://www.youtube.com/watch?v=14vXC9L0SCE",
+    "https://m.youtube.com/watch?v=duTrY3hhMo0",
+    "https://www.youtube.com/playlist?list=PL2Z95CSZ1N4FGTkt5FPscS6n-QqN1dRCX",
+    "https://www.youtube.com/@S4viSinFiltro",
+    "https://www.youtube.com/watch?v=vqRZQ1QqvQk",
+    "https://m.youtube.com/live/fUs1LM2b3JA",
+    "https://www.youtube.com/watch?v=O5ZXb8uo7ao"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "PortSwigger Web Security Academy SQL injection",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/roberson-io/portswigger",
+    "https://medium.com/@dipikanta.dutta/portswigger-web-security-academy-labs-sql-injection-practitioner-level-6905aad2b6a5",
+    "https://portswigger.net/web-security/sql-injection/blind/lab-out-of-band-data-exfiltration",
+    "https://portswigger.net/web-security/sql-injection/blind/lab-sql-injection-visible-error-based",
+    "https://rouvin.gitbook.io/ibreakstuff/websec/sql-injection/sql-injection-portswigger-writeup",
+    "https://rouvin.gitbook.io/ibreakstuff/website-security/sql-injection/sql-injection-portswigger-writeup",
+    "https://medium.com/p/37dfa4856d50",
+    "https://www.portswigger.net/web-security/sql-injection/blind/lab-conditional-errors",
+    "https://portswigger.net/web-security/sql-injection",
+    "https://ahmed-tarek.gitbook.io/security-notes/portswigger-labs/sql-injection",
+    "https://forum.portswigger.net/thread/about-the-web-academy-content-7304c70d",
+    "https://forum.portswigger.net/thread/lab-sql-injection-vulnerability-in-where-clause-allowing-retrieval-of-hidden-data-18546755",
+    "https://forum.portswigger.net/thread/webacademy-bug-in-explanation-of-blind-sqli-e1a1fb70",
+    "https://dev-angelist.gitbook.io/writeups-and-walkthroughs/portswigger-web-security-academy/server-side-vulnerabilities/sql-injection",
+    "https://valihakuryuko.github.io/blog/sqli-labs.html",
+    "https://tomfieber.github.io/resources/Labs/PortSwigger/SQL-Injection/sqli-lab-2",
+    "https://forum.portswigger.net/thread/blind-sql-injection-with-conditional-responses-on-websecurity-academy-8763fe42",
+    "https://forum.portswigger.net/thread/broken-lab-in-academy-0647e483c67ab3",
+    "https://younestasra-r4z3rsw0rd.github.io/posts/SQL-Injection-Labs"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "picoCTF primer gym practice challenges",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://picoctf.com/get_started.html",
+    "https://djm89uk.github.io/picogym_gs.html",
+    "https://primer.picoctf.com",
+    "https://picoctf.org/resources.html",
+    "https://github.com/dzzlr/picoCTF-GYM",
+    "https://pwn.college/ctf-archive/picoctf2019/",
+    "https://github.com/cloudkevin/picoCTF",
+    "https://github.com/alenzen/ctf-primer",
+    "https://huggingface.co/datasets/kyleavery/picoctf",
+    "https://picoctf-org.pages.dev",
+    "https://www.usenix.org/system/files/conference/ase17/ase17_paper_burns.pdf",
+    "https://hedeenza.github.io/arborealrepository/2024/09/20/picoctf-easy-challenges-complete",
+    "https://picoctf.com/about.html",
+    "https://www.picoctf.com/pdfs/picoCTF_report_June_2013.pdf",
+    "https://edit.tosdr.org/documents/3930",
+    "https://djm89uk.github.io/picogym_re.html",
+    "https://dev.to/lambdamamba/ctf-writeup-picoctf-2022-a4i",
+    "https://huggingface.co/datasets/kyleavery/picoctf/viewer/default/test"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "curso hacking ético gratis español playlist youtube pentesting desde cero",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=s01g8hblBjM",
+    "https://www.youtube.com/watch?v=lUr9C05NfPM",
+    "https://www.youtube.com/watch?v=vqRZQ1QqvQk",
+    "https://www.youtube.com/playlist?list=PLa8PF7Z_n1hWZa8Tz78GAHrk17ELpGy1u",
+    "https://www.youtube.com/watch?v=S1map8-5gRg",
+    "https://www.youtube.com/channel/UCHWzlQ-UK8sR0HWAYr06XBw",
+    "https://m.youtube.com/live/fUs1LM2b3JA",
+    "https://www.youtube.com/playlist?list=PLuW9TowYhe9o-P88G-flTVyJTRYuhtLt0",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=fUs1LM2b3JA",
+    "https://www.youtube.com/playlist?list=PLMd59HZRUmEg539WgqJjbsvto4V3fRwn5"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "Wireshark curso español análisis de tráfico TCP/IP puertos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Vh4m6o8LhZc",
+    "https://www.youtube.com/watch?v=I7zlZ1bQuQQ",
+    "https://www.youtube.com/watch?v=39Ik3l1jvUA",
+    "https://www.youtube.com/watch?v=BcpykHW_Qr0",
+    "https://www.youtube.com/watch?v=K5UnKwTKHJc",
+    "https://youtube.com/watch?ntb=1&v=3apixwRwv98",
+    "https://www.youtube.com/watch?v=-nOuyxwg5ZI",
+    "https://www.youtube.com/watch?v=L8wA2ro638M",
+    "https://www.youtube.com/watch?v=Moe5Mj_Wo5w",
+    "https://www.youtube.com/watch?v=L8kSqSSZ0Ug"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "nmap tutorial escaneo de puertos español hacking ético",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=baqculpc5U0",
+    "https://www.youtube.com/watch?v=OmH2ZfNvAEE",
+    "https://www.youtube.com/watch?v=bYMR3HHUtWQ",
+    "https://www.youtube.com/watch?v=DCghkF2k5Bg",
+    "https://www.youtube.com/watch?v=hbbCbKf4Snk",
+    "https://www.youtube.com/watch?v=1qvnVN31PS0",
+    "https://www.youtube.com/watch?v=O15lPJUyeCA",
+    "https://www.youtube.com/watch?v=QDCmTRX6iqo",
+    "https://www.youtube.com/watch?v=8n-GfcPOM_I",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=U5A3szBzne0"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "TryHackMe free rooms Pre Security Linux Fundamentals Nmap",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/spamegg1/tryhackme",
+    "https://github.com/Sa-m-anta/tryhackme-free-rooms",
+    "https://github.com/itsmeradiant/Tryhackme-Rooms",
+    "https://github.com/abdellahoulgriss/Awesome-TryHackMe-Free-Labs",
+    "https://tryhackme.com/resources/blog//free_path",
+    "https://tryhackme.com/r/resources/blog/free_path",
+    "https://1dgk.github.io/2024/01/15/tryhackme-free-rooms.html",
+    "https://tryhackme.com/r/resources/blog/free-offensive-security-training",
+    "https://github.com/SpriteCT/TryHackMe",
+    "https://tryhackme.com/resources/blog/free_path",
+    "https://github.com/uttambodara/TryHackMeRoadmap",
+    "https://github.com/7r00t/tryhackme-free-rooms",
+    "https://github.com/0xfke/500-free-TryHackMe-rooms",
+    "https://urlscan.io/result/55f936db-c34d-4553-982b-8a92eb303a5f/content",
+    "https://github.com/0xkrnn/TryHackMe-Rooms",
+    "https://github.com/Esther7171/TryHackMe-Walkthroughs",
+    "https://github.com/reptile0bug/Tryhackme-RoadMap",
+    "https://tryhackme.com/free-rooms",
+    "https://tryhackme.com/resources/blog/free-tryhackme-training-to-learn-cyber-security-in-2026"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "Hack The Box Starting Point free machines Meow Fawn Dancing",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/NullVectorSec/htb-labs-starting-point",
+    "https://my-writeup.pages.dev/writeups/htb-starting-point",
+    "https://cyberkshetra.gitbook.io/noels-cyberkshetra-blogspace/hack-the-box-starting-point-machines/meow",
+    "https://tsheringphuntsho18.github.io/posts/SWS101_FlippedClass2",
+    "https://oscp-exodussec.gitbook.io/cheatsheet55/htb/starting-point",
+    "https://habr.com/en/articles/922580/comments",
+    "https://rawsec-blog.netlify.app/en/HackTheBox-StartingPoint-write-up",
+    "https://habr.com/en/articles/921562/comments",
+    "https://github.com/Rao-Pranava/Meow",
+    "https://dev.to/er/hack-the-box-meow-telnet-301g",
+    "https://w1thre.vercel.app/blog/htb-starting-point",
+    "https://old.fbpe.org/hack-the-box-starting-point-dancing-walkthrough-beginner-friendly.html",
+    "https://hashnode.com/tag/hackingmethodology",
+    "https://frncscrlnd.github.io/writeups/hackthebox/Meow",
+    "https://hackmd.io/@cS-y0iXdT0Opoe3Z1N0eHA/H1bebJbSkx",
+    "https://adambytes.github.io/htb-posts/Tier0/HTB-Meow.html",
+    "https://thelocalh0st.github.io/posts/meowHTB",
+    "https://hashnode.com/posts/htb-meow-walkthrough/634ec875ffe34d56ce223c19",
+    "https://dev.to/shiahalan/meow-hackthebox-write-up-3j0b"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "curso Linux para hackers terminal comandos básicos ciberseguridad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=VfFGr0iGnYo",
+    "https://www.youtube.com/watch?v=IkuPKJmhTi4",
+    "https://www.youtube.com/watch?v=efz0gwQjqzA",
+    "https://www.youtube.com/watch?v=xCDri860NJI",
+    "https://www.youtube.com/watch?v=u2nDa7oM1tY",
+    "https://www.youtube.com/watch?v=BMlS0fTVvvg",
+    "https://www.youtube.com/watch?v=4CRR4-QakcE",
+    "https://www.youtube.com/watch?v=NAFnmS6VJw4",
+    "https://www.youtube.com/watch?v=8kVJHkr29Ho",
+    "https://www.youtube.com/watch?v=dzsW9iZ2IKs"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "OWASP Top 10 explicado español vulnerabilidades web inyección SQL XSS",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=j9eSraXRDFU",
+    "https://www.youtube.com/watch?v=J-Xy7uqpPgs",
+    "https://www.youtube.com/watch?v=mP6BqaGML6I",
+    "https://m.youtube.com/watch?v=boMH4S-XplE",
+    "https://www.youtube.com/watch?v=49Byc4PyY4E",
+    "https://www.youtube.com/playlist?list=PLYcSVQ3HhmE2EnVavxBttButsMW92P5Y1",
+    "https://www.youtube.com/watch?v=v1JN34cmeYE",
+    "https://www.youtube.com/watch?v=rCEN1DpcNcc",
+    "https://www.youtube.com/watch?v=FR9zU5ay9WE",
+    "https://www.youtube.com/watch?v=dnOBaBy5pkQ"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "OWASP Top 10 2021 official",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://owasp.org/Top10/2021/",
+    "https://top10.owasp.org/2021/A00_2021_Introduction/",
+    "https://top10.owasp.org/2021/A00_2021_How_to_use_the_OWASP_Top_10_as_a_standard/",
+    "https://top10.owasp.org/2021/0x00_2021-notice/",
+    "https://owasp.org/projects/top-ten",
+    "https://devguide.owasp.org/es/02-foundations/05-top-ten/",
+    "https://cheatsheetseries.owasp.org/IndexTopTen.html",
+    "https://owasp.org/Top10/2021/A01_2021-Broken_Access_Control/",
+    "https://owasp.org/Top10/2021/A02_2021-Cryptographic_Failures/",
+    "https://owasp.org/Top10/2021/A11_2021-Next_Steps/"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "PortSwigger Web Security Academy cross-site scripting XSS labs",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://portswigger.net/web-security",
+    "https://portswigger.net/web-security/cross-site-scripting",
+    "https://portswigger.net/web-security/all-topics",
+    "https://portswigger.net/web-security/cross-site-scripting/cheat-sheet",
+    "https://portswigger.net/web-security/cross-site-scripting/reflected/lab-html-context-nothing-encoded",
+    "https://portswigger.net/web-security/cross-site-scripting/stored/lab-html-context-nothing-encoded",
+    "https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-document-write-sink",
+    "https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-dom-xss-reflected",
+    "https://portswigger.net/web-security/cross-site-scripting/contexts/lab-html-context-with-most-tags-and-attributes-blocked",
+    "https://portswigger.net/web-security/cross-site-scripting/content-security-policy/lab-csp-bypass"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "PortSwigger Web Security Academy authentication vulnerabilities access control",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://portswigger.net/web-security/authentication",
+    "https://portswigger.net/web-security/access-control",
+    "https://portswigger.net/web-security/oauth",
+    "https://portswigger.net/web-security/learning-paths/server-side-vulnerabilities-apprentice",
+    "https://portswigger.net/web-security/all-materials",
+    "https://portswigger.net/web-security/jwt",
+    "https://portswigger.net/web-security/all-labs",
+    "https://portswigger.net/web-security/authentication/multi-factor",
+    "https://portswigger.net/web-security/all-materials/detailed",
+    "https://portswigger.net/web-security/api-testing/top-10-api-vulnerabilities"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "criptografía básica hashes cifrado simétrico asimétrico curso español CTF",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ZGdEKNl7JSo",
+    "https://www.youtube.com/watch?v=TmTe3DAQKRE",
+    "https://www.youtube.com/watch?v=awLk3jES1l8",
+    "https://www.youtube.com/watch?v=7brDAhRVbnc",
+    "https://www.youtube.com/watch?v=SIIqLgqRMCo",
+    "https://www.youtube.com/watch?v=EQsHGbp3TGc",
+    "https://www.youtube.com/watch?v=qGVjQuX4ryY",
+    "https://www.youtube.com/watch?v=eabCYA51tOU",
+    "https://www.youtube.com/watch?v=BSOzLKglIJg",
+    "https://youtube.com/watch?pp=ygUaI2NyaXB0b2dyYWZpYWRlc2NvbXBsaWNhZGE%3D&v=8ZXuUa9ldNI"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "escalada de privilegios Linux curso español SUID sudo cron",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=v_IpB98OzeI",
+    "https://www.youtube.com/watch?v=gJTJpUOWrv0",
+    "https://www.youtube.com/watch?v=0ophSt_AxcA",
+    "https://www.youtube.com/watch?v=gUtO58QUqck",
+    "https://www.youtube.com/watch?v=6Ga2_S7h7Q8",
+    "https://www.youtube.com/shorts/gs9PzuiPQ7o",
+    "https://www.youtube.com/watch?v=nj-dYB3D2dA",
+    "https://youtube.com/watch?pp=ygUMI3NnaWRwcml2ZXNj&v=xLYbK_1ADh8",
+    "https://www.youtube.com/watch?v=juvTujRVmsc",
+    "https://www.youtube.com/watch?v=mSDY5NZ7keU"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "escalada de privilegios Windows hacking ético español máquina",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=QblWvwIo_dU",
+    "https://www.youtube.com/watch?v=dMxDLZ7zyew",
+    "https://www.youtube.com/watch?v=biaFbiYPgfs",
+    "https://www.youtube.com/live/LIS9MNKAn7w",
+    "https://www.youtube.com/watch?v=kIE2N3hwuXg",
+    "https://www.youtube.com/watch?v=vcAYiGi0ovs",
+    "https://www.youtube.com/watch?v=0ywXGqSt9sI",
+    "https://www.youtube.com/watch?v=ffDS2_tICoY&vl=es-ES",
+    "https://www.youtube.com/watch?v=FiaxU8ttAmo",
+    "https://www.youtube.com/watch?v=GhNusvNx8oM"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "CTF para principiantes categorías web crypto forense reversing pwn español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/shorts/2OHjB11otAg",
+    "https://www.youtube.com/watch?v=aZyE1tgMGfw",
+    "https://www.youtube.com/playlist?list=PLgZKDJ-J6MQuB6VhKOm8F0wJKKaRBkDT3",
+    "https://www.youtube.com/watch?v=3Mqyc7kOElk",
+    "https://www.youtube.com/watch?v=76QFfsr1W30",
+    "https://www.youtube.com/watch?v=qA6ajf7qZtQ",
+    "https://www.youtube.com/watch?v=xolchnlfPAk",
+    "https://www.youtube.com/watch?v=adWbZDs72QM",
+    "https://www.youtube.com/watch?v=8Cbz1e3motE",
+    "https://www.youtube.com/watch?v=dAsujQ_OPEk"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "forense digital básico CTF esteganografía análisis de archivos autopsy volatility español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=i2ApD_3MXuE",
+    "https://www.youtube.com/watch?v=V45omZ1E8Mo",
+    "https://www.youtube.com/watch?v=HNZ1RSLgdLY",
+    "https://www.youtube.com/watch?v=iIJ2nFu1Pjc",
+    "https://www.youtube.com/watch?v=tTTisEOV4PU",
+    "https://www.youtube.com/watch?v=csK-k_tqU-E",
+    "https://arxiv.org/pdf/2602.00160",
+    "https://clinicaltrials.gov/study/NCT01541995",
+    "https://www.youtube.com/watch?v=Cs0Gc3GtfZY"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "hacking ético ética y legalidad qué es legal y qué no, alcance, autorización por escrito, delitos informáticos México",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=m_MECYyA1pA",
+    "https://www.youtube.com/watch?v=J5mUzc6rQOo",
+    "https://www.youtube.com/watch?v=ofZp2K8D2CA",
+    "https://www.youtube.com/watch?v=FZDamZiIOkE",
+    "https://www.youtube.com/watch?v=P4Pmi25r8Tg",
+    "https://www.youtube.com/watch?v=Tgz2cpslH30",
+    "https://www.youtube.com/watch?v=rpWXrKaVEmc",
+    "https://www.youtube.com/watch?v=Ve8c3e5Uy6k",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=ncMk42EmKV8",
+    "https://www.youtube.com/watch?v=hXEHsx68V7I"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "Cisco Networking Academy free course Networking Basics Ethical Hacker Introduction to Cybersecurity",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.cisco.com/site/us/en/learn/training-certifications/training/netacad/index.html",
+    "https://www.cisco.com/c/m/en_sg/partners/cisco-networking-academy/emear-courses.html",
+    "https://www.cisco.com/c/m/en_sg/sec-offerings/index.html",
+    "https://www.cisco.com/c/m/en_sg/partners/cisco-networking-academy/index.html",
+    "https://ec.linkedin.com/in/elizabeth-v%C3%A9liz-8b14b6241",
+    "https://www.netacad.com/llms.txt",
+    "https://bd.linkedin.com/in/efazahmed229",
+    "https://cr.linkedin.com/in/ricardo-fern%C3%A1ndez-d%C3%ADaz-a6a92750",
+    "https://cr.linkedin.com/in/sebastian-jacob-duran-duarte-a6b969373",
+    "https://ec.linkedin.com/in/michael-silva-ordo%C3%B1ez-803664185",
+    "https://training.csx.cam.ac.uk/gdp/theme?id=2803397",
+    "https://det.wi.gov/Documents/Skills%20for%20All%20Flyer_2022_WI.pdf",
+    "https://www.norfolk.gov.uk/itcourses",
+    "https://norfolk.gov.uk/40312",
+    "https://ictskillnet.ie/?p=6264",
+    "https://org.osu.edu/isa/?p=254",
+    "https://cisco.com/c/m/en_sg/partners/cisco-networking-academy",
+    "https://medium.com/thesecmaster/the-cisco-networking-academy-platform-skillsforall-offering-free-tech-courses-for-all-2fef4217a952",
+    "https://sas.arkansas.gov/state-technology/cybersecurity/cyber-center-of-excellence/arkansas-cisco-networking-academy/",
+    "https://www.edutech.nd.gov/northdakotacitizensskillsforall"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "CryptoHack free cryptography challenges introduction",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://cryptohack.org/challenges/introduction",
+    "https://cryptohack.org/courses/intro/",
+    "https://cryptohack.org/faq/",
+    "https://dev.to/z0ey777/cryptohack-challenges-3286",
+    "https://cryptohack.org/challenges",
+    "https://hackerdna.com/blog/cryptohack",
+    "https://cryptohack.org/courses/intro/fflags",
+    "https://cryptohack.org/user/binucq/",
+    "https://cryptohack.org/user/n3Rd/",
+    "https://cryptohack.org/user/adib/",
+    "https://hackmd.io/@K-DA/HyCYe6kW3",
+    "https://www.cryptohack.org",
+    "https://captainmich.github.io/programming_language/CTF/Challenge/CryptoHack/introduction.html",
+    "https://hackmd.io/@tahaafarooq/introduction-to-cryptohack-writeup",
+    "https://blog.cryptohack.org/new-challenges-nov-2020",
+    "https://www.cryptohack.org/challenges/web/",
+    "https://korben.info/en/learn-cryptography-while-having-fun.html",
+    "https://www.cryptohack.org/challenges/general",
+    "https://i-programmer.info/news/149-security/13633-play-a-learn-with-cryptohack.html"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "Metasploit tutorial español explotación laboratorio Metasploitable",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Z8Zzf9juKx4",
+    "https://www.youtube.com/watch?v=9hhn9PHlNs0",
+    "https://www.youtube.com/watch?v=zCx3CQcdNW4",
+    "https://www.youtube.com/watch?v=cS9G2Vys_0Q",
+    "https://www.youtube.com/watch?v=dlQX5stQh4U",
+    "https://www.youtube.com/watch?v=QKROZGk6cpQ",
+    "https://www.youtube.com/live/43wbfCsFefg",
+    "https://www.youtube.com/watch?v=keTuQGSGo6c",
+    "https://www.youtube.com/watch?v=Uugu_XUjPTA",
+    "https://www.youtube.com/watch?v=1YX59r6GKrU"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "Burp Suite tutorial español pentesting web proxy repeater intruder",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=DqNMVAUUa-E",
+    "https://www.youtube.com/watch?v=6IDpEKcQ7yk",
+    "https://m.youtube.com/watch?v=Fag0QnQ3aiE",
+    "https://www.youtube.com/watch?v=ejKihcug10E",
+    "https://www.youtube.com/watch?v=nC9D1ES-nmo",
+    "https://www.youtube.com/watch?v=qzvHvEhOs50",
+    "https://www.youtube.com/watch?v=aLmK3zZy1S0",
+    "https://www.youtube.com/watch?v=yxHVgk8O7xc",
+    "https://www.youtube.com/watch?v=Wkn3FeKUSTA",
+    "https://www.youtube.com/playlist?list=PL8j1j35M7wtI4IvNS7ItrM8dTYXx2nYfX"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "TryHackMe room Linux Fundamentals Part 1",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://tryhackme.com/room/linuxfundamentalspart1",
+    "https://tryhackme.com/module/linux-fundamentals",
+    "https://tryhackme.com/resources/blog/free_path",
+    "https://prod-load-balancer.tryhackme.com/module/linux-fundamentals",
+    "https://tryhackme.com/resources/blog/free-red-teaming-training-on-tryhackme-to-build-your-skills-in-2026",
+    "https://tryhackme.com/path/outline/cybersecurity101",
+    "https://tryhackme.com/forum/thread/61298f7b31d9490047c117ae",
+    "https://tryhackme.com/room/linuxfilesystemanalysis",
+    "https://tryhackme.com/room/adbasicenumeration",
+    "https://tryhackme.com/room/linuxagency"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "TryHackMe room Nmap free room, Wireshark: The Basics, Linux PrivEsc",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://tryhackme.com/resources/blog/free_path",
+    "https://tryhackme.com/resources/blog/free-red-teaming-training-on-tryhackme-to-build-your-skills-in-2026",
+    "https://tryhackme.com/room/wiresharktrafficanalysis",
+    "https://tryhackme.com/room/linuxprivescarena",
+    "https://tryhackme.com/room/rpnmap",
+    "https://tryhackme.com/room/learncyberin25days",
+    "https://tryhackme.com/room/linuxprivesc",
+    "https://tryhackme.com/room/linprivesc",
+    "https://tryhackme.com/resources/blog/how-to-build-a-cyber-security-home-lab-for-beginners-free-setup-no-hardware-required",
+    "https://tryhackme.com/room/networkservices"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "hack4u curso gratuito introducción Linux hacking academia S4vitar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://hack4u.io/curso/introduccion-a-linux",
+    "https://hack4u.io/curso/introduccion-al-hacking",
+    "https://hack4u.io/cursos/",
+    "https://hack4u.io/faq/",
+    "https://hack4u.io/curso/personalizacion-de-entorno-en-linux",
+    "https://hack4u.io/roadmap/",
+    "https://hack4u.io/curso/arch-linux-desde-cero",
+    "https://hack4u.io/curso/python-ofensivo",
+    "https://hack4u.io/curso/hacking-web",
+    "https://hack4u.io/curso/scripting-en-bash"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "cómo hacer un write-up CTF informe de resolución de retos español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=KZCzEMBxkxU",
+    "https://www.youtube.com/watch?v=pNRsgXzGn9M",
+    "https://www.youtube.com/watch?v=DvqmR79TVFk",
+    "https://www.youtube.com/watch?v=Yr8KtFK1p7g",
+    "https://www.youtube.com/watch?v=fLhjvH1_YkI",
+    "https://www.youtube.com/watch?v=B9flYD2VB6U",
+    "https://www.youtube.com/watch?v=3_0ILdcfk3g",
+    "https://www.youtube.com/watch?v=_QqUMkbu6Uw",
+    "https://www.youtube.com/watch?v=y-tW_4MlCc8",
+    "https://www.youtube.com/watch?v=jgXFuOMIP3g"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "ingeniería inversa reversing para principiantes CTF Ghidra gdb buffer overflow básico español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/channel/UCXZYyIfQ8LO_I0LvgLkq9LA/videos",
+    "https://www.youtube.com/watch?v=aQICC0EtG90",
+    "https://www.youtube.com/playlist?list=PLMB3ddm5Yvh3gf_iev78YP5EPzkA3nPdL",
+    "https://www.youtube.com/watch?v=pgiv85GaWq8",
+    "https://www.youtube.com/watch?v=gzuSd1o8P50",
+    "https://www.youtube.com/watch?v=fFl-UFRYTsA",
+    "https://www.youtube.com/playlist?list=PLHJns8WZXCdu6kPwPpBhA0mfdB4ZuWy6M",
+    "https://www.youtube.com/watch?v=lvsZMaNmmGU",
+    "https://www.youtube.com/watch?v=7Z4RxALPVgk",
+    "https://www.youtube.com/watch?v=mYY6xHBo4zg"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "netacad Networking Basics curso gratis español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.netacad.com/es/courses/networking-basics?courseLang=es-XL",
+    "https://netacad.com/courses/networking-basics?courseLang=",
+    "https://www.netacad.com/trainings/networking-basics?courseLang=en-US",
+    "https://www.netacad.com/courses/networking-essentials",
+    "https://www.netacad.com/courses/networking-basics/how-routers-work",
+    "https://prelogin-authoring.netacad.com/courses/os-it/get-connected",
+    "https://www.netacad.com/catalog",
+    "https://prelogin-authoring.netacad.com/courses/networking/ccna-introduction-networks",
+    "https://www.netacad.com/es/courses/networking-basics",
+    "https://www.netacad.com/es/courses/networking-devices-and-initial-configuration"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "buffer overflow desbordamiento de búfer explicación práctica pwn principiantes español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=aiyAQnfcpzM",
+    "https://www.youtube.com/watch?v=hSeNdyjLUn0",
+    "https://www.youtube.com/watch?v=CJJSKmKqqsQ",
+    "https://www.youtube.com/watch?v=46sYm2jg_8w",
+    "https://www.youtube.com/watch?v=C06r6DfCxpA",
+    "https://www.youtube.com/watch?v=M-j-3x1C-Rk",
+    "https://www.youtube.com/watch?v=2b0xbhjaIho",
+    "https://www.youtube.com/watch?v=vU_gCU41MHg",
+    "https://www.youtube.com/watch?v=W41-Ao-Cdj4&vl=fr",
+    "https://www.youtube.com/watch?v=NlQpExgHm14"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "modelo TCP/IP three-way handshake puertos explicación hacking ético redes para hackers español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=wnCddR6AfUQ",
+    "https://www.youtube.com/watch?v=lNarqbCyILM",
+    "https://www.youtube.com/watch?v=e-QSumNjAiQ",
+    "https://www.youtube.com/watch?v=5OoWjTQG2aQ",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6779033",
+    "https://www.youtube.com/watch?v=4Kho3Eeyx1U",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9510371",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6725378",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8347353"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "picoCTF 2025 gym General Skills Web Exploitation Cryptography Forensics challenges",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://picoctf.org/resources.html",
+    "https://play.picoctf.org/participants/102738",
+    "https://play.picoctf.org/participants/89940",
+    "https://play.picoctf.org/teams/13780",
+    "https://picoctf.org/about.html",
+    "https://play.picoctf.org/teams/14788",
+    "https://play.picoctf.org/teams/13945",
+    "https://play.picoctf.org/teams/17489",
+    "https://play.picoctf.org/teams/10811",
+    "https://play.picoctf.org/teams/11860"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "OverTheWire Bandit Level 0 Level 1 instructions",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://overthewire.org/wargames/bandit/bandit1.html",
+    "https://overthewire.org/wargames/bandit/",
+    "https://overthewire.org/wargames/bandit/bandit0.html",
+    "https://overthewire.org/wargames/bandit/bandit2.html",
+    "https://overthewire.org/wargames/bandit/bandit21.html",
+    "https://overthewire.org/wargames/bandit/bandit13.html",
+    "https://overthewire.org/wargames/bandit/bandit4.html",
+    "https://overthewire.org/wargames/bandit/bandit10.html",
+    "https://overthewire.org/wargames/bandit/bandit8.html",
+    "https://overthewire.org/wargames/bandit/bandit22.html"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "Hack The Box Starting Point Tier 0 free",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.hackthebox.com/en/articles/13677074-academy-subscriptions",
+    "https://help.hackthebox.com/en/articles/12741910-academy-modules-paths",
+    "https://academy.hackthebox.com/faq",
+    "https://help.hackthebox.com/en/articles/12256202-introduction-to-htb-academy",
+    "https://academy.hackthebox.com/preview/certifications/htb-certified-junior-cybersecurity-associate",
+    "https://www.hackthebox.com/blog/pentesting-tools-hackers-need",
+    "https://www.hackthebox.com/blog/Start-cybersecurity-with-HTB-CJCA",
+    "https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-specialist",
+    "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist",
+    "https://academy.hackthebox.com/preview/certifications/htb-certified-defensive-security-analyst"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "metodología para resolver CTF retos pasos enumeración flags plantilla writeup",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=3d-DvWABPvY",
+    "https://www.youtube.com/watch?v=w_AU3Z723Ps",
+    "https://m.youtube.com/live/2rnFmf4t5u8",
+    "https://m.youtube.com/watch?v=R_QEBxNF6C4",
+    "https://www.youtube.com/watch?v=BjUqTLCHqnY",
+    "https://www.youtube.com/watch?v=3_0ILdcfk3g",
+    "https://www.youtube.com/watch?v=y-tW_4MlCc8",
+    "https://www.youtube.com/watch?v=76TJKj772C0",
+    "https://www.youtube.com/watch?v=p1BwEdjFU30",
+    "https://www.youtube.com/watch?v=ChsnnAqnNCE"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "inyección SQL explicación práctica español hacking web SQL injection UNION",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=wIDBIgyfQus",
+    "https://www.youtube.com/watch?v=qLeeLRn9Z78",
+    "https://www.youtube.com/watch?v=JMnCprcvwh4",
+    "https://www.youtube.com/watch?v=eWuNmp006MM",
+    "https://www.youtube.com/watch?v=0gspgpvTBEY",
+    "https://www.youtube.com/watch?v=Eme7qBzigJQ",
+    "https://www.youtube.com/watch?v=FNzKEXE91Rc",
+    "https://www.youtube.com/watch?v=fro2wqpw_cM",
+    "https://www.youtube.com/watch?v=wKxYUYb1pQ4",
+    "https://www.youtube.com/watch?v=3evuEQ9aTZ0"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "XSS Cross-Site Scripting reflejado almacenado DOM explicación práctica español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=dSUPfcEtxjk",
+    "https://www.youtube.com/watch?v=eDtJSvF9wvE",
+    "https://www.youtube.com/shorts/wZby0kuAMMk",
+    "https://www.youtube.com/watch?v=kjPwxAPt318",
+    "https://www.youtube.com/watch?v=yzhK6ofzFtc",
+    "https://www.youtube.com/watch?v=rsLH8V5ZR5U",
+    "https://www.youtube.com/watch?v=gHRyUro-LMY",
+    "https://www.youtube.com/watch?v=GOomo6FVjew",
+    "https://www.youtube.com/watch?v=oqrcINR3G6E",
+    "https://www.youtube.com/watch?v=L-l4eGQvqwE"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "vulnerabilidades de autenticación fuerza bruta control de acceso IDOR explicación español hacking web",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=kfgSaHPe3Dw",
+    "https://www.youtube.com/watch?v=_WeV2kSnt7c",
+    "https://www.youtube.com/watch?v=wAUOCqZ8dGk",
+    "https://www.youtube.com/watch?v=4ij6pNoTYmA",
+    "https://www.youtube.com/shorts/GtStckHUALw",
+    "https://www.youtube.com/watch?v=R-6YfcmBlic",
+    "https://arxiv.org/pdf/2505.12018",
+    "https://arxiv.org/pdf/2509.14706",
+    "https://arxiv.org/pdf/2201.10833"
+   ]
+  },
+  {
+   "id": "q-041",
+   "consulta": "crackeo de hashes hashcat john the ripper tutorial español MD5 SHA1 diccionario",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=2MrNSeJhspE",
+    "https://www.youtube.com/watch?v=jwm1uXnFpTA",
+    "https://www.youtube.com/watch?v=UOUYpEW24LY",
+    "https://www.youtube.com/watch?v=Mam_kdcXNQI",
+    "https://www.youtube.com/watch?v=3KNT4xXOq7E",
+    "https://www.youtube.com/watch?v=bbVk3NWQzZ8",
+    "https://www.youtube.com/watch?v=q03F_myan_E",
+    "https://www.youtube.com/watch?v=fipFxCGfT5E",
+    "https://www.youtube.com/watch?v=EnxHVAdplI4",
+    "https://www.youtube.com/shorts/zMITobnxbPk"
+   ]
+  },
+  {
+   "id": "q-042",
+   "consulta": "https://www.netacad.com/es/courses/networking-basics",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-043",
+   "consulta": "https://tryhackme.com/resources/blog/free_path",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://tryhackme.com/resources/blog/free_path"
+   ]
+  },
+  {
+   "id": "q-044",
+   "consulta": "https://djm89uk.github.io/picogym_gs.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://djm89uk.github.io/picogym_gs.html"
+   ]
+  },
+  {
+   "id": "q-045",
+   "consulta": "https://overthewire.org/wargames/bandit/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://overthewire.org/wargames/bandit/"
+   ]
+  },
+  {
+   "id": "q-046",
+   "consulta": "https://pwn.college/ctf-archive/picoctf2019/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://pwn.college/ctf-archive/picoctf2019/"
+   ]
+  },
+  {
+   "id": "q-047",
+   "consulta": "https://tryhackme.com/resources/blog/free-tryhackme-training-to-learn-cyber-security-in-2026",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://tryhackme.com/resources/blog/free-tryhackme-training-to-learn-cyber-security-in-2026"
+   ]
+  },
+  {
+   "id": "q-048",
+   "consulta": "https://portswigger.net/web-security/learning-paths",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-049",
+   "consulta": "https://tryhackme.com/resources/blog/free-red-teaming-training-on-tryhackme-to-build-your-skills-in-2026",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://tryhackme.com/resources/blog/free-red-teaming-training-on-tryhackme-to-build-your-skills-in-2026"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 41,
+  "usd": null,
+  "segundos": 960,
+  "fetches": 8
+ },
+ "notas": "Sin temario público: el tema se pidió por nombre; se cubrió la lista del encargo (ética y marco legal, Linux, redes/Wireshark, nmap, web OWASP: SQLi, XSS y autenticación/control de acceso, cripto y hashes, explotación y escalada Linux/Windows, metodología CTF, forense, reversing/pwn, write-ups). Metadatos de videos (autor, duración, vistas, likes, fecha) leídos con oEmbed y la página del video vía curl/Python (consultas de metadato, no fuente de URLs; no cuentan en fetches). horas_totales = suma de minutos de los recursos (los de tipo ejercicio llevan minutos estimados de práctica) + horas de práctica sin recurso propio (pasos 1, 3, 5, 9, 10, 12, 13, 14, 16: 17.5 h en total); duración de contenido real de videos 'minutos' observada. Limitaciones: (1) TryHackMe responde 429 al checker en las URL de salas individuales, por eso se enlazan sus guías/listados gratuitos (200) y las salas se nombran en la práctica tal como las listan esas guías; algunas pudieron cambiar de gratis a premium. (2) picoCTF oficial (picoctf.org, play.picoctf.org) devuelve 403 a bots: picoGym se nombra solo en la práctica; el ejercicio enlazado de reversing/pwn es el archivo de picoCTF 2019 en pwn.college (la lista se ve sin login, para iniciar retos pide cuenta gratuita; el precio no aparece en la página). (3) Hack The Box Starting Point (Meow, Fawn, Dancing) se cita en la práctica del paso 10 a partir de blogs y la ayuda de HTB; no se enlazó una página oficial verificada de Starting Point. (4) Hack4u (S4vitar) no se usó: la búsqueda muestra cursos 'solo para miembros' con solo lecciones de vista previa gratis. (5) Cisco Networking Academy 'Networking Basics' existe gratis en español, pero la página no devolvió detalle al lector (WebFetch), y la búsqueda dio 22 h vs 6 h en otras fuentes; con nivel 'sabe redes básicas' se omitió. (6) La mayoría del contenido en español son videos de calidad variable; en inglés están las plataformas de práctica (OverTheWire, PortSwigger, CryptoHack, TryHackMe, pwn.college), más 2 videos. El campo 'senales.publicado' usa la fecha de publicación observada en la página del video. La sesión no se pausó; segundos = diferencia de dos date +%s."
+}

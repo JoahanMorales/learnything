@@ -1,0 +1,1782 @@
+{
+ "tema_id": "T02",
+ "generador": "agente-r1 (claude-sonnet subagente, playbook v0)",
+ "temario_fuente": "https://www.escom.ipn.mx/docs/oferta/uaISC2020/basesDatos_ISC2020.pdf",
+ "notas": "Entrada por fotos no probada: evals/inputs/T02/ no existe; se usó el temario oficial público. Fuente: programa de estudios 'Bases de Datos' (semestre III, Ingeniería en Sistemas Computacionales, plan ISC 2020, vigente desde enero 2021), publicado por ESCOM en escom.ipn.mx; el PDF indica 'ESCOM/UPIIZ, campus Zacatecas' y tiene sin llenar las fechas de aprobación (dd/mm/aaaa), así que puede no ser idéntico al de ESCOM Ciudad de México. Unidades: I Introducción, II Modelo E-R (incl. extendido), III Modelo relacional (transformación, DDL/DML, dependencias funcionales, normalización), IV Álgebra y cálculo relacional, V SQL (consultas, subconsultas, transacciones, vistas, disparadores, procedimientos, permisos). Los 14 pasos siguen ese orden, salvo que SQL DDL/DML y normalización se ven antes de álgebra para poder practicar sobre un SGBD real. Decisiones: (1) todo gratis (costo 0 de 30 USD): el libro de texto oficial (Silberschatz) no tiene versión libre en español y no se verificó un precio, así que se usaron dos libros abiertos en español (Merchán Manzano, Univ. del Azuay 2016; Jorge Santiso, Univ. de La Laguna 2020, CC BY-NC-ND). (2) Cada libro aparece una sola vez por la regla de no duplicar URL; los pasos posteriores remiten a sus capítulos desde 'practica' (horas de lectura contadas en horas_practica). (3) minutos de libros y ejercicios son estimados (minutos_estimado: true). (4) Vistas, duración y fecha de los videos se leyeron de la página de cada video; likes/vistas pueden haber cambiado. Límites: la herramienta de búsqueda no resolvió site:youtube.com y hubo que usar el filtro allowed_domains; no se pudo verificar el contenido de cada video, solo título, canal, duración y cifras; varios videos son de canales pequeños y de SQL Server/Oracle/MySQL mezclados; no hay un video en español de estados de transacción/seriabilidad ni de operaciones de conjuntos en SQL (se cubren con el libro de La Laguna).",
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Bases de datos, SGBD, arquitectura de tres niveles y modelos de datos",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Distinguir archivos de bases de datos y nombrar usuarios, ciclo de vida y módulos de un SGBD",
+    "Explicar la arquitectura de tres niveles y la independencia de datos",
+    "Clasificar modelos de datos y la arquitectura cliente-servidor"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Modelo entidad-relación",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Identificar entidades, atributos, vínculos, cardinalidad y participación",
+    "Trazar un diagrama E-R a partir de un enunciado, incluidas entidades débiles"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Modelo entidad-relación extendido",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Modelar especialización, generalización, composición/agregación y unión (categorías)",
+    "Elegir restricciones de disyunción y completitud"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Modelo relacional y restricciones de integridad",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Definir relación, esquema, claves (superclave, candidata, primaria, foránea) y valores nulos",
+    "Aplicar integridad de entidad, referencial y de dominio"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Transformación del modelo E-R (extendido) al relacional",
+   "prerrequisitos": [
+    "c3",
+    "c4"
+   ],
+   "objetivos": [
+    "Traducir entidades, vínculos 1:1, 1:N, N:M, entidades débiles y jerarquías a esquemas relacionales"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "SQL: lenguaje de definición y manipulación de datos",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Crear tablas con restricciones (CREATE/ALTER/DROP)",
+    "Insertar, actualizar y borrar datos con DML"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Dependencias funcionales",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Reconocer dependencias funcionales y derivarlas con los axiomas de Armstrong",
+    "Calcular cierres y claves candidatas"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Normalización y formas normales",
+   "prerrequisitos": [
+    "c7",
+    "c6"
+   ],
+   "objetivos": [
+    "Llevar un esquema a 1FN, 2FN, 3FN y FNBC",
+    "Justificar cada descomposición sin pérdida"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Álgebra relacional: selección, proyección y operaciones de conjuntos",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Escribir consultas con selección, proyección, unión, intersección, diferencia y producto cartesiano"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Álgebra relacional: reunión, agregación, agrupación y división",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Resolver consultas con reuniones, funciones agregadas, agrupación y división"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Cálculo relacional",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Expresar consultas en cálculo relacional de tuplas y de dominios y relacionarlas con el álgebra"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "SQL: consultas simples, ordenamiento, agregación y agrupación",
+   "prerrequisitos": [
+    "c6",
+    "c9"
+   ],
+   "objetivos": [
+    "Consultar con SELECT, DISTINCT, ORDER BY, funciones agregadas, GROUP BY y HAVING"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "SQL: consultas con varias relaciones y operaciones de conjuntos",
+   "prerrequisitos": [
+    "c12",
+    "c10"
+   ],
+   "objetivos": [
+    "Usar reuniones internas y externas y UNION/INTERSECT/EXCEPT"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "SQL: subconsultas anidadas y correlacionadas",
+   "prerrequisitos": [
+    "c13"
+   ],
+   "objetivos": [
+    "Escribir subconsultas con IN, ANY/ALL y EXISTS, correlacionadas o no"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Transacciones: propiedades ACID y estados",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Explicar ACID y los estados de una transacción",
+    "Usar COMMIT, ROLLBACK y SAVEPOINT"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Vistas, disparadores, procedimientos almacenados y permisos",
+   "prerrequisitos": [
+    "c14",
+    "c15"
+   ],
+   "objetivos": [
+    "Crear vistas, disparadores y procedimientos almacenados",
+    "Asignar y revocar permisos con GRANT/REVOKE"
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Explicar qué es una base de datos y un SGBD, en qué se distingue de un sistema de archivos, y describir la arquitectura de tres niveles con independencia de datos.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=owGwEERdsiE",
+     "tipo": "video",
+     "titulo": "Bases de Datos Generalidades y Sistemas de Gestión Sesión Web 1",
+     "autor": "Edickson Giraldo Sanchez",
+     "idioma": "es",
+     "minutos": 57.2,
+     "costo_usd": 0,
+     "por_que": "Punto de partida de la unidad I: qué es una base de datos, para qué sirve un SGBD y sus componentes; es una clase completa de un programa de formación nacional (SENA), a ritmo tranquilo para quien ya programa.",
+     "senales": {
+      "vistas": 5772,
+      "likes": 36,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-08-10"
+     },
+     "obtenido_con": "q-003"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ajdnNPvzdSM",
+     "tipo": "video",
+     "titulo": "Niveles de abstracción en las bases de datos",
+     "autor": "Jorge Sanchez",
+     "idioma": "es",
+     "minutos": 7.5,
+     "costo_usd": 0,
+     "por_que": "Agrega solo lo que la clase anterior no aísla: los niveles de abstracción (externo, conceptual, interno) y la independencia lógica/física, en 7 minutos.",
+     "senales": {
+      "vistas": 2853,
+      "likes": 57,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-09-29"
+     },
+     "obtenido_con": "q-022"
+    }
+   ],
+   "practica": "Instala PostgreSQL, MySQL o SQLite. Con un archivo CSV de 20 filas y una tabla equivalente en el SGBD, escribe en media página tres ventajas de la BD sobre el archivo (concurrencia, integridad, consultas) y dibuja en qué nivel (externo/conceptual/interno) está cada cosa de tu instalación (vista, tabla, archivo físico).",
+   "horas_practica": 1.5
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Construir un diagrama entidad-relación completo (entidades, atributos, vínculos, cardinalidad y participación, entidad débil) a partir de un enunciado.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=uMMsT9i0wRM",
+     "tipo": "video",
+     "titulo": "MODELO E-R: Cardinalidad y participación de una relación",
+     "autor": "José César Avila Hernández",
+     "idioma": "es",
+     "minutos": 16.5,
+     "costo_usd": 0,
+     "por_que": "Explica cardinalidad y participación, la parte que más se confunde, con la notación que usarás en el resto de la ruta.",
+     "senales": {
+      "vistas": 29362,
+      "likes": 789,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-02-19"
+     },
+     "obtenido_con": "q-004"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=FyGBVvJZ-ZM",
+     "tipo": "video",
+     "titulo": "Modelo Entidad Relación - Ejercicio - MER - 🔥② BD02 - Parte 1",
+     "autor": "Pepe Lluyot",
+     "idioma": "es",
+     "minutos": 6.1,
+     "costo_usd": 0,
+     "por_que": "Primer ejercicio guiado de modelado: te enseña a pasar de enunciado a entidades y atributos; aplica lo anterior en vez de repetirlo.",
+     "senales": {
+      "vistas": 6231,
+      "likes": 76,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-10-13"
+     },
+     "obtenido_con": "q-004"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=URUkXTGQy1k",
+     "tipo": "video",
+     "titulo": "Modelo Entidad Relación-Ejercicio-MER- Editorial-🔥② BD02-Entidad Débil",
+     "autor": "Pepe Lluyot",
+     "idioma": "es",
+     "minutos": 21.8,
+     "costo_usd": 0,
+     "por_que": "Agrega lo que falta del temario 2.1: entidad débil y un caso más grande (editorial) donde se combinan los elementos.",
+     "senales": {
+      "vistas": 4248,
+      "likes": 92,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-10-16"
+     },
+     "obtenido_con": "q-004"
+    },
+    {
+     "url": "https://users.dcc.uchile.cl/~mnmonsal/BD/guias/g-modeloER.pdf",
+     "tipo": "ejercicio",
+     "titulo": "Guía de ejercicios de modelo entidad/relación (CC42A)",
+     "autor": "Universidad de Chile, DCC",
+     "idioma": "es",
+     "minutos": 60,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Banco de enunciados para trazar tus propios diagramas E-R sin repetir los ejemplos de los videos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-026"
+    }
+   ],
+   "practica": "Resuelve 3 enunciados de la guía de la U. de Chile y dibuja cada diagrama en draw.io o ERDPlus indicando cardinalidad (mín,máx) y participación. Compara con la notación del video y corrige.",
+   "horas_practica": 2.5
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Extender un diagrama E-R con especialización/generalización (disyunción y completitud), composición/agregación y categorías (unión).",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=zf-jq-b0zWs",
+     "tipo": "video",
+     "titulo": "Modelo E-R Extendido",
+     "autor": "Daniel Fortin",
+     "idioma": "es",
+     "minutos": 12.2,
+     "costo_usd": 0,
+     "por_que": "Introduce el E-R extendido completo (subclases, herencia de atributos), que el paso 2 no cubre.",
+     "senales": {
+      "vistas": 7256,
+      "likes": 78,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-05-10"
+     },
+     "obtenido_con": "q-005"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=guzJ1HkqMUE",
+     "tipo": "video",
+     "titulo": "GENERALIZACION / ESPECIALIZACION | Curso modelo entidad relacion #10",
+     "autor": "DiscoDurodeRoer",
+     "idioma": "es",
+     "minutos": 7.5,
+     "costo_usd": 0,
+     "por_que": "Profundiza en generalización/especialización con restricciones de disyunción y completitud, de un canal con serie estructurada y reciente.",
+     "senales": {
+      "vistas": 4309,
+      "likes": 95,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-01-13"
+     },
+     "obtenido_con": "q-005"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=kOkogWzTh0s",
+     "tipo": "video",
+     "titulo": "E-R GENERALIZACION, ESPECILIZACION Y AGREGACIÓN",
+     "autor": "Elizabet Luna Rosas",
+     "idioma": "es",
+     "minutos": 8.4,
+     "costo_usd": 0,
+     "por_que": "Cierra con agregación, el elemento restante del temario 2.3 que los otros videos tratan menos.",
+     "senales": {
+      "vistas": 2383,
+      "likes": 56,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-10-13"
+     },
+     "obtenido_con": "q-005"
+    }
+   ],
+   "practica": "Toma el diagrama del paso 2 que más te gustó y amplíalo: añade una jerarquía (p. ej. Persona -> Estudiante/Profesor) y una agregación; marca si es total/parcial y disjunta/solapada.",
+   "horas_practica": 1.5
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4",
+    "c5"
+   ],
+   "objetivo": "Definir el esquema relacional con sus claves y restricciones de integridad, y transformar un diagrama E-R (extendido) a tablas.",
+   "recursos": [
+    {
+     "url": "https://publicaciones.uazuay.edu.ec/index.php/ceuazuay/catalog/download/5/5/1146",
+     "tipo": "libro",
+     "titulo": "Diseño de bases de datos (cap. 2.8 y 3: transformación E-R a tablas, modelo relacional y restricciones de integridad)",
+     "autor": "Oswaldo Merchán Manzano (Universidad del Azuay)",
+     "idioma": "es",
+     "minutos": 100,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Libro universitario gratuito en español (ISBN digital 978-9978-325-94-0) que da el marco formal del modelo relacional y la transformación; léelo antes de los videos para fijar los términos. Es el libro de referencia de los pasos 4 a 6: sus capítulos 4 (álgebra), 5 (SQL) y 6 (normalización) se usan después.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016"
+     },
+     "obtenido_con": "q-026"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=n_c4L418dos",
+     "tipo": "video",
+     "titulo": "Nivel 33 - Reto 16 - Restricciones de integridad para modelo relacional de bases de datos",
+     "autor": "Manuel González",
+     "idioma": "es",
+     "minutos": 9.1,
+     "costo_usd": 0,
+     "por_que": "Aterriza las restricciones de integridad (dominio, entidad, referencial) con ejemplos distintos a los del libro, en 9 minutos y con 6 mil vistas.",
+     "senales": {
+      "vistas": 6400,
+      "likes": 132,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-05-05"
+     },
+     "obtenido_con": "q-018"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=i5c6oREVRFo",
+     "tipo": "video",
+     "titulo": "Transformación de entidad-relación al Modelo Relacional (tablas) - 🔥②BD02",
+     "autor": "Pepe Lluyot",
+     "idioma": "es",
+     "minutos": 14.1,
+     "costo_usd": 0,
+     "por_que": "Muestra paso a paso la transformación E-R a tablas del caso general; el libro da la regla, el video la aplica.",
+     "senales": {
+      "vistas": 15271,
+      "likes": 144,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-11-06"
+     },
+     "obtenido_con": "q-007"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=unEfxDluVb0",
+     "tipo": "video",
+     "titulo": "Transformación DER al Modelo Relacional. JERARQUÍAS. #5",
+     "autor": "Pepe Lluyot",
+     "idioma": "es",
+     "minutos": 21.8,
+     "costo_usd": 0,
+     "por_que": "Agrega el caso que el libro omite: transformar las jerarquías del E-R extendido (paso 3) a relaciones.",
+     "senales": {
+      "vistas": 7604,
+      "likes": 205,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-11-24"
+     },
+     "obtenido_con": "q-005"
+    }
+   ],
+   "practica": "Transforma a tablas (con PK, FK y restricciones) el diagrama extendido que armaste en el paso 3. Escribe las reglas que aplicaste en cada vínculo (1:1, 1:N, N:M, jerarquía). Resuelve las preguntas del cap. 3 del libro.",
+   "horas_practica": 3.0
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Crear en un SGBD real el esquema del paso 4 (CREATE/ALTER/DROP con restricciones) y poblarlo con INSERT/UPDATE/DELETE.",
+   "recursos": [
+    {
+     "url": "https://m.youtube.com/watch?v=ZZnEUx6UH9w",
+     "tipo": "video",
+     "titulo": "3 Tablas SQL ⚡️ CREATE, ALTER Y DROP TABLE ⚡️ FOREIGN KEY ⚡️ Curso de SQL Desde Cero en Español 2022",
+     "autor": "EWebik",
+     "idioma": "es",
+     "minutos": 42.4,
+     "costo_usd": 0,
+     "por_que": "Curso en español de SQL desde cero: CREATE/ALTER/DROP TABLE y FOREIGN KEY, directamente el DDL de la práctica 4 del temario.",
+     "senales": {
+      "vistas": 3763,
+      "likes": 68,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-02-07"
+     },
+     "obtenido_con": "q-021"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=NBiwanOfVjk",
+     "tipo": "video",
+     "titulo": "Crear base de datos, tablas, referencias columnas (constraint) y insertar en Mysql Workbench",
+     "autor": "Daniel Meoño Guevara",
+     "idioma": "es",
+     "minutos": 14.0,
+     "costo_usd": 0,
+     "por_que": "Agrega la parte de manipulación de datos (INSERT) y el flujo completo en Workbench, que el video anterior no trabaja.",
+     "senales": {
+      "vistas": 7806,
+      "likes": 90,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-12-26"
+     },
+     "obtenido_con": "q-021"
+    }
+   ],
+   "practica": "Implementa en MySQL o PostgreSQL el esquema del paso 4 con todas las claves y restricciones (NOT NULL, UNIQUE, CHECK, FK con ON DELETE). Inserta al menos 10 filas por tabla (usa datos inventados) y prueba una violación de cada restricción para ver el error. Mantén el script .sql para los siguientes pasos.",
+   "horas_practica": 3.0
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c7",
+    "c8"
+   ],
+   "objetivo": "Hallar dependencias funcionales y claves de una relación, derivar dependencias con los axiomas de Armstrong, y normalizar hasta 3FN y FNBC.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=A1Ap14TqioE",
+     "tipo": "video",
+     "titulo": "Introducción al Modelo Relacional",
+     "autor": "Antonio FI UPM",
+     "idioma": "es",
+     "minutos": 21.4,
+     "costo_usd": 0,
+     "por_que": "Clase de la UPM que define relación, dependencias funcionales, axiomas de Armstrong y claves: la base teórica necesaria antes de normalizar.",
+     "senales": {
+      "vistas": 1984,
+      "likes": 42,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-02-15"
+     },
+     "obtenido_con": "q-017"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Nlp1UGsbgR0",
+     "tipo": "video",
+     "titulo": "Formas normales: 1FN, 2FN, 3FN, y FNBC...",
+     "autor": "Paulo Máximo Gutiérrez González",
+     "idioma": "es",
+     "minutos": 13.3,
+     "costo_usd": 0,
+     "por_que": "Agrega el procedimiento para derivar dependencias funcionales (inferencia, temario 3.4.1) que la clase anterior solo define.",
+     "senales": {
+      "vistas": 152,
+      "likes": 2,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-10-04"
+     },
+     "obtenido_con": "q-006"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=P9O1RicLy9I",
+     "tipo": "video",
+     "titulo": "Formas normales: 1FN, 2FN, 3FN, y FNBC...",
+     "autor": "Paulo Máximo Gutiérrez González",
+     "idioma": "es",
+     "minutos": 21.5,
+     "costo_usd": 0,
+     "por_que": "Cierra la serie con las formas normales (1FN a FNBC) apoyadas en las dependencias ya derivadas.",
+     "senales": {
+      "vistas": 350,
+      "likes": 4,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-10-04"
+     },
+     "obtenido_con": "q-006"
+    },
+    {
+     "url": "https://ccia.ugr.es/~cdemesa/pbd/docs/ejercicio_normalizacion_propuesto.pdf",
+     "tipo": "ejercicio",
+     "titulo": "Ejercicio de normalización propuesto",
+     "autor": "Univ. de Granada (ccia.ugr.es)",
+     "idioma": "es",
+     "minutos": 30,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Ejercicio para aplicar, sin ver la solución, lo explicado en los tres videos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-027"
+    }
+   ],
+   "practica": "Resuelve el ejercicio de la UGR. Después escoge una tabla 'ancha' de tu propio esquema (por ejemplo una factura con cliente y productos), lista sus dependencias funcionales, calcula claves candidatas y descompón hasta 3FN y FNBC verificando que no pierdes información. Compara con el cap. 6 del libro del paso 4 (pp. 283-311) y corrige tus errores.",
+   "horas_practica": 2.5
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Escribir consultas en álgebra relacional con selección, proyección, renombrado, unión, intersección, diferencia y producto cartesiano.",
+   "recursos": [
+    {
+     "url": "https://riull.ull.es/xmlui/handle/915/22045?show=full",
+     "tipo": "libro",
+     "titulo": "Bases de datos relacionales (apuntes: tema 2, álgebra y cálculo relacional, pp. 54-123)",
+     "autor": "Jesús Manuel Jorge Santiso (Universidad de La Laguna)",
+     "idioma": "es",
+     "minutos": 90,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Apuntes de un curso de grado en ingeniería informática, gratis y en español (CC BY-NC-ND 4.0), con ejercicios por operador; aquí se leen las pp. 54-91 (álgebra). Las pp. 92-123 (cálculo), el tema 3 (SQL, pp. 124-321) y el tema 4 (transacciones, pp. 322-348) son de este mismo libro y se usan en los pasos 9 a 13.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020"
+     },
+     "obtenido_con": "q-025"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Yo6LEKqkdz0",
+     "tipo": "video",
+     "titulo": "Álgebra Relacional",
+     "autor": "Gustavo Dejean",
+     "idioma": "es",
+     "minutos": 12.1,
+     "costo_usd": 0,
+     "por_que": "Una explicación corta y muy vista del álgebra relacional que sirve de resumen visual de los operadores del libro.",
+     "senales": {
+      "vistas": 112408,
+      "likes": 1171,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2011-08-07"
+     },
+     "obtenido_con": "q-008"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=qeWWPsLc4sY",
+     "tipo": "video",
+     "titulo": "Álgebra relacional: Unión, intersección y diferencia",
+     "autor": "Jose Atonaltzin",
+     "idioma": "es",
+     "minutos": 12.0,
+     "costo_usd": 0,
+     "por_que": "Agrega lo que falta de las operaciones de conjuntos (compatibilidad de unión, unión/intersección/diferencia) con ejemplos resueltos.",
+     "senales": {
+      "vistas": 8924,
+      "likes": 125,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-03-31"
+     },
+     "obtenido_con": "q-008"
+    }
+   ],
+   "practica": "Resuelve a mano los ejercicios del libro de La Laguna para selección, proyección, producto, unión y diferencia. Después escribe en álgebra 8 consultas sobre tu esquema del paso 5 (por ejemplo: clientes sin pedidos) y verifica cada una ejecutando la SQL equivalente.",
+   "horas_practica": 2.5
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Resolver consultas con reunión natural y theta, reunión externa, funciones agregadas, agrupación y división.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=9Y7DGS9KJ-o",
+     "tipo": "video",
+     "titulo": "APRENDE ÁLGEBRA RELACIONAL: JOIN, UNIÓN y DIVISIÓN con Ejercicios Prácticos RESUELTOS",
+     "autor": "EdumasterRD",
+     "idioma": "es",
+     "minutos": 27.1,
+     "costo_usd": 0,
+     "por_que": "Cubre reunión y división con ejercicios resueltos, que son los operadores derivados que el paso anterior solo introduce; la parte de unión ya la viste.",
+     "senales": {
+      "vistas": 1300,
+      "likes": 30,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-02-28"
+     },
+     "obtenido_con": "q-009"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=KNYEN-j1Q54",
+     "tipo": "video",
+     "titulo": "Algebra Relacional - Funciones de agregación",
+     "autor": "Joe's Stuff",
+     "idioma": "es",
+     "minutos": 21.3,
+     "costo_usd": 0,
+     "por_que": "Agrega la extensión del álgebra con funciones de agregación y agrupación (temario 4.4), imposible de expresar con los operadores básicos.",
+     "senales": {
+      "vistas": 504,
+      "likes": 8,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-03-26"
+     },
+     "obtenido_con": "q-009"
+    }
+   ],
+   "practica": "Escribe en álgebra 6 consultas sobre tu esquema: dos con reunión, dos con agregación y agrupación (p. ej. total por cliente) y dos con división (p. ej. alumnos inscritos a todas las materias de un plan). Traduce cada una a SQL y compara los resultados.",
+   "horas_practica": 2.0
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Expresar consultas en cálculo relacional de tuplas y de dominios y explicar su equivalencia con el álgebra.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=_xsbtqTMeX8",
+     "tipo": "video",
+     "titulo": "Bases de Datos: Notación Genérica del Cálculo Relacional de Tuplas",
+     "autor": "Germán Espinoza Zúñiga",
+     "idioma": "es",
+     "minutos": 9.8,
+     "costo_usd": 0,
+     "por_que": "Introduce la notación del cálculo de tuplas, concepto nuevo respecto al álgebra (declarativo vs procedimental).",
+     "senales": {
+      "vistas": 255,
+      "likes": 4,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-01-30"
+     },
+     "obtenido_con": "q-010"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=-LeRzWBWlmk",
+     "tipo": "video",
+     "titulo": "Bases de Datos: Consultas en el Cálculo Relacional de Tuplas",
+     "autor": "Germán Espinoza Zúñiga",
+     "idioma": "es",
+     "minutos": 13.4,
+     "costo_usd": 0,
+     "por_que": "Aplica la notación a consultas concretas con cuantificadores, lo que el video anterior solo presenta.",
+     "senales": {
+      "vistas": 638,
+      "likes": 22,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-01-30"
+     },
+     "obtenido_con": "q-010"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Zjk__4DNO2s",
+     "tipo": "video",
+     "titulo": "Resta en Álgebra relacional, Cálculo relacional orientado a tuplas y SQL",
+     "autor": "Juan Carlos Gonzalez Quesada",
+     "idioma": "es",
+     "minutos": 8.0,
+     "costo_usd": 0,
+     "por_que": "Conecta cálculo, álgebra y SQL en la misma consulta (la resta), lo que da el puente hacia el siguiente bloque de SQL.",
+     "senales": {
+      "vistas": 847,
+      "likes": 17,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-07-09"
+     },
+     "obtenido_con": "q-010"
+    }
+   ],
+   "practica": "Lee las pp. 92-123 (cálculo de tuplas y de dominios) del libro de La Laguna (paso 7). Reescribe en cálculo de tuplas 4 de tus consultas de álgebra de los pasos 7 y 8 y, para dos de ellas, en cálculo de dominios.",
+   "horas_practica": 2.5
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Escribir consultas SQL con SELECT, WHERE, DISTINCT, ORDER BY, funciones agregadas, GROUP BY y HAVING sobre tu esquema.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=JDFov8kUYNw",
+     "tipo": "video",
+     "titulo": "Repaso de SQL Básico ( +ORDER  BY, DISTINCT) - Bases de datos 031",
+     "autor": "Nacho Cabanes",
+     "idioma": "es",
+     "minutos": 16.5,
+     "costo_usd": 0,
+     "por_que": "Repaso de SQL básico con ORDER BY y DISTINCT de un profesor universitario (Nacho Cabanes); es el punto de partida de las consultas sobre una tabla.",
+     "senales": {
+      "vistas": 500,
+      "likes": 15,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-01-12"
+     },
+     "obtenido_con": "q-020"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=qBaK3sA-5rY",
+     "tipo": "video",
+     "titulo": "APRENDE SQL! GROUP BY y HAVING  💻5 EJERCICIOS RESUELTOS! Base de Datos \"BANCO\" [PARTE 2]",
+     "autor": "Ctrl Profe",
+     "idioma": "es",
+     "minutos": 13.8,
+     "costo_usd": 0,
+     "por_que": "Agrega GROUP BY y HAVING con 5 ejercicios resueltos, lo que el video anterior no incluye.",
+     "senales": {
+      "vistas": 6796,
+      "likes": 151,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-05-29"
+     },
+     "obtenido_con": "q-020"
+    },
+    {
+     "url": "https://users.dcc.uchile.cl/~mnmonsal/BD/maestra/guiaSQL.pdf",
+     "tipo": "ejercicio",
+     "titulo": "Guía de ejercicios de SQL",
+     "autor": "Universidad de Chile, DCC",
+     "idioma": "es",
+     "minutos": 60,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Banco de consultas para comprobar lo aprendido y practicar la traducción del álgebra del paso 8 a SQL.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028"
+    }
+   ],
+   "practica": "Resuelve 10 consultas de la guía de la U. de Chile (simples, con agregación, GROUP BY y HAVING), y 5 propias sobre tu esquema. Para cada una anota la expresión de álgebra equivalente. Como apoyo puedes consultar las pp. 129-202 del libro de La Laguna (sintaxis Oracle).",
+   "horas_practica": 3.0
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c13",
+    "c14"
+   ],
+   "objetivo": "Escribir consultas con reuniones internas y externas, operaciones de conjuntos y subconsultas anidadas y correlacionadas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=ywbpcn0ogGI",
+     "tipo": "video",
+     "titulo": "SQL - Consultas con varias tablas (INNER JOIN)",
+     "autor": "videosdeinformatica",
+     "idioma": "es",
+     "minutos": 11.3,
+     "costo_usd": 0,
+     "por_que": "Reuniones INNER JOIN entre varias tablas, la traducción SQL del producto/reunión del álgebra.",
+     "senales": {
+      "vistas": 13801,
+      "likes": 77,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-02-04"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=iLH8fqBlPBQ",
+     "tipo": "video",
+     "titulo": "SQL - Consultas con varias tablas (OUTER JOIN II)",
+     "autor": "videosdeinformatica",
+     "idioma": "es",
+     "minutos": 4.3,
+     "costo_usd": 0,
+     "por_que": "Agrega las reuniones externas (LEFT/RIGHT/FULL) que el video anterior no trata.",
+     "senales": {
+      "vistas": 925,
+      "likes": 5,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-02-05"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=v8l79CnJmYU",
+     "tipo": "video",
+     "titulo": "CURSO MYSQL 12 - SUBCONSULTAS CON OPERADOR IN, NOT IN, ANY, SOME, EXISTS, NOT EXISTS",
+     "autor": "ASI",
+     "idioma": "es",
+     "minutos": 25.0,
+     "costo_usd": 0,
+     "por_que": "Subconsultas con IN, ANY, SOME y EXISTS (no correlacionadas), el paso natural después de las reuniones.",
+     "senales": {
+      "vistas": 1178,
+      "likes": 30,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-11-03"
+     },
+     "obtenido_con": "q-013"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=rEhuabDTX_c",
+     "tipo": "video",
+     "titulo": "Oracle Programación de BD con SQL - Subconsultas correlacionadas",
+     "autor": "Omar Jasso",
+     "idioma": "es",
+     "minutos": 46.5,
+     "costo_usd": 0,
+     "por_que": "Agrega las subconsultas correlacionadas (temario 5.3.2), explicadas con ejemplos largos.",
+     "senales": {
+      "vistas": 317,
+      "likes": 18,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-03-27"
+     },
+     "obtenido_con": "q-013"
+    }
+   ],
+   "practica": "Escribe 8 consultas sobre tu esquema: 3 con JOIN (una externa), 1 con UNION/INTERSECT/EXCEPT (pp. 173-183 del libro de La Laguna; usa PostgreSQL si tu MySQL no soporta INTERSECT/EXCEPT), 2 con subconsulta IN/ANY y 2 correlacionadas (EXISTS). Reescribe una de cada tipo de otra forma equivalente y comprueba que dan lo mismo.",
+   "horas_practica": 3.0
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Explicar las propiedades ACID y los estados de una transacción y controlar transacciones con COMMIT, ROLLBACK y SAVEPOINT.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=0tAqp3w_K2o",
+     "tipo": "video",
+     "titulo": "ACID Transactions: Fundamentos de bases de datos",
+     "autor": "Hacker Nómada",
+     "idioma": "es",
+     "minutos": 5.2,
+     "costo_usd": 0,
+     "por_que": "Resumen muy visto (5 min) de ACID con ejemplos, base conceptual para las demás piezas.",
+     "senales": {
+      "vistas": 20959,
+      "likes": 1349,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-07-18"
+     },
+     "obtenido_con": "q-023"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Y0dGBE-q3lI",
+     "tipo": "video",
+     "titulo": "11 - Transacciones (COMMIT, ROLLBACK) | SQL con MS SQL Server",
+     "autor": "el-jamesaranda",
+     "idioma": "es",
+     "minutos": 8.3,
+     "costo_usd": 0,
+     "por_que": "Agrega la sintaxis práctica de COMMIT y ROLLBACK, la parte de SQL que el video anterior no muestra.",
+     "senales": {
+      "vistas": 874,
+      "likes": 16,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-07-17"
+     },
+     "obtenido_con": "q-014"
+    }
+   ],
+   "practica": "Lee las pp. 322-336 del libro de La Laguna (estados de una transacción y planificaciones). En dos sesiones simultáneas de tu SGBD simula una transferencia entre cuentas: provoca un ROLLBACK a mitad, prueba un SAVEPOINT y observa qué ve la otra sesión antes del COMMIT.",
+   "horas_practica": 1.5
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Crear vistas, un disparador y un procedimiento almacenado y administrar permisos con CREATE USER, GRANT y REVOKE.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=peFOijUfGO4",
+     "tipo": "video",
+     "titulo": "Curso MySQL 12: Vistas, Procedimientos Almacenados y Triggers",
+     "autor": "Códigos de Programación - MR",
+     "idioma": "es",
+     "minutos": 15.5,
+     "costo_usd": 0,
+     "por_que": "Muy visto: vistas, procedimientos almacenados y disparadores en MySQL en un solo capítulo (temario 5.5 y 5.6).",
+     "senales": {
+      "vistas": 74577,
+      "likes": 1284,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-12-09"
+     },
+     "obtenido_con": "q-015"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=aqMfRON-kbA",
+     "tipo": "video",
+     "titulo": "Administración de usuarios en MySQL Workbench - CREATE USER, GRANT, REVOKE, COMMIT, ROLLBACK",
+     "autor": "Luis Rivera",
+     "idioma": "es",
+     "minutos": 25.5,
+     "costo_usd": 0,
+     "por_que": "Agrega la asignación de permisos (temario 5.7): usuarios, GRANT y REVOKE, que el video anterior no incluye.",
+     "senales": {
+      "vistas": 910,
+      "likes": 20,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-06-11"
+     },
+     "obtenido_con": "q-016"
+    }
+   ],
+   "practica": "En tu esquema crea: una vista que oculte datos sensibles, un disparador que registre cambios en una tabla de auditoría, y un procedimiento almacenado que registre una venta dentro de una transacción. Crea un usuario con permiso solo sobre esa vista y comprueba que no puede leer la tabla base.",
+   "horas_practica": 2.5
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c2",
+    "c5",
+    "c8",
+    "c12",
+    "c14"
+   ],
+   "objetivo": "Integrar todo el temario en un mini proyecto: del escenario real al esquema normalizado en un SGBD, con consultas y permisos.",
+   "recursos": [
+    {
+     "url": "https://www.fing.edu.uy/tecnoinf/mvd/cursos/bd1/material/eval/parciales/bd1-2011A-1parcial-buceoNocturno_solucion.pdf",
+     "tipo": "ejercicio",
+     "titulo": "Primer parcial de Base de Datos 1 (solución): E-R, paso a relacional, álgebra y SQL",
+     "autor": "Facultad de Ingeniería, UdelaR (Tecnólogo en Informática)",
+     "idioma": "es",
+     "minutos": 60,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Examen con solución que recorre en un solo caso lo visto en los pasos 2 a 12; úsalo como autoevaluación antes de entregar tu proyecto.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-026"
+    }
+   ],
+   "practica": "Proyecto en 4 fases como el del programa oficial: (1) elige un escenario real (tienda, clínica, escuela) y descríbelo; (2) plantea el problema y los requisitos; (3) diseña E-R extendido, transforma a relacional y normaliza a 3FN; (4) impleméntalo en un SGBD con datos de prueba, 10 consultas (al menos 2 con subconsulta y 2 con agregación), una vista, un disparador y permisos. Antes de cerrar, resuelve el parcial de la UdelaR sin mirar la solución y compara.",
+   "horas_practica": 3.5
+  }
+ ],
+ "horas_totales": 50.7,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "programa de estudios unidad de aprendizaje \"Bases de Datos\" ESCOM IPN Ingeniería en Sistemas Computacionales pdf",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.escom.ipn.mx/docs/oferta/uaIIA2020/basesDatos_IIA2020.pdf",
+    "https://www.escom.ipn.mx/docs/oferta/uaLCD2020/basesDatos_LCD2020.pdf",
+    "https://www.cic.ipn.mx/Archivos/Academica/temarios/dctiaycd/12-Bases-datos-para-ciencia-de-datos.pdf",
+    "https://www.escom.ipn.mx/docs/oferta/uaoISC2020/nonRelationalDatabases.pdf",
+    "https://es.scribd.com/document/400409249/Base-de-Datos",
+    "https://www.escom.ipn.mx/docs/oferta/uaISC2020/basesDatos_ISC2020.pdf",
+    "https://www.escom.ipn.mx/docs/oferta/uaLCD2020/basesDatosAvanzadas_LCD2020.pdf",
+    "https://www.sectei.cdmx.gob.mx/storage/app/media/oferta-educativa/5b21a7177fc35830388657.pdf",
+    "https://www.enesjuriquilla.unam.mx/wp-content/uploads/licenciaturas/tecnologias/6_sem/6_sem_2CCM_BasesDatos.pdf",
+    "https://www.cic.ipn.mx/temarios/5.base_de_datos_i.pdf",
+    "https://www.cic.ipn.mx/images/academica/Docs/MCC/21-SIP30_Diseno_y_construccion_de_sistemas_administradores_de_bases_de_datos_MCICok.pdf",
+    "https://cutemascaltepec.uaemex.mx/images/unidadeslia/plan2018/3er-semestre/BASES_DE_DATOS.pdf",
+    "https://cutemascaltepec.uaemex.mx/images/unidadeslia/plan2003/ua-lia-7/bases-de-datos-relacionales.pdf",
+    "https://mextudia.com/universidades/escom/"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "https://www.escom.ipn.mx/docs/oferta/uaISC2020/basesDatos_ISC2020.pdf",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.escom.ipn.mx/docs/oferta/uaISC2020/basesDatos_ISC2020.pdf",
+    "http://dx.doi.org/10.1145/320434.320440",
+    "https://doi.org/10.1145/362384.362685",
+    "https://dbis-uibk.github.io/relax/"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "[allowed_domains=youtube.com] introducción a las bases de datos sistema gestor SGBD arquitectura tres niveles curso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Jk-1Pm43lcU",
+    "https://m.youtube.com/watch?v=AAKUqHBuzk4",
+    "https://www.youtube.com/watch?v=6KB4RMXfZMs",
+    "https://www.youtube.com/watch?v=5upgSf113Jk&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=FZIHN9aiV2g",
+    "https://www.youtube.com/watch?v=5fs1ldO6B5c",
+    "https://www.youtube.com/watch?v=PpFi3sOkZzk",
+    "https://www.youtube.com/watch?v=TWR0VN67Ulo",
+    "https://www.youtube.com/watch?v=asyflNhbqkg",
+    "https://www.youtube.com/watch?v=owGwEERdsiE"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "[allowed_domains=youtube.com] modelo entidad relación diagrama ER ejercicio resuelto cardinalidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=gJYMO6piuk0",
+    "https://www.youtube.com/watch?v=FIAoRQf-d0o",
+    "https://www.youtube.com/watch?v=bb3mYk6W_UM",
+    "https://www.youtube.com/watch?v=S1G4hqvw8Z8",
+    "https://www.youtube.com/watch?v=FyGBVvJZ-ZM",
+    "https://www.youtube.com/watch?v=_0F_bthHPb0",
+    "https://www.youtube.com/watch?v=46_Yzu3fqZg",
+    "https://www.youtube.com/watch?v=uMMsT9i0wRM",
+    "https://www.youtube.com/watch?v=URUkXTGQy1k"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "[allowed_domains=youtube.com] modelo entidad relación extendido especialización generalización",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=zf-jq-b0zWs",
+    "https://www.youtube.com/watch?v=nsX7wVnwmtM",
+    "https://www.youtube.com/watch?v=gnpG82dW4Go",
+    "https://www.youtube.com/watch?v=0EqmT9Drhac",
+    "https://www.youtube.com/watch?v=guzJ1HkqMUE",
+    "https://www.youtube.com/watch?v=kOkogWzTh0s",
+    "https://www.youtube.com/watch?v=unEfxDluVb0",
+    "https://www.youtube.com/watch?v=e_Yai_06jvk",
+    "https://arxiv.org/pdf/2005.07464"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "[allowed_domains=youtube.com] dependencias funcionales normalización 1FN 2FN 3FN FNBC bases de datos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Nlp1UGsbgR0",
+    "https://www.youtube.com/watch?v=P9O1RicLy9I",
+    "https://www.youtube.com/watch?v=m7kpSO6kqY8",
+    "https://www.youtube.com/watch?v=D_Alt-GY-xo",
+    "https://www.youtube.com/watch?v=ZLUayd57kj4",
+    "https://www.youtube.com/watch?v=QUWrKd9vK28",
+    "https://www.youtube.com/watch?v=vUOEtza09IY&vl=es",
+    "https://www.youtube.com/watch?v=pLnZa45ChTo",
+    "https://www.youtube.com/watch?v=TOFZQ5wm1UI"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "[allowed_domains=youtube.com] transformación modelo entidad relación a modelo relacional paso a paso claves foráneas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=i5c6oREVRFo",
+    "https://www.youtube.com/watch?v=gI4XYxyjCiI",
+    "https://www.youtube.com/watch?v=ePOE6TtbFOc",
+    "https://www.youtube.com/watch?v=hRLVqibEqY8",
+    "https://www.youtube.com/watch?v=UY5b7rsbCFA",
+    "https://www.youtube.com/watch?v=2zpyUgD-Dcg",
+    "https://www.youtube.com/watch?v=uibk7H0gbmg",
+    "https://www.youtube.com/watch?v=QPfsZrrchJw",
+    "https://www.youtube.com/watch?v=9LrRDZ23DEQ",
+    "https://www.youtube.com/watch?v=fPu5jsMipak"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "[allowed_domains=youtube.com] álgebra relacional selección proyección unión diferencia producto cartesiano explicación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=XN1zZNQaRO8",
+    "https://www.youtube.com/watch?v=CT3tXyR8u2s",
+    "https://www.youtube.com/watch?v=Yo6LEKqkdz0",
+    "https://www.youtube.com/watch?v=rYpjKWxnoVs",
+    "https://www.youtube.com/watch?v=qeWWPsLc4sY",
+    "https://www.youtube.com/watch?v=e39T5H8gwRY",
+    "https://www.youtube.com/watch?v=gVGLGfrqJxs",
+    "https://arxiv.org/pdf/cs/0501053",
+    "https://www.youtube.com/watch?v=9mpZau1YhhE"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "[allowed_domains=youtube.com] álgebra relacional reunión natural división agrupación funciones agregadas ejercicios",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=9Y7DGS9KJ-o",
+    "https://www.youtube.com/watch?v=lY-0CkjbcOs",
+    "https://www.youtube.com/watch?v=KNYEN-j1Q54",
+    "https://www.youtube.com/watch?v=YbkzfKW8FhI",
+    "https://www.youtube.com/watch?v=xX3GiXEcNwM",
+    "https://www.youtube.com/playlist?list=PLdoTFRH60cIDTo_-mZvnuwg_uJeMbu6ZP",
+    "https://www.youtube.com/watch?v=Yo6LEKqkdz0",
+    "https://arxiv.org/pdf/cs/0603044",
+    "https://arxiv.org/pdf/0705.3949"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "[allowed_domains=youtube.com] cálculo relacional de tuplas y de dominios bases de datos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=_xsbtqTMeX8",
+    "https://www.youtube.com/watch?v=-LeRzWBWlmk",
+    "https://www.youtube.com/watch?v=Xd7dXE7EgNQ",
+    "https://www.youtube.com/watch?v=Zjk__4DNO2s",
+    "https://www.youtube.com/watch?v=pvK8pooaIzI",
+    "https://arxiv.org/pdf/2309.11818",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8793241",
+    "https://arxiv.org/pdf/2406.14094",
+    "https://arxiv.org/pdf/1512.06282"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "[allowed_domains=youtube.com] SQL JOIN INNER LEFT UNION INTERSECT EXCEPT consultas con varias tablas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=krnAfIHqGzI",
+    "https://www.youtube.com/watch?v=ywbpcn0ogGI",
+    "https://www.youtube.com/watch?v=2VjNIuiQkf0",
+    "https://www.youtube.com/watch?v=E9m_ii37pNY",
+    "https://www.youtube.com/watch?v=iLH8fqBlPBQ",
+    "https://www.youtube.com/watch?v=7yvB-tTHRfQ",
+    "https://www.youtube.com/watch?v=NMKqPPNcNrk",
+    "https://www.youtube.com/watch?v=KPm2gvS-EMY",
+    "https://www.youtube.com/shorts/cxf44YfpbRM",
+    "https://www.youtube.com/watch?v=CvYKTuJzbMA"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "[allowed_domains=youtube.com] subconsultas SQL anidadas correlacionadas EXISTS IN ANY ALL",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=QAkCknWPSqY",
+    "https://www.youtube.com/watch?v=v8l79CnJmYU",
+    "https://www.youtube.com/watch?v=rEhuabDTX_c",
+    "https://www.youtube.com/watch?v=nPRBFMHj0zM",
+    "https://www.youtube.com/watch?v=djz9lhbmRoY",
+    "https://www.youtube.com/watch?v=7DxuPcx-mRI",
+    "https://www.youtube.com/watch?v=tK68BpIA82A",
+    "https://www.youtube.com/watch?v=l7PvZKSCWiw",
+    "https://www.youtube.com/watch?v=fA71UJpnfgc",
+    "https://www.youtube.com/watch?v=sP6MCZ9patk"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "[allowed_domains=youtube.com] transacciones ACID bases de datos COMMIT ROLLBACK estados de una transacción",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Nqh8Q1eb49E",
+    "https://www.youtube.com/watch?v=_lOX7CecEfs",
+    "https://www.youtube.com/watch?v=Y0dGBE-q3lI",
+    "https://www.youtube.com/watch?v=xiTfest5ApU",
+    "https://www.youtube.com/watch?v=x_UHUCXPJLQ",
+    "https://www.youtube.com/watch?v=q5ZVkVRkDDM",
+    "https://www.youtube.com/watch?v=dakQdTXJEKo",
+    "https://www.youtube.com/shorts/7_DSLw1YDQ4",
+    "https://www.youtube.com/watch?v=iFmL8Ys46Z0",
+    "https://www.youtube.com/watch?v=KABFBaLKoKw"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "[allowed_domains=youtube.com] vistas triggers disparadores procedimientos almacenados MySQL tutorial español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=lznVcsJ_7XU",
+    "https://www.youtube.com/watch?v=peFOijUfGO4",
+    "https://www.youtube.com/watch?v=f6i4u7b0uZw",
+    "https://www.youtube.com/watch?v=gVq_g5R0csk",
+    "https://www.youtube.com/watch?v=dY8L83L7yYA",
+    "https://www.youtube.com/watch?v=Sd115gJQEqs",
+    "https://www.youtube.com/watch?v=IefAXBPvDjQ",
+    "https://www.youtube.com/watch?v=ISb3RGKLOGU&vl=es",
+    "https://www.youtube.com/watch?v=_3xpoo7Mnbs",
+    "https://www.youtube.com/watch?v=LRtgL-DcOb0"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "[allowed_domains=youtube.com] GRANT REVOKE permisos usuarios roles base de datos MySQL PostgreSQL",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=PRFDq4nOEPE",
+    "https://www.youtube.com/watch?v=Bi_HAkg_n1Q",
+    "https://www.youtube.com/watch?v=yVFwaiPhx1w",
+    "https://www.youtube.com/watch?v=pONZ24ehF9w",
+    "https://www.youtube.com/watch?v=jur8Qo8YtRc",
+    "https://www.youtube.com/watch?v=i3G-g-EAvxI",
+    "https://www.youtube.com/watch?v=HXVEiFpYL2Q",
+    "https://www.youtube.com/watch?v=XBHlAwn-WbQ",
+    "https://www.youtube.com/watch?v=_lx8Q0VbRoM",
+    "https://www.youtube.com/watch?v=aqMfRON-kbA"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "[allowed_domains=youtube.com] dependencias funcionales axiomas de Armstrong cierre de atributos clave candidata",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Bw1AogrgDeI",
+    "https://www.youtube.com/watch?v=A1Ap14TqioE",
+    "https://arxiv.org/pdf/cs/0701114",
+    "https://arxiv.org/pdf/1603.08579",
+    "https://www.youtube.com/watch?v=ffVzJiUm0VY",
+    "https://arxiv.org/pdf/1210.3307",
+    "https://arxiv.org/pdf/1102.1388",
+    "https://arxiv.org/pdf/1707.04106",
+    "https://arxiv.org/pdf/1507.05964"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "[allowed_domains=youtube.com] modelo relacional restricciones integridad clave primaria clave foránea dominio esquema relacional",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=n_c4L418dos",
+    "https://www.youtube.com/watch?v=dZ0vECQj0CQ",
+    "https://www.youtube.com/watch?v=vUZqQRXwcNI",
+    "https://www.youtube.com/watch?v=lr9p3YHVfJI",
+    "https://www.youtube.com/watch?v=d_O9qadzPKE",
+    "https://www.youtube.com/watch?v=YdS9xzgAmvc",
+    "https://www.youtube.com/watch?v=QmRKhG0e3_0",
+    "https://www.youtube.com/watch?v=RIgWLbDsaug",
+    "https://www.youtube.com/watch?v=TW_l8KjRxck"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "[allowed_domains=youtube.com] SQL DDL CREATE TABLE ALTER TABLE restricciones DML INSERT UPDATE DELETE curso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=EHd58KdEbcc",
+    "https://www.youtube.com/watch?v=zs7SZyZZTNA",
+    "https://www.youtube.com/watch?v=GaFROUcPS-E",
+    "https://www.youtube.com/watch?v=YpTK1_hA43Q",
+    "https://www.youtube.com/watch?v=E6T9X_cq3VI",
+    "https://www.youtube.com/watch?v=m1w-4iEYPgk",
+    "https://www.youtube.com/watch?v=wHjXk4p8gj0",
+    "https://www.youtube.com/watch?v=tFXFS9u7ueI",
+    "https://www.youtube.com/playlist?list=PLdoTFRH60cIDE1N-rlcYsUXuTM0n1bE7E",
+    "https://www.youtube.com/watch?v=4w_OD5OEgps"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "[allowed_domains=youtube.com] Nacho Cabanes Bases de datos curso SQL SELECT WHERE ORDER BY funciones de agregación GROUP BY",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=EsbNMCo5rd4",
+    "https://www.youtube.com/watch?v=HucIr6AALhI",
+    "https://www.youtube.com/watch?v=phrT_U3pHcc",
+    "https://www.youtube.com/watch?v=efliQZmel2k",
+    "https://www.youtube.com/watch?v=8AqPg8fqqs4",
+    "https://www.youtube.com/watch?v=qBaK3sA-5rY",
+    "https://m.youtube.com/watch?pp=ygULI2RhdG9zZ3JvdXA%3D&v=P3q_EaC7Yhs",
+    "https://www.youtube.com/watch?v=yi4z9hUNj04",
+    "https://www.youtube.com/watch?v=S__5u2jjrmw",
+    "https://www.youtube.com/watch?v=JDFov8kUYNw"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "[allowed_domains=youtube.com] Nacho Cabanes Bases de datos CREATE TABLE INSERT UPDATE DELETE restricciones PRIMARY KEY FOREIGN KEY",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=vWxStugsz4k&vl=ca",
+    "https://m.youtube.com/watch?v=ZZnEUx6UH9w",
+    "https://www.youtube.com/watch?v=BtmHISzqYjQ",
+    "https://www.youtube.com/watch?v=Ly2uy_jUHU8",
+    "https://www.youtube.com/watch?v=LKwdBrJ4uFQ",
+    "https://www.youtube.com/watch?v=wHjXk4p8gj0",
+    "https://www.youtube.com/watch?v=vD37VPdncys",
+    "https://www.youtube.com/watch?v=C_CJfEQnPkM",
+    "https://www.youtube.com/watch?v=eQ-TmPgD87Q",
+    "https://www.youtube.com/watch?v=NBiwanOfVjk"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "[allowed_domains=youtube.com] qué es una base de datos y un SGBD niveles de abstracción independencia lógica y física clase universitaria",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ajdnNPvzdSM",
+    "https://www.youtube.com/watch?v=fX5k_iamnL8",
+    "https://www.youtube.com/watch?v=QBhZebueWj0",
+    "https://www.youtube.com/watch?v=Q-bdx0lX1bo",
+    "https://arxiv.org/pdf/1210.6154",
+    "https://www.youtube.com/watch?v=y4_vQSiWJUg",
+    "https://www.youtube.com/watch?v=ZX7EuRWRdZg",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10158836/",
+    "https://arxiv.org/pdf/1304.4391"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "[allowed_domains=youtube.com] propiedades ACID estados de una transacción activa parcialmente confirmada fallida abortada seriabilidad bloqueos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ATJentklWr8",
+    "https://www.youtube.com/shorts/WwsOurDoZ0Y",
+    "https://clinicaltrials.gov/study/NCT03753789",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7290056",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9933374/",
+    "https://www.youtube.com/watch?v=0tAqp3w_K2o",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6625602",
+    "https://arxiv.org/pdf/2302.04500",
+    "https://arxiv.org/pdf/cs/0411084"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "libro \"Creative Commons\" bases de datos relacionales SQL texto completo acceso abierto editorial universitaria",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://libros.uleam.edu.ec/wp-content/uploads/2022/07/Ana%CC%81lisis-y-disen%CC%83o-de-base-de-datos.pdf",
+    "https://www.ui1.es/sites/default/files/page_guides/files/gd_grado_informatica_bases_de_datos.pdf",
+    "https://riull.ull.es/xmlui/handle/915/22045?show=full",
+    "https://sedici.unlp.edu.ar/bitstream/handle/10915/52939/Documento_completo.pdf?sequence=1",
+    "https://openaccess.uoc.edu/bitstream/10609/136026/6/Bases%20de%20datos%20para%20Data%20Warehouse_Modulo%202_Conceptos%20b%c3%a1sicos%20de%20SQL.pdf",
+    "https://editorial.unimagdalena.edu.co/Content/ArchivosLibros/tempx1x2x3x4x5x6x7x8x9x0/librox1x2x3-4271/f654d4fe69a43c0cf1b7aa4e9853151c.pdf",
+    "https://upm.es/comun_gauss/publico/guias/2024-25/2S/GA_61CD_615001020_2S_2024-25.pdf",
+    "https://noesis.uis.edu.co/bitstreams/c391ed5c-1475-4b06-9199-fd6baba6db87/download",
+    "https://leanpub.com/aprende-sql",
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/chapter/modulo-1-las-bases-de-datos/export/pdf",
+    "https://openaccess.uoc.edu/bitstream/10609/6788/6/Bases%20de%20datos_M%c3%b3dulo1.pdf",
+    "https://compilandoconocimiento.github.io/LibroBasesDeDatos/LibroBasesDeDatos.pdf",
+    "https://biblioteca.izt.uam.mx/vufind/Record/AlfaO_001219?lng=en"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "https://riull.ull.es/xmlui/handle/915/22045?show=full",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://riull.ull.es/xmlui/handle/915/22045?show=full",
+    "https://riull.ull.es:443/xmlui/bitstream/handle/915/22045/Libro%20de%20Apuntes%20-%20Bases%20de%20Datos%20Relacionales-%20Jes%c3%bas%20Jorge%20Santiso.pdf?sequence=1&isAllowed=y"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "ejercicios resueltos de bases de datos modelo entidad relación álgebra relacional SQL universidad pdf",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.fing.edu.uy/tecnoinf/mvd/cursos/bd1/material/eval/parciales/bd1-2011A-1parcial-buceoNocturno_solucion.pdf",
+    "https://w3.ual.es/~mtorres/BD/relacion2.pdf",
+    "https://repositoriodigital.ipn.mx/bitstream/123456789/6323/1/Administraciondebd.pdf",
+    "https://publicaciones.uazuay.edu.ec/index.php/ceuazuay/catalog/download/5/5/1146",
+    "https://w3.ual.es/~mtorres/BD/relacion1.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/BD/Pr%C3%A1ctica%20AR.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000836890/3/0836890.pdf",
+    "https://repositorioeducacion.umag.cl/Doc/Archivos/Guia2008Comp.pdf",
+    "https://openaccess.uoc.edu/bitstream/10609/200/6/Bases%20de%20datos_M%c3%b3dulo4_Introducci%c3%b3n%20al%20dise%c3%b1o%20de%20bases%20de%20datos.pdf",
+    "https://sarreplec.caib.es/pluginfile.php/9845/mod_resource/content/2/EjerciciosResueltosdeSQLBorjaS.pdf",
+    "https://users.dcc.uchile.cl/~mnmonsal/BD/guias/g-modeloER.pdf",
+    "https://www.ecoeediciones.com/wp-content/uploads/2018/01/Bases-de-datos-en-SQL-server.pdf",
+    "https://eva.fing.edu.uy/pluginfile.php/362687/mod_folder/content/0/examen_Nov2018_solucion.pdf",
+    "https://es.scribd.com/document/36516820/PP06"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "ejercicios de normalización dependencias funcionales formas normales resueltos pdf",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ocw.uc3m.es/pluginfile.php/356/mod_page/content/11/Tema4_Ejercicios_propuestos.pdf",
+    "https://rua.ua.es/dspace/bitstream/10045/3286/1/T5NORM.1.pdf",
+    "https://ocw.uc3m.es/pluginfile.php/371/mod_page/content/13/dimension_fisico.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-6.pdf",
+    "https://ccia.ugr.es/~cdemesa/pbd/docs/NormalizacionII.pdf",
+    "https://ccia.ugr.es/~cdemesa/pbd/docs/NormalizacionI.pdf",
+    "https://ccia.ugr.es/~cdemesa/pbd/docs/ejercicio_normalizacion_propuesto.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase7-Normalizacion_parteIFinal.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase8-Normalizacion_parteIIFinal.pdf"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "ejercicios resueltos SQL consultas SELECT GROUP BY HAVING pdf práctica base de datos universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://sarreplec.caib.es/pluginfile.php/9845/mod_resource/content/2/EjerciciosResueltosdeSQLBorjaS.pdf",
+    "https://core.ac.uk/download/61449982.pdf",
+    "https://users.dcc.uchile.cl/~mnmonsal/BD/maestra/guiaSQL.pdf",
+    "https://es.scribd.com/document/670187197/Cap09a10",
+    "https://docs.google.com/document/d/1tsFepyLEN1Gs9mpBATtRg5B-RlTi-b90/export?format=pdf",
+    "https://campus.datacamp.com/es/courses/introduction-to-sql-server/youve-got-the-power?ex=1",
+    "https://fenix.iseg.ulisboa.pt/downloadFile/281608120784544/exercicios_resolvidos_sql.pdf",
+    "https://bbdd.dlsi.ua.es/recursos/gibbd/gibBD - Ejercicios solucionados.pdf",
+    "https://www.fdi.ucm.es/profesor/albertoe/BBDD/temario/05_SQL_AE.pdf",
+    "https://es.scribd.com/document/1063305739/Practica-2MySQL",
+    "https://www.datacamp.com/es/tutorial/group-by-having-clause-sql",
+    "https://www.fdi.ucm.es/profesor/fernan/MTIG_/Pr%C3%A1ct.%203.%20SQL.pdf",
+    "https://ueslearning.ues.mx/pluginfile.php/425429/mod_labelcollapsed/intro/Programacion%20Avanzada%20de%20Base%20de%20Datos.pdf",
+    "https://jaume-av.github.io/ADA/2BDARelacionals/SQLambExercicis.pdf",
+    "https://campus.mdp.utn.edu.ar/mod/resource/view.php?id=67788",
+    "https://redopositor.com/blog/es-sql-tai-ejercicios-joins-null-group-by/",
+    "https://www.evelia.unrc.edu.ar/evelia/archivos/idAula5086375488/materiales/2011/3_Practicos/Prac3PrimeraParte-11.pdf",
+    "https://www.guru99.com/es/group-by.html",
+    "https://campus.datacamp.com/es/courses/improving-query-performance-in-sql-server/query-performance-tuning?ex=8",
+    "https://www.evelia.unrc.edu.ar/evelia/archivos/idAula5086375488/materiales/2013/practicos/Practico3PrimeraParte-2013.pdf"
+   ]
+  },
+  {
+   "id": "f-001",
+   "consulta": "https://www.youtube.com/watch?v=owGwEERdsiE",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=owGwEERdsiE"
+   ]
+  },
+  {
+   "id": "f-002",
+   "consulta": "https://www.youtube.com/watch?v=ajdnNPvzdSM",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ajdnNPvzdSM"
+   ]
+  },
+  {
+   "id": "f-003",
+   "consulta": "https://www.youtube.com/watch?v=uMMsT9i0wRM",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=uMMsT9i0wRM"
+   ]
+  },
+  {
+   "id": "f-004",
+   "consulta": "https://www.youtube.com/watch?v=FyGBVvJZ-ZM",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=FyGBVvJZ-ZM"
+   ]
+  },
+  {
+   "id": "f-005",
+   "consulta": "https://www.youtube.com/watch?v=URUkXTGQy1k",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=URUkXTGQy1k"
+   ]
+  },
+  {
+   "id": "f-006",
+   "consulta": "https://www.youtube.com/watch?v=zf-jq-b0zWs",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=zf-jq-b0zWs"
+   ]
+  },
+  {
+   "id": "f-007",
+   "consulta": "https://www.youtube.com/watch?v=guzJ1HkqMUE",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=guzJ1HkqMUE"
+   ]
+  },
+  {
+   "id": "f-008",
+   "consulta": "https://www.youtube.com/watch?v=kOkogWzTh0s",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=kOkogWzTh0s"
+   ]
+  },
+  {
+   "id": "f-009",
+   "consulta": "https://www.youtube.com/watch?v=n_c4L418dos",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=n_c4L418dos"
+   ]
+  },
+  {
+   "id": "f-010",
+   "consulta": "https://www.youtube.com/watch?v=i5c6oREVRFo",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=i5c6oREVRFo"
+   ]
+  },
+  {
+   "id": "f-011",
+   "consulta": "https://www.youtube.com/watch?v=unEfxDluVb0",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=unEfxDluVb0"
+   ]
+  },
+  {
+   "id": "f-012",
+   "consulta": "https://www.youtube.com/watch?v=ZZnEUx6UH9w",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ZZnEUx6UH9w"
+   ]
+  },
+  {
+   "id": "f-013",
+   "consulta": "https://www.youtube.com/watch?v=NBiwanOfVjk",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=NBiwanOfVjk"
+   ]
+  },
+  {
+   "id": "f-014",
+   "consulta": "https://www.youtube.com/watch?v=A1Ap14TqioE",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=A1Ap14TqioE"
+   ]
+  },
+  {
+   "id": "f-015",
+   "consulta": "https://www.youtube.com/watch?v=Nlp1UGsbgR0",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Nlp1UGsbgR0"
+   ]
+  },
+  {
+   "id": "f-016",
+   "consulta": "https://www.youtube.com/watch?v=P9O1RicLy9I",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=P9O1RicLy9I"
+   ]
+  },
+  {
+   "id": "f-017",
+   "consulta": "https://www.youtube.com/watch?v=Yo6LEKqkdz0",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Yo6LEKqkdz0"
+   ]
+  },
+  {
+   "id": "f-018",
+   "consulta": "https://www.youtube.com/watch?v=qeWWPsLc4sY",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=qeWWPsLc4sY"
+   ]
+  },
+  {
+   "id": "f-019",
+   "consulta": "https://www.youtube.com/watch?v=9Y7DGS9KJ-o",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=9Y7DGS9KJ-o"
+   ]
+  },
+  {
+   "id": "f-020",
+   "consulta": "https://www.youtube.com/watch?v=KNYEN-j1Q54",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=KNYEN-j1Q54"
+   ]
+  },
+  {
+   "id": "f-021",
+   "consulta": "https://www.youtube.com/watch?v=_xsbtqTMeX8",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=_xsbtqTMeX8"
+   ]
+  },
+  {
+   "id": "f-022",
+   "consulta": "https://www.youtube.com/watch?v=-LeRzWBWlmk",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=-LeRzWBWlmk"
+   ]
+  },
+  {
+   "id": "f-023",
+   "consulta": "https://www.youtube.com/watch?v=Zjk__4DNO2s",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Zjk__4DNO2s"
+   ]
+  },
+  {
+   "id": "f-024",
+   "consulta": "https://www.youtube.com/watch?v=JDFov8kUYNw",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=JDFov8kUYNw"
+   ]
+  },
+  {
+   "id": "f-025",
+   "consulta": "https://www.youtube.com/watch?v=qBaK3sA-5rY",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=qBaK3sA-5rY"
+   ]
+  },
+  {
+   "id": "f-026",
+   "consulta": "https://www.youtube.com/watch?v=ywbpcn0ogGI",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ywbpcn0ogGI"
+   ]
+  },
+  {
+   "id": "f-027",
+   "consulta": "https://www.youtube.com/watch?v=iLH8fqBlPBQ",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=iLH8fqBlPBQ"
+   ]
+  },
+  {
+   "id": "f-028",
+   "consulta": "https://www.youtube.com/watch?v=v8l79CnJmYU",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=v8l79CnJmYU"
+   ]
+  },
+  {
+   "id": "f-029",
+   "consulta": "https://www.youtube.com/watch?v=rEhuabDTX_c",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=rEhuabDTX_c"
+   ]
+  },
+  {
+   "id": "f-030",
+   "consulta": "https://www.youtube.com/watch?v=0tAqp3w_K2o",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=0tAqp3w_K2o"
+   ]
+  },
+  {
+   "id": "f-031",
+   "consulta": "https://www.youtube.com/watch?v=Y0dGBE-q3lI",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Y0dGBE-q3lI"
+   ]
+  },
+  {
+   "id": "f-032",
+   "consulta": "https://www.youtube.com/watch?v=peFOijUfGO4",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=peFOijUfGO4"
+   ]
+  },
+  {
+   "id": "f-033",
+   "consulta": "https://www.youtube.com/watch?v=aqMfRON-kbA",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=aqMfRON-kbA"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 34,
+  "usd": null,
+  "segundos": 2396,
+  "fetches": 45
+ }
+}
