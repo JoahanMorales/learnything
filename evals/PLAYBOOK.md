@@ -70,5 +70,5 @@ Las reglas de v0 siguen. Estas se agregan; cada una dice de qué rutas de r1 sal
     largo; necesita búsquedas en lote por concepto y una sola pasada de selección.
 
 ## Historial
-- **r1 (2026-12-02)** · playbook v0 · 14 rutas de desarrollo, todas pasan G1–G7 · promedio en `runs/r1/scores.md` ·
-  generó v1 (reglas 1–16).
+- **r1 (2026-12-02)** · playbook v0 · juez v0 sin calibrar · 14 rutas de desarrollo, todas pasan G1–G7 ·
+  **68.6 / 100** · débiles: D4 2.21, D3 2.29, D1 2.93 · ~1.84 USD de modelo por ruta · generó v1 (reglas 1–16).
