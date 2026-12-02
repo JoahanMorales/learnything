@@ -1,0 +1,2009 @@
+{
+ "tema_id": "T13",
+ "generador": "agente-r1 (claude-sonnet subagente, playbook v0)",
+ "temario_fuente": "https://suayedpoliticas.unam.mx/portal/planespdf/so/Sociología/3/ESTADISTICA_APLICADA_A_LAS_CIENCIAS_SOCIALES_I.pdf",
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Lenguaje matemático y teoría de conjuntos",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Definir conjunto, elemento, universo y pertenencia con notación correcta",
+    "Calcular unión, intersección, complemento e inclusión, y dibujar diagramas de Venn",
+    "Describir grupos sociales (p. ej. hablantes de lengua indígena y jóvenes) como conjuntos"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Relaciones y funciones",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Distinguir una relación de una función y hallar dominio y rango",
+    "Graficar y clasificar funciones (lineal, cuadrática, etc.)",
+    "Operar funciones y leer una serie de datos como una función del tiempo"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "La estadística en las ciencias sociales: población, muestra, variables y medición",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Distinguir población, muestra, parámetro y estadístico",
+    "Clasificar variables y su nivel de medición (nominal, ordinal, intervalo, razón)",
+    "Reconocer los tipos básicos de muestreo y de encuesta",
+    "Explicar utilidad y límites de la estadística en ciencias sociales"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Distribuciones de frecuencias, tablas y gráficas",
+   "prerrequisitos": [
+    "c3",
+    "c2"
+   ],
+   "objetivos": [
+    "Construir tablas de frecuencias absolutas, relativas y acumuladas con intervalos",
+    "Elaborar histogramas, gráficas de barras y polígonos",
+    "Leer una gráfica como relación entre x y f(x)"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Tendencia central y forma de la distribución",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Calcular e interpretar media, mediana y moda",
+    "Elegir la medida de centro adecuada según el nivel de medición y los valores extremos",
+    "Interpretar asimetría y curtosis"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Variabilidad",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Calcular rango, rango intercuartil, varianza y desviación estándar",
+    "Construir e interpretar diagramas de caja",
+    "Comparar la dispersión de dos grupos"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Conteo y eventos aleatorios",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Aplicar el principio multiplicativo, permutaciones y combinaciones",
+    "Definir eventos, espacio muestral y probabilidad; usar Venn para unión, intersección y complemento de eventos",
+    "Distinguir eventos mutuamente excluyentes de independientes"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Probabilidad condicional y teorema de Bayes",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Calcular probabilidades con tablas de contingencia y regla de la multiplicación",
+    "Aplicar probabilidad condicional y teorema de Bayes a un problema social"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Distribuciones binomial y de Poisson",
+   "prerrequisitos": [
+    "c7",
+    "c8",
+    "c6"
+   ],
+   "objetivos": [
+    "Reconocer un experimento binomial y calcular P(X=k), media y varianza",
+    "Usar Poisson como aproximación de la binomial y para conteos por intervalo"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Distribución normal",
+   "prerrequisitos": [
+    "c6",
+    "c9"
+   ],
+   "objetivos": [
+    "Estandarizar con z y leer áreas bajo la curva normal",
+    "Ajustar una normal a una distribución empírica y aproximar la binomial con la normal"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Distribución muestral y teorema central del límite",
+   "prerrequisitos": [
+    "c10",
+    "c3"
+   ],
+   "objetivos": [
+    "Explicar la distribución muestral de medias y proporciones",
+    "Aplicar el teorema central del límite y la ley de los grandes números",
+    "Calcular e interpretar el error estándar"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Estimación e intervalos de confianza",
+   "prerrequisitos": [
+    "c11"
+   ],
+   "objetivos": [
+    "Construir intervalos de confianza para una media (z y t) y una proporción",
+    "Interpretar nivel de confianza y precisión",
+    "Calcular el tamaño de muestra para un margen de error dado"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Pruebas de hipótesis",
+   "prerrequisitos": [
+    "c12"
+   ],
+   "objetivos": [
+    "Plantear hipótesis nula y alternativa en un problema social",
+    "Calcular el estadístico, el valor p y decidir; distinguir errores tipo I y II"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Comparación de dos grupos: diferencia de medias y de proporciones",
+   "prerrequisitos": [
+    "c13"
+   ],
+   "objetivos": [
+    "Contrastar diferencia de medias (independientes y pareadas) y de proporciones",
+    "Interpretar los resultados con lenguaje no técnico"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Correlación de Pearson y causalidad",
+   "prerrequisitos": [
+    "c6",
+    "c13"
+   ],
+   "objetivos": [
+    "Calcular e interpretar r y r² con diagramas de dispersión",
+    "Probar la significancia de r",
+    "Argumentar por qué correlación no implica causalidad"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Diseño muestral y encuestas nacionales",
+   "prerrequisitos": [
+    "c3",
+    "c12",
+    "c14",
+    "c15"
+   ],
+   "objetivos": [
+    "Leer el diseño muestral de una encuesta nacional (estratos, UPM, factor de expansión, etapas)",
+    "Distinguir muestreo estratificado, por conglomerados, polietápico y por cuotas",
+    "Reproducir un indicador con datos reales de una encuesta oficial"
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Usar la notación de conjuntos (pertenencia, unión, intersección, complemento, inclusión) para describir grupos sociales (Unidad 1.1 del programa).",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=XnrRXFs8UKM",
+     "tipo": "video",
+     "titulo": "Unión, Intersección y Diferencia y Complemento de Conjuntos",
+     "autor": "Math Pills",
+     "idioma": "es",
+     "minutos": 8.1,
+     "costo_usd": 0,
+     "por_que": "Introducción corta a las cuatro operaciones básicas con diagramas de Venn; es lo mínimo para empezar sin asumir nada de teoría de conjuntos.",
+     "senales": {
+      "vistas": 36179,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2015-03-20"
+     },
+     "obtenido_con": "q-006"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=HzAoLUAIeTQ",
+     "tipo": "video",
+     "titulo": "Operaciones combinadas de conjuntos en el diagrama de Venn",
+     "autor": "ProfeGuille Matemática",
+     "idioma": "es",
+     "minutos": 16.1,
+     "costo_usd": 0,
+     "por_que": "Agrega las operaciones combinadas (varias operaciones en una expresión) sobre el diagrama de Venn, que el video anterior no trata y que sirven para describir cruces de categorías sociales.",
+     "senales": {
+      "vistas": 5360,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-02-22"
+     },
+     "obtenido_con": "q-006"
+    },
+    {
+     "url": "https://www.inegi.org.mx/programas/ccpv/2020/default.html#Tabulados",
+     "tipo": "ejercicio",
+     "titulo": "Censo de Población y Vivienda 2020: tabulados predefinidos (Excel)",
+     "autor": "INEGI",
+     "idioma": "es",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Fuente real de datos del país: de aquí sacas las poblaciones que usarás como conjuntos (p. ej. población de 15 a 29 años, hablante de lengua indígena).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-017",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Del Censo 2020 (tabulados descargables) toma tu estado y elige tres categorías (p. ej. mujeres, hablantes de lengua indígena, 15 a 29 años). Escribe con notación de conjuntos 5 enunciados (A∩B, A∪B, A', A⊂B...) y calcula cada cardinalidad con los datos del tabulado donde se pueda; dibuja el Venn de tres conjuntos. Verificable: cada cantidad debe salir de una celda citada del tabulado."
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Distinguir relaciones de funciones, hallar dominio y rango, graficar y operar funciones (Unidad 1.2).",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=jpy9LJcOvW4",
+     "tipo": "video",
+     "titulo": "Dominio, Rango y Gráfica de una Función",
+     "autor": "Salvador FI Facultad de Ingeniería",
+     "idioma": "es",
+     "minutos": 5.3,
+     "costo_usd": 0,
+     "por_que": "Primero lo esencial: dominio, rango y gráfica de una función, en un video corto de una facultad de ingeniería.",
+     "senales": {
+      "vistas": 2290,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-08-21"
+     },
+     "obtenido_con": "q-018"
+    },
+    {
+     "url": "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=i7rJ8FO5FjY",
+     "tipo": "video",
+     "titulo": "Funciones (Definición, clasificación y ejemplos)",
+     "autor": "Matemáticas con Rafael Zapata",
+     "idioma": "es",
+     "minutos": 40.5,
+     "costo_usd": 0,
+     "por_que": "Agrega la definición formal de función, la clasificación (lineal, cuadrática, etc.) y ejemplos; cubre el subtema de clasificación de funciones que el video anterior no toca.",
+     "senales": {
+      "vistas": 19019,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-05-30"
+     },
+     "obtenido_con": "q-018"
+    },
+    {
+     "url": "https://www.inegi.org.mx/app/tabulados/interactivos/?pxq=Vivienda_Vivienda_01_4de68d98-e773-43eb-bea7-d239ce35524a",
+     "tipo": "ejercicio",
+     "titulo": "Viviendas particulares habitadas por entidad federativa, serie de años seleccionados de 1990 a 2025 (tabulado interactivo)",
+     "autor": "INEGI",
+     "idioma": "es",
+     "minutos": 40,
+     "costo_usd": 0,
+     "por_que": "Serie real de datos que sirve para tratar una tabla como una función del año (variable independiente) y graficarla.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-017",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Con la serie de viviendas habitadas por entidad (1990 a 2025) de tu estado: (a) define la relación año->viviendas, verifica que es función y da dominio y rango; (b) grafícala a mano o en una hoja de cálculo; (c) ajusta una función lineal entre dos años y úsala para estimar un año intermedio; (d) compara con el dato real publicado y calcula el error. Entrega gráfica y las cuatro respuestas."
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Distinguir población y muestra, clasificar variables y niveles de medición, y reconocer los tipos básicos de muestreo (Unidad 2.1).",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-2-datos-muestreo-y-variacion-de-datos-y-muestreo",
+     "tipo": "libro",
+     "titulo": "1.2 Datos, muestreo y variación de datos y muestreo",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 35,
+     "costo_usd": 0,
+     "por_que": "Libro abierto en español que define población, muestra, datos cualitativos/cuantitativos y los cuatro muestreos aleatorios básicos (simple, estratificado, por conglomerados, sistemático); aquí se enseñan una sola vez.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-007",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=vwcoLVtyh8o",
+     "tipo": "video",
+     "titulo": "Nominal, ordinal, intervalo y razón: Aprende las ESCALAS DE MEDICIÓN",
+     "autor": "Canal tucker",
+     "idioma": "es",
+     "minutos": 17.2,
+     "costo_usd": 0,
+     "por_que": "Agrega los cuatro niveles de medición (nominal, ordinal, intervalo, razón), de los que depende elegir estadísticos después; el libro los trata en su sección 1.3, que esta ruta no usa para no repetir.",
+     "senales": {
+      "vistas": 2095,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-06-22"
+     },
+     "obtenido_con": "q-022"
+    },
+    {
+     "url": "https://www.inegi.org.mx/rnm/index.php/catalog/632/data-dictionary",
+     "tipo": "ejercicio",
+     "titulo": "Censo de Población y Vivienda 2020: diccionario de datos (microdatos)",
+     "autor": "INEGI",
+     "idioma": "es",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Lista real de variables de un censo: material para clasificar variables y niveles de medición con un caso verdadero.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-017",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Abre el diccionario de datos del Censo 2020 y elige 12 variables (de personas y de viviendas). Haz una tabla: nombre, tipo (cualitativa/cuantitativa, discreta/continua), nivel de medición y justificación de una línea. Escribe además un párrafo de 5 líneas sobre una utilidad y una limitación de la estadística para estudiar un fenómeno social (p. ej. pobreza, opinión). Verificable: todas las variables deben existir en el diccionario."
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Construir tablas de frecuencias con intervalos y representarlas con histogramas, barras y polígonos (Unidad 2.2.1 y 2.2.2).",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=p086c5gWJ9I",
+     "tipo": "video",
+     "titulo": "Probabilidad y Estadística. Estadística descriptiva. Tablas y gráficas, 1 de 3",
+     "autor": "Probabilidad y Estadística FIUADY (Universidad Autónoma de Yucatán)",
+     "idioma": "es",
+     "minutos": 11.3,
+     "costo_usd": 0,
+     "por_que": "Enseña el método de Sturges para armar la tabla de frecuencias con intervalos, paso previo a cualquier gráfica.",
+     "senales": {
+      "vistas": 1504,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-08-12"
+     },
+     "obtenido_con": "q-004"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=0rI-wQeFiOo",
+     "tipo": "video",
+     "titulo": "4. Gráficos estadísticos. Curso de Estadística Descriptiva",
+     "autor": "lasmatematicas.es",
+     "idioma": "es",
+     "minutos": 17.9,
+     "costo_usd": 0,
+     "por_que": "Agrega cómo elegir y leer barras, sectores y histogramas a partir de una tabla ya construida.",
+     "senales": {
+      "vistas": 52010,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-05-19"
+     },
+     "obtenido_con": "q-004"
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-2-histogramas-poligonos-de-frecuencia-y-graficos-de-series-temporales",
+     "tipo": "libro",
+     "titulo": "2.2 Histogramas, polígonos de frecuencia y gráficos de series temporales",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 40,
+     "costo_usd": 0,
+     "por_que": "Refuerza con texto y ejercicios el histograma y agrega el polígono de frecuencias y las series de tiempo, que los videos no cubren.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://en.www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/cpv2020_pres_res_mex.pdf",
+     "tipo": "ejercicio",
+     "titulo": "Censo de Población y Vivienda 2020: presentación de resultados, México",
+     "autor": "INEGI",
+     "idioma": "es",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Contiene las distribuciones por grupos de edad, escolaridad, etc. publicadas por INEGI: sirve para comparar tu tabla con la oficial.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-017",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Toma la distribución por edad (o escolaridad) de la presentación de resultados del Censo 2020 de tu estado. (1) Haz tu tabla de frecuencias con intervalos (absolutas, relativas, acumuladas), (2) dibuja histograma y polígono, (3) redacta 3 hallazgos. Comprueba que tus porcentajes coinciden con los de INEGI (±0.1 pt)."
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Calcular e interpretar media, mediana y moda, y describir la forma (asimetría y curtosis) de una distribución (Unidad 2.2.3 y 2.2.4).",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-5-medidas-del-centro-de-los-datos",
+     "tipo": "libro",
+     "titulo": "2.5 Medidas del centro de los datos",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 40,
+     "costo_usd": 0,
+     "por_que": "Define media, mediana y moda con fórmulas y ejemplos; el paso anterior solo tabuló datos, aquí se resumen en un número.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-008",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-6-distorsion-y-media-mediana-y-moda",
+     "tipo": "libro",
+     "titulo": "2.6 Distorsión y media, mediana y moda",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Agrega cómo la forma de la distribución (sesgo a izquierda o derecha) separa la media de la mediana: criterio para elegir la medida.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-029",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=q4ApDZzRe3k",
+     "tipo": "video",
+     "titulo": "MEDIANA, MODA y MEDIA EXPLICADAS casi FÁCIL | Estadística para CCSS",
+     "autor": "Canal tucker",
+     "idioma": "es",
+     "minutos": 30.9,
+     "costo_usd": 0,
+     "por_que": "Video pensado para estudiantes de Ciencias Sociales (CCSS) según su título; refuerza media, mediana y moda con otra explicación y ejemplos. Pocas vistas pero reciente.",
+     "senales": {
+      "vistas": 17,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-06-19"
+     },
+     "obtenido_con": "q-019"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=SiJN50atRm4",
+     "tipo": "video",
+     "titulo": "Asimetría y Curtosis",
+     "autor": "Milton Fernando Ortegon Pava",
+     "idioma": "es",
+     "minutos": 4.1,
+     "costo_usd": 0,
+     "por_que": "Cubre curtosis (leptocúrtica, mesocúrtica, platicúrtica) y el coeficiente de asimetría, que el libro no desarrolla.",
+     "senales": {
+      "vistas": 134558,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-03-23"
+     },
+     "obtenido_con": "q-034"
+    }
+   ],
+   "practica": "Con los datos agrupados de tu estado (paso 4) calcula media, mediana y moda aproximadas; indica si la distribución es simétrica o sesgada y qué medida usarías para reportar 'la edad típica'. Agrega: inventa un caso de ingreso con un valor extremo y muestra cuánto cambia la media y cuánto la mediana. Comparar tu media con la edad mediana publicada por INEGI sirve de verificación."
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Medir y comparar la dispersión con rango, rango intercuartil y desviación estándar (Unidad 2.3).",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-7-medidas-de-la-dispersion-de-los-datos",
+     "tipo": "libro",
+     "titulo": "2.7 Medidas de la dispersión de los datos",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 35,
+     "costo_usd": 0,
+     "por_que": "Introduce desviación estándar y varianza con cálculo explícito; el paso anterior solo describía el centro.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-4-diagramas-de-caja",
+     "tipo": "libro",
+     "titulo": "2.4 Diagramas de caja",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Agrega cuartiles, rango intercuartil y el diagrama de caja para comparar grupos y detectar atípicos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=cDCpFF3cRxg",
+     "tipo": "video",
+     "titulo": "Media, mediana, rango y desviación estándar",
+     "autor": "Salón Matemáticas",
+     "idioma": "es",
+     "minutos": 8.5,
+     "costo_usd": 0,
+     "por_que": "Video corto que junta media, mediana, rango y desviación estándar; sirve para repasar el cálculo antes de los ejercicios.",
+     "senales": {
+      "vistas": 3121,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-03-13"
+     },
+     "obtenido_con": "q-019"
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-resumalo-todo-tarea-para-la-casa",
+     "tipo": "ejercicio",
+     "titulo": "Cap. 2 Resúmalo todo: tarea para la casa",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Conjunto de ejercicios con datos reales que cierra la estadística descriptiva (frecuencias, centro y dispersión juntos).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz de la tarea del capítulo 2 los ejercicios de dispersión y diagramas de caja (al menos 8, con sus datos). Luego compara dos grupos reales: la edad de dos estados (o el ingreso de hombres y mujeres si tienes tabulados) con rango, IQR y desviación; dibuja ambos diagramas de caja y escribe un párrafo de conclusión. Contrasta tus respuestas con las soluciones del libro."
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Contar resultados posibles con permutaciones y combinaciones y definir eventos y su probabilidad, distinguiendo excluyentes de independientes (Prob. EACS II 2.4, 3.1-3.3).",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=bWhZll9ClFk",
+     "tipo": "video",
+     "titulo": "Permutación, Variación, Combinación y Principio Multiplicativo",
+     "autor": "Profesor Perich",
+     "idioma": "es",
+     "minutos": 9.7,
+     "costo_usd": 0,
+     "por_que": "Cubre ordenamientos, permutaciones y combinaciones, que el programa pide antes de la binomial y que ninguna fuente de estadística de las anteriores contiene.",
+     "senales": {
+      "vistas": 769208,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2012-10-10"
+     },
+     "obtenido_con": "q-033"
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/3-2-eventos-mutuamente-excluyentes-e-independientes",
+     "tipo": "libro",
+     "titulo": "3.2 Eventos mutuamente excluyentes e independientes",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 35,
+     "costo_usd": 0,
+     "por_que": "Define probabilidad de un evento y la diferencia entre excluyentes e independientes con ejemplos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/3-5-diagramas-de-venn",
+     "tipo": "libro",
+     "titulo": "3.5 Diagramas de Venn",
+     "autor": "OpenStax (Introducción a la estadística empresarial)",
+     "idioma": "es",
+     "minutos": 25,
+     "costo_usd": 0,
+     "por_que": "No repite conjuntos: usa lo del paso 1 para representar la unión, la intersección y el complemento de eventos con probabilidades.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Resuelve: (1) 8 problemas de conteo (comités de 3 de 10 personas, claves de 4 dígitos, etc.) y verifica con una calculadora o hoja de cálculo (COMBIN, PERMUT); (2) con una tabla de dos variables del Censo (p. ej. sexo y alfabetismo) calcula P(A), P(B), P(A∩B) y di si A y B son independientes comparando P(A∩B) con P(A)P(B)."
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Calcular probabilidades condicionales con tablas de contingencia y aplicar el teorema de Bayes (Prob. EACS II 3.3-3.6).",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/3-4-tablas-de-contingencia",
+     "tipo": "libro",
+     "titulo": "3.4 Tablas de contingencia",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Parte de las probabilidades del paso 7 y agrega tablas de contingencia como herramienta para probabilidad condicional.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/3-3-dos-reglas-basicas-de-la-probabilidad",
+     "tipo": "libro",
+     "titulo": "3.3 Dos reglas básicas de la probabilidad",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Agrega las reglas de la suma y la multiplicación, necesarias para el árbol y para Bayes.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hn-ra3_dyX0",
+     "tipo": "video",
+     "titulo": "Teorema de la probabilidad total y Teorema de Bayes, probabilidad condicionada, sucesos",
+     "autor": "lasmatematicas.es",
+     "idioma": "es",
+     "minutos": 9.7,
+     "costo_usd": 0,
+     "por_que": "Compacto: probabilidad total y Bayes con un ejemplo resuelto; es el paso nuevo respecto al libro.",
+     "senales": {
+      "vistas": 34281,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018-01-21"
+     },
+     "obtenido_con": "q-020"
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/3-tarea-para-la-casa",
+     "tipo": "ejercicio",
+     "titulo": "Cap. 3 Tarea para la casa",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Ejercicios del capítulo con soluciones para comprobar condicional, tablas de contingencia y árboles.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz 10 ejercicios de la tarea del capítulo 3 (al menos 3 de Bayes o condicional) y compara con las soluciones del libro. Agrega un problema propio de ciencias sociales con una tabla 2×2 (p. ej. participación electoral por sexo) y calcula P(votó | mujer) y P(mujer | votó); explica por qué no son iguales."
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Reconocer experimentos binomiales, calcular probabilidades, media y varianza, y usar Poisson (Prob. EACS I 2.5.2-2.5.3 y EACS II 5.1-5.4).",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=dvt-WM3RszM",
+     "tipo": "video",
+     "titulo": "Distribución Binomial | Media y Varianza | Ejercicio resuelto",
+     "autor": "FísicayMates",
+     "idioma": "es",
+     "minutos": 16.6,
+     "costo_usd": 0,
+     "por_que": "Video con un ejercicio resuelto de distribución binomial, con su media y varianza; usa las combinaciones del paso 7.",
+     "senales": {
+      "vistas": 153729,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2015-03-23"
+     },
+     "obtenido_con": "q-025"
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/4-2-distribucion-binomial",
+     "tipo": "libro",
+     "titulo": "4.2 Distribución binomial",
+     "autor": "OpenStax (Introducción a la estadística empresarial)",
+     "idioma": "es",
+     "minutos": 35,
+     "costo_usd": 0,
+     "por_que": "Texto de referencia con más ejemplos de la binomial para consultar después del video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-012",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/4-4-distribucion-de-poisson",
+     "tipo": "libro",
+     "titulo": "4.4 Distribución de Poisson",
+     "autor": "OpenStax (Introducción a la estadística empresarial)",
+     "idioma": "es",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Agrega Poisson para conteos por intervalo y la aproximación de la binomial cuando n es grande y p pequeña.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-012",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Modelo: si la proporción de viviendas con internet en tu estado es p (de un tabulado de INEGI), calcula la probabilidad de que en una muestra de 12 viviendas: exactamente 5, al menos 9 y ninguna tengan internet. Luego simula 1000 muestras en Excel/Python/R y compara la frecuencia con tu cálculo. Resuelve además 3 problemas de Poisson (conteos por hora o por semana)."
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Estandarizar valores con z, leer áreas de la normal y ajustar la normal a datos reales (Unidad 2.5.1 y EACS II 4.1-4.4).",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/6-1-la-distribucion-normal-estandar",
+     "tipo": "libro",
+     "titulo": "6.1 La distribución normal estándar",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 40,
+     "costo_usd": 0,
+     "por_que": "Define z, la regla empírica 68-95-99.7 y el uso de áreas; aquí es donde la curva sustituye a la tabla de frecuencias del paso 4.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-013",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=xCBUdpIUx18",
+     "tipo": "video",
+     "titulo": "Distribución normal. Cálculo de probabilidades con la tabla de la distribución Z ≈ N(0, 1)",
+     "autor": "F. J. Manzano",
+     "idioma": "es",
+     "minutos": 7.4,
+     "costo_usd": 0,
+     "por_que": "Agrega el uso mecánico de la tabla Z con ejemplos cortos.",
+     "senales": {
+      "vistas": 480,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-03-23"
+     },
+     "obtenido_con": "q-023"
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/6-tarea-para-la-casa",
+     "tipo": "ejercicio",
+     "titulo": "Cap. 6 Tarea para la casa",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 75,
+     "costo_usd": 0,
+     "por_que": "Ejercicios con datos para practicar áreas, percentiles y estandarización.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz 10 ejercicios de la tarea del cap. 6. Luego toma una variable casi normal (p. ej. talla o calificaciones de un conjunto público) y verifica la regla 68-95-99.7 con tus datos; calcula el percentil de un valor con z y con la tabla. Aproxima con la normal la binomial del paso 9 (n=60, p=0.4) y compara con el valor exacto."
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Explicar la distribución muestral de la media y de la proporción y aplicar el teorema central del límite (EACS II 6.1, 6.2, 6.6).",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=ZeYgk7boTsk",
+     "tipo": "video",
+     "titulo": "Distribución de medias muestrales",
+     "autor": "Antonio José González Pareja",
+     "idioma": "es",
+     "minutos": 15.8,
+     "costo_usd": 0,
+     "por_que": "Muestra con ejemplo cómo cambia la distribución al tomar muestras; es la idea nueva que une todo lo anterior.",
+     "senales": {
+      "vistas": 75046,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-07-06"
+     },
+     "obtenido_con": "q-026"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=u7Dnl2QWimU",
+     "tipo": "video",
+     "titulo": "Teorema del Límite Central",
+     "autor": "NO le temas a la Estadística",
+     "idioma": "es",
+     "minutos": 9.3,
+     "costo_usd": 0,
+     "por_que": "Visualiza el teorema con simulaciones; agrega el 'por qué' de la normalidad de las medias.",
+     "senales": {
+      "vistas": 38814,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-06-02"
+     },
+     "obtenido_con": "q-026"
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/7-3-uso-del-teorema-del-limite-central",
+     "tipo": "libro",
+     "titulo": "7.3 Uso del teorema del límite central",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 35,
+     "costo_usd": 0,
+     "por_que": "Libro con ejercicios de cálculo del error estándar y probabilidades de medias y sumas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-036",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=7X0mvEy4Tm4",
+     "tipo": "video",
+     "titulo": "Distribución Muestral de la Media - Estadística Analítica",
+     "autor": "Leonel Obando",
+     "idioma": "es",
+     "minutos": 58.9,
+     "costo_usd": 0,
+     "por_que": "Clase larga sobre la distribución muestral de la media con ejercicios; se usa como práctica guiada tras los dos videos y el libro.",
+     "senales": {
+      "vistas": 180,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-03-09"
+     },
+     "obtenido_con": "q-026"
+    }
+   ],
+   "practica": "Simulación: crea una población sesgada (p. ej. ingreso, con una distribución exponencial) con 10,000 valores, extrae 1000 muestras de n=5, 30 y 100, grafica las medias y compara el error estándar observado con σ/√n. Escribe 5 líneas de conclusión sobre qué cambia con n."
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Construir e interpretar intervalos de confianza para una media y una proporción y calcular el tamaño de muestra (EACS I 2.4.3.2-2.4.3.3 y EACS II 6.3-6.7).",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-1-la-media-de-una-poblacion-utilizando-la-distribucion-normal",
+     "tipo": "libro",
+     "titulo": "8.1 La media de una población utilizando la distribución normal",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Construye el intervalo de confianza con la distribución muestral del paso 11; incluye nivel de confianza, error y tamaño de muestra.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-013",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-repaso-del-capitulo",
+     "tipo": "libro",
+     "titulo": "Cap. 8 Repaso del capítulo",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Resume cuándo usar normal y cuándo t de Student, que el 8.1 no cubre.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-014",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Fs9Rlm7dL24",
+     "tipo": "video",
+     "titulo": "Intervalo de confianza de una proporción",
+     "autor": "Didactikós",
+     "idioma": "es",
+     "minutos": 12.9,
+     "costo_usd": 0,
+     "por_que": "Agrega el caso de la proporción (el más usado en encuestas) con ejemplo.",
+     "senales": {
+      "vistas": 70754,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-07-20"
+     },
+     "obtenido_con": "q-027"
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-tarea-para-la-casa",
+     "tipo": "ejercicio",
+     "titulo": "Cap. 8 Tarea para la casa (Introducción a la estadística)",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Ejercicios para practicar intervalos y tamaño de muestra.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-014",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Resuelve 10 ejercicios de la tarea del cap. 8. Luego aplica: de una encuesta publicada (p. ej. 'el 62 % de n=1200 aprueba...' en una ficha técnica de INEGI) calcula el intervalo al 95 % y al 90 %, y el tamaño de muestra necesario para ±3 puntos. Explica en un párrafo qué significa 'confianza del 95 %' sin decir que la probabilidad de que el parámetro esté ahí es 95 %."
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Plantear y resolver una prueba de hipótesis completa: nula/alternativa, estadístico, valor p, decisión y errores (EACS I 2.4.2-2.4.3 y EACS II tema 7).",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/9-4-eventos-poco-comunes-la-muestra-decision-y-conclusion",
+     "tipo": "libro",
+     "titulo": "9.4 Eventos poco comunes, la muestra, decisión y conclusión",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 40,
+     "costo_usd": 0,
+     "por_que": "Explica la lógica del contraste (evento poco común, nivel de significancia); usa los intervalos del paso 12 como contraste.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-015",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/9-5-informacion-adicional-y-ejemplos-de-pruebas-de-hipotesis-completas",
+     "tipo": "libro",
+     "titulo": "9.5 Información adicional y ejemplos de pruebas de hipótesis completas",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Agrega ejemplos completos de principio a fin con valor p y el cuidado de decir 'no se rechaza H0'.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-015",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=lLTI7NHyiOw",
+     "tipo": "video",
+     "titulo": "Contraste de hipótesis y p-valor (Tema 1)",
+     "autor": "Diseños de Investigación y Análisis de Datos UNED (TUACADEMIAFACIL)",
+     "idioma": "es",
+     "minutos": 15.6,
+     "costo_usd": 0,
+     "por_que": "Clase en video sobre contraste de hipótesis y p-valor, con otra voz que refuerza lo leído.",
+     "senales": {
+      "vistas": 1265,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-08-31"
+     },
+     "obtenido_con": "q-021"
+    }
+   ],
+   "practica": "Plantea 3 hipótesis sociales (p. ej. 'más de la mitad de los hogares tiene computadora') con su H0 y H1, un nivel de significancia y los datos de una encuesta que publiques. Calcula el estadístico, el valor p y escribe la conclusión en lenguaje no técnico. Incluye un caso donde no rechaces H0 y explica por qué eso no prueba H0."
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Comparar dos grupos: diferencia de medias (independientes y pareadas) y de proporciones (EACS II tema 7).",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/10-1-medias-de-dos-poblaciones-con-desviaciones-tipicas-desconocidas",
+     "tipo": "libro",
+     "titulo": "10.1 Medias de dos poblaciones con desviaciones típicas desconocidas",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Aplica la prueba t del paso 13 a dos grupos independientes con el error estándar de la diferencia.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-015",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/10-3-comparacion-de-dos-proporciones-de-poblacion-independientes",
+     "tipo": "libro",
+     "titulo": "10.3 Comparación de dos proporciones de población independientes",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 40,
+     "costo_usd": 0,
+     "por_que": "Agrega la proporción combinada y el z para dos proporciones, usada en encuestas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-015",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=_4iR54x3s4I",
+     "tipo": "video",
+     "titulo": "Prueba de hipótesis para diferencia de medias con muestras dependientes (muestras pareadas)",
+     "autor": "Más que Números",
+     "idioma": "es",
+     "minutos": 22.7,
+     "costo_usd": 0,
+     "por_que": "Agrega el caso pareado (muestras dependientes, antes y después), que las secciones 10.1 y 10.3 no tratan.",
+     "senales": {
+      "vistas": 27291,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-05-27"
+     },
+     "obtenido_con": "q-031"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=j4-P3urzm0g",
+     "tipo": "video",
+     "titulo": "Prueba de hipótesis para dos proporciones",
+     "autor": "Jessica Pérez Rivera",
+     "idioma": "es",
+     "minutos": 13.2,
+     "costo_usd": 0,
+     "por_que": "Explica la prueba para dos proporciones para comparar con el texto de 10.3.",
+     "senales": {
+      "vistas": 9687,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-10-19"
+     },
+     "obtenido_con": "q-032"
+    }
+   ],
+   "practica": "Con dos grupos de una encuesta o del Censo (p. ej. proporción de mujeres y de hombres con educación media superior; o promedio de escolaridad de dos estados) plantea y resuelve una prueba de diferencia de proporciones y otra de medias. Interpreta el tamaño del efecto (diferencia en puntos) además del valor p. Haz un ejemplo pareado (antes/después) con 8 pares inventados pero verificables a mano."
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Calcular e interpretar el coeficiente de correlación de Pearson, probar su significancia y distinguir correlación de causalidad (EACS I 2.4.1).",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/13-1-el-coeficiente-de-correlacion-r",
+     "tipo": "libro",
+     "titulo": "13.1 El coeficiente de correlación r",
+     "autor": "OpenStax (Introducción a la estadística empresarial)",
+     "idioma": "es",
+     "minutos": 35,
+     "costo_usd": 0,
+     "por_que": "Define r, r² y su relación con el diagrama de dispersión; nueva medida de asociación para dos variables.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-016",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/13-2-comprobacion-de-la-importancia-del-coeficiente-de-correlacion",
+     "tipo": "libro",
+     "titulo": "13.2 Comprobación de la importancia del coeficiente de correlación",
+     "autor": "OpenStax (Introducción a la estadística empresarial)",
+     "idioma": "es",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Agrega la prueba de hipótesis sobre r usando lo del paso 13 y advierte contra la correlación espuria.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-016",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=2ecsfqcqgVo",
+     "tipo": "video",
+     "titulo": "Correlación lineal: diagramas de dispersión, covarianza y coeficiente de correlación de Pearson",
+     "autor": "Estadística paso a paso",
+     "idioma": "es",
+     "minutos": 14.9,
+     "costo_usd": 0,
+     "por_que": "Presenta diagramas de dispersión, covarianza y el cálculo de r; refuerza el cálculo.",
+     "senales": {
+      "vistas": 295,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-12-18"
+     },
+     "obtenido_con": "q-024"
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/13-practica",
+     "tipo": "ejercicio",
+     "titulo": "Cap. 13 Práctica (Introducción a la estadística empresarial)",
+     "autor": "OpenStax (Introducción a la estadística empresarial)",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Ejercicios de correlación y regresión con datos para practicar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-016",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Con una tabla de los 32 estados (p. ej. escolaridad promedio y porcentaje de viviendas con internet, o población y viviendas, de los tabulados de INEGI usados antes) calcula r, r² y su significancia; dibuja el diagrama de dispersión. Escribe una nota de 8 líneas explicando una relación espuria posible y por qué no se puede concluir causalidad."
+  },
+  {
+   "n": 16,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Leer el diseño de una encuesta nacional (estratos, conglomerados, etapas, factor de expansión) y reproducir un indicador con datos reales (EACS II temas 8-12).",
+   "recursos": [
+    {
+     "url": "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/702825198619.pdf",
+     "tipo": "libro",
+     "titulo": "Encuesta Nacional de Cultura Cívica 2020 (ENCUCI): Diseño muestral",
+     "autor": "INEGI",
+     "idioma": "es",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Documento oficial que muestra un muestreo probabilístico trietápico, estratificado y por conglomerados; es lo nuevo respecto al muestreo básico del paso 3.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-035",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hbGosMpkr9c",
+     "tipo": "video",
+     "titulo": "Tipos de muestreo según el Procedimiento No Probabilístico",
+     "autor": "Andrea La Valva",
+     "idioma": "es",
+     "minutos": 14.7,
+     "costo_usd": 0,
+     "por_que": "Solo se usa para cuotas y otros no probabilísticos, que el programa pide (EACS II 10.1) y que el paso 3 no cubrió.",
+     "senales": {
+      "vistas": 4369,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-06-07"
+     },
+     "obtenido_con": "q-030"
+    },
+    {
+     "url": "https://inegi.org.mx/contenidos/programas/enigh/nc/2024/microdatos/889463924845.pdf",
+     "tipo": "ejercicio",
+     "titulo": "ENIGH 2024 nueva serie: descripción del cálculo de los principales indicadores con R",
+     "autor": "INEGI",
+     "idioma": "es",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Guía oficial para calcular indicadores con estrato, UPM y factor de expansión (svydesign); es el ejercicio real de encuestas nacionales.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/b-pruebas-practicas-de-la-1-a-la-4-y-examenes-finales",
+     "tipo": "ejercicio",
+     "titulo": "B Pruebas prácticas (de la 1 a la 4) y exámenes finales",
+     "autor": "OpenStax (Introducción a la estadística, basada en Collaborative Statistics de B. Illowsky y S. Dean)",
+     "idioma": "es",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Examen integrador para comprobar el curso completo antes de cerrar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Proyecto final: (1) lee el diseño muestral de la ENCUCI y escribe un resumen de una página (población objetivo, etapas, estratos, tamaño, confianza); (2) con la guía de la ENIGH replica un indicador (p. ej. ingreso corriente promedio trimestral) usando est_dis, upm y factor, e informa media con intervalo; (3) responde las pruebas prácticas B. Entrega informe con tablas y gráficas."
+  }
+ ],
+ "horas_totales": 60.3,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "FCPyS UNAM licenciatura en Sociología plan de estudios Estadística programa de asignatura temario",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://escolar1.unam.mx/planes/politicas/sociologia_ed.pdf",
+    "https://escolar1.unam.mx/planes/f_ciencias_politicas/Sua-soc.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000230488/3/0230488.pdf",
+    "https://ru.dgb.unam.mx/jspui/bitstream/20.500.14330/TES01000228911/3/0228911.pdf",
+    "https://suayedpoliticas.unam.mx/portal/planespdf/so/SociologÃ­a/3/ESTADISTICA_APLICADA_A_LAS_CIENCIAS_SOCIALES_I.pdf",
+    "https://suaed.politicas.unam.mx/portal/planespdf/so/SociologÃ­a/1/CONSULTA_DE_FUENTES_Y_LECTURA_NUMERICA_DEL_MUNDO.pdf",
+    "https://www.caacs.unam.mx/wp-content/files/Historico/Sociologia/2013-1%20(ANEXO).pdf",
+    "https://matematicas.posgrado.unam.mx/wp-content/uploads/2023/10/Especializacion2020adecuacion.pdf",
+    "https://suaed.politicas.unam.mx/portal/planespdf/so/SociologÃ­a/optativas/educacion/INTRODUCCION_AL_ESTUDIO_DE_LA_UNAM.pdf",
+    "https://admision.uam.mx/orientafest.uam/Planes de estudio/Sociologia_IZT.pdf",
+    "https://suaed.politicas.unam.mx/portal/planespdf/cpap/CP/3/EstadÃ­stica-aplicada-a-las-ciencias-sociales.pdf",
+    "https://www.planeacion.unam.mx/Memoria/2019/PDF/4.4-FCPySres.pdf",
+    "https://www.planeacion.unam.mx/unam40/2011/PDF/4.3-FCPySres.pdf",
+    "https://divcsh.izt.uam.mx/depto_sociologia/wp-content/uploads/2022/11/S.pdf",
+    "https://cienciaspoliticasysociales.uaemex.mx/images/programas2019/soc/12.pdf",
+    "https://www.planeacion.unam.mx/Memoria/2022/PDF/4.4-FCPySres.pdf",
+    "https://suaed.politicas.unam.mx/portal/planespdf/cc/3/EstadÃ­stica-aplicada-a-las-ciencias-sociales-TERCER-SEMESTRE.pdf",
+    "https://suayedpoliticas.unam.mx/portal/planespdf/so/SociologÃ­a/4/ESTADISTICA_APLICADA_A_LAS_CIENCIAS_SOCIALES_II.pdf",
+    "https://www.iimas.unam.mx/wp-content/uploads/2024/11/Asignaturas.pdf"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "https://suayedpoliticas.unam.mx/portal/planespdf/so/Sociología/3/ESTADISTICA_APLICADA_A_LAS_CIENCIAS_SOCIALES_I.pdf",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://suayedpoliticas.unam.mx/portal/planespdf/so/SociologÃ­a/3/ESTADISTICA_APLICADA_A_LAS_CIENCIAS_SOCIALES_I.pdf"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "https://suayedpoliticas.unam.mx/portal/planespdf/so/Sociología/4/ESTADISTICA_APLICADA_A_LAS_CIENCIAS_SOCIALES_II.pdf",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://suayedpoliticas.unam.mx/portal/planespdf/so/SociologÃ­a/4/ESTADISTICA_APLICADA_A_LAS_CIENCIAS_SOCIALES_II.pdf"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "estadística descriptiva ciencias sociales curso video español tablas de frecuencias histograma",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=OOjwGECGTNQ",
+    "https://www.youtube.com/watch?v=k8-4JrwIOM0",
+    "https://www.youtube.com/watch?v=m2qoHk_b8OM",
+    "https://www.youtube.com/watch?v=0rI-wQeFiOo",
+    "https://www.youtube.com/watch?v=jb2EiYxmKn4",
+    "https://www.youtube.com/watch?v=XzN_izHUKP0",
+    "https://www.youtube.com/playlist?list=PLYEYfwVwei7smgg7EJZvklQlpn_v6iNAe",
+    "https://www.youtube.com/watch?v=p086c5gWJ9I",
+    "https://www.youtube.com/watch?v=zAGn--QNmg8",
+    "https://www.youtube.com/watch?v=3t7xUGL8Ev8"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "Introducción a la estadística OpenStax español libro",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/details/books/introducci%C3%B3n-estad%C3%ADstica",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/indice",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/prefacio",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/4-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/6-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/7-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/1-introduccion"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "teoría de conjuntos operaciones unión intersección complemento diagramas de Venn explicación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLL_5XVOFV8HgzcMrGXQbAM4o5Lqr940NZ",
+    "https://www.youtube.com/watch?v=HzAoLUAIeTQ",
+    "https://www.youtube.com/watch?v=XnrRXFs8UKM",
+    "https://www.youtube.com/watch?v=T1Xs-m-mEJc",
+    "https://www.youtube.com/watch?v=n8FOAUmXzAQ",
+    "https://www.youtube.com/watch?v=QL7JzXdnLMo",
+    "https://www.youtube.com/watch?v=8M743tc2e2A",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=pL7OIAIJWDg",
+    "https://www.youtube.com/watch?v=nRfQ7a8GMF0"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "Introducción a la estadística datos cualitativos cuantitativos muestreo variables niveles de medición",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-repaso-del-capitulo",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/1-3-niveles-de-medicion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/1-tarea-para-la-casa",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-terminos-clave",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-2-datos-muestreo-y-variacion-de-datos-y-muestreo",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-3-frecuencia-tablas-de-frecuencia-y-niveles-de-medicion"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "medidas de tendencia central media mediana moda asimetría curtosis desviación estándar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/2-terminos-clave",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/7-terminos-clave",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-5-medidas-del-centro-de-los-datos",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/6-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-repaso-del-capitulo",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/7-terminos-clave"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "Khan Academy español estadística descriptiva media mediana moda rango desviación estándar curso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.khanacademy.org/math/engageny-alg-1/alg1-2",
+    "https://es.khanacademy.org/math/eb-1-semestre-bachillerato-nme/x223b7fb977f8199d:probabilidad-y-estadistica",
+    "https://es.khanacademy.org/math/probability",
+    "https://es.khanacademy.org/math/ap-statistics",
+    "https://es.khanacademy.org/math/estadistica-y-probabilidad-pe-pre-u",
+    "https://es.khanacademy.org/math/cc-sixth-grade-math/cc-6th-data-statistics/mean-and-median/v/statistics-intro-mean-median-and-mode",
+    "https://es.khanacademy.org/math/eb-3-secundaria-nme/xa621f7d37929220f:analisis-de-datos",
+    "https://es.khanacademy.org/math/estadistica-y-probabilidad-pe-pre-u/x82899e311ce16938:estadistica/x82899e311ce16938:medidas-de-tendencia-central/a/mean-median-and-mode-review",
+    "https://es.khanacademy.org/math/eb-3-secundaria-nme",
+    "https://es.khanacademy.org/computing/ap-computer-science-principles/data-analysis-101/data-tools/a/learning-from-data-sets"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "Introducción a la estadística gráficas histograma diagrama de caja dispersión desviación estándar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-7-medidas-de-la-dispersion-de-los-datos",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-repaso-del-capitulo",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-4-diagramas-de-caja",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-resumalo-todo-tarea-para-la-casa",
+    "https://openstax.org/books/introductory-statistics/pages/2-introduction",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-2-histogramas-poligonos-de-frecuencia-y-graficos-de-series-temporales",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/b-pruebas-practicas-de-la-1-a-la-4-y-examenes-finales",
+    "https://openstax.org/books/statistics/pages/2-introduction",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/6-tarea-para-la-casa"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "Introducción a la estadística probabilidad eventos independientes mutuamente excluyentes tablas de contingencia diagramas de árbol",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/3-terminos-clave",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/3-5-diagramas-de-venn",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/3-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/3-repaso-del-capitulo",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/3-2-eventos-mutuamente-excluyentes-e-independientes",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/3-tarea-para-la-casa",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/3-4-tablas-de-contingencia",
+    "https://openstax.org/books/introductory-statistics-2e/pages/3-introduction",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/3-3-dos-reglas-basicas-de-la-probabilidad",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/3-3-dos-reglas-basicas-de-la-probabilidad"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "Introducción a la estadística distribución binomial Poisson variable aleatoria discreta",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/4-4-distribucion-de-poisson",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/4-terminos-clave",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/5-3-la-distribucion-exponencial",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/4-2-distribucion-binomial",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-terminos-clave",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/9-terminos-clave"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "Introducción a la estadística distribución normal estándar puntuación z regla empírica teorema del límite central",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/b-pruebas-practicas-de-la-1-a-la-4-y-examenes-finales",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-1-la-media-de-una-poblacion-utilizando-la-distribucion-normal",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/10-1-comparacion-de-las-medias-de-dos-poblaciones-independientes",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/8-3-un-intervalo-de-confianza-para-una-proporcion-de-poblacion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/9-3-distribucion-necesaria-para-la-comprobacion-de-la-hipotesis",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/6-1-la-distribucion-normal-estandar",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/b-oraciones-simbolos-y-formulas-matematicas",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/6-1-la-distribucion-normal-estandar"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "Introducción a la estadística intervalo de confianza media proporción tamaño de muestra",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-3-una-proporcion-de-la-poblacion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-soluciones",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-1-la-media-de-una-poblacion-utilizando-la-distribucion-normal",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-repaso-del-capitulo",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/8-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/8-tarea-para-la-casa",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-tarea-para-la-casa",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-repaso-de-formulas",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-practica"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "Introducción a la estadística prueba de hipótesis hipótesis nula valor p dos medias dos proporciones",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/10-3-comparacion-de-dos-proporciones-de-poblacion-independientes",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/9-3-distribucion-necesaria-para-la-comprobacion-de-la-hipotesis",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/9-5-informacion-adicional-y-ejemplos-de-pruebas-de-hipotesis-completas",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/10-4-comparacion-de-dos-proporciones-de-poblacion-independientes",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/9-repaso-del-capitulo",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/10-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/10-1-medias-de-dos-poblaciones-con-desviaciones-tipicas-desconocidas",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/10-1-comparacion-de-las-medias-de-dos-poblaciones-independientes",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/b-pruebas-practicas-de-la-1-a-la-4-y-examenes-finales",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/9-4-eventos-poco-comunes-la-muestra-decision-y-conclusion"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "Introducción a la estadística regresión lineal correlación coeficiente de correlación r causalidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/12-3-la-ecuacion-de-regresion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/13-4-la-ecuacion-de-regresion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/12-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/13-1-el-coeficiente-de-correlacion-r",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/13-practica",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/13-2-comprobacion-de-la-importancia-del-coeficiente-de-correlacion",
+    "https://openstax.org/books/prec%C3%A1lculo-2ed/pages/2-4-ajuste-de-modelos-lineales-a-los-datos",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/13-terminos-clave",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/12-terminos-clave"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "INEGI Censo de Población y Vivienda 2020 tabulados descarga datos abiertos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.inegi.org.mx/programas/ccpv/2020/default.html#Tabulados",
+    "https://www.inegi.org.mx/rnm/index.php/catalog/632/related_materials?idPro=",
+    "https://inegi.org.mx/rnm/index.php/catalog/632/datafile/F14/V451",
+    "https://www.inegi.org.mx/rnm/index.php/catalog/632/data-dictionary",
+    "https://en.www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/cpv2020_pres_res_mex.pdf",
+    "https://www.inegi.org.mx/rnm/index.php/catalog/632/datafile/F14/V420",
+    "https://gaia.inegi.org.mx/scince2020/",
+    "https://www.inegi.org.mx/rnm/index.php/catalog/632/datafile/F14/V408",
+    "https://www.inegi.org.mx/app/tabulados/interactivos/?pxq=Vivienda_Vivienda_01_4de68d98-e773-43eb-bea7-d239ce35524a",
+    "https://www.inegi.org.mx/rnm/index.php/catalog/632/datafile/F15/V495"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "relaciones y funciones dominio rango gráfica clasificación de funciones operaciones con funciones explicación en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=dgcnUs5iVq0",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=i7rJ8FO5FjY",
+    "https://www.youtube.com/watch?v=9gH27rHiJow",
+    "https://www.youtube.com/watch?v=GXJerOH_Lf4",
+    "https://www.youtube.com/playlist?list=PLfX8yD66NyZZIl0RuSxpAkF0SOvJB7dFf",
+    "https://www.youtube.com/watch?v=jpy9LJcOvW4",
+    "https://www.youtube.com/watch?v=2CYya8dJovg",
+    "https://www.youtube.com/playlist?list=PLeySRPnY35dGfEuNGbQmymhiQF4oTUIMb",
+    "https://www.youtube.com/watch?v=-xcEOWhUdBo"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "media mediana moda desviación estándar interpretación ejemplo datos sociales curso estadística",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=E9SUdlTnuYk",
+    "https://m.youtube.com/live/nDgG11zfd8g",
+    "https://www.youtube.com/watch?v=nDgG11zfd8g",
+    "https://www.youtube.com/watch?v=cDCpFF3cRxg",
+    "https://www.youtube.com/watch?v=A51VxCv9gsE",
+    "https://www.youtube.com/watch?v=S9IKcEAO6wM",
+    "https://www.youtube.com/watch?v=7pgIOXv4rc8",
+    "https://www.youtube.com/watch?v=pI3Hojv0lKc",
+    "https://www.youtube.com/watch?v=q4ApDZzRe3k"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "probabilidad condicional teorema de Bayes explicación curso estadística universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLeySRPnY35dH7Pnamtm2xxaCuT6jxt1vn",
+    "https://www.youtube.com/watch?v=bDfCURXoKkU",
+    "https://www.youtube.com/watch?v=NdcpLrFd2RM",
+    "https://www.youtube.com/watch?v=vI0XwOu_c0o",
+    "https://www.youtube.com/watch?v=OrtyC1xxBG4",
+    "https://www.youtube.com/watch?v=hn-ra3_dyX0",
+    "https://www.youtube.com/watch?v=71oNiqPoKD8",
+    "https://www.youtube.com/watch?v=tWqy7wCEJn4",
+    "https://www.youtube.com/watch?v=Cbje9FnheA4",
+    "https://www.youtube.com/live/vKCyB5wIgcs?cbrd=1"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "intervalos de confianza y contraste de hipótesis explicación clase universidad estadística inferencia",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=GJ0HAw1k1nU",
+    "https://www.youtube.com/watch?v=-wAqKvo3IAg",
+    "https://www.youtube.com/watch?v=YtFn_Vl6J7o",
+    "https://www.youtube.com/watch?v=1JOn5VaSaSY",
+    "https://www.youtube.com/watch?v=wiez5hYYCzk",
+    "https://www.youtube.com/playlist?list=PLrkrHgSrAHoR4MbTbUpe-pQ2eNaNXhM6I",
+    "https://www.youtube.com/watch?v=onjzMsUjWbM",
+    "https://www.youtube.com/watch?v=Bys9x4w6zyc",
+    "https://www.youtube.com/watch?v=lLTI7NHyiOw"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "tipos de variables y escalas de medición nominal ordinal intervalo razón población y muestra tipos de muestreo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=vwcoLVtyh8o",
+    "https://www.youtube.com/watch?v=GBXjQ2ps6f8",
+    "https://www.youtube.com/watch?v=_wfN-GVWSCk",
+    "https://cdn.clinicaltrials.gov/large-docs/93/NCT05510193/Prot_SAP_000.pdf",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8217997/",
+    "https://arxiv.org/pdf/0711.0740",
+    "https://arxiv.org/pdf/2504.03359",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11664095",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10978182"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "distribución normal tipificación tabla z cálculo de probabilidades ejemplos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=PkvpIX29DfQ",
+    "https://www.youtube.com/watch?v=xCBUdpIUx18",
+    "https://www.youtube.com/watch?v=Ykg-WKv0EVA",
+    "https://www.youtube.com/watch?v=eymdZIdNSss",
+    "https://www.youtube.com/watch?v=DnPHdfT10W4",
+    "https://www.youtube.com/watch?v=wg98W1ctvLk",
+    "https://arxiv.org/pdf/2002.09263",
+    "https://arxiv.org/pdf/2403.06195",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5915855/"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "coeficiente de correlación de Pearson interpretación diagrama de dispersión correlación no implica causalidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=z3oexXMTWhM",
+    "https://www.youtube.com/watch?v=2ecsfqcqgVo",
+    "https://www.youtube.com/watch?v=cN-mfRFG744",
+    "https://m.youtube.com/watch?v=57OeW5bKf44&pp=ugUEEgJlcw%3D%3D",
+    "https://www.youtube.com/watch?v=an80Vy22o9g",
+    "https://www.youtube.com/watch?v=KQCwjzDR7Sc",
+    "https://www.youtube.com/watch?v=EziefTjs_LA",
+    "https://www.youtube.com/watch?v=8M9DvQbqgJM",
+    "https://arxiv.org/pdf/2303.00526"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "distribución binomial explicación ejemplos probabilidad éxito ensayos de Bernoulli",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLunRFUHsCA1zoUxrgyIOsRQdjUM-xP19w",
+    "https://www.youtube.com/playlist?list=PL3KGq8pH1bFSR2M1F9wytY5ArI1iWEHjZ",
+    "https://m.youtube.com/watch?v=izZGbEngm0M",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=drPgpVJOhM8",
+    "https://arxiv.org/pdf/2403.06195",
+    "https://www.youtube.com/watch?v=G8puQ_MnNGM",
+    "https://www.youtube.com/watch?v=JxwuETWxF0E&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://m.youtube.com/watch?v=olGbPzIGJ4M&pp=ygUaI2Rpc3RyaWJ1Y2lvbnlwcm9iYWJpbGlkYWQ%3D",
+    "https://www.youtube.com/watch?v=dvt-WM3RszM"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "teorema del límite central distribución muestral de la media explicación en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=7X0mvEy4Tm4",
+    "https://www.youtube.com/watch?v=ZeYgk7boTsk",
+    "https://www.youtube.com/watch?v=x9dY1mlWlkA",
+    "https://www.youtube.com/watch?v=e3HTvyvo6mk",
+    "https://www.youtube.com/watch?v=p8Hs_PR6mNU",
+    "https://www.youtube.com/watch?v=HcJ6dg3HXvg",
+    "https://arxiv.org/pdf/2002.09263",
+    "https://www.youtube.com/watch?v=u7Dnl2QWimU",
+    "https://www.youtube.com/watch?v=xsSoJhVoGWM"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "estimación intervalo de confianza para una proporción encuesta margen de error tamaño de muestra",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=eddSwD8cRRw",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=Ca3XN4h2tgw",
+    "https://www.youtube.com/watch?v=-KLuJa8VEkM",
+    "https://www.youtube.com/watch?v=v7Rr0Z3uFAI",
+    "https://www.youtube.com/watch?v=Fs9Rlm7dL24",
+    "https://www.youtube.com/watch?v=A7SvEnXbuhk",
+    "https://arxiv.org/pdf/1501.01136",
+    "https://cdn.clinicaltrials.gov/large-docs/29/NCT01370629/SAP_001.pdf",
+    "https://cdn.clinicaltrials.gov/large-docs/29/NCT01370629/Prot_000.pdf"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "ENIGH Encuesta Nacional de Ingresos y Gastos de los Hogares microdatos tabulados diseño muestral",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://inegi.org.mx/contenidos/programas/enigh/nc/2024/microdatos/889463924845.pdf",
+    "https://www.inegi.org.mx/contenidos/programas/enigh/nc/2016/doc/702825091996.pdf",
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/702825188061.pdf",
+    "https://inegi.org.mx/contenidos/programas/enigh/nc/2020/doc/enigh2020_ns_descriptor_archivos_fd.pdf",
+    "https://www.inegi.org.mx/contenidos/programas/enigh/nc/2018/doc/enigh18_descriptor_archivos_fd_ns.pdf",
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/889463912866.pdf",
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/702825070373.pdf",
+    "https://www.inegi.org.mx/rnm/index.php/catalog/1116/related-materials",
+    "https://en.www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/889463910626.pdf"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "Introducción a la estadística asimetría y la media, la mediana y la moda",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-6-distorsion-y-media-mediana-y-moda",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/6-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/2-5-media-geometrica",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/a-ejercicios-de-repaso-caps-3-13",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-5-medidas-del-centro-de-los-datos",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-repaso-del-capitulo",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/7-terminos-clave",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10880717/"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "muestreo estratificado conglomerados sistemático por cuotas tipos de muestreo probabilístico y no probabilístico encuestas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=AbJJl9N7m10",
+    "https://www.youtube.com/watch?v=-i9Lmuqhg90",
+    "https://www.youtube.com/watch?v=hbGosMpkr9c",
+    "https://www.youtube.com/watch?v=V_E_myxeP9U",
+    "https://www.youtube.com/watch?v=HHkKe_r9l2Q",
+    "https://arxiv.org/pdf/1708.07829",
+    "https://www.youtube.com/playlist?list=PL8qIBBACLrFeOb82OeSdMDRJGBzY7DZ99",
+    "https://www.youtube.com/watch?v=bApp0SLzrMU",
+    "https://www.youtube.com/watch?v=1LIpMKDO4aM"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "prueba t diferencia de medias dos muestras independientes ejemplo paso a paso contraste de hipótesis",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=Xv-fvx5JkeU",
+    "https://www.youtube.com/watch?v=3uZ7M97JRO8",
+    "https://m.youtube.com/watch?v=gJPIdouWqkA",
+    "https://www.youtube.com/watch?v=Mg95NtUQnP0",
+    "https://www.youtube.com/watch?v=PjGYGIVMbqo",
+    "https://www.youtube.com/watch?v=yI0cJb5cVUs",
+    "https://youtube.com/watch?pp=ygUJI3BhcmVhZGFz&v=PLEqo9rM3Eg",
+    "https://www.youtube.com/watch?v=_4iR54x3s4I",
+    "https://www.youtube.com/watch?v=3uZ7M97JRO8&pp=0gcJCfcAhR29_xXO",
+    "https://www.youtube.com/watch?v=V_hLfzc_3xQ"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "contraste de hipótesis para una proporción y diferencia de proporciones ejemplo encuesta",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=a1vIEbYGNUk",
+    "https://www.youtube.com/watch?v=zGV4QdTcCBE",
+    "https://www.youtube.com/watch?v=4lIk0eiXIWc",
+    "https://www.youtube.com/watch?v=MkBK7Ndt4J4",
+    "https://www.youtube.com/watch?v=y8YAZakiUvw",
+    "https://www.youtube.com/watch?v=j4-P3urzm0g",
+    "https://www.youtube.com/watch?v=Mo0AXXH6gdI",
+    "https://www.youtube.com/watch?v=Kez68bvQAQI",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11973718/"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "permutaciones y combinaciones conteo explicación ejemplos principio multiplicativo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=bWhZll9ClFk",
+    "https://www.youtube.com/watch?v=nz0dpuQP5xc&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=z8NPd7B_DU4",
+    "https://www.youtube.com/watch?v=dRrqUUFU_hA",
+    "https://www.youtube.com/watch?v=rh-xYlXyPKM",
+    "https://www.youtube.com/watch?v=V2_aQlB8teI",
+    "https://www.youtube.com/watch?v=R9UclgoIKVI",
+    "https://www.youtube.com/playlist?list=PL1071EF626B37E715",
+    "https://www.youtube.com/watch?v=aFkCuRjiPmQ",
+    "https://www.youtube.com/watch?v=8WwxTXpeA9U"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "coeficiente de asimetría y curtosis interpretación explicación estadística descriptiva",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=OjDfMz0LC4c",
+    "https://www.youtube.com/watch?v=wEy-0bcAAZE",
+    "https://m.youtube.com/watch?pp=ygUTI2FzaW1ldHJpYXljdXJ0b3Npcw%3D%3D&v=ZnpJamvbdpg",
+    "https://www.youtube.com/watch?v=x9RadgyynNU",
+    "https://www.youtube.com/watch?v=yBrZyPXjIS4",
+    "https://www.youtube.com/watch?v=dmLausQh1tE",
+    "https://m.youtube.com/watch?pp=ygUTI2FzaW1ldHJpYXljdXJ0b3Npcw%3D%3D&v=dmLausQh1tE",
+    "https://www.youtube.com/watch?v=BtckgTrHEc0",
+    "https://www.youtube.com/watch?v=SiJN50atRm4"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "encuesta de opinión pública México valores ciudadanía metodología ficha técnica muestreo resultados",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/702825198596.pdf",
+    "https://www.inegi.org.mx/rnm/index.php/catalog/647",
+    "https://www.inegi.org.mx/programas/encup/2012/",
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/702825198619.pdf",
+    "https://www.inegi.org.mx/programas/encuci/2020/",
+    "https://en.www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/metodologias/est/sm_encup08.pdf",
+    "https://www.inegi.org.mx/rnm/index.php/catalog/592",
+    "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/encoap/ENCOAP2025_RR.pdf",
+    "https://www.inegi.org.mx/rnm/index.php/catalog/865/study-description",
+    "https://en.www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/889463910480.pdf"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "Introducción a la estadística teorema del límite central para medias muestrales; una sola media de población con distribución t de Student",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/7-1-teorema-del-limite-central-de-las-medias-muestrales",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/10-1-comparacion-de-las-medias-de-dos-poblaciones-independientes",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-1-la-media-de-una-poblacion-utilizando-la-distribucion-normal",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/7-repaso-del-capitulo",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/b-pruebas-practicas-de-la-1-a-la-4-y-examenes-finales",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/7-3-uso-del-teorema-del-limite-central",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/7-introduccion",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/7-repaso-de-formulas",
+    "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-repaso-de-formulas"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 34,
+  "usd": null,
+  "segundos": 917,
+  "fetches": 122
+ },
+ "notas": "Entrada tipo temario: no se probó entrada por fotos. Se buscó un temario oficial público de licenciatura en ciencias sociales en México: programas de Estadística Aplicada a las Ciencias Sociales I y II de la licenciatura en Sociología, FCPyS UNAM (versión SUAyED publicada en suayedpoliticas.unam.mx), fechados 2015. El WebFetch devolvió el PDF en binario; se usó el archivo que WebFetch guardó, leído con pdftotext (q-002, q-003). Son los programas de la modalidad a distancia, por lo que podrían no coincidir con la versión presencial vigente. El grafo se construyó con sus unidades: EACS I (conjuntos y funciones; frecuencias, tendencia central, variabilidad, hipótesis, correlación de Pearson, normal, binomial, Poisson) y EACS II (conjuntos y probabilidad, Bayes, normal y t, binomial, estimación, diferencia de medias y proporciones, muestreo y encuestas nacionales). La suma de ambos son 128 h de aula, por lo que se priorizó el tronco común en 60 h; no se cubren a fondo los muestreos estratificado con fijación proporcional/no proporcional ni polietápico (solo se lee el diseño de la ENCUCI y de la ENIGH).\nDatos de videos: autor, título, duración, vistas y fecha de publicación se leyeron del metadato de oEmbed y de la página del video con curl (se cuentan en costo_generacion.fetches como aproximado); no son fuente de URLs. likes y rating se dejan en null porque no se observaron. Minutos de páginas de libro, de ejercicios y de datos de INEGI son estimados (minutos_estimado: true); las horas de práctica son estimadas (horas_totales = minutos de recursos + práctica estimada).\nEjercicios con datos reales: tabulados y diccionario de datos del Censo 2020, serie de viviendas, guía en R de la ENIGH 2024 e informe de diseño de la ENCUCI (INEGI), más los ejercicios con soluciones de OpenStax. El checker solo comprueba que los links estén vivos, no que los ejercicios sean verificables en la práctica.\nLímites: varios videos tienen pocas vistas (Canal tucker, Manzano, UNED, Estadística paso a paso); se eligieron por ajuste al tema, no por popularidad. Algunos videos de apoyo son de 2011-2016."
+}
