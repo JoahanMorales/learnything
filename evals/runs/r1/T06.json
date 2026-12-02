@@ -1,0 +1,1625 @@
+{
+  "tema_id": "T06",
+  "generador": "agente-r1 (claude-sonnet subagente, playbook v0)",
+  "notas": "Educación financiera general para personas hispanohablantes con México como contexto; no es asesoría financiera, fiscal ni de inversión personalizada y las cifras (tasas, comisiones, retenciones) cambian: verificar en la fuente oficial. No hay temario público del tema; la lista de contenidos se tomó del encargo (presupuesto, fondo de emergencia, deudas y crédito, Afore, inflación e interés compuesto, Cetes, fondos/ETFs, riesgo, impuestos, fraudes) y de las guías de CONDUSEF. Libro: Pequeño cerdo capitalista (edición actualizada 2025), 21.95 USD en la ficha de Penguin Random House (pasta dura); no se pudo ver el índice, los capítulos se refieren por tema según la ficha y los minutos del libro son una estimación (300 min, lectura repartida en la ruta). Metadatos de video (título, canal, duración, vistas, fecha) tomados con un script HTTP sobre las páginas de YouTube, que solo da metadatos y no fuente de URLs; también se bajó con curl el PDF del SAT (para contar páginas) y la guía infográfica de CONSAR (para confirmar su contenido). Cuenta de fetches = 50: 18 WebFetch (incluye 4 fallidos), 30 páginas de YouTube leídas con script (algunos videos dos veces) y 2 PDF con curl; las pruebas de vida con el verificador local no se cuentan. Duraciones de videos observadas; minutos de artículos/PDF estimados por palabras o páginas (minutos_estimado). Fuentes descartadas por el checker en pruebas locales: condusef.gob.mx (www) y sat.gob.mx (artículos) por certificado/403, blog.bmv.com.mx por 403, burodecredito.com.mx por 403; se sustituyó por revista.condusef.gob.mx y gob.mx. Algunas notas de CONDUSEF son antiguas (2012, 2017) y se usan por sus principios, con aviso en por_que. Búsquedas en YouTube con allowed_domains. Reloj del sistema: hubo un salto entre dos lecturas (la lectura intermedia a ~570 s tras el inicio, luego un salto de ~18 h), por lo que 'segundos' es la diferencia cruda de dos date +%s (1796181080 al inicio y el valor final) y sobreestima el tiempo real de trabajo; no se pudo medir con confiabilidad.",
+  "conceptos": [
+    {
+      "id": "c1",
+      "titulo": "Presupuesto y flujo de efectivo",
+      "prerrequisitos": [],
+      "objetivos": [
+        "Listar ingresos, gastos fijos y variables y calcular cuánto sobra o falta cada mes",
+        "Distinguir entre gastos mensuales y no mensuales (prorratearlos) y armar un flujo por quincena",
+        "Comparar su presupuesto con una regla de referencia (50/30/20) sin tomarla como dogma"
+      ]
+    },
+    {
+      "id": "c2",
+      "titulo": "Ahorro y fondo de emergencia",
+      "prerrequisitos": [
+        "c1"
+      ],
+      "objetivos": [
+        "Calcular la meta de un fondo de emergencia a partir de sus gastos esenciales (3 a 6 meses)",
+        "Tratar el ahorro como un gasto fijo del presupuesto y decidir dónde guardarlo (cuenta separada, líquida)"
+      ]
+    },
+    {
+      "id": "c3",
+      "titulo": "Inflación y poder adquisitivo",
+      "prerrequisitos": [],
+      "objetivos": [
+        "Explicar qué mide el INPC y qué es la meta de inflación del Banco de México",
+        "Calcular cuánto compra mañana el dinero de hoy y distinguir rendimiento nominal de real"
+      ]
+    },
+    {
+      "id": "c4",
+      "titulo": "Interés compuesto",
+      "prerrequisitos": [
+        "c3"
+      ],
+      "objetivos": [
+        "Distinguir interés simple de compuesto y calcular el valor futuro de un ahorro periódico",
+        "Usar la regla del 72 y entender por qué tiempo y constancia pesan más que el monto inicial"
+      ]
+    },
+    {
+      "id": "c5",
+      "titulo": "Crédito, tarjetas de crédito y CAT",
+      "prerrequisitos": [
+        "c1",
+        "c4"
+      ],
+      "objetivos": [
+        "Leer un estado de cuenta: saldo, pago mínimo, pago para no generar intereses, tasa y CAT",
+        "Comparar productos de crédito con el CAT y calcular el costo de pagar solo el mínimo"
+      ]
+    },
+    {
+      "id": "c6",
+      "titulo": "Deudas e historial crediticio (Buró de Crédito)",
+      "prerrequisitos": [
+        "c5"
+      ],
+      "objetivos": [
+        "Ordenar sus deudas y elegir una estrategia de pago (bola de nieve o avalancha) con números",
+        "Explicar qué es el Buró de Crédito y cómo pedir y revisar su reporte; reconocer promesas falsas de borrarlo"
+      ]
+    },
+    {
+      "id": "c7",
+      "titulo": "Cetes y cetesdirecto",
+      "prerrequisitos": [
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "objetivos": [
+        "Explicar qué es un Cete, quién lo respalda y cómo se gana (descuento y tasa de subasta)",
+        "Describir cómo se compra en cetesdirecto y para qué metas de corto plazo sirve"
+      ]
+    },
+    {
+      "id": "c8",
+      "titulo": "Riesgo, rendimiento, plazo y diversificación",
+      "prerrequisitos": [
+        "c7"
+      ],
+      "objetivos": [
+        "Relacionar rendimiento esperado, riesgo, plazo y liquidez de un instrumento",
+        "Explicar la diversificación y por qué no elimina el riesgo de mercado; ubicar su perfil de inversionista"
+      ]
+    },
+    {
+      "id": "c9",
+      "titulo": "Fondos de inversión, ETFs e índices",
+      "prerrequisitos": [
+        "c8"
+      ],
+      "objetivos": [
+        "Explicar qué es un índice, un fondo indexado y un ETF y en qué difieren de comprar una acción",
+        "Estimar el efecto de las comisiones sobre el rendimiento de largo plazo"
+      ]
+    },
+    {
+      "id": "c10",
+      "titulo": "Afore y ahorro para el retiro",
+      "prerrequisitos": [
+        "c4",
+        "c8"
+      ],
+      "objetivos": [
+        "Describir cómo se forma y se invierte la cuenta Afore (aportaciones, Siefores generacionales)",
+        "Comparar Afores por rendimiento neto y comisión y explicar el ahorro voluntario"
+      ]
+    },
+    {
+      "id": "c11",
+      "titulo": "Impuestos básicos de una persona física",
+      "prerrequisitos": [
+        "c1",
+        "c7"
+      ],
+      "objetivos": [
+        "Saber quién debe presentar declaración anual y qué son los ingresos por sueldos y las deducciones personales",
+        "Explicar cómo tributan los intereses (retención) y por qué conviene guardar constancias"
+      ]
+    },
+    {
+      "id": "c12",
+      "titulo": "Fraudes financieros y plan personal integrado",
+      "prerrequisitos": [
+        "c5",
+        "c6"
+      ],
+      "objetivos": [
+        "Reconocer vishing, phishing, apps y créditos falsos y verificar a una institución antes de dar datos",
+        "Armar un plan de una página con metas por plazo y orden de prioridades (fondo, deudas, inversión, retiro)"
+      ]
+    }
+  ],
+  "pasos": [
+    {
+      "n": 1,
+      "conceptos": [
+        "c1"
+      ],
+      "objetivo": "Armar tu primer presupuesto mensual y un flujo de efectivo por quincena, e identificar a dónde se va tu dinero.",
+      "recursos": [
+        {
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/475636/como_hacer_un_presupuesto.pdf",
+          "tipo": "articulo",
+          "titulo": "Cómo hacer un presupuesto (Conduguía)",
+          "autor": "CONDUSEF",
+          "idioma": "es",
+          "minutos": 8,
+          "costo_usd": 0,
+          "por_que": "Punto de partida: la guía de 4 páginas de la CONDUSEF define ingresos, gastos fijos y variables, y propone anotar gastos en libreta; primero el método, antes de cualquier regla de reparto.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": null
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-001"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=DJJKlFznlLs",
+          "tipo": "video",
+          "titulo": "¿Cómo hacer un presupuesto personal siguiendo la regla 50-30-20?",
+          "autor": "Fitness Financiero (N+ Univision)",
+          "idioma": "es",
+          "minutos": 2.8,
+          "costo_usd": 0,
+          "por_que": "Agrega una regla de referencia (50/30/20) en menos de 3 minutos para comparar con tu presupuesto; la guía anterior no da porcentajes.",
+          "senales": {
+            "vistas": 9298,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2023-01-18"
+          },
+          "obtenido_con": "q-003"
+        },
+        {
+          "url": "https://www.gob.mx/condusef/articulos/planificador-de-presupuesto-personal-y-familiar",
+          "tipo": "articulo",
+          "titulo": "Planificador de presupuesto personal y familiar",
+          "autor": "CONDUSEF",
+          "idioma": "es",
+          "minutos": 15,
+          "costo_usd": 0,
+          "por_que": "Herramienta oficial para capturar tu presupuesto y ver el resultado; convierte lo leído en un ejercicio hecho con tus datos.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": null
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-047"
+        }
+      ],
+      "practica": "Con tus gastos reales del último mes (estado de cuenta, tickets o apps de pagos) captura ingresos, gastos fijos y variables en el planificador de la CONDUSEF o en una hoja de cálculo. Marca los gastos que no son mensuales (luz, agua, seguro, útiles) y prorrátealos. Compara tu reparto con 50/30/20 y escribe dos ajustes concretos. Si no tienes ingresos propios, usa un caso de ejemplo (sueldo de 12,000 pesos al mes)."
+    },
+    {
+      "n": 2,
+      "conceptos": [
+        "c2"
+      ],
+      "objetivo": "Fijar la meta de tu fondo de emergencia y un plan mensual para llegar a ella; abrir el libro base de la ruta.",
+      "recursos": [
+        {
+          "url": "https://revista.condusef.gob.mx/ahorro-general/2024/09/fondo-de-emergencia/",
+          "tipo": "articulo",
+          "titulo": "¡Que tu cartera no de el grito!",
+          "autor": "Revista Proteja su Dinero (CONDUSEF)",
+          "idioma": "es",
+          "minutos": 5,
+          "costo_usd": 0,
+          "por_que": "Da la regla (3 a 6 meses de gastos mensuales, más si hay dependientes o ingresos irregulares), dónde guardarlo y seis pasos para construirlo; usa los gastos del paso 1 como base de cálculo.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2024-09-01"
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-033"
+        },
+        {
+          "url": "https://www.penguinrandomhouse.com/books/828657/pequeno-cerdo-capitalista-edicion-actualizada-2025--the-little-capitalist-pig-update-2025-edition-by-sofia-macias/",
+          "tipo": "libro",
+          "titulo": "Pequeño cerdo capitalista (edición actualizada 2025)",
+          "autor": "Sofía Macías (Aguilar)",
+          "idioma": "es",
+          "minutos": 300,
+          "minutos_estimado": true,
+          "costo_usd": 21.95,
+          "por_que": "Libro base en español con contexto mexicano (296 páginas); según la ficha de la editorial cubre ahorro, tarjetas y salir de deudas, reducir impuestos, empezar a invertir y retiro. Se lee repartido en la ruta: capítulos de ahorro aquí, de crédito y deudas en los pasos 4-5, de inversión y retiro en 6-8 e impuestos en 9; da el relato y la motivación que las guías oficiales (más técnicas) no dan. Precio observado en la ficha: 21.95 USD (pasta dura); los minutos son una estimación de leer cerca de 60% del libro.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2026-01-06"
+          },
+          "obtenido_con": "q-017"
+        }
+      ],
+      "practica": "Calcula tus gastos esenciales mensuales (renta, comida, transporte, servicios, deudas mínimas, seguros) y multiplica por 3 y por 6; elige la meta según tu situación (dependientes, ingreso variable). Define cuánto apartas cada mes y en cuántos meses llegas. Lee en el libro el capítulo sobre ahorro y anota una idea que cambie tu presupuesto del paso 1."
+    },
+    {
+      "n": 3,
+      "conceptos": [
+        "c3",
+        "c4"
+      ],
+      "objetivo": "Explicar con números por qué el dinero pierde poder adquisitivo y por qué el interés compuesto trabaja a favor o en contra.",
+      "recursos": [
+        {
+          "url": "https://educa.banxico.org.mx/yo-y-la-economia/oferta-y-demanda/3/inflacion.html",
+          "tipo": "articulo",
+          "titulo": "Inflación (Banxico Educa)",
+          "autor": "Banco de México (Banxico Educa)",
+          "idioma": "es",
+          "minutos": 4,
+          "costo_usd": 0,
+          "por_que": "Definición oficial de inflación, quién la mide (INEGI, INPC) y quién la controla (Banxico); es el concepto que hace falta antes de hablar de rendimiento real.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": null
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-022"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=TP7Tmgta1ys",
+          "tipo": "video",
+          "titulo": "Introducción al Interés compuesto",
+          "autor": "Khan Academy en Español",
+          "idioma": "es",
+          "minutos": 6.7,
+          "costo_usd": 0,
+          "por_que": "Explica el interés compuesto desde cero y con un ejemplo numérico; conecta con la inflación porque ambos son crecimiento exponencial, uno en tu contra y otro a tu favor.",
+          "senales": {
+            "vistas": 36345,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2013-09-27"
+          },
+          "obtenido_con": "q-021"
+        }
+      ],
+      "practica": "En una hoja de cálculo: (a) cuánto necesitas dentro de 10 años para comprar lo que hoy cuesta 1,000 pesos con inflación de 4% y de 6%; (b) cuánto serán 1,000 pesos al 7% anual en 10 y en 30 años, con y sin aportación mensual de 200; (c) calcula el rendimiento real aproximado (nominal menos inflación) de una tasa de 8% con inflación de 4%. Aplica la regla del 72 y verifica contra tu tabla."
+    },
+    {
+      "n": 4,
+      "conceptos": [
+        "c5"
+      ],
+      "objetivo": "Leer un estado de cuenta de tarjeta, comparar productos con el CAT y calcular lo que cuesta pagar solo el mínimo.",
+      "recursos": [
+        {
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/838797/CR_DITO2023.pdf",
+          "tipo": "articulo",
+          "titulo": "Crédito: ¡Úsalo responsablemente! (Conduguía)",
+          "autor": "CONDUSEF",
+          "idioma": "es",
+          "minutos": 15,
+          "costo_usd": 0,
+          "por_que": "Guía ilustrada de 32 páginas: tipos de crédito, tarjeta, pago mínimo, intereses y CAT; es el vocabulario necesario antes de las calculadoras.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": null
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-001"
+        },
+        {
+          "url": "https://www.banxico.org.mx/CATWebTarjetas/",
+          "tipo": "articulo",
+          "titulo": "Calculadora del CAT de tarjetas de crédito y líneas revolventes",
+          "autor": "Banco de México",
+          "idioma": "es",
+          "minutos": 20,
+          "costo_usd": 0,
+          "por_que": "Convierte el concepto de CAT de la guía en una cifra para tu caso: introduces línea de crédito, tasa, anualidad y pago mínimo y obtienes el CAT; no repite la teoría, es la herramienta oficial.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": null
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-004"
+        }
+      ],
+      "practica": "Toma un estado de cuenta real (o el ejemplo de la guía) y subraya saldo, fecha límite, pago mínimo y pago para no generar intereses. Con la calculadora de Banxico compara el CAT de dos tarjetas ficticias (tasa 45% y 70%, anualidad 0 y 800 pesos). Calcula en hoja de cálculo cuántos meses tarda en liquidarse una compra de 10,000 pesos si pagas solo el mínimo (5% del saldo) frente a pagar 1,000 fijos."
+    },
+    {
+      "n": 5,
+      "conceptos": [
+        "c6"
+      ],
+      "objetivo": "Elegir una estrategia de pago de deudas con números y entender qué es y qué no es el Buró de Crédito.",
+      "recursos": [
+        {
+          "url": "https://www.youtube.com/watch?v=7WC7yUP78Z4",
+          "tipo": "video",
+          "titulo": "Cómo SALIR de DEUDAS Rápido: ¿Avalancha o Bola de Nieve? ¿Con cuál se ahorra más?",
+          "autor": "Ideas de Grandeza",
+          "idioma": "es",
+          "minutos": 6.0,
+          "costo_usd": 0,
+          "por_que": "Compara los dos métodos con números; el paso 4 enseñó a medir el costo de una deuda, aquí se decide en qué orden pagar varias.",
+          "senales": {
+            "vistas": 50098,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2018-11-30"
+          },
+          "obtenido_con": "q-023"
+        },
+        {
+          "url": "https://revista.condusef.gob.mx/usuario-inteligente/ponlo-en-la-balanza/2017/05/buro-de-credito-mas-que-una-lista/",
+          "tipo": "articulo",
+          "titulo": "Buró de Crédito, más que una lista",
+          "autor": "Revista Proteja su Dinero (CONDUSEF)",
+          "idioma": "es",
+          "minutos": 6,
+          "costo_usd": 0,
+          "por_que": "Explica qué son las sociedades de información crediticia y desmonta el mito de la \"lista negra\"; la nota es de 2017 y se complementa con la siguiente para lo vigente.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2017-05"
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-045"
+        },
+        {
+          "url": "https://revista.condusef.gob.mx/usuario-inteligente/a-tu-favor/2026/01/revisa-tu-reporte/",
+          "tipo": "articulo",
+          "titulo": "Revisa tu reporte",
+          "autor": "Revista Proteja su Dinero (CONDUSEF)",
+          "idioma": "es",
+          "minutos": 3,
+          "costo_usd": 0,
+          "por_que": "Nota breve de 2026 sobre el Reporte de Crédito Especial: tiene costo regulado salvo los casos gratuitos que fija la ley y sirve para detectar créditos que no contrataste (posible robo de identidad).",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2026-01-01"
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-045"
+        }
+      ],
+      "practica": "Haz una lista de 3 deudas de ejemplo (tarjeta 5,000 pesos al 60%, crédito personal 12,000 al 35%, compra en tienda departamental a meses sin intereses, 3,000 pesos) con su pago mínimo y calcula en hoja de cálculo el costo total y los meses con bola de nieve y con avalancha, con 1,500 pesos extra al mes. Redacta en 3 líneas cuál elegirías y por qué. Opcional con tus datos reales: lee en el libro de Macías el capítulo de tarjetas y deudas y anota dos errores comunes que hayas cometido."
+    },
+    {
+      "n": 6,
+      "conceptos": [
+        "c7"
+      ],
+      "objetivo": "Explicar qué son los Cetes y cómo se compran en cetesdirecto, y decidir si encajan para tu fondo de emergencia.",
+      "recursos": [
+        {
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/755268/Aprende_a_Invertir_cetesdirecto.pdf",
+          "tipo": "articulo",
+          "titulo": "Aprende a invertir en cetesdirecto",
+          "autor": "Gobierno de México (SHCP) con Nacional Financiera",
+          "idioma": "es",
+          "minutos": 20,
+          "costo_usd": 0,
+          "por_que": "Presentación oficial de 20 láminas: qué es cetesdirecto, instrumentos, plazos y operación; es la base conceptual de los instrumentos del gobierno.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": null
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-006"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=CPBLWEceYso",
+          "tipo": "video",
+          "titulo": "Tutorial: Invertir en Cetesdirecto",
+          "autor": "Secretaría de Hacienda y Crédito Público",
+          "idioma": "es",
+          "minutos": 2.1,
+          "costo_usd": 0,
+          "por_que": "Video oficial de 2 minutos: muestra la secuencia de compra en la plataforma; la guía anterior explica el qué y este video el cómo.",
+          "senales": {
+            "vistas": 47926,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2023-11-16"
+          },
+          "obtenido_con": "q-027"
+        },
+        {
+          "url": "https://www.cetesdirecto.com/sites/portal/preguntasfrecuentes.cetesdirecto",
+          "tipo": "articulo",
+          "titulo": "Preguntas frecuentes de cetesdirecto",
+          "autor": "cetesdirecto (Nacional Financiera)",
+          "idioma": "es",
+          "minutos": 12,
+          "costo_usd": 0,
+          "por_que": "Fuente vigente para montos mínimos, plazos, apertura de cuenta y horarios, que cambian y no deben tomarse de guías antiguas.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": null
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-027"
+        }
+      ],
+      "practica": "Sin abrir ninguna cuenta: entra al sitio de cetesdirecto y anota la tasa de la última subasta que se muestre para 28 días y para 1 año, el monto mínimo y el plazo de liquidación. Calcula cuánto ganarías en 28 días con 10,000 pesos, compara con la inflación anual del paso 3 y escribe si usarías Cetes para tu fondo de emergencia y por qué (liquidez, riesgo). La decisión de abrir una cuenta es tuya, fuera de la ruta."
+    },
+    {
+      "n": 7,
+      "conceptos": [
+        "c8",
+        "c9"
+      ],
+      "objetivo": "Relacionar riesgo, rendimiento y diversificación, y explicar qué es un fondo indexado o un ETF y qué costos pesan.",
+      "recursos": [
+        {
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/838147/INVERSI_N2023.pdf",
+          "tipo": "articulo",
+          "titulo": "Haz crecer tu dinero (Conduguía de inversión)",
+          "autor": "CONDUSEF",
+          "idioma": "es",
+          "minutos": 12,
+          "costo_usd": 0,
+          "por_que": "Define rendimiento, riesgo, plazo, liquidez y perfil de inversionista con lenguaje sencillo; los Cetes del paso 6 son el caso de riesgo bajo contra el que se compara.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": null
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-028"
+        },
+        {
+          "url": "https://revista.condusef.gob.mx/inversion/2022/01/glosario-de-inversion-para-principiantes/",
+          "tipo": "articulo",
+          "titulo": "Glosario de inversión para principiantes",
+          "autor": "Revista Proteja su Dinero (CONDUSEF)",
+          "idioma": "es",
+          "minutos": 8,
+          "costo_usd": 0,
+          "por_que": "Consulta de términos (fondo, instrumento, comisión, bolsa) para no perderte en el video siguiente; no explica la diversificación en profundidad.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2022-01"
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-028"
+        },
+        {
+          "url": "https://revista.condusef.gob.mx/usuario-inteligente/tu-bolsillo/2025/12/etfs/",
+          "tipo": "articulo",
+          "titulo": "ETFs",
+          "autor": "Revista Proteja su Dinero (CONDUSEF)",
+          "idioma": "es",
+          "minutos": 3,
+          "costo_usd": 0,
+          "por_que": "Nota de diciembre de 2025 que describe el ETF como una canasta que cotiza en bolsa y da pasos para comprarlo en una institución regulada; sus afirmaciones sobre riesgo son simplificadas, se matizan en el video.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2025-12-01"
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-044"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=SR-kn6eZQ2c",
+          "tipo": "video",
+          "titulo": "Aprende A Invertir En Fondos Indexados Desde 0 - Curso Completo Para Principiantes",
+          "autor": "Adrià Solà Pastor",
+          "idioma": "es",
+          "minutos": 26.2,
+          "costo_usd": 0,
+          "por_que": "Curso largo y claro sobre índices, diversificación, comisiones y horizonte; el autor está en España, así que los brokers y los impuestos no aplican a México, pero la lógica de índice y costos sí, y es lo que la nota de la CONDUSEF no desarrolla.",
+          "senales": {
+            "vistas": 88472,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2025-06-03"
+          },
+          "obtenido_con": "q-030"
+        }
+      ],
+      "practica": "Arma una tabla comparando Cetes, un fondo de deuda y un ETF de índice en riesgo, plazo, liquidez y costo. Después simula en hoja de cálculo 200 pesos al mes durante 25 años al 8% bruto con comisión anual de 0.3% y de 2.0% y anota la diferencia final. Escribe tu perfil (conservador, moderado, agresivo) con dos razones y un porcentaje máximo de tu portafolio que pondrías en una sola empresa."
+    },
+    {
+      "n": 8,
+      "conceptos": [
+        "c10"
+      ],
+      "objetivo": "Entender cómo se forma y se invierte tu Afore y cómo comparar Afores y decidir si hacer ahorro voluntario.",
+      "recursos": [
+        {
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/765537/Gui_a_Infogra_fica_SAR_IMSS_210923.pdf",
+          "tipo": "articulo",
+          "titulo": "Guía Infográfica del SAR IMSS",
+          "autor": "CONSAR (gob.mx/consar)",
+          "idioma": "es",
+          "minutos": 15,
+          "costo_usd": 0,
+          "por_que": "Guía oficial de 22 secciones (≈4,300 palabras): qué es una Afore y qué hace con las aportaciones de patrones, gobierno y trabajadores, cómo ver en cuál estás y cómo elegir, AforeMóvil, traspaso y canales de ahorro voluntario; es la base antes de hablar de rendimientos.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": null
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-007"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=DUoCnedFq4A",
+          "tipo": "video",
+          "titulo": "Cómo se invierte tu dinero dentro de una Afore",
+          "autor": "Eduardo Rosas - Finanzas Personales",
+          "idioma": "es",
+          "minutos": 12.3,
+          "costo_usd": 0,
+          "por_que": "Explica cómo se invierte el ahorro dentro de la Afore (lineamientos de CONSAR); es un canal independiente, no oficial, así que se contrasta con las fuentes de CONSAR.",
+          "senales": {
+            "vistas": 23380,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2024-06-18"
+          },
+          "obtenido_con": "q-024"
+        },
+        {
+          "url": "https://www.gob.mx/consar/articulos/junta-de-gobierno-de-la-consar-autoriza-comisiones-de-las-afore-para-2026-413436",
+          "tipo": "articulo",
+          "titulo": "Junta de Gobierno de la CONSAR autoriza comisiones de las Afore para 2026",
+          "autor": "CONSAR",
+          "idioma": "es",
+          "minutos": 5,
+          "costo_usd": 0,
+          "por_que": "Cifras vigentes de comisiones que se necesitan para comparar Afores, algo que la guía y el video no traen actualizado.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": null
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-025"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=rLjJPAVCCGM",
+          "tipo": "video",
+          "titulo": "Sólo 8 % de usuarios Afore hace ahorro voluntario: Consar explica beneficios",
+          "autor": "UnoTV",
+          "idioma": "es",
+          "minutos": 2.8,
+          "costo_usd": 0,
+          "por_que": "Cierra con el ahorro voluntario: por qué conviene y qué dice CONSAR; es nota de un medio y el beneficio fiscal se verifica en el paso 9.",
+          "senales": {
+            "vistas": 15831,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2025-08-01"
+          },
+          "obtenido_con": "q-024"
+        }
+      ],
+      "practica": "Con la guía de CONSAR escribe en una hoja quién aporta a la cuenta (patrón, gobierno, trabajador), cómo localizarías tu Afore y por qué canales se hace ahorro voluntario. Simula en hoja de cálculo un ahorro voluntario de 300 pesos al mes durante 30 años a 4% real, y compara una comisión de 0.54% anual con una de 1.0% (resta la comisión del rendimiento). Escribe una recomendación de 3 líneas: si lo harías, cuánto y por qué, aclarando que es un ejercicio general."
+    },
+    {
+      "n": 9,
+      "conceptos": [
+        "c11"
+      ],
+      "objetivo": "Saber quién declara, qué son los ingresos por sueldos y las deducciones, y cómo tributan los intereses.",
+      "recursos": [
+        {
+          "url": "https://www.sat.gob.mx/minisitio/DeclaracionAnual/Personas/documentos/GuiaLlenado_SueldosSalarios.pdf",
+          "tipo": "articulo",
+          "titulo": "Guía de llenado de la declaración anual: sueldos, salarios y asimilados",
+          "autor": "SAT",
+          "idioma": "es",
+          "minutos": 25,
+          "costo_usd": 0,
+          "por_que": "Guía oficial paso a paso (65 páginas); se leen solo las secciones de ingresos, deducciones personales y determinación (≈25 minutos), que dan el vocabulario de la declaración.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": null
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-013"
+        },
+        {
+          "url": "https://www.gob.mx/sat/acciones-y-programas/personas-fisicas-144637",
+          "tipo": "articulo",
+          "titulo": "Personas físicas (SAT)",
+          "autor": "SAT (gob.mx)",
+          "idioma": "es",
+          "minutos": 8,
+          "costo_usd": 0,
+          "por_que": "Resume en una página quién debe declarar y las fechas; complementa la guía de llenado, que supone que ya sabes que debes presentarla.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": null
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-013"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=F3OZaUwsZM8",
+          "tipo": "video",
+          "titulo": "Tutorial Completo Cetes Directo 2026: Plataforma, Instrumentos e Impuestos",
+          "autor": "Kevin - Vida en equilibrio",
+          "idioma": "es",
+          "minutos": 8,
+          "costo_usd": 0,
+          "por_que": "Solo la parte de impuestos sobre intereses (la parte de plataforma repite el paso 6, se salta); los minutos son los de esa parte, estimados. Es un canal independiente y la tasa de retención cambia cada año.",
+          "senales": {
+            "vistas": 15786,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2026-01-20"
+          },
+          "obtenido_con": "q-027",
+          "minutos_estimado": true
+        }
+      ],
+      "practica": "Con un recibo de nómina real o el ejemplo de la guía, identifica sueldo bruto, ISR retenido y deducciones posibles (gastos médicos, intereses reales de crédito hipotecario, aportaciones voluntarias a la Afore). Responde por escrito si una persona con un solo empleo y 5,000 pesos de intereses al año debe presentar declaración, citando la página del SAT. Anota la tasa de retención sobre intereses de la Ley de Ingresos vigente y calcula la retención de 10,000 pesos de intereses."
+    },
+    {
+      "n": 10,
+      "conceptos": [
+        "c12"
+      ],
+      "objetivo": "Reconocer los fraudes financieros más comunes y consolidar todo en un plan personal de una página.",
+      "recursos": [
+        {
+          "url": "https://www.youtube.com/watch?v=5ErSgkUBu8E",
+          "tipo": "video",
+          "titulo": "Cuadernillo de Fraudes Financieros",
+          "autor": "CONDUSEF (canal oficial)",
+          "idioma": "es",
+          "minutos": 2.2,
+          "costo_usd": 0,
+          "por_que": "Video oficial corto con los fraudes más comunes; abre el paso con el panorama general antes de las alertas recientes.",
+          "senales": {
+            "vistas": 7410,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2022-06-10"
+          },
+          "obtenido_con": "q-029"
+        },
+        {
+          "url": "https://www.gob.mx/condusef/articulos/condusef-informa-actualizacion-sobre-el-modus-operandi-de-los-suplantadores-de-instituciones-financieras",
+          "tipo": "articulo",
+          "titulo": "CONDUSEF informa actualización sobre el modus operandi de los suplantadores de instituciones financieras",
+          "autor": "CONDUSEF",
+          "idioma": "es",
+          "minutos": 5,
+          "costo_usd": 0,
+          "por_que": "Alerta de suplantación de instituciones y créditos falsos: cómo verificar una institución antes de dar datos.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": null
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-046"
+        },
+        {
+          "url": "https://www.gob.mx/condusef/prensa/alerta-nuevamente-condusef-por-pagina-web-que-ofrece-consultar-el-historial-del-buro-de-credito",
+          "tipo": "articulo",
+          "titulo": "Alerta nuevamente CONDUSEF por página web que ofrece consultar el historial del Buró de Crédito",
+          "autor": "CONDUSEF",
+          "idioma": "es",
+          "minutos": 3,
+          "costo_usd": 0,
+          "por_que": "Caso concreto que une el paso 5 (buró) con fraudes: páginas falsas que ofrecen consultar o borrar tu historial.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": null
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-045"
+        },
+        {
+          "url": "https://revista.condusef.gob.mx/presupuesto/plan-de-vida-financiero/2012/12/traza-la-ruta-no-te-pierdas/",
+          "tipo": "articulo",
+          "titulo": "Traza la ruta (no te pierdas)",
+          "autor": "Revista Proteja su Dinero (CONDUSEF)",
+          "idioma": "es",
+          "minutos": 10,
+          "costo_usd": 0,
+          "por_que": "Guía de 10 pasos para un plan financiero personal con metas a corto, mediano y largo plazo; es de 2012, sus principios sirven y las cifras no.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2012-12"
+          },
+          "minutos_estimado": true,
+          "obtenido_con": "q-047"
+        }
+      ],
+      "practica": "Escribe tu plan de una página: metas a corto (fondo de emergencia), mediano (pagar deudas) y largo plazo (retiro, inversión), con monto, fecha y ahorro mensual. Ordena prioridades (fondo, deudas caras, inversión). Añade una lista de 5 reglas contra fraudes (por ejemplo: nunca dar NIP ni códigos, verificar al emisor, no pagar por adelantado). Revisa que el plan siga tu presupuesto del paso 1."
+    }
+  ],
+  "horas_totales": 17.9,
+  "costo_total_usd": 21.95,
+  "log_busquedas": [
+    {
+      "id": "q-001",
+      "consulta": "Condusef presupuesto personal guía educación financiera cómo elaborar un presupuesto",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.gob.mx/cms/uploads/attachment/file/475636/como_hacer_un_presupuesto.pdf",
+        "https://www.elimparcial.com/dinero/2024/05/18/como-tomar-el-control-de-tus-finanzas-con-un-presupuesto-segun-la-condusef/",
+        "https://www.hsbc.com.mx/content/dam/hsbc/mx/documents/educacion_financiera/presupuesto.pdf",
+        "https://nuevaescuelamexicana.sep.gob.mx/api/v1/contenido/recurso/42024/derivados/pdf/",
+        "https://www.gob.mx/cms/uploads/attachment/file/541428/CONSEJOSPARATUBOLSILLO-13032020.pdf",
+        "https://www.gob.mx/cms/uploads/attachment/file/838510/CONDUQUE2023.pdf",
+        "https://www.gob.mx/cms/uploads/attachment/file/466346/CONSEJOSPARATUBOLSILLO-13012017-2019.pdf",
+        "https://www.tvazteca.com/aztecanoticias/consejos-presupuesto-ano-nuevo-eb",
+        "https://www.elimparcial.com/dinero/2024/01/31/de-esta-forma-puedes-realizar-un-presupuesto-que-te-ayude-con-tus-gastos-y-metas-segun-la-condusef",
+        "https://expansion.mx/finanzas-personales/2023/02/28/como-hacer-un-presupuesto-personal-familiar",
+        "https://www.tvazteca.com/aztecanoticias/como-hacer-un-presupuesto-mensual-guia-facil-para-organizar-tus-ingresos-y-gastos/",
+        "https://www.gob.mx/cms/uploads/attachment/file/545198/CONSEJOSPARATUBOLSILLO-03042020.pdf",
+        "https://www.elimparcial.com/dinero/2024/04/14/que-elementos-conforman-el-presupuesto-segun-la-condusef",
+        "https://nuevaescuelamexicana.sep.gob.mx/contenido/recurso/aprende-a-hacer-un-presupuesto/",
+        "https://www.elimparcial.com/dinero/2024/04/17/que-es-un-planificador-de-presupuesto-segun-la-condusef/",
+        "https://amp.milenio.com/negocios/finanzas-personales/donde-quedaron-mis-500-pesos-cuatro-pasos-para-hacer-un-presupuesto",
+        "https://www.uv.mx/dgdaie/files/2022/10/EFI_H_Nueve-meses-nueve-consejos-para-cuidar-tus-finanzas.pdf",
+        "https://www.banorte.com/cms/banorte/CONDUSEF/2024/septiembre/consejos-para-tu-boslillo-haz-un-presupuesto-y-mejora-tu-salud-financiera.pdf",
+        "https://www.gob.mx/cms/uploads/attachment/file/838797/CR_DITO2023.pdf"
+      ]
+    },
+    {
+      "id": "q-002",
+      "consulta": "fondo de emergencia cuánto ahorrar Condusef Educación financiera",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.foxsports.com.mx/2026/09/06/condusef-cuanto-dinero-debes-tener-en-tu-fondo-de-emergencia-para-sobrevivir-seis-meses-sin-trabajo-uti/",
+        "https://www.gob.mx/cms/uploads/attachment/file/547098/CONSEJOSPARATUBOLSILLO-170419.pdf",
+        "https://www.tvazteca.com/aztecanoticias/fondo-emergencia-cuanto-dinero-debes-ahorrar-tus-gastos/",
+        "https://www.elimparcial.com/dinero/2026/06/11/enfermedades-accidentes-o-desastres-pueden-vaciar-tus-finanzas-condusef-explica-como-crear-un-fondo-de-emergencia-paso-a-paso/",
+        "https://www.banorte.com/cms/CONDUSEF/2022/Marzo/Art-Crea-un-plan-contra-emergencias.pdf",
+        "https://www.elimparcial.com/dinero/2026/05/12/condusef-explica-por-que-ahorrar-lo-que-sobra-casi-nunca-funciona-y-recomienda-separar-primero-una-parte-del-sueldo-para-evitar-deudas-y-enfrentar-emergencias/",
+        "https://www.elimparcial.com/dinero/2024/09/02/fondo-de-emergencias-como-armar-uno-paso-a-paso/",
+        "https://www.elimparcial.com/dinero/2025/06/12/de-cuanto-debe-ser-un-fondo-de-emergencias-y-para-que-sirve/",
+        "https://www.nmas.com.mx/economia/finanzas-personales/como-crear-fondo-ahorro-personal-para-emergencias-2025-podras-usarlo-estas-situaciones",
+        "https://amp.milenio.com/negocios/finanzas-personales/fondo-de-emergencia-que-es-y-como-ahorrar",
+        "https://www.gob.mx/cms/uploads/attachment/file/838788/AHORRO2023.pdf",
+        "https://www.publimetro.com.mx/noticias/2023/01/09/fondo-de-emergencias-que-es-y-por-que-debo-ahorrar-para-un-imprevisto/",
+        "https://www.elimparcial.com/dinero/2025/06/12/de-cuanto-debe-ser-un-fondo-de-emergencias-y-para-que-sirve/?outputType=amp-type",
+        "https://www.tusbuenasnoticias.com/noticias/buenas-noticias/2024/01/11/27750-consejos-para-crear-un-fondo-de-ahorro-para-emergencias",
+        "https://www.bbva.com/es/mx/salud-financiera/tener-un-fondo-de-emergencia-una-necesidad-no-un-lujo/",
+        "https://www.adn40.mx/finanzas/2026-07-08/el-truco-financiero-para-mexicanos-con-el-10-de-tu-salario-mensual-para-crear-tu-propio-fondo-de-emergencia-en-los-momentos-mas-dificiles/",
+        "https://www.elimparcial.com/dinero/2024/11/10/la-importancia-de-un-fondo-de-emergencia-en-tiempos-de-incertidumbre/",
+        "https://www.bbva.mx/educacion-financiera/banca-digital/cuenta-digital-que-es-un-fondo-de-emergencia.html"
+      ]
+    },
+    {
+      "id": "q-003",
+      "consulta": "presupuesto personal método 50 30 20 flujo de efectivo video finanzas personales México",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=cH179HIH0i8",
+        "https://www.youtube.com/watch?v=DJJKlFznlLs",
+        "https://www.youtube.com/watch?v=NYiqKGW9zOM",
+        "https://youtube.com/watch?pp=0gcJCfcAhR29_xXO&v=18397eEmptc",
+        "https://www.youtube.com/watch?v=T6ByP80NrAg",
+        "https://www.youtube.com/shorts/Oyc24rXazjA",
+        "https://www.youtube.com/watch?v=qfG4e0Rzks0",
+        "https://www.youtube.com/watch?v=8N17cH4hOcQ",
+        "https://www.youtube.com/watch?v=KQjprZqE4b4",
+        "https://www.youtube.com/watch?v=_bgUUswBttU"
+      ]
+    },
+    {
+      "id": "q-004",
+      "consulta": "tarjeta de crédito CAT tasa de interés pago mínimo Buró de Crédito Condusef guía",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://sinembargo.mx/wp-content/uploads/2024/11/Estado-de-Cuenta-Universal.pdf",
+        "https://banorte.com/cms/banorte/CONDUSEF/2024/septiembre/EFI_V_Conoce-el-nuevo-estado-de-cuenta-de-tu-tdc.pdf",
+        "https://www.tvazteca.com/aztecanoticias/conceptos-tarjeta-credito-que-debes-conocer-antes-usarla/",
+        "https://uv.mx/iiesca/files/2024/10/EFI_H_Conoce-el-nuevo-estado-de-cuenta-de-tu-TDC.pdf",
+        "https://www.elimparcial.com/dinero/2026/03/04/pagar-el-minimo-de-tu-tarjeta-puede-salirte-caro-esto-advierte-la-condusef/",
+        "https://www.gob.mx/cms/uploads/attachment/file/454670/CONSEJOSPARATUBOLSILLO-170419.pdf",
+        "https://www.banxico.org.mx/waTarjetas/TarjetasCreditoClasicas8001_15000.pdf",
+        "https://www.banorte.com/dam/jcr:28b74c39-a153-46e6-b8cf-91b754abd096/Anexo_de_Comisiones_TDC_mayo2026.pdf",
+        "https://www.gob.mx/cms/uploads/attachment/file/838797/CR_DITO2023.pdf",
+        "https://www.banxico.org.mx/waTarjetas/TarjetasCreditoClasicas4501_8000.pdf",
+        "https://conectastg.tec.mx/es/pdf-generator/148261",
+        "https://www.banxico.org.mx/CATWebTarjetas/",
+        "https://www.gob.mx/cms/uploads/attachment/file/614393/CONSEJOSPRATUBOLSILLO-05022021.pdf",
+        "https://prime.platacard.mx/file-service/static/Contrato25.pdf",
+        "https://cdn.nu.com.mx/MX/folleto-informativo.pdf",
+        "https://www.elimparcial.com/dinero/2026/02/20/la-condusef-alerto-por-tarjetas-de-credito-con-tasas-altas-y-comisiones-ocultas-asegurando-que-pagar-solo-el-minimo-puede-convertir-compras-pequenas-en-deudas-de-anos-y-afectar-completamente-el-historial-financiero/",
+        "https://www.uv.mx/iiesca/files/2023/10/EFI_H_Tu-tarjeta-de-credito-Aliada-o-Pesadilla.pdf",
+        "https://mexico.quadratin.com.mx/Da-a-conocer-Condusef-comisiones-de-tarjetas-de-credito-clasicas/",
+        "https://www.forbes.com.mx/costos-de-usar-una-tarjeta-de-credito-anualidad-cat-y-retiro-de-efectivo/"
+      ]
+    },
+    {
+      "id": "q-005",
+      "consulta": "cómo funciona el Buró de Crédito historial crediticio score explicación",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=_7Vuj3a4h64",
+        "https://www.youtube.com/watch?v=t_seTWcpVJc",
+        "https://www.youtube.com/watch?v=cws0vI055d8",
+        "https://www.youtube.com/watch?v=pDEq9gKi0KU",
+        "https://www.youtube.com/watch?v=8RLG9QWWzY0",
+        "https://www.youtube.com/watch?v=8XzA7PuCv80",
+        "https://www.youtube.com/watch?v=yFZO3It57og",
+        "https://www.youtube.com/watch?v=X51P4I1y1qI",
+        "https://www.youtube.com/watch?v=4ByGudbChu0",
+        "https://www.youtube.com/watch?v=dVoeIYXQNz4"
+      ]
+    },
+    {
+      "id": "q-006",
+      "consulta": "Cetesdirecto qué son los Cetes cómo invertir guía para principiantes",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://sports.nitt.edu/$36344744/yfunctioni/vdecoratee/aassociatez/que+son+los+cetes.pdf",
+        "https://www.forbes.com.mx/por-que-dicen-que-invertir-en-cetesdirecto-es-facil-y-seguro-te-explicamos-a-detalle/}",
+        "https://www.gob.mx/cms/uploads/attachment/file/755268/Aprende_a_Invertir_cetesdirecto.pdf",
+        "https://www.xataka.com.mx/banca-digital/todos-te-dicen-que-hay-que-ahorrar-cetes-nadie-te-dice-como-guia-definitiva-mexico",
+        "https://www.elimparcial.com/dinero/2024/11/27/cetes-directo-como-invertir-desde-cero-en-2025/",
+        "https://amp.milenio.com/negocios/como-abrir-una-cuenta-en-cetes-directo-para-ser-inversionista",
+        "https://www.telediario.mx/economia/que-son-los-cetes-y-para-que-sirven-invierte-por-primera-vez",
+        "https://en.wikipedia.org/wiki/Cetesdirecto",
+        "https://www.xataka.com.mx/banca-digital/todos-te-dicen-que-hay-que-ahorrar-cetes-nadie-te-dice-como-guia-definitiva-mexico/amp",
+        "https://j2t.com/es/solutions/blogview/bonos-gubernamentales-mexico/",
+        "https://factorial.mx/blog/?p=193929",
+        "https://www.merca20.com/?p=12378213",
+        "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000758807/3/0758807.pdf",
+        "https://johnsonba.cs.grinnell.edu/~79743273/isparklun/pshropgx/gcomplitic/que+son+los+cetes.pdf",
+        "https://www.nmas.com.mx/economia/finanzas-personales/cuanto-dinero-debo-invertir-cetes-para-ganar-millon-pesos-un-ano-pasos-como-hacerlo",
+        "https://www.rankia.mx/blog/cetes/1736238-certificados-tesoreria-cetes?page=1",
+        "https://laverdadnoticias.com/dinero-inteligente/que-son-los-cetes-y-como-invertir-en-ellos-desde-mexico-en-2025"
+      ]
+    },
+    {
+      "id": "q-007",
+      "consulta": "Afore qué es cómo funciona ahorro para el retiro Consar aportaciones voluntarias guía",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.bbva.mx/educacion-financiera/ahorro/ahorro/como-hacer-aportaciones-voluntarias-afore.html",
+        "https://www.gob.mx/cms/uploads/attachment/file/645535/folleto_sartel_INTERNACIONAL.pdf",
+        "https://expansion.mx/finanzas-personales/2026/07/15/aportaciones-voluntarias-afore-que-son-para-que-sirve",
+        "https://www.gob.mx/cms/uploads/attachment/file/912256/GSI_260424.pdf",
+        "https://www.gob.mx/cms/uploads/attachment/file/765537/Gui_a_Infogra_fica_SAR_IMSS_210923.pdf",
+        "https://www.uv.mx/iiesca/files/2021/12/EFI_H_SABES-QUE-SON-Y-COMO-FUNCIONAN-LAS-AFORE.pdf",
+        "https://www.gob.mx/cms/uploads/attachment/file/765534/Gui_a_Infogra_fica_SAR_ISSSTE_270922.pdf",
+        "https://www.uv.mx/iiesca/files/2024/03/EFI_H_Que-son-y-como-funcionan-las-Afores.pdf",
+        "https://www.banamex.com/sitios/blog/ahorro-para-el-futuro/que-es-una-afore-y-como-funciona.html",
+        "https://banorte.com/cms/banorte/CONDUSEF/2024/Marzo/EFI-V-Que-son-y-como-funcionan-las-Aforesf.pdf",
+        "https://www.infobae.com/america/mexico/2021/11/11/afore-como-ahorrar-para-alcanzar-una-pension-de-mas-de-10000-pesos/",
+        "https://www.banamex.com/afore/ahorro-voluntario",
+        "https://expansion.mx/finanzas-personales/2023/06/19/como-hacer-ahorro-voluntario-afore",
+        "https://www.forbes.com.mx/que_es_una_afore_como_funciona_y_como_saber_en_cual_estas/",
+        "https://www.unotv.com/negocios/afore-que-es-el-ahorro-voluntario-y-para-que-sirve/",
+        "https://www.banorte.com/cms/banorte/CONDUSEF/2024/Marzo/Art-Que-son-y-como-funcionan-las-Afores.pdf",
+        "https://es.scribd.com/document/340235386/AFORES",
+        "https://www.mercadopago.com.mx/blog/que-son-las-afores"
+      ]
+    },
+    {
+      "id": "q-008",
+      "consulta": "Afore cómo funciona explicación para jóvenes ahorro voluntario rendimiento comisiones",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=DQ15-6Cx08A&vl=ru",
+        "https://www.youtube.com/watch?v=8QmzZfPQSuI",
+        "https://www.youtube.com/watch?v=UZgyGByNPTI",
+        "https://www.youtube.com/watch?v=Tdey_NP5i2M",
+        "https://www.youtube.com/watch?v=CFZS5jBiNRQ",
+        "https://www.youtube.com/watch?v=RLTbXA872ps",
+        "https://www.youtube.com/watch?v=y9VPRypUaBk",
+        "https://www.youtube.com/watch?v=SDb09yrX-RI",
+        "https://www.youtube.com/watch?v=mrFrA7UT6ME",
+        "https://www.youtube.com/watch?v=M23Aq-7Gt_o"
+      ]
+    },
+    {
+      "id": "q-009",
+      "consulta": "inflación qué es Banxico educación económica explicación pérdida de poder adquisitivo",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://expansion.mx/economia/2022/08/02/inflacion-en-mexico-dudas-efectos",
+        "https://expansion.mx/finanzas-personales/2022/06/01/el-abc-para-entender-la-inflacion-y-como-te-afecta",
+        "https://www.tvazteca.com/aztecanoticias/que-es-la-inflacion-y-como-afecta-a-tu-bolsillo-consejos-para-cuidar-tus-ahorros/",
+        "https://www.elimparcial.com/dinero/2026/01/14/como-te-afecta-la-inflacion-de-mexico-claves-para-proteger-tu-bolsillo-en-2026/",
+        "https://www.elimparcial.com/mexico/2024/12/07/como-afecta-la-inflacion-a-las-familias-mexicanas",
+        "https://www.bbvaresearch.com/wp-content/uploads/2022/02/Nota_10feb2022.pdf",
+        "https://www.rankia.mx/blog/como-comenzar-invertir-bolsa/7007189-que-tipos-inflacion-existen",
+        "https://www.eluniversal.com.mx/consultas/inflacion/",
+        "https://pucevirtual.puce.edu.ec/wp-content/docscev/2025/08/TCAEC_N2_A2_C3.pdf",
+        "https://gbm.com/media/the-academy/de-inflacion/",
+        "https://www.bbva.mx/educacion-financiera/i/inflacion.html",
+        "https://www.bbva.mx/educacion-financiera/ahorro/ahorro/que-es-la-tasa-de-inflacion.html",
+        "https://www.elimparcial.com/dinero/2024/12/31/como-la-inflacion-afecta-tu-dia-a-dia-claves-para-proteger-tu-bolsillo/",
+        "https://imcp.org.mx/?p=110348",
+        "https://www.elimparcial.com/dinero/2025/03/19/inflacion-en-mexico-causas-impacto-y-estrategias-para-proteger-tu-dinero/",
+        "https://www.scielo.org.mx/pdf/ineco/v84n331/0185-1667-ineco-84-331-40.pdf",
+        "https://www.elimparcial.com/dinero/2024/10/04/inflacion-en-mexico-como-afecta-tu-bolsillo-y-como-protegerte/",
+        "https://forbes.com.mx/?p=804054",
+        "https://laverdadnoticias.com/dinero-inteligente/finanzas-personales/inflacion-por-que-sube-precios",
+        "https://www.unotv.com/negocios/banxico-explica-que-es-la-inflacion-y-como-se-mide/"
+      ]
+    },
+    {
+      "id": "q-010",
+      "consulta": "interés compuesto explicación ejemplo ahorro educación financiera",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=moOcFM071vw",
+        "https://www.youtube.com/watch?v=cD5xmLtYjYI&pp=0gcJCf0Ao7VqN5tD",
+        "https://www.youtube.com/watch?v=OGZVt41UdaI",
+        "https://www.youtube.com/watch?v=PQG6xRiaMuc&vl=en-US",
+        "https://www.youtube.com/playlist?list=PLeySRPnY35dE48tg5rvN5UyO8pxXNv61L",
+        "https://www.youtube.com/watch?v=UJAvxbDlH58",
+        "https://www.youtube.com/watch?v=fZAClR4u5Gs",
+        "https://www.youtube.com/watch?v=0tKWuTGVfFY",
+        "https://www.youtube.com/watch?v=XBtOAg-Ojzo",
+        "https://youtube.com/watch?pp=0gcJCf0Ao7VqN5tD&v=P3gWe39mM00"
+      ]
+    },
+    {
+      "id": "q-011",
+      "consulta": "fondos de inversión ETF índices qué son riesgo diversificación guía",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.bmv.com.mx/wb3/wb/MEX/MEX_Repositorio/_vtp/MEX/1ed0_2011/_rid/21/_mto/3/ExTradedFundsGIM.pdf",
+        "https://blog.bmv.com.mx/por-que-invertir-en-etfs-claves-para-diversificar/",
+        "https://blog.bmv.com.mx/beneficios-de-invertir-en-etfs-para-diversificar-tu-inversion/",
+        "https://blog.bmv.com.mx/glossary/etf/",
+        "https://blog.bmv.com.mx/fondos-indexados-y-etfs-para-inversores/",
+        "https://revista.condusef.gob.mx/wp-content/uploads/2025/09/voz_306.pdf",
+        "https://blog.bmv.com.mx/construccion-de-carteras-con-etfs-diversificacion-y-flexibilidad/",
+        "https://blog.bmv.com.mx/glossary/cartera-de-inversiones/",
+        "https://informe.tehuacan.gob.mx/wp-style/how-to-invest-stock-market-mexico.html&gsessionid=xhj5lM8LNrI4HtSm60LKR1kaZv3E0rE_Qw3vGzZv7m-Y81J5RMNTNg",
+        "https://blog.bmv.com.mx/lbeneficios-fiscales-de-invertir-en-etfs/"
+      ]
+    },
+    {
+      "id": "q-012",
+      "consulta": "libro finanzas personales para principiantes español precio editorial",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://hotmart.com/es/marketplace/productos/de-principiante-a-inversor-guia-practica-de-finanzas-personales-para-principiantes/C101860182I",
+        "https://hotmart.com/es/marketplace/productos/hagsxd-educacion-financiera-para-principiantes-rqteq/J101424413L",
+        "https://hotmart.com/es/marketplace/productos/educacion-financiera-que-no-te-ensenaron-en-el-colegio/S103779945F",
+        "https://hotmart.com/es/marketplace/productos/finanzas-para-principiantes-deja-de-vivir-al-dia-y-construye-tu-libertad-financiera/V100257271J",
+        "https://www.simonandschuster.com/books/Finanzas-personales-101-(Spanish-Edition)/Alfred-Mill/Adams-101-Series/9781507226919",
+        "https://hotmart.com/es/marketplace/productos/hagsxd-finanzas-para-principiantes-1ttys/U101281598M",
+        "https://www.simonandschuster.ca/books/Finanzas-personales-101-(Spanish-Edition)/Alfred-Mill/Adams-101-Series/9781507226865",
+        "https://hotmart.com/es/marketplace/productos/hagsxd-finanzas-para-principiantes-7mjq2/B96708555C",
+        "https://hotmart.com/es/marketplace/productos/hagsxd-finanzas-personales-otdv8/U97894048J",
+        "https://proapi.planetadelibros.com/descargas/sala-prensa-libro/sinopsis-y-biografia/450577/educacion-financiera-para-la-vida-real.pdf",
+        "https://hotmart.com/es/marketplace/productos/finanzas-personales-para-princiiantes/A102970632N",
+        "https://latam.casadellibro.com/libro-dinero-a-todo-color/9788418053849/17549134",
+        "https://hotmart.com/es/marketplace/productos/finanzas-personales-desde-cero-domina-tu-dinero-sin-miedo/S103729954T",
+        "https://penguinrandomhouse.com/the-read-down/finance-books-in-spanish",
+        "https://hotmart.com/es/marketplace/productos/hagsxd-domina-tus-finanzas-personales-x9o5c/J104879461O",
+        "https://www.goodreads.com/book/show/55962572",
+        "https://thecfoclub.com/es/carrera/libros-finanzas-principiantes/",
+        "https://www.simonandschuster.ca/books/Finanzas-personales-101-(Spanish-Edition)/Alfred-Mill/Adams-101-Series/9781507226919",
+        "https://hotmart.com/es/marketplace/productos/adios-deudas-hola-tranquilidad-el-camino-hacia-unas-finanzas-personales-sanas/M102162757Q",
+        "https://hotmart.com/es/marketplace/productos/el-arte-de-administrar-mi-dinero-claves-para-una-vida-financiera-exitosa/O92441970E"
+      ]
+    },
+    {
+      "id": "q-013",
+      "consulta": "declaración anual SAT personas físicas asalariados impuestos básicos ISR guía contribuyentes",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.sat.gob.mx/minisitio/DeclaracionAnual/Personas/documentos/GuiaLlenado_SueldosSalarios.pdf",
+        "http://omawww.sat.gob.mx/DeclaracionAnual2024/Paginas/Declaracion2024Personas/documentos/Guia_SueldosSalarios.pdf",
+        "https://wwwuat.mat.sat.gob.mx/declaracion/99119/declaracion-anual-de-personas-fisicas-en-el-servicio-de-declaraciones.-y-pagos-(declarasat).",
+        "https://wwwmat.sat.gob.mx/personas/asalariados/resultado-busqueda",
+        "https://wwwmat.sat.gob.mx/cs/Satellite?c=SATDeclaracion&childpagename=SatTyR%2FSATDeclaracion%2FSAT_LandingDeclaracion&cid=1462228421625&d=Touch&packedargs=d&pagename=TySWrapper",
+        "https://tuesday.tehuacan.gob.mx/wp-style/declaracion-anual-sat-mexico-guia-completa.html",
+        "https://www.sat.gob.mx/minisitio/DonatariasAutorizadas/documentos/material_adicional/DeclaracionAnual.pdf",
+        "https://www.gob.mx/sat/acciones-y-programas/personas-fisicas-144637",
+        "https://patrimonio.tehuacan.gob.mx/wp-style/annual-tax-declaration-sat-mexico-guide.html",
+        "https://wwwmat.sat.gob.mx/personas/resultado-busqueda?words=visor+de+nomina&locale=1462228413195&tipobusqueda=predictiva"
+      ]
+    },
+    {
+      "id": "q-014",
+      "consulta": "fraudes financieros cómo evitar phishing vishing Condusef educación financiera",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.condusef.gob.mx/?p=tipos-de-fraude",
+        "https://www.condusef.gob.mx/?p=contenido&idc=481&idcat=1",
+        "https://www.condusef.gob.mx/?p=contenido&idc=431&idcat=1",
+        "https://www.condusef.gob.mx/?p=contenido&idc=374&idcat=1",
+        "https://www.condusef.gob.mx/?p=contenido&idc=401&idcat=1",
+        "https://www.condusef.gob.mx/documentos/240481_FRAUDES_FINANCIEROS_web.pdf",
+        "https://www.gob.mx/condusef/prensa/alerta-condusef-por-caso-de-vishing-117925",
+        "https://condusef.gob.mx/?idc=466&idcat=1&p=contenido",
+        "https://condusef.gob.mx/?idc=406&idcat=1&p=contenido",
+        "https://www.condusef.gob.mx/?p=contenido&idc=471&idcat=1"
+      ]
+    },
+    {
+      "id": "q-015",
+      "consulta": "libro educación financiera básica gratuito PDF Condusef Banxico Consar \"finanzas personales\"",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.condusef.gob.mx/documentos/302248_Guia_3_.pdf",
+        "https://revista.condusef.gob.mx/wp-content/uploads/2022/08/psd_269.pdf",
+        "https://revista.condusef.gob.mx/PDF-s/2020/238/psd_238.pdf",
+        "https://educacionfinanciera.condusef.gob.mx/CursoDDEB/login/contenido/pdf/T1_conceptos.pdf",
+        "https://www.gob.mx/cms/uploads/attachment/file/290757/finanzas_para_ni_os.pdf",
+        "https://webappsos.condusef.gob.mx/EducaTuCartera/archivos/INFORMACIONGENERALDIPLOMADODOCENTES.pdf",
+        "https://www.gob.mx/cms/uploads/attachment/file/838510/CONDUQUE2023.pdf",
+        "https://revista.condusef.gob.mx/wp-content/uploads/2023/01/psd_274.pdf",
+        "https://condusef.gob.mx/?idc=1030&idcat=1&p=contenido",
+        "https://www.condusef.gob.mx/documentos/258743_condu_que.pdf"
+      ]
+    },
+    {
+      "id": "q-016",
+      "consulta": "libro \"Padre Rico Padre Pobre\" Kiyosaki precio pesos Gandhi",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.gandhi.com.mx/padre-rico-padre-pobre-ed-25-aniv/p",
+        "https://www.gandhi.com.mx/padre-rico-padre-pobre-que-le-ensenan-los-ricos-a-sus-hijos-acerca-del-dinero-%C2%A1que-las-clases-media-y-pobre-no--de-robert-t--kiyosaki-conversacion-9791220841016/p",
+        "https://www.gandhi.com.mx/resumen-y-analisis-de-padre-rico--padre-pobre-de-robert-kiyosaki-9798318236587/p",
+        "https://www.gandhi.com.mx/resumen---rich-dad-poor-dad---padre-rico--padre-pobre---que-les-ense%C3%B1an-los-ricos-a-sus-hijos-acerca-del-dinero-por-robert-t--kiyosaki-9798882276354/p?jml_model=B_prod",
+        "https://www.gandhi.com.mx/despierta-el-genio-financiero-de-tus-hijos-9786073185783/Robert%20T.%20Kiyosaki?map=ft",
+        "https://www.gandhi.com.mx/padre-rico--padre-pobre-para-jovenes-9786073825542/p",
+        "https://www.gandhi.com.mx/padre-rico-padre-pobre-para-jovenes-padre-rico/p",
+        "https://www.gandhi.com.mx/padre-rico-padre-pobre-ed-25-aniv/Robert%20T.%20Kiyosaki?map=ft",
+        "https://www.gandhi.com.mx/la-ventaja-del-ganador-padre-rico",
+        "https://www.penguinlibros.com/pe/business/327983-libro-padre-rico-padre-pobre-9789585433595"
+      ]
+    },
+    {
+      "id": "q-017",
+      "consulta": "Pequeño cerdo capitalista Sofía Macías libro precio",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.liverpool.com.mx/tienda/pdp/libro-peque%C3%B1o-cerdo-capitalista-de-sofia-macias/1107417369",
+        "https://www.elpalaciodehierro.com/gandhi-pequeno-cerdo-capitalista-40411972.html",
+        "https://www.goodreads.com/author/show/5782226.Sof_a_Mac_as/blog?page=58",
+        "https://www.goodreads.com/author/show/5782226.Sof_a_Mac_as/blog?page=25",
+        "https://www.elpalaciodehierro.com/gandhi-pequeno-cerdo-capitalista-10-aniversario-41841759.html",
+        "https://www.goodreads.com/author/show/5782226.Sof_a_Mac_as/blog?page=114",
+        "https://www.target.com/p/-/A-94397024",
+        "https://www.buscalibre.com.mx/libro-pequeno-cerdo-capitalista/9786071107848/p/4241507",
+        "https://www.penguinrandomhouse.com/books/828657/pequeno-cerdo-capitalista-edicion-actualizada-2025--the-little-capitalist-pig-update-2025-edition-by-sofia-macias/",
+        "https://www.barnesandnoble.com/w/peque-o-cerdo-capitalista-inversiones-sof-a-mac-as/1146895510",
+        "https://www.goodreads.com/author/show/5782226.Sof_a_Mac_as/blog?page=5",
+        "https://lovereading.co.uk/audiobooks/narrator/yeri-inzunza",
+        "https://www.casadellibro.com.co/libro-pequeno-cerdo-capitalista/9788413141893/11401817",
+        "https://www.farmatodo.com.co/producto/500019202-pequeno-cerdo-capitalista--sofia-macias-aguilar-libro-x-1-0",
+        "https://www.penguinrandomhouse.com/books/688363/pequeno-cerdo-capitalista-10-aniv--little-capitalist-pig-10th-anniversary-by-sofia-macias",
+        "https://www.elpalaciodehierro.com/gandhi-pequeno-cerdo-capitalista-inversiones-para-hippies-yuppies-y-bohemios-30556790.html",
+        "https://forbes.com.mx/?p=48363"
+      ]
+    },
+    {
+      "id": "q-018",
+      "consulta": "Pequeño cerdo capitalista Sofía Macías ebook Google Books",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://play.google.com/store/books/details/Peque%C3%B1o_cerdo_capitalista_Finanzas_personales_para?id=FWLUKlba55cC&hl=en_US",
+        "https://books.google.com/books/about/Peque%C3%B1o_cerdo_capitalista_Inversiones.html?id=dxj1zwEACAAJ",
+        "https://play.google.com/store/books/details/Peque%C3%B1o_cerdo_capitalista_Inversiones_Para_hippies?id=4coSAQAAQBAJ&hl=en_US",
+        "https://books.google.com/books/about/Libro_Agenda_Peque%C3%B1o_Cerdo_Capitalista.html?id=Zbm50AEACAAJ",
+        "https://books.google.com/books/about/Peque%C3%B1o_Cerdo_Capitalista_10_aniversari.html?id=flgzEAAAQBAJ",
+        "https://books.google.com/books/about/Libro_Agenda_Peque%C3%B1o_Cerdo_Capitalista.html?id=ZhRzzgEACAAJ",
+        "https://www.penguinlibros.com/ar/tematicas/39476-ebook-pequeno-cerdo-capitalista-9786071115331",
+        "https://www.penguinlibros.com/us/business/39476-ebook-pequeno-cerdo-capitalista-9786071115331/fragmento",
+        "https://penguinlibros.com/us/business/39476-ebook-pequeno-cerdo-capitalista-9786071115331",
+        "https://www.penguinlibros.com/us/tematicas/255046-ebook-pequeno-cerdo-capitalista-10-aniversario-9786073197977"
+      ]
+    },
+    {
+      "id": "q-019",
+      "consulta": "https://penguinlibros.com/us/business/39476-ebook-pequeno-cerdo-capitalista-9786071115331",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://penguinlibros.com/us/business/39476-ebook-pequeno-cerdo-capitalista-9786071115331"
+      ]
+    },
+    {
+      "id": "q-020",
+      "consulta": "https://www.penguinrandomhouse.com/books/828657/pequeno-cerdo-capitalista-edicion-actualizada-2025--the-little-capitalist-pig-update-2025-edition-by-sofia-macias/",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://www.penguinrandomhouse.com/books/828657/pequeno-cerdo-capitalista-edicion-actualizada-2025--the-little-capitalist-pig-update-2025-edition-by-sofia-macias/"
+      ]
+    },
+    {
+      "id": "q-021",
+      "consulta": "interés compuesto Khan Academy en español introducción interés simple y compuesto",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://es.khanacademy.org/v/introduction-to-compound-interest",
+        "https://es.khanacademy.org/math/5-secundaria-lima/xf5ff97e05feb47ab:resuelve-problemas-de-cantidad/xf5ff97e05feb47ab:interes-simples-y-compuesto/v/interest-part-2",
+        "https://es.khanacademy.org/economics-finance-domain/core-finance/interest-tutorial",
+        "https://es.khanacademy.org/districts-courses/algebra-1-fl-best/x91c6a5a4a9698230:exponential-functions/x91c6a5a4a9698230:compound-interest/e/compound-interest",
+        "https://es.khanacademy.org/districts-courses/algebra-1-fl-best/x91c6a5a4a9698230:exponential-functions/x91c6a5a4a9698230:simple-interest/v/finding-simple-interest-for-many-years-comparing-quantities-class-7-india-khan-academy",
+        "https://www.youtube.com/watch?v=TP7Tmgta1ys",
+        "https://es.khanacademy.org/math/aritmetica-pe-pre-u/xce51e392da300f11:porcentajes/xce51e392da300f11:resolucion-de-situaciones-con-porcentajes/a/7319-resolucin-de-problemas-con-porcentajes-inters-simple",
+        "https://www.youtube.com/watch?v=SaEN65XaT84",
+        "https://es.khanacademy.org/districts-courses/algebra-1-fl-best/x91c6a5a4a9698230:exponential-functions/x91c6a5a4a9698230:simple-interest/v/intro-to-simple-interest-comparing-quantities-class-7-india-math-khan-academy",
+        "https://www.youtube.com/watch?v=aOo_c96LwwY"
+      ]
+    },
+    {
+      "id": "q-022",
+      "consulta": "Banxico educación financiera inflación qué es el Banco de México explica",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://educa.banxico.org.mx/yo-y-la-economia/oferta-y-demanda/3/inflacion.html",
+        "https://educa.banxico.org.mx/recursos/pdf/%7B83CCB953-617A-0AEF-C9B0-E06FA2CA02BD%7D.pdf",
+        "https://educa.banxico.org.mx/recursos/pdf/%7B2B396493-8DF9-AD6F-5AEA-984448358B9B%7D.pdf",
+        "https://educa.banxico.org.mx/recursos/infografias-y-fichas/-que-es-inflacion-como-se-m.html",
+        "https://educa.banxico.org.mx/recursos/videos/video--cuidando-valor-del-d.html",
+        "https://educa.banxico.org.mx/recursos/pdf/%7B4CC2066A-D9B2-4568-869E-2320549ED7B3%7D.pdf",
+        "https://www.banxico.org.mx/publicaciones-y-prensa/programas-de-politica-monetaria/%7BD9BD5C0A-5472-EDCB-04BD-BAF7F1357CA9%7D.pdf",
+        "https://educa.banxico.org.mx/recursos/pdf/%7B444C789D-42FD-F521-24C3-5C1B56C6D569%7D.pdf",
+        "https://educa.banxico.org.mx/yo-y-el-banco-de-mexico/politica-monetaria/1/-que-es-politica-monetaria-.html",
+        "https://educa.banxico.org.mx/yo-y-el-banco-de-mexico/banco-de-mexico/banco-mexico.html"
+      ]
+    },
+    {
+      "id": "q-023",
+      "consulta": "cómo salir de deudas método avalancha bola de nieve Condusef deudas tarjeta consejos",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=xo4v-oa7m6s",
+        "https://www.youtube.com/watch?v=DpKPl_MMQwI",
+        "https://www.youtube.com/watch?v=Q_brGya-cO4",
+        "https://www.youtube.com/watch?v=pkMYL1fiMas",
+        "https://www.youtube.com/watch?v=o2Y57-pVVZo",
+        "https://www.youtube.com/watch?v=7WC7yUP78Z4",
+        "https://www.youtube.com/watch?v=6WelJf1y6Ls",
+        "https://www.youtube.com/watch?v=PJx-Nx6ctEI",
+        "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=2NKENU1SeeY",
+        "https://www.youtube.com/shorts/9FgGB15A6Yg"
+      ]
+    },
+    {
+      "id": "q-024",
+      "consulta": "Consar Afore video cómo funciona tu Afore ahorro para el retiro canal oficial",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=DUoCnedFq4A",
+        "https://www.youtube.com/watch?v=2PK9TWLe320",
+        "https://www.youtube.com/watch?v=5G2USzg9QI0",
+        "https://www.youtube.com/watch?v=qBvvqQvYDWA",
+        "https://www.youtube.com/watch?v=rLjJPAVCCGM",
+        "https://www.youtube.com/watch?v=qCAcB0KS_Ho",
+        "https://www.youtube.com/watch?v=nAuXZEurJ7I",
+        "https://www.youtube.com/shorts/1W9a1WQj9V0",
+        "https://www.youtube.com/watch?v=jl_-8C0aKqU",
+        "https://www.youtube.com/watch?v=2EmjGqBdkS0"
+      ]
+    },
+    {
+      "id": "q-025",
+      "consulta": "Consar comisiones rendimientos Afore comparativo ahorro voluntario guía consar",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.gob.mx/cms/uploads/attachment/file/657401/guia_indepen_vf.pdf",
+        "https://www.gob.mx/consar/articulos/rendimientos-siefore-basica-y-adicional",
+        "https://laaventurademivida.gob.mx/adultos/afore",
+        "https://www.condusef.gob.mx/documentos/95688_DINEROYEVENTOS-RETIRO-TENDRASSUFICIENTE.pdf",
+        "https://www.gob.mx/consar/es/articulos/que-competencia-existe-entre-todas-y-cada-una-de-las-administradoras-de-fondos",
+        "https://www.gob.mx/consar/articulos/junta-de-gobierno-de-la-consar-autoriza-comisiones-de-las-afore-para-2026-413436",
+        "https://www.gob.mx/consar/es/articulos/elige-la-afore-que-mas-te-conviene?idiom=es",
+        "https://www.gob.mx/profeco/documentos/lo-que-debes-saber-de-las-afores?state=published",
+        "https://www.gob.mx/consar/articulos/13598",
+        "https://revista.condusef.gob.mx/ahorro-general/retiro/2012/03/alcanza-tu-objetivo/"
+      ]
+    },
+    {
+      "id": "q-026",
+      "consulta": "riesgo y diversificación inversión no pongas todos los huevos en la misma canasta educación financiera",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=nrAVpgS3MQ4",
+        "https://www.youtube.com/watch?v=Jt5i3Rqznhw",
+        "https://www.youtube.com/watch?v=afla4KKMJL4",
+        "https://www.youtube.com/channel/UCOBUepmwbTX-0dv90FkPC_A",
+        "https://www.youtube.com/watch?v=EheqEhGFyTw",
+        "https://www.youtube.com/watch?v=9GkabLYPRNM",
+        "https://arxiv.org/pdf/1912.04492",
+        "https://www.youtube.com/watch?v=eO9vKqnTbjg&pp=ygUbI2RpdmVyc2lmaWNhY2nDs25kZWNhcnRlcmFz",
+        "https://arxiv.org/pdf/1609.02774"
+      ]
+    },
+    {
+      "id": "q-027",
+      "consulta": "Cetesdirecto cómo abrir cuenta y comprar Cetes tutorial paso a paso Nafin",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.cetesdirecto.com/sites/portal/invertir-en-cetes",
+        "https://www.cetesdirecto.com/sites/portal/preguntasfrecuentes.cetesdirecto",
+        "https://www.cetesdirecto.com/sites/portal/cetesdirectoninos",
+        "https://www.youtube.com/watch?v=F3OZaUwsZM8",
+        "https://www.youtube.com/watch?v=CPBLWEceYso",
+        "https://www.cetesdirecto.com/RegistroWeb_wls/",
+        "https://www.cetesdirecto.com/SSOSVD_wls/",
+        "https://www.youtube.com/watch?v=OCcycWOAOs8",
+        "https://www.youtube.com/watch?v=M2fctLnv3fk",
+        "https://www.cetesdirecto.com/sites/portal/invertir-en-cetes.moviles"
+      ]
+    },
+    {
+      "id": "q-028",
+      "consulta": "riesgo y rendimiento inversión perfil de inversionista tolerancia al riesgo educación financiera BMV Condusef",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.condusef.gob.mx/documentos/95743_CONDUGUIAS-APRENDEAINVERTIR.pdf",
+        "https://www.condusef.gob.mx/documentos/288953_inversi_n.pdf",
+        "https://www.gob.mx/cms/uploads/attachment/file/838147/INVERSI_N2023.pdf",
+        "https://www.gob.mx/cms/uploads/attachment/file/448995/Inversion.pdf",
+        "https://blog.bmv.com.mx/descubriendo-tu-perfil-de-inversionista-una-guia-por-la-bolsa-mexicana-de-valores/",
+        "https://revista.condusef.gob.mx/wp-content/uploads/2012/12/PDF-s_2012_154_salto.pdf",
+        "https://revista.condusef.gob.mx/wp-content/uploads/2022/01/262_glosario.pdf",
+        "https://revista.condusef.gob.mx/inversion/otros/2012/07/pierde-el-miedo/",
+        "https://blog.bmv.com.mx/construye-tu-estrategia-de-inversion-en-tres-pasos/",
+        "https://revista.condusef.gob.mx/inversion/2022/01/glosario-de-inversion-para-principiantes/"
+      ]
+    },
+    {
+      "id": "q-029",
+      "consulta": "fraudes financieros tipos y cómo prevenirlos video Condusef robo de identidad SPEI fraude",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=Sdy12ydfbIg",
+        "https://www.youtube.com/watch?v=0HyKNRExXnY",
+        "https://www.youtube.com/watch?v=3kLMwKfE94M",
+        "https://www.youtube.com/watch?v=_LiLO9Ldgiw",
+        "https://www.youtube.com/watch?v=l0_9jWfw_Ok&pp=0gcJCdgAo7VqN5tD",
+        "https://www.youtube.com/watch?v=pmFlOPAKv9g",
+        "https://www.youtube.com/watch?v=-KP1uqvn_qs",
+        "https://www.youtube.com/watch?v=D5rAXthTmi0",
+        "https://www.youtube.com/watch?v=5ErSgkUBu8E",
+        "https://www.youtube.com/watch?v=Wrhd4tbdCUw"
+      ]
+    },
+    {
+      "id": "q-030",
+      "consulta": "qué es un ETF y un fondo indexado explicado para principiantes México Bolsa Mexicana de Valores",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=g3rZjKaTacE",
+        "https://www.youtube.com/watch?v=SR-kn6eZQ2c",
+        "https://www.youtube.com/watch?v=1Rx2bqawczU",
+        "https://www.youtube.com/watch?v=4X24ytsQUKw",
+        "https://www.youtube.com/channel/UC_Idrs2KJbAxC1JVxpi05xg",
+        "https://www.sec.gov/Archives/edgar/data/0001503123/000119312517247379/d248619dncsr.htm",
+        "https://www.sec.gov/Archives/edgar/data/927971/000121465925014710/i103250424b2.htm",
+        "https://www.sec.gov/Archives/edgar/data/863900/000089853121000472/tmeaif-ncsra.htm",
+        "https://www.sec.gov/Archives/edgar/data/0000930667/000119312509245083/d497.htm"
+      ]
+    },
+    {
+      "id": "q-031",
+      "consulta": "inflación qué es y cómo afecta tus ahorros explicación sencilla Banco de México video",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=Y9IHogF4P3I",
+        "https://www.youtube.com/watch?v=1Z1v-bjnJns",
+        "https://www.youtube.com/watch?v=Jvf8eUxPylw",
+        "https://www.youtube.com/watch?v=slW7nQGN_ao",
+        "https://www.youtube.com/watch?v=Twjgo8v08Co",
+        "https://www.youtube.com/watch?v=a-sKhyaLRjY",
+        "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=7c0DHqaV6Js",
+        "https://www.youtube.com/watch?v=sDsMabNLjq4",
+        "https://www.youtube.com/watch?v=HWVzLYK5atE",
+        "https://www.youtube.com/watch?v=Icf7r5LA7og"
+      ]
+    },
+    {
+      "id": "q-032",
+      "consulta": "Buró de Crédito reporte de crédito especial gratis cómo consultarlo guía oficial",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.burodecredito.com.mx/personas-f%C3%ADsicas/productos/reporte-de-cr%C3%A9dito-especial/",
+        "https://www.burodecredito.com.mx/generales/centro-de-ayuda/reporte-de-cr%C3%A9dito-especial.html",
+        "https://www.burodecredito.com.mx/",
+        "https://tum.burodecredito.com.mx/personas-f%C3%ADsicas/productos/reporte-de-cr%C3%A9dito-especial/",
+        "https://burodecredito.com.mx/reporte-info.html?amp=&amp=&amp=&amp=",
+        "https://www.burodecredito.com.mx/generales/blog/todo-sobre-bur%C3%B3/como-le-hago-para-entender-mi-reporte-de-credito.html",
+        "https://www.burodecredito.com.mx/personas-f%C3%ADsicas/productos/reporte-de-cr%C3%A9dito-especial/gu%C3%ADa-de-interpretaci%C3%B3n.html",
+        "https://www.burodecredito.com.mx/personas-f%C3%ADsicas/productos/reporte-de-cr%C3%A9dito-especial/tu-asesor.html",
+        "https://www.burodecredito.com.mx/generales/centro-de-ayuda/app.html",
+        "https://www.burodecredito.com.mx/generales/blog/todo-sobre-bur%C3%B3/inicia-bien-el-a%C3%B1o-revisando-tu-historial-crediticio.html"
+      ]
+    },
+    {
+      "id": "q-033",
+      "consulta": "fondo de emergencia ahorro Condusef cuaderno guía \"Ahorra\" metas de ahorro cuánto meses de gastos",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.condusef.gob.mx/?p=contenido&idc=2345&idcat=3",
+        "https://www.condusef.gob.mx/index.php/conoces-la-condusef?p=contenido&idc=2596&idcat=3",
+        "https://revista.condusef.gob.mx/ahorro-general/2024/09/fondo-de-emergencia/",
+        "https://revista.condusef.gob.mx/usuario-inteligente/que-hay-de-nuevo/2025/05/test-3/",
+        "https://revista.condusef.gob.mx/wp-content/uploads/2023/05/consejos_278.pdf",
+        "https://condusef.gob.mx/?idc=2562&idcat=3&p=contenido",
+        "https://www.condusef.gob.mx/documentos/275536_AHORRO.PDF",
+        "https://revista.condusef.gob.mx/ahorro-general/ahorro-formal/2012/06/preparado-para-todo/",
+        "https://revista.condusef.gob.mx/wp-content/uploads/2025/03/tiempo_300.pdf",
+        "https://condusef.gob.mx/?idc=2578&idcat=3&p=contenido"
+      ]
+    },
+    {
+      "id": "q-034",
+      "consulta": "Buró de Crédito qué es y cómo mejorar historial crediticio Condusef Proteja su Dinero",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.condusef.gob.mx/documentos/95746_CONDUGUIAS-BURODECREDITO.pdf",
+        "https://www.condusef.gob.mx/?p=contenido&idc=267&idcat=3",
+        "https://www.condusef.gob.mx/index.php?idc=2614&idcat=3&p=contenido",
+        "https://www.condusef.gob.mx/?p=contenido&idc=477&idcat=1",
+        "https://www.condusef.gob.mx/?p=contenido&idc=695&id-=",
+        "https://www.condusef.gob.mx/comparativos/historico.php?idc=4&im=hist_buros.png",
+        "https://www.condusef.gob.mx/?p=contenido&idc=552&idcat=1",
+        "https://www.condusef.gob.mx/?p=contenido&idc=1034&idcat=1",
+        "https://www.condusef.gob.mx/?p=contenido&idc=940&idcat=1",
+        "https://revista.condusef.gob.mx/credito/personal/2013/04/yo-en-el-buro/"
+      ]
+    },
+    {
+      "id": "q-035",
+      "consulta": "impuestos sobre intereses de inversiones ISR retención rendimientos Cetes personas físicas SAT",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.sat.gob.mx/articulo/89366/articulo-135",
+        "https://soporte.tehuacan.gob.mx/wp-style/cetes-rendimiento-guia-completa-inversion.html",
+        "https://wwwmat.sat.gob.mx/articulo/94186/criterio-7/isr/n",
+        "https://www.cefp.gob.mx/publicaciones/nota/2025/notacefp1472025.pdf",
+        "https://wwwmatnp.sat.gob.mx/articulo/89366/articulo-135",
+        "https://www.gob.mx/prodecon/articulos/prodecon-te-informa-la-razon-expuesta-por-el-sat-al-respecto?idiom=es",
+        "https://wwwmat.sat.gob.mx/declaracion/69868/presenta-tu-declaracion-de-entero-de-retenciones",
+        "https://www.sat.gob.mx/consulta/16175/conoce-el-regimen-de-ingresos-por-intereses",
+        "https://explora.tehuacan.gob.mx/app/cetes-yield-mexico-returns-guide.html",
+        "http://m.sat.gob.mx/fichas_tematicas/reforma_fiscal/Paginas/ley_impuesto_renta.aspx"
+      ]
+    },
+    {
+      "id": "q-036",
+      "consulta": "https://www.gob.mx/cms/uploads/attachment/file/475636/como_hacer_un_presupuesto.pdf",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://www.gob.mx/cms/uploads/attachment/file/475636/como_hacer_un_presupuesto.pdf"
+      ]
+    },
+    {
+      "id": "q-037",
+      "consulta": "https://www.gob.mx/cms/uploads/attachment/file/838797/CR_DITO2023.pdf",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://www.gob.mx/cms/uploads/attachment/file/838797/CR_DITO2023.pdf"
+      ]
+    },
+    {
+      "id": "q-038",
+      "consulta": "https://www.gob.mx/cms/uploads/attachment/file/838147/INVERSI_N2023.pdf",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://www.gob.mx/cms/uploads/attachment/file/838147/INVERSI_N2023.pdf"
+      ]
+    },
+    {
+      "id": "q-039",
+      "consulta": "https://www.gob.mx/cms/uploads/attachment/file/755268/Aprende_a_Invertir_cetesdirecto.pdf",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://www.gob.mx/cms/uploads/attachment/file/755268/Aprende_a_Invertir_cetesdirecto.pdf"
+      ]
+    },
+    {
+      "id": "q-040",
+      "consulta": "https://educa.banxico.org.mx/yo-y-la-economia/oferta-y-demanda/3/inflacion.html",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://educa.banxico.org.mx/yo-y-la-economia/oferta-y-demanda/3/inflacion.html"
+      ]
+    },
+    {
+      "id": "q-041",
+      "consulta": "https://www.banxico.org.mx/CATWebTarjetas/",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://www.banxico.org.mx/CATWebTarjetas/"
+      ]
+    },
+    {
+      "id": "q-042",
+      "consulta": "https://www.gob.mx/consar/es/articulos/elige-la-afore-que-mas-te-conviene?idiom=es",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://www.gob.mx/consar/es/articulos/elige-la-afore-que-mas-te-conviene?idiom=es"
+      ]
+    },
+    {
+      "id": "q-043",
+      "consulta": "https://blog.bmv.com.mx/por-que-invertir-en-etfs-claves-para-diversificar/",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://blog.bmv.com.mx/por-que-invertir-en-etfs-claves-para-diversificar/"
+      ]
+    },
+    {
+      "id": "q-044",
+      "consulta": "fondos de inversión qué son y cómo funcionan ETF Condusef revista Proteja su Dinero",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://revista.condusef.gob.mx/usuario-inteligente/tu-bolsillo/2025/12/etfs/",
+        "https://revista.condusef.gob.mx/inversion/pymes/2015/04/tu-abc-de-inversion/",
+        "https://revista.condusef.gob.mx/wp-content/uploads/2025/09/voz_306.pdf",
+        "https://revista.condusef.gob.mx/seguros/2025/12/seguros-con-ahorro/",
+        "https://www.condusef.gob.mx/",
+        "https://revista.condusef.gob.mx/destacados/2025/09/ya-domaste-tus-finanzas-o-al-menos-sobreviste",
+        "https://revista.condusef.gob.mx/inversion/pymes/2020/03/no-sabes-como-invertir-tu-dinero/",
+        "https://revista.condusef.gob.mx/inversion/otros/2021/04/abrele-espacio-a-la-inversion/",
+        "https://www.sec.gov/Archives/edgar/data/0000714499/000091205797023512/0000912057-97-023512.txt"
+      ]
+    },
+    {
+      "id": "q-045",
+      "consulta": "Buró de Crédito historial crediticio cómo funciona consulta gratuita revista Condusef 2024 2025",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.condusef.gob.mx/?p=contenido&idc=267&idcat=3",
+        "https://www.condusef.gob.mx/documentos/95746_CONDUGUIAS-BURODECREDITO.pdf",
+        "https://www.condusef.gob.mx/?p=contenido&idc=552&idcat=1",
+        "https://www.condusef.gob.mx/?p=contenido&idc=940&idcat=1",
+        "https://revista.condusef.gob.mx/wp-content/uploads/2017/05/PDF-s_2017_206_lista.pdf",
+        "https://www.condusef.gob.mx/?p=contenido&idc=623&idcat=1",
+        "https://revista.condusef.gob.mx/usuario-inteligente/ponlo-en-la-balanza/2017/05/buro-de-credito-mas-que-una-lista/",
+        "https://www.condusef.gob.mx/?idc=2614&p=contenido",
+        "https://www.gob.mx/condusef/prensa/alerta-nuevamente-condusef-por-pagina-web-que-ofrece-consultar-el-historial-del-buro-de-credito",
+        "https://revista.condusef.gob.mx/usuario-inteligente/a-tu-favor/2026/01/revisa-tu-reporte/"
+      ]
+    },
+    {
+      "id": "q-046",
+      "consulta": "fraudes financieros cómo identificarlos y prevenirlos suplantación de identidad apps falsas revista Condusef 2025",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.gob.mx/condusef/prensa/alerta-condusef-advierte-sobre-fraude-de-suplantacion-de-identidad-de-tala-mobile-s-a-p-i-de-c-v-sofom-e-n-r",
+        "https://www.gob.mx/condusef/articulos/condusef-informa-actualizacion-sobre-el-modus-operandi-de-los-suplantadores-de-instituciones-financieras",
+        "https://www.condusef.gob.mx/?p=contenido&idc=1558&idcat=1",
+        "https://www.gob.mx/condusef/prensa/condusef-alerta-sobre-la-posible-suplantacion-de-identidad-de-la-baubap-s-a-p-i-de-c-v-sofom-e-n-r",
+        "https://condusef.gob.mx/?amp=&amp=&idc=2534&idcat=1&p=contenido",
+        "https://www.condusef.gob.mx/?p=contenido&idc=1191&idcat=1",
+        "https://www.condusef.gob.mx/?p=contenido&idc=1090&idcat=1",
+        "https://www.gob.mx/condusef/prensa/condusef-informa-que-durante-noviembre-de-2025-18-instituciones-financieras-han-informado-notificado-suplantacion-de-identidad",
+        "https://www.condusef.gob.mx/?p=contenido&idc=361&idcat=1",
+        "https://www.condusef.gob.mx/?p=contenido&idc=1301&idcat=1"
+      ]
+    },
+    {
+      "id": "q-047",
+      "consulta": "plan financiero personal metas corto mediano largo plazo cómo armar tu plan Condusef",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://condusef.gob.mx/?idc=1328&idcat=3&p=contenido",
+        "https://www.gob.mx/condusef/articulos/planificador-de-presupuesto-personal-y-familiar",
+        "https://revista.condusef.gob.mx/usuario-inteligente/a-tu-favor/2025/08/estas-gastando-como-si-no-hubiera-un-manana/",
+        "https://revista.condusef.gob.mx/presupuesto/2026/08/de-la-idea-al-bolsillo/",
+        "https://revista.condusef.gob.mx/wp-content/uploads/2024/12/felicidad_297-1.pdf",
+        "https://www.gob.mx/condusef/articulos/toma-las-riendas-de-tus-finanzas?idiom=es",
+        "https://revista.condusef.gob.mx/presupuesto/plan-de-vida-financiero/2012/12/traza-la-ruta-no-te-pierdas/",
+        "https://condusef.gob.mx/?idc=737&idcat=1&p=contenido",
+        "https://condusef.gob.mx/?idc=857&idcat=1&p=contenido",
+        "https://www.condusef.gob.mx/documentos/299734_Conduguia_finanzas_personales_y_familiares2018.pdf"
+      ]
+    },
+    {
+      "id": "q-048",
+      "consulta": "https://revista.condusef.gob.mx/usuario-inteligente/tu-bolsillo/2025/12/etfs/",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://revista.condusef.gob.mx/usuario-inteligente/tu-bolsillo/2025/12/etfs/"
+      ]
+    },
+    {
+      "id": "q-049",
+      "consulta": "https://revista.condusef.gob.mx/usuario-inteligente/a-tu-favor/2026/01/revisa-tu-reporte/",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://revista.condusef.gob.mx/usuario-inteligente/a-tu-favor/2026/01/revisa-tu-reporte/"
+      ]
+    },
+    {
+      "id": "q-050",
+      "consulta": "https://revista.condusef.gob.mx/ahorro-general/2024/09/fondo-de-emergencia/",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://revista.condusef.gob.mx/ahorro-general/2024/09/fondo-de-emergencia/"
+      ]
+    },
+    {
+      "id": "q-051",
+      "consulta": "https://www.gob.mx/condusef/prensa/alerta-condusef-por-caso-de-vishing-117925",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://www.gob.mx/condusef/prensa/alerta-condusef-por-caso-de-vishing-117925"
+      ]
+    }
+  ],
+  "costo_generacion": {
+    "tokens": null,
+    "busquedas": 37,
+    "usd": null,
+    "segundos": 65906,
+    "fetches": 50
+  }
+}
