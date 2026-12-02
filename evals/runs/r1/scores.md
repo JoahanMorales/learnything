@@ -6,7 +6,14 @@
 - **Juez:** `evals/judge.md` **v0, sin calibrar** (§5 de la rúbrica pendiente: el humano aún no calificó 5 rutas a mano).
   Cuatro instancias `claude-sonnet-5-5` con contexto limpio, ninguna fue generador: A = T01 T02 T07 T13 ·
   B = T03 T05 T09 T11 · C = T04 T06 T08 T10 T12 · D = T14. Justificaciones por dimensión en `judge/judge-*.md`.
-  No se midió el acuerdo entre jueces: C fue el más indulgente (único con D5 = 4 y D2 = 4 en varias rutas).
+  No se midió el acuerdo entre jueces, y difieren en severidad y en evidencia: media A ≈ 61.9 (abrió temarios y
+  comprobó videos con oEmbed), B ≈ 70.6 (no abrió nada), C ≈ 73.8 (oEmbed en 5 videos por ruta), D 61.2 (oEmbed).
+  **Por eso el orden de los temas está confundido con el juez que tocó**; las dimensiones débiles (D4, D3) salen
+  bajas con todos los jueces y sí son confiables.
+- **Generador y playbook:** el brief exacto está en `generator-brief.md`. Cambió a mitad de la corrida: el consejo de
+  `allowed_domains` y "guarda temprano" llegaron después de que empezaran T01, T02 y T07, así que las otras 11 rutas
+  corrieron con v0 + la regla 1 de v1. Herramientas de esta ronda: `evals/tools/audit_provenance.py` y
+  `evals/tools/gen_stats.py` (leen las transcripciones locales de los subagentes, que no van al repo).
 - **Prueba final (T15–T20):** no se tocó.
 
 ## Resultado
@@ -35,7 +42,8 @@ Puntaje = Σ (Dn / 4 × peso), pesos D1 20 · D2 15 · D3 20 · D4 20 · D5 10 �
 ### Lo más débil
 - **Dimensiones:** D4 calidad de recursos (2.21), D3 no repetición (2.29) y D1 cobertura (2.93). D4 y D3 pesan 20 %
   cada una: juntas explican 17.5 de los 31.4 puntos perdidos en promedio (D4 8.9, D3 8.6, D1 5.4).
-- **Temas:** T07 química orgánica (55.0), T02 bases de datos (61.2) y T14 ciberseguridad (61.2).
+- **Temas:** T07 química orgánica (55.0), T02 bases de datos (61.2) y T14 ciberseguridad (61.2), los tres calificados
+  por los jueces más severos (A y D); con el mismo juez el orden podría cambiar.
 - **Patrones** (detalle y regla correctiva en `PLAYBOOK.md` v1, reglas 8–13):
   - D3: casi cada paso trae un artículo y un video que explican el mismo subtema; cursos largos que se traslapan con
     los pasos siguientes (T03, T09, T10); hasta tres introducciones a lo mismo (T05 STAR, T12 inocuidad, T14 nmap).
