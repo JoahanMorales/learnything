@@ -1,0 +1,1357 @@
+{
+ "tema_id": "T12",
+ "generador": "agente-r1 (claude-sonnet subagente, playbook v0)",
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Inocuidad e higiene en la cocina (cinco claves, contaminación cruzada, temperaturas seguras)",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Aplicar las cinco claves de la OMS en una cocina doméstica",
+    "Separar crudos y cocidos para evitar contaminación cruzada",
+    "Usar las referencias de temperatura: cocción a 70 °C o más, refrigeración por debajo de 5 °C, mantener caliente por encima de 60 °C, no más de 2 h a temperatura ambiente"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Uso del cuchillo y cortes básicos",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Sostener el cuchillo (pinza) y proteger la mano que sujeta (garra)",
+    "Cortar en bastones, juliana, brunoise y dados de tamaño parejo"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Técnicas de cocción: hervir, saltear, asar y hornear",
+   "prerrequisitos": [
+    "c1",
+    "c2"
+   ],
+   "objetivos": [
+    "Distinguir calor húmedo, calor seco y calor con grasa",
+    "Elegir la técnica según el alimento y el resultado buscado"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Cocinar verduras",
+   "prerrequisitos": [
+    "c2",
+    "c3"
+   ],
+   "objetivos": [
+    "Cocer una verdura en vapor, hervida, salteada y al horno",
+    "Juzgar el punto de cocción por color, textura y sabor"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Granos y legumbres (arroz, frijoles, lentejas)",
+   "prerrequisitos": [
+    "c1",
+    "c3"
+   ],
+   "objetivos": [
+    "Remojar y cocer frijoles desde secos",
+    "Cocer arroz suelto con proporción y tiempo correctos",
+    "Enfriar y guardar lo cocinado de forma segura"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Huevos",
+   "prerrequisitos": [
+    "c1",
+    "c3"
+   ],
+   "objetivos": [
+    "Preparar huevo duro, frito, revuelto y pochado con el punto buscado"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Cocinar una proteína con termómetro (pollo)",
+   "prerrequisitos": [
+    "c1",
+    "c3"
+   ],
+   "objetivos": [
+    "Dorar y terminar una pechuga de pollo jugosa",
+    "Verificar la cocción con termómetro en la parte más gruesa"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Nutrición básica: Plato del Bien Comer y macronutrientes",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Nombrar los grupos del Plato del Bien Comer y la Jarra del Buen Beber",
+    "Explicar la función de carbohidratos, proteínas y grasas y sus kcal por gramo (4, 4, 9)"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Etiquetado frontal de advertencia en México",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Identificar los sellos y leyendas de la NOM-051",
+    "Comparar dos productos por número de sellos y elegir mejor"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Planear y preparar las comidas de la semana",
+   "prerrequisitos": [
+    "c1",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9"
+   ],
+   "objetivos": [
+    "Armar un menú semanal equilibrado con lista de compras a partir de la despensa",
+    "Cocinar por tandas y conservar con seguridad"
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Aplicar las cinco claves de inocuidad y las cifras de temperatura antes de tocar un cuchillo o una estufa.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=ULZSfFVpLtQ",
+     "tipo": "video",
+     "titulo": "OMS: Las cinco claves para la inocuidad de los alimentos",
+     "autor": "World Health Organization (WHO)",
+     "idioma": "es",
+     "minutos": 6,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Es la fuente primaria: la OMS explica en pocos minutos las cinco claves que ordenan todo lo demás de la ruta.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-021"
+    },
+    {
+     "url": "https://www.gob.mx/senasica/articulos/como-contribuimos-a-la-inocuidad-desde-casa?idiom=es",
+     "tipo": "articulo",
+     "titulo": "¿Cómo contribuimos a la Inocuidad desde casa?",
+     "autor": "SENASICA (gob.mx)",
+     "idioma": "es",
+     "minutos": 2,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Agrega lo que el video no da: las cifras para usar en casa (70 °C al cocinar, menos de 2 h a temperatura ambiente, refrigerar por debajo de 5 °C, servir por encima de 60 °C), en una hoja que puedes pegar en el refrigerador.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-06-01"
+     },
+     "obtenido_con": "q-013"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=3pQz-Pb0nuo",
+     "tipo": "video",
+     "titulo": "¿Cómo evitar la contaminación cruzada de alimentos?",
+     "autor": "Salud Panamá",
+     "idioma": "es",
+     "minutos": 8,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Por su título, se centra en la contaminación cruzada, una de las cinco claves: pasa de la lista general a cómo evitarla al preparar alimentos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-002"
+    }
+   ],
+   "practica": "Auditoría de tu cocina (45 min). Lava tus manos 20 s con jabón midiendo el tiempo; pon un termómetro en el refrigerador; marca dos tablas, una para crudos y otra para cocidos; escribe en una hoja las cuatro cifras (70, 60, 5 °C y 2 h). Criterio de éxito: el refrigerador marca 5 °C o menos, tienes las dos tablas identificadas y puedes decir de memoria las cinco claves y las cuatro cifras."
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Sostener el cuchillo con seguridad y producir bastones, juliana, brunoise y dados de tamaño parejo.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=eHtHq9FL4Rk",
+     "tipo": "video",
+     "titulo": "Técnicas de corte de Chef: Como usar los cuchillos y cortes de verduras",
+     "autor": "Estudiar para Chef",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Por su título, enseña a usar los cuchillos y los cortes de verduras; va primero para fijar el manejo del cuchillo antes de los cortes con nombre.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=zVZzlsGN0Z8",
+     "tipo": "video",
+     "titulo": "8 técnicas de corte que debes dominar en la cocina | UMAMI",
+     "autor": "Umami",
+     "idioma": "es",
+     "minutos": 10,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Por su título, repasa ocho técnicas de corte; agrega variedad de cortes sobre lo ya visto, y los repetirás al cocinar en los pasos siguientes.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-030"
+    }
+   ],
+   "practica": "Taller de cortes (50 min) con 2 zanahorias, 1 cebolla y 1 pepino, que son baratos. Haz bastones, juliana, brunoise y dados, y guarda lo cortado para el paso 3. Criterio de éxito: las piezas de cada corte se ven del mismo tamaño (dentro de 1 mm, comparadas con una regla) y no tienes un solo corte en los dedos."
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3",
+    "c4"
+   ],
+   "objetivo": "Distinguir hervir, saltear, asar y hornear, y cocer una misma verdura de cuatro maneras con el punto correcto.",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/issste/articulos/tecnicas-culinarias-saludables",
+     "tipo": "articulo",
+     "titulo": "Técnicas culinarias saludables",
+     "autor": "ISSSTE (gob.mx)",
+     "idioma": "es",
+     "minutos": 3,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Da el mapa de calor seco y calor húmedo (asado, escalfado, horneado, estofado) con vocabulario mexicano; no describe hervir ni saltear, que se completan con el video siguiente.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-08-19"
+     },
+     "obtenido_con": "q-026"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BFCXpkCbfJI",
+     "tipo": "video",
+     "titulo": "Diferencias entre SALTEAR, SOFREÍR y REHOGAR",
+     "autor": "Evacuinera - canal oficial",
+     "idioma": "es",
+     "minutos": 8,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Por su título, distingue saltear, sofreír y rehogar: cubre lo que falta en el artículo y evita confundir los términos al leer recetas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-006"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=DMpiEgrjISs",
+     "tipo": "video",
+     "titulo": "Cocción Perfecta de Vegetales, aprende las diferencias entre ellos y lo óptimo para su cocción",
+     "autor": "Chef Emma Pinto",
+     "idioma": "es",
+     "minutos": 10,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Por su título, trata la cocción óptima de distintas verduras; aplica las técnicas a verduras concretas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-006"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=uB9d3R6DWck",
+     "tipo": "video",
+     "titulo": "Verduras al vapor perfectas y tres aliños",
+     "autor": "El Comidista en EL PAÍS",
+     "idioma": "es",
+     "minutos": 6,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Por su título, agrega la técnica de vapor y tres aliños para dar sabor a la verdura cocida.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-018"
+    }
+   ],
+   "practica": "Una verdura, cuatro técnicas (75 min). Usa los cortes del paso 2 con brócoli o calabacita: hierve una porción, saltea otra en sartén caliente sin amontonar, asa otra en comal o plancha bien caliente y hornea otra a 200 °C; si te sobra tiempo, cuece una más al vapor. Criterio de éxito: en las cuatro técnicas la verdura queda tierna pero firme, con color vivo y sin soltar agua, y anotas el tiempo exacto que necesitó cada técnica."
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Cocer frijoles desde secos, arroz suelto y saber remojar y guardar lo cocinado.",
+   "recursos": [
+    {
+     "url": "https://www.excelsior.com.mx/recetas/cuanto-tiempo-remojar-legumbres-secas-guia-para-cocinar-frijoles-y",
+     "tipo": "articulo",
+     "titulo": "¿Cuánto tiempo remojar las legumbres secas? Guía para cocinar frijoles y otros",
+     "autor": "Excélsior",
+     "idioma": "es",
+     "minutos": 2,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Da los tiempos de remojo por legumbre (frijol, garbanzo, lenteja) antes de mirar la cocción.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-04-20"
+     },
+     "obtenido_con": "q-017"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=lq3Gi5vWm34",
+     "tipo": "video",
+     "titulo": "Como hacer frijoles de la olla con los mejores tips",
+     "autor": "Cocinando con Vilucy",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Por su título, da consejos para los frijoles de la olla; muestra la cocción que el artículo no cubre (solo trata el remojo).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=HbzmitWLXSU",
+     "tipo": "video",
+     "titulo": "¿Cómo preparar arroz blanco?",
+     "autor": "Recepedia México",
+     "idioma": "es",
+     "minutos": 5,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Agrega el otro grano base: cómo preparar arroz blanco.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-027"
+    }
+   ],
+   "practica": "Olla de frijoles y olla de arroz (75 min más el remojo de la noche anterior). Remoja 250 g de frijol, cuécelos y prepara 1 taza de arroz. Criterio de éxito: los frijoles quedan con la piel íntegra y el centro cremoso, el arroz queda con los granos sueltos, y guardas ambos en el refrigerador antes de 2 h de cocinados, en recipientes poco profundos, según la regla del paso 1."
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c6",
+    "c7"
+   ],
+   "objetivo": "Preparar los cuatro huevos básicos y una pechuga de pollo cocida y verificada con termómetro.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=g6dpxo3O6es",
+     "tipo": "video",
+     "titulo": "Cómo cocinar huevo frito, duro, revuelto y poché",
+     "autor": "1, 2, 3... Cocinemos!",
+     "idioma": "es",
+     "minutos": 8,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Por su título cubre los cuatro huevos básicos (frito, duro, revuelto y poché), que son los que se practican en este paso.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=8cW_FPUeuwA",
+     "tipo": "video",
+     "titulo": "¿Cocinas mal los huevos? ¡El secreto de chef para que te queden perfectos!",
+     "autor": "Chef Oropeza",
+     "idioma": "es",
+     "minutos": 10,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Un chef profesional (según el título) da el consejo para dominar el punto del huevo, que complementa el video anterior en lugar de repetirlo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=HHVMdjGq6XY",
+     "tipo": "video",
+     "titulo": "TEMPERATURAS de la CARNE y TERMÓMETRO de COCINA [Puntos de término de las carnes]",
+     "autor": "William Priets",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Por su título, trata las temperaturas de la carne y el termómetro de cocina, que es la forma de aplicar la clave de cocción completa del paso 1.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-005"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=MzaVh362zCA",
+     "tipo": "video",
+     "titulo": "Cómo hacer PECHUGA de POLLO al SARTÉN [Cómo Sellar Pollo, Jugoso y con Costra]",
+     "autor": "William Priets",
+     "idioma": "es",
+     "minutos": 10,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Por su título, enseña a hacer la pechuga de pollo en sartén (sellar, jugosa, con costra), que es la proteína de la ruta.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-019"
+    }
+   ],
+   "practica": "Desayuno y comida (90 min). Prepara un huevo duro, uno frito, uno revuelto y uno pochado, cada uno con la técnica de los videos, y después una pechuga de pollo en sartén. Criterios de éxito: el huevo duro tiene la yema firme y sin anillo verde, el pochado conserva la forma, y el termómetro marca al menos 74 °C en la parte más gruesa de la pechuga (por encima del mínimo de 70 °C del paso 1) antes de cortarla."
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Explicar los grupos del Plato del Bien Comer, la Jarra del Buen Beber y la función de los tres macronutrientes.",
+   "recursos": [
+    {
+     "url": "https://www.imss.gob.mx/salud-en-linea/platobiencomer",
+     "tipo": "articulo",
+     "titulo": "Plato del Bien Comer",
+     "autor": "IMSS",
+     "idioma": "es",
+     "minutos": 2,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Fuente oficial de los cinco grupos vigentes y de las recomendaciones diarias, con ejemplos de alimentos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=bu1SqXr95Yc",
+     "tipo": "video",
+     "titulo": "El Plato del Bien Comer y la Jarra del Buen Beber",
+     "autor": "Gente Univa",
+     "idioma": "es",
+     "minutos": 10,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Por su título, agrega lo que el IMSS no trata: la Jarra del Buen Beber (las bebidas), en un video de un canal universitario.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-032"
+    },
+    {
+     "url": "https://www.msdmanuals.com/es/hogar/trastornos-nutricionales/introducci%C3%B3n-a-la-nutrici%C3%B3n/hidratos-de-carbono,-prote%C3%ADnas-y-grasas",
+     "tipo": "articulo",
+     "titulo": "Hidratos de carbono, proteínas y grasas",
+     "autor": "Manual MSD (versión para el público)",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Pasa de qué comer a qué hace cada macronutriente y cuántas calorías aporta por gramo, con referencia médica revisada en 2025.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-11"
+     },
+     "obtenido_con": "q-020"
+    }
+   ],
+   "practica": "Tu día en el plato (45 min). Anota todo lo que comiste ayer y clasifícalo en los cinco grupos. Después toma un producto empacado con tabla nutrimental y calcula sus kcal con los gramos declarados de carbohidratos, proteínas y grasas (4, 4 y 9 kcal por gramo). Criterio de éxito: cada comida principal de ayer tiene al menos tres grupos, y tu cálculo de kcal del producto coincide con las kcal declaradas en la etiqueta dentro de 10 %."
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Leer los sellos y leyendas del etiquetado frontal y usarlos para elegir entre dos productos.",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/profeco/prensa/orienta-profeco-a-consumidores-sobre-aplicacion-de-nuevo-etiquetado?idiom=es-MX",
+     "tipo": "articulo",
+     "titulo": "Orienta Profeco a consumidores sobre aplicación de nuevo etiquetado",
+     "autor": "Profeco (gob.mx)",
+     "idioma": "es",
+     "minutos": 2,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Explica qué sellos hay (azúcares, calorías, grasas trans, grasas saturadas, sodio) y las leyendas de edulcorantes y cafeína; es un comunicado de 2020 y los llama hexagonales, hoy se ven como octágonos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-10-07"
+     },
+     "obtenido_con": "q-014"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ZO9TeMfhVvE",
+     "tipo": "video",
+     "titulo": "¿Tu producto tiene sellos de advertencia? Conoce quién determina qué lleva sellos y cómo lo hace",
+     "autor": "PoderConsumidor",
+     "idioma": "es",
+     "minutos": 8,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Por su título, explica quién determina qué productos llevan sellos y cómo lo hace, con la mirada de una organización de consumidores.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-033"
+    },
+    {
+     "url": "https://www.gob.mx/profeco/prensa/sopas-instantaneas-practicas-y-accesibles-pero-altas-en-sodio-y-grasas-saturadas?idiom=es",
+     "tipo": "articulo",
+     "titulo": "Sopas instantáneas: prácticas y accesibles pero altas en sodio y grasas saturadas",
+     "autor": "Profeco (gob.mx)",
+     "idioma": "es",
+     "minutos": 3,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Es un caso real reciente (2026) de cómo Profeco usa los sellos para comparar productos, que sirve de modelo para la práctica.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-09-02"
+     },
+     "obtenido_con": "q-014"
+    }
+   ],
+   "practica": "Compara dos productos (45 min) de una misma categoría (por ejemplo, dos cereales o dos sopas instantáneas) de tu despensa o del supermercado. Anota los sellos y leyendas de cada uno, elige uno y justifica. Criterio de éxito: tu tabla muestra los sellos de ambos productos, escoges el que tiene menos sellos y nombras el nutriente crítico que hace la diferencia."
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Armar un menú semanal con lista de compras y preparar por tandas las comidas de la semana.",
+   "recursos": [
+    {
+     "url": "https://saludentuvida.cdmx.gob.mx/recomendaciones/guia-de-compra-saludable-con-saludentuvida/",
+     "tipo": "articulo",
+     "titulo": "Guía de compra saludable con #SaludEnTuVida",
+     "autor": "Secretaría de Salud de la CDMX",
+     "idioma": "es",
+     "minutos": 2,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Da la plantilla de menú semanal basada en el plato y la lista de compras por categorías, y se apoya en lo visto en los pasos 6 y 7.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-024"
+    },
+    {
+     "url": "https://meditic.facmed.unam.mx/index.php/alimentacion/",
+     "tipo": "articulo",
+     "titulo": "Cuidando mi alimentación en tiempos de COVID-19 (sección: planeando tu menú)",
+     "autor": "MediTIC, Facultad de Medicina, UNAM",
+     "idioma": "es",
+     "minutos": 3,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Agrega el método para planear (lluvia de ideas, calendario semanal, revisar la despensa antes de comprar) y cuánto tiempo toma.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-024"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BjL1hWsialo",
+     "tipo": "video",
+     "titulo": "*MEAL PREP FÁCIL* Menú Semanal Paso a Paso *BATCH COOKING*",
+     "autor": "BakeOrDie",
+     "idioma": "es",
+     "minutos": 25,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Por su título, es un meal prep con menú semanal paso a paso y batch cooking: muestra cómo cocinar por tandas lo que se planeó en papel.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-012"
+    }
+   ],
+   "practica": "Proyecto final (100 min de planeación y cocina). Escribe el menú de 7 días de comida y cena con la plantilla, haz la lista de compras revisando antes tu despensa, y cocina por tandas: una olla de frijoles o lentejas, arroz, una proteína y verduras de dos maneras. Criterio de éxito: cada comida del menú incluye al menos tres grupos del plato, tienes al menos 6 porciones guardadas y etiquetadas con fecha, y todo está en el refrigerador a 5 °C o menos antes de 2 h de terminar de cocinar."
+  }
+ ],
+ "horas_totales": 11.9,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "cinco claves para la inocuidad de los alimentos OMS OPS",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.fao.org/3/cc0039es/cc0039es.pdf",
+    "https://www.gub.uy/ministerio-salud-publica/comunicacion/publicaciones/modulo-5-manipulador-alimentos",
+    "https://www.inti.gob.ar/assets/uploads/files/certificaciones/manipuladores-de-alimentos/manual_keys_es.pdf",
+    "https://www.paho.org/es/noticias/27-12-2012-cinco-claves-para-preparar-comidas-fiestas-forma-segura-inocua-saludable",
+    "https://www.gub.uy/msp/comunicacion/publicaciones/modulo-5-manipulador-de-alimentos",
+    "https://www.minsalud.gov.co/salud/Documents/general-temp-jd/COMO GARANTIZAR LA INOCUIDAD DE LOS ALIMENTOS… SIGA ESTOS CONSEJOS.pdf",
+    "https://www.paho.org/es/noticias/6-6-2019-inocuidad-alimentos-es-responsabilidad-todos",
+    "https://www.consumer.es/seguridad-alimentaria/dia-mundial-de-la-salud-2015-cinco-claves-para-la-inocuidad-de-los-alimentos.html",
+    "https://www.consumer.es/?p=88890",
+    "https://openknowledge.fao.org/server/api/core/bitstreams/b6dd44fb-1350-4561-b586-2cc662ae931c/content"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "higiene y manejo de alimentos cocina contaminación cruzada temperaturas peligro",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ZkN-kFTEKSY",
+    "https://www.youtube.com/watch?v=ZGVb1DPEN4E",
+    "https://www.youtube.com/watch?v=mOwTJ0EPwbA",
+    "https://www.youtube.com/watch?v=Ff8sx_4_baE",
+    "https://www.youtube.com/watch?v=CRmVWPiPCH4",
+    "https://www.youtube.com/watch?v=7FC1opS1FSs",
+    "https://www.youtube.com/watch?v=XtusVXWffJ0",
+    "https://www.youtube.com/watch?v=R2i9DzEVoWQ",
+    "https://www.youtube.com/watch?v=3pQz-Pb0nuo",
+    "https://www.youtube.com/watch?v=1XfLVGjYOUg"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "cómo usar el cuchillo cortes básicos cocina principiantes juliana brunoise",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=dART4ZtFTIk",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=g258AYoiTvw",
+    "https://www.youtube.com/watch?v=YXm7X_ajHf4",
+    "https://www.youtube.com/watch?v=eHtHq9FL4Rk",
+    "https://www.youtube.com/watch?v=NgQMzxXc_lQ",
+    "https://www.youtube.com/watch?v=ImEb1ruJF84",
+    "https://www.youtube.com/watch?v=taxldMmX6A4",
+    "https://www.youtube.com/watch?v=CxYgBWUc5uo",
+    "https://www.youtube.com/watch?v=OtDoA-idNPQ",
+    "https://www.youtube.com/playlist?list=PLU74zWBUQ4n1whw5hdW4jjfUPwubN-qkJ"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "Plato del Bien Comer y Jarra del Buen Beber guía de alimentación gob.mx",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/el-plato-del-bien-comer-y/",
+    "https://nuevaescuelamexicana.sep.gob.mx/detalle-ficha/5127/",
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/el-plato-del-bien-comer-y-de-la-jarra-del-bien-beber/",
+    "https://www.lifeder.com/plato-buen-comer-jarra-buen-beber/",
+    "https://es.scribd.com/document/876919569/1",
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/3441/",
+    "https://www.imss.gob.mx/salud-en-linea/platobiencomer",
+    "https://www.imss.gob.mx/node/84301",
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/3429/",
+    "https://www.policiabancaria.cdmx.gob.mx/storage/app/media/DOCS%20PDF%202025/plato%20del%20bien%20comer%20curvas.pdf",
+    "https://www.uaeh.edu.mx/docencia/VI_Lectura/licenciatura/documentos/LECT102.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/863927/Infografi_a_de_Policy_Brief_y_Recomendaciones_generales_16Oct23OK.pdf",
+    "https://conevidencia.cucs.udg.mx/index.php/conevidencia/article/download/238/160/1653",
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/comer-bien-y-beber-agua-te-hacen-mas-saludables/",
+    "https://www.consumer.es/?p=33905",
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/recurso/5787/",
+    "https://plataformaeducativauds.com.mx/assets/trabajos/2020/04/5ea75555f3d3f/tareas/f1ded96181a20b629e65ee2ae34ea9f0.pdf",
+    "https://www.personal.unam.mx/Docs/Cendi/Plato-del-Bien-Comer.pdf",
+    "https://plataformaeducativauds.com.mx/assets/trabajos/2020/04/5ea75555f3d3f/tareas/5aacccada6360b0a8339d1a002197da3.pdf",
+    "https://cms311.cdmx.gob.mx/wp-content/uploads/2024/11/El-plato-del-BUEN-COMER.pdf"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "temperaturas seguras cocción carne pollo huevo guía alimentos ahorro tiempo cocina doméstica",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/shorts/esidt7kKPio",
+    "https://www.youtube.com/watch?v=HHVMdjGq6XY",
+    "https://www.youtube.com/watch?v=9GmW8M1qddk",
+    "https://www.youtube.com/shorts/SI2u395b-bU",
+    "https://www.youtube.com/watch?v=fkYik9U2jYA",
+    "https://www.youtube.com/watch?v=GNUvv_sFOhw",
+    "https://www.youtube.com/watch?v=8r-ZTWB-SGc",
+    "https://www.youtube.com/watch?v=wi3u1mEAYkM",
+    "https://www.youtube.com/watch?v=WX7Q5tVdpnQ",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=HrQMJ-hRjSw"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "técnicas de cocción básicas hervir saltear asar hornear métodos de cocción",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=BFCXpkCbfJI",
+    "https://www.youtube.com/watch?v=CqmMVVsFHzk",
+    "https://www.youtube.com/watch?v=vaLINsA6dRQ",
+    "https://www.youtube.com/watch?v=N8rzjmgFQRo",
+    "https://www.youtube.com/watch?v=OF1RvqVKbm4",
+    "https://www.youtube.com/watch?v=igAfuVuwsLo",
+    "https://m.youtube.com/watch?v=J4VlWNQCmdQ",
+    "https://www.youtube.com/playlist?list=PLtPxoZDfriDhZZHVbDOtwP5PaApRUdz6w",
+    "https://www.youtube.com/watch?v=cx7yDg47T08",
+    "https://www.youtube.com/watch?v=DMpiEgrjISs"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "cómo cocinar arroz frijoles lentejas receta básica desde cero",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=JLq1g2LfE3s&pp=ygUOI2xlbnRlamFzc2FuYXM%3D",
+    "https://m.youtube.com/watch?pp=ygUPI2NvY2luYWxpYmFuZXNh&v=tjPVaO8dTN0",
+    "https://www.youtube.com/watch?v=JLq1g2LfE3s",
+    "https://www.youtube.com/watch?v=zHfV9otsseM",
+    "https://www.youtube.com/watch?v=aExNbnpY2PA",
+    "https://www.youtube.com/watch?v=twvuUuGzTCI&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=6d040vVSLww",
+    "https://www.youtube.com/shorts/V_q4W7vY2d4",
+    "https://www.youtube.com/watch?v=1B7hwuWLtMc",
+    "https://www.youtube.com/watch?v=QJ914hBowQU"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "etiquetado frontal de advertencia NOM-051 sellos octágonos cómo leer etiquetas Profeco",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/653810/Manual_NOM-051_versio_n_final.pdf",
+    "https://faolex.fao.org/docs/pdf/mex195605.pdf",
+    "https://globalfoodlaws.georgetown.edu/wp-content/uploads/2023/12/NOM-51-2014-update.pdf",
+    "https://sidof.segob.gob.mx/notas/docFuente/5575205",
+    "https://journals.unam.mx/index.php/psic/article/download/80519/70932/238503",
+    "https://faolex.fao.org/docs/pdf/mex196691.pdf",
+    "https://amyd.quimica.unam.mx/mod/resource/view.php?id=16435",
+    "https://thefoodtech.com/normatividad-y-certificaciones/etiquetado-frontal-en-la-industria-alimentaria-aspectos-practicos/",
+    "https://www.gov.br/agricultura/pt-br/assuntos/inspecao/produtos-animal/empresario/divisao-habilitacao-certificacao/mexico/MEXICO.pdf",
+    "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S1368980023001441/resource/name/S1368980023001441sup001.pdf",
+    "https://www.garrigues.com/sites/default/files/noticias/files/mexico_etiquetado_alimentos_bebidas.pdf",
+    "https://oneill.law.georgetown.edu/wp-content/uploads/2020/10/GC4LIFE_MexLabel_Rprt_r2.pdf",
+    "https://lockbox.lockton.com/m/36c57510219dc56d/original/PDF-Boletin-Mayo_nuticional.pdf",
+    "https://www.elimparcial.com/mexico/2026/03/09/como-saber-si-un-chocolate-es-autentico-profeco-explica-que-debe-decir-la-etiqueta-y-como-interpretar-los-sellos/",
+    "https://cevece.edomex.gob.mx/sites/cevece.edomex.gob.mx/files/files/docs/tripticos/2022/Semana18.pdf",
+    "https://www.eluniversal.com.mx/menu/como-se-lee-el-nuevo-etiquetado-en-mexico/",
+    "https://thefoodtech.com/normatividad-y-certificaciones/nom-051-estos-son-los-retos-y-especificaciones-para-su-implementacion/",
+    "https://gs1mexico.zendesk.com/hc/es-mx/article_attachments/19971530396052"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "cómo cocinar frijoles de la olla paso a paso remojo cocción",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=sELl6CI3ZLw",
+    "https://m.youtube.com/watch?v=RcTifQyaxEI",
+    "https://www.youtube.com/watch?v=e4_ggmvBh8o",
+    "https://www.youtube.com/watch?v=lq3Gi5vWm34",
+    "https://www.youtube.com/watch?v=jzq2vlPyjSg",
+    "https://www.youtube.com/watch?v=yH-L1gotj88",
+    "https://www.youtube.com/watch?v=vSgDStlynRk",
+    "https://www.youtube.com/watch?v=j1_JdN9WxZ4",
+    "https://www.youtube.com/watch?v=E2HrzVCwUeI",
+    "https://www.youtube.com/watch?v=I68bXFvnzeg"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "cómo cocinar huevos duros, fritos, revueltos, pochados tutorial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=g6dpxo3O6es",
+    "https://www.youtube.com/watch?v=8cW_FPUeuwA",
+    "https://www.youtube.com/watch?v=YWBkDZNVvSs",
+    "https://www.youtube.com/watch?v=Sb2MfivmS5A",
+    "https://www.youtube.com/watch?v=gZMqI6_qR5w",
+    "https://www.youtube.com/playlist?list=PL8Bly5r5PEYUm10OY9tzyvlPfTMUGIXWm",
+    "https://www.youtube.com/shorts/s0XIiiOjzso",
+    "https://www.youtube.com/watch?v=VjOeyl-FlCU",
+    "https://www.youtube.com/watch?v=BLzkXeicQ0w",
+    "https://www.youtube.com/watch?v=Ci0Onz2NANA"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "macronutrientes carbohidratos proteínas grasas qué son y para qué sirven nutrición básica",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=TJF0kMSGFkc",
+    "https://www.youtube.com/watch?v=uMtETx3AYaA",
+    "https://www.youtube.com/watch?v=scfid1k6p9s",
+    "https://www.youtube.com/watch?v=8hLSnDu64l4",
+    "https://www.youtube.com/watch?v=cptGzi0wLiE",
+    "https://www.youtube.com/watch?v=AkKq7c_iARk",
+    "https://www.youtube.com/watch?v=1-HKQaSSOb8",
+    "https://www.youtube.com/watch?v=3DsXFkTgMqA",
+    "https://www.youtube.com/watch?v=Xvem-2oPXYA",
+    "https://www.youtube.com/watch?v=iBMeB7y6mQI"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "cómo planear el menú semanal y meal prep batch cooking organizar comidas de la semana",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=BjL1hWsialo",
+    "https://www.youtube.com/watch?v=tHpuVNFUUIY",
+    "https://www.youtube.com/watch?v=FAkeIG-AhM4",
+    "https://www.youtube.com/watch?v=L6ijQR2oa3s",
+    "https://www.youtube.com/watch?v=WclXeKpmp94",
+    "https://www.youtube.com/watch?v=uzVtrMwFLnw",
+    "https://www.youtube.com/watch?v=L-21U3gwPgs",
+    "https://www.youtube.com/watch?v=FNuwGM9Uvso",
+    "https://www.youtube.com/watch?v=7Iy4eQNg4ek",
+    "https://www.youtube.com/watch?v=u86xTKEMcjI"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "gob.mx Secretaría de Salud inocuidad alimentos manejo higiénico en el hogar cuatro pasos limpiar separar cocinar enfriar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/senasica/articulos/como-contribuimos-a-la-inocuidad-desde-casa?idiom=es",
+    "https://www.gob.mx/semarnat/articulos/la-inocuidad-de-los-alimentos-es-asunto-de-todos-y-todas",
+    "https://www.gob.mx/cms/uploads/attachment/file/1102887/GU_A_ABC_ESPA_OL_10-09-26.pdf",
+    "https://difem.edomex.gob.mx/sites/difem.edomex.gob.mx/files/files/DIFEM/Archivos_electronicos/Guia_Prac_Ali.pdf",
+    "https://promotores.profeco.gob.mx/pdf/2021/09/Ficha_Inocuidad_AlimentariaPD9_21.pdf",
+    "http://ciudadguzman.gob.mx/Documentos/Paginas/1b2811ac-6c94-4066-86b1-9b986e848af4/higiene-y-menejo-de-los-alimentos.pdf",
+    "https://zacatlan.gob.mx/normativa/nacional/NORMa%20oficial%20NOM-093-SSA%20PRACTICAS%20DE%20HIGINE%20Y%20SANIDAD%20EN%20PREPARACION%20DE%20ALIENTOS.pdf",
+    "https://www.gob.mx/senasica/articulos/manteniendo-la-sanidad-e-inocuidad-en-el-hogar-32764",
+    "https://riesgossanitariosqro.gob.mx/wp-content/uploads/2025/09/Guia-de-saneamiento-basico-y-manejo-higienico-de-alimentos.pdf",
+    "https://www.ssaver.gob.mx/blog/2026/11/12/que-es-la-inocuidad-alimentaria/"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "Profeco Revista del Consumidor cómo leer el etiquetado frontal sellos de advertencia alimentos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/profeco/prensa/orienta-profeco-a-consumidores-sobre-aplicacion-de-nuevo-etiquetado?idiom=es-MX",
+    "https://www.gob.mx/profeco/prensa/el-etiquetado-frontal-fortalece-el-consumo-informado-y-responsable?idiom=es",
+    "https://revistadelconsumidor.profeco.gob.mx/media/revistas/sumario/sumario_estudio_de_calidad_2026_4_Uu1AWuvM.pdf",
+    "https://www.gob.mx/profeco/prensa/autoridades-inmovilizan-mas-de-10-mil-unidades-de-productos-nacionales-e-importados-299279",
+    "https://revistadelconsumidor.profeco.gob.mx/media/revistas/sumario/sumario_estudio_de_calidad_2025_8_CfA7W08t.pdf",
+    "https://www.gob.mx/profeco/prensa/cofepris-y-profeco-inmovilizan-productos-importados-por-incumplir-nom-051-de-etiquetado-291203",
+    "https://www.gob.mx/cms/uploads/attachment/file/654130/MANUAL_DE_LA_MODIFICACION_NOM-051_.pdf",
+    "https://www.gob.mx/profeco/prensa/sopas-instantaneas-practicas-y-accesibles-pero-altas-en-sodio-y-grasas-saturadas?idiom=es",
+    "https://www.gob.mx/profeco/prensa/189110",
+    "https://revistadelconsumidor.profeco.gob.mx/media/revistas/sumario/sumario_estudio_de_calidad_2026_1_48D5RFYE.pdf"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "Guía de alimentación saludable macronutrientes carbohidratos proteínas lípidos artículo IMSS Salud en línea",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.imss.gob.mx/sites/all/statics/salud/guias_salud/mujeres/Guia_mujeres_nutricion.pdf",
+    "https://www.facmed.unam.mx/sg/css/GPC/SIDSS-GPC/gpc/docs/IMSS-095-08-RR.pdf",
+    "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/751GRR.pdf",
+    "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/553GRR.pdf",
+    "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/251GER.pdf",
+    "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/095GER.pdf",
+    "https://www.facmed.unam.mx/sg/css/documentos_pdf/Cat%20Maestro%20539%20GPC%202012/IMSS-046_08_SOBREPESO_Y_OBESIDAD_EN_EL_ADULTO/GRR_ObesidadExogena.pdf",
+    "https://www.imss.gob.mx/sites/all/statics/profesionalesSalud/investigacionSalud/historico/programas/03-pai-dm-prevencion-diagnostico-y-tratamiento.pdf",
+    "https://www.facmed.unam.mx/sg/css/GPC/SIDSS-GPC/gpc/docs/IMSS-095-08-ER.pdf",
+    "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/556GRR.pdf"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "OPS OMS cinco claves para la inocuidad de los alimentos póster manual",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.who.int/es/publications/i/item/9789241594639",
+    "https://iris.who.int/server/api/core/bitstreams/567757ef-976b-4e02-96fc-6d64a7d3c420/content",
+    "https://www.paho.org/sites/default/files/manual-manipuladores-alimentos-2014.pdf",
+    "https://www3.paho.org/hq/dmdocuments/2010/5_claves_esp.pdf",
+    "https://www.paho.org/panaftosa/index.php?option=com_content&view=article&id=761:cinco-claves-para-preparar-comidas-fiestas-forma-segura-inocua-y-saludable&Itemid=504",
+    "https://www3.paho.org/hq/dmdocuments/manual-manipuladores-alimentos-2014.pdf",
+    "https://www3.paho.org/spanish/ad/dpc/vp/fos-5-claves-manual-maestros.pdf",
+    "https://www.paho.org/hq/index.php?option=com_content&view=article&id=15231:world-food-safety-day-2019-communication-materials&Itemid=40416&lang=es",
+    "https://www.paho.org/es/documents/temas/inocuidad-alimentos",
+    "https://www3.paho.org/hq/index.php?option=com_topics&view=rdmore&cid=7630&Itemid=40906&lang=es"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "cómo cocer lentejas arroz granos legumbres guía cocción proporciones tiempos artículo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.consumer.es/alimentacion/consejos-para-la-coccion-de-las-legumbres.html",
+    "https://www.consumer.es/?p=13885",
+    "https://www.colombia.com/gastronomia/noticias/consejos-para-cocinar-de-manera-adecuada-los-garbanzos-y-legumbres-424154",
+    "https://www.semana.com/vida-moderna/articulo/esta-es-la-cantidad-de-agua-exacta-para-cocinar-lentejas-y-garbanzos/202350/",
+    "https://www.consumer.es/alimentacion/nueve-ideas-para-cocinar-unas-lentejas-perfectas.html",
+    "https://www.semana.com/como/articulo/como-saber-la-coccion-correcta-de-las-lentejas-para-consumirlas/202432/",
+    "https://www.fao.org/fileadmin/user_upload/faoweb/e-books/Pulses/Legumbres.epub",
+    "https://hacecuentas.com/calculadora-tiempo-coccion-legumbres-remojo",
+    "https://www.consumer.es/etiquetas/coccion-de-legumbres",
+    "https://www.infobae.com/tendencias/nutriglam/2017/02/24/como-cocinar-rapido-y-facil-las-legumbres/",
+    "https://www.consumer.es/alimentacion/el-tiempo-de-coccion-de-las-lentejas.html",
+    "https://www.excelsior.com.mx/recetas/cuanto-tiempo-remojar-legumbres-secas-guia-para-cocinar-frijoles-y",
+    "https://www.falabella.com/falabella-cl/page/blog/tiempos-de-coccion-en-olla-a-presion",
+    "https://www.aarp.org/espanol/cocina/dieta-y-nutricion/info-2020/propiedades-legumbres-y-como-cocinarlas.html",
+    "https://okdiario.com/recetas/cocer-alubias-2074871%20",
+    "https://www.consumer.es/?p=34870"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "cómo hacer verduras al vapor salteadas asadas al horno consejos para que no queden aguadas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=H5OIbuVr8RA",
+    "https://www.youtube.com/watch?v=VZfHlg0RGAk",
+    "https://www.youtube.com/watch?v=9UJQrRHkN4E",
+    "https://www.youtube.com/watch?v=fAY_AEqws7g",
+    "https://www.youtube.com/watch?v=3CaRa63iDZs",
+    "https://www.youtube.com/watch?v=yk8lBzGh0hE&vl=es",
+    "https://www.youtube.com/watch?v=uB9d3R6DWck",
+    "https://www.youtube.com/watch?v=NwpPmwQZzL0",
+    "https://www.youtube.com/watch?v=0e2s8QUo8N8",
+    "https://www.youtube.com/watch?v=r21TbJCOR5M"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "cómo cocinar pechuga de pollo jugosa en sartén y al horno temperatura interna 74 °C",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=_eFMra-UA6Y",
+    "https://www.youtube.com/watch?v=qeylEiLaTkM",
+    "https://www.youtube.com/watch?v=OjqJgP444ac",
+    "https://www.youtube.com/watch?v=vXCv1l46uZE",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=QrKQom-QJKw",
+    "https://www.youtube.com/watch?v=FoMZnWaWo84",
+    "https://www.youtube.com/watch?v=ZRNRldhQaaY&vl=es",
+    "https://www.youtube.com/watch?v=gNDCVYwEww8",
+    "https://www.youtube.com/watch?v=MzaVh362zCA",
+    "https://www.youtube.com/watch?v=mQjp0nhYOSE"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "carbohidratos proteínas grasas macronutrientes función en el organismo artículo divulgación UNAM",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.personal.unam.mx/Docs/Cendi/Los_Nutrimentos_Parte_1_Macronutrimentos.pdf",
+    "https://www.universum.unam.mx/assets/educacion/360/pdf/plato/primaria2-plato-del-bien-comer.pdf",
+    "https://plataformaeducativauds.com.mx/assets/trabajos/2025/04/68065d9795f51/tareas/ae64afd7fb04a7e928dfc34b544b8859.pdf",
+    "https://enfermeria.unam.mx/wp-content/uploads/2021/09/ENEO-UNAM-NutricionBasicayAplicada.pdf",
+    "https://www.msdmanuals.com/es/hogar/trastornos-nutricionales/introducci%C3%B3n-a-la-nutrici%C3%B3n/hidratos-de-carbono,-prote%C3%ADnas-y-grasas",
+    "https://psicologiaymente.com/nutricion/macronutrientes",
+    "https://www.msdmanuals.com/es-ec/hogar/trastornos-nutricionales/introducción-a-la-nutrición/hidratos-de-carbono-proteínas-y-grasas",
+    "https://devtestdomain4.nih.gov/node/7291",
+    "https://revista.unam.mx/wp-content/uploads/v25_n4_a1.pdf",
+    "https://www.msdmanuals.com/es/hogar/trastornos-nutricionales/introducción-a-la-nutrición/hidratos-de-carbono-proteínas-y-grasas",
+    "https://plataformaeducativauds.com.mx/assets/trabajos/2023/04/6444288201bfb/tareas/5999c443788363c0d1eff05a47e1201e.pdf",
+    "https://plataformaeducativauds.com.mx/assets/trabajos/2024/04/662a949b5a3e5/tareas/99f3f425c4a2b8d96327606906ae6506.pdf",
+    "https://plataformaeducativauds.com.mx/assets/trabajos/2024/04/662a949b5a3e5/tareas/fe492979d9d91db97173cfe0da0b0117.pdf",
+    "https://revista.unam.mx/ojs/index.php/rdu/article/view/2527",
+    "https://www.tuasaude.com/es/macronutrientes/",
+    "https://plataformaeducativauds.com.mx/assets/trabajos/2024/04/662a945dab29b/tareas/a4335a409d9d1933548a55550c3a5076.pdf"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "IMSS Secretaría de Salud video cinco claves inocuidad lavado de manos contaminación cruzada temperatura",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=1ulWZDHnKEQ",
+    "https://youtube.com/watch?pp=ygUNI2xvczVtb21lbnRvcw%3D%3D&v=7ioguwA3zIk",
+    "https://www.youtube.com/watch?v=k2a35h0KNOI",
+    "https://www.youtube.com/watch?v=ULZSfFVpLtQ",
+    "https://www.youtube.com/watch?v=Rdwtgx5Gsbk",
+    "https://www.youtube.com/watch?v=Gn88uGaeqC8",
+    "https://www.youtube.com/watch?v=v_dMpb8H8LI",
+    "https://www.youtube.com/watch?v=uTqBq-Ho_HU",
+    "https://www.youtube.com/watch?v=DufCHJPB1Wo",
+    "https://www.youtube.com/watch?v=6Y1EjiFWsUQ"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "Plato del Bien Comer explicación video grupos de alimentos verduras frutas cereales leguminosas origen animal",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=9DBKRT6br_E",
+    "https://www.youtube.com/watch?v=kpPMVGAmjIo",
+    "https://www.youtube.com/watch?v=d_-smShSiZM",
+    "https://www.youtube.com/watch?v=HN92ivHlKg4",
+    "https://www.youtube.com/watch?v=iXL9I3ZxSI8",
+    "https://www.youtube.com/watch?v=n2R53FuK8zY",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=0ZXxgVYwUfE",
+    "https://www.youtube.com/watch?v=_EFtzm-zmy8&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=UmkpU2xmKDY",
+    "https://youtube.com/watch?pp=ygUTI2NlcmVhbGVzcGFyYW5pw7Fvcw%3D%3D&v=5G2HCQTebi4"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "etiquetado frontal sellos de advertencia cómo leer una etiqueta nutrimental video Profeco Secretaría de Salud",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ZM3kLiUr3uc",
+    "https://www.youtube.com/watch?v=ZO9TeMfhVvE",
+    "https://www.youtube.com/watch?v=nOww4bT34LM",
+    "https://www.youtube.com/shorts/x1JvEpDtAik",
+    "https://www.youtube.com/watch?v=ojgFNym_4_w",
+    "https://www.youtube.com/watch?v=PuP7qvQLf0A",
+    "https://www.youtube.com/watch?v=mEhaRxHrrnU",
+    "https://www.youtube.com/watch?v=7rx6nnPABHE",
+    "https://www.youtube.com/watch?v=QFCefRq_16I",
+    "https://www.youtube.com/watch?v=FI7OzfUQyHI"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "cómo organizar menú semanal presupuesto lista de compras comida saludable guía artículo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.personal.unam.mx/Docs/Cendi/comprasSaludablesP2.pdf",
+    "https://www.gob.mx/profeco/documentos/cuanto-gastas-en-comer-sano?state=published",
+    "https://www.salud.cdmx.gob.mx/avances/salud-en-tu-vida-salud-para-el-bienestar/guia-de-compra-saludable-con-saludentuvida",
+    "https://saludentuvida.cdmx.gob.mx/recomendaciones/guia-de-compra-saludable-con-saludentuvida/",
+    "https://www.planeacion.sep.gob.mx/VidaSaludable/docs/DVS_Modulo3_Cuaderno.pdf",
+    "https://meditic.facmed.unam.mx/index.php/alimentacion/",
+    "https://www.ssaver.gob.mx/proteccioncontrariesgossanitarios/wp-content/uploads/sites/10/2024/07/2024-MENUS-SALUDABLES-28-FEB.pdf",
+    "https://www.gob.mx/profeco/documentos/tu-eliges-bien-comer",
+    "https://www.gob.mx/issste/prensa/una-dieta-saludable-satisface-necesidades-biologicas-psicologicas-y-culturales-issste",
+    "https://www.imss.gob.mx/sites/all/statics/salud/guias_salud/mujeres/Guia_mujeres_nutricion.pdf"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "temperaturas internas mínimas seguras de cocción carne aves cerdo huevos tabla termómetro",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/tabla-de-temperatura-interna",
+    "https://espanol.foodsafety.gov/tablas-de-seguridad-alimentaria-nl7i/temperaturas-internas-m%C3%ADnimas-y-seguras",
+    "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/termometros-para-alimentos",
+    "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+    "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/coccion-versus-seguridad",
+    "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/mantenga-los-alimentos-seguros",
+    "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/la-coccion-en-elevaciones-altas",
+    "https://fsis-dev.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+    "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/como-las-temperaturas-afectan-a"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "métodos de cocción calor seco calor húmedo hervir saltear asar hornear explicación gastronomía",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.consumer.es/seguridad-alimentaria/coccion-de-alimentos-en-medio-seco.html",
+    "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/quim/quim2/quimicII/quimicaycocina.pdf",
+    "https://www.consumer.es/seguridad-alimentaria/distintas-formas-de-cocinar-sin-riesgos.html",
+    "https://www.consumer.es/seguridad-alimentaria/que-peligros-esconde-cada-tecnica-culinaria.html",
+    "https://www.consumer.es/seguridad-alimentaria/coccion-segura-en-el-horno.html",
+    "https://www.consumer.es/seguridad-alimentaria/tecnicas-tradicionales-que-han-mejorado-la-seguridad-alimentaria.html",
+    "https://www.gob.mx/issste/articulos/tecnicas-culinarias-saludables",
+    "https://cous.sdi.unam.mx/sites/default/files/2023-06/Cero_Mermas_24_02_23.pdf",
+    "https://ru.dgb.unam.mx/server/api/core/bitstreams/46209e3f-db72-4929-a779-6be6bf5259b6/content",
+    "https://www.consumer.es/alimentacion/metodos-basicos-para-el-cocinado-de-la-carne.html"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "cómo cocer arroz blanco paso a paso proporción agua tiempo receta",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=g0rdMmLi0KI",
+    "https://www.youtube.com/shorts/nXlUiq4Qa4E",
+    "https://www.youtube.com/watch?v=v7K47gyzNAs",
+    "https://www.youtube.com/watch?v=nm7N7Avxyxw",
+    "https://www.youtube.com/watch?v=C5rbZnW0R1g",
+    "https://www.youtube.com/watch?v=smwalseT2R8",
+    "https://www.youtube.com/watch?v=Z-cq0pTlEHY",
+    "https://www.youtube.com/watch?v=vsdld10anUE",
+    "https://www.youtube.com/watch?v=P8APRNn4UQI",
+    "https://www.youtube.com/watch?v=HbzmitWLXSU"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "cómo leer la tabla de información nutrimental y etiquetado frontal guía Secretaría de Salud México consumidores",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/55012/ManualEtiquetado_VF.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/127922/Manual_de_Etiquetado_Frontal_Nutrimental_2016_6Junio_VF.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/654130/MANUAL_DE_LA_MODIFICACION_NOM-051_.pdf",
+    "https://www.salud.cdmx.gob.mx/storage/app/uploads/public/613/281/32a/61328132a0c8d219049542.pdf",
+    "https://www.gob.mx/salud/documentos/nuevo-etiquetado-frontal-nutrimental",
+    "https://www.gob.mx/cms/uploads/attachment/file/114127/estudios_de_calidad_etiquetas_baja.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/910298/032822_Gu_a_SuplementosAlimenticios_FINAL_final_V3-1_compressed.pdf",
+    "https://www.ssm.gob.mx/portal/descargables/tramites_coprisem/PRODUCTOS_SERVICIOS/GUIA/GUIA_AUTOVERIFICACION_SUPLEMENTOS.pdf",
+    "https://iebem.morelos.gob.mx/sites/iebem.edu.mx/files/etiquetado_de_alimentos.pdf",
+    "http://revistacofepris.salud.gob.mx/n/no1/cultura.html"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "curso de cocina básica para principiantes clase completa aprende a cocinar desde cero",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PL9Q4j89QUgHXKF0uY5YQR-l7BuzMPwoiG",
+    "https://www.youtube.com/playlist?list=PLpLR1kJgt2n6zA1tmg_uXsCfTdEE4K192",
+    "https://www.youtube.com/watch?v=wzXRY-bKMwg",
+    "https://www.youtube.com/watch?v=ieYc4Zb6SyU",
+    "https://www.youtube.com/playlist?list=PLVDNd-R98KaHjXRmBXopSt6y10QW7HiXk",
+    "https://www.youtube.com/watch?v=mWY7jI890OI",
+    "https://www.youtube.com/playlist?list=PL6CTEgaw3nLfnPnID479oB_AWj4RS1UG2",
+    "https://www.youtube.com/watch?v=ptQ1deq-s1U",
+    "https://m.youtube.com/watch?v=D2193QPuz5Q",
+    "https://youtube.com/watch?pp=ygURI2NvY2luYXJwYXNvYXBhc28%3D&v=WTJ6ZJiQ1Lk"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "Chef Oropeza cómo usar un cuchillo seguridad agarre de pinza corte técnica para principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/shorts/oWVSnGMUhJ8",
+    "https://www.youtube.com/watch?v=2-47tyG6dHM",
+    "https://www.youtube.com/watch?v=9vIH0LNMWWc",
+    "https://www.youtube.com/shorts/2-47tyG6dHM",
+    "https://www.youtube.com/watch?v=vZUSsHv_l7c",
+    "https://www.youtube.com/watch?v=zVZzlsGN0Z8",
+    "https://www.youtube.com/watch?v=5Q2KslkG62w",
+    "https://www.youtube.com/shorts/lmsG9v-hJs8",
+    "https://www.youtube.com/watch?v=lrNNEq45a-8",
+    "https://www.youtube.com/watch?v=_9LpsOHEyao&xstg=CAMSBhUDze3xHw%3D%3D"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "Plato del Bien Comer Saludable y Sostenible nueva guía alimentaria México Secretaría de Salud explicación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/939275/GUI_A_ALIM_MEXICO.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/1029510/Guias_Alimentarias_Mexico_2025.pdf",
+    "https://www.gob.mx/agricultura/articulos/conoce-el-plato-del-bien-comer?idiom=es",
+    "https://www.gob.mx/agricultura|dgsiap/es/articulos/el-plato-del-bien-comer",
+    "https://www.gob.mx/salud/articulos/secretaria-de-salud-invita-a-emplear-el-plato-del-bien-comer-para-estas-fiestas-decembrinas",
+    "https://www.gob.mx/agricultura/articulos/comer-saludable-nunca-fue-tan-facil",
+    "https://www.gob.mx/salud/prensa/autoridades-de-salud-y-agricultura-presentan-nuevas-guias-alimentarias-para-poblacion-mexicana?idiom=es",
+    "https://diftepotzotlan.gob.mx/uploads/INFORMACI%C3%83%E2%80%9CN%20DE%20INTERES_/NUTRICIONALES/TRIPTICO%20PAQUETE%20ALIMENTARIO%20.pdf",
+    "https://redecos.cdmx.gob.mx/wp-content/uploads/2024/05/Cuadernillo-2-30Abr24-v8-Dig.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/28260/Manual_para_la_preparacio_n_e_higiene_de_alimentos_y_bebidas.pdf"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "Guías Alimentarias Saludables y Sostenibles para la población mexicana Plato del Bien Comer video Secretaría de Salud INSP",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=_EFtzm-zmy8",
+    "https://www.youtube.com/watch?v=d_-smShSiZM",
+    "https://www.youtube.com/watch?v=s9TJzB3wLbc",
+    "https://m.youtube.com/watch?v=2fmbjguxHm8",
+    "https://www.youtube.com/watch?v=zn0WMg9CYk0",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=F0uEAIkn_8c",
+    "https://www.youtube.com/watch?v=5T9Ecy_RWKc",
+    "https://www.youtube.com/watch?v=SYwzgcGPIM8",
+    "https://www.youtube.com/watch?v=bu1SqXr95Yc",
+    "https://www.youtube.com/watch?v=cLVp7bC9JoU"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "Profeco sellos de advertencia etiquetado frontal cómo elegir alimentos más saludables en el supermercado",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=nOww4bT34LM",
+    "https://www.youtube.com/watch?v=o-Q1ITIqAJA",
+    "https://www.youtube.com/watch?v=PuP7qvQLf0A",
+    "https://www.youtube.com/shorts/x1JvEpDtAik",
+    "https://www.youtube.com/watch?v=6FYIrFkTu4Y",
+    "https://www.youtube.com/watch?v=M2kGOOOfmX8",
+    "https://www.youtube.com/watch?v=ZO9TeMfhVvE",
+    "https://www.youtube.com/watch?v=8Nap7eKH_tU",
+    "https://www.youtube.com/watch?v=lt2MrK9_XBs",
+    "https://www.youtube.com/watch?v=uvMRmslJtrE"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "https://www.gob.mx/senasica/articulos/como-contribuimos-a-la-inocuidad-desde-casa?idiom=es",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.gob.mx/senasica/articulos/como-contribuimos-a-la-inocuidad-desde-casa?idiom=es"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "https://www.imss.gob.mx/salud-en-linea/platobiencomer",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.imss.gob.mx/salud-en-linea/platobiencomer"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "https://www.gob.mx/issste/articulos/tecnicas-culinarias-saludables",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.gob.mx/issste/articulos/tecnicas-culinarias-saludables"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "https://www.msdmanuals.com/es/hogar/trastornos-nutricionales/introducci%C3%B3n-a-la-nutrici%C3%B3n/hidratos-de-carbono,-prote%C3%ADnas-y-grasas",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.msdmanuals.com/es/hogar/trastornos-nutricionales/introducci%C3%B3n-a-la-nutrici%C3%B3n/hidratos-de-carbono,-prote%C3%ADnas-y-grasas"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "https://saludentuvida.cdmx.gob.mx/recomendaciones/guia-de-compra-saludable-con-saludentuvida/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://saludentuvida.cdmx.gob.mx/recomendaciones/guia-de-compra-saludable-con-saludentuvida/"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "https://www.excelsior.com.mx/recetas/cuanto-tiempo-remojar-legumbres-secas-guia-para-cocinar-frijoles-y",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.excelsior.com.mx/recetas/cuanto-tiempo-remojar-legumbres-secas-guia-para-cocinar-frijoles-y"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "https://www.gob.mx/profeco/prensa/orienta-profeco-a-consumidores-sobre-aplicacion-de-nuevo-etiquetado?idiom=es-MX",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.gob.mx/profeco/prensa/orienta-profeco-a-consumidores-sobre-aplicacion-de-nuevo-etiquetado?idiom=es-MX"
+   ]
+  },
+  {
+   "id": "q-041",
+   "consulta": "https://www.gob.mx/profeco/prensa/sopas-instantaneas-practicas-y-accesibles-pero-altas-en-sodio-y-grasas-saturadas?idiom=es",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.gob.mx/profeco/prensa/sopas-instantaneas-practicas-y-accesibles-pero-altas-en-sodio-y-grasas-saturadas?idiom=es"
+   ]
+  },
+  {
+   "id": "q-042",
+   "consulta": "https://meditic.facmed.unam.mx/index.php/alimentacion/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://meditic.facmed.unam.mx/index.php/alimentacion/"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 33,
+  "usd": null,
+  "segundos": 778,
+  "fetches": 113
+ },
+ "notas": "Las consultas del log son el texto exacto enviado; el filtro allowed_domains de WebSearch fue (dominios: consultas) youtube.com: q-002, q-003, q-005, q-006, q-007, q-009, q-010, q-011, q-012, q-018, q-019, q-021, q-022, q-023, q-027, q-029, q-030, q-032, q-033; gob.mx, imss.gob.mx: q-013; profeco.gob.mx, gob.mx: q-014; imss.gob.mx, gob.mx, unam.mx: q-015; who.int, paho.org: q-016; gob.mx, imss.gob.mx, profeco.gob.mx, paho.org, unam.mx: q-024; foodsafety.gov, fsis.usda.gov, cdc.gov, gob.mx: q-025; unam.mx, gob.mx, ipn.mx, consumer.es: q-026; gob.mx, imss.gob.mx, unam.mx: q-028; gob.mx, youtube.com: q-031. Sin temario público para el tema; se tomó la lista de contenidos del encargo. Ruta de 8 pasos y 10 conceptos. YouTube bloqueó las páginas de video (HTTP 429 con curl y redirección a verificación con WebFetch), así que vistas, likes, fecha y duración de los videos no se pudieron observar: senales en null y minutos de video estimados (minutos_estimado true). Para autor y título de los videos se usó oEmbed (https://www.youtube.com/oembed), que es metadato y no fuente de URLs (cuenta en fetches: 20 WebFetch más 93 consultas curl a oEmbed o a páginas de YouTube; no se cuentan las comprobaciones de enlaces ni las de check.py). Minutos de artículos estimados de la cuenta de palabras observada. Los videos no se vieron completos: su contenido se infiere del título, la descripción del buscador y el canal. No se usó la tabla de temperaturas del USDA (HTTP 403 al bot) ni el sitio foodsafety.gov (certificado inválido): la referencia de 70 °C sale de SENASICA y los 74 °C del paso 5 vienen de los videos. Mucho de lo difícil de cocina (huevos, pollo, arroz, frijoles) solo apareció en YouTube de cocineros caseros; las instituciones no publican video. horas_totales = 191 min de recursos (estimados) + 525 min de práctica, en 11.9 h."
+}
