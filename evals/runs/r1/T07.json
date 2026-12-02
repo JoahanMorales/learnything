@@ -1,0 +1,1218 @@
+{
+ "tema_id": "T07",
+ "generador": "agente-r1 (claude-sonnet subagente, playbook v0)",
+ "temario_fuente": "https://www.cch.unam.mx/sites/default/files/Qu%C3%ADmica%20III-IV.pdf",
+ "notas": "Entrada por fotos no probada: evals/inputs/T07/ no existe; se usó el programa oficial público del Colegio de Ciencias y Humanidades (CCH, UNAM), Química IV (unidad 1 petróleo y compuestos del carbono, unidad 2 polímeros), leído con WebFetch; el visor devolvió el PDF sin texto resumido y se extrajo el texto con pypdf del archivo descargado. No se halló un programa DGB/SEP de química orgánica. El nivel supone química general ya vista. Todos los minutos de recursos y de práctica son estimados (no se observó duración ni señales de YouTube; senales = null). Los autores de los videos vienen del endpoint oEmbed de YouTube. log_busquedas incluye solo un subconjunto de las URLs devueltas (las usadas y algunas más). Limitación: reacciones de eliminación sin recurso propio; petróleo y combustión con videos de canales sin autoridad institucional.",
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Petróleo como mezcla y destilación fraccionada",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar por qué el petróleo es una mezcla de hidrocarburos y cómo la destilación fraccionada lo separa por punto de ebullición."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Átomo de carbono, enlaces e hibridación",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar tetravalencia y concatenación y relacionar hibridación sp3, sp2 y sp con enlaces sencillo, doble y triple."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Geometría molecular y modelos de compuestos de carbono",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Predecir la geometría (tetraédrica, trigonal, lineal) y representar moléculas con fórmulas desarrolladas y condensadas."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Hidrocarburos y nomenclatura IUPAC",
+   "prerrequisitos": [
+    "c2",
+    "c3"
+   ],
+   "objetivos": [
+    "Clasificar alcanos, alquenos, alquinos y aromáticos y nombrar hidrocarburos sencillos con IUPAC."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Isomería estructural y geométrica",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Distinguir isómeros de cadena, posición, función y cis-trans."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Fuerzas intermoleculares y propiedades físicas",
+   "prerrequisitos": [
+    "c1",
+    "c3"
+   ],
+   "objetivos": [
+    "Relacionar tipo de fuerza intermolecular con punto de ebullición y solubilidad."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Grupos funcionales con O y halógenos",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Reconocer y nombrar halogenuros, alcoholes, éteres, aldehídos, cetonas y ácidos carboxílicos de hasta cinco carbonos."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Relación estructura-propiedades en grupos funcionales",
+   "prerrequisitos": [
+    "c6",
+    "c7"
+   ],
+   "objetivos": [
+    "Ordenar compuestos de igual número de carbonos por punto de ebullición y solubilidad según su grupo funcional."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Reacciones de adición, eliminación y sustitución",
+   "prerrequisitos": [
+    "c4",
+    "c7"
+   ],
+   "objetivos": [
+    "Predecir productos de adición a alquenos y sustitución en alcanos para obtener halogenuros y alcoholes."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Oxidación y combustión",
+   "prerrequisitos": [
+    "c7",
+    "c9"
+   ],
+   "objetivos": [
+    "Escribir la oxidación de alcoholes primarios y secundarios y la combustión completa e incompleta."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Reacciones de condensación: ésteres, amidas y aminas",
+   "prerrequisitos": [
+    "c7",
+    "c10"
+   ],
+   "objetivos": [
+    "Escribir la esterificación y la formación de amidas y reconocer aminas."
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Polímeros: importancia y clasificación",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Clasificar polímeros por origen, estructura y comportamiento térmico."
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Polimerización por adición y por condensación",
+   "prerrequisitos": [
+    "c9",
+    "c11",
+    "c12"
+   ],
+   "objetivos": [
+    "Diferenciar homopolímeros y copolímeros y escribir polimerizaciones por adición y por condensación."
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Propiedades de polímeros y biopolímeros",
+   "prerrequisitos": [
+    "c6",
+    "c13"
+   ],
+   "objetivos": [
+    "Explicar cómo las fuerzas inter e intramoleculares y el entrecruzamiento cambian las propiedades; reconocer proteínas y polisacáridos como polímeros."
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Impacto ambiental del petróleo y los polímeros",
+   "prerrequisitos": [
+    "c1",
+    "c14"
+   ],
+   "objetivos": [
+    "Argumentar el impacto socioambiental de la industria petrolera y de los plásticos y proponer acciones."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Explicar qué es el petróleo, por qué es una mezcla y cómo se separa en fracciones.",
+   "recursos": [
+    {
+     "url": "https://portalacademico.cch.unam.mx/sites/default/files/2023-05/AZC_QUIMICA_IV_U1yU2.pdf",
+     "tipo": "articulo",
+     "titulo": "Química IV, Unidades 1 y 2 (módulo de apoyo, temas 1 a 3)",
+     "autor": "CCH Azcapotzalco, UNAM",
+     "idioma": "es",
+     "minutos": 60,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Módulo oficial del CCH alineado al programa que usamos; léelo solo hasta el tema 3 (importancia, componentes y separación del petróleo). Sus demás temas sirven de consulta en los pasos siguientes.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-018"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=uWpBiObLi7A",
+     "tipo": "video",
+     "titulo": "¿Cómo se separa el petróleo? La torre de destilación que transforma crudo en gasolina",
+     "autor": "Jhonson Villanueva",
+     "idioma": "es",
+     "minutos": 10,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Agrega la imagen de la torre de fraccionamiento, que el texto describe pero no anima.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-005"
+    }
+   ],
+   "practica": "Dibuja de memoria una torre de destilación con 5 fracciones (gas, gasolina, queroseno, diésel, residuos), su intervalo de ebullición aproximado y un uso de cada una; compáralo con el módulo."
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2",
+    "c3"
+   ],
+   "objetivo": "Explicar por qué el carbono forma cuatro enlaces y cómo la hibridación determina su geometría.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=JJPujh7CW7g&pp=0gcJCdgAo7VqN5tD",
+     "tipo": "video",
+     "titulo": "HIBRIDACIÓN DEL ÁTOMO DE CARBONO (sp, sp2 y sp3)",
+     "autor": "Química Profe Germán",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Repasa la hibridación de química general aplicada ya al carbono, base de todo lo que sigue.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004"
+    },
+    {
+     "url": "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/quim/quim2/quimIIvallejo/COMPUESTOS_DE_CARBONO_1.pdf",
+     "tipo": "articulo",
+     "titulo": "Compuestos de carbono 1",
+     "autor": "CCH Vallejo, UNAM",
+     "idioma": "es",
+     "minutos": 25,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Lectura del propio CCH que fija tetravalencia, concatenación y geometría en el lenguaje del programa; agrega el texto escrito al video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-026"
+    }
+   ],
+   "practica": "Para metano, eteno y etino dibuja la estructura de Lewis, escribe hibridación y ángulo de enlace de cada carbono y cuenta enlaces sigma y pi."
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Clasificar hidrocarburos y nombrar alcanos, alquenos y alquinos con reglas IUPAC.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-1-hidrocarburos",
+     "tipo": "articulo",
+     "titulo": "20.1 Hidrocarburos (Química 2ed)",
+     "autor": "OpenStax",
+     "idioma": "es",
+     "minutos": 35,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Libro abierto y arbitrado que da la clasificación y las reglas de nomenclatura por escrito, con ejemplos; ya no repite la geometría del paso 2.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-017"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Rqc0J9jKgwk",
+     "tipo": "video",
+     "titulo": "Nomenclatura y Formulación de ALCANOS (Algunos Alquenos y Alquinos). Química Orgánica.",
+     "autor": "EMMANUEL ASESORÍAS",
+     "idioma": "es",
+     "minutos": 15,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Resuelve ejemplos en vivo de cadenas ramificadas, lo que el libro solo enuncia.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-006"
+    }
+   ],
+   "practica": "Nombra 10 hidrocarburos (alcanos ramificados, alquenos y alquinos) y dibuja 5 a partir de su nombre; ejercicios de 20.1 en OpenStax."
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Distinguir isomería estructural (cadena, posición, función) y geométrica (cis-trans).",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=yY_bS1jMnko",
+     "tipo": "video",
+     "titulo": "Química Orgánica. Isomería estructural (cadena, posición y función), espacial y estereoisomería",
+     "autor": "AntonioProfe",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Ordena los tipos de isomería con ejemplos; usa los nombres IUPAC ya vistos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-007"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=QsNSorYOH5A",
+     "tipo": "video",
+     "titulo": "ISOMERÍA CIS-TRANS PARTE 1",
+     "autor": "Química Profe Germán",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Profundiza solo en la isomería geométrica de alquenos, que el video anterior apenas menciona.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-007"
+    }
+   ],
+   "practica": "Dibuja y nombra todos los isómeros de C5H12 y de C4H8 (incluye cis-trans) y de C3H8O."
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Explicar por qué los hidrocarburos tienen puntos de ebullición bajos e insolubilidad en agua usando fuerzas intermoleculares.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=o_UQDxogtmw",
+     "tipo": "video",
+     "titulo": "Clasificación de las Fuerzas intermoleculares. Ordenar sustancias por su punto de fusión",
+     "autor": "Javier Valdés Gómez",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Recupera de química general dispersión, dipolo-dipolo y puente de hidrógeno y enseña a ordenar sustancias por su punto de ebullición.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-008"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=MMeYNPS9_HA",
+     "tipo": "video",
+     "titulo": "OVI - Propiedades físicas de compuestos orgánicos",
+     "autor": "Paula Andrea Mendez Morales",
+     "idioma": "es",
+     "minutos": 10,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Lleva esas fuerzas a moléculas orgánicas; prepara la comparación por grupo funcional del paso 8.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-008"
+    }
+   ],
+   "practica": "Explica en 5 líneas por qué el punto de ebullición sube de metano a octano y por qué los alcanos no se disuelven en agua; ordena 6 hidrocarburos por punto de ebullición."
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Reconocer y nombrar halogenuros de alquilo, alcoholes y éteres.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=aQWRlG_ZBw0",
+     "tipo": "video",
+     "titulo": "Grupos funcionales",
+     "autor": "quimicadigitalprepa",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Panorama de todos los grupos funcionales para ubicar qué sigue; después se estudian por familias.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009"
+    },
+    {
+     "url": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-2-alcoholes-y-eteres",
+     "tipo": "articulo",
+     "titulo": "20.2 Alcoholes y éteres (Química 2ed)",
+     "autor": "OpenStax",
+     "idioma": "es",
+     "minutos": 30,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Estructura, nomenclatura y propiedades de alcoholes y éteres con ejercicios; profundiza lo que el video solo lista.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-019"
+    }
+   ],
+   "practica": "Nombra y dibuja 8 halogenuros y alcoholes de hasta cinco carbonos y clasifica los alcoholes como primarios, secundarios o terciarios."
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Reconocer y nombrar aldehídos, cetonas y ácidos carboxílicos.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=HC2RPR3eOyE",
+     "tipo": "video",
+     "titulo": "Diferencias entre ALDEHÍDOS y CETONAS - Grupo Funcional y Nomenclatura",
+     "autor": "QUIMI QUIZ",
+     "idioma": "es",
+     "minutos": 10,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Distingue el carbonilo terminal del interno; el paso anterior no cubrió el grupo C=O.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ltRnIpRHw2s",
+     "tipo": "video",
+     "titulo": "ACIDOS CARBOXÍLICOS - Grupo Funcional y Nomenclatura",
+     "autor": "QUIMI QUIZ",
+     "idioma": "es",
+     "minutos": 10,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Completa la familia del carbonilo con el grupo carboxilo, mismo formato que el video anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009"
+    },
+    {
+     "url": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-3-aldehidos-cetonas-acidos-carboxilicos-y-esteres",
+     "tipo": "articulo",
+     "titulo": "20.3 Aldehídos, cetonas, ácidos carboxílicos y ésteres (Química 2ed)",
+     "autor": "OpenStax",
+     "idioma": "es",
+     "minutos": 30,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Texto de referencia con ejercicios; también presenta los ésteres que se usan en el paso 11.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028"
+    }
+   ],
+   "practica": "Nombra 10 compuestos con C=O (aldehídos, cetonas, ácidos) y dibuja 5 a partir de su nombre; arma una tabla de grupos funcionales con fórmula general y ejemplo."
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c6",
+    "c8"
+   ],
+   "objetivo": "Predecir cómo cambia el punto de ebullición y la solubilidad según el grupo funcional.",
+   "recursos": [
+    {
+     "url": "https://dcb.ingenieria.unam.mx/wp-content/themes/tempera-child/CoordinacionesAcademicas/FQ/Q/Articulos/a_Principales%20Grupos%20Funcionales%20en%20QO.pdf",
+     "tipo": "articulo",
+     "titulo": "Principales grupos funcionales en química orgánica",
+     "autor": "Facultad de Ingeniería, UNAM",
+     "idioma": "es",
+     "minutos": 30,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Resume la familia completa y su efecto en las propiedades; une los pasos 6 y 7 en una sola tabla.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-027"
+    }
+   ],
+   "practica": "Ordena por punto de ebullición propano, butano, 1-propanol, ácido propanoico y propanal y justifica con el tipo de fuerza; di cuáles son solubles en agua."
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Predecir productos de reacciones de adición a alquenos y de sustitución en alcanos para obtener halogenuros y alcoholes.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=LRxNNkHh_Uw",
+     "tipo": "video",
+     "titulo": "Adición de HCl, HBr, HI a alquenos. Regla de Markovnikov",
+     "autor": "Germán Fernández",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Primera reacción de alquenos: adición de HX y regla de Markovnikov.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=QWKXsJCFTP8",
+     "tipo": "video",
+     "titulo": "HALOGENACIÓN DE ALQUENOS",
+     "autor": "Química Profe Germán",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Suma la adición de X2, el otro caso de adición del programa.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=FsFCJhqsuZQ",
+     "tipo": "video",
+     "titulo": "Introducción a la Halogenación Radicalaria de Alcanos",
+     "autor": "Germán Fernández",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Contrasta con los anteriores: en alcanos hay sustitución, no adición.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010"
+    }
+   ],
+   "practica": "Escribe las ecuaciones de eteno + HBr, propeno + HBr, eteno + Br2 y metano + Cl2 (luz) y nombra los productos; indica en cada una si es adición o sustitución."
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Escribir la oxidación de alcoholes y la combustión de hidrocarburos.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Cdr7Fu-CM_s",
+     "tipo": "video",
+     "titulo": "OXIDACIÓN DE ALCOHOLES",
+     "autor": "Quimicalino",
+     "idioma": "es",
+     "minutos": 10,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Conecta los alcoholes del paso 6 con aldehídos, cetonas y ácidos del paso 7.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011"
+    },
+    {
+     "url": "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=BYEVDo4iz4I",
+     "tipo": "video",
+     "titulo": "Combustión de Alcanos",
+     "autor": "Germán Fernández",
+     "idioma": "es",
+     "minutos": 10,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Cierra la oxidación con su caso extremo, la combustión.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-023"
+    }
+   ],
+   "practica": "Escribe y balancea la combustión completa del octano y la incompleta del propano; oxida 1-propanol y 2-propanol y di qué se obtiene."
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Escribir la formación de ésteres y amidas e identificar aminas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=78S-D4vKti4",
+     "tipo": "video",
+     "titulo": "Esterificación de Fischer",
+     "autor": "Basiquimicos Química y algo más",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Muestra el mecanismo de condensación ácido + alcohol que el libro solo enuncia.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-4-aminas-y-amidas",
+     "tipo": "articulo",
+     "titulo": "20.4 Aminas y amidas (Química 2ed)",
+     "autor": "OpenStax",
+     "idioma": "es",
+     "minutos": 30,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Añade aminas y la formación de amidas, ya sin repetir la esterificación; adelanta el enlace peptídico del paso 14.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-022"
+    }
+   ],
+   "practica": "Escribe la reacción de ácido acético + etanol y de ácido acético + metilamina, nombra los productos y marca el grupo funcional en cada uno."
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Clasificar polímeros por origen, estructura y comportamiento al calor.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=dfnCKYCWgi0",
+     "tipo": "video",
+     "titulo": "Qué es un Polímero. Clasificación, estructura, ejemplos y procesos de polimerización",
+     "autor": "Javier Valdés Gómez",
+     "idioma": "es",
+     "minutos": 15,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Visión general del tema con la clasificación; los mecanismos de polimerización se ven con detalle en el paso siguiente.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-013"
+    }
+   ],
+   "practica": "Revisa 10 objetos de tu casa, identifica el plástico por su código de reciclaje y clasifícalo como termoplástico, termoestable o elastómero."
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Diferenciar polimerización por adición y por condensación y escribir un ejemplo de cada una.",
+   "recursos": [
+    {
+     "url": "https://youtube.com/watch?pp=ygUOI3BvbGltZXJhY2nDs24%3D&v=MQBu623YhJs",
+     "tipo": "video",
+     "titulo": "Reacciones de polimerización - Polímeros de adición",
+     "autor": "ceroentropia",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Usa los alquenos del paso 9 como monómeros: etileno a polietileno.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-014"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=UuFALT4K3HI",
+     "tipo": "video",
+     "titulo": "Reacciones de polimerización - Polímeros de condensación",
+     "autor": "ceroentropia",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Usa la esterificación y la amidación del paso 11 para formar poliésteres y poliamidas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-014"
+    },
+    {
+     "url": "https://espanol.libretexts.org/Quimica/Qu%C3%ADmica_Introductoria,_Conceptual_y_GOB/Qu%C3%ADmica_para_Tiempos_Cambiantes_(Hill_y_McCreary)/10:_Pol%C3%ADmeros/10.03:_Polimerizaci%C3%B3n_por_Adici%C3%B3n_-_Uno___Uno___Uno__..._%C2%A1Da_Uno!",
+     "tipo": "articulo",
+     "titulo": "10.3: Polimerización por Adición",
+     "autor": "Hill y McCreary (LibreTexts Español)",
+     "idioma": "es",
+     "minutos": 25,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Texto para fijar el mecanismo de adición con ejemplos cotidianos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-024"
+    }
+   ],
+   "practica": "Dibuja 3 unidades repetidas de polietileno, PVC y nylon 6,6 a partir de sus monómeros y di si cada uno es de adición o de condensación."
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Explicar cómo la estructura y las fuerzas moleculares dan las propiedades de un polímero y reconocer proteínas y polisacáridos como polímeros.",
+   "recursos": [
+    {
+     "url": "https://espanol.libretexts.org/Bookshelves/Quimica/Qu%C3%ADmica_General/Mapa%3A_Qu%C3%ADmica_General%3A_Principios%2C_Patrones_y_Aplicaciones_(Averill)/12%3A_S%C3%B3lidos/12.08%3A_Pol%C3%ADmeros",
+     "tipo": "articulo",
+     "titulo": "12.8: Polímeros",
+     "autor": "Averill (LibreTexts Español)",
+     "idioma": "es",
+     "minutos": 30,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Relaciona estructura (lineal, ramificada, entrecruzada) y fuerzas con propiedades.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-024"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Dufnn1kqkuI",
+     "tipo": "video",
+     "titulo": "Enlace peptídico / Biología: proteínas",
+     "autor": "Ruben Sebastian",
+     "idioma": "es",
+     "minutos": 8,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Muestra las proteínas como poliamidas, usando la amida del paso 11.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-016"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=78I1qDQ8peU&xstg=CAMSBhUD-7L2Hw%3D%3D",
+     "tipo": "video",
+     "titulo": "Carbohidratos Oligosacáridos y Polisacáridos",
+     "autor": "Anita te explica",
+     "idioma": "es",
+     "minutos": 12,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Completa con los polisacáridos como polímeros naturales de condensación.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-016"
+    }
+   ],
+   "practica": "Explica por qué el polietileno de alta densidad es más rígido que el de baja densidad y por qué el hule vulcanizado es elástico; dibuja el enlace peptídico y el glucosídico."
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Argumentar el impacto ambiental del petróleo y de los plásticos y proponer acciones.",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/profeco/es/articulos/contaminacion-por-plastico?idiom=es",
+     "tipo": "articulo",
+     "titulo": "Contaminación por plástico",
+     "autor": "Profeco (Gobierno de México)",
+     "idioma": "es",
+     "minutos": 10,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Fuente oficial mexicana sobre el impacto de los plásticos de un solo uso; cierra la unidad de polímeros.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-029"
+    },
+    {
+     "url": "https://www.greenpeace.org/mexico/blog/66110/recuento-de-desastres-ambientales-de-pemex/",
+     "tipo": "articulo",
+     "titulo": "Recuento de desastres ambientales de Pemex",
+     "autor": "Greenpeace México",
+     "idioma": "es",
+     "minutos": 15,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Caso mexicano de la industria petrolera; es una fuente de organización ambientalista, contrástala con la del PNUMA.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-020"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=qEhZDHLgk5o",
+     "tipo": "video",
+     "titulo": "Plásticos y cambio climático, ¿cuál es la relación?",
+     "autor": "GAIA",
+     "idioma": "es",
+     "minutos": 10,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Une petróleo y plásticos en un solo argumento.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-015"
+    }
+   ],
+   "practica": "Escribe un texto de una página o una infografía con 3 acciones concretas para reducir el impacto de tu consumo de plásticos y combustibles, citando al menos dos de las fuentes."
+  }
+ ],
+ "horas_totales": 23.5,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "programa de estudios Química orgánica bachillerato DGB SEP pdf unidades",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dgb.sep.gob.mx/storage/recursos/2023/08/zoQ77rAGzF-TEMAS_SELECTOS_DE_QUIMICA_II-1.pdf",
+    "https://www.ugto.mx/colegionms/images/planes_estudio/2020/actualizacion/6semestre/Qumica_Orgnica.pdf"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "programa de estudio Química III Escuela Nacional Preparatoria UNAM química orgánica unidades pdf",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.cch.unam.mx/sites/default/files/Qu%C3%ADmica%20III-IV.pdf",
+    "https://www.cch.unam.mx/bibliotecadigital/_doc/objetos/Quimica IV.pdf",
+    "https://dgire.unam.mx/images/temarios/1501.pdf"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "https://www.cch.unam.mx/sites/default/files/Qu%C3%ADmica%20III-IV.pdf",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.cch.unam.mx/sites/default/files/Qu%C3%ADmica%20III-IV.pdf"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "hibridación del carbono sp3 sp2 sp química orgánica",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=GJo05JNYaA4",
+    "https://www.youtube.com/watch?v=JJPujh7CW7g&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=Cj1cTqrT5hw"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "destilación fraccionada del petróleo refinación fracciones",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=uWpBiObLi7A",
+    "https://www.youtube.com/watch?v=x1D6QFNR_G8"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "nomenclatura IUPAC alcanos alquenos alquinos química orgánica",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Rqc0J9jKgwk",
+    "https://www.youtube.com/watch?v=2cmV9r-5S-g"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "isomería estructural de cadena posición función y geométrica cis trans",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=yY_bS1jMnko",
+    "https://www.youtube.com/watch?v=QsNSorYOH5A",
+    "https://www.youtube.com/watch?v=4HbNBk5-VU4"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "fuerzas intermoleculares punto de ebullición solubilidad compuestos orgánicos grupos funcionales",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=hsD-s290Bic",
+    "https://www.youtube.com/watch?v=o_UQDxogtmw",
+    "https://www.youtube.com/watch?v=MMeYNPS9_HA"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "grupos funcionales alcoholes aldehídos cetonas ácidos carboxílicos halogenuros nomenclatura",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ltRnIpRHw2s",
+    "https://www.youtube.com/watch?v=aQWRlG_ZBw0",
+    "https://www.youtube.com/watch?v=HC2RPR3eOyE"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "reacciones de adición y eliminación alquenos alcanos halogenación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=LRxNNkHh_Uw",
+    "https://www.youtube.com/watch?v=QWKXsJCFTP8",
+    "https://www.youtube.com/watch?v=FsFCJhqsuZQ"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "oxidación de alcoholes aldehídos cetonas ácidos carboxílicos combustión de hidrocarburos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Cdr7Fu-CM_s",
+    "https://www.youtube.com/watch?v=RrT6MLkPd1U"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "esterificación ésteres amidas aminas reacción de condensación ácido carboxílico alcohol",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=78S-D4vKti4",
+    "https://www.youtube.com/watch?v=zSIx75FWlJ8"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "polímeros qué son clasificación naturales y sintéticos monómero química",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=dfnCKYCWgi0",
+    "https://www.youtube.com/watch?v=WjqupE4tTBI",
+    "https://www.youtube.com/watch?v=gq1UfYnjXRc"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "polimerización por adición y por condensación polietileno nylon poliéster",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=6xSmkCHd1YU",
+    "https://www.youtube.com/watch?v=UuFALT4K3HI",
+    "https://youtube.com/watch?pp=ygUOI3BvbGltZXJhY2nDs24%3D&v=MQBu623YhJs"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "impacto ambiental del plástico y la industria petrolera contaminación polímeros reciclaje",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=qEhZDHLgk5o",
+    "https://www.youtube.com/watch?v=0Tlwcvu66ww"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "proteínas y carbohidratos como polímeros naturales enlace peptídico enlace glucosídico",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=78I1qDQ8peU&xstg=CAMSBhUD-7L2Hw%3D%3D",
+    "https://www.youtube.com/watch?v=Dufnn1kqkuI"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "OpenStax Química 2ed hidrocarburos alcanos alquenos alquinos aromáticos nomenclatura",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-1-hidrocarburos",
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-ejercicios"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "portalacademico.cch.unam.mx petróleo compuestos del carbono Química IV material didáctico",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://portalacademico.cch.unam.mx/sites/default/files/2023-05/AZC_QUIMICA_IV_U1yU2.pdf",
+    "https://dgire.unam.mx/images/planes/cch/1607.pdf"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "OpenStax Química 2ed 20.2 Alcoholes y éteres, aldehídos cetonas ácidos carboxílicos ésteres aminas amidas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-2-alcoholes-y-eteres",
+    "https://openstax.org/books/química-2ed/pages/20-3-aldehidos-cetonas-acidos-carboxilicos-y-esteres"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "impacto ambiental extracción refinación petróleo México derrames contaminación petroquímica artículo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.greenpeace.org/mexico/blog/66110/recuento-de-desastres-ambientales-de-pemex/",
+    "https://es.mongabay.com/2026/05/pemex-deuda-ambiental-mexico-remediacion-estudio/"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "microplásticos plásticos contaminación océanos residuos plásticos México PNUMA informe resumen español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.unep.org/es/noticias-y-reportajes/reportajes/todo-lo-que-necesitas-saber-sobre-la-contaminacion-por-plasticos?lctg=255204127"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "OpenStax Química 2ed 20.4 Aminas y amidas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-4-aminas-y-amidas"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "combustión de hidrocarburos reacción alcanos oxígeno dióxido de carbono agua combustión completa incompleta",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=BYEVDo4iz4I",
+    "https://www.youtube.com/watch?v=Cm8sFKQWLHU"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "polimerización en espanol.libretexts.org polímeros de adición condensación química orgánica",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://espanol.libretexts.org/Quimica/Qu%C3%ADmica_Introductoria,_Conceptual_y_GOB/Qu%C3%ADmica_para_Tiempos_Cambiantes_(Hill_y_McCreary)/10:_Pol%C3%ADmeros/10.03:_Polimerizaci%C3%B3n_por_Adici%C3%B3n_-_Uno___Uno___Uno__..._%C2%A1Da_Uno!",
+    "https://espanol.libretexts.org/Bookshelves/Quimica/Qu%C3%ADmica_General/Mapa%3A_Qu%C3%ADmica_General%3A_Principios%2C_Patrones_y_Aplicaciones_(Averill)/12%3A_S%C3%B3lidos/12.08%3A_Pol%C3%ADmeros"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "https://portalacademico.cch.unam.mx/sites/default/files/2023-05/AZC_QUIMICA_IV_U1yU2.pdf",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://portalacademico.cch.unam.mx/sites/default/files/2023-05/AZC_QUIMICA_IV_U1yU2.pdf"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "site:youtube.com hibridación del carbono sp3 sp2 sp tetravalencia química orgánica explicación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/quim/quim2/quimIIvallejo/COMPUESTOS_DE_CARBONO_1.pdf"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "20.3 Aldehídos, cetonas, ácidos carboxílicos y ésteres Química 2ed",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-3-aldehidos-cetonas-acidos-carboxilicos-y-esteres"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "contaminación por plásticos qué son los plásticos de un solo uso impacto en el ambiente resumen",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/profeco/es/articulos/contaminacion-por-plastico?idiom=es",
+    "https://news.un.org/es/story/2023/06/1521687"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "espanol.libretexts.org química orgánica grupos funcionales estructura propiedades físicas punto de ebullición",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dcb.ingenieria.unam.mx/wp-content/themes/tempera-child/CoordinacionesAcademicas/FQ/Q/Articulos/a_Principales%20Grupos%20Funcionales%20en%20QO.pdf"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 35,
+  "usd": null,
+  "segundos": 2002,
+  "fetches": 3
+ }
+}
