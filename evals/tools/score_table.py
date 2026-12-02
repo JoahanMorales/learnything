@@ -1,7 +1,8 @@
 """Score table from judge v1 outputs (evals/judge.md §Salida).
 
 Usage: python -I evals/tools/score_table.py CODES.json JUDGE_DIR ROUND [BASE_ROUND]
-CODES.json maps "r1/T01" -> "J271". Each <JUDGE_DIR>/<code>.judge.md starts with
+CODES.json maps "r1/T01" -> "J271". JUDGE_DIR holds <code>.judge.md files, or is a pattern such as
+"evals/runs/{round}/judge-v1" holding <tema>.md files. Each <JUDGE_DIR>/<code>.judge.md starts with
 "<code> | D1 n | D2 n | D3 n | D4 n | D5 n | D6 n | D7 n". Prints a markdown table for ROUND and, with BASE_ROUND,
 the per-topic and per-dimension change against it.
 """
@@ -26,6 +27,8 @@ def load(codes, judge_dir, rnd):
         if r != rnd:
             continue
         path = os.path.join(judge_dir, f"{code}.judge.md")
+        if not os.path.exists(path):  # repo layout: runs/<round>/judge-v1/<tema>.md
+            path = os.path.join(judge_dir.replace("{round}", r), f"{tema}.md")
         if not os.path.exists(path):
             continue
         m = LINE.search(open(path, encoding="utf-8").read())
