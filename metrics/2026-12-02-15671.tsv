@@ -2,6 +2,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796177925	hook-digest	-	0	-	4427	-	claude-code
 1796177945	next	-	0	-	7531	-	claude-code
 1796177978	claim	EVAL-001	2	not-in-backlog	4548	yojanmoralesuwu-1	claude-code
@@ -11,3 +12,5 @@
 1796180113	hook-digest	-	0	-	3382	-	claude-code
 1796249489	inbox	-	0	-	4194	yojanmoralesuwu-1	claude-code
 1796249543	done	EVAL-001	3	no-claim	6413	yojanmoralesuwu-1	claude-code
+1796251338	hook-digest	-	0	-	3494	-	claude-code
+1796251662	hook-digest	-	0	-	3122	-	claude-code
