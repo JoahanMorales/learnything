@@ -1,0 +1,1587 @@
+{
+ "tema_id": "T05",
+ "generador": "agente-r2 (claude-sonnet-5-5 subagente, playbook v2)",
+ "notas": "Inglés es la lengua meta, por eso casi todo está en inglés (idioma preferido primero); un recurso en español (Blabbinit, paso 1) sirve de puente para B1. Sin temario: lista de 15 bloques esenciales en mapa_temario. 15 pasos en 12 semanas (≈ 1.25 pasos por semana a ~4 h: los pasos 11–14 son de ~2.5 h y se agrupan en dos por semana). Supone conocimientos básicos de programación; la ruta entrena el inglés, no los algoritmos. Las prácticas son ≈ 90 % de las horas (habla y escritura propias: grabar, comparar, repetir); el contenido es ≈ 4.6 h. Para bajar el riesgo de autoridad se prefirieron dominios institucionales (MIT, Harvard, Cornell, Cambridge, Google, Cambridge) y videos con audiencia observada; Tech Interview Handbook se descartó por no tener señales observables. Limitaciones: Pramp (paso 15) no tiene señales observadas; rm.coe.int (MCER) devuelve 403 al verificador, por eso la rúbrica B2 sale del handbook de Cambridge; BBC Learning English no fue accesible a la búsqueda (dominio bloqueado) y British Council falló en r1; business.purdue.edu y cco.purdue.edu dan error de certificado, así que no se usaron. Los minutos de artículos son estimados por longitud (~150 palabras/min para B1); los de videos y del tramo de Coursera son los observados. Pramp y Coursera (sin certificado) son gratuitos. Las preguntas finales usan una guía de Cornell pensada para pasantías, adaptada en la práctica a una empresa tecnológica.",
+ "mapa_temario": [
+  {
+   "subtema": "Qué significa B2 y diagnóstico inicial",
+   "paso": 1
+  },
+  {
+   "subtema": "Small talk y primeros minutos de la entrevista",
+   "paso": 2
+  },
+  {
+   "subtema": "Presentación profesional (Tell me about yourself)",
+   "paso": 3
+  },
+  {
+   "subtema": "Narrar experiencia: past simple y present perfect",
+   "paso": 4
+  },
+  {
+   "subtema": "Preguntas conductuales con STAR",
+   "paso": 5
+  },
+  {
+   "subtema": "Explicar conceptos técnicos con claridad",
+   "paso": 6
+  },
+  {
+   "subtema": "Pedir aclaraciones y reparar malentendidos",
+   "paso": 7
+  },
+  {
+   "subtema": "Pensar en voz alta al resolver un problema",
+   "paso": 8
+  },
+  {
+   "subtema": "Comprensión auditiva: habla rápida y acentos",
+   "paso": 9
+  },
+  {
+   "subtema": "Pronunciación y acento de palabra en términos técnicos",
+   "paso": 10
+  },
+  {
+   "subtema": "Comparar opciones y hablar de trade-offs",
+   "paso": 11
+  },
+  {
+   "subtema": "Condicionales para justificar y proponer",
+   "paso": 12
+  },
+  {
+   "subtema": "Preguntas finales al entrevistador",
+   "paso": 13
+  },
+  {
+   "subtema": "Negociación de la oferta",
+   "paso": 14
+  },
+  {
+   "subtema": "Simulacro completo de entrevista y autoevaluación",
+   "paso": 15
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "escalas de evaluación B2 (se explican en el recurso)",
+    "grabar con celular"
+   ],
+   "visto_en": [
+    1
+   ]
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "autoevaluación con las escalas de la p. 82"
+   ],
+   "visto_en": [
+    1
+   ]
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "charla social como apertura",
+    "escalas de la p. 82 para autoevaluar"
+   ],
+   "visto_en": [
+    2,
+    1
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "estructura presente-pasado-futuro (se reescribe en la práctica)"
+   ],
+   "visto_en": [
+    3
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "presentación del paso 3",
+    "present perfect y past simple para narrar"
+   ],
+   "visto_en": [
+    3,
+    4
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "past simple y present perfect en las explicaciones"
+   ],
+   "visto_en": [
+    4
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "registro cortés de la charla social",
+    "explicaciones en voz activa",
+    "10 preguntas del video del paso 1"
+   ],
+   "visto_en": [
+    2,
+    6,
+    1
+   ]
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "frases de aclaración",
+    "oraciones activas",
+    "presentación inicial",
+    "conocimientos de programación del usuario (supuesto del nivel técnico)"
+   ],
+   "visto_en": [
+    7,
+    6,
+    3
+   ]
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "criterio de pronunciación de las escalas del paso 1",
+    "video de Google del paso 8 para repetir 3 min"
+   ],
+   "visto_en": [
+    1,
+    8
+   ]
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "reducciones y enlaces",
+    "acento de palabra"
+   ],
+   "visto_en": [
+    9
+   ]
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "oraciones activas",
+    "narración del problema",
+    "acento en términos técnicos"
+   ],
+   "visto_en": [
+    6,
+    8,
+    10
+   ]
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "las 3 decisiones y su comparación",
+    "formas verbales de presente y pasado"
+   ],
+   "visto_en": [
+    11,
+    4
+   ]
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "presentación",
+    "frases de aclaración"
+   ],
+   "visto_en": [
+    3,
+    7
+   ]
+  },
+  {
+   "paso": 14,
+   "usa": [
+    "frases de trade-off",
+    "condicionales",
+    "petición de tiempo con tono cortés",
+    "tiempos verbales"
+   ],
+   "visto_en": [
+    11,
+    12,
+    7,
+    4
+   ]
+  },
+  {
+   "paso": 15,
+   "usa": [
+    "escalas de evaluación",
+    "presentación",
+    "STAR",
+    "narración de problema",
+    "trade-offs",
+    "condicionales",
+    "preguntas finales",
+    "contrapropuesta",
+    "acento de términos técnicos"
+   ],
+   "visto_en": [
+    1,
+    3,
+    5,
+    8,
+    11,
+    12,
+    13,
+    14,
+    10
+   ]
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Criterios de B2 y diagnóstico de tu punto de partida",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Nombrar los 4 criterios con que Cambridge califica el habla B2",
+    "Medir tu nivel actual con 5 respuestas grabadas"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Conversación breve (small talk) al inicio de la entrevista",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Abrir y sostener 4–6 turnos de conversación social con el entrevistador"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Presentación profesional (\"Tell me about yourself\")",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Decir en 30–90 s quién eres, tus logros con números y por qué encajas"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Narrar experiencia: past simple y present perfect",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Elegir el tiempo verbal correcto para trabajos terminados y vigentes"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Respuestas conductuales con el formato STAR",
+   "prerrequisitos": [
+    "c3",
+    "c4"
+   ],
+   "objetivos": [
+    "Contar una historia de 2 min con situación, tarea, acción y resultado"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Explicar conceptos técnicos con frases claras (voz activa)",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Explicar un concepto a una persona no técnica con oraciones actor-verbo-objeto"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Pedir aclaraciones y reparar malentendidos",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Pedir repetición o precisión con frases corteses sin perder el hilo"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Pensar en voz alta al resolver un problema técnico",
+   "prerrequisitos": [
+    "c6",
+    "c7"
+   ],
+   "objetivos": [
+    "Narrar las etapas de un problema de código: aclarar, proponer, implementar y probar"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Comprensión de habla rápida y acentos variados",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Reconocer reducciones y enlaces para entender al entrevistador sin subtítulos"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Acento de palabra en términos técnicos",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Colocar bien la sílaba tónica en 15 términos de tu área"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Comparar opciones con 'trade-off' y justificar una elección",
+   "prerrequisitos": [
+    "c6",
+    "c8"
+   ],
+   "objetivos": [
+    "Decir pros, contras y una recomendación en 60 s sobre una decisión técnica"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Condicionales para justificar y proponer",
+   "prerrequisitos": [
+    "c4",
+    "c11"
+   ],
+   "objetivos": [
+    "Formar primer y segundo condicional correctos al justificar una decisión"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Preguntas finales al entrevistador",
+   "prerrequisitos": [
+    "c3",
+    "c7"
+   ],
+   "objetivos": [
+    "Preparar 5 preguntas abiertas propias sobre equipo, rol y proceso"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Negociación de la oferta",
+   "prerrequisitos": [
+    "c11",
+    "c15",
+    "c12"
+   ],
+   "objetivos": [
+    "Responder a una oferta con agradecimiento, petición de tiempo y contrapropuesta con razón"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Simulacro de entrevista completa",
+   "prerrequisitos": [
+    "c5",
+    "c8",
+    "c10",
+    "c15",
+    "c12",
+    "c13"
+   ],
+   "objetivos": [
+    "Completar una sesión de 40 min en inglés y autoevaluarla con las escalas B2"
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Nombrar los 4 criterios de B2 y saber en qué banda estás hoy.",
+   "recursos": [
+    {
+     "url": "https://www.cambridgeenglish.org/images/167791-b2-first-handbook.pdf",
+     "tipo": "articulo",
+     "titulo": "B2 First Handbook for teachers (escalas de evaluación del Speaking)",
+     "autor": "Cambridge University Press & Assessment",
+     "idioma": "en",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: los 4 criterios oficiales (gramática y vocabulario, discurso, pronunciación, comunicación interactiva) con sus descriptores de banda, con los que mides tu avance en toda la ruta · Autoridad: Cambridge English, organismo que define el examen B2 First (institucional; sin señales numéricas).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "minutos_estimado": true,
+     "tramo": "PDF p. 82: escalas de Speaking nivel B2 (bandas 1, 3 y 5)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=rq_rc0XMhr8",
+     "tipo": "video",
+     "titulo": "10 Preguntas y Respuestas Comunes en una Entrevista de Trabajo en Inglés para Hispanohablantes",
+     "autor": "Blabbinit English",
+     "idioma": "es",
+     "minutos": 13,
+     "costo_usd": 0,
+     "por_que": "Agrega: las 10 preguntas típicas con respuestas modelo explicadas en español, que usas como banco para tu diagnóstico (el resto de la ruta pasa a lo técnico) · Autoridad: 142,485 vistas y 1,379 likes observados; es el único recurso en español, puente para un B1 antes del inglés técnico.",
+     "senales": {
+      "vistas": 142485,
+      "likes": 1379,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-03-12"
+     },
+     "obtenido_con": "q-027",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "(~3 h) Graba en tu celular 5 respuestas de 1 min (en inglés) a 5 de las 10 preguntas del video. Califica cada audio con las 4 escalas de la p. 82 (banda 1, 3 o 5 por criterio; la 3 es el nivel B2 aprobado) y anota una evidencia concreta por criterio. Éxito: tabla 5×4 con banda y evidencia, y 3 metas medibles para la semana 12 (por ejemplo, 'respuestas de 1 min con menos de 5 pausas largas')."
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Abrir y sostener 4–6 turnos de small talk con un entrevistador.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/careerdevelopment",
+     "tipo": "curso",
+     "titulo": "English for Career Development",
+     "autor": "University of Pennsylvania (Brian McManus y Robyn Turner)",
+     "idioma": "en",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué temas son apropiados en la charla inicial y cómo mantener la conversación con preguntas de seguimiento; no cubre la presentación profesional (paso 3) · Autoridad: curso de Penn para no nativos, rating 4.8 con 17,044 reseñas observadas; se puede cursar gratis sin certificado.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.8,
+      "resenas": 17044,
+      "publicado": null
+     },
+     "obtenido_con": "q-014",
+     "tramo": "Unit 4: Networking, videos 'What is Networking?' (5 min) y 'Making Small Talk' (6 min)"
+    }
+   ],
+   "practica": "(~2.75 h) Escribe 3 diálogos de 6 turnos (llegada a videollamada, llegada en persona, espera de 2 min antes de que empiece la entrevista) con los temas del video, y grábate leyendo ambos papeles. Éxito: cada diálogo tiene al menos 2 preguntas abiertas de seguimiento y dura menos de 90 s grabado a ritmo natural."
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Decir en 30–90 s quién eres, qué has hecho y por qué esa empresa.",
+   "recursos": [
+    {
+     "url": "https://careerservices.fas.harvard.edu/blog/2026/04/03/how-to-answer-tell-me-about-yourself/",
+     "tipo": "articulo",
+     "titulo": "How to Answer: 'Tell Me About Yourself'",
+     "autor": "Harvard FAS Mignone Center for Career Success",
+     "idioma": "en",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: la estructura presente-pasado-futuro, el límite de 1–2 min y tomar solo lo relevante para el puesto; el paso 2 no cubría esto · Autoridad: oficina de carreras de Harvard (dominio .edu).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-031",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "(~3 h) Escribe tres versiones de tu presentación (30, 60 y 90 s) con presente (tu trabajo actual), pasado (tu trayectoria) y futuro (por qué esa empresa), con al menos una cifra real de un proyecto técnico; grábalas. Éxito: cada versión cumple su tiempo ±5 s, incluye los 3 bloques y un logro con número."
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Elegir past simple o present perfect al hablar de tu trayectoria.",
+   "recursos": [
+    {
+     "url": "https://dictionary.cambridge.org/grammar/british-grammar/past-simple-or-present-perfect",
+     "tipo": "articulo",
+     "titulo": "Past simple or present perfect? (Cambridge Grammar)",
+     "autor": "Cambridge Dictionary / Cambridge University Press",
+     "idioma": "en",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: la regla de tiempo terminado frente a tiempo vigente, que necesitas para decir 'I've worked here for 3 years' frente a 'I worked there in 2022' · Autoridad: gramática de Cambridge University Press (dominio institucional).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "(~3 h) Escribe 10 oraciones sobre tu CV (5 en present perfect, 5 en past simple con fecha) y 5 preguntas 'Have you ever…?'; reescribe la presentación de 90 s del paso 3 con ellas y grábate 2 min contando tu trayectoria. Éxito: las 15 oraciones cumplen la regla de la página (sin palabra de tiempo terminado en present perfect; fecha en cada past simple) y la grabación no tiene errores de elección de tiempo en tus oraciones."
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Contar una historia conductual de 2 min en formato STAR.",
+   "recursos": [
+    {
+     "url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/",
+     "tipo": "articulo",
+     "titulo": "Using the STAR method for your next behavioral interview (worksheet included)",
+     "autor": "MIT Career Advising & Professional Development",
+     "idioma": "en",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: el formato STAR con reparto de tiempo (≈ 20 % situación, 10 % tarea, 60 % acción, 10 % resultado) y una hoja de trabajo para preparar 3–5 historias · Autoridad: oficina de carreras del MIT (dominio .edu).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-030",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://capd.mit.edu/resources/sample-interview-questions/",
+     "tipo": "articulo",
+     "titulo": "Sample Interview Questions",
+     "autor": "MIT Career Advising & Professional Development",
+     "idioma": "en",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: banco de preguntas del que eliges las 3 historias; no vuelve a explicar STAR · Autoridad: mismo organismo del MIT (dominio .edu).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-031",
+     "minutos_estimado": true,
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "(~3.5 h) Elige 3 preguntas conductuales del banco (conflicto, problema técnico difícil, error propio) y llena la hoja STAR de cada una con una cifra en el Resultado; cuéntalas en voz alta 2 min cada una y grábate. Éxito: la Acción ocupa al menos 70 s de los 120 s, cada resultado incluye una cifra y las acciones se narran en past simple (present perfect solo para un efecto que sigue vigente, según el paso 4)."
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Explicar un concepto técnico a una persona no técnica con oraciones claras.",
+   "recursos": [
+    {
+     "url": "https://developers.google.com/tech-writing/one/active-voice",
+     "tipo": "curso",
+     "titulo": "Active voice vs. passive voice (Technical Writing One)",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega: el patrón actor-verbo-objeto y cómo reescribir pasivas, que vuelve tus explicaciones más cortas y directas; trae ejercicios propios · Autoridad: curso oficial de Google (dominio institucional), 15 min estimados en la propia lección.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-005",
+     "tramo": "Lección 'Active voice' de Technical Writing One"
+    }
+   ],
+   "practica": "(~2.75 h) Elige 3 conceptos de tu área (por ejemplo API, caché, base de datos). Escribe para cada uno una explicación de 5 oraciones de menos de 20 palabras, reescribe cualquier pasiva en activa y dila 60 s grabado como si hablaras con alguien de ventas. Éxito: 0 oraciones pasivas sin razón, ninguna de más de 20 palabras, y puedes repetir la idea principal de cada explicación en una frase al día siguiente."
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Pedir repetición o precisión sin perder el hilo de la conversación.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=unuU4Ce6XcU",
+     "tipo": "video",
+     "titulo": "How to ask for clarification in English",
+     "autor": "Learn English with Cambridge",
+     "idioma": "en",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: frases corteses para pedir que repitan, aclaren o confirmen, que aún no habías visto (el paso 2 solo cubría charla social) · Autoridad: canal de Cambridge, 19,537 vistas y 204 likes observados.",
+     "senales": {
+      "vistas": 19537,
+      "likes": 204,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-12-21"
+     },
+     "obtenido_con": "q-020"
+    }
+   ],
+   "practica": "(~2.75 h) Reproduce 5 de las 10 preguntas del video del paso 1 y, antes de responder cada una, di una frase de aclaración distinta (repetición, significado de una palabra, confirmación 'Do you mean…?') y luego tu respuesta de 40 s; grábate. Éxito: 5 de 5 respuestas empiezan con una aclaración cortés distinta y en al menos 2 repites con tus palabras lo que entendiste antes de responder."
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Narrar un problema de código en inglés desde el enunciado hasta la prueba.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=6ZZX9iIgFoo",
+     "tipo": "video",
+     "titulo": "Prepare for Your Google Interview: Coding",
+     "autor": "Life at Google",
+     "idioma": "en",
+     "minutos": 5.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué evalúa un entrevistador en la parte de código (proceso y comunicación, no solo la respuesta), que da contenido a las frases del paso 7 · Autoridad: canal institucional de Google, 1,081,795 vistas y 34,332 likes observados.",
+     "senales": {
+      "vistas": 1081795,
+      "likes": 34332,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-07-01"
+     },
+     "obtenido_con": "q-034"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=wwIysnVmAUg",
+     "tipo": "video",
+     "titulo": "How to: Work at Google — Example Coding/Engineering Interview",
+     "autor": "Google Students",
+     "idioma": "en",
+     "minutos": 24,
+     "costo_usd": 0,
+     "por_que": "Agrega: una entrevista completa de código con aclaraciones, narración y pruebas, para imitar el orden y las frases · Autoridad: canal institucional de Google, 260,924 vistas y 5,851 likes observados.",
+     "senales": {
+      "vistas": 260924,
+      "likes": 5851,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-11-16"
+     },
+     "obtenido_con": "q-034",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "(~3.25 h) Con 3 problemas que ya sepas resolver (por ejemplo two-sum o invertir una cadena), practica 15 min cada uno hablando en inglés: reformula el problema, haz 2 preguntas de aclaración, explica tu enfoque, programa narrando y prueba un ejemplo. Graba pantalla y voz. Éxito: cada grabación cumple al menos 6 de estos 8 puntos: reformular, 2 aclaraciones, enfoque, narración, silencio máximo de 10 s, caso de prueba, complejidad dicha en voz alta, cierre. (Supone que ya sabes programar; el paso entrena el inglés, no el algoritmo.)"
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Entender al entrevistador a ritmo real y con otro acento, sin subtítulos.",
+   "recursos": [
+    {
+     "url": "https://m.youtube.com/watch?pp=ygURI2xlYXJuaW5nX3JhcGlkbHk%3D&v=78YSJaWPzhg",
+     "tipo": "video",
+     "titulo": "The Secret to Understand Fast-Talking Native English Speakers",
+     "autor": "mmmEnglish",
+     "idioma": "en",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo funcionan las reducciones y el enlace de sonidos, para oír lo que antes se perdía en la entrevista · Autoridad: canal con 847,004 vistas y 28,158 likes observados.",
+     "senales": {
+      "vistas": 847004,
+      "likes": 28158,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-09-14"
+     },
+     "obtenido_con": "q-007"
+    },
+    {
+     "url": "https://m.youtube.com/watch?v=21pmwl0hrME&pp=ygUNI2dvb2dsZWNvZGluZw%3D%3D",
+     "tipo": "video",
+     "titulo": "Google India Engineers in a Mock Coding Interview",
+     "autor": "Life at Google",
+     "idioma": "en",
+     "minutos": 15.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: audio de entrevista real con acento indio para dictado y shadowing; solo usas la parte oral, no el algoritmo · Autoridad: canal institucional de Google, 264,463 vistas y 7,193 likes observados.",
+     "senales": {
+      "vistas": 264463,
+      "likes": 7193,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-06-21"
+     },
+     "obtenido_con": "q-006",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "(~3 h) Del video de Google India, transcribe 10 frases del entrevistador sin subtítulos (máx. 3 escuchas cada una), compáralas con los subtítulos y marca las reducciones y enlaces que fallaste; luego haz shadowing de 5 de ellas y repite 3 min del video de Google del paso 8 (acento distinto). Éxito: al menos 85 % de palabras correctas en el dictado y una lista de 10 reducciones o enlaces identificados con su forma completa."
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Colocar el acento en 15 términos técnicos de tu área.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=pRXsIthxgH8&vl=en",
+     "tipo": "video",
+     "titulo": "Intro to Word Stress: American English Pronunciation",
+     "autor": "Rachel's English",
+     "idioma": "en",
+     "minutos": 4.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: la regla de la sílaba tónica y por qué las átonas se reducen, base para pronunciar palabras largas · Autoridad: canal con 268,243 vistas y 1,502 likes observados.",
+     "senales": {
+      "vistas": 268243,
+      "likes": 1502,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2009-07-09"
+     },
+     "obtenido_con": "q-028"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=IArRR68KLGQ",
+     "tipo": "video",
+     "titulo": "Stop Mispronouncing These TECH Words!",
+     "autor": "Easy ENGLISH with James",
+     "idioma": "en",
+     "minutos": 12.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: términos de TI pronunciados por un hablante nativo, con los que verificas tu práctica · Autoridad: 13,345 vistas y 686 likes observados.",
+     "senales": {
+      "vistas": 13345,
+      "likes": 686,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-07-07"
+     },
+     "obtenido_con": "q-029",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "(~2.75 h) Haz una lista de 15 términos de tu trabajo (incluye los del video de James y algunos tuyos). Marca la sílaba tónica de cada uno con la regla del video de Rachel, grábalos en una frase y compara los del video de James con su pronunciación. Éxito: los términos del video de James coinciden en la sílaba tónica con su audio; para tus términos propios, una segunda grabación 24 h después mantiene el mismo acento en 12 de 15."
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Comparar dos opciones técnicas con pros, contras y una recomendación.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=D9aJ8ZulIn0",
+     "tipo": "video",
+     "titulo": "Talking about Pros & Cons in English [Advanced English Conversation Skills]",
+     "autor": "Speak Confident English",
+     "idioma": "en",
+     "minutos": 10.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: frases para hablar de pros y contras en conversación y pasar del análisis a una recomendación; el paso 8 solo pedía narrar el problema · Autoridad: canal de inglés con 72,560 vistas y 2,681 likes observados; su nivel rotulado 'advanced' queda un poco por encima de B1, a propósito, para llegar a B2.",
+     "senales": {
+      "vistas": 72560,
+      "likes": 2681,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-10-21"
+     },
+     "obtenido_con": "q-036"
+    }
+   ],
+   "practica": "(~2.5 h) Elige 3 decisiones técnicas que conozcas (por ejemplo caché frente a consulta directa, monolito frente a microservicios, SQL frente a NoSQL). Para cada una di en 60 s: 2 pros, 2 contras con las frases del video, 'trade-off' al menos una vez y una recomendación, con oraciones activas (paso 6). Grábate. Éxito: cada grabación tiene 2 pros, 2 contras, una recomendación y al menos 3 frases distintas del video."
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Justificar una elección hipotética con primer y segundo condicional.",
+   "recursos": [
+    {
+     "url": "https://dictionary.cambridge.org/grammar/british-grammar/conditionals",
+     "tipo": "articulo",
+     "titulo": "Conditionals (Cambridge Grammar)",
+     "autor": "Cambridge Dictionary / Cambridge University Press",
+     "idioma": "en",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega: la gramática de primer y segundo condicional (if + presente → will; if + pasado → would), que convierte tu comparación del paso 11 en propuestas y escenarios · Autoridad: gramática de Cambridge University Press (dominio institucional).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-026",
+     "minutos_estimado": true,
+     "tramo": "Secciones de primer y segundo condicional"
+    }
+   ],
+   "practica": "(~2.75 h) Retoma tus 3 decisiones del paso 11 y agrega a cada una 2 condicionales: uno de primer condicional ('If traffic grows, we will…') y uno de segundo ('If we used…, we would…'). Escríbelas, revísalas con la regla de la página y di cada decisión completa en 90 s grabado. Éxito: 6 condicionales con la forma correcta según la página (sin will ni would dentro del if) y la grabación de 90 s los incluye."
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Preparar y decir 5 preguntas finales abiertas para el entrevistador.",
+   "recursos": [
+    {
+     "url": "https://career.cornell.edu/blog/2024/04/10/10-questions-to-ask-an-employer-when-interviewing-for-an-internship/",
+     "tipo": "articulo",
+     "titulo": "10 questions to ask an employer when interviewing for an internship",
+     "autor": "Cornell University Career Services",
+     "idioma": "en",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega: modelos de preguntas finales sobre el rol, el equipo y el aprendizaje, que cierran la entrevista que el paso 8 solo deja abierta · Autoridad: oficina de carreras de Cornell (dominio .edu).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-032",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "(~2.5 h) Escribe 5 preguntas finales abiertas para una empresa tecnológica real que te interese (equipo, producto, proceso), adaptando los modelos del artículo, y ensaya un cierre de 2 min: agradecer, hacer 2 preguntas, y, si la respuesta no queda clara, una aclaración del paso 7 con una pregunta de seguimiento. Éxito: 5 preguntas distintas (no de sí/no) y una grabación de 2 min con agradecimiento, 2 preguntas y una aclaración."
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Responder a una oferta: agradecer, pedir tiempo y hacer una contrapropuesta con razón.",
+   "recursos": [
+    {
+     "url": "https://www.pon.harvard.edu/daily/salary-negotiations/negotiate-salary-3-winning-strategies/",
+     "tipo": "articulo",
+     "titulo": "How to Negotiate Salary: 3 Winning Strategies",
+     "autor": "Program on Negotiation, Harvard Law School",
+     "idioma": "en",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega: estrategias y frases para negociar una oferta (idea nueva: dinero y contrapropuesta, no preguntas de cierre) · Autoridad: Program on Negotiation de Harvard (dominio .edu).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-033",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "(~2.5 h) Escribe un guion de llamada de 3 min en la que un recruiter ofrece un sueldo: agradeces, pides un día para pensar, haces una contrapropuesta con una razón y propones un trato con un condicional del paso 12 ('If we could agree on…, I would be ready to accept'). Ensáyalo en voz alta y grábalo. Éxito: la grabación tiene agradecimiento, petición de tiempo, contrapropuesta con razón y un condicional correcto, sin errores de tiempo verbal en tu guion."
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Completar y autoevaluar una sesión de 40 min en inglés.",
+   "recursos": [
+    {
+     "url": "https://www.pramp.com/faq",
+     "tipo": "articulo",
+     "titulo": "FAQ for our Free Online Mock Interviews & Coding Problems",
+     "autor": "Pramp",
+     "idioma": "en",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo funciona una sesión par a par de 30–40 min por turno (reservar, roles, formulario de feedback) para organizar el simulacro; es el único recurso del paso porque todo lo demás se practica con lo visto · Autoridad: sitio oficial de la plataforma gratuita de práctica; sin señales observadas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-018",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "(~3.75 h) Haz 2 simulacros de 40 min en inglés (con un par de la plataforma o un amigo) más 1 grabación individual de las 5 respuestas del paso 1. Cada sesión incluye presentación (3), una historia STAR (5), un problema narrado (8), una comparación con trade-offs y condicionales (11–12), tus preguntas finales (13) y 2 min de contrapropuesta (14). Autoevalúa con las escalas del paso 1 y compara con tu diagnóstico. Éxito: al menos 2 de los 4 criterios suben una banda respecto al paso 1 y cumples las 3 metas escritas allí."
+  }
+ ],
+ "horas_totales": 47.94,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "B2 First CEFR can-do statements what B1 to B2 means speaking listening",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.cambridgeenglish.org/images/167791-b2-first-handbook.pdf",
+    "https://www.cambridgeenglish.org/why-choose-us/english-at-work/can-do/",
+    "https://rm.coe.int/1680459f97/",
+    "https://www.cambridgeenglish.org/latinamerica/Images/167791-b2-first-handbook.pdf",
+    "https://www.cambridgeenglish.org/Images/181310-first-information-for-candidates-.pdf",
+    "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/16802fc1bf",
+    "https://rm.coe.int/a-cefr-reference-guide-for-assessment-tasks-reading-and-listening/1680a9178e",
+    "https://www.cambridgeenglish.org/tr/Images/167791-cambridge-english-first-handbook.pdf",
+    "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2018/1680787989",
+    "https://www.cambridgeenglish.org/Images/608126-b2-first-information-for-candidates-booklet.pdf"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "English for software engineers technical interview communication vocabulary course",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.cambly.com/english/courses/632ca0947739bd98d3b297de",
+    "https://www.udemy.com/course/english-for-software-engineers-speak-like-a-pro/",
+    "https://www.udemy.com/course/english-for-tech/",
+    "https://en.training.qatestlab.com/course/preparing-for-a-tech-interview/",
+    "https://speaktechenglish.com/product/english-for-interviews/",
+    "https://speaktechenglish.com/product/english-for-programmers/",
+    "https://svtechenglish.com/academy",
+    "https://app.speaktechenglish.com/knowledge-base/how-to-speak-in-a-tech-job-interview-in-english",
+    "https://speaktechenglish.com/learn-english-for-developers/",
+    "https://svtechenglish.com/academy/tech-vocabulary-foundations"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "how to answer \"tell me about yourself\" software engineer interview English",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=0PN_W-7fBRo",
+    "https://www.youtube.com/watch?v=Mp_8tPwCr94",
+    "https://www.youtube.com/watch?v=ZcNT-FoLJ3o",
+    "https://www.youtube.com/watch?v=nfh-xoT58r8",
+    "https://www.youtube.com/watch?v=MOX7T8h9xHA",
+    "https://www.youtube.com/watch?v=5gxNDGPE3Vg",
+    "https://www.youtube.com/watch?v=QM0sgi_Feag",
+    "https://www.youtube.com/watch?v=OPZuKCh2FRw",
+    "https://www.youtube.com/watch?v=pNOATkbFMcI",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=aJdA4eD7rkA"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "STAR method behavioral interview questions software engineer how to answer",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.techinterviewhandbook.org/behavioral-interview/",
+    "https://www.techinterviewhandbook.org/software-engineering-interview-guide/",
+    "https://www.techinterviewhandbook.org/star-format",
+    "https://www.techinterviewhandbook.org/behavioral-questions/",
+    "https://www.techinterviewhandbook.org/behavioral-interview-questions/",
+    "https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/",
+    "https://www.techinterviewhandbook.org/self-introduction/",
+    "https://www.techinterviewhandbook.org/behavioral-interview-rubrics/",
+    "https://www.techinterviewhandbook.org/blog/getting-a-tech-job-as-an-undergraduate/",
+    "https://www.techinterviewhandbook.org/interview-formats-top-companies/"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "Technical Writing One course clear sentences active voice",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developers.google.com/tech-writing/one/active-voice",
+    "https://developers.google.com/tech-writing/one",
+    "https://developers.google.com/tech-writing/one/summary",
+    "https://developers.google.com/tech-writing/one/short-sentences",
+    "https://developers.google.com/tech-writing/for-instructors/one/instructors-guide",
+    "https://developers.google.com/tech-writing/course-summaries/one",
+    "https://developers.google.com/tech-writing/for-instructors",
+    "https://developers.google.com/tech-writing/error-messages/be-concise",
+    "https://developers.google.com/tech-writing/accessibility/self-study/editing-accessibility",
+    "https://developers.google.com/tech-writing/two/editing"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "think out loud during coding interview communicate your thought process",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=c1gjL47uH3w",
+    "https://m.youtube.com/watch?v=21pmwl0hrME&pp=ygUNI2dvb2dsZWNvZGluZw%3D%3D",
+    "https://www.youtube.com/watch?v=sv42PpY-nK8",
+    "https://www.youtube.com/watch?v=U3RtWqodZ8U",
+    "https://www.youtube.com/watch?v=1sW9Ub0MO0A",
+    "https://www.youtube.com/watch?v=Wr0ghZCNQhY",
+    "https://www.youtube.com/watch?v=Q4C3ZRJLnac",
+    "https://www.youtube.com/watch?v=IvLbLUh17n8",
+    "https://www.youtube.com/watch?v=Xr945F-tlTI",
+    "https://www.youtube.com/watch?v=17Iia-2yYW4"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "English connected speech reductions linking understanding fast native speakers",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?pp=ygURI2xlYXJuaW5nX3JhcGlkbHk%3D&v=78YSJaWPzhg",
+    "https://www.youtube.com/watch?v=xPUEG8F4kSE",
+    "https://www.youtube.com/watch?v=o5JrAE9ixXE&vl=en",
+    "https://www.youtube.com/watch?v=Fd_5InpVuSQ",
+    "https://www.youtube.com/watch?v=tVviN-3SYEc",
+    "https://www.youtube.com/watch?v=y1LNxWqqG6o",
+    "https://www.youtube.com/watch?v=WxmEQsI_epM",
+    "https://www.youtube.com/watch?v=oy9y8iybY0k",
+    "https://www.youtube.com/watch?v=h6GSHY_rpMU"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "present perfect vs past simple talking about experience lesson",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ngaxO7qcs3A",
+    "https://m.youtube.com/watch?pp=ygUZI3ByZXNlbnRwZXJmZWN0dGVuc2V1c2FnZQ%3D%3D&v=JS1tayhjtBg",
+    "https://www.youtube.com/watch?v=W2QGP4-veEg",
+    "https://www.youtube.com/watch?v=k-GGWCU94N0",
+    "https://www.youtube.com/watch?v=INZsxAJy7uA",
+    "https://www.youtube.com/watch?v=VNfkhw96KBg",
+    "https://www.youtube.com/watch?v=csYLnX8Io9E",
+    "https://www.youtube.com/watch?v=HBpcWSThQck",
+    "https://www.youtube.com/watch?v=3dx796FXkBI",
+    "https://www.youtube.com/watch?v=X3v7HYnZBMc"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "Rachel's English American English connected speech linking consonant to vowel reductions",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLrqHrGoMJdTRIwCX-8v2TzNskf2U_eY24",
+    "https://www.youtube.com/watch?v=6ziKkSig0jM",
+    "https://www.youtube.com/watch?v=cgbKlupt7l8",
+    "https://www.youtube.com/watch?v=EvhZPWJSub4",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5383264/",
+    "https://www.youtube.com/watch?v=9derTNI-Ljo",
+    "https://arxiv.org/pdf/2507.19026",
+    "https://www.youtube.com/watch?v=aEB5CEsfLJI",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10019995"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "present perfect past simple work experience job interview English grammar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dictionary.cambridge.org/grammar/british-grammar/past-simple-or-present-perfect",
+    "https://dictionaryblog.cambridge.org/2018/12/26/he-decided-he-was-deciding-hes-decided-choosing-the-correct-past-tense/",
+    "https://www.englishgrammar.org/present-perfect-vs-past-simple-finished-and-unfinished-time-exercise/",
+    "https://learningenglish.voanews.com/a/everyday-grammar-simple-past-and-present-perfect/2752310.html",
+    "https://www.englishgrammar.org/present-perfect-vs-past-simple-exercise/",
+    "https://www.englishgrammar.org/present-perfect-simple/",
+    "https://dictionary.cambridge.org/grammar/british-grammar/past-perfect-simple-or-past-perfect-continuous",
+    "https://dictionary.cambridge.org/us/grammar/british-grammar/past-continuous-or-past-simple",
+    "https://www.englishgrammar.org/simple-past-vs-present-perfect-vs-simple-present-vs-past-perfect/",
+    "https://www.englishgrammar.org/present-perfect-experience-vs-specific-time-exercise/"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "how to pronounce programming and tech terms correctly English developers",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=9LD50VCCCiw&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/playlist?list=PLH-PFeCeCjYAex19qJdPZwNAUnwMnFLsm",
+    "https://www.youtube.com/shorts/7mGUAp_-_FQ",
+    "https://www.youtube.com/watch?v=oZ_UH-it3_0",
+    "https://www.youtube.com/shorts/EYenirhLlok",
+    "https://www.youtube.com/watch?v=jh8-rpoJPp0&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=Oh9STp2TZFI",
+    "https://www.youtube.com/watch?v=-ndKLvAFXPw",
+    "https://www.youtube.com/watch?v=rSViSA-NIuc",
+    "https://www.youtube.com/watch?v=0cQi_i-Vdpc"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "English phrases to compare options discuss trade-offs pros and cons technical discussion",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.allearsenglish.com/how-to-talk-about-the-trade-offs",
+    "https://speaktechenglish.com/talk-about-trade-offs-in-english/",
+    "https://synonymwordz.com/formal-synonyms-for-pros-and-cons/",
+    "https://learnzgrammar.com/formal-synonyms-for-pros-and-cons/",
+    "https://funfluen.com/learn/guides/compare-options-in-english-explain-the-difference-and-make-a-choice/",
+    "https://svtechenglish.com/academy/technical-writing/lesson-5",
+    "https://grammarschoolx.com/formal-ways-to-say-pros-and-cons/",
+    "https://funfluen.com/learn/guides/comparing-two-options-clearly-in-spoken-english/",
+    "https://grammarglides.com/other-ways-to-say-pros-and-cons/"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "questions to ask the interviewer at the end of a software engineering interview",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.techinterviewhandbook.org/final-questions/",
+    "https://www.techinterviewhandbook.org/behavioral-interview-questions/",
+    "https://www.techinterviewhandbook.org/questions-to-ask",
+    "https://www.techinterviewhandbook.org/behavioral-questions/",
+    "https://www.techinterviewhandbook.org/best-practice-questions/",
+    "https://www.techinterviewhandbook.org/coding-interview-cheatsheet/",
+    "https://www.techinterviewhandbook.org/algorithms/oop/",
+    "https://www.techinterviewhandbook.org/algorithms/array/",
+    "https://www.techinterviewhandbook.org/behavioral-interview/",
+    "https://www.techinterviewhandbook.org/during-coding-interview"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "Coursera English for career development job interview course free audit",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.coursera.org/learn/careerdevelopment",
+    "https://www.coursera.org/learn/art-of-job-interview",
+    "https://www.coursera.org/specializations/english-interview-resume",
+    "https://www.coursera.org/learn/successful-interviewing",
+    "https://www.coursera.org/specializations/career-discovery",
+    "https://www.coursera.org/learn/software-developer-career-guide-and-interview-preparation",
+    "https://www.coursera.org/learn/packt-it-career-acceleration-job-interviews-resumes-and-growth-fzc6w",
+    "https://www.coursera.org/learn/packt-interviewing-skills-for-jobs-ace-the-job-interview-2ijav",
+    "https://www.coursera.org/learn/communication-skills-interviews-group-discussions",
+    "https://www.coursera.org/browse/language-learning/learning-english"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "mock technical interview practice free peer English Pramp interviewing.io",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dev.to/alex_hunter_44f4c9ed6671e/best-mock-interview-platforms-in-2026-free-and-paid-options-compared-i80",
+    "https://scale.jobs/blog/best-mock-interview-platforms-tech-jobs",
+    "https://aiineducation.io/tools/pramp",
+    "https://prachub.com/resources/7-best-ai-mock-interview-platforms-in-2026-ranked-by-real-engineers",
+    "https://www.phantomcodeai.com/blogs/mock-interview-platform-free-trial-for-coding-practice",
+    "https://copilotinterview.com/blog/pramp-vs-interviewing-io",
+    "https://heyytechy.com/pramp-interviewing-io-senior-engineering-interview-practice/",
+    "https://mockif.com/peer-interview-practice",
+    "https://adaptit.pro/best-free-mock-interview-websites/",
+    "https://careerswami.com/free-mock-interview-platforms-software-engineers/"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "salary negotiation software engineer email scripts what to say",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.kalzumeus.com/2016/06/03/kalzumeus-podcast-episode-12-salary-negotiation-with-josh-doody/",
+    "https://www.techinterviewhandbook.org/negotiation/",
+    "http://utility.kalzumeus.com/feed/",
+    "http://utility.kalzumeus.com/blog/",
+    "https://www.techinterviewhandbook.org/negotiation-rules/",
+    "https://www.kalzumeus.com/2012/09/17/ramit-sethi-and-patrick-mckenzie-on-getting-your-first-consulting-client/",
+    "https://www.kalzumeus.com/greatest-hits/",
+    "https://www.kalzumeus.com/2019/3/18/two-years-at-stripe/",
+    "http://utility.kalzumeus.com/about/",
+    "https://www.kalzumeus.com/feed/podcast/"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "mock coding interview full session candidate explains approach clarifying questions feedback",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=1sW9Ub0MO0A",
+    "https://www.youtube.com/watch?v=arhCUycHyNE",
+    "https://www.youtube.com/watch?v=gzpb4h2mnd4",
+    "https://www.youtube.com/watch?v=t3qZR6Qjy-c",
+    "https://m.youtube.com/watch?v=zhazoR0aC0M",
+    "https://www.youtube.com/watch?v=yju4zwKSriI",
+    "https://www.youtube.com/watch?v=NfTmKbNXqfw",
+    "https://www.youtube.com/playlist?list=PLlasXeu85E9cciv04MYWscodnbRFqACsH",
+    "https://www.youtube.com/watch?v=B7Vz_wNSqr0",
+    "https://www.youtube.com/watch?v=Q4C3ZRJLnac"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "Pramp free peer mock interviews how it works",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.pramp.com/faq",
+    "https://www.pramp.com/",
+    "https://www.pramp.com/invt/6Yq9OdqQ4dtMMBzY49YY",
+    "https://blog.pramp.com/pramp-is-now-exponent-practice-improved-peer-mock-interviews-d05b9d3abde1?gi=58824a482b32",
+    "https://www.pramp.com/interview-with-friends",
+    "https://blog.pramp.com/why-we-created-pramp-6fb05da7065e?gi=d52ddbe162d2",
+    "https://www.pramp.com/dev/uc-behavioral",
+    "https://www.pramp.com/about",
+    "https://blog.pramp.com/the-anatomy-of-a-behavioral-interview-38ba7b67d276?gi=01abb6ef24b4",
+    "https://blog.pramp.com/top-8-mistakes-in-technical-interviews-according-to-data-27d2572bda1f?gi=f6e18c8d78a1"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "Cambridge English B2 First speaking test example video real candidates",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=MZjUuRCSHek",
+    "https://www.youtube.com/watch?v=t7qXWF1sXDI",
+    "https://www.youtube.com/watch?v=kASNrQNzaks",
+    "https://m.youtube.com/watch?v=MZjUuRCSHek&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=J2zDT5JmObM",
+    "https://www.youtube.com/watch?v=zrddngsML-o",
+    "https://www.youtube.com/watch?v=fUa-l3HkGRE",
+    "https://www.youtube.com/watch?v=nTFgUmHtRzE",
+    "https://www.youtube.com/watch?v=Fn3ZSydevq4",
+    "https://www.youtube.com/watch?v=F4CSkCqwAjw"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "how to ask for clarification in English meeting \"could you clarify\" paraphrase what you heard",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=unuU4Ce6XcU",
+    "https://www.youtube.com/watch?v=qE_k_0SUm_w",
+    "https://www.youtube.com/watch?v=Z62uidWNWLo",
+    "https://www.youtube.com/watch?v=1QZBtsJ-dV8",
+    "https://www.youtube.com/watch?v=BwY72xHi460",
+    "https://www.youtube.com/watch?v=0jjKb2QTr3o",
+    "https://www.youtube.com/watch?v=CYGy_nRzdxU",
+    "https://www.youtube.com/watch?v=MBjHz8OeR9c&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=YAOksjQK03M",
+    "https://www.youtube.com/watch?v=qXTVVHcYwcY"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "Technical Writing One clear sentences specific verbs \"there is\" \"there are\" reduce",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developers.google.com/tech-writing/one/clear-sentences",
+    "https://developers.google.com/tech-writing/one/summary",
+    "https://developers.google.com/style/word-list"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "how to pronounce Linux SQL nginx Kubernetes GUI cache tech words correctly",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=UG_TDb-n7sI",
+    "https://www.youtube.com/watch?v=iIOCNA5z_bA",
+    "https://www.youtube.com/watch?v=2RxYx6ibmEg",
+    "https://www.youtube.com/watch?v=7HyUmkvrZ68",
+    "https://www.youtube.com/watch?v=lNxdDKmIllQ/",
+    "https://www.youtube.com/watch?v=kTzuEB82hFs",
+    "https://www.youtube.com/watch?v=HBTwLy8K35w",
+    "https://www.youtube.com/watch?v=QBlRQTHEVNs",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=kTzuEB82hFs",
+    "https://www.youtube.com/shorts/EYenirhLlok"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "explain trade-offs in system design interview how to talk about pros and cons English",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=EHTKLTG-QJE",
+    "https://www.youtube.com/watch?v=EyzbgZdibNw",
+    "https://www.youtube.com/shorts/5G_d7FBJi2M",
+    "https://www.youtube.com/watch?v=g5QON5P7jzk",
+    "https://www.youtube.com/watch?v=XvJpTEz2kqA",
+    "https://www.youtube.com/watch?v=UIzuyj2-JDY",
+    "https://www.youtube.com/watch?v=YHjH1VfUU6Q",
+    "https://www.youtube.com/watch?v=ThjBc80X_hU",
+    "https://www.youtube.com/shorts/fkinWDK5Dsg",
+    "https://www.youtube.com/shorts/W37oTjrWv8E"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "English for IT professionals explain technical problem to non-technical person simple words",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=59Vn0HdejVI",
+    "https://www.youtube.com/watch?v=pGK2EuLXL7A",
+    "https://www.youtube.com/watch?v=9ZSSxDYt5R8",
+    "https://www.youtube.com/watch?v=G1Yn562lncg",
+    "https://www.youtube.com/watch?v=3c5CjQNtncQ",
+    "https://www.youtube.com/watch?v=KTp5KYxVKdU",
+    "https://www.youtube.com/watch?v=6Fx2dDs4qdU",
+    "https://www.youtube.com/watch?v=dA2zO7bBQCM",
+    "https://www.youtube.com/watch?v=ljjZUdGkDR8",
+    "https://www.youtube.com/watch?v=LDi2He8b-Uk"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "entrevista técnica en inglés para programadores frases y preguntas comunes cómo prepararse",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://commongroundinternational.com/learning-english/10-pistas-entrevistas-de-programadores/",
+    "https://blogdelingles.com/entrevistas-de-trabajo-en-ingles-para-puestos-it-en-2025-guia-actualizada-para-hispanohablantes/",
+    "https://www.interviewhack.ai/blog/como-preparar-una-entrevista-tecnica-en-ingles-desde-latam",
+    "https://www.interviewhack.ai/blog/entrevista-tecnica-en-ingles-frases-estrategias",
+    "https://www.langcapture.com/es/blog/technical-interview-english-for-software-engineers",
+    "https://extrabrain.app/blog/entrevista-tecnica-en-ingles/",
+    "https://www.parlango.com/entrevista-tecnica-en-ingles/",
+    "https://www.datosgratis.net/entrevistas-de-trabajo-en-usa-para-informaticos/",
+    "https://alexertech.substack.com/p/los-ejercicios-mas-comunes-en-las"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "conditionals first conditional second conditional would if explaining options grammar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dictionary.cambridge.org/grammar/british-grammar/conditionals-if",
+    "https://dictionary.cambridge.org/grammar/british-grammar/conditionals",
+    "https://dictionary.cambridge.org/dictionary/english/if?q=if_1",
+    "https://dictionary.cambridge.org/us/grammar/british-grammar/would",
+    "https://dictionary.cambridge.org/dictionary/english/conditional",
+    "https://dictionary.cambridge.org/grammar/british-grammar/conditionals-typical-errors",
+    "https://dictionary.cambridge.org/dictionary/english/clause",
+    "https://dictionary.cambridge.org/dictionary/english/would",
+    "https://dictionary.cambridge.org/grammar/british-grammar/conditions",
+    "https://dictionary.cambridge.org/us/grammar/british-grammar/conditionals-and-wishes"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "entrevista de trabajo en inglés para programadores errores comunes hispanohablantes pronunciación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=rq_rc0XMhr8",
+    "https://www.youtube.com/watch?v=jNNxPXFOX-g",
+    "https://www.youtube.com/watch?v=IsHbie9YEZA",
+    "https://www.youtube.com/watch?v=zZPdjBYVy1w",
+    "https://www.youtube.com/watch?v=gs6U1F5DMtU",
+    "https://www.youtube.com/watch?v=2FfYstTBiys",
+    "https://www.youtube.com/watch?v=n8TCUN7UJzQ",
+    "https://www.youtube.com/watch?v=8Qi3teZW-gA",
+    "https://www.youtube.com/watch?v=igzBrwAMMfU",
+    "https://www.youtube.com/watch?v=tpMX2rrs20s"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "Tarle Speech word stress technology words English pronunciation database algorithm software",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10783155",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9864782",
+    "https://www.youtube.com/watch?v=pRXsIthxgH8&vl=en",
+    "https://arxiv.org/pdf/2507.04738",
+    "https://arxiv.org/pdf/cmp-lg/9801004",
+    "https://arxiv.org/pdf/2311.00301",
+    "https://arxiv.org/pdf/1911.04862",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6729882",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6738738",
+    "https://arxiv.org/pdf/2508.07229"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "common IT words mispronounced English developers pronunciation guide stress syllable",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Qo_yJ6VqC9Q",
+    "https://www.youtube.com/watch?v=4FGURIWTkLc&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=QhIw7nMhOB0",
+    "https://www.youtube.com/watch?v=Ux9YJ9qNKdE",
+    "https://www.youtube.com/watch?v=IArRR68KLGQ",
+    "https://www.youtube.com/playlist?list=PLGKAddpnrxz4XPudCGcIf4MEDE46smKtS",
+    "https://www.youtube.com/watch?v=dCk6bcwOZ9s",
+    "https://www.youtube.com/watch?v=Lhzvoh1ECr4",
+    "https://www.youtube.com/watch?v=ahGaD3eaYYw",
+    "https://www.youtube.com/watch?v=FZ1smOuHJIQ"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "STAR method behavioral interview answers situation task action result engineers",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/",
+    "https://capd.mit.edu/resources/career-toolkit-interviewing/",
+    "https://capd.mit.edu/resources/interview-primer/",
+    "https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/interview-questions/",
+    "https://ecornell-impact.cornell.edu/star-interview-method/",
+    "https://hecec.human.cornell.edu/2017/02/24/the-star-interview-method-your-time-to-shine/",
+    "https://mitcommlab.mit.edu/be/commkit/interviewing/",
+    "https://sdp.cepr.harvard.edu/news/2026/09/explaining-your-experience-effectively-interview-resources-education-data-jobseekers",
+    "https://hr.hms.harvard.edu/sites/default/files/pdf/sample-behavioral-questions.pdf",
+    "https://hr.hms.harvard.edu/sites/default/files/pdf/hiring-manager-interview-questions-guide.pdf"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "tell me about yourself interview answer structure present past future",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://careerservices.fas.harvard.edu/blog/2026/04/03/how-to-answer-tell-me-about-yourself/",
+    "https://hecec.human.cornell.edu/2016/03/01/so-tell-me-about-yourself/",
+    "https://capd.mit.edu/resources/career-toolkit-interviewing/",
+    "https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/interview-questions/",
+    "https://business.purdue.edu/careers/resources/practice-questions.php",
+    "https://alumni.sph.harvard.edu/s/1319/images/gid2/editor_documents/career_advancement_page/sample_interview_questions_handout_october_1_2015.pdf?gid=2&pgid=61&sessionid=b5b45925-9001-48af-9fd1-b43445bc8a94&cc=1",
+    "https://catalyst.harvard.edu/writing-communication-center/6-wheel-6814cb9b1ea51-6814dd1f96b1e/",
+    "https://www.cco.purdue.edu/Students/AcetheInterview?tab=AskQuestions",
+    "https://www.cco.purdue.edu/Students/AcetheInterview?tab=DressforSuccess",
+    "https://capd.mit.edu/resources/sample-interview-questions/"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "questions to ask employer at the end of an interview",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://business.purdue.edu/careers/resources/questions-to-ask-employers.php",
+    "https://capd.mit.edu/resources/sample-interview-questions/",
+    "https://www.cco.purdue.edu/Students/AcetheInterview?tab=DayoftheInterview",
+    "https://capd.mit.edu/resources/interview-primer/",
+    "https://cf-sustainability.mit.edu/what-should-i-ask-companies.html",
+    "https://postdocs.cornell.edu/postdoc-careers/documents-for-the-job-search/interview-position-in-industry/",
+    "https://careerservices.fas.harvard.edu/resources/interviewing/",
+    "https://career.cornell.edu/blog/2024/04/10/10-questions-to-ask-an-employer-when-interviewing-for-an-internship/",
+    "https://hls.harvard.edu/wp-content/uploads/2022/08/UC-Hastings-School-of-Law-Informational-Interviews.pdf",
+    "https://cdn-careerservices.fas.harvard.edu/wp-content/uploads/sites/161/2025/07/2025-HES-interviewing-edited.pdf"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "salary negotiation job offer what to say tips for negotiating",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://gradschool.cornell.edu/career-and-professional-development/pathways-to-success/prepare-for-your-career/take-action/evaluate-offers/negotiate-a-salary-package/",
+    "https://executive.berkeley.edu/thought-leadership/blog/salary-negotiation-tips-deliver-results",
+    "https://careerservices.fas.harvard.edu/resources/gsas-evaluating-and-negotiating-job-offers/",
+    "https://career.berkeley.edu/find-opportunities/negotiating-offers/negotiate/",
+    "https://www.pon.harvard.edu/daily/salary-negotiations/negotiate-salary-3-winning-strategies/",
+    "https://www.pon.harvard.edu/daily/salary-negotiations/how-to-counter-a-job-offer-avoid-common-mistakes/",
+    "https://www.johnson.cornell.edu/Alumni/Career-Development/Career-Corner-Article/ArticleId/47073/Getting-What-You-Want-A-Few-Tips-on-Salary-Negotiation",
+    "https://grad.berkeley.edu/news/announcements/three-tips-for-job-offer-negotiations/",
+    "https://postdocs.cornell.edu/postdoc-careers/documents-for-the-job-search/negotiating-offers/",
+    "https://careerservices.fas.harvard.edu/resources/hes-evaluating-and-negotiating-job-offers-2/"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "Google technical interview tips how to prepare coding interview communication",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=6ZZX9iIgFoo",
+    "https://www.youtube.com/watch?v=qvsjKp5ThI0",
+    "https://www.youtube.com/watch?v=Ebyesd3mPAA",
+    "https://www.youtube.com/watch?v=Ti5vfu9arXQ",
+    "https://www.youtube.com/watch?index=7&list=PLllx_3tLoo4c_aR8RKOOnizL5LiUH02YF&v=_8cH-QPVXsw",
+    "https://www.youtube.com/watch?v=XOtrOSatBoY",
+    "https://www.youtube.com/watch?v=_8cH-QPVXsw",
+    "https://www.youtube.com/watch?v=wwIysnVmAUg",
+    "https://www.youtube.com/watch?v=UvMkYTdg5cI",
+    "https://www.youtube.com/watch?v=N9npVjrJRGU&vl=en-US"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "engineering communication explaining design decisions tradeoffs speaking",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://gradel.mit.edu/workshops/",
+    "https://web.mit.edu/ruff/www/1290.pdf",
+    "https://web.mit.edu/fnl/volume/221/perelman.html",
+    "https://arxiv.org/pdf/1910.03061",
+    "https://dspace.mit.edu/bitstream/handle/1721.1/49442/Bucciarelli_Epistemic%20Implications.pdf;sequence=1",
+    "https://arxiv.org/pdf/2511.03131",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5855009",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12316387",
+    "https://arxiv.org/pdf/2509.21685"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "English phrases for discussing advantages and disadvantages weighing options at work meeting",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=8nTnUvtf7NE",
+    "https://www.youtube.com/watch?v=8sbEiDjZ2O0",
+    "https://www.youtube.com/playlist?list=PLzFnPiO5TbfzlEAnFQjRnkpW3Q2mj-pi-",
+    "https://www.youtube.com/watch?v=V9pLsXZ_8T8",
+    "https://www.youtube.com/watch?v=D9aJ8ZulIn0",
+    "https://www.youtube.com/watch?v=4GMQG0MzMxk",
+    "https://www.youtube.com/shorts/VeRDF2VMBvA",
+    "https://www.youtube.com/shorts/eGbSpewaQqI",
+    "https://www.youtube.com/watch?v=YefL9D104tk",
+    "https://m.youtube.com/watch?pp=ygUiI2VuZ2xpc2hfdG9fdXJkdV9kaWN0aW9uYXJ5X29mbGluZQ%3D%3D&v=XpuXt_7fYl8"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "CEFR Table 3 common reference levels qualitative aspects of spoken language use range accuracy fluency interaction coherence",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://rm.coe.int/assessing-cefr-level/1680a9178c",
+    "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/16802fc1bf",
+    "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2018/1680787989",
+    "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/16809ea0d4",
+    "https://rm.coe.int/1680667a2d",
+    "https://rm.coe.int/168045b15e",
+    "https://rm.coe.int/16806b3025",
+    "https://rm.coe.int/168045a0cd",
+    "https://rm.coe.int/CoERMPublicCommonSearchServices/DisplayDCTMContent?documentId=0900001680492f8d"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "B2 First speaking assessment scales grammar vocabulary discourse management pronunciation interactive communication",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.cambridge.org/elt/blog/2025/06/27/4-strategies-to-effectively-assess-speaking-skills-for-cambridge-english-qualifications/",
+    "https://www.cambridge.org/core/journals/recall/article/fostering-english-speaking-and-writing-subskills-for-the-cambridge-b2-first-through-technologymediated-tasks/66C5FA30A0C6E0BA16A4E97DD7391E26",
+    "https://warwick.ac.uk/fac/arts/modernlanguages/intranet/undergraduate/markingcriteria/smlc_-_marking_criteria_for_speaking_-_b1b2_cefr_-_final_september_2017.pdf",
+    "https://www.britishcouncil.org/sites/default/files/answer_key_assessing_speaking_vb.pdf",
+    "https://files01.core.ac.uk/download/pdf/234641197.pdf",
+    "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S1366728920000747/resource/name/S1366728920000747sup001.pdf",
+    "https://www.britishcouncil.org/sites/default/files/aptis_scale_revision_layout.pdf",
+    "https://www.britishcouncil.org/sites/default/files/assessing_speaking_worksheet.pdf",
+    "https://assets.cambridge.org/97810091/22733/excerpt/9781009122733_excerpt.pdf"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 41,
+  "usd": null,
+  "segundos": null,
+  "fetches": 128
+ }
+}
