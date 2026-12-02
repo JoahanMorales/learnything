@@ -69,6 +69,67 @@ Las reglas de v0 siguen. Estas se agregan; cada una dice de qué rutas de r1 sal
     lectura de caché del propio bucle). La meta de fase 2 es ≤ 0.05 USD: el pipeline no puede ser un bucle de agente
     largo; necesita búsquedas en lote por concepto y una sola pasada de selección.
 
+## v2 (para la ronda 2, 2026-12-02)
+Las reglas de v0 y v1 siguen. v1 ya nombraba los problemas (reglas 8–13), pero como consejos: r1 los repitió porque nada
+obligaba a comprobarlos. v2 los vuelve **pasos con un entregable dentro del JSON**, que el juez v1 puede contar. Cada
+regla dice qué de r1 la motivó. Campos nuevos: el esquema (`RUBRIC.md` §2) admite campos extra; G1 no los rechaza.
+
+### Antes de buscar
+17. **[r2] Lista de ideas primero, con temario fijo.** Con temario, usar el documento fijado en `evals/syllabi.md` (el
+    mismo de r1, para que D1 sea comparable) y escribir en la raíz `mapa_temario`: cada unidad y subtema → el paso que
+    lo cubre. Sin temario, la misma lista con 8–15 bloques esenciales del tema para el nivel pedido. Cada subtema es una
+    *idea*; una idea tiene un solo dueño en toda la ruta. (r1: T07 aromáticos y petroquímica, T10 años 70, T06 la ruta
+    mexicana para comprar fondos: bloques sin paso.)
+
+### Elegir recursos
+18. **[r2] Un recurso por idea.** Cada idea la explica **un** recurso en toda la ruta. Un paso lleva 1 recurso; un
+    segundo solo si cumple otra función y lo declara en el campo `funcion` del recurso: `ejercicios` (resueltos o para
+    resolver), `laboratorio` (práctica guiada, sandbox) o `demostracion` (ver el procedimiento hecho). Nunca un
+    artículo y un video que explican lo mismo, ni "refuerza la misma idea". Si dudas entre dos, quédate con el de más
+    autoridad (regla 20). Máximo 2 recursos por paso; 3 solo si el tercero es `ejercicios`. (r1: la pérdida más repetida
+    en D3, en 12 de 14 rutas: artículo + video del mismo subtema en casi cada paso; STAR ×3 en T05; inocuidad ×3 en T12;
+    nmap ×3 en T14.)
+19. **[r2] Cursos, libros y videos largos solo por tramos.** Todo recurso de más de 60 min, todo libro y todo curso
+    lleva el campo `tramo` con las lecciones, capítulos o minutos que usa ese paso ("lecciones 3–5", "cap. 4.1–4.3",
+    "min 12:30–41:00"), y `minutos` es solo ese tramo. Si el curso tiene URL por lección, usar la URL de la lección
+    (así puede volver en otro paso sin repetir URL, G6); si tiene una sola URL, va en un solo paso. Nunca un curso
+    completo junto a recursos sueltos que cubren sus mismas lecciones. (r1: T03 AWS 140 + 82 min, Kubernetes 360 min y
+    Terraform 123 min junto a la documentación de los pasos siguientes; T09 Figma 150 min, W3Cx 180 min; T10 cap. 7.)
+20. **[r2] Autoridad antes de elegir, con umbral.** Un recurso entra solo si cumple uno:
+    - video o lista con **≥ 5,000 vistas observadas** (preferir ≥ 50,000), o de un canal institucional (universidad,
+      gobierno, museo, editorial, la empresa dueña de la herramienta);
+    - artículo, libro o curso de un **dominio institucional** o una editorial, o de un autor con cargo u obra en el área
+      (decirlo en `por_que`), o con **≥ 50 reseñas** y rating observados.
+    Debajo del umbral solo si dos búsquedas más no dieron alternativa, y `por_que` empieza con "Sin alternativa con
+    autoridad: …". Meta: **≤ 15 % de los recursos bajo umbral o sin señal.** Un autor o canal no pasa del 40 % de la
+    ruta salvo que sea el libro o curso base y su `por_que` lo declare. (r1: el juez v1 cuenta esto exacto; T07 0 % de
+    señales, T11 6 %, T12 0 %; canales de 59–441 vistas en T01, T02, T04, T05, T09, T13; jonmircha 20 de 42 en T09.)
+21. **[r2] Señales observadas en cada recurso, nunca estimadas.** Las señales se observan *antes* de elegir, no al final:
+    para videos, la página del video (`viewCount`, `uploadDate`, `lengthSeconds`) con 2–3 s entre peticiones, o un
+    resultado de búsqueda que muestre las vistas; para libros, la ficha de la editorial o de Google Books. Si no puedes
+    observar las señales de un recurso no institucional, **elige otro**; no lo llenes a ojo. `senales` sigue siendo
+    solo lo observado (o `null`), y un dominio institucional puede quedar con `null` si su `por_que` nombra la
+    institución. (r1: "llenar senales" no puede empujar a inventar: los datos inventados rompen la regla dura 2.)
+22. **[r2] Fuente local cuando el tema es local.** Para temas que dependen del país (finanzas, trámites, historia,
+    alimentación), preferir fuentes de México o de Latinoamérica; una de España u otro país solo si su `por_que` dice
+    qué sirve igual. (r1: T06, el único video de cómo invertir era de España.)
+
+### Cerrar la ruta
+23. **[r2] Pasada final de prerrequisitos, práctica incluida, escrita.** Antes de validar, escribir en la raíz
+    `chequeo_prerrequisitos`: por paso, lo que usan sus recursos **y su práctica** (herramientas, comandos, fórmulas,
+    conceptos) y el paso anterior donde se enseñó. Lo que no tenga paso anterior se arregla: reordenar, mover la práctica
+    o agregar el recurso que falta. La práctica solo usa lo ya enseñado y los recursos citados, nunca un capítulo o
+    herramienta fuera de la ruta. Al citar un libro por secciones, no saltar una de la que dependa otra citada. (r1:
+    T02 SQL en las prácticas 7–8 antes de los pasos 10–11; T14 Bandit con nc/openssl/nmap antes de enseñarlos; T12
+    hervir y asar sin recurso; T01 derivadas de eˣ y ln antes de Taylor; T13 la t de Student; T10 el cap. 7 escondido
+    en las prácticas.)
+24. **[r2] La práctica carga las horas.** Con menos recursos por paso, el contenido baja; cada `practica` dice su tiempo
+    ("(~2 h)") y su criterio de éxito comprobable. `horas_totales` = Σ `minutos`/60 + Σ horas de práctica, apuntando al
+    valor exacto de semanas × horas/semana (G7 da ±25 %). Con "extensa", un total realista y dicho en `notas`.
+25. **[r2] `por_que` con dos partes.** "Agrega: <qué da sobre el paso anterior o sobre el otro recurso del paso> ·
+    Autoridad: <señal o institución>". Sin frases de relleno ("ejemplo claro", "buen video", "mismo propósito"). (r1:
+    D6 = 3.0; los `por_que` genéricos se concentraban en los segundos y terceros recursos de cada paso.)
+
 ## Historial
 - **r1 (2026-12-02)** · playbook v0 · juez v0 sin calibrar · 14 rutas de desarrollo, todas pasan G1–G7 ·
   **68.6 / 100** · débiles: D4 2.21, D3 2.29, D1 2.93 · ~1.84 USD de modelo por ruta · generó v1 (reglas 1–16).
