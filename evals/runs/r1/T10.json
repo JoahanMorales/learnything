@@ -1,1288 +1,1298 @@
 {
- "tema_id": "T10",
- "generador": "agente-r1 (claude-sonnet subagente, playbook v0)",
- "conceptos": [
-  {
-   "id": "c1",
-   "titulo": "Porfiriato tardío: orden, desarrollo y exclusión",
-   "prerrequisitos": [],
-   "objetivos": [
-    "Explicar cómo se sostuvo el régimen de Díaz (política de conciliación, ferrocarriles, inversión extranjera) y quiénes quedaron fuera"
-   ]
-  },
-  {
-   "id": "c2",
-   "titulo": "Crisis del Porfiriato y maderismo (1908-1911)",
-   "prerrequisitos": [
-    "c1"
-   ],
-   "objetivos": [
-    "Identificar las causas de la crisis (sucesión, reelección, tensión rural, clases medias) y el programa del Plan de San Luis"
-   ]
-  },
-  {
-   "id": "c3",
-   "titulo": "Huertismo y facciones revolucionarias (1913-1915)",
-   "prerrequisitos": [
-    "c2"
-   ],
-   "objetivos": [
-    "Distinguir constitucionalistas, villistas y zapatistas por base social y programa, y la ruptura de la Convención de Aguascalientes"
-   ]
-  },
-  {
-   "id": "c4",
-   "titulo": "Constitución de 1917",
-   "prerrequisitos": [
-    "c3"
-   ],
-   "objetivos": [
-    "Explicar el contexto del Congreso Constituyente y el contenido de los artículos 3, 27, 123 y 130"
-   ]
-  },
-  {
-   "id": "c5",
-   "titulo": "Sonorenses y construcción del Estado posrevolucionario (1920-1928)",
-   "prerrequisitos": [
-    "c4"
-   ],
-   "objetivos": [
-    "Describir cómo Obregón y Calles pacificaron, reconstruyeron instituciones y dejaron el problema de la reelección y la sucesión"
-   ]
-  },
-  {
-   "id": "c6",
-   "titulo": "Cristiada (1926-1929)",
-   "prerrequisitos": [
-    "c4",
-    "c5"
-   ],
-   "objetivos": [
-    "Explicar el conflicto Iglesia-Estado, la rebelión cristera y los arreglos de 1929"
-   ]
-  },
-  {
-   "id": "c7",
-   "titulo": "Maximato y partido de Estado (1928-1934)",
-   "prerrequisitos": [
-    "c5",
-    "c6"
-   ],
-   "objetivos": [
-    "Explicar el papel de Calles como Jefe Máximo y la fundación del PNR en 1929"
-   ]
-  },
-  {
-   "id": "c8",
-   "titulo": "Cardenismo: reforma agraria, corporativismo y expropiación petrolera",
-   "prerrequisitos": [
-    "c7"
-   ],
-   "objetivos": [
-    "Caracterizar el reparto agrario, la organización de obreros y campesinos y la expropiación petrolera de 1938"
-   ]
-  },
-  {
-   "id": "c9",
-   "titulo": "Milagro mexicano y desarrollo estabilizador (1940-1970)",
-   "prerrequisitos": [
-    "c8"
-   ],
-   "objetivos": [
-    "Explicar qué sostuvo el crecimiento (industrialización por sustitución de importaciones, estabilidad) y qué problemas acumuló"
-   ]
-  },
-  {
-   "id": "c10",
-   "titulo": "1968 y guerra sucia",
-   "prerrequisitos": [
-    "c9"
-   ],
-   "objetivos": [
-    "Reconstruir el movimiento estudiantil de 1968 y la represión de los movimientos armados en los años setenta"
-   ]
-  },
-  {
-   "id": "c11",
-   "titulo": "Crisis de los 70 y 80 y sismo de 1985",
-   "prerrequisitos": [
-    "c9",
-    "c10"
-   ],
-   "objetivos": [
-    "Explicar el agotamiento del modelo, la crisis de 1982 y la expropiación bancaria, y el papel de la sociedad civil en 1985"
-   ]
-  },
-  {
-   "id": "c12",
-   "titulo": "1988, neoliberalismo y TLCAN",
-   "prerrequisitos": [
-    "c11"
-   ],
-   "objetivos": [
-    "Explicar la elección de 1988 y el giro de política económica (privatizaciones, apertura, TLCAN)"
-   ]
-  },
-  {
-   "id": "c13",
-   "titulo": "1994: EZLN y crisis económica",
-   "prerrequisitos": [
-    "c12"
-   ],
-   "objetivos": [
-    "Explicar el levantamiento zapatista y la crisis de diciembre de 1994 como rupturas del proyecto de modernización"
-   ]
-  },
-  {
-   "id": "c14",
-   "titulo": "Transición democrática y año 2000",
-   "prerrequisitos": [
-    "c12",
-    "c13"
-   ],
-   "objetivos": [
-    "Explicar las reformas electorales que condujeron a la alternancia de 2000"
-   ]
-  }
- ],
- "pasos": [
-  {
-   "n": 1,
-   "conceptos": [
-    "c1"
-   ],
-   "objetivo": "Explicar cómo funcionó el Porfiriato (paz, ferrocarriles, inversión extranjera, política de conciliación) y qué tensiones sociales y políticas acumulaba hacia 1910.",
-   "recursos": [
+  "tema_id": "T10",
+  "generador": "agente-r1 (claude-sonnet subagente, playbook v0)",
+  "conceptos": [
     {
-     "url": "https://www.nhmdemexico.colmex.mx/cap-5.php",
-     "tipo": "libro",
-     "titulo": "Nueva historia mínima de México, cap. 5: El Porfiriato",
-     "autor": "Elisa Speckman Guerra (El Colegio de México)",
-     "idioma": "es",
-     "minutos": 75,
-     "minutos_estimado": true,
-     "costo_usd": 0,
-     "por_que": "Punto de partida: capítulo de acceso abierto de la obra de referencia de El Colegio de México; ordena política, finanzas, sociedad y cultura de 1877 a 1911 y fija el vocabulario base de la ruta.",
-     "senales": {
-      "vistas": null,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2019-05"
-     },
-     "obtenido_con": "q-038"
-    }
-   ],
-   "practica": "Haz una línea de tiempo 1876-1910 con 6 hitos y escribe 5 factores de tensión del régimen, cada uno con una frase de evidencia tomada del capítulo (~25 min)."
-  },
-  {
-   "n": 2,
-   "conceptos": [
-    "c2",
-    "c3"
-   ],
-   "objetivo": "Narrar la Revolución de 1910 a 1915 y distinguir las facciones (maderismo, huertismo, constitucionalistas, villismo, zapatismo) por base social y programa.",
-   "recursos": [
-    {
-     "url": "https://gaceta.cch.unam.mx/sites/default/files/libros/2021-01/elestadomoderno_garciadiego_web.pdf",
-     "tipo": "libro",
-     "titulo": "El Estado moderno y la Revolución Mexicana (1910-1920)",
-     "autor": "Javier Garciadiego (UNAM, Academia Mexicana de la Lengua)",
-     "idioma": "es",
-     "minutos": 110,
-     "minutos_estimado": true,
-     "costo_usd": 0,
-     "por_que": "Libro breve (160 pp., capítulos de 6-8 pp.) de un especialista de El Colegio de México; en este paso lee las pp. 17-128 (antecedentes, maderismo, Huerta, constitucionalismo, escisión y Convención). Entra en la crisis del régimen y en la guerra de facciones con un detalle que el paso 1 no tenía.",
-     "senales": {
-      "vistas": null,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2019-04"
-     },
-     "obtenido_con": "q-002"
+      "id": "c1",
+      "titulo": "Porfiriato tardío: orden, desarrollo y exclusión",
+      "prerrequisitos": [],
+      "objetivos": [
+        "Explicar cómo se sostuvo el régimen de Díaz (política de conciliación, ferrocarriles, inversión extranjera) y quiénes quedaron fuera"
+      ]
     },
     {
-     "url": "https://www.youtube.com/watch?v=v4FzG2Yoqjs",
-     "tipo": "video",
-     "titulo": "La historia en el Once - La convención de Aguascalientes",
-     "autor": "Canal Once",
-     "idioma": "es",
-     "minutos": 51,
-     "costo_usd": 0,
-     "por_que": "Episodio de la televisión pública sobre el momento en que la coalición revolucionaria se rompe; la imagen y los testimonios dan el ambiente de la escisión que el libro explica por escrito.",
-     "senales": {
-      "vistas": 17757,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2019-11-23"
-     },
-     "obtenido_con": "q-026"
-    }
-   ],
-   "practica": "Arma un cuadro de 5 filas (maderistas, huertistas, constitucionalistas, villistas, zapatistas) con líder, base social, plan o programa y qué pasó con ellos en 1914-1915 (~30 min)."
-  },
-  {
-   "n": 3,
-   "conceptos": [
-    "c4",
-    "c5"
-   ],
-   "objetivo": "Explicar el contenido social de la Constitución de 1917 y cómo Obregón y Calles reconstruyeron el Estado entre 1920 y 1928.",
-   "recursos": [
-    {
-     "url": "https://www.youtube.com/watch?v=J8e2aKzw1GE",
-     "tipo": "video",
-     "titulo": "Especiales Noticias - Constitución de 1917. La memoria de un siglo",
-     "autor": "Canal Once",
-     "idioma": "es",
-     "minutos": 28,
-     "costo_usd": 0,
-     "por_que": "Reportaje de la televisión pública sobre el Congreso Constituyente y la vigencia de los artículos sociales; aporta el texto constitucional y su memoria, que el libro del paso 2 apenas esboza.",
-     "senales": {
-      "vistas": 1182,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2025-02-03"
-     },
-     "obtenido_con": "q-010"
+      "id": "c2",
+      "titulo": "Crisis del Porfiriato y maderismo (1908-1911)",
+      "prerrequisitos": [
+        "c1"
+      ],
+      "objetivos": [
+        "Identificar las causas de la crisis (sucesión, reelección, tensión rural, clases medias) y el programa del Plan de San Luis"
+      ]
     },
     {
-     "url": "https://www.youtube.com/watch?v=38Gd3C5xqJc",
-     "tipo": "video",
-     "titulo": "La construcción del estado: de Obregón a Calles",
-     "autor": "INAH TV",
-     "idioma": "es",
-     "minutos": 111,
-     "costo_usd": 0,
-     "por_que": "Conferencia de un diplomado del INAH que cubre 1920-1928, el tramo que ni el libro del paso 2 (termina en 1920) ni el capítulo del paso 5 (empieza en 1929) tratan.",
-     "senales": {
-      "vistas": 752,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2024-01-18"
-     },
-     "obtenido_con": "q-031"
-    }
-   ],
-   "practica": "Antes de ver los videos, termina las pp. 129-160 del libro de Garciadiego del paso 2 (el nuevo Estado, primer gobierno posrevolucionario, caída de Carranza; ~30 min). Luego escribe 8 líneas: qué artículos (3, 27, 123, 130) generarían conflicto con la Iglesia y los hacendados, y cómo se vuelve problema la reelección de Obregón (~15 min)."
-  },
-  {
-   "n": 4,
-   "conceptos": [
-    "c6"
-   ],
-   "objetivo": "Explicar por qué estalló la Cristiada (1926-1929), quiénes pelearon y cómo terminó con los arreglos de 1929.",
-   "recursos": [
-    {
-     "url": "https://www.youtube.com/watch?v=0lviQN71MPs",
-     "tipo": "video",
-     "titulo": "Reconquista - Jean Meyer: La Cristiada",
-     "autor": "Reconquista Network (conferencia de Jean Meyer)",
-     "idioma": "es",
-     "minutos": 67,
-     "costo_usd": 0,
-     "por_que": "Conferencia sobre la Cristiada, tema que los pasos 2 y 3 solo rozan al hablar de los artículos anticlericales; la ficha del canal presenta a Jean Meyer, autor de la obra clásica sobre el conflicto. El canal no es académico: léelo como una interpretación y contrástala con los pasos 3 y 5.",
-     "senales": {
-      "vistas": 8283,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2021-10-08"
-     },
-     "obtenido_con": "q-005"
-    }
-   ],
-   "practica": "Escribe una tabla de causas (religiosas, agrarias, políticas) y la cronología 1926-1929; añade una línea sobre cómo lo ve el Estado de Calles según el paso 3 (~20 min)."
-  },
-  {
-   "n": 5,
-   "conceptos": [
-    "c7",
-    "c8"
-   ],
-   "objetivo": "Explicar el Maximato y la fundación del PNR, y describir el reparto agrario y la expropiación petrolera del cardenismo.",
-   "recursos": [
-    {
-     "url": "https://www.nhmdemexico.colmex.mx/cap-7.php",
-     "tipo": "libro",
-     "titulo": "Nueva historia mínima de México, cap. 7: El último tramo, 1929-2015 (sección 'Crisis mundial y reorganización política')",
-     "autor": "Luis Aboites Aguilar (El Colegio de México)",
-     "idioma": "es",
-     "minutos": 35,
-     "minutos_estimado": true,
-     "costo_usd": 0,
-     "por_que": "Lee ahora solo la primera sección (1929-1940: Maximato, PNR, Cárdenas, Código agrario, expropiación). El mismo capítulo, ya abierto, se retoma en la práctica de los pasos 6 a 12, sección por sección; por eso se lista una sola vez.",
-     "senales": {
-      "vistas": null,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2019-05"
-     },
-     "obtenido_con": "q-039"
+      "id": "c3",
+      "titulo": "Huertismo y facciones revolucionarias (1913-1915)",
+      "prerrequisitos": [
+        "c2"
+      ],
+      "objetivos": [
+        "Distinguir constitucionalistas, villistas y zapatistas por base social y programa, y la ruptura de la Convención de Aguascalientes"
+      ]
     },
     {
-     "url": "https://www.youtube.com/watch?v=t7m2W48IG8s",
-     "tipo": "video",
-     "titulo": "22. Reparto agrario, grupos, actores y regiones",
-     "autor": "acervo - aprende_mx (SEP)",
-     "idioma": "es",
-     "minutos": 5,
-     "costo_usd": 0,
-     "por_que": "Clase breve de la SEP que ordena actores y regiones del reparto agrario, con más detalle que los casos que cita el capítulo.",
-     "senales": {
-      "vistas": 22787,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2021-04-05"
-     },
-     "obtenido_con": "q-021"
+      "id": "c4",
+      "titulo": "Constitución de 1917",
+      "prerrequisitos": [
+        "c3"
+      ],
+      "objetivos": [
+        "Explicar el contexto del Congreso Constituyente y el contenido de los artículos 3, 27, 123 y 130"
+      ]
     },
     {
-     "url": "https://www.youtube.com/watch?v=g9A5zkFXO7A",
-     "tipo": "video",
-     "titulo": "Conmemoraciones - Expropiación petrolera, la confrontación y la indemnización",
-     "autor": "Canal Once",
-     "idioma": "es",
-     "minutos": 26,
-     "costo_usd": 0,
-     "por_que": "Aporta el conflicto con las compañías petroleras y la indemnización posterior, que el capítulo menciona en pocas líneas.",
-     "senales": {
-      "vistas": 1049,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2025-03-21"
-     },
-     "obtenido_con": "q-027"
-    }
-   ],
-   "practica": "Con la sección leída: explica en un párrafo cómo mantuvo el poder Calles tras 1928 y por qué Cárdenas pudo romper con él; luego una ficha de cardenismo con tres medidas, a quién beneficiaron y a quién enfrentaron (~25 min)."
-  },
-  {
-   "n": 6,
-   "conceptos": [
-    "c9"
-   ],
-   "objetivo": "Explicar el milagro mexicano y el desarrollo estabilizador: qué sostuvo el crecimiento y qué problemas dejó.",
-   "recursos": [
-    {
-     "url": "https://www.youtube.com/watch?v=ZJWY6ssk_Ps",
-     "tipo": "video",
-     "titulo": "La época del Desarrollo Estabilizador",
-     "autor": "José Manuel Villalpando",
-     "idioma": "es",
-     "minutos": 46,
-     "costo_usd": 0,
-     "por_que": "Conferencia de un historiador mexicano sobre el crecimiento de 1940 a 1970; da la visión del modelo desde sus defensores, que contrastas en la práctica con la sección del capítulo.",
-     "senales": {
-      "vistas": 28161,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2018-04-21"
-     },
-     "obtenido_con": "q-013"
-    }
-   ],
-   "practica": "Lee la sección 'Estabilidad y crecimiento económico, 1940-1958' del cap. 7 (~25 min) y haz una ficha: tres factores del crecimiento y tres problemas que dejó (desigualdad rural, autoritarismo, dependencia del Estado), citando una frase del video y una del capítulo (~20 min)."
-  },
-  {
-   "n": 7,
-   "conceptos": [
-    "c10"
-   ],
-   "objetivo": "Reconstruir cronológicamente el movimiento estudiantil de 1968 y la matanza del 2 de octubre.",
-   "recursos": [
-    {
-     "url": "https://www.iisue.unam.mx/publicaciones/descargas/memoria-documental-del-movimiento-estudiantil-de-1968.pdf",
-     "tipo": "libro",
-     "titulo": "Memoria documental del movimiento estudiantil de 1968 (Cuadernos del Archivo Histórico de la UNAM 30)",
-     "autor": "Francisco de la Cruz Vázquez, Luz María Jiménez Molotla y Leticia Medina Rodríguez (coords.), IISUE-UNAM",
-     "idioma": "es",
-     "minutos": 45,
-     "minutos_estimado": true,
-     "costo_usd": 0,
-     "por_que": "Libro de acceso abierto del archivo de la UNAM; lee la introducción (pp. 9-18) y la 'Síntesis cronológica' (pp. 187-208) para fijar fechas y hechos antes del documental. Aporta documentos de archivo que el capítulo del paso 5 no incluye.",
-     "senales": {
-      "vistas": null,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2023"
-     },
-     "obtenido_con": "q-030"
+      "id": "c5",
+      "titulo": "Sonorenses y construcción del Estado posrevolucionario (1920-1928)",
+      "prerrequisitos": [
+        "c4"
+      ],
+      "objetivos": [
+        "Describir cómo Obregón y Calles pacificaron, reconstruyeron instituciones y dejaron el problema de la reelección y la sucesión"
+      ]
     },
     {
-     "url": "https://www.youtube.com/watch?v=C0PyCSXGwuU",
-     "tipo": "video",
-     "titulo": "El Grito, Documental del Movimiento Estudiantil, México 1968, UNAM",
-     "autor": "Roberto Carpio (copia de la película El grito)",
-     "idioma": "es",
-     "minutos": 102,
-     "costo_usd": 0,
-     "por_que": "Documental filmado durante el movimiento: da voz e imagen a la cronología del libro; es testimonio de la época, no análisis posterior.",
-     "senales": {
-      "vistas": 68248,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2014-02-24"
-     },
-     "obtenido_con": "q-012"
-    }
-   ],
-   "practica": "Lee en el cap. 7 la parte de 1968 de la sección 'Desajustes y la respuesta estatista, 1958-1982' (~15 min). Redacta una cronología de 10 entradas (22 de julio a 2 de octubre) y una pregunta abierta que el documental plantea y la síntesis no resuelve (~25 min)."
-  },
-  {
-   "n": 8,
-   "conceptos": [
-    "c10"
-   ],
-   "objetivo": "Explicar qué fue la guerra sucia de los años sesenta a ochenta y qué han concluido las comisiones de la verdad.",
-   "recursos": [
-    {
-     "url": "https://www.youtube.com/watch?v=lVbaxQVJT_c",
-     "tipo": "video",
-     "titulo": "Verdad y Justicia: Informe sobre la Guerra Sucia en México. La UNAM responde 976",
-     "autor": "TV UNAM",
-     "idioma": "es",
-     "minutos": 27,
-     "costo_usd": 0,
-     "por_que": "Programa de TV UNAM con especialistas sobre el informe de la Comisión de la Verdad; conecta 1968 con la represión de los años setenta, que el paso 7 deja abierta.",
-     "senales": {
-      "vistas": 1171,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2024-08-23"
-     },
-     "obtenido_con": "q-025"
-    }
-   ],
-   "practica": "Lee el resto de la sección 1958-1982 del cap. 7 (guerrillas, represión y crisis de los años setenta; ~25 min). Escribe una línea de continuidad 1968 - 1971 - guerrillas - informes oficiales, y anota qué evidencia mencionan los especialistas y qué sigue sin esclarecerse (~20 min)."
-  },
-  {
-   "n": 9,
-   "conceptos": [
-    "c11"
-   ],
-   "objetivo": "Explicar la crisis de 1982 (deuda, devaluación, nacionalización de la banca) y el papel de la sociedad civil tras los sismos de 1985.",
-   "recursos": [
-    {
-     "url": "https://www.youtube.com/watch?v=X7XaslbYJWk",
-     "tipo": "video",
-     "titulo": "Documental «1982. La decisión del presidente» | Expropiación de la banca en México",
-     "autor": "Centro de Estudios Espinosa Yglesias (CEEY)",
-     "idioma": "es",
-     "minutos": 61,
-     "costo_usd": 0,
-     "por_que": "Documental del CEEY que reconstruye la decisión de nacionalizar la banca el 1 de septiembre de 1982 con testimonios de protagonistas; muestra el cierre del modelo del paso 6.",
-     "senales": {
-      "vistas": 1788396,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2017-05-11"
-     },
-     "obtenido_con": "q-015"
+      "id": "c6",
+      "titulo": "Cristiada (1926-1929)",
+      "prerrequisitos": [
+        "c4",
+        "c5"
+      ],
+      "objetivos": [
+        "Explicar el conflicto Iglesia-Estado, la rebelión cristera y los arreglos de 1929"
+      ]
     },
     {
-     "url": "https://www.youtube.com/watch?v=rlzIA-3k2SE",
-     "tipo": "video",
-     "titulo": "CUATRO DIAS DESPUÉS. A 40 años del sismo de 1985",
-     "autor": "TV UNAM",
-     "idioma": "es",
-     "minutos": 26,
-     "costo_usd": 0,
-     "por_que": "Documental de TV UNAM sobre la organización ciudadana tras el sismo del 19 de septiembre; agrega el lado social de una década que hasta aquí solo se vio desde la economía.",
-     "senales": {
-      "vistas": 134048,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2025-09-09"
-     },
-     "obtenido_con": "q-016"
-    }
-   ],
-   "practica": "Lee en el cap. 7 el inicio de 'Movilización ciudadana y cambio político, 1982-2000' (crisis, ajuste y sismo de 1985; ~25 min). Compara qué hizo el Estado en 1982 y qué hizo la sociedad en 1985, en 6 líneas, y di cómo ambas debilitan al régimen (~15 min)."
-  },
-  {
-   "n": 10,
-   "conceptos": [
-    "c12"
-   ],
-   "objetivo": "Explicar la elección de 1988 y el viraje neoliberal (privatizaciones, banca, TLCAN) del sexenio de Salinas.",
-   "recursos": [
-    {
-     "url": "https://www.youtube.com/watch?v=ikdmJ6kpZHU",
-     "tipo": "video",
-     "titulo": "Que hable México. Elecciones de 1988. Salinas de Gortari | El Sendero del Voto",
-     "autor": "Capital 21",
-     "idioma": "es",
-     "minutos": 26,
-     "costo_usd": 0,
-     "por_que": "Programa de la televisión pública de la Ciudad de México sobre la elección de 1988 y la 'caída del sistema'; da el contexto político de la legitimidad cuestionada con la que empieza el sexenio.",
-     "senales": {
-      "vistas": 1026,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2024-04-10"
-     },
-     "obtenido_con": "q-032"
+      "id": "c7",
+      "titulo": "Maximato y partido de Estado (1928-1934)",
+      "prerrequisitos": [
+        "c5",
+        "c6"
+      ],
+      "objetivos": [
+        "Explicar el papel de Calles como Jefe Máximo y la fundación del PNR en 1929"
+      ]
     },
     {
-     "url": "https://www.youtube.com/watch?v=LrSBuaPbfnE",
-     "tipo": "video",
-     "titulo": "Documental «Privatización bancaria. La decisión del presidente» | Carlos Salinas y Ernesto Zedillo",
-     "autor": "Centro de Estudios Espinosa Yglesias (CEEY)",
-     "idioma": "es",
-     "minutos": 78,
-     "costo_usd": 0,
-     "por_que": "Segunda parte de la serie del CEEY del paso 9: de la banca nacionalizada a su privatización y extranjerización, núcleo del giro de política económica.",
-     "senales": {
-      "vistas": 623313,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2017-05-15"
-     },
-     "obtenido_con": "q-019"
-    }
-   ],
-   "practica": "Lee en el cap. 7 la parte de 1988-1993 (elección, reformas, TLC; ~25 min). Escribe una página sobre cómo se relacionan la legitimidad cuestionada de 1988 con la agenda de reformas de Salinas, con una cita de apoyo de cada fuente (~15 min)."
-  },
-  {
-   "n": 11,
-   "conceptos": [
-    "c13"
-   ],
-   "objetivo": "Explicar el levantamiento zapatista del 1 de enero de 1994 y la crisis económica que siguió.",
-   "recursos": [
-    {
-     "url": "https://www.youtube.com/watch?v=pyEb_YcauKw",
-     "tipo": "video",
-     "titulo": "Declaración de la Selva Lacandona (Audio original 1 de enero de 1994)",
-     "autor": "Javier Pérez Linares (medico_brujo)",
-     "idioma": "es",
-     "minutos": 10,
-     "costo_usd": 0,
-     "por_que": "Fuente primaria: el audio de la primera declaración del EZLN; permite leer el movimiento con sus propias palabras antes de las interpretaciones.",
-     "senales": {
-      "vistas": 99203,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2012-12-31"
-     },
-     "obtenido_con": "q-035"
+      "id": "c8",
+      "titulo": "Cardenismo: reforma agraria, corporativismo y expropiación petrolera",
+      "prerrequisitos": [
+        "c7"
+      ],
+      "objetivos": [
+        "Caracterizar el reparto agrario, la organización de obreros y campesinos y la expropiación petrolera de 1938"
+      ]
     },
     {
-     "url": "https://www.youtube.com/watch?v=xz2G4rggVR0",
-     "tipo": "video",
-     "titulo": "Las primeras impresiones de aquel 1 de enero de 1994 y el levantamiento zapatista",
-     "autor": "UnoTV",
-     "idioma": "es",
-     "minutos": 3,
-     "costo_usd": 0,
-     "por_que": "Nota breve de noticias con las primeras reacciones el día de entrada en vigor del TLC; contexto inmediato del audio.",
-     "senales": {
-      "vistas": 1489,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2024-01-02"
-     },
-     "obtenido_con": "q-018"
+      "id": "c9",
+      "titulo": "Milagro mexicano y desarrollo estabilizador (1940-1970)",
+      "prerrequisitos": [
+        "c8"
+      ],
+      "objetivos": [
+        "Explicar qué sostuvo el crecimiento (industrialización por sustitución de importaciones, estabilidad) y qué problemas acumuló"
+      ]
     },
     {
-     "url": "https://www.youtube.com/watch?v=5WeOgxxjJnc",
-     "tipo": "video",
-     "titulo": "Informe: Efecto Tequila - 40 Años de Democracia",
-     "autor": "Canal Siete",
-     "idioma": "es",
-     "minutos": 6,
-     "costo_usd": 0,
-     "por_que": "Informe breve sobre la crisis de 1994-1995; completa 1994 con su parte económica.",
-     "senales": {
-      "vistas": 9958,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2023-09-06"
-     },
-     "obtenido_con": "q-034"
-    }
-   ],
-   "practica": "Lee en el cap. 7 la parte de 1994-1995 (EZLN, crisis, rescate bancario; ~20 min). Haz una tabla de 1994 con 6 sucesos y una frase sobre por qué 1994 rompe la imagen de modernización del paso 10 (~25 min)."
-  },
-  {
-   "n": 12,
-   "conceptos": [
-    "c14"
-   ],
-   "objetivo": "Explicar cómo las reformas electorales y la competencia política llevaron a la alternancia del año 2000.",
-   "recursos": [
+      "id": "c10",
+      "titulo": "1968 y guerra sucia",
+      "prerrequisitos": [
+        "c9"
+      ],
+      "objetivos": [
+        "Reconstruir el movimiento estudiantil de 1968 y la represión de los movimientos armados en los años setenta"
+      ]
+    },
     {
-     "url": "https://www.youtube.com/watch?v=HHYc_h0Ye7c",
-     "tipo": "video",
-     "titulo": "2000. La campaña de Vicente Fox; a cargo de Yolanda Meyenberg Leycegui",
-     "autor": "Academia Mexicana de la Historia",
-     "idioma": "es",
-     "minutos": 122,
-     "costo_usd": 0,
-     "por_que": "Sesión de la Academia Mexicana de la Historia sobre la campaña de Fox; cierra la ruta con la elección que los pasos anteriores solo anticipan.",
-     "senales": {
-      "vistas": 482,
-      "likes": null,
-      "rating": null,
-      "resenas": null,
-      "publicado": "2024-10-29"
-     },
-     "obtenido_con": "q-020"
+      "id": "c11",
+      "titulo": "Crisis de los 70 y 80 y sismo de 1985",
+      "prerrequisitos": [
+        "c9",
+        "c10"
+      ],
+      "objetivos": [
+        "Explicar el agotamiento del modelo, la crisis de 1982 y la expropiación bancaria, y el papel de la sociedad civil en 1985"
+      ]
+    },
+    {
+      "id": "c12",
+      "titulo": "1988, neoliberalismo y TLCAN",
+      "prerrequisitos": [
+        "c11"
+      ],
+      "objetivos": [
+        "Explicar la elección de 1988 y el giro de política económica (privatizaciones, apertura, TLCAN)"
+      ]
+    },
+    {
+      "id": "c13",
+      "titulo": "1994: EZLN y crisis económica",
+      "prerrequisitos": [
+        "c12"
+      ],
+      "objetivos": [
+        "Explicar el levantamiento zapatista y la crisis de diciembre de 1994 como rupturas del proyecto de modernización"
+      ]
+    },
+    {
+      "id": "c14",
+      "titulo": "Transición democrática y año 2000",
+      "prerrequisitos": [
+        "c12",
+        "c13"
+      ],
+      "objetivos": [
+        "Explicar las reformas electorales que condujeron a la alternancia de 2000"
+      ]
     }
-   ],
-   "practica": "Lee en el cap. 7 la parte final hasta el 2000 (reforma electoral de 1996 y autonomía del IFE, elección del 2 de julio de 2000; ~20 min; detente antes de 2001-2015). Escribe un cierre de una página: tres cambios institucionales que hicieron posible el 2000 y una continuidad del régimen que sigue vigente (~15 min)."
-  }
- ],
- "horas_totales": 24.9,
- "costo_total_usd": 0,
- "log_busquedas": [
-  {
-   "id": "q-001",
-   "consulta": "Nueva historia mínima de México El Colegio de México descargar PDF acceso abierto",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://repositorio.colmex.mx/concern/books/3x816r98w?locale=en",
-    "https://repositorio.colmex.mx/concern/books/0r967638n?locale=en",
-    "https://repositorio.colmex.mx/concern/books/z316q443b?locale=en",
-    "https://repositorio.colmex.mx/concern/books/tb09j872d?locale=en",
-    "https://repositorio.colmex.mx/concern/books/bk128d70f?locale=en",
-    "https://repositorio.colmex.mx/concern/books/3r074z14d?locale=en",
-    "https://biblioteca.izt.uam.mx/vufind/Record/ELB193585?lng=es",
-    "https://repositorio.colmex.mx/downloads/r781wk138?locale=es",
-    "https://repositorio.colmex.mx/concern/books/gb19f8789?locale=en",
-    "https://repositorio.colmex.mx/concern/books/4q77fv28c?locale=en"
-   ]
+  ],
+  "pasos": [
+    {
+      "n": 1,
+      "conceptos": [
+        "c1"
+      ],
+      "objetivo": "Explicar cómo funcionó el Porfiriato (paz, ferrocarriles, inversión extranjera, política de conciliación) y qué tensiones sociales y políticas acumulaba hacia 1910.",
+      "recursos": [
+        {
+          "url": "https://www.nhmdemexico.colmex.mx/cap-5.php",
+          "tipo": "libro",
+          "titulo": "Nueva historia mínima de México, cap. 5: El Porfiriato",
+          "autor": "Elisa Speckman Guerra (El Colegio de México)",
+          "idioma": "es",
+          "minutos": 75,
+          "minutos_estimado": true,
+          "costo_usd": 0,
+          "por_que": "Punto de partida: capítulo de acceso abierto de la obra de referencia de El Colegio de México; ordena política, finanzas, sociedad y cultura de 1877 a 1911 y fija el vocabulario base de la ruta.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2019-05"
+          },
+          "obtenido_con": "q-idx-nhm"
+        }
+      ],
+      "practica": "Haz una línea de tiempo 1876-1910 con 6 hitos y escribe 5 factores de tensión del régimen, cada uno con una frase de evidencia tomada del capítulo (~25 min)."
+    },
+    {
+      "n": 2,
+      "conceptos": [
+        "c2",
+        "c3"
+      ],
+      "objetivo": "Narrar la Revolución de 1910 a 1915 y distinguir las facciones (maderismo, huertismo, constitucionalistas, villismo, zapatismo) por base social y programa.",
+      "recursos": [
+        {
+          "url": "https://gaceta.cch.unam.mx/sites/default/files/libros/2021-01/elestadomoderno_garciadiego_web.pdf",
+          "tipo": "libro",
+          "titulo": "El Estado moderno y la Revolución Mexicana (1910-1920)",
+          "autor": "Javier Garciadiego (UNAM, Academia Mexicana de la Lengua)",
+          "idioma": "es",
+          "minutos": 110,
+          "minutos_estimado": true,
+          "costo_usd": 0,
+          "por_que": "Libro breve (160 pp., capítulos de 6-8 pp.) de un especialista de El Colegio de México; en este paso lee las pp. 17-128 (antecedentes, maderismo, Huerta, constitucionalismo, escisión y Convención). Entra en la crisis del régimen y en la guerra de facciones con un detalle que el paso 1 no tenía.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2019-04"
+          },
+          "obtenido_con": "q-002"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=v4FzG2Yoqjs",
+          "tipo": "video",
+          "titulo": "La historia en el Once - La convención de Aguascalientes",
+          "autor": "Canal Once",
+          "idioma": "es",
+          "minutos": 51,
+          "costo_usd": 0,
+          "por_que": "Episodio de la televisión pública sobre el momento en que la coalición revolucionaria se rompe; la imagen y los testimonios dan el ambiente de la escisión que el libro explica por escrito.",
+          "senales": {
+            "vistas": 17757,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2019-11-23"
+          },
+          "obtenido_con": "q-026"
+        }
+      ],
+      "practica": "Arma un cuadro de 5 filas (maderistas, huertistas, constitucionalistas, villistas, zapatistas) con líder, base social, plan o programa y qué pasó con ellos en 1914-1915 (~30 min)."
+    },
+    {
+      "n": 3,
+      "conceptos": [
+        "c4",
+        "c5"
+      ],
+      "objetivo": "Explicar el contenido social de la Constitución de 1917 y cómo Obregón y Calles reconstruyeron el Estado entre 1920 y 1928.",
+      "recursos": [
+        {
+          "url": "https://www.youtube.com/watch?v=J8e2aKzw1GE",
+          "tipo": "video",
+          "titulo": "Especiales Noticias - Constitución de 1917. La memoria de un siglo",
+          "autor": "Canal Once",
+          "idioma": "es",
+          "minutos": 28,
+          "costo_usd": 0,
+          "por_que": "Reportaje de la televisión pública sobre el Congreso Constituyente y la vigencia de los artículos sociales; aporta el texto constitucional y su memoria, que el libro del paso 2 apenas esboza.",
+          "senales": {
+            "vistas": 1182,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2025-02-03"
+          },
+          "obtenido_con": "q-010"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=38Gd3C5xqJc",
+          "tipo": "video",
+          "titulo": "La construcción del estado: de Obregón a Calles",
+          "autor": "INAH TV",
+          "idioma": "es",
+          "minutos": 111,
+          "costo_usd": 0,
+          "por_que": "Conferencia de un diplomado del INAH que cubre 1920-1928, el tramo que ni el libro del paso 2 (termina en 1920) ni el capítulo del paso 5 (empieza en 1929) tratan.",
+          "senales": {
+            "vistas": 752,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2024-01-18"
+          },
+          "obtenido_con": "q-031"
+        }
+      ],
+      "practica": "Antes de ver los videos, termina las pp. 129-160 del libro de Garciadiego del paso 2 (el nuevo Estado, primer gobierno posrevolucionario, caída de Carranza; ~30 min). Luego escribe 8 líneas: qué artículos (3, 27, 123, 130) generarían conflicto con la Iglesia y los hacendados, y cómo se vuelve problema la reelección de Obregón (~15 min)."
+    },
+    {
+      "n": 4,
+      "conceptos": [
+        "c6"
+      ],
+      "objetivo": "Explicar por qué estalló la Cristiada (1926-1929), quiénes pelearon y cómo terminó con los arreglos de 1929.",
+      "recursos": [
+        {
+          "url": "https://www.youtube.com/watch?v=0lviQN71MPs",
+          "tipo": "video",
+          "titulo": "Reconquista - Jean Meyer: La Cristiada",
+          "autor": "Reconquista Network (conferencia de Jean Meyer)",
+          "idioma": "es",
+          "minutos": 67,
+          "costo_usd": 0,
+          "por_que": "Conferencia sobre la Cristiada, tema que los pasos 2 y 3 solo rozan al hablar de los artículos anticlericales; la ficha del canal presenta a Jean Meyer, autor de la obra clásica sobre el conflicto. El canal no es académico: léelo como una interpretación y contrástala con los pasos 3 y 5.",
+          "senales": {
+            "vistas": 8283,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2021-10-08"
+          },
+          "obtenido_con": "q-005"
+        }
+      ],
+      "practica": "Escribe una tabla de causas (religiosas, agrarias, políticas) y la cronología 1926-1929; añade una línea sobre cómo lo ve el Estado de Calles según el paso 3 (~20 min)."
+    },
+    {
+      "n": 5,
+      "conceptos": [
+        "c7",
+        "c8"
+      ],
+      "objetivo": "Explicar el Maximato y la fundación del PNR, y describir el reparto agrario y la expropiación petrolera del cardenismo.",
+      "recursos": [
+        {
+          "url": "https://www.nhmdemexico.colmex.mx/cap-7.php",
+          "tipo": "libro",
+          "titulo": "Nueva historia mínima de México, cap. 7: El último tramo, 1929-2015 (sección 'Crisis mundial y reorganización política')",
+          "autor": "Luis Aboites Aguilar (El Colegio de México)",
+          "idioma": "es",
+          "minutos": 35,
+          "minutos_estimado": true,
+          "costo_usd": 0,
+          "por_que": "Lee ahora solo la primera sección (1929-1940: Maximato, PNR, Cárdenas, Código agrario, expropiación). El mismo capítulo, ya abierto, se retoma en la práctica de los pasos 6 a 12, sección por sección; por eso se lista una sola vez.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2019-05"
+          },
+          "obtenido_con": "q-idx-nhm"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=t7m2W48IG8s",
+          "tipo": "video",
+          "titulo": "22. Reparto agrario, grupos, actores y regiones",
+          "autor": "acervo - aprende_mx (SEP)",
+          "idioma": "es",
+          "minutos": 5,
+          "costo_usd": 0,
+          "por_que": "Clase breve de la SEP que ordena actores y regiones del reparto agrario, con más detalle que los casos que cita el capítulo.",
+          "senales": {
+            "vistas": 22787,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2021-04-05"
+          },
+          "obtenido_con": "q-021"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=g9A5zkFXO7A",
+          "tipo": "video",
+          "titulo": "Conmemoraciones - Expropiación petrolera, la confrontación y la indemnización",
+          "autor": "Canal Once",
+          "idioma": "es",
+          "minutos": 26,
+          "costo_usd": 0,
+          "por_que": "Aporta el conflicto con las compañías petroleras y la indemnización posterior, que el capítulo menciona en pocas líneas.",
+          "senales": {
+            "vistas": 1049,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2025-03-21"
+          },
+          "obtenido_con": "q-027"
+        }
+      ],
+      "practica": "Con la sección leída: explica en un párrafo cómo mantuvo el poder Calles tras 1928 y por qué Cárdenas pudo romper con él; luego una ficha de cardenismo con tres medidas, a quién beneficiaron y a quién enfrentaron (~25 min)."
+    },
+    {
+      "n": 6,
+      "conceptos": [
+        "c9"
+      ],
+      "objetivo": "Explicar el milagro mexicano y el desarrollo estabilizador: qué sostuvo el crecimiento y qué problemas dejó.",
+      "recursos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ZJWY6ssk_Ps",
+          "tipo": "video",
+          "titulo": "La época del Desarrollo Estabilizador",
+          "autor": "José Manuel Villalpando",
+          "idioma": "es",
+          "minutos": 46,
+          "costo_usd": 0,
+          "por_que": "Conferencia de un historiador mexicano sobre el crecimiento de 1940 a 1970; da la visión del modelo desde sus defensores, que contrastas en la práctica con la sección del capítulo.",
+          "senales": {
+            "vistas": 28161,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2018-04-21"
+          },
+          "obtenido_con": "q-013"
+        }
+      ],
+      "practica": "Lee la sección 'Estabilidad y crecimiento económico, 1940-1958' del cap. 7 (~25 min) y haz una ficha: tres factores del crecimiento y tres problemas que dejó (desigualdad rural, autoritarismo, dependencia del Estado), citando una frase del video y una del capítulo (~20 min)."
+    },
+    {
+      "n": 7,
+      "conceptos": [
+        "c10"
+      ],
+      "objetivo": "Reconstruir cronológicamente el movimiento estudiantil de 1968 y la matanza del 2 de octubre.",
+      "recursos": [
+        {
+          "url": "https://www.iisue.unam.mx/publicaciones/descargas/memoria-documental-del-movimiento-estudiantil-de-1968.pdf",
+          "tipo": "libro",
+          "titulo": "Memoria documental del movimiento estudiantil de 1968 (Cuadernos del Archivo Histórico de la UNAM 30)",
+          "autor": "Francisco de la Cruz Vázquez, Luz María Jiménez Molotla y Leticia Medina Rodríguez (coords.), IISUE-UNAM",
+          "idioma": "es",
+          "minutos": 45,
+          "minutos_estimado": true,
+          "costo_usd": 0,
+          "por_que": "Libro de acceso abierto del archivo de la UNAM; lee la introducción (pp. 9-18) y la 'Síntesis cronológica' (pp. 187-208) para fijar fechas y hechos antes del documental. Aporta documentos de archivo que el capítulo del paso 5 no incluye.",
+          "senales": {
+            "vistas": null,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2023"
+          },
+          "obtenido_con": "q-030"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=C0PyCSXGwuU",
+          "tipo": "video",
+          "titulo": "El Grito, Documental del Movimiento Estudiantil, México 1968, UNAM",
+          "autor": "Roberto Carpio (copia de la película El grito)",
+          "idioma": "es",
+          "minutos": 102,
+          "costo_usd": 0,
+          "por_que": "Documental filmado durante el movimiento: da voz e imagen a la cronología del libro; es testimonio de la época, no análisis posterior.",
+          "senales": {
+            "vistas": 68248,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2014-02-24"
+          },
+          "obtenido_con": "q-012"
+        }
+      ],
+      "practica": "Lee en el cap. 7 la parte de 1968 de la sección 'Desajustes y la respuesta estatista, 1958-1982' (~15 min). Redacta una cronología de 10 entradas (22 de julio a 2 de octubre) y una pregunta abierta que el documental plantea y la síntesis no resuelve (~25 min)."
+    },
+    {
+      "n": 8,
+      "conceptos": [
+        "c10"
+      ],
+      "objetivo": "Explicar qué fue la guerra sucia de los años sesenta a ochenta y qué han concluido las comisiones de la verdad.",
+      "recursos": [
+        {
+          "url": "https://www.youtube.com/watch?v=lVbaxQVJT_c",
+          "tipo": "video",
+          "titulo": "Verdad y Justicia: Informe sobre la Guerra Sucia en México. La UNAM responde 976",
+          "autor": "TV UNAM",
+          "idioma": "es",
+          "minutos": 27,
+          "costo_usd": 0,
+          "por_que": "Programa de TV UNAM con especialistas sobre el informe de la Comisión de la Verdad; conecta 1968 con la represión de los años setenta, que el paso 7 deja abierta.",
+          "senales": {
+            "vistas": 1171,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2024-08-23"
+          },
+          "obtenido_con": "q-025"
+        }
+      ],
+      "practica": "Lee el resto de la sección 1958-1982 del cap. 7 (guerrillas, represión y crisis de los años setenta; ~25 min). Escribe una línea de continuidad 1968 - 1971 - guerrillas - informes oficiales, y anota qué evidencia mencionan los especialistas y qué sigue sin esclarecerse (~20 min)."
+    },
+    {
+      "n": 9,
+      "conceptos": [
+        "c11"
+      ],
+      "objetivo": "Explicar la crisis de 1982 (deuda, devaluación, nacionalización de la banca) y el papel de la sociedad civil tras los sismos de 1985.",
+      "recursos": [
+        {
+          "url": "https://www.youtube.com/watch?v=X7XaslbYJWk",
+          "tipo": "video",
+          "titulo": "Documental «1982. La decisión del presidente» | Expropiación de la banca en México",
+          "autor": "Centro de Estudios Espinosa Yglesias (CEEY)",
+          "idioma": "es",
+          "minutos": 61,
+          "costo_usd": 0,
+          "por_que": "Documental del CEEY que reconstruye la decisión de nacionalizar la banca el 1 de septiembre de 1982 con testimonios de protagonistas; muestra el cierre del modelo del paso 6.",
+          "senales": {
+            "vistas": 1788396,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2017-05-11"
+          },
+          "obtenido_con": "q-015"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=rlzIA-3k2SE",
+          "tipo": "video",
+          "titulo": "CUATRO DIAS DESPUÉS. A 40 años del sismo de 1985",
+          "autor": "TV UNAM",
+          "idioma": "es",
+          "minutos": 26,
+          "costo_usd": 0,
+          "por_que": "Documental de TV UNAM sobre la organización ciudadana tras el sismo del 19 de septiembre; agrega el lado social de una década que hasta aquí solo se vio desde la economía.",
+          "senales": {
+            "vistas": 134048,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2025-09-09"
+          },
+          "obtenido_con": "q-016"
+        }
+      ],
+      "practica": "Lee en el cap. 7 el inicio de 'Movilización ciudadana y cambio político, 1982-2000' (crisis, ajuste y sismo de 1985; ~25 min). Compara qué hizo el Estado en 1982 y qué hizo la sociedad en 1985, en 6 líneas, y di cómo ambas debilitan al régimen (~15 min)."
+    },
+    {
+      "n": 10,
+      "conceptos": [
+        "c12"
+      ],
+      "objetivo": "Explicar la elección de 1988 y el viraje neoliberal (privatizaciones, banca, TLCAN) del sexenio de Salinas.",
+      "recursos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ikdmJ6kpZHU",
+          "tipo": "video",
+          "titulo": "Que hable México. Elecciones de 1988. Salinas de Gortari | El Sendero del Voto",
+          "autor": "Capital 21",
+          "idioma": "es",
+          "minutos": 26,
+          "costo_usd": 0,
+          "por_que": "Programa de la televisión pública de la Ciudad de México sobre la elección de 1988 y la 'caída del sistema'; da el contexto político de la legitimidad cuestionada con la que empieza el sexenio.",
+          "senales": {
+            "vistas": 1026,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2024-04-10"
+          },
+          "obtenido_con": "q-032"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=LrSBuaPbfnE",
+          "tipo": "video",
+          "titulo": "Documental «Privatización bancaria. La decisión del presidente» | Carlos Salinas y Ernesto Zedillo",
+          "autor": "Centro de Estudios Espinosa Yglesias (CEEY)",
+          "idioma": "es",
+          "minutos": 78,
+          "costo_usd": 0,
+          "por_que": "Segunda parte de la serie del CEEY del paso 9: de la banca nacionalizada a su privatización y extranjerización, núcleo del giro de política económica.",
+          "senales": {
+            "vistas": 623313,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2017-05-15"
+          },
+          "obtenido_con": "q-019"
+        }
+      ],
+      "practica": "Lee en el cap. 7 la parte de 1988-1993 (elección, reformas, TLC; ~25 min). Escribe una página sobre cómo se relacionan la legitimidad cuestionada de 1988 con la agenda de reformas de Salinas, con una cita de apoyo de cada fuente (~15 min)."
+    },
+    {
+      "n": 11,
+      "conceptos": [
+        "c13"
+      ],
+      "objetivo": "Explicar el levantamiento zapatista del 1 de enero de 1994 y la crisis económica que siguió.",
+      "recursos": [
+        {
+          "url": "https://www.youtube.com/watch?v=pyEb_YcauKw",
+          "tipo": "video",
+          "titulo": "Declaración de la Selva Lacandona (Audio original 1 de enero de 1994)",
+          "autor": "Javier Pérez Linares (medico_brujo)",
+          "idioma": "es",
+          "minutos": 10,
+          "costo_usd": 0,
+          "por_que": "Fuente primaria: el audio de la primera declaración del EZLN; permite leer el movimiento con sus propias palabras antes de las interpretaciones.",
+          "senales": {
+            "vistas": 99203,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2012-12-31"
+          },
+          "obtenido_con": "q-035"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=xz2G4rggVR0",
+          "tipo": "video",
+          "titulo": "Las primeras impresiones de aquel 1 de enero de 1994 y el levantamiento zapatista",
+          "autor": "UnoTV",
+          "idioma": "es",
+          "minutos": 3,
+          "costo_usd": 0,
+          "por_que": "Nota breve de noticias con las primeras reacciones el día de entrada en vigor del TLC; contexto inmediato del audio.",
+          "senales": {
+            "vistas": 1489,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2024-01-02"
+          },
+          "obtenido_con": "q-018"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5WeOgxxjJnc",
+          "tipo": "video",
+          "titulo": "Informe: Efecto Tequila - 40 Años de Democracia",
+          "autor": "Canal Siete",
+          "idioma": "es",
+          "minutos": 6,
+          "costo_usd": 0,
+          "por_que": "Informe breve sobre la crisis de 1994-1995; completa 1994 con su parte económica.",
+          "senales": {
+            "vistas": 9958,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2023-09-06"
+          },
+          "obtenido_con": "q-034"
+        }
+      ],
+      "practica": "Lee en el cap. 7 la parte de 1994-1995 (EZLN, crisis, rescate bancario; ~20 min). Haz una tabla de 1994 con 6 sucesos y una frase sobre por qué 1994 rompe la imagen de modernización del paso 10 (~25 min)."
+    },
+    {
+      "n": 12,
+      "conceptos": [
+        "c14"
+      ],
+      "objetivo": "Explicar cómo las reformas electorales y la competencia política llevaron a la alternancia del año 2000.",
+      "recursos": [
+        {
+          "url": "https://www.youtube.com/watch?v=HHYc_h0Ye7c",
+          "tipo": "video",
+          "titulo": "2000. La campaña de Vicente Fox; a cargo de Yolanda Meyenberg Leycegui",
+          "autor": "Academia Mexicana de la Historia",
+          "idioma": "es",
+          "minutos": 122,
+          "costo_usd": 0,
+          "por_que": "Sesión de la Academia Mexicana de la Historia sobre la campaña de Fox; cierra la ruta con la elección que los pasos anteriores solo anticipan.",
+          "senales": {
+            "vistas": 482,
+            "likes": null,
+            "rating": null,
+            "resenas": null,
+            "publicado": "2024-10-29"
+          },
+          "obtenido_con": "q-020"
+        }
+      ],
+      "practica": "Lee en el cap. 7 la parte final hasta el 2000 (reforma electoral de 1996 y autonomía del IFE, elección del 2 de julio de 2000; ~20 min; detente antes de 2001-2015). Escribe un cierre de una página: tres cambios institucionales que hicieron posible el 2000 y una continuidad del régimen que sigue vigente (~15 min)."
+    }
+  ],
+  "horas_totales": 24.9,
+  "costo_total_usd": 0,
+  "log_busquedas": [
+    {
+      "id": "q-001",
+      "consulta": "Nueva historia mínima de México El Colegio de México descargar PDF acceso abierto",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://repositorio.colmex.mx/concern/books/3x816r98w?locale=en",
+        "https://repositorio.colmex.mx/concern/books/0r967638n?locale=en",
+        "https://repositorio.colmex.mx/concern/books/z316q443b?locale=en",
+        "https://repositorio.colmex.mx/concern/books/tb09j872d?locale=en",
+        "https://repositorio.colmex.mx/concern/books/bk128d70f?locale=en",
+        "https://repositorio.colmex.mx/concern/books/3r074z14d?locale=en",
+        "https://biblioteca.izt.uam.mx/vufind/Record/ELB193585?lng=es",
+        "https://repositorio.colmex.mx/downloads/r781wk138?locale=es",
+        "https://repositorio.colmex.mx/concern/books/gb19f8789?locale=en",
+        "https://repositorio.colmex.mx/concern/books/4q77fv28c?locale=en"
+      ]
+    },
+    {
+      "id": "q-002",
+      "consulta": "INEHRM libro PDF gratis Revolución mexicana historia breve",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.inehrm.gob.mx/recursos/Libros/01062022_los_martires_san_juan_ulua.pdf",
+        "https://archivos.juridicas.unam.mx/www/bjv/libros/12/5926/2.pdf",
+        "https://constitucion1917.gob.mx/work/models/inehrm/Resource/4819/Catalogo_INEHRM.pdf",
+        "https://www.inehrm.gob.mx/recursos/Libros/Documentos_fundamentales_de_la_Revolucion_Mexicana.pdf",
+        "https://www.inehrm.gob.mx/recursos/Libros/Historia_del_Pueblo_Mexicano_electronico.pdf",
+        "https://inehrm.gob.mx/recursos/Libros/MujeresRevMex.pdf",
+        "https://www.redalyc.org/pdf/600/60051596018.pdf",
+        "https://constitucion1917.gob.mx/recursos/Libros/2023_INEHRM_70_anios.pdf",
+        "https://www.constitucion1917.gob.mx/work/models/inehrm/Resource/438/1/images/palabrario_revolucion.pdf",
+        "https://gaceta.cch.unam.mx/sites/default/files/libros/2021-01/elestadomoderno_garciadiego_web.pdf"
+      ]
+    },
+    {
+      "id": "q-003",
+      "consulta": "Porfiriato crisis 1910 Revolución mexicana documental historia",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=7iugNoCH7wI",
+        "https://www.youtube.com/watch?v=EYgXK4TmvAs",
+        "https://www.youtube.com/watch?v=Q8vROXw3YJ0",
+        "https://www.youtube.com/watch?v=cAO6LgEx6T4",
+        "https://www.youtube.com/watch?v=OQnl13BVORQ",
+        "https://m.youtube.com/watch?pp=ugUEEgJlc9IHCQkkDAGHKiGM7w%3D%3D&v=4AUYEEhiTNU",
+        "https://www.youtube.com/watch?v=sYFGQURgiWs",
+        "https://www.youtube.com/watch?v=T7120DKqSSw",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11654735/"
+      ]
+    },
+    {
+      "id": "q-004",
+      "consulta": "Revolución mexicana Madero Villa Zapata Carranza Constitución de 1917 clase historiador",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=qhyPfBzxBcE",
+        "https://www.youtube.com/watch?v=XVuXXj21LHc",
+        "https://www.youtube.com/watch?v=UzHIKbAgrOA",
+        "https://www.youtube.com/watch?v=ykX3DXQwJWE",
+        "https://www.youtube.com/watch?v=fmc32IOHcZk",
+        "https://www.youtube.com/watch?v=KsnnTFU37_o",
+        "https://www.youtube.com/watch?v=-VQ8DsXhn4g",
+        "https://www.youtube.com/watch?v=8FSqpySP_cI",
+        "https://www.youtube.com/watch?v=MU2YKHkD8AY"
+      ]
+    },
+    {
+      "id": "q-005",
+      "consulta": "Cristiada guerra cristera historia explicación historiador conferencia",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=VoSc_4iZ8_g",
+        "https://www.youtube.com/watch?v=0lviQN71MPs",
+        "https://www.youtube.com/watch?v=o_RNNGNKzUA",
+        "https://www.youtube.com/watch?v=MHOrDxS35fA",
+        "https://www.youtube.com/watch?v=Vsf-dd1Xafs",
+        "https://www.youtube.com/watch?v=iHCKLpUPvIA",
+        "https://www.youtube.com/watch?v=UlIT9LdG-AA",
+        "https://www.youtube.com/watch?v=sit9tUphafg",
+        "https://www.youtube.com/watch?v=RR6bnTal-C8",
+        "https://www.youtube.com/watch?v=QLvV7MN9bAY"
+      ]
+    },
+    {
+      "id": "q-006",
+      "consulta": "Cárdenas expropiación petrolera 1938 reforma agraria documental",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=aiiTuAUMutc",
+        "https://www.youtube.com/watch?v=3AzGJf7MRuI",
+        "https://www.youtube.com/watch?v=rabnN-Crh2I",
+        "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=rc7OiiTCqgY",
+        "https://www.youtube.com/watch?v=Nc08V6xdFeU",
+        "https://www.youtube.com/watch?v=RznS9_O7LSA",
+        "https://www.youtube.com/watch?v=wFDE-XdCGmM",
+        "https://www.youtube.com/watch?v=mwYxKYRbAG0",
+        "https://www.youtube.com/watch?v=J8iFXd6RZtU"
+      ]
+    },
+    {
+      "id": "q-007",
+      "consulta": "Maximato Calles Plutarco Elías Calles PNR sonorenses historia",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=jfgFZnnP7Bs",
+        "https://www.youtube.com/shorts/fjnHEQiCiAI",
+        "https://music.youtube.com/podcast/8OYxFuArpNg",
+        "https://www.youtube.com/shorts/jyShHsWCfLk",
+        "https://www.youtube.com/watch?v=i9cmaWgYWvs",
+        "https://www.youtube.com/watch?v=ga9eQP8U5kU",
+        "https://www.youtube.com/watch?v=-zWFwrDIje4",
+        "https://www.youtube.com/watch?v=VWzdoTcl6LM",
+        "https://www.youtube.com/watch?v=NXY5IrXzZeU",
+        "https://www.youtube.com/watch?v=88kts6xUYSQ"
+      ]
+    },
+    {
+      "id": "q-008",
+      "consulta": "Nueva historia mínima de México versión interactiva repositorio.colmex.mx",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://libros.colmex.mx/tienda/nueva-historia-minima-de-mexico-interactiva/",
+        "https://repositorio.colmex.mx/concern/books/0r967638n",
+        "https://www.nhmdemexico.colmex.mx/carta.php",
+        "https://www.colmex.mx/es/recursos-abiertos-digitales",
+        "https://repositorio.colmex.mx/concern/books/vx021j00g?locale=en",
+        "https://repositorio.colmex.mx/concern/books/z316q443b?locale=es",
+        "https://repositorio.colmex.mx/concern/books/bk128d70f?f%5Bgeographic_coverage_sim%5D%5B%5D=Mexico&locale=es",
+        "https://repositorio.colmex.mx/concern/books/z316q443b?f%5Bcreator_sim%5D%5B%5D=Garciadiego+Dant%C3%A1n,+Javier&locale=en",
+        "https://libros.colmex.mx/categoria-producto/historias-minimas/page/8/",
+        "https://repositorio.colmex.mx/concern/books/gb19f8789?locale=en"
+      ]
+    },
+    {
+      "id": "q-009",
+      "consulta": "Nueva historia mínima de México libro precio Fondo de Cultura Económica El Colegio de México librería",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.marcialpons.es/libros/nueva-historia-minima-de-mexico/9789681211394/",
+        "https://www.marcialpons.es/libros/nueva-historia-minima-de-mexico/9788415832010/",
+        "https://repositorio.colmex.mx/concern/books/tb09j872d?locale=en",
+        "https://repositorio.colmex.mx/concern/books/0r967638n?locale=en",
+        "https://repositorio.colmex.mx/concern/books/bk128d70f?locale=en",
+        "https://libros.colmex.mx/wp-content/uploads/2021/04/boled_177.pdf",
+        "https://repositorio.colmex.mx/concern/books/gb19f8789?locale=en",
+        "https://repositorio.colmex.mx/concern/books/3x816r98w?locale=en",
+        "https://repositorio.colmex.mx/concern/books/z316q443b?locale=en",
+        "https://repositorio.colmex.mx/concern/books/9019s5450?locale=en",
+        "https://repositorio.colmex.mx/concern/books/4q77fv28c?locale=en",
+        "https://campusstore.miamioh.edu/nueva-historia-minima-de-mexico-new/bk/9789681211394",
+        "https://biblioteca.izt.uam.mx/vufind/Record/ELB193585?lng=es",
+        "https://www.goodreads.com/book/show/2437975",
+        "https://repositorio.colmex.mx/downloads/r781wk138?locale=es",
+        "https://bookstore.uu.edu/ebook/9789681211394",
+        "https://bookbeat.com/be/book/nueva-historia-minima-de-mexico-558595",
+        "https://descubridor.academia.cl/Record/23160?print=1"
+      ]
+    },
+    {
+      "id": "q-010",
+      "consulta": "Canal Once Revolución Mexicana Constitución de 1917 Carranza Villa Zapata serie documental",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=J8e2aKzw1GE",
+        "https://www.youtube.com/watch?v=0bv8WYWKqSc",
+        "https://www.youtube.com/watch?v=ghPt_qct-Ws",
+        "https://www.youtube.com/watch?v=NN32rkxjNoM",
+        "https://www.youtube.com/watch?v=HGmwmpJKbtM",
+        "https://www.youtube.com/watch?v=6vy9lNiemME",
+        "https://www.youtube.com/watch?v=clH3HXYjIP0",
+        "https://www.youtube.com/watch?v=cjlBw_BDfTk",
+        "https://www.youtube.com/watch?v=c5Hn8Wpjmjk",
+        "https://www.youtube.com/watch?v=SV8IxhdTCwg"
+      ]
+    },
+    {
+      "id": "q-011",
+      "consulta": "El Colegio de México conferencia Porfiriato Revolución Garciadiego Knight",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=NHLgJWhZcsQ",
+        "https://www.youtube.com/watch?v=vsWOPzy--8c",
+        "https://www.youtube.com/watch?v=l_7WyKe5iUg",
+        "https://www.youtube.com/watch?v=roFhdfH6VDk",
+        "https://www.youtube.com/watch?v=R8HgCHbLT7g",
+        "https://www.youtube.com/watch?v=fv5J_rzhIUM",
+        "https://www.youtube.com/watch?v=Ii1wSgVEmqw",
+        "https://www.youtube.com/watch?v=BcPbZc295bM",
+        "https://www.youtube.com/watch?v=I352x3fAIbY"
+      ]
+    },
+    {
+      "id": "q-012",
+      "consulta": "movimiento estudiantil 1968 Tlatelolco guerra sucia TV UNAM documental",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=yLdxjOkKYdE",
+        "https://www.youtube.com/watch?v=oWeWaYbPGYY",
+        "https://www.youtube.com/watch?v=SIsk3cp9c90",
+        "https://youtube.com/watch?pp=0gcJCf0Ao7VqN5tD&v=UduQ1pJhGpI",
+        "https://www.youtube.com/watch?v=C0PyCSXGwuU",
+        "https://www.youtube.com/watch?v=5OCIdR9EHOc",
+        "https://www.youtube.com/watch?v=ecmsFVIIq2g",
+        "https://www.youtube.com/watch?v=-Oz-kPcFhEY",
+        "https://www.youtube.com/watch?v=QrlFQDHSV2w",
+        "https://www.youtube.com/watch?v=NR3ryB74oss"
+      ]
+    },
+    {
+      "id": "q-013",
+      "consulta": "milagro mexicano desarrollo estabilizador economía 1940-1970 explicación historia",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=zTW3bJ8X0Ts",
+        "https://www.youtube.com/watch?v=OfXfpJ_2Rl0",
+        "https://www.youtube.com/watch?v=ujq5T4VoCOo",
+        "https://www.youtube.com/watch?v=k22c8Lo0MCc",
+        "https://www.youtube.com/watch?v=ZJWY6ssk_Ps",
+        "https://www.youtube.com/watch?v=N9xGie_uFeM",
+        "https://www.youtube.com/watch?v=DqJh_7jNx8o",
+        "https://www.youtube.com/watch?v=nWp25_5EZjQ",
+        "https://www.youtube.com/watch?v=Az9FwyfwcPc"
+      ]
+    },
+    {
+      "id": "q-014",
+      "consulta": "guerra sucia México años setenta Movimiento 23 de septiembre Lucio Cabañas Fiscalía especial documental",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=LseHEowmIQg",
+        "https://www.youtube.com/watch?v=ssJo2n5DiIQ",
+        "https://www.youtube.com/watch?v=_4zjpBDZ2rw",
+        "https://www.youtube.com/watch?v=qrmf0dnxVMg",
+        "https://www.youtube.com/watch?v=1oH_pCl0BYI",
+        "https://www.youtube.com/watch?v=QgcnTZ5boG8",
+        "https://www.youtube.com/watch?v=u_cJudvX2DQ",
+        "https://www.youtube.com/watch?v=BLmeJNMlvz4",
+        "https://www.youtube.com/watch?v=TvNzU0dbYjg",
+        "https://www.youtube.com/watch?v=gmq0qjZccKk"
+      ]
+    },
+    {
+      "id": "q-015",
+      "consulta": "crisis de la deuda 1982 López Portillo nacionalización banca devaluación historia económica México",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=bPRhJKHNJWo",
+        "https://www.youtube.com/watch?v=ksyOgk9CHBQ",
+        "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=Ap-EYNSzIHU",
+        "https://www.youtube.com/watch?v=10TupH82Kfg",
+        "https://www.youtube.com/watch?v=X7XaslbYJWk",
+        "https://youtube.com/watch?pp=ygUOI2JhbmNhbWV4aWNhbmE%3D&v=X7XaslbYJWk",
+        "https://www.youtube.com/watch?v=LTUF2WE3tho",
+        "https://arxiv.org/pdf/1905.03339",
+        "https://www.youtube.com/watch?v=D7mmD6RyYcA"
+      ]
+    },
+    {
+      "id": "q-016",
+      "consulta": "sismo 1985 Ciudad de México documental sociedad civil terremoto",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=6LDqEbc33to",
+        "https://www.youtube.com/watch?v=aELXrv4GuSo",
+        "https://www.youtube.com/watch?v=bxQ9ZkeqOCU",
+        "https://youtube.com/watch?pp=0gcJCa0JAYcqIYzv&v=7-mWTqwUTEM",
+        "https://www.youtube.com/watch?v=Qwlrb5ITV4Y",
+        "https://www.youtube.com/watch?v=H1KNKZYm7co",
+        "https://www.youtube.com/watch?v=rlzIA-3k2SE",
+        "https://www.youtube.com/watch?v=CUldbX032uc",
+        "https://www.youtube.com/watch?v=5nkI7sug0nI",
+        "https://www.youtube.com/watch?v=HiggsEyAWMs"
+      ]
+    },
+    {
+      "id": "q-017",
+      "consulta": "elecciones 1988 caída del sistema Cuauhtémoc Cárdenas Salinas fraude historia",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=eGFdXbSx4fo",
+        "https://www.youtube.com/watch?v=nEQXIIDa8Tw",
+        "https://www.youtube.com/watch?v=e4f8J3mpj_0",
+        "https://www.youtube.com/watch?v=vcFQJtF6nHo",
+        "https://www.youtube.com/watch?v=YbRqJQ2jnsI",
+        "https://www.youtube.com/embed/krCtNJwhCxE",
+        "https://www.youtube.com/watch?v=IN_kLpJrDEM",
+        "https://www.youtube.com/watch?v=VOdqkGRvPq8",
+        "https://www.youtube.com/watch?v=UaZJEPmPcyE",
+        "https://www.youtube.com/watch?v=jHYguPf27IY"
+      ]
+    },
+    {
+      "id": "q-018",
+      "consulta": "levantamiento zapatista 1 de enero de 1994 EZLN origen historia explicación Chiapas TLCAN",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=LHOjAQGnd40",
+        "https://www.youtube.com/watch?v=xz2G4rggVR0",
+        "https://www.youtube.com/shorts/PyYCOJzMeqA",
+        "https://www.youtube.com/shorts/bgdVcOYSjZE",
+        "https://www.youtube.com/watch?v=WBeTjMTLbNE",
+        "https://m.youtube.com/watch?v=h5jzcD3oNT0",
+        "https://www.youtube.com/watch?v=iO2bgvfMl-g&pp=0gcJCdgAo7VqN5tD",
+        "https://www.youtube.com/watch?v=oAf5IYiw2Wc",
+        "https://www.youtube.com/watch?v=Ieloc9PEvNw&pp=0gcJCfwAo7VqN5tD",
+        "https://www.youtube.com/watch?v=shLNAw63pNY"
+      ]
+    },
+    {
+      "id": "q-019",
+      "consulta": "TLCAN 1994 Salinas de Gortari privatizaciones neoliberalismo error de diciembre crisis peso historia",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=Y515vCVrZ7Q",
+        "https://www.youtube.com/watch?v=LrSBuaPbfnE",
+        "https://www.youtube.com/watch?v=H0DanAZH6rM",
+        "https://www.youtube.com/watch?v=3YXqUGaMZP8",
+        "https://www.youtube.com/watch?v=MNPQkgk07-U",
+        "https://www.youtube.com/watch?v=hZ2NG8bJy4I",
+        "https://www.youtube.com/watch?v=aQKoY4HL98Y",
+        "https://www.youtube.com/watch?v=71tB0_HZgZ0",
+        "https://www.youtube.com/watch?v=p5Ec6pt2RBM",
+        "https://www.youtube.com/playlist?list=PLW8x6pxoBhGqhTnT6ELZiU8lPqGKHOoDO"
+      ]
+    },
+    {
+      "id": "q-020",
+      "consulta": "elección 2000 transición democrática Vicente Fox alternancia IFE reforma electoral 1996 análisis historiador",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=-Aopk9Orr80",
+        "https://www.youtube.com/watch?v=eNaOu_FTDj4",
+        "https://www.youtube.com/watch?v=nKtSnZQlqtM",
+        "https://www.youtube.com/watch?v=wrxyDM6vRLs",
+        "https://www.youtube.com/watch?v=HHYc_h0Ye7c",
+        "https://www.youtube.com/watch?v=zhHUCZDHsp4",
+        "https://www.youtube.com/watch?v=RDUxiqaQXTA",
+        "https://www.youtube.com/watch?v=rb9hkz0eYjU",
+        "https://www.youtube.com/watch?v=_ST3fS8idmk"
+      ]
+    },
+    {
+      "id": "q-021",
+      "consulta": "Lázaro Cárdenas reparto agrario ejido cardenismo explicación historiador conferencia",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=R21OpvWrYvM",
+        "https://www.youtube.com/watch?v=t7m2W48IG8s",
+        "https://www.youtube.com/watch?v=SXg5lTCo8V0",
+        "https://www.youtube.com/watch?v=FNeOniyeBW0",
+        "https://www.youtube.com/watch?v=SGtyb0OYX2E",
+        "https://www.youtube.com/watch?v=c-U6lxXLPso",
+        "https://www.youtube.com/watch?v=4RaX3JrPSqA",
+        "https://www.youtube.com/watch?v=d8aXEKIFyfY",
+        "https://www.youtube.com/watch?v=CIChVuqjZLI"
+      ]
+    },
+    {
+      "id": "q-022",
+      "consulta": "Obregón Calles sonorenses reconstrucción posrevolucionaria Maximato Partido Nacional Revolucionario conferencia Colegio de México INAH",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=-zWFwrDIje4",
+        "https://www.youtube.com/watch?v=VWzdoTcl6LM",
+        "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=jfgFZnnP7Bs",
+        "https://arxiv.org/pdf/1207.0078",
+        "https://www.youtube.com/watch?v=GJBRgkTzix4",
+        "https://arxiv.org/pdf/1212.6676",
+        "https://arxiv.org/pdf/physics/0609114",
+        "https://arxiv.org/pdf/2206.02756",
+        "https://arxiv.org/pdf/2211.16723"
+      ]
+    },
+    {
+      "id": "q-023",
+      "consulta": "Lorenzo Meyer sistema político mexicano PRI siglo XX autoritarismo desarrollo estabilizador conferencia",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=fh34Wy1bdjU",
+        "https://www.youtube.com/watch?v=wAV3WjHo2vQ",
+        "https://www.youtube.com/watch?v=Spy-28A8Z6g",
+        "https://www.youtube.com/watch?v=x8xA-I3acRw",
+        "https://www.youtube.com/watch?v=qLJ8ifFf16g",
+        "https://www.youtube.com/watch?v=_02a-dDqZvI",
+        "https://www.youtube.com/watch?v=AnNu718NpSA",
+        "https://www.youtube.com/watch?v=UqC9o3_cvsk",
+        "https://www.youtube.com/watch?v=dimrl1ySV-o"
+      ]
+    },
+    {
+      "id": "q-024",
+      "consulta": "EZLN zapatistas 1994 Chiapas historia documental Canal Once Canal 22 TV UNAM",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=vs5XCkFTVpk",
+        "https://www.youtube.com/watch?v=Ysne5iPFfJQ",
+        "https://www.youtube.com/playlist?list=PLC358A61651269653",
+        "https://www.youtube.com/watch?v=VYNsmoHF-fg",
+        "https://www.youtube.com/watch?v=NpE3mIUqFnw",
+        "https://www.youtube.com/watch?v=cFLaoFxogw8",
+        "https://www.youtube.com/watch?v=oAf5IYiw2Wc",
+        "https://www.youtube.com/watch?v=iBBQdO_KaTo",
+        "https://www.youtube.com/watch?v=FQ8ODcT5JEY",
+        "https://www.youtube.com/watch?v=NqlZOa7DMiU"
+      ]
+    },
+    {
+      "id": "q-025",
+      "consulta": "guerra sucia México 1960-1980 Comisión de la Verdad informe Tlatelolco Halconazo desaparición forzada historia explicación",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=_4zjpBDZ2rw",
+        "https://www.youtube.com/watch?v=B7XXG2at9uA",
+        "https://www.youtube.com/watch?v=lVbaxQVJT_c",
+        "https://www.youtube.com/watch?v=i_xEPpu22Ko",
+        "https://www.youtube.com/watch?v=QUvR7YWwpz8",
+        "https://www.youtube.com/watch?v=XMbCde1dDf0",
+        "https://www.youtube.com/watch?v=AuSwETOgp8c",
+        "https://www.youtube.com/watch?v=2xUoU9YMWhU",
+        "https://www.youtube.com/watch?v=0Bj6t9EDjoI",
+        "https://www.youtube.com/watch?v=LZrefefRmlY"
+      ]
+    },
+    {
+      "id": "q-026",
+      "consulta": "\"La Historia en el Once\" Álvaro Obregón Plutarco Elías Calles Maximato",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=v4FzG2Yoqjs",
+        "https://www.youtube.com/watch?v=snTYTuZKf_o",
+        "https://www.youtube.com/watch?v=8ps1Dk2a_js",
+        "https://www.youtube.com/watch?v=_TqosAP6nVE",
+        "https://www.youtube.com/watch?v=RDjoJoDhO4U",
+        "https://www.youtube.com/watch?v=ndq6mVJCMWQ",
+        "https://www.youtube.com/watch?v=kWfpseLsE6E",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12014141/",
+        "https://arxiv.org/pdf/1905.01676"
+      ]
+    },
+    {
+      "id": "q-027",
+      "consulta": "\"La Historia en el Once\" Lázaro Cárdenas expropiación petrolera",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=rc7OiiTCqgY",
+        "https://www.youtube.com/watch?v=NbDs8auff9M",
+        "https://www.youtube.com/watch?v=3AzGJf7MRuI",
+        "https://www.youtube.com/watch?v=tRMxUmD_6kk",
+        "https://www.youtube.com/watch?v=KSSXGR-1zCY",
+        "https://www.youtube.com/watch?v=g9A5zkFXO7A",
+        "https://www.youtube.com/watch?v=rabnN-Crh2I",
+        "https://www.youtube.com/watch?v=J8iFXd6RZtU",
+        "https://www.youtube.com/embed/QL5IEsMtrHg"
+      ]
+    },
+    {
+      "id": "q-028",
+      "consulta": "historia económica de México 1940-1970 milagro mexicano Enrique Cárdenas Colmex conferencia industrialización sustitución de importaciones",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=lI2YMFeRWsg",
+        "https://www.youtube.com/watch?v=8ew5qnFT5Zw",
+        "https://www.youtube.com/watch?v=ejzM9MV9FTo",
+        "https://www.youtube.com/watch?v=22KNo-ut_3k",
+        "https://www.youtube.com/watch?v=xaatA3l-qy4",
+        "https://www.youtube.com/watch?v=9wXhMcIPNfw",
+        "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=k22c8Lo0MCc",
+        "https://www.youtube.com/watch?v=zTW3bJ8X0Ts",
+        "https://www.youtube.com/watch?v=MbCd3b4gCtE"
+      ]
+    },
+    {
+      "id": "q-029",
+      "consulta": "libro PDF acceso abierto historia de México siglo XX Cárdenas cardenismo reforma agraria expropiación petrolera INEHRM UNAM",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://portalsej.jalisco.gob.mx/wp-content/uploads/2022/03/3-Historia-abril-22-IMPRIMIBLE.pdf",
+        "https://inehrm.gob.mx/recursos/Libros/Lazaro_CardenasMLT1.pdf",
+        "https://portalsej.jalisco.gob.mx/wp-content/uploads/2022/03/3Historia-ABRIL-22.pdf",
+        "https://repositorio.inah.gob.mx/node/484",
+        "https://moderna.historicas.unam.mx/index.php/ehm/article/download/2989/2548/2944",
+        "https://conocetuslibros.sep.gob.mx/storage/recursos/formato_accesible/cSCCCJzI2A-secundaria_2g_fa_eticanaturalezaysociedades.pdf",
+        "https://ru.historicas.unam.mx/handle/20.500.12525/1645?show=full",
+        "https://arxiv.org/pdf/2409.18612",
+        "https://arxiv.org/pdf/2404.19627"
+      ]
+    },
+    {
+      "id": "q-030",
+      "consulta": "movimiento estudiantil 1968 libro PDF descargar gratis UNAM historia 2 de octubre",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://puedjs.unam.mx/activismo_estudiantil/wp-content/uploads/2024/08/Mendoza-J.-2019.-Memorias-y-narrativas-del-movimiento-estudiantil-de-1968-en-Mexico-A-50-anos.pdf",
+        "https://www.iisue.unam.mx/publicaciones/descargas/memoria-documental-del-movimiento-estudiantil-de-1968.pdf",
+        "https://puedjs.unam.mx/activismo_estudiantil/wp-content/uploads/2024/08/Ruiz-F.-2011.-El-movimiento-estudiantil-de-1968-en-el-proceso-de-radicalizacion.pdf",
+        "https://www.iisue.unam.mx/publicaciones/descargas/movimientos-estudiantiles-en-mexico-siglo-xx.pdf",
+        "http://www.ahunam.unam.mx/68/Revista-Historia-Costa%20Rica.pdf",
+        "https://www.ses.unam.mx/docencia/2024II/Guevara1978_AntecedentesDelMovimiento1968.pdf",
+        "https://www.ses.unam.mx/curso2018/materiales/Guevara1978_AntecedentesYDesarrolloDelMovimientoDe1968.pdf",
+        "https://www.iisue.unam.mx/publicaciones/libros/memoria-documental-del-movimiento-estudiantil-de-1968",
+        "https://cineenlinea.filmoteca.unam.mx/wp-content/uploads/2025/01/cronologia-movimiento-estudiantil-esp.pdf",
+        "https://inehrm.gob.mx/recursos/Libros/Volvimos_a_salir.pdf"
+      ]
+    },
+    {
+      "id": "q-031",
+      "consulta": "Maximato Calles Obregón sonorenses historia de México conferencia Academia Mexicana de la Historia TV UNAM Canal 22",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=-zWFwrDIje4",
+        "https://www.youtube.com/watch?v=jfgFZnnP7Bs",
+        "https://www.youtube.com/watch?v=38Gd3C5xqJc",
+        "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=jfgFZnnP7Bs",
+        "https://www.youtube.com/watch?v=gXe3dUBbq90",
+        "https://www.youtube.com/watch?v=jZoM9N-wenY",
+        "https://www.youtube.com/watch?v=NXY5IrXzZeU",
+        "https://www.youtube.com/watch?v=kZVoY3zVPxI",
+        "https://www.youtube.com/watch?v=fBSJwQvFGSY"
+      ]
+    },
+    {
+      "id": "q-032",
+      "consulta": "elecciones presidenciales 1988 Corriente Democrática Frente Democrático Nacional Cárdenas Clouthier Salinas académico explica Colegio de México TV UNAM",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://m.youtube.com/watch?v=6SzzZYCAd4M",
+        "https://www.youtube.com/watch?v=jHYguPf27IY",
+        "https://www.youtube.com/watch?v=e4f8J3mpj_0",
+        "https://www.youtube.com/watch?v=nEQXIIDa8Tw",
+        "https://www.youtube.com/watch?v=lN9e6psVSQ4",
+        "https://www.youtube.com/watch?v=6VDftLxCteU",
+        "https://www.youtube.com/watch?v=7VrLIfc5xmE",
+        "https://www.youtube.com/watch?v=-uPbzMA4Mc8",
+        "https://www.youtube.com/watch?v=VKd2W337-8o",
+        "https://www.youtube.com/watch?v=ikdmJ6kpZHU"
+      ]
+    },
+    {
+      "id": "q-033",
+      "consulta": "Tratado de Libre Comercio de América del Norte 1994 historia apertura comercial México explicación Banco de México economista conferencia",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/shorts/461PMaHAaQE",
+        "https://www.youtube.com/watch?v=Y515vCVrZ7Q",
+        "https://www.youtube.com/watch?v=gg8SREQxS5Y",
+        "https://www.youtube.com/watch?v=W4tXk8ifZHw",
+        "https://www.youtube.com/watch?v=VgHa4PweY7I",
+        "https://www.youtube.com/watch?v=nwd048FL75E",
+        "https://www.youtube.com/watch?v=wkWVgbRnzLY",
+        "https://www.youtube.com/watch?v=tBlbMYjwgXA",
+        "https://www.youtube.com/watch?v=iW-0M_4-5YA",
+        "https://www.youtube.com/watch?v=W-b55jWv54U"
+      ]
+    },
+    {
+      "id": "q-034",
+      "consulta": "Centro de Estudios Espinosa Yglesias documental La decisión del presidente 1994 crisis devaluación error de diciembre",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=GHfDsxzYHC0",
+        "https://www.youtube.com/watch?v=bENO8TZ39pw",
+        "https://www.youtube.com/watch?v=3UgeUvvhGlQ",
+        "https://www.youtube.com/shorts/Zkt5-AdjfOk",
+        "https://www.youtube.com/watch?v=ahlnbQexvOo",
+        "https://www.youtube.com/playlist?list=PL1S_o4Bw_yZX4FEkgo2HWqnyC-SEgPavZ",
+        "https://www.youtube.com/watch?v=Olfbp_aaZ9E",
+        "https://www.youtube.com/watch?v=d438pEkX9Y0",
+        "https://www.youtube.com/watch?v=Huchn0UpUxE",
+        "https://www.youtube.com/watch?v=5WeOgxxjJnc"
+      ]
+    },
+    {
+      "id": "q-035",
+      "consulta": "zapatismo EZLN Primera Declaración de la Selva Lacandona 1994 historiador antropólogo conferencia diálogos de San Andrés",
+      "herramienta": "web_search",
+      "resultados": [
+        "https://www.youtube.com/watch?v=swnATWAenBA",
+        "https://www.youtube.com/watch?v=pyEb_YcauKw",
+        "https://www.youtube.com/watch?v=eeFSgDaWL54",
+        "https://www.youtube.com/watch?v=RABNX3afZ-I",
+        "https://www.youtube.com/watch?v=oExE0KNmbgs&pp=0gcJCdgAo7VqN5tD",
+        "https://www.youtube.com/watch?v=G2VRBQMguzc",
+        "https://www.youtube.com/channel/UCC7k6-aAJrvssy46SawTCBA",
+        "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=Ieloc9PEvNw",
+        "https://www.youtube.com/watch?v=3rUtZmCmoYw",
+        "https://www.youtube.com/c/SubGaleano/videos"
+      ]
+    },
+    {
+      "id": "q-036",
+      "consulta": "https://www.nhmdemexico.colmex.mx/carta.php",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://www.nhmdemexico.colmex.mx/carta.php"
+      ]
+    },
+    {
+      "id": "q-037",
+      "consulta": "https://gaceta.cch.unam.mx/sites/default/files/libros/2021-01/elestadomoderno_garciadiego_web.pdf",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://gaceta.cch.unam.mx/sites/default/files/libros/2021-01/elestadomoderno_garciadiego_web.pdf"
+      ]
+    },
+    {
+      "id": "q-038",
+      "consulta": "https://www.nhmdemexico.colmex.mx/cap-5.php",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://www.nhmdemexico.colmex.mx/cap-5.php"
+      ]
+    },
+    {
+      "id": "q-039",
+      "consulta": "https://www.nhmdemexico.colmex.mx/cap-7.php",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://www.nhmdemexico.colmex.mx/cap-7.php"
+      ]
+    },
+    {
+      "id": "q-idx-nhm",
+      "consulta": "https://www.nhmdemexico.colmex.mx/carta.php",
+      "herramienta": "web_fetch",
+      "resultados": [
+        "https://www.nhmdemexico.colmex.mx/cap-5.php",
+        "https://www.nhmdemexico.colmex.mx/cap-7.php"
+      ],
+      "nota": "índice de capítulos (enlaces relativos resueltos contra carta.php); carta.php salió de una búsqueda en colmex.mx"
+    }
+  ],
+  "costo_generacion": {
+    "tokens": null,
+    "busquedas": 35,
+    "usd": null,
+    "segundos": 1529,
+    "fetches": 120
   },
-  {
-   "id": "q-002",
-   "consulta": "INEHRM libro PDF gratis Revolución mexicana historia breve",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.inehrm.gob.mx/recursos/Libros/01062022_los_martires_san_juan_ulua.pdf",
-    "https://archivos.juridicas.unam.mx/www/bjv/libros/12/5926/2.pdf",
-    "https://constitucion1917.gob.mx/work/models/inehrm/Resource/4819/Catalogo_INEHRM.pdf",
-    "https://www.inehrm.gob.mx/recursos/Libros/Documentos_fundamentales_de_la_Revolucion_Mexicana.pdf",
-    "https://www.inehrm.gob.mx/recursos/Libros/Historia_del_Pueblo_Mexicano_electronico.pdf",
-    "https://inehrm.gob.mx/recursos/Libros/MujeresRevMex.pdf",
-    "https://www.redalyc.org/pdf/600/60051596018.pdf",
-    "https://constitucion1917.gob.mx/recursos/Libros/2023_INEHRM_70_anios.pdf",
-    "https://www.constitucion1917.gob.mx/work/models/inehrm/Resource/438/1/images/palabrario_revolucion.pdf",
-    "https://gaceta.cch.unam.mx/sites/default/files/libros/2021-01/elestadomoderno_garciadiego_web.pdf"
-   ]
-  },
-  {
-   "id": "q-003",
-   "consulta": "Porfiriato crisis 1910 Revolución mexicana documental historia",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=7iugNoCH7wI",
-    "https://www.youtube.com/watch?v=EYgXK4TmvAs",
-    "https://www.youtube.com/watch?v=Q8vROXw3YJ0",
-    "https://www.youtube.com/watch?v=cAO6LgEx6T4",
-    "https://www.youtube.com/watch?v=OQnl13BVORQ",
-    "https://m.youtube.com/watch?pp=ugUEEgJlc9IHCQkkDAGHKiGM7w%3D%3D&v=4AUYEEhiTNU",
-    "https://www.youtube.com/watch?v=sYFGQURgiWs",
-    "https://www.youtube.com/watch?v=T7120DKqSSw",
-    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11654735/"
-   ]
-  },
-  {
-   "id": "q-004",
-   "consulta": "Revolución mexicana Madero Villa Zapata Carranza Constitución de 1917 clase historiador",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=qhyPfBzxBcE",
-    "https://www.youtube.com/watch?v=XVuXXj21LHc",
-    "https://www.youtube.com/watch?v=UzHIKbAgrOA",
-    "https://www.youtube.com/watch?v=ykX3DXQwJWE",
-    "https://www.youtube.com/watch?v=fmc32IOHcZk",
-    "https://www.youtube.com/watch?v=KsnnTFU37_o",
-    "https://www.youtube.com/watch?v=-VQ8DsXhn4g",
-    "https://www.youtube.com/watch?v=8FSqpySP_cI",
-    "https://www.youtube.com/watch?v=MU2YKHkD8AY"
-   ]
-  },
-  {
-   "id": "q-005",
-   "consulta": "Cristiada guerra cristera historia explicación historiador conferencia",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=VoSc_4iZ8_g",
-    "https://www.youtube.com/watch?v=0lviQN71MPs",
-    "https://www.youtube.com/watch?v=o_RNNGNKzUA",
-    "https://www.youtube.com/watch?v=MHOrDxS35fA",
-    "https://www.youtube.com/watch?v=Vsf-dd1Xafs",
-    "https://www.youtube.com/watch?v=iHCKLpUPvIA",
-    "https://www.youtube.com/watch?v=UlIT9LdG-AA",
-    "https://www.youtube.com/watch?v=sit9tUphafg",
-    "https://www.youtube.com/watch?v=RR6bnTal-C8",
-    "https://www.youtube.com/watch?v=QLvV7MN9bAY"
-   ]
-  },
-  {
-   "id": "q-006",
-   "consulta": "Cárdenas expropiación petrolera 1938 reforma agraria documental",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=aiiTuAUMutc",
-    "https://www.youtube.com/watch?v=3AzGJf7MRuI",
-    "https://www.youtube.com/watch?v=rabnN-Crh2I",
-    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=rc7OiiTCqgY",
-    "https://www.youtube.com/watch?v=Nc08V6xdFeU",
-    "https://www.youtube.com/watch?v=RznS9_O7LSA",
-    "https://www.youtube.com/watch?v=wFDE-XdCGmM",
-    "https://www.youtube.com/watch?v=mwYxKYRbAG0",
-    "https://www.youtube.com/watch?v=J8iFXd6RZtU"
-   ]
-  },
-  {
-   "id": "q-007",
-   "consulta": "Maximato Calles Plutarco Elías Calles PNR sonorenses historia",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=jfgFZnnP7Bs",
-    "https://www.youtube.com/shorts/fjnHEQiCiAI",
-    "https://music.youtube.com/podcast/8OYxFuArpNg",
-    "https://www.youtube.com/shorts/jyShHsWCfLk",
-    "https://www.youtube.com/watch?v=i9cmaWgYWvs",
-    "https://www.youtube.com/watch?v=ga9eQP8U5kU",
-    "https://www.youtube.com/watch?v=-zWFwrDIje4",
-    "https://www.youtube.com/watch?v=VWzdoTcl6LM",
-    "https://www.youtube.com/watch?v=NXY5IrXzZeU",
-    "https://www.youtube.com/watch?v=88kts6xUYSQ"
-   ]
-  },
-  {
-   "id": "q-008",
-   "consulta": "Nueva historia mínima de México versión interactiva repositorio.colmex.mx",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://libros.colmex.mx/tienda/nueva-historia-minima-de-mexico-interactiva/",
-    "https://repositorio.colmex.mx/concern/books/0r967638n",
-    "https://www.nhmdemexico.colmex.mx/carta.php",
-    "https://www.colmex.mx/es/recursos-abiertos-digitales",
-    "https://repositorio.colmex.mx/concern/books/vx021j00g?locale=en",
-    "https://repositorio.colmex.mx/concern/books/z316q443b?locale=es",
-    "https://repositorio.colmex.mx/concern/books/bk128d70f?f%5Bgeographic_coverage_sim%5D%5B%5D=Mexico&locale=es",
-    "https://repositorio.colmex.mx/concern/books/z316q443b?f%5Bcreator_sim%5D%5B%5D=Garciadiego+Dant%C3%A1n,+Javier&locale=en",
-    "https://libros.colmex.mx/categoria-producto/historias-minimas/page/8/",
-    "https://repositorio.colmex.mx/concern/books/gb19f8789?locale=en"
-   ]
-  },
-  {
-   "id": "q-009",
-   "consulta": "Nueva historia mínima de México libro precio Fondo de Cultura Económica El Colegio de México librería",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.marcialpons.es/libros/nueva-historia-minima-de-mexico/9789681211394/",
-    "https://www.marcialpons.es/libros/nueva-historia-minima-de-mexico/9788415832010/",
-    "https://repositorio.colmex.mx/concern/books/tb09j872d?locale=en",
-    "https://repositorio.colmex.mx/concern/books/0r967638n?locale=en",
-    "https://repositorio.colmex.mx/concern/books/bk128d70f?locale=en",
-    "https://libros.colmex.mx/wp-content/uploads/2021/04/boled_177.pdf",
-    "https://repositorio.colmex.mx/concern/books/gb19f8789?locale=en",
-    "https://repositorio.colmex.mx/concern/books/3x816r98w?locale=en",
-    "https://repositorio.colmex.mx/concern/books/z316q443b?locale=en",
-    "https://repositorio.colmex.mx/concern/books/9019s5450?locale=en",
-    "https://repositorio.colmex.mx/concern/books/4q77fv28c?locale=en",
-    "https://campusstore.miamioh.edu/nueva-historia-minima-de-mexico-new/bk/9789681211394",
-    "https://biblioteca.izt.uam.mx/vufind/Record/ELB193585?lng=es",
-    "https://www.goodreads.com/book/show/2437975",
-    "https://repositorio.colmex.mx/downloads/r781wk138?locale=es",
-    "https://bookstore.uu.edu/ebook/9789681211394",
-    "https://bookbeat.com/be/book/nueva-historia-minima-de-mexico-558595",
-    "https://descubridor.academia.cl/Record/23160?print=1"
-   ]
-  },
-  {
-   "id": "q-010",
-   "consulta": "Canal Once Revolución Mexicana Constitución de 1917 Carranza Villa Zapata serie documental",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=J8e2aKzw1GE",
-    "https://www.youtube.com/watch?v=0bv8WYWKqSc",
-    "https://www.youtube.com/watch?v=ghPt_qct-Ws",
-    "https://www.youtube.com/watch?v=NN32rkxjNoM",
-    "https://www.youtube.com/watch?v=HGmwmpJKbtM",
-    "https://www.youtube.com/watch?v=6vy9lNiemME",
-    "https://www.youtube.com/watch?v=clH3HXYjIP0",
-    "https://www.youtube.com/watch?v=cjlBw_BDfTk",
-    "https://www.youtube.com/watch?v=c5Hn8Wpjmjk",
-    "https://www.youtube.com/watch?v=SV8IxhdTCwg"
-   ]
-  },
-  {
-   "id": "q-011",
-   "consulta": "El Colegio de México conferencia Porfiriato Revolución Garciadiego Knight",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=NHLgJWhZcsQ",
-    "https://www.youtube.com/watch?v=vsWOPzy--8c",
-    "https://www.youtube.com/watch?v=l_7WyKe5iUg",
-    "https://www.youtube.com/watch?v=roFhdfH6VDk",
-    "https://www.youtube.com/watch?v=R8HgCHbLT7g",
-    "https://www.youtube.com/watch?v=fv5J_rzhIUM",
-    "https://www.youtube.com/watch?v=Ii1wSgVEmqw",
-    "https://www.youtube.com/watch?v=BcPbZc295bM",
-    "https://www.youtube.com/watch?v=I352x3fAIbY"
-   ]
-  },
-  {
-   "id": "q-012",
-   "consulta": "movimiento estudiantil 1968 Tlatelolco guerra sucia TV UNAM documental",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=yLdxjOkKYdE",
-    "https://www.youtube.com/watch?v=oWeWaYbPGYY",
-    "https://www.youtube.com/watch?v=SIsk3cp9c90",
-    "https://youtube.com/watch?pp=0gcJCf0Ao7VqN5tD&v=UduQ1pJhGpI",
-    "https://www.youtube.com/watch?v=C0PyCSXGwuU",
-    "https://www.youtube.com/watch?v=5OCIdR9EHOc",
-    "https://www.youtube.com/watch?v=ecmsFVIIq2g",
-    "https://www.youtube.com/watch?v=-Oz-kPcFhEY",
-    "https://www.youtube.com/watch?v=QrlFQDHSV2w",
-    "https://www.youtube.com/watch?v=NR3ryB74oss"
-   ]
-  },
-  {
-   "id": "q-013",
-   "consulta": "milagro mexicano desarrollo estabilizador economía 1940-1970 explicación historia",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=zTW3bJ8X0Ts",
-    "https://www.youtube.com/watch?v=OfXfpJ_2Rl0",
-    "https://www.youtube.com/watch?v=ujq5T4VoCOo",
-    "https://www.youtube.com/watch?v=k22c8Lo0MCc",
-    "https://www.youtube.com/watch?v=ZJWY6ssk_Ps",
-    "https://www.youtube.com/watch?v=N9xGie_uFeM",
-    "https://www.youtube.com/watch?v=DqJh_7jNx8o",
-    "https://www.youtube.com/watch?v=nWp25_5EZjQ",
-    "https://www.youtube.com/watch?v=Az9FwyfwcPc"
-   ]
-  },
-  {
-   "id": "q-014",
-   "consulta": "guerra sucia México años setenta Movimiento 23 de septiembre Lucio Cabañas Fiscalía especial documental",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=LseHEowmIQg",
-    "https://www.youtube.com/watch?v=ssJo2n5DiIQ",
-    "https://www.youtube.com/watch?v=_4zjpBDZ2rw",
-    "https://www.youtube.com/watch?v=qrmf0dnxVMg",
-    "https://www.youtube.com/watch?v=1oH_pCl0BYI",
-    "https://www.youtube.com/watch?v=QgcnTZ5boG8",
-    "https://www.youtube.com/watch?v=u_cJudvX2DQ",
-    "https://www.youtube.com/watch?v=BLmeJNMlvz4",
-    "https://www.youtube.com/watch?v=TvNzU0dbYjg",
-    "https://www.youtube.com/watch?v=gmq0qjZccKk"
-   ]
-  },
-  {
-   "id": "q-015",
-   "consulta": "crisis de la deuda 1982 López Portillo nacionalización banca devaluación historia económica México",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=bPRhJKHNJWo",
-    "https://www.youtube.com/watch?v=ksyOgk9CHBQ",
-    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=Ap-EYNSzIHU",
-    "https://www.youtube.com/watch?v=10TupH82Kfg",
-    "https://www.youtube.com/watch?v=X7XaslbYJWk",
-    "https://youtube.com/watch?pp=ygUOI2JhbmNhbWV4aWNhbmE%3D&v=X7XaslbYJWk",
-    "https://www.youtube.com/watch?v=LTUF2WE3tho",
-    "https://arxiv.org/pdf/1905.03339",
-    "https://www.youtube.com/watch?v=D7mmD6RyYcA"
-   ]
-  },
-  {
-   "id": "q-016",
-   "consulta": "sismo 1985 Ciudad de México documental sociedad civil terremoto",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=6LDqEbc33to",
-    "https://www.youtube.com/watch?v=aELXrv4GuSo",
-    "https://www.youtube.com/watch?v=bxQ9ZkeqOCU",
-    "https://youtube.com/watch?pp=0gcJCa0JAYcqIYzv&v=7-mWTqwUTEM",
-    "https://www.youtube.com/watch?v=Qwlrb5ITV4Y",
-    "https://www.youtube.com/watch?v=H1KNKZYm7co",
-    "https://www.youtube.com/watch?v=rlzIA-3k2SE",
-    "https://www.youtube.com/watch?v=CUldbX032uc",
-    "https://www.youtube.com/watch?v=5nkI7sug0nI",
-    "https://www.youtube.com/watch?v=HiggsEyAWMs"
-   ]
-  },
-  {
-   "id": "q-017",
-   "consulta": "elecciones 1988 caída del sistema Cuauhtémoc Cárdenas Salinas fraude historia",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=eGFdXbSx4fo",
-    "https://www.youtube.com/watch?v=nEQXIIDa8Tw",
-    "https://www.youtube.com/watch?v=e4f8J3mpj_0",
-    "https://www.youtube.com/watch?v=vcFQJtF6nHo",
-    "https://www.youtube.com/watch?v=YbRqJQ2jnsI",
-    "https://www.youtube.com/embed/krCtNJwhCxE",
-    "https://www.youtube.com/watch?v=IN_kLpJrDEM",
-    "https://www.youtube.com/watch?v=VOdqkGRvPq8",
-    "https://www.youtube.com/watch?v=UaZJEPmPcyE",
-    "https://www.youtube.com/watch?v=jHYguPf27IY"
-   ]
-  },
-  {
-   "id": "q-018",
-   "consulta": "levantamiento zapatista 1 de enero de 1994 EZLN origen historia explicación Chiapas TLCAN",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=LHOjAQGnd40",
-    "https://www.youtube.com/watch?v=xz2G4rggVR0",
-    "https://www.youtube.com/shorts/PyYCOJzMeqA",
-    "https://www.youtube.com/shorts/bgdVcOYSjZE",
-    "https://www.youtube.com/watch?v=WBeTjMTLbNE",
-    "https://m.youtube.com/watch?v=h5jzcD3oNT0",
-    "https://www.youtube.com/watch?v=iO2bgvfMl-g&pp=0gcJCdgAo7VqN5tD",
-    "https://www.youtube.com/watch?v=oAf5IYiw2Wc",
-    "https://www.youtube.com/watch?v=Ieloc9PEvNw&pp=0gcJCfwAo7VqN5tD",
-    "https://www.youtube.com/watch?v=shLNAw63pNY"
-   ]
-  },
-  {
-   "id": "q-019",
-   "consulta": "TLCAN 1994 Salinas de Gortari privatizaciones neoliberalismo error de diciembre crisis peso historia",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=Y515vCVrZ7Q",
-    "https://www.youtube.com/watch?v=LrSBuaPbfnE",
-    "https://www.youtube.com/watch?v=H0DanAZH6rM",
-    "https://www.youtube.com/watch?v=3YXqUGaMZP8",
-    "https://www.youtube.com/watch?v=MNPQkgk07-U",
-    "https://www.youtube.com/watch?v=hZ2NG8bJy4I",
-    "https://www.youtube.com/watch?v=aQKoY4HL98Y",
-    "https://www.youtube.com/watch?v=71tB0_HZgZ0",
-    "https://www.youtube.com/watch?v=p5Ec6pt2RBM",
-    "https://www.youtube.com/playlist?list=PLW8x6pxoBhGqhTnT6ELZiU8lPqGKHOoDO"
-   ]
-  },
-  {
-   "id": "q-020",
-   "consulta": "elección 2000 transición democrática Vicente Fox alternancia IFE reforma electoral 1996 análisis historiador",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=-Aopk9Orr80",
-    "https://www.youtube.com/watch?v=eNaOu_FTDj4",
-    "https://www.youtube.com/watch?v=nKtSnZQlqtM",
-    "https://www.youtube.com/watch?v=wrxyDM6vRLs",
-    "https://www.youtube.com/watch?v=HHYc_h0Ye7c",
-    "https://www.youtube.com/watch?v=zhHUCZDHsp4",
-    "https://www.youtube.com/watch?v=RDUxiqaQXTA",
-    "https://www.youtube.com/watch?v=rb9hkz0eYjU",
-    "https://www.youtube.com/watch?v=_ST3fS8idmk"
-   ]
-  },
-  {
-   "id": "q-021",
-   "consulta": "Lázaro Cárdenas reparto agrario ejido cardenismo explicación historiador conferencia",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=R21OpvWrYvM",
-    "https://www.youtube.com/watch?v=t7m2W48IG8s",
-    "https://www.youtube.com/watch?v=SXg5lTCo8V0",
-    "https://www.youtube.com/watch?v=FNeOniyeBW0",
-    "https://www.youtube.com/watch?v=SGtyb0OYX2E",
-    "https://www.youtube.com/watch?v=c-U6lxXLPso",
-    "https://www.youtube.com/watch?v=4RaX3JrPSqA",
-    "https://www.youtube.com/watch?v=d8aXEKIFyfY",
-    "https://www.youtube.com/watch?v=CIChVuqjZLI"
-   ]
-  },
-  {
-   "id": "q-022",
-   "consulta": "Obregón Calles sonorenses reconstrucción posrevolucionaria Maximato Partido Nacional Revolucionario conferencia Colegio de México INAH",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=-zWFwrDIje4",
-    "https://www.youtube.com/watch?v=VWzdoTcl6LM",
-    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=jfgFZnnP7Bs",
-    "https://arxiv.org/pdf/1207.0078",
-    "https://www.youtube.com/watch?v=GJBRgkTzix4",
-    "https://arxiv.org/pdf/1212.6676",
-    "https://arxiv.org/pdf/physics/0609114",
-    "https://arxiv.org/pdf/2206.02756",
-    "https://arxiv.org/pdf/2211.16723"
-   ]
-  },
-  {
-   "id": "q-023",
-   "consulta": "Lorenzo Meyer sistema político mexicano PRI siglo XX autoritarismo desarrollo estabilizador conferencia",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=fh34Wy1bdjU",
-    "https://www.youtube.com/watch?v=wAV3WjHo2vQ",
-    "https://www.youtube.com/watch?v=Spy-28A8Z6g",
-    "https://www.youtube.com/watch?v=x8xA-I3acRw",
-    "https://www.youtube.com/watch?v=qLJ8ifFf16g",
-    "https://www.youtube.com/watch?v=_02a-dDqZvI",
-    "https://www.youtube.com/watch?v=AnNu718NpSA",
-    "https://www.youtube.com/watch?v=UqC9o3_cvsk",
-    "https://www.youtube.com/watch?v=dimrl1ySV-o"
-   ]
-  },
-  {
-   "id": "q-024",
-   "consulta": "EZLN zapatistas 1994 Chiapas historia documental Canal Once Canal 22 TV UNAM",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=vs5XCkFTVpk",
-    "https://www.youtube.com/watch?v=Ysne5iPFfJQ",
-    "https://www.youtube.com/playlist?list=PLC358A61651269653",
-    "https://www.youtube.com/watch?v=VYNsmoHF-fg",
-    "https://www.youtube.com/watch?v=NpE3mIUqFnw",
-    "https://www.youtube.com/watch?v=cFLaoFxogw8",
-    "https://www.youtube.com/watch?v=oAf5IYiw2Wc",
-    "https://www.youtube.com/watch?v=iBBQdO_KaTo",
-    "https://www.youtube.com/watch?v=FQ8ODcT5JEY",
-    "https://www.youtube.com/watch?v=NqlZOa7DMiU"
-   ]
-  },
-  {
-   "id": "q-025",
-   "consulta": "guerra sucia México 1960-1980 Comisión de la Verdad informe Tlatelolco Halconazo desaparición forzada historia explicación",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=_4zjpBDZ2rw",
-    "https://www.youtube.com/watch?v=B7XXG2at9uA",
-    "https://www.youtube.com/watch?v=lVbaxQVJT_c",
-    "https://www.youtube.com/watch?v=i_xEPpu22Ko",
-    "https://www.youtube.com/watch?v=QUvR7YWwpz8",
-    "https://www.youtube.com/watch?v=XMbCde1dDf0",
-    "https://www.youtube.com/watch?v=AuSwETOgp8c",
-    "https://www.youtube.com/watch?v=2xUoU9YMWhU",
-    "https://www.youtube.com/watch?v=0Bj6t9EDjoI",
-    "https://www.youtube.com/watch?v=LZrefefRmlY"
-   ]
-  },
-  {
-   "id": "q-026",
-   "consulta": "\"La Historia en el Once\" Álvaro Obregón Plutarco Elías Calles Maximato",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=v4FzG2Yoqjs",
-    "https://www.youtube.com/watch?v=snTYTuZKf_o",
-    "https://www.youtube.com/watch?v=8ps1Dk2a_js",
-    "https://www.youtube.com/watch?v=_TqosAP6nVE",
-    "https://www.youtube.com/watch?v=RDjoJoDhO4U",
-    "https://www.youtube.com/watch?v=ndq6mVJCMWQ",
-    "https://www.youtube.com/watch?v=kWfpseLsE6E",
-    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12014141/",
-    "https://arxiv.org/pdf/1905.01676"
-   ]
-  },
-  {
-   "id": "q-027",
-   "consulta": "\"La Historia en el Once\" Lázaro Cárdenas expropiación petrolera",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=rc7OiiTCqgY",
-    "https://www.youtube.com/watch?v=NbDs8auff9M",
-    "https://www.youtube.com/watch?v=3AzGJf7MRuI",
-    "https://www.youtube.com/watch?v=tRMxUmD_6kk",
-    "https://www.youtube.com/watch?v=KSSXGR-1zCY",
-    "https://www.youtube.com/watch?v=g9A5zkFXO7A",
-    "https://www.youtube.com/watch?v=rabnN-Crh2I",
-    "https://www.youtube.com/watch?v=J8iFXd6RZtU",
-    "https://www.youtube.com/embed/QL5IEsMtrHg"
-   ]
-  },
-  {
-   "id": "q-028",
-   "consulta": "historia económica de México 1940-1970 milagro mexicano Enrique Cárdenas Colmex conferencia industrialización sustitución de importaciones",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=lI2YMFeRWsg",
-    "https://www.youtube.com/watch?v=8ew5qnFT5Zw",
-    "https://www.youtube.com/watch?v=ejzM9MV9FTo",
-    "https://www.youtube.com/watch?v=22KNo-ut_3k",
-    "https://www.youtube.com/watch?v=xaatA3l-qy4",
-    "https://www.youtube.com/watch?v=9wXhMcIPNfw",
-    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=k22c8Lo0MCc",
-    "https://www.youtube.com/watch?v=zTW3bJ8X0Ts",
-    "https://www.youtube.com/watch?v=MbCd3b4gCtE"
-   ]
-  },
-  {
-   "id": "q-029",
-   "consulta": "libro PDF acceso abierto historia de México siglo XX Cárdenas cardenismo reforma agraria expropiación petrolera INEHRM UNAM",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://portalsej.jalisco.gob.mx/wp-content/uploads/2022/03/3-Historia-abril-22-IMPRIMIBLE.pdf",
-    "https://inehrm.gob.mx/recursos/Libros/Lazaro_CardenasMLT1.pdf",
-    "https://portalsej.jalisco.gob.mx/wp-content/uploads/2022/03/3Historia-ABRIL-22.pdf",
-    "https://repositorio.inah.gob.mx/node/484",
-    "https://moderna.historicas.unam.mx/index.php/ehm/article/download/2989/2548/2944",
-    "https://conocetuslibros.sep.gob.mx/storage/recursos/formato_accesible/cSCCCJzI2A-secundaria_2g_fa_eticanaturalezaysociedades.pdf",
-    "https://ru.historicas.unam.mx/handle/20.500.12525/1645?show=full",
-    "https://arxiv.org/pdf/2409.18612",
-    "https://arxiv.org/pdf/2404.19627"
-   ]
-  },
-  {
-   "id": "q-030",
-   "consulta": "movimiento estudiantil 1968 libro PDF descargar gratis UNAM historia 2 de octubre",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://puedjs.unam.mx/activismo_estudiantil/wp-content/uploads/2024/08/Mendoza-J.-2019.-Memorias-y-narrativas-del-movimiento-estudiantil-de-1968-en-Mexico-A-50-anos.pdf",
-    "https://www.iisue.unam.mx/publicaciones/descargas/memoria-documental-del-movimiento-estudiantil-de-1968.pdf",
-    "https://puedjs.unam.mx/activismo_estudiantil/wp-content/uploads/2024/08/Ruiz-F.-2011.-El-movimiento-estudiantil-de-1968-en-el-proceso-de-radicalizacion.pdf",
-    "https://www.iisue.unam.mx/publicaciones/descargas/movimientos-estudiantiles-en-mexico-siglo-xx.pdf",
-    "http://www.ahunam.unam.mx/68/Revista-Historia-Costa%20Rica.pdf",
-    "https://www.ses.unam.mx/docencia/2024II/Guevara1978_AntecedentesDelMovimiento1968.pdf",
-    "https://www.ses.unam.mx/curso2018/materiales/Guevara1978_AntecedentesYDesarrolloDelMovimientoDe1968.pdf",
-    "https://www.iisue.unam.mx/publicaciones/libros/memoria-documental-del-movimiento-estudiantil-de-1968",
-    "https://cineenlinea.filmoteca.unam.mx/wp-content/uploads/2025/01/cronologia-movimiento-estudiantil-esp.pdf",
-    "https://inehrm.gob.mx/recursos/Libros/Volvimos_a_salir.pdf"
-   ]
-  },
-  {
-   "id": "q-031",
-   "consulta": "Maximato Calles Obregón sonorenses historia de México conferencia Academia Mexicana de la Historia TV UNAM Canal 22",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=-zWFwrDIje4",
-    "https://www.youtube.com/watch?v=jfgFZnnP7Bs",
-    "https://www.youtube.com/watch?v=38Gd3C5xqJc",
-    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=jfgFZnnP7Bs",
-    "https://www.youtube.com/watch?v=gXe3dUBbq90",
-    "https://www.youtube.com/watch?v=jZoM9N-wenY",
-    "https://www.youtube.com/watch?v=NXY5IrXzZeU",
-    "https://www.youtube.com/watch?v=kZVoY3zVPxI",
-    "https://www.youtube.com/watch?v=fBSJwQvFGSY"
-   ]
-  },
-  {
-   "id": "q-032",
-   "consulta": "elecciones presidenciales 1988 Corriente Democrática Frente Democrático Nacional Cárdenas Clouthier Salinas académico explica Colegio de México TV UNAM",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://m.youtube.com/watch?v=6SzzZYCAd4M",
-    "https://www.youtube.com/watch?v=jHYguPf27IY",
-    "https://www.youtube.com/watch?v=e4f8J3mpj_0",
-    "https://www.youtube.com/watch?v=nEQXIIDa8Tw",
-    "https://www.youtube.com/watch?v=lN9e6psVSQ4",
-    "https://www.youtube.com/watch?v=6VDftLxCteU",
-    "https://www.youtube.com/watch?v=7VrLIfc5xmE",
-    "https://www.youtube.com/watch?v=-uPbzMA4Mc8",
-    "https://www.youtube.com/watch?v=VKd2W337-8o",
-    "https://www.youtube.com/watch?v=ikdmJ6kpZHU"
-   ]
-  },
-  {
-   "id": "q-033",
-   "consulta": "Tratado de Libre Comercio de América del Norte 1994 historia apertura comercial México explicación Banco de México economista conferencia",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/shorts/461PMaHAaQE",
-    "https://www.youtube.com/watch?v=Y515vCVrZ7Q",
-    "https://www.youtube.com/watch?v=gg8SREQxS5Y",
-    "https://www.youtube.com/watch?v=W4tXk8ifZHw",
-    "https://www.youtube.com/watch?v=VgHa4PweY7I",
-    "https://www.youtube.com/watch?v=nwd048FL75E",
-    "https://www.youtube.com/watch?v=wkWVgbRnzLY",
-    "https://www.youtube.com/watch?v=tBlbMYjwgXA",
-    "https://www.youtube.com/watch?v=iW-0M_4-5YA",
-    "https://www.youtube.com/watch?v=W-b55jWv54U"
-   ]
-  },
-  {
-   "id": "q-034",
-   "consulta": "Centro de Estudios Espinosa Yglesias documental La decisión del presidente 1994 crisis devaluación error de diciembre",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=GHfDsxzYHC0",
-    "https://www.youtube.com/watch?v=bENO8TZ39pw",
-    "https://www.youtube.com/watch?v=3UgeUvvhGlQ",
-    "https://www.youtube.com/shorts/Zkt5-AdjfOk",
-    "https://www.youtube.com/watch?v=ahlnbQexvOo",
-    "https://www.youtube.com/playlist?list=PL1S_o4Bw_yZX4FEkgo2HWqnyC-SEgPavZ",
-    "https://www.youtube.com/watch?v=Olfbp_aaZ9E",
-    "https://www.youtube.com/watch?v=d438pEkX9Y0",
-    "https://www.youtube.com/watch?v=Huchn0UpUxE",
-    "https://www.youtube.com/watch?v=5WeOgxxjJnc"
-   ]
-  },
-  {
-   "id": "q-035",
-   "consulta": "zapatismo EZLN Primera Declaración de la Selva Lacandona 1994 historiador antropólogo conferencia diálogos de San Andrés",
-   "herramienta": "web_search",
-   "resultados": [
-    "https://www.youtube.com/watch?v=swnATWAenBA",
-    "https://www.youtube.com/watch?v=pyEb_YcauKw",
-    "https://www.youtube.com/watch?v=eeFSgDaWL54",
-    "https://www.youtube.com/watch?v=RABNX3afZ-I",
-    "https://www.youtube.com/watch?v=oExE0KNmbgs&pp=0gcJCdgAo7VqN5tD",
-    "https://www.youtube.com/watch?v=G2VRBQMguzc",
-    "https://www.youtube.com/channel/UCC7k6-aAJrvssy46SawTCBA",
-    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=Ieloc9PEvNw",
-    "https://www.youtube.com/watch?v=3rUtZmCmoYw",
-    "https://www.youtube.com/c/SubGaleano/videos"
-   ]
-  },
-  {
-   "id": "q-036",
-   "consulta": "https://www.nhmdemexico.colmex.mx/carta.php",
-   "herramienta": "web_fetch",
-   "resultados": [
-    "https://www.nhmdemexico.colmex.mx/carta.php"
-   ]
-  },
-  {
-   "id": "q-037",
-   "consulta": "https://gaceta.cch.unam.mx/sites/default/files/libros/2021-01/elestadomoderno_garciadiego_web.pdf",
-   "herramienta": "web_fetch",
-   "resultados": [
-    "https://gaceta.cch.unam.mx/sites/default/files/libros/2021-01/elestadomoderno_garciadiego_web.pdf"
-   ]
-  },
-  {
-   "id": "q-038",
-   "consulta": "https://www.nhmdemexico.colmex.mx/cap-5.php",
-   "herramienta": "web_fetch",
-   "resultados": [
-    "https://www.nhmdemexico.colmex.mx/cap-5.php"
-   ]
-  },
-  {
-   "id": "q-039",
-   "consulta": "https://www.nhmdemexico.colmex.mx/cap-7.php",
-   "herramienta": "web_fetch",
-   "resultados": [
-    "https://www.nhmdemexico.colmex.mx/cap-7.php"
-   ]
-  }
- ],
- "costo_generacion": {
-  "tokens": null,
-  "busquedas": 35,
-  "usd": null,
-  "segundos": 1529,
-  "fetches": 120
- },
- "temario_fuente": "https://www.nhmdemexico.colmex.mx/carta.php",
- "notas": "Tema T10 (Historia de México en el siglo XX). Espina dorsal de libros gratuitos y verificados: capítulos 5 y 7 de la \"Nueva historia mínima de México\" (El Colegio de México, versión interactiva abierta en nhmdemexico.colmex.mx; temario_fuente = su página de presentación), el libro de J. Garciadiego en UNAM (PDF abierto) y el libro de archivo del IISUE-UNAM sobre 1968. Costo total 0 USD; no se incluyó libro de pago (no se observó un precio en editorial/librería que no fuera Amazon). El cap. 6 de la Nueva historia mínima (La Revolución, también de Garciadiego) se leyó pero no se usó, para no duplicar el libro de UNAM del paso 2; el cap. 7 solo puede listarse una vez (G6), por eso se lista en el paso 5 (primera sección, 1929-1940) y las prácticas de los pasos 6-12 indican qué sección posterior leer (1940-1958, 1958-1982, 1982-2000; se pide detenerse en el 2000, el capítulo llega a 2015); esas lecturas posteriores están en los minutos de práctica, no como recurso aparte.\nLimitaciones: (1) los minutos de los 4 libros/capítulos son estimados (minutos_estimado: true), no medidos; (2) los repositorios repositorio.colmex.mx y libros.colmex.mx exigen CAPTCHA/403 a los bots, y los PDF del INEHRM devolvieron 404 (sitio reorganizado), por lo que no se usaron; (3) la identidad del ponente de algunos videos se tomó del título/canal, no se verificó dentro del video; (4) para 1994 y 1988 solo hallé videos breves o de canales de menor autoridad (UnoTV, Capital 21, Canal Siete), el punto más débil de la ruta; para Maximato no se halló un video institucional y se cubre con el capítulo 7; (5) algunos canales (Reconquista Network, Capital 21, UnoTV, Canal Siete) no son académicos ; el de Cristiada (Reconquista Network) tampoco lo es y se advierte en por_que.\nMetadatos de video (duración, vistas, fecha): se obtuvieron de la página de YouTube con curl/scrape y de oEmbed (título/canal), no son fuente de URLs; se cuentan en fetches (cifra aproximada: 13 WebFetch + ~60 consultas oEmbed + ~50 lecturas de página/yt-dlp, muchas fallidas por 429). YouTube respondió 429 por exceso de solicitudes desde la IP compartida y hubo que esperar para completar las duraciones, por lo que el tiempo medido incluye esas esperas (no hubo pausa de la sesión). Un video de Garciadiego sobre Cárdenas se descartó porque oEmbed devolvió 401 (no incrustable). Likes y rating no se observaron: null."
+  "temario_fuente": "https://www.nhmdemexico.colmex.mx/carta.php",
+  "notas": "Tema T10 (Historia de México en el siglo XX). Espina dorsal de libros gratuitos y verificados: capítulos 5 y 7 de la \"Nueva historia mínima de México\" (El Colegio de México, versión interactiva abierta en nhmdemexico.colmex.mx; temario_fuente = su página de presentación), el libro de J. Garciadiego en UNAM (PDF abierto) y el libro de archivo del IISUE-UNAM sobre 1968. Costo total 0 USD; no se incluyó libro de pago (no se observó un precio en editorial/librería que no fuera Amazon). El cap. 6 de la Nueva historia mínima (La Revolución, también de Garciadiego) se leyó pero no se usó, para no duplicar el libro de UNAM del paso 2; el cap. 7 solo puede listarse una vez (G6), por eso se lista en el paso 5 (primera sección, 1929-1940) y las prácticas de los pasos 6-12 indican qué sección posterior leer (1940-1958, 1958-1982, 1982-2000; se pide detenerse en el 2000, el capítulo llega a 2015); esas lecturas posteriores están en los minutos de práctica, no como recurso aparte.\nLimitaciones: (1) los minutos de los 4 libros/capítulos son estimados (minutos_estimado: true), no medidos; (2) los repositorios repositorio.colmex.mx y libros.colmex.mx exigen CAPTCHA/403 a los bots, y los PDF del INEHRM devolvieron 404 (sitio reorganizado), por lo que no se usaron; (3) la identidad del ponente de algunos videos se tomó del título/canal, no se verificó dentro del video; (4) para 1994 y 1988 solo hallé videos breves o de canales de menor autoridad (UnoTV, Capital 21, Canal Siete), el punto más débil de la ruta; para Maximato no se halló un video institucional y se cubre con el capítulo 7; (5) algunos canales (Reconquista Network, Capital 21, UnoTV, Canal Siete) no son académicos ; el de Cristiada (Reconquista Network) tampoco lo es y se advierte en por_que.\nMetadatos de video (duración, vistas, fecha): se obtuvieron de la página de YouTube con curl/scrape y de oEmbed (título/canal), no son fuente de URLs; se cuentan en fetches (cifra aproximada: 13 WebFetch + ~60 consultas oEmbed + ~50 lecturas de página/yt-dlp, muchas fallidas por 429). YouTube respondió 429 por exceso de solicitudes desde la IP compartida y hubo que esperar para completar las duraciones, por lo que el tiempo medido incluye esas esperas (no hubo pausa de la sesión). Un video de Garciadiego sobre Cárdenas se descartó porque oEmbed devolvió 401 (no incrustable). Likes y rating no se observaron: null. | Corrección del orquestador (r1): cap-5.php y cap-7.php se registraban con un fetch de sí mismos; ahora apuntan a q-idx-nhm, el fetch del índice carta.php donde aparecieron como enlaces relativos (carta.php salió de una búsqueda en colmex.mx)."
 }
