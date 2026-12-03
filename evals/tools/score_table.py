@@ -7,28 +7,55 @@ CODES.json maps "r1/T01" -> "J271". JUDGE_DIR holds <code>.judge.md files, or is
   v2         "<code> | D1 n | ... | D7 n | D8 n"                                 weights W2
   benchmark  "<code> | D2 n | D3 n | D6 n | D7 n | D8 n" (or a v2 line with --benchmark): only those five count,
              score = (D2*10 + D3*10 + D6*10 + D7*15 + D8*15) / 4 / 60 * 100 (judge-v2.md §Benchmark)
+  v2.2       "<code> | D1 n | ... | D6 n" (benchmark: "<code> | D2 n | D3 n | D6 n"): D7 and D8 are not in the line,
+             walk_score.py computes them (decimals, 0-4) from the per-step table and the `Datos:` line of the output
 The line may come after the judge's Phase A text. Prints a markdown table for ROUND and, with BASE_ROUND, the
 per-topic and per-dimension change against it.
+
+--v22 (judge-v2.md v2.2): D7 and D8 always come from the per-step table, also for a v2.0/v2.1 output that wrote
+integers; an output without a `Datos:` line takes its project and first-result data from JUDGE_DIR/datos.json
+({code: {"proyecto": "real" | "sin destinatario" | "no", "inicia": n | null, "primer_pct": x | null}}). A value of
+CODES.json may be a list of codes: one judge output each, averaged per dimension, and a second table reports the gap
+between the two judges (noise). After the tables, one line per judge output with v, p, a, t, adjustments and the
+steps left out as `sin dato`.
 """
 import json
 import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import walk_score  # noqa: E402
+
 W1 = {"D1": 20, "D2": 15, "D3": 20, "D4": 20, "D5": 10, "D6": 10, "D7": 5}
 W2 = {"D1": 15, "D2": 10, "D3": 10, "D4": 15, "D5": 10, "D6": 10, "D7": 15, "D8": 15}
 BENCH = ("D2", "D3", "D6", "D7", "D8")
+V22 = ("D1", "D2", "D3", "D4", "D5", "D6")  # v2.2 score lines: D7 and D8 are computed, not written
+BENCH22 = ("D2", "D3", "D6")
 W = W1  # kept for callers of the v1 script
-LINE = re.compile(r"^[`*> \t]*([A-Za-z][\w.-]*)\s*\|\s*(D\d\s*\d(?:\s*\|\s*D\d\s*\d)*)[`* \t]*$", re.M)
+LINE = re.compile(r"^[`*> \t]*([A-Za-z][\w.-]*)\s*\|\s*(D\d\s*\d(?:\.\d+)?(?:\s*\|\s*D\d\s*\d(?:\.\d+)?)*)[`* \t]*$", re.M)
 
 
 def parse(text):
     """Dimensions of the first score line in a judge output, in the order written."""
     for m in LINE.finditer(text):
-        d = {k: int(v) for k, v in re.findall(r"(D\d)\s*(\d)", m.group(2))}
-        if list(d) in (list(W1), list(W2), list(BENCH)) and all(0 <= v <= 4 for v in d.values()):
+        d = {k: float(v) if "." in v else int(v) for k, v in re.findall(r"(D\d)\s*(\d(?:\.\d+)?)", m.group(2))}
+        if list(d) in (list(W1), list(W2), list(BENCH), list(V22), list(BENCH22)) and all(
+                0 <= v <= 4 for v in d.values()):
             return d
     raise ValueError("no score line")
+
+
+def judge_scores(text, datos=None, derive=False, info=None):
+    """Dimensions of one judge output. D7 and D8 come from the per-step table when the line does not have them
+    (v2.2) or when `derive` is set; `datos` stands in for a missing `Datos:` line; `info` receives the detail."""
+    d = parse(text)
+    if derive or "D7" not in d:
+        det = walk_score.detail(text, datos)
+        d = {**d, "D7": det["D7"]["valor"], "D8": det["D8"]["valor"]}
+        if info is not None:
+            info.update(det)
+    return d
 
 
 def benchmark_score(d):
@@ -36,28 +63,81 @@ def benchmark_score(d):
 
 
 def score(d):
-    if list(d) == list(BENCH):
+    if "D1" not in d:
         return benchmark_score(d)
     w = W2 if "D8" in d else W1
     return sum(d[k] / 4 * w[k] for k in w)
 
 
-def load(codes, judge_dir, rnd):
+def load(codes, judge_dir, rnd, v22=False, judges=None):
+    """{tema: dimensions}. With v22, a list of codes is averaged and `judges[tema]` keeps (code, dims, detail) each."""
     out = {}
+    side = os.path.join(judge_dir, "datos.json")
+    datos = json.load(open(side, encoding="utf-8")) if v22 and os.path.exists(side) else {}
     for key, code in sorted(codes.items()):
         r, tema = key.split("/")
         if r != rnd:
             continue
-        path = os.path.join(judge_dir, f"{code}.judge.md")
-        if not os.path.exists(path):  # repo layout: runs/<round>/judge-v1/<tema>.md
-            path = os.path.join(judge_dir.replace("{round}", r), f"{tema}.md")
-        if not os.path.exists(path):
+        each = []
+        for c in code if isinstance(code, list) else [code]:
+            path = os.path.join(judge_dir, f"{c}.judge.md")
+            if not os.path.exists(path):  # repo layout: runs/<round>/judge-v1/<tema>.md
+                path = os.path.join(judge_dir.replace("{round}", r), f"{tema}.md")
+            if not os.path.exists(path):
+                continue
+            info = {}
+            try:
+                text = open(path, encoding="utf-8").read()
+                each.append((c, judge_scores(text, datos.get(c), True, info) if v22 else parse(text), info))
+            except ValueError as e:
+                raise SystemExit(f"{path}: {e}")
+        if not each:
             continue
-        try:
-            out[tema] = parse(open(path, encoding="utf-8").read())
-        except ValueError:
-            raise SystemExit(f"{path}: no score line")
+        if not v22:
+            out[tema] = each[0][1]
+            continue
+        dims = list(each[0][1])
+        if any(list(d) != dims for _, d, _ in each):
+            raise SystemExit(f"{tema}: the judges wrote different dimensions")
+        out[tema] = {k: sum(d[k] for _, d, _ in each) / len(each) for k in dims}
+        if judges is not None:
+            judges[tema] = each
     return out
+
+
+def fmt(x):
+    return str(x) if isinstance(x, int) else f"{x:.2f}"
+
+
+def v22_tables(cur, judges, rnd):
+    dims = list(next(iter(cur.values())))
+    print("| Tema | " + " | ".join(dims) + " | Puntaje | Jueces |")
+    print("|" + "---|" * (len(dims) + 3))
+    for t, d in sorted(cur.items()):
+        print(f"| {t} | " + " | ".join(f"{d[k]:.2f}" for k in dims) + f" | {score(d):.1f} | {len(judges[t])} |")
+    total = sum(score(d) for d in cur.values()) / len(cur)
+    print("| **Promedio** | " + " | ".join(f"**{avg(cur, k):.2f}**" for k in dims) + f" | **{total:.1f}** | |")
+    pairs = {t: j for t, j in sorted(judges.items()) if len(j) == 2}
+    if pairs:
+        gaps = {t: {**{k: abs(j[0][1][k] - j[1][1][k]) for k in dims}, "P": abs(score(j[0][1]) - score(j[1][1]))}
+                for t, j in pairs.items()}
+        print("\nBrecha entre los dos jueces (ruido)\n")
+        print("| Tema | " + " | ".join("Δ" + k for k in dims) + " | ΔPuntaje |")
+        print("|" + "---|" * (len(dims) + 2))
+        for t, g in gaps.items():
+            print(f"| {t} | " + " | ".join(f"{g[k]:.2f}" for k in dims) + f" | {g['P']:.1f} |")
+        for name, f in (("Brecha media", lambda xs: sum(xs) / len(xs)), ("Brecha máxima", max)):
+            print(f"| **{name}** | " + " | ".join(f"**{f([g[k] for g in gaps.values()]):.2f}**" for k in dims)
+                  + f" | **{f([g['P'] for g in gaps.values()]):.1f}** |")
+    print("\nDetalle por juez\n")
+    for t, js in sorted(judges.items()):
+        for code, d, info in js:
+            d7, d8, sd = info["D7"], info["D8"], info["sin_dato"]
+            print(f"- {t} · {code} · D7 {d7['valor']:.2f} (v={d7['v'] * 100:.0f} % de {d7['n']}, p={d7['p']:g}"
+                  f"{''.join('; ' + a for a in d7['ajustes'])}) · D8 {d8['valor']:.2f} (a={d8['a'] * 100:.0f} % de "
+                  f"{d8['n']}, t={d8['t']}{''.join('; ' + a for a in d8['ajustes'])}) · sin dato: práctica "
+                  f"{sd['practica'] or '—'}, recorrido {sd['recorrido'] or '—'}")
+    print(f"\n{len(cur)} rutas de {rnd}")
 
 
 def avg(rows, k):
@@ -65,8 +145,17 @@ def avg(rows, k):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != "--benchmark"]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
     bench = "--benchmark" in sys.argv[1:]
+    if "--v22" in sys.argv[1:]:
+        judges = {}
+        cur = load(json.load(open(args[0], encoding="utf-8")), args[1], args[2], True, judges)
+        if not cur:
+            raise SystemExit(f"no judge outputs for {args[2]}")
+        if bench:
+            cur = {t: {k: d[k] for k in BENCH} for t, d in cur.items()}
+            judges = {t: [(c, {k: d[k] for k in BENCH}, i) for c, d, i in js] for t, js in judges.items()}
+        return v22_tables(cur, judges, args[2])
     codes = json.load(open(args[0], encoding="utf-8"))
     judge_dir, rnd = args[1], args[2]
     base = args[3] if len(args) > 3 else None
@@ -83,7 +172,7 @@ def main():
     print(head)
     print("|" + "---|" * (len(dims) + 2 + (2 if base else 0)))
     for t, d in sorted(cur.items()):
-        row = f"| {t} | " + " | ".join(str(d[k]) for k in dims) + f" | {score(d):.1f} |"
+        row = f"| {t} | " + " | ".join(fmt(d[k]) for k in dims) + f" | {score(d):.1f} |"
         if base and t in old:
             row += f" {score(old[t]):.1f} | {score(d) - score(old[t]):+.1f} |"
         print(row)
