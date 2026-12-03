@@ -146,7 +146,9 @@ textarea{width:100%;min-height:70px;margin-top:12px;padding:8px;font:inherit;fon
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);padding:10px 16px;display:flex;gap:12px;
 align-items:center;justify-content:center;flex-wrap:wrap;font-family:system-ui,sans-serif;font-size:.9rem}
 .bar button{font:inherit;padding:8px 14px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;font-weight:bold}
-.bar a{color:var(--bg)}@media(max-width:600px){.dim{grid-template-columns:1fr}.opts span{width:44px;height:44px;line-height:42px}}
+.bar a{color:var(--bg)}#sync{opacity:.8}.who{display:block;margin:18px 0;font-weight:bold}
+.who input{display:block;width:100%;max-width:420px;margin-top:4px;padding:10px;font:inherit;font-size:16px;border:1px solid var(--ink)}
+#out{min-height:160px;font-family:ui-monospace,Consolas,monospace;font-size:13px}@media(max-width:600px){.dim{grid-template-columns:1fr}.opts span{width:44px;height:44px;line-height:42px}}
 """
 
 JS = """
@@ -154,27 +156,52 @@ JS = """
 var KEY='learnything-calibracion-v1';
 var W={D1:20,D2:15,D3:20,D4:20,D5:10,D6:10,D7:5};
 var forms=document.querySelectorAll('form.score');
+var FIELDS='form.score input,form.score textarea,#rater';
 var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){}
-forms.forEach(function(f){f.querySelectorAll('input,textarea').forEach(function(el){
-  if(!(el.name in saved))return;
-  if(el.type==='radio'){el.checked=(saved[el.name]===el.value)}else{el.value=saved[el.name]}
-});f.addEventListener('input',function(){save();totals()});});
-function save(){var o={};document.querySelectorAll('form.score input,form.score textarea').forEach(function(el){
-  if(el.type==='radio'){if(el.checked)o[el.name]=el.value}else if(el.value!==''){o[el.name]=el.value}});
-  localStorage.setItem(KEY,JSON.stringify(o));return o}
+function fill(o){document.querySelectorAll(FIELDS).forEach(function(el){
+  if(!(el.name in o))return;
+  if(el.type==='radio'){el.checked=(o[el.name]===el.value)}else{el.value=o[el.name]}})}
+fill(saved);
+document.querySelectorAll('form.score,#rater').forEach(function(f){f.addEventListener('input',function(){save();totals()})});
+document.querySelectorAll('form.score').forEach(function(f){f.addEventListener('submit',function(ev){ev.preventDefault()})});
+function collect(){var o={};document.querySelectorAll(FIELDS).forEach(function(el){
+  if(el.type==='radio'){if(el.checked)o[el.name]=el.value}else if(el.value!==''){o[el.name]=el.value}});return o}
+function save(){var o=collect();try{localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}queueRemote();return o}
+var st=document.getElementById('sync');
+function say(t){st.textContent=t}
+var ref=null,timer=null,busy=false,again=false;
+function queueRemote(){if(!ref)return;clearTimeout(timer);timer=setTimeout(push,1500)}
+function push(){if(!ref)return;if(busy){again=true;return}busy=true;say('Guardando…');
+  ref.set({respuestas:collect(),resultado:JSON.parse(result(true)),actualizado:new Date().toISOString()})
+  .then(function(){say('Guardado en línea')},function(e){
+    if(e&&e.code==='invalid_argument'){ref=null;say('No se puede guardar en línea: al terminar usa Copiar resultados')}
+    else{say('No se pudo guardar en línea; se reintenta con tu próximo cambio')}})
+  .then(function(){busy=false;if(again){again=false;push()}})}
+if(window.claude&&window.claude.use){say('Conectando…');
+  var to=setTimeout(function(){if(!ref)say('Sin guardado en línea: al terminar usa Copiar resultados')},10000);
+  Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(r){
+    var db=r[0],u=r[1];if(!db||!u){clearTimeout(to);say('Sin guardado en línea: al terminar usa Copiar resultados');return}
+    return u.id().then(function(id){if(!id)throw {code:'no_id'};var d=db.doc('respuestas/'+id);
+      return d.get().then(function(s){clearTimeout(to);ref=d;
+        if(s.exists&&s.data().respuestas){fill(s.data().respuestas);totals()}
+        say(s.exists?'Guardado en línea':'Se guarda en línea mientras calificas');
+        if(!s.exists&&Object.keys(collect()).length)push()})})
+  }).catch(function(){clearTimeout(to);say('Sin guardado en línea: al terminar usa Copiar resultados')});
+  var dl=document.getElementById('dl');if(dl)dl.hidden=true}
 function totals(){var done=0;forms.forEach(function(f){var c=f.dataset.code,s=0,n=0;
   Object.keys(W).forEach(function(d){var el=f.querySelector('input[name="'+c+'-'+d+'"]:checked');if(el){n++;s+=el.value/4*W[d]}});
   document.querySelector('[data-total="'+c+'"]').textContent=n===7?s.toFixed(1):(n+'/7 dimensiones');if(n===7)done++});
   document.getElementById('prog').textContent=done+' de '+forms.length+' rutas completas'}
-function result(){var o=save(),out={calificador:'humano',fecha:new Date().toISOString().slice(0,10),rutas:{}};
+function result(){var o=collect(),now=new Date(),out={calificador:o.rater||'sin nombre',
+  fecha:now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),rutas:{}};
   forms.forEach(function(f){var c=f.dataset.code,r={};Object.keys(W).forEach(function(d){
     r[d]=o[c+'-'+d]!==undefined?Number(o[c+'-'+d]):null;if(o[c+'-'+d+'-nota'])r[d+'_nota']=o[c+'-'+d+'-nota']});
     r.comentario=o[c+'-comentario']||'';r.minutos=o[c+'-minutos']?Number(o[c+'-minutos']):null;out.rutas[c]=r});
   return JSON.stringify(out,null,2)}
-document.getElementById('copy').addEventListener('click',function(){var t=result(),b=this;
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copiado'},
-  function(){window.prompt('Copia esto:',t)})});
-document.getElementById('dl').addEventListener('click',function(){var a=document.createElement('a');
+document.getElementById('copy').addEventListener('click',function(){save();var t=result(),b=this,box=document.getElementById('out');
+  function show(){box.hidden=false;box.value=t;box.focus();box.select();b.textContent='Copia el texto de arriba'}
+  try{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copiado'},show)}catch(_){show()}});
+document.getElementById('dl').addEventListener('click',function(){save();var a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([result()],{type:'application/json'}));a.download='humano.json';a.click()});
 totals();
 })();
@@ -202,12 +229,15 @@ ronda son ni qué les puso el juez. No abras <code>codes.json</code> ni los arch
 <ul><li>Lee la solicitud de cada ruta y, si hay temario, ojéalo antes de mirar los pasos.</li>
 <li>Abre los links que quieras: no hace falta ver los videos completos, basta con saber si el recurso es bueno y es lo que dice.</li>
 <li>Califica cada dimensión de 0 a 4 con tu criterio, no con conteos exactos. Si dudas entre dos, elige la más baja.</li>
-<li>Tus respuestas se guardan solas en este navegador. Al final, pulsa <b>Descargar</b> y guarda el archivo como
-<code>evals/calibration/humano.json</code>, o <b>Copiar</b> y pégamelo en el chat.</li></ul>
+<li>Tus respuestas se guardan solas mientras calificas (abajo dice dónde). Al final, pulsa <b>Copiar resultados</b> y
+manda el texto a quien te pasó la hoja.</li>
+<li>Califica solo, sin ver las calificaciones de nadie más: así sirve para medir.</li></ul>
+<label class="who">Tu nombre <input id="rater" name="rater" type="text" autocomplete="name" placeholder="Para saber de quién son estas calificaciones"></label>
 <table class="rub"><tr><th>Dimensión</th><th>Peso</th><th>4 = excelente</th><th>0 = inaceptable</th></tr>{rub}</table>
 <p>Ir a: {nav}</p></header>
 {"".join(body)}
-</main><div class="bar"><span id="prog"></span><button id="copy" type="button">Copiar resultados</button>
+<textarea id="out" readonly hidden aria-label="Resultados para copiar"></textarea>
+</main><div class="bar"><span id="prog"></span><span id="sync">Se guarda en este navegador</span><button id="copy" type="button">Copiar resultados</button>
 <button id="dl" type="button">Descargar humano.json</button></div><script>{JS}</script></body></html>"""
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(page)
