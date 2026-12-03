@@ -140,6 +140,22 @@ class D7Tests(unittest.TestCase):
                          row(5, produce="consume"), row(6))
         self.assertEqual(walk_score.d7(broken, NO_PROJECT)["ajustes"], [])
 
+    def test_fewer_than_three_steps_with_data_is_sin_dato(self):
+        # v2.2.1: 0, 1 or 2 steps with data do not carry a D7; 3 do
+        none = rows_of(*[row(i, *["sin dato"] * 5) for i in range(1, 5)])
+        one = rows_of(row(1), row(2, comprueba="sin dato"), row(3, *["sin dato"] * 5), row(4, valor="sin dato"))
+        two = rows_of(row(1), row(2, comprueba="no"), row(3, comprueba="sin dato"))
+        for rows, n in ((none, 0), (one, 1), (two, 2)):
+            r = walk_score.d7(rows, NO_PROJECT)
+            self.assertIsNone(r["valor"])
+            self.assertEqual(r["n"], n)
+        three = rows_of(row(1), row(2, comprueba="no"), row(3), row(4, comprueba="sin dato"))
+        r = walk_score.d7(three, NO_PROJECT)
+        self.assertEqual(r["n"], 3)
+        self.assertAlmostEqual(r["valor"], 4 * 0.75 * 2 / 3)
+        # D8 keeps its number: the rule is only about D7
+        self.assertIsNotNone(walk_score.d8(two, NO_PROJECT)["valor"])
+
     def test_floor_at_zero(self):
         rows = rows_of(*[row(i, produce="consume", comprueba="no", valor="relleno", apoyo="guiado") for i in range(1, 7)])
         self.assertEqual(walk_score.d7(rows, NO_PROJECT)["valor"], 0.0)

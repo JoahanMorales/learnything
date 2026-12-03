@@ -152,6 +152,28 @@ class V22Tests(ScoreLineTests):
                          "| **Brecha media** | **1.00** | **0.00** | **2.00** | **0.75** | **0.50** | **3.6** |")
         self.assertFalse(any(l.startswith("| odin |") for l in lines[start:]))
 
+    def test_d7_sin_dato_is_shown_and_left_out_of_score_average_and_gap(self):
+        # v2.2.1: fewer than 3 steps with data for D7 -> `sin dato`, not a number
+        hollow = ("J5 | D2 4 | D3 4 | D6 4\n\n" + TABLE.format(puedo2="sí", comp2="sin dato")
+                  .replace("| 3 | c | sí | sí | sí |", "| 3 | c | sí | sí | sin dato |")
+                  .replace("| 4 | d | sí | sí | sí |", "| 4 | d | sí | sí | sin dato |") + DATOS)
+        self.assertIsNone(score_table.judge_scores(hollow)["D7"])
+        lines = self._table({"bench/fcc": [("J5", hollow), ("J6", hollow.replace("J5", "J6"))],
+                             "bench/mix": [("J7", hollow.replace("J5", "J7")), ("J8", v22("J8", "D2 4 | D3 4 | D6 4"))],
+                             "bench/odin": [("J3", v22("J3", "D2 4 | D3 2 | D6 4"))]}, ["bench", "--v22"])
+        # score without D7: weights of the dimensions with data only, marked with *
+        self.assertEqual(lines[2], "| fcc | 4.00 | 4.00 | 4.00 | sin dato | 4.00 | 100.0* | 2 |")
+        # one judge with data: the average is that judge's D7
+        self.assertEqual(lines[3], "| mix | 4.00 | 4.00 | 4.00 | 4.00 | 4.00 | 100.0 | 2 |")
+        self.assertEqual(lines[4], "| odin | 4.00 | 2.00 | 4.00 | 4.00 | 4.00 | 91.7 | 1 |")
+        # the D7 average counts only routes with data
+        self.assertEqual(lines[5], "| **Promedio** | **4.00** | **3.33** | **4.00** | **4.00** | **4.00** | **97.2** | |")
+        start = lines.index("| Tema | ΔD2 | ΔD3 | ΔD6 | ΔD7 | ΔD8 | ΔPuntaje |")
+        self.assertEqual(lines[start + 2], "| fcc | 0.00 | 0.00 | 0.00 | — | 0.00 | 0.0 |")
+        self.assertEqual(lines[start + 3], "| mix | 0.00 | 0.00 | 0.00 | — | 0.00 | 0.0 |")
+        self.assertTrue(any("J5 · D7 sin dato (v=100 % de 1" in l for l in lines))
+        self.assertTrue(any(l.startswith("(*) D7 `sin dato`") for l in lines))
+
     def test_v22_uses_sidecar_datos_for_outputs_without_datos_line(self):
         old = v22("J9", "D1 4 | D2 3 | D3 2 | D4 4 | D5 3 | D6 4 | D7 2 | D8 3", datos="")
         lines = self._table({"r2/T11": ("J9", old)}, ["r2", "--v22"],

@@ -99,6 +99,9 @@ una»; un decimal dentro de ese rango lo respeta).
   integrador sin destinatario real; 0 si no hay.
 - **D8 = 4 × a − 0.5 × t − ajustes**, sin bajar de 0. a = fracción de los pasos con dato en `sí` (cada `con ayuda`
   cuenta medio); t = pasos `atorado` (medio punto cada uno: 1 punto por cada 2).
+- **D7 `sin dato` (v2.2.1).** Si menos de 3 pasos tienen dato para v (`produce`, `comprueba` y `valor` sin
+  `sin dato`), D7 no es un número: el script escribe `sin dato`. El puntaje de esa ruta usa solo las dimensiones con
+  dato, con los pesos renormalizados y marcado con `*`; los promedios y la brecha de D7 no la cuentan. D8 no cambia.
 - Los ajustes son los de abajo; el script los decide de la tabla (`apoyo`, `produce`, `usa_previos`) y de la línea
   `Datos:`. Tercios: con N pasos, el primer tercio son los primeros max(1, ⌊N/3⌋) y el último tercio los últimos
   max(1, ⌊N/3⌋). Un paso `sin dato` corta una racha de pasos seguidos.
@@ -212,3 +215,9 @@ espera de ellas (`benchmark/README.md` §Validación).
   empieza antes del último tercio; un proyecto real tardío vale más que uno sin destinatario y menos que uno temprano;
   (4) medio punto por `atorado` en lugar de 1 por cada 2 completos, para no crear otro umbral.
   (6) la instancia lee `juez.md` (solo las reglas), no este archivo: el historial nombra rutas del benchmark y de r2.
+- v2.2.1 (2026-12-03): con menos de 3 pasos con dato para v, D7 es `sin dato` y no un número (`walk_score.py`,
+  `MIN_D7 = 3`; `score_table.py` lo muestra, saca D7 del puntaje de esa ruta y la marca con `*`). **Esta regla se
+  agregó DESPUÉS de ver el benchmark v2.2:** en freeCodeCamp, cuyas páginas no cargaron, las dos instancias tuvieron
+  0 y 1 pasos con dato y D7 salió 0 y 3 (`benchmark/resultados-v2.2.md`), que fue lo que llevó el ruido de D7 a 0.51
+  contra el límite de 0.5. Es una limitación declarada, no una validación limpia: el umbral de 3 no se probó contra
+  expectativas escritas antes, y no se recalificó nada con ella (los resultados v2.2 publicados quedan como están).

@@ -11,6 +11,7 @@ The judge instance writes the table of Phase A and one `Datos:` line; it does no
        a = share of steps with data that are `sí` (`con ayuda` counts half) · t = steps `atorado`
        -1 if the first visible result comes after 15 % of the hours
        -1 if no step uses a step at least 3 back (routes of more than 6 steps)
+  v2.2.1: with fewer than MIN_D7 (3) steps with data, D7 is `sin dato` (valor None), not a number.
 A cell `sin dato` takes the step out of the count it belongs to (produce, comprueba, valor: v · puedo: a and t) and
 breaks a run of passive steps. Thirds: with N rows, the first third is steps 1..max(1, N // 3) and the last third the
 final max(1, N // 3) rows.
@@ -32,6 +33,7 @@ VOCAB = {
 }
 PROYECTO = ("real", "sin destinatario", "no")
 SIN_DATO = "sin dato"
+MIN_D7 = 3  # v2.2.1: fewer steps with data than this and D7 is `sin dato`
 
 
 def _plain(s):
@@ -161,8 +163,8 @@ def d7(rows, datos):
         best = max(best, run)
     if best > 2:
         ajustes.append(f"-1 {best} pasos seguidos sin producir")
-    return {"valor": max(0.0, 4 * (0.75 * v + 0.25 * p) - len(ajustes)), "v": v, "p": p, "n": len(data),
-            "ajustes": ajustes}
+    valor = max(0.0, 4 * (0.75 * v + 0.25 * p) - len(ajustes)) if len(data) >= MIN_D7 else None
+    return {"valor": valor, "v": v, "p": p, "n": len(data), "ajustes": ajustes}
 
 
 def d8(rows, datos):
