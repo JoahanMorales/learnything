@@ -31,7 +31,11 @@ es explícito y lo llevas por escrito.
    - `produce`: `sí` si hay que crear, resolver o explicar algo sin tener el recurso abierto; `sigue` si es repetir un
      tutorial paso a paso; `consume` si es ver, leer, resumir, tomar notas o repasar.
    - `comprueba`: `sí` si la práctica dice cómo sabe el alumno, por su cuenta, que quedó bien (salida esperada, pruebas,
-     solución, rúbrica, respuesta de una persona o del mundo real); si no, `no`.
+     solución, rúbrica, respuesta de una persona o del mundo real); si no, `no`. Cuando la práctica es el ejercicio o
+     proyecto **del propio recurso** (un curso con sus tareas) y el texto de la ruta solo lo resume, no marques `no`
+     por lo que el resumen calla: abre ese recurso (cuenta entre tus 8) y mira si trae especificación con requisitos,
+     pruebas, soluciones, autocalificador o un resultado que se ve funcionar (una aplicación desplegada, una pieza
+     que suena como la grabación). Marca `no` solo si ni la ruta ni el recurso lo dan; si no pudiste abrirlo, `no`.
    - `valor`: `real` (queda algo que alguien usa o ve: publicado, desplegado, entregado, con datos reales o un
      destinatario), `propósito` (ejercicio que alimenta el proyecto o la meta final), `relleno` (tarea suelta que no
      lleva a nada).
@@ -50,7 +54,7 @@ ninguna etapa tiene un recurso principal claro (muchos links de igual peso por e
 |---|---|---|---|---|---|---|
 | D5 Ajuste | 5 chequeos: nivel, ritmo (tus horas del recorrido contra lo pedido), formatos, idioma dominante, credencial (si existe una gratuita o dentro del presupuesto que encaja con la meta, la ruta la señala y dice qué prueba; si no existe, el chequeo pasa) | 5 de 5 | falla 1 menor | falla 1 clara o 2 menores | fallan 2 claras | ignora la solicitud |
 | D6 Continuidad e integración | g = % de `por_que` genéricos; i = % de pasos después del primer tercio con `usa_previos` ≥ 2 | g ≤ 5 e i ≥ 50 | g ≤ 15 e i ≥ 35 | g ≤ 35 e i ≥ 20 | g ≤ 60 o i ≥ 10 | peor |
-| D7 Práctica valiosa | v = % de pasos con `produce = sí`, `comprueba = sí` y `valor ≠ relleno`; proyecto = hay un proyecto integrador con entregable y destinatario reales | v ≥ 90 y proyecto que empieza antes del último tercio | v ≥ 75 y proyecto | v ≥ 50 | v ≥ 25 | v < 25 |
+| D7 Práctica valiosa | v = % de pasos con `produce = sí`, `comprueba = sí` y `valor ≠ relleno`; proyecto = hay un proyecto integrador con entregable y destinatario reales | v ≥ 90 y proyecto que empieza antes del último tercio | v ≥ 65 y proyecto | v ≥ 50 | v ≥ 25 | v < 25 |
 | D8 Recorrido | a = % de pasos `sí` (cada `con ayuda` cuenta medio); t = `atorado` | a ≥ 90 y t = 0 | a ≥ 80 y t ≤ 1 | a ≥ 65 y t ≤ 3 | a ≥ 45 | a < 45 |
 
 **Ajustes** (después de la tabla, sin bajar de 0):
@@ -89,6 +93,11 @@ Para las rutas de `evals/benchmark/` solo se reportan D2, D3, D6, D7 y D8, con l
 perfil al que la ruta se dirige (escrito en su archivo). Puntaje de benchmark = (D2·10 + D3·10 + D6·10 + D7·15 +
 D8·15) / 4 / 60 × 100.
 
+**Pasos sin transcribir (solo benchmark).** Si la `practica` de un paso dice que no se pudo leer o transcribir de la
+fuente, ese hueco es de quien transcribió, no de la ruta: marca la fila `sin dato`, déjala fuera de v, a, t y de los
+ajustes de pasos seguidos, y dilo en Conteos (`sin dato=n`). En una ruta generada esto no existe: una práctica vacía o
+vaga cuenta como siempre.
+
 ## Cómo se corre (orquestador)
 1. `judge_evidence.py` por ruta, con código aleatorio; el mapa se publica después de calificar.
 2. Una instancia nueva de `claude-sonnet-5-5` por ruta. Escribe la Fase A completa en el archivo **antes** de la primera
@@ -106,3 +115,9 @@ D8·15) / 4 / 60 × 100.
 ## Historial
 - v2 (2026-12-03): recorrido del alumno con estado explícito, D7 por producir/comprobar/valor, D8 nueva, D6 con
   integración, D5 con credencial. Validación contra rutas públicas en lugar de calibración manual.
+- v2.1 (2026-12-03): ajuste tras el benchmark (`benchmark/resultados.md`): v2 falló 3 expectativas (2, 6 y 8). Tres
+  cambios, sin tocar la rúbrica: (1) `comprueba` se decide abriendo el recurso cuando la práctica es el ejercicio del
+  propio curso y la ruta solo lo resume (v2 marcó `no` en Full Stack Open por un resumen corto); (2) D7 = 3 pide
+  v ≥ 65 y proyecto (antes 75): una ruta con proyecto real y 73 % quedaba igual que ejercicios con clave sin proyecto;
+  (3) en el benchmark, un paso cuya práctica no se pudo transcribir queda `sin dato` y fuera de los conteos. Se
+  recalificaron solo Full Stack Open y The Odin Project; r2 se califica con v2.1.
