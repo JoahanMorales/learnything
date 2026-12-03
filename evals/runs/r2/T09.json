@@ -1,0 +1,1286 @@
+{
+ "tema_id": "T09",
+ "generador": "agente-r2 (claude-sonnet-5-5 subagente, playbook v2)",
+ "notas": "Sin temario fijo: la lista de 14 bloques de mapa_temario sale del criterio de la ruta (proceso UX completo, UI visual, Figma, sistemas de diseño, accesibilidad, pruebas, portafolio). Columna base: Certificado UX de Google en Coursera, en español (cursos 1, 2, 3, 4, 5 y 7, 6 de 15 recursos, 40 %); cada curso se usa solo por tramo y en un solo paso, con minutos de video observados en la página del curso, sin lecturas ni tareas. En Coursera lo observado es 'Enroll for free'; las tareas calificadas y el certificado piden pagar el certificado, y no se observó una opción de solo auditar: costo_usd = 0 por lo observado y todas las prácticas son autosuficientes (papel o Figma gratis). El curso 6 (Adobe XD) se omitió por herramienta fuera de uso. Minutos: observados, salvo Atomic Design (4,207 palabras a 200 palabras/min, estimado). El taller de Figma Edu no tiene capítulos: se cita completo. No se usaron artículos de NN/g, MDN ni web.dev porque el usuario aceptó solo curso, video y libro. Autoridad: 14 de 15 con señal observada; Atomic Design sin reseñas (autor con obra). Horas: ~13 h de recursos y el resto en práctica, porque el proyecto (una app propia) es lo que se evalúa; ritmo 6 h/semana: ~1 paso por semana, pasos 2 y 12 a dos semanas partidas. Limitaciones: la mayoría de los cursos Coursera tienen entre 2 y 6 años de contenido (Figma cambió su interfaz); los videos en inglés (3 de 15) son de Figma y Brad Frost por falta de una alternativa en español con autoridad.",
+ "mapa_temario": [
+  {
+   "subtema": "Qué es UX y UI, roles y proceso de diseño",
+   "paso": 1
+  },
+  {
+   "subtema": "Investigación de usuarios: métodos, entrevistas, sesgos",
+   "paso": 2
+  },
+  {
+   "subtema": "Síntesis e ideación: empatía, personas, historias, recorrido, problema, auditoría competitiva, Crazy Eights",
+   "paso": 2
+  },
+  {
+   "subtema": "Arquitectura de información y card sorting",
+   "paso": 3
+  },
+  {
+   "subtema": "Flujos de usuario, storyboards, wireframes y prototipos de baja fidelidad",
+   "paso": 4
+  },
+  {
+   "subtema": "Diseño responsive y layouts",
+   "paso": 5
+  },
+  {
+   "subtema": "Heurísticas de usabilidad",
+   "paso": 6
+  },
+  {
+   "subtema": "Diseño visual de interfaces: tipografía, color, cuadrícula, jerarquía, Gestalt",
+   "paso": 7
+  },
+  {
+   "subtema": "Figma: marcos, auto layout, componentes y estilos",
+   "paso": 8
+  },
+  {
+   "subtema": "Sistemas de diseño y tokens",
+   "paso": 9
+  },
+  {
+   "subtema": "Accesibilidad (WCAG, contraste)",
+   "paso": 10
+  },
+  {
+   "subtema": "Prototipo interactivo de alta fidelidad",
+   "paso": 11
+  },
+  {
+   "subtema": "Pruebas de usabilidad e iteración",
+   "paso": 12
+  },
+  {
+   "subtema": "Portafolio y caso de estudio",
+   "paso": 13
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "una app de uso diario (recurso de la práctica, sin herramienta nueva)"
+   ],
+   "visto_en": []
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "fases del proceso de diseño y problema del proyecto (paso 1)"
+   ],
+   "visto_en": [
+    1
+   ]
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "persona, problema e ideas de funciones (paso 2)"
+   ],
+   "visto_en": [
+    2
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "persona, historias y mapa de recorrido (paso 2)",
+    "árbol de navegación (paso 3)",
+    "Figma para wireframes (lecciones del mismo curso 3)"
+   ],
+   "visto_en": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "prototipo y wireframes en Figma (paso 4)"
+   ],
+   "visto_en": [
+    4
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "prototipo de baja fidelidad (paso 4) y wireframes de varios tamaños (paso 5)"
+   ],
+   "visto_en": [
+    4,
+    5
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "wireframe de la pantalla principal y dibujar en Figma (paso 4)"
+   ],
+   "visto_en": [
+    4
+   ]
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "guía visual (paso 7)",
+    "wireframes del flujo (pasos 4 y 5)"
+   ],
+   "visto_en": [
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "componentes, estilos y 5 pantallas (paso 8)"
+   ],
+   "visto_en": [
+    8
+   ]
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "5 pantallas con color (paso 8)",
+    "variables para corregir (paso 9)",
+    "paleta (paso 7)"
+   ],
+   "visto_en": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "5 pantallas con componentes (paso 8)",
+    "variables y accesibilidad aplicada (pasos 9 y 10)",
+    "flujo de la tarea (paso 4)"
+   ],
+   "visto_en": [
+    4,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "prototipo interactivo (paso 11)",
+    "entrevistas, guion y sesgo (paso 2)",
+    "hallazgos y criterio heurístico (paso 6)"
+   ],
+   "visto_en": [
+    2,
+    6,
+    11
+   ]
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "productos de los pasos 2 a 12 como secciones del caso",
+    "Figma (paso 8)"
+   ],
+   "visto_en": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "UX vs. UI y el proceso de diseño",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Distinguir experiencia de usuario de interfaz de usuario",
+    "Nombrar las fases del proceso de diseño (empatizar, definir, idear, prototipar, probar)"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Investigación de usuarios",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Elegir un método de investigación según la pregunta",
+    "Entrevistar a usuarios sin sesgar sus respuestas"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Síntesis: empatía, personas y definición del problema",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Crear mapa de empatía, persona, historias de usuario y mapa de recorrido",
+    "Redactar un planteamiento del problema"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Ideación",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Hacer una auditoría competitiva",
+    "Generar ideas con How Might We y Crazy Eights"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Arquitectura de información y card sorting",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Organizar contenidos con un card sorting",
+    "Convertir los grupos en un árbol de navegación"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Flujos de usuario, storyboards y wireframes",
+   "prerrequisitos": [
+    "c4",
+    "c5"
+   ],
+   "objetivos": [
+    "Dibujar el flujo de una tarea",
+    "Bocetar wireframes en papel y pasarlos a Figma"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Prototipos de baja fidelidad",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Armar un prototipo navegable de baja fidelidad",
+    "Detectar sesgo implícito y patrones engañosos en el diseño"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Diseño responsive y layouts",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Adaptar wireframes a distintos tamaños de pantalla",
+    "Usar layouts habituales de sitios y apps"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Heurísticas de usabilidad",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Aplicar las 10 heurísticas de Nielsen para evaluar una interfaz",
+    "Priorizar problemas de usabilidad"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Fundamentos de diseño visual de interfaces",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Elegir tipografía, color, iconos, cuadrícula y espacio en blanco",
+    "Crear jerarquía y énfasis con escala, proporción y Gestalt"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Figma: marcos, auto layout, componentes y estilos",
+   "prerrequisitos": [
+    "c10"
+   ],
+   "objetivos": [
+    "Construir pantallas con marcos y auto layout",
+    "Reutilizar componentes y estilos"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Sistemas de diseño y tokens",
+   "prerrequisitos": [
+    "c11"
+   ],
+   "objetivos": [
+    "Organizar componentes en niveles (átomos a páginas)",
+    "Crear variables de color y espaciado con modo claro y oscuro"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Accesibilidad",
+   "prerrequisitos": [
+    "c10"
+   ],
+   "objetivos": [
+    "Aplicar los principios y niveles de WCAG",
+    "Medir contraste y usar alternativas de texto"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Prototipo interactivo de alta fidelidad",
+   "prerrequisitos": [
+    "c11",
+    "c12"
+   ],
+   "objetivos": [
+    "Conectar pantallas con interacciones y overlays",
+    "Usar un componente interactivo"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Pruebas de usabilidad e iteración",
+   "prerrequisitos": [
+    "c14",
+    "c9"
+   ],
+   "objetivos": [
+    "Escribir un plan de investigación",
+    "Moderar una prueba, sintetizar hallazgos y cambiar el diseño"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Portafolio y caso de estudio",
+   "prerrequisitos": [
+    "c15"
+   ],
+   "objetivos": [
+    "Contar un proyecto como caso de estudio",
+    "Maquetar el caso en Figma"
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Explicar con tus palabras qué es UX y qué es UI, y nombrar las fases del proceso de diseño que seguirás en toda la ruta.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/aspectos-basicos-del-diseno-de-la-experiencia-del-usuario-ux",
+     "tipo": "curso",
+     "titulo": "Aspectos básicos del diseño de la experiencia del usuario (UX)",
+     "autor": "Google Career Certificates",
+     "idioma": "es",
+     "minutos": 33,
+     "costo_usd": 0,
+     "tramo": "curso 1: módulo 1, lecciones 5–9 (qué es el diseño de UX, trabajos, ciclo de desarrollo del producto, diseñar para una buena experiencia, tareas del diseñador); módulo 2, lecciones 2–4 (definiciones de usuario y experiencia, priorizar al usuario, frameworks clave)",
+     "por_que": "Agrega: vocabulario y el proceso de UX en 33 min de video en español, sin herramientas todavía; es el punto de partida de toda la ruta. · Autoridad: curso de Google en Coursera, 4.8/5 con 3,950 reseñas observadas. Curso base declarado: el Certificado de UX de Google (Coursera, en español) es la columna de la ruta, por eso es el autor con más recursos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.8,
+      "resenas": 3950,
+      "publicado": null
+     },
+     "obtenido_con": "q-004"
+    }
+   ],
+   "practica": "Elige una app que uses a diario. Haz una tabla con 5 decisiones de UX (flujos, tareas, qué ayuda al usuario) y 5 de UI (lo visual), cada una ligada a una fase del proceso del curso. Escribe en una frase el problema real de personas cercanas que resolverá tu app (será el proyecto de toda la ruta). Éxito: 5 + 5 filas sin mezclar UX con UI y una frase con usuario, problema y contexto. (~2.5 h)"
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "objetivo": "Investigar a usuarios reales, sintetizar lo que dicen y generar ideas de solución para tu proyecto.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/primeros-pasos-en-el-proceso-de-diseno-de-ux-empatizar-definir-e-idear",
+     "tipo": "curso",
+     "titulo": "Primeros pasos en el proceso de diseño de UX: Empatizar, definir e idear",
+     "autor": "Google Career Certificates",
+     "idioma": "es",
+     "minutos": 135,
+     "costo_usd": 0,
+     "tramo": "curso 2: módulo 1, lecciones 4, 6, 7, 9 y 10 (métodos de investigación y sesgo); módulo 2, lecciones 1–7 (entrevistas, mapas de empatía, puntos débiles, personas); módulo 3, lecciones 2, 3, 5–7 (historias, casos límite, mapa de recorrido); módulo 4, lecciones 2–6 (problema, hipótesis, propuesta de valor, factores humanos); módulo 5, lecciones 2–8 y 10–12 (ideación, auditoría competitiva, How Might We, Crazy Eights)",
+     "por_que": "Agrega: todo el tramo de investigación, síntesis e ideación en una sola secuencia con duraciones observadas (135 min); es el dueño único de estas ideas en la ruta. · Autoridad: curso de Google en Coursera, 4.8/5 con 941 reseñas observadas. Curso base declarado: el Certificado de UX de Google (Coursera, en español) es la columna de la ruta, por eso es el autor con más recursos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.8,
+      "resenas": 941,
+      "publicado": null
+     },
+     "obtenido_con": "q-005"
+    }
+   ],
+   "practica": "Entrevista a 3 personas del usuario objetivo (15 min c/u) con un guion de 8 preguntas abiertas y notas escritas. Con ellas haz un mapa de empatía, una persona, 3 historias de usuario, un mapa de recorrido, un planteamiento del problema y una auditoría competitiva de 3 apps; cierra con 8 ideas en Crazy Eights (8 min). Éxito: 3 entrevistas con notas, una persona con 3 puntos débiles citados de las entrevistas y 8 bocetos de ideas. (~5.5 h)"
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Organizar los contenidos de tu app con ayuda de usuarios y obtener un árbol de navegación.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=-icR4aA7j84",
+     "tipo": "video",
+     "titulo": "Técnica de Card Sorting",
+     "autor": "UXTips",
+     "idioma": "es",
+     "minutos": 6.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: la técnica de card sorting (abierto y cerrado, cómo analizar), que el paso anterior no cubre; es el único recurso de arquitectura de información de la ruta. · Autoridad: 43,459 vistas observadas; canal de una diseñadora UX con cursos propios.",
+     "senales": {
+      "vistas": 43459,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-10-16"
+     },
+     "obtenido_con": "q-009"
+    }
+   ],
+   "practica": "Escribe 20–25 tarjetas con las funciones y contenidos de tu app (de tus ideas del paso 2). Haz un card sorting con 3 personas y arma un árbol de navegación de dos niveles. Éxito: tabla de grupos por participante, 4–6 categorías con nombre y un árbol de dos niveles donde cada tarjeta tiene lugar. (~2.5 h)"
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c6",
+    "c7"
+   ],
+   "objetivo": "Dibujar el flujo de tu tarea principal, bocetar wireframes y tener un prototipo de baja fidelidad navegable.",
+   "recursos": [
+    {
+     "url": "https://in.coursera.org/learn/crear-esquemas-de-pagina-prototipos-de-baja-fidelidad",
+     "tipo": "curso",
+     "titulo": "Crear esquemas de página y prototipos de baja fidelidad",
+     "autor": "Google Career Certificates",
+     "idioma": "es",
+     "minutos": 137,
+     "costo_usd": 0,
+     "tramo": "curso 3: módulo 1, lecciones 4 y 6–13 (investigación a ideación, metas, flujos de usuario, guiones gráficos, esquemas de página); módulo 2, lecciones 2–4, 6 y 7 (arquitectura de la información, esquemas en papel y digitales en Figma); módulo 3, lecciones 2–7, 9 y 10 (prototipos de papel y de baja fidelidad en Figma, sesgo implícito, patrones engañosos)",
+     "por_que": "Agrega: del árbol de navegación a flujos, bocetos y prototipo en Figma, con 137 min de video con duraciones observadas; excluye la lección de Gestalt (la enseña el paso 7) y las de carrera profesional. · Autoridad: curso de Google en Coursera, 4.9/5 con 558 reseñas observadas. Curso base declarado: el Certificado de UX de Google (Coursera, en español) es la columna de la ruta, por eso es el autor con más recursos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.9,
+      "resenas": 558,
+      "publicado": null
+     },
+     "obtenido_con": "q-007"
+    }
+   ],
+   "practica": "Con tu persona (paso 2) y tu árbol de navegación (paso 3): escribe una declaración de metas, dibuja el flujo de la tarea principal y un guion gráfico; bocetea 5 pantallas en papel; pásalas a wireframes digitales en Figma y conéctalas en un prototipo de baja fidelidad; pide a 1 persona completar la tarea. Éxito: flujo con inicio y fin, 5 wireframes sin color y un prototipo donde esa persona llega al final sin ayuda. (~4.5 h)"
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Adaptar tus pantallas clave a móvil y a pantalla grande usando layouts habituales.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/diseno-de-ux-para-el-bien-social-y-preparacion-para-trabajo",
+     "tipo": "curso",
+     "titulo": "Diseñar una experiencia del usuario de una iniciativa de interés público y prepararse para el trabajo",
+     "autor": "Google Career Certificates",
+     "idioma": "es",
+     "minutos": 33,
+     "costo_usd": 0,
+     "tramo": "curso 7: módulo 1, lecciones 5–8 (mejora progresiva, las 4 C, app móvil vs. web adaptable); módulo 4, lecciones 2 y 6–8 (casos de uso, layouts habituales, dos formas de hacer wireframes, wireframes por tamaño de pantalla)",
+     "por_que": "Agrega: pasar del wireframe único a varios tamaños de pantalla, tema que los cursos 2 y 3 no tocan; solo se usan los 33 min de diseño responsive, no el proceso que ya se vio en el paso 2. · Autoridad: curso de Google en Coursera, 4.8/5 con 323 reseñas observadas. Curso base declarado: el Certificado de UX de Google (Coursera, en español) es la columna de la ruta, por eso es el autor con más recursos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.8,
+      "resenas": 323,
+      "publicado": null
+     },
+     "obtenido_con": "q-005"
+    }
+   ],
+   "practica": "Toma 3 pantallas clave de tu prototipo (paso 4) y redibuja cada una en dos tamaños (móvil y escritorio) como wireframes en Figma. Éxito: 6 wireframes y una tabla con al menos 3 cambios de layout entre tamaños, cada uno con su razón. (~3 h)"
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Evaluar una interfaz con las 10 heurísticas de Nielsen y priorizar lo que hay que corregir.",
+   "recursos": [
+    {
+     "url": "https://youtube.com/watch?pp=ygUNI3VzYWJpbGlkYWRlcw%3D%3D&v=_4xs1n4wCEg",
+     "tipo": "video",
+     "titulo": "10 Reglas de Usabilidad para Crear Mejores Apps y Productos / Tips de Diseño UX/UI",
+     "autor": "Victor | UNDR Design",
+     "idioma": "es",
+     "minutos": 11.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: las 10 heurísticas con ejemplos de apps conocidas, un marco para criticar tu prototipo antes de gastar tiempo en lo visual. · Autoridad: 12,404 vistas observadas; canal de un diseñador UX/UI; sobre las heurísticas de Jakob Nielsen (Nielsen Norman Group).",
+     "senales": {
+      "vistas": 12404,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-06-15"
+     },
+     "obtenido_con": "q-008"
+    }
+   ],
+   "practica": "Haz una evaluación heurística de tu prototipo de baja fidelidad (paso 4): una tabla con las 10 heurísticas, un hallazgo con captura por cada una (o 'sin problema'), y severidad alta, media o baja según tu criterio. Corrige en los wireframes los 3 problemas más graves. Éxito: 10 filas con evidencia y 3 correcciones visibles antes y después. (~3 h)"
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Aplicar tipografía, color, cuadrícula, jerarquía y Gestalt para convertir un wireframe en una pantalla con diseño visual.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/crear-prototipos-y-disenos-de-alta-fidelidad-en-figma",
+     "tipo": "curso",
+     "titulo": "Crear prototipos y diseños de alta fidelidad en Figma",
+     "autor": "Google Career Certificates",
+     "idioma": "es",
+     "minutos": 66,
+     "costo_usd": 0,
+     "tramo": "curso 5: módulo 1, lecciones 4 y 6–15 (maquetas, tipografía, color, iconografía, imágenes, cuadrículas, contención, espacio negativo); módulo 2, lecciones 2–6 (énfasis, jerarquía, escala y proporción, unidad y variedad, Gestalt)",
+     "por_que": "Agrega: las reglas visuales de la interfaz en 66 min en español (el curso 3 no las toca); solo módulos 1–2: sistemas de diseño, prototipos y pruebas de este curso los enseñan otros pasos. · Autoridad: curso de Google en Coursera, 4.9/5 con 281 reseñas observadas. Curso base declarado: el Certificado de UX de Google (Coursera, en español) es la columna de la ruta, por eso es el autor con más recursos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.9,
+      "resenas": 281,
+      "publicado": null
+     },
+     "obtenido_con": "q-005"
+    }
+   ],
+   "practica": "Define una guía visual mínima: 2 fuentes con 4 tamaños de jerarquía, 1 color primario, 1 secundario y neutros, una cuadrícula de columnas y un espaciado base que tú elijas. Aplícala en Figma al wireframe de tu pantalla principal (usa lo que viste en el paso 4 para dibujar en Figma). Éxito: una persona señala en 5 segundos el elemento más importante de la pantalla y tu guía cabe en una lámina. (~3.5 h)"
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Construir los mockups de tu flujo en Figma con marcos, auto layout, componentes y estilos.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=SqO_-olNvnU",
+     "tipo": "video",
+     "titulo": "💻 Curso Figma desde CERO | Curso de Introducción a Figma",
+     "autor": "AlexCG Design",
+     "idioma": "es",
+     "minutos": 80.6,
+     "costo_usd": 0,
+     "tramo": "min 03:35–1:24:12 (interfaz, marcos, formas, texto, cuadrícula, alineación, constraints, pluma, auto layout, componentes y estilos); se omiten la cuenta y los prototipos (los enseña el paso 11)",
+     "por_que": "Agrega: dominio de la herramienta (auto layout, componentes, estilos) con ejemplos paso a paso; el paso 4 solo enseñó lo necesario para wireframes. · Autoridad: 415,615 vistas observadas, 2020; las funciones mostradas siguen vigentes en Figma.",
+     "senales": {
+      "vistas": 415615,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-06-25"
+     },
+     "obtenido_con": "q-003"
+    }
+   ],
+   "practica": "Con tu guía visual (paso 7), construye en Figma las 5 pantallas del flujo de tu tarea principal con marcos, auto layout y componentes (botón, tarjeta, barra de navegación) y estilos de color y texto. Éxito: 5 pantallas con al menos 3 componentes reutilizados como instancias, auto layout en botón y tarjeta y cero colores o textos sueltos sin estilo. (~4.5 h)"
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Convertir tus componentes en un mini sistema de diseño con variables y modo claro y oscuro.",
+   "recursos": [
+    {
+     "url": "https://atomicdesign.bradfrost.com/chapter-2/",
+     "tipo": "libro",
+     "titulo": "Atomic Design Methodology",
+     "autor": "Brad Frost",
+     "idioma": "en",
+     "minutos": 21,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "tramo": "cap. 2 completo (átomos, moléculas, organismos, plantillas y páginas); lectura de unos 4,200 palabras",
+     "por_que": "Agrega: el modelo mental para ordenar componentes por niveles, que el paso 8 usó sin nombrarlo; es el único texto sobre estructura de sistemas de diseño. · Autoridad: libro Atomic Design (2016) de Brad Frost, autor con obra reconocida en diseño de interfaces; sin señales de reseñas observadas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011"
+    },
+    {
+     "url": "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=JyCmacSyDY4",
+     "tipo": "video",
+     "titulo": "Tokens, variables, and styles - Update: Introduction to design systems",
+     "autor": "Figma",
+     "idioma": "en",
+     "minutos": 13.2,
+     "costo_usd": 0,
+     "funcion": "demostracion",
+     "por_que": "Agrega: demostración en Figma de crear variables primitivas y semánticas, espaciado y modo oscuro, que el libro solo plantea como idea. · Autoridad: canal oficial de Figma, la empresa dueña de la herramienta; 362,812 vistas observadas.",
+     "senales": {
+      "vistas": 362812,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-10-24"
+     },
+     "obtenido_con": "q-010"
+    }
+   ],
+   "practica": "Ordena tus componentes del paso 8 en átomos, moléculas y organismos. Crea variables de color (primitivas y semánticas) y de espaciado, con modo claro y oscuro, y aplícalas a tus 5 pantallas. Éxito: al menos 8 variables semánticas, 2 modos y las 5 pantallas cambian a modo oscuro en un clic sin retocar nada a mano. (~3.5 h)"
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Revisar la accesibilidad de tus pantallas y corregir contraste, texto alternativo y señales que dependen solo del color.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=HkZIk36JEkE",
+     "tipo": "video",
+     "titulo": "✅ CURSO DE ACCESIBILIDAD WEB DESDE 0 | Curso para desarrolladores",
+     "autor": "afor digital",
+     "idioma": "es",
+     "minutos": 29.4,
+     "costo_usd": 0,
+     "tramo": "min 02:34–16:20 (qué es la accesibilidad, tipos de discapacidad, principios y niveles de WCAG) y 35:22–51:00 (accesibilidad visual, contraste, atributos ALT, componentes interactivos, formularios); el resto es código para desarrolladores",
+     "por_que": "Agrega: criterios WCAG, razones de contraste y casos de formularios en español, sobre las pantallas ya con color del paso 7; es el único dueño de accesibilidad en la ruta. · Autoridad: 9,564 vistas observadas (2025); canal de formación con enfoque en desarrollo web; el tramo evita el código.",
+     "senales": {
+      "vistas": 9564,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-07-20"
+     },
+     "obtenido_con": "q-012"
+    }
+   ],
+   "practica": "Audita tus 5 pantallas del paso 8: mide el contraste de los pares de color de texto y de componentes con los valores y la herramienta del tramo, revisa texto alternativo, formularios y que ningún estado dependa solo del color. Corrige a través de tus variables (paso 9). Éxito: lista de al menos 6 verificaciones con el valor medido y 3 correcciones aplicadas. (~2.5 h)"
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Construir un prototipo interactivo de alta fidelidad de tu flujo completo.",
+   "recursos": [
+    {
+     "url": "https://m.youtube.com/watch?v=UUsysuFmVrA",
+     "tipo": "video",
+     "titulo": "Figma for Edu: Prototyping 101, new basics",
+     "autor": "Figma",
+     "idioma": "en",
+     "minutos": 63.3,
+     "costo_usd": 0,
+     "tramo": "taller completo, min 0:00–1:03:19 (navegación entre marcos, transiciones, overlays y componentes interactivos)",
+     "por_que": "Agrega: las interacciones de Figma (navegación, overlays, componentes interactivos), que el paso 8 dejó fuera; es el único recurso de prototipado de alta fidelidad. · Autoridad: canal oficial de Figma; 180,636 vistas observadas (2024).",
+     "senales": {
+      "vistas": 180636,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-01-22"
+     },
+     "obtenido_con": "q-013"
+    }
+   ],
+   "practica": "Conecta tus 5 pantallas (pasos 8–10) en un prototipo con al menos un overlay y un componente interactivo (botón con estado normal y presionado). Éxito: en modo presentación se completa la tarea principal de inicio a fin sin conexiones rotas, con el overlay y el componente funcionando. (~4 h)"
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Planear y moderar una prueba de usabilidad con tu prototipo, sintetizar hallazgos y mejorar el diseño.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/llevar-a-cabo-investigaciones-en-ux",
+     "tipo": "curso",
+     "titulo": "Llevar a cabo investigaciones en UX",
+     "autor": "Google Career Certificates",
+     "idioma": "es",
+     "minutos": 115,
+     "costo_usd": 0,
+     "tramo": "curso 4: módulo 1, lecciones 4–10 (plan de investigación); módulo 2, lecciones 2–11 y 13–16 (estudios de usabilidad, buenas prácticas, sesgo, notas); módulo 3, lecciones 1–6 (observaciones a conclusiones, patrones y temas)",
+     "por_que": "Agrega: cómo planear y moderar la prueba con tu prototipo y sacar conclusiones, no solo entrevistar como en el paso 2; es el único dueño de pruebas de usabilidad, por eso se excluyen sus partes ya vistas. · Autoridad: curso de Google en Coursera, 4.8/5 con 314 reseñas observadas. Curso base declarado: el Certificado de UX de Google (Coursera, en español) es la columna de la ruta, por eso es el autor con más recursos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.8,
+      "resenas": 314,
+      "publicado": null
+     },
+     "obtenido_con": "q-005"
+    }
+   ],
+   "practica": "Escribe un plan de investigación con sus 7 elementos y una prueba moderada de tu prototipo (paso 11) con 3 participantes y 2–3 tareas. Toma notas en una hoja de cálculo, agrupa patrones y cambia el prototipo. Éxito: plan completo, 3 participantes, tabla con patrones que coincidan en al menos 2 personas y 3 cambios aplicados con antes y después. (~5 h)"
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Convertir el proyecto en un caso de estudio claro para un portafolio.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=ejyKTB1aZGY",
+     "tipo": "video",
+     "titulo": "Cómo crear tu primer portafolio UX SIN experiencia + Mi primer caso de estudio",
+     "autor": "Grecia Omana",
+     "idioma": "es",
+     "minutos": 11.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo estructurar un portafolio y un primer caso de estudio con proyectos propios, el cierre de todo lo hecho en la ruta. · Autoridad: 31,505 vistas observadas (2022); diseñadora que muestra su caso real.",
+     "senales": {
+      "vistas": 31505,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-01-31"
+     },
+     "obtenido_con": "q-014"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=dgIkFifIX-E",
+     "tipo": "video",
+     "titulo": "Cómo hacer tu portafolio en FIGMA | Tips y proceso para case studies de UX, UI y Product Design 💡",
+     "autor": "Grecia Omana",
+     "idioma": "es",
+     "minutos": 15.2,
+     "costo_usd": 0,
+     "funcion": "demostracion",
+     "por_que": "Agrega: ver cómo se maqueta el caso de estudio en Figma, paso que el video anterior no muestra. · Autoridad: 20,720 vistas observadas (2023); misma autora, con enfoque de Figma.",
+     "senales": {
+      "vistas": 20720,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-03-23"
+     },
+     "obtenido_con": "q-014"
+    }
+   ],
+   "practica": "Arma el caso de estudio de tu proyecto en Figma con 8–10 secciones: problema, proceso, investigación, flujos, wireframes, diseño visual, pruebas y cambios, resultado y aprendizaje, con imágenes de cada paso. Éxito: un lector externo dice en 2 minutos qué problema resolviste y qué cambiaste tras la prueba. (~3.2 h)"
+  }
+ ],
+ "horas_totales": 60.0,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "qué es UX UI diseño proceso de diseño curso introducción español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=BL8hfpwyEOQ",
+    "https://www.youtube.com/watch?v=INGLmqP1PME",
+    "https://www.youtube.com/watch?v=IP5_5c903rs",
+    "https://m.youtube.com/watch?v=rKQ1qdD1hrE",
+    "https://www.youtube.com/watch?v=D4QnK_gRvcg",
+    "https://www.youtube.com/watch?v=AAgvSEF6Ch4",
+    "https://www.youtube.com/watch?v=Glb7EY9Iqn4",
+    "https://www.youtube.com/watch?v=blE69cmlj4I",
+    "https://www.youtube.com/playlist?list=PL_-j_Nxetw-HJ_smqfsbZ6y0IvsEkyg3l",
+    "https://www.youtube.com/watch?v=HOJx19WcHXg"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "investigación de usuarios entrevistas personas UX research introducción",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Zm1KTvGbav4",
+    "https://www.youtube.com/watch?v=aPlN3IN1dM4",
+    "https://www.youtube.com/watch?v=WjZ3Csji_kQ",
+    "https://www.youtube.com/watch?v=90-37pC_bLo",
+    "https://www.youtube.com/watch?v=ZveHCx0ms8c",
+    "https://www.youtube.com/watch?v=oePfrVtlXIg",
+    "https://www.youtube.com/watch?v=geHPrzUJcnE",
+    "https://www.youtube.com/watch?v=F4g8RdcYDs0",
+    "https://www.youtube.com/watch?v=jPKXL8qE7ZA",
+    "https://www.youtube.com/watch?v=xQST43h_uLA"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "Figma tutorial para principiantes español curso completo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=SqO_-olNvnU",
+    "https://www.youtube.com/watch?v=KC00B8rnxq8",
+    "https://www.youtube.com/playlist?list=PLXBlGbM9Q1iQKjHEUEXWF4-SkCJ8JWCU7",
+    "https://www.youtube.com/watch?v=FcRQOKDlL0k",
+    "https://www.youtube.com/playlist?list=PLwnhGyiGaUscc6NRBbdwSjACJoNT22Vta",
+    "https://www.youtube.com/watch?v=sdPdmNzGeQ0",
+    "https://www.youtube.com/watch?v=7fps9ILAi-8",
+    "https://www.youtube.com/watch?v=gf5Fo1-TirA",
+    "https://www.youtube.com/playlist?list=PL_w-MwAtNZROouWiq63eekjGTn7nLxA9u",
+    "https://www.youtube.com/watch?v=bIK7PIdlLTU&pp=0gcJCdgAo7VqN5tD"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "Domestika OR Coursera OR edX curso diseño UX UI principiantes en español gratis universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://WWW.COURSERA.ORG/learn/principles-of-ux-ui-design-es",
+    "https://cursos.argentina.gob.ar/pluginfile.php/491560/course/summary/Programa_UI.pdf",
+    "https://www.coursera.org/de-DE/learn/aspectos-basicos-del-diseno-de-la-experiencia-del-usuario-ux",
+    "https://alison.com/es/curso/introduccion-al-diseno-ui-ux",
+    "https://coursera.org/lecture/aspectos-basicos-del-diseno-de-la-experiencia-del-usuario-ux/bienvenido-a-la-semana-3-QXEvn",
+    "https://www.guru99.com/es/best-ui-ux-design-courses.html",
+    "https://cursa.app/es/curso-gratis/ux-para-principiantes-egcg",
+    "https://www.coursera.org/learn/aspectos-basicos-del-diseno-de-la-experiencia-del-usuario-ux",
+    "https://www.coursera.org/learn/fundamentos-de-ux-para-el-desarrollo-de-software",
+    "https://cursa.app/es/ux-experiencia-de-usuario-es"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "Google UX Design coursera en español empatizar y definir wireframes prototipos pruebas de usabilidad Figma",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.coursera.org/professional-certificates/diseno-de-experiencia-del-usuario-ux-de-google/",
+    "https://www.coursera.org/learn/crear-prototipos-y-disenos-de-alta-fidelidad-en-figma",
+    "https://www.coursera.org/professional-certificates/google-ux-design",
+    "https://www.coursera.org/learn/diseno-de-ux-para-el-bien-social-y-preparacion-para-trabajo",
+    "https://es.coursera.org/lecture/foundations-user-experience-design/welcome-to-the-google-ux-design-certificate-YJS5i",
+    "https://es.coursera.org/lecture/high-fidelity-designs-prototype/introduction-to-course-5-create-high-fidelity-designs-and-prototypes-in-figma-Fts3U",
+    "https://www.coursera.org/learn/primeros-pasos-en-el-proceso-de-diseno-de-ux-empatizar-definir-e-idear",
+    "https://www.coursera.org/courses?query=figma",
+    "https://www.coursera.org/learn/llevar-a-cabo-investigaciones-en-ux",
+    "https://www.coursera.org/mx/articles/ux-certifications-and-bootcamps-your-guide"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "Google UX Design Certificado profesional Coursera español cursos lista",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.coursera.org/professional-certificates/diseno-de-experiencia-del-usuario-ux-de-google/",
+    "https://www.coursera.org/learn/aspectos-basicos-del-diseno-de-la-experiencia-del-usuario-ux",
+    "https://es.coursera.org/lecture/aspectos-basicos-del-diseno-de-la-experiencia-del-usuario-ux/bienvenido-al-certificado-de-diseno-de-ux-de-google-YJS5i",
+    "https://www.coursera.org/learn/primeros-pasos-en-el-proceso-de-diseno-de-ux-empatizar-definir-e-idear",
+    "https://www.coursera.org/learn/diseno-de-ux-para-el-bien-social-y-preparacion-para-trabajo",
+    "https://www.coursera.org/learn/llevar-a-cabo-investigaciones-en-ux",
+    "https://www.coursera.org/learn/crear-prototipos-y-disenos-de-alta-fidelidad-en-figma",
+    "https://www.coursera.org/mx/articles/ux-certifications-and-bootcamps-your-guide",
+    "https://www.coursera.org/specializations/ux-design-certificate",
+    "https://es.coursera.org/google-certificados-de-carrera"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "Crear esquemas de página y prototipos de baja fidelidad coursera Google",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://in.coursera.org/learn/crear-esquemas-de-pagina-prototipos-de-baja-fidelidad",
+    "https://www.coursera.org/professional-certificates/diseno-de-experiencia-del-usuario-ux-de-google/",
+    "https://www.coursera.org/learn/diseno-de-ux-para-el-bien-social-y-preparacion-para-trabajo",
+    "https://mx.coursera.org/lecture/disenos-web-adaptables-en-adobe-xd/crea-un-prototipo-de-baja-fidelidad-en-adobe-xd-rCWGQ",
+    "https://www.coursera.org/learn/wireframes-low-fidelity-prototypes",
+    "https://www.coursera.org/learn/criar-wireframes-e-prototipos-de-baixa-fidelidade",
+    "https://www.coursera.org/learn/crear-prototipos-y-disenos-de-alta-fidelidad-en-figma",
+    "https://www.coursera.org/learn/wireframes-und-low-fidelity-prototypen-erstellen",
+    "https://www.coursera.org/learn/llevar-a-cabo-investigaciones-en-ux",
+    "https://www.coursera.org/learn/aspectos-basicos-del-diseno-de-la-experiencia-del-usuario-ux"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "heurísticas de Nielsen explicadas ejemplos usabilidad español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?pp=ygUTI21lam9yYWRldXNhYmlsaWRhZA%3D%3D&v=yZm60-Ra0hk",
+    "https://www.youtube.com/watch?v=2Su0luVpvuM",
+    "https://m.youtube.com/watch?v=95HRpTguD0Q",
+    "https://youtube.com/watch?pp=ygUPI2h1cmlzdGljbWV0aG9k&v=sIP71g8ueK0",
+    "https://www.youtube.com/watch?v=J3QpLdX0E68",
+    "https://www.youtube.com/watch?v=dZCuCRMo0pc",
+    "https://www.youtube.com/watch?v=T4DCKzZAHic&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=ETGtsleVOpE",
+    "https://www.youtube.com/watch?v=aBFWUtjXIus",
+    "https://youtube.com/watch?pp=ygUNI3VzYWJpbGlkYWRlcw%3D%3D&v=_4xs1n4wCEg"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "arquitectura de información card sorting user flow wireframes tutorial español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ELa5t85eCy0",
+    "https://www.youtube.com/watch?v=-icR4aA7j84",
+    "https://www.youtube.com/watch?v=NSTTBGqHUZg",
+    "https://www.youtube.com/watch?v=VexOmU9Cwto",
+    "https://www.youtube.com/watch?v=Pc0-AaxKNKs",
+    "https://www.youtube.com/watch?v=zP-O9DGIZAA",
+    "https://www.youtube.com/watch?v=bH1zdz-lDMM",
+    "https://m.youtube.com/watch?v=HlIMrZGgOQM",
+    "https://www.youtube.com/watch?v=pp7emjIMxuk",
+    "https://www.youtube.com/watch?v=jVJM2ClAgAs"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "Figma Learn design systems 101 course styles components variables build your design system",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=opTANvl9G1g",
+    "https://www.youtube.com/playlist?list=PLXDU_eVOJTx6vqOWJSWH87Zb5-riiG63A",
+    "https://m.youtube.com/watch?pp=ygUTI-2UvOq3uOuniOunpOuJtOyWvA%3D%3D&v=Yu7MzVgx2Ko",
+    "https://www.youtube.com/watch?v=fDro1a89PzM",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=JyCmacSyDY4",
+    "https://www.youtube.com/watch?v=shuIfhrLIP0",
+    "https://www.youtube.com/watch?v=iLTGLS-vw3k",
+    "https://www.youtube.com/watch?v=HNJmWKndUA4",
+    "https://www.youtube.com/watch?v=Q-r1NMgBjQQ",
+    "https://www.youtube.com/watch?v=Mmt8gDD4GY8"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "Atomic Design Brad Frost chapter 2 atomic design methodology atoms molecules organisms",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://atomicdesign.bradfrost.com/chapter-2/",
+    "https://atomicdesign.bradfrost.com/outline/",
+    "https://edits.atomicdesign.bradfrost.com/chapter-2/",
+    "http://v1.atomicdesign.bradfrost.com/chapter-2/",
+    "https://atomicdesign.bradfrost.com/chapter-3/",
+    "https://atomicdesign.bradfrost.com/foreword/",
+    "https://atomicdesign.bradfrost.com/",
+    "https://atomicdesign.bradfrost.com/chapter-4/",
+    "https://v1.atomicdesign.bradfrost.com/chapter-4/",
+    "https://atomicdesign.bradfrost.com/resources/"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "diseño accesible UX qué es la accesibilidad web introducción personas con discapacidad diseño inclusivo curso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=HkZIk36JEkE",
+    "https://www.youtube.com/watch?v=s8KsEv3KSWM",
+    "https://www.youtube.com/watch?v=Q45x65zwKR0",
+    "https://www.youtube.com/watch?v=1iFqWoYVFMU",
+    "https://www.youtube.com/watch?v=U7Wv4kCVaXw",
+    "https://www.youtube.com/watch?v=rzXKhZjlHGA",
+    "https://www.youtube.com/watch?v=l_xgWYoOD_s&vl=en",
+    "https://www.youtube.com/watch?v=Q0jM0w_P2qk",
+    "https://www.youtube.com/watch?v=ECZ4Jmntdxo",
+    "https://www.youtube.com/watch?v=YtmnchmKXAc"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "Figma Design for beginners 2025 prototyping fundamentals interactions Figma official",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=KD-EsBfWJmY",
+    "https://www.youtube.com/watch?v=VDfVdz6FNUI&vl=en-US",
+    "https://m.youtube.com/watch?v=UUsysuFmVrA",
+    "https://www.youtube.com/watch?v=CH7QsYHpGeo",
+    "https://www.youtube.com/watch?v=DVlSLAjAvBQ",
+    "https://www.youtube.com/watch?v=AZUj_IEoKiM",
+    "https://www.youtube.com/watch?v=gbB92PAlVqg",
+    "https://m.youtube.com/watch?v=w1nM68aGKcY",
+    "https://www.youtube.com/watch?v=sW7iR3Blisc",
+    "https://www.youtube.com/watch?v=E-H06QNkHTU"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "cómo hacer un caso de estudio UX portafolio diseñador UX UI sin experiencia",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ejyKTB1aZGY",
+    "https://www.youtube.com/watch?v=MkLkY0vZuDc",
+    "https://www.youtube.com/watch?v=dgIkFifIX-E",
+    "https://www.youtube.com/watch?v=tttBy8Qi74s",
+    "https://www.youtube.com/watch?v=s_uTjfQU1-Q",
+    "https://www.youtube.com/watch?v=j5HQBJbNU90",
+    "https://youtube.com/watch?pp=0gcJCfcAhR29_xXO&v=ggzE19aiCXE",
+    "https://www.youtube.com/watch?v=SzuMaaPLD1I",
+    "https://www.youtube.com/watch?v=coQXxdKc7VA",
+    "https://www.youtube.com/watch?v=H2_D298hAH0"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "Interaction Design Foundation free ebook UX design basics user experience",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.interaction-design.org/literature/publisher/free-press",
+    "https://www.interaction-design.org/literature/publisher/asq",
+    "https://www.interaction-design.org/literature/author/ronald-inglehart",
+    "https://www.interaction-design.org/literature/publisher/eden",
+    "https://www.interaction-design.org/literature/publisher/brunel-university",
+    "https://www.interaction-design.org/literature/author/juan-garbajosa",
+    "https://interaction-design.org/dean",
+    "https://www.interaction-design.org/steven-seal",
+    "https://www.interaction-design.org/literature/article/getting-started-1",
+    "https://www.interaction-design.org/tsui-wing-man"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "Nielsen Norman Group 10 usability heuristics user interface design",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://arxiv.org/pdf/2501.18754",
+    "https://arxiv.org/pdf/2605.02729",
+    "https://www.youtube.com/watch?v=AznzEJI9BUo",
+    "https://www.youtube.com/watch?v=hWc0Fd2AS3s",
+    "https://www.youtube.com/watch?v=3DdUdidmiP4",
+    "https://www.youtube.com/watch?v=27ZCWkBEaMg",
+    "https://arxiv.org/pdf/2310.10988",
+    "https://arxiv.org/pdf/2502.08114",
+    "https://www.youtube.com/watch?v=yarYa4tW7cE"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "Figma curso diseño interfaces principiantes Figma Learn design basics",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/categories/360002051613-Get-started",
+    "https://www.figma.com/community/file/1512771800400751467/figma-free-crash-course-for-beginners-in-2025-ui-ux-design",
+    "https://www.figma.com/resource-library/getting-started-in-design/",
+    "https://forum.figma.com/product-updates-3/new-course-figma-design-for-beginners-40069",
+    "https://www.figma.com/community/file/1374466287715065036/how-to-use-figma-for-beginners",
+    "https://www.figma.com/community/file/1616068503819523550/ui-ux-design-full-course-for-beginners-figma-website-ui-tutorial",
+    "https://www.figma.com/community/file/1214843299831883608/learn-ui-design-in-figma",
+    "https://www.figma.com/blog/how-figma-helps-you-learn-figma/",
+    "https://www.figma.com/community/file/1445016298732972175/figma-0-pro-figma-course-documentation",
+    "https://www.figma.com/community/file/1646302875299993094/first-steps-into-figma-hogwarts-edition"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "Crea interfaces de usuario (IU) dinámicas para sitios web coursera Google diseño responsive",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.coursera.org/learn/responsive-web-design-adobe-xd",
+    "https://www-cloudfront-alias.coursera.org/learn/web-design-responsivo-em-adobe-xd?specialization=ux-design-do-google",
+    "https://www.coursera.org/professional-certificates/diseno-de-experiencia-del-usuario-ux-de-google/",
+    "https://www.coursera.org/professional-certificates/google-ux-design",
+    "https://www.coursera.org/learn/mendesain-web-yang-responsif-di-adobe-xd",
+    "https://www.coursera.org/learn/mastering-responsive-ui-design-for-modern-web-development",
+    "https://www.coursera.org/mx/articles/ui-design",
+    "https://www.coursera.org/learn/design-de-uma-experiencia-do-usuario-para-o-bem-social",
+    "https://www.coursera.org/learn/designing-user-interfaces-and-experiences-uiux",
+    "https://www.coursera.org/learn/aspectos-basicos-del-diseno-de-la-experiencia-del-usuario-ux?specialization=diseno-de-experiencia-del-usuario-ux-de-google"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "sistemas de diseño design system componentes tokens qué es y cómo crear uno en Figma",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=opTANvl9G1g",
+    "https://www.youtube.com/watch?v=GsyVIHeYMbc",
+    "https://www.youtube.com/watch?v=Ua9oAg4JueU",
+    "https://www.youtube.com/watch?v=ZMUy-dLUH2s",
+    "https://www.youtube.com/watch?v=dynlskOEwWo",
+    "https://www.youtube.com/shorts/-MPpIaNd7SM",
+    "https://www.youtube.com/watch?v=1vg3VHSa4fo",
+    "https://www.youtube.com/watch?v=BSRM5QSYq5k",
+    "https://www.youtube.com/watch?v=7utmznIOWLU",
+    "https://www.youtube.com/watch?v=PbwWWs_K8zk"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "accesibilidad web curso introducción WCAG contraste lector de pantalla",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://web.dev/articles/color-and-contrast-accessibility",
+    "https://web.dev/articles/a11y-tips-for-web-dev",
+    "https://web.dev/articles/testing-web-design-color-contrast",
+    "https://developer.mozilla.org/es/docs/Learn/Accessibility/Qu%C3%A9_es_la_accesibilidad",
+    "https://developer.mozilla.org/en-US/curriculum/core/accessibility/",
+    "https://developer.mozilla.org/es/docs/Learn_web_development/Core/Accessibility/CSS_and_JavaScript",
+    "https://web.dev/accessibility",
+    "https://developer.mozilla.org/es/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable",
+    "https://web.dev/learn/accessibility/test-automated",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/Tooling"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "Figma Design for beginners course lessons prototyping interactions",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025",
+    "https://help.figma.com/hc/en-us/articles/31010011820311-FD4B-Prototyping-fundamentals",
+    "https://www.figma.com/community/file/1499455316701927850/figma-design-for-beginners-2025-course-assets",
+    "https://www.figma.com/resource-library/getting-started-in-design/",
+    "https://www.figma.com/community/design-tutorials/prototyping",
+    "https://help.figma.com/hc/en-us/articles/35895820755095-Figma-Sites-collection-Add-interactions-to-a-website",
+    "https://www.figma.com/resource-library/k-12-design-basics/",
+    "https://forum.figma.com/product-updates-3/new-course-figma-design-for-beginners-40069",
+    "https://www.youtube.com/watch?v=KD-EsBfWJmY",
+    "https://www.figma.com/community/file/1238208457046710977/Learn-to-Prototype"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "Material Design 3 design tokens components foundations introduction",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m3.material.io/foundations/design-tokens/overview",
+    "https://m3.material.io/foundations",
+    "https://m3.material.io/get-started",
+    "https://m3.material.io/foundations/glossary?linkId=8230255",
+    "https://m3.material.io/blog/start-building-with-material-you",
+    "https://m3.material.io/foundations/customization",
+    "https://m3.material.io/blog/material-theme-builder",
+    "https://m3.material.io/styles/motion/overview/specs",
+    "https://m3.material.io/foundations/xr/design/layout",
+    "https://m3.material.io/components/buttons/specs"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "sistema de diseño qué es y para qué sirve UI componentes consistencia diseñadores principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=evMwRVab2WM",
+    "https://www.youtube.com/watch?v=4yLuBBpbEhk",
+    "https://www.youtube.com/watch?v=yi2lh5hqGuY&vl=en-US",
+    "https://www.youtube.com/shorts/DPY8S6Ovyvg",
+    "https://www.youtube.com/watch?v=-H3wtaZE1pc",
+    "https://www.youtube.com/watch?v=7UqgM2So0PA",
+    "https://www.youtube.com/watch?v=kzx9oiodlUc",
+    "https://www.youtube.com/watch?v=McJGjsRmJAQ",
+    "https://www.youtube.com/watch?v=INzfPs7iHso",
+    "https://youtube.com/watch?pp=ygUSI2Rpc2XDsW9kZXNpc3RlbWFz&v=kaM0uoudYZ0"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "FD4B Figma Design for beginners components variants styles variables lesson",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/articles/30984647753751-FD4B-Components-fundamentals",
+    "https://help.figma.com/hc/en-us/articles/14548865734679-Lesson-3-Build-your-design-system",
+    "https://help.figma.com/hc/en-us/articles/30925881896727-FD4B-Navigate-Figma-Design-files",
+    "https://help.figma.com/hc/en-us/articles/14552901442839-Overview-Introduction-to-design-systems",
+    "https://help.figma.com/hc/en-us/articles/360056440594-Create-and-use-variants",
+    "https://help.figma.com/hc/en-us/articles/39636737843735-Components-collection-Variants-and-component-set-fundamentals",
+    "https://help.figma.com/hc/en-us/sections/14548397990423-Introduction-to-design-systems",
+    "https://help.figma.com/hc/en-us/articles/18490793776023-Update-1-Tokens-variables-and-styles",
+    "https://help.figma.com/hc/en-us/sections/39635497809687-Components-collection",
+    "https://help.figma.com/hc/en-us/articles/14506821864087-Overview-of-variables-collections-and-modes"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "FD4B Figma Design for beginners auto layout lesson",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/articles/31351261703063-FD4B-Auto-layout-fundamentals",
+    "https://help.figma.com/hc/en-us/articles/30987538800023-FD4B-Create-the-card-and-container-system",
+    "https://help.figma.com/hc/en-us/articles/30981948843927-FD4B-Create-the-button",
+    "https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025",
+    "https://help.figma.com/hc/en-us/articles/31130266267287-FD4B-Combine-shapes-using-boolean-operations",
+    "https://help.figma.com/hc/en-us/articles/31002534003991-FD4B-Create-the-navigation-bar-and-footer",
+    "https://help.figma.com/hc/en-us/articles/31010075634967-FD4B-Assemble-your-portfolio-pages",
+    "https://help.figma.com/hc/en-us/articles/30974070391191-FD4B-Create-a-frame-using-frame-presets",
+    "https://help.figma.com/hc/en-us/articles/31130329934231-FD4B-Create-the-skills-list",
+    "https://help.figma.com/hc/en-us/categories/360002051613-Get-started"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "accesibilidad en diseño UI contraste de color WCAG diseñadores español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=1AcLRO3OjwI",
+    "https://www.youtube.com/watch?v=34MjM67qOPM",
+    "https://m.youtube.com/watch?v=i_XKZcaNMUk",
+    "https://www.youtube.com/watch?v=hhjB4V_ySWo",
+    "https://www.youtube.com/watch?v=vWKnG0A_Gmk",
+    "https://www.youtube.com/watch?v=WFShY9yDGhc",
+    "https://www.youtube.com/watch?v=fptgpQTPcMk",
+    "https://www.youtube.com/watch?v=zmnjQ8t4wg8",
+    "https://www.youtube.com/watch?v=D8TPUqbhRmA",
+    "https://www.youtube.com/watch?v=rWlYgh5pWVw"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "libro gratuito diseño de experiencia de usuario usabilidad centrado en el usuario Hassan Montero OR \"Sistemas interactivos\" OR \"Introducción a la experiencia de usuario\"",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.goodreads.com/book/show/24944791",
+    "https://www.goodreads.com/work/quotes/44603207",
+    "https://ar.linkedin.com/in/camila-basso-852204a6",
+    "https://www.portal.goodeyes.com/files/Resources/fetch.php/experiencia%20de%20usuario%20principios%20y%20metodos.pdf",
+    "https://www.goodreads.com/author_blog_posts/25015266-pr-logo-a-ux-latam?tab=author",
+    "https://es.scribd.com/document/994330895/LIBRO-UX",
+    "https://blog.uxtweak.com/es/libros-de-ux-y-libros-de-diseno-de-ux/",
+    "https://tienda.elsevier.com/books/the-ux-book/hartson/978-0-12-385241-0",
+    "https://portalcientifico.upsa.es/documentos/65414fc7c8b4c239a9470ee2?lang=en",
+    "https://clickup.com/es-ES/blog/129290/libros-de-diseno-ux/",
+    "https://catalogosiidca.csuca.org/Record/CR.UNA01000332090/Similar",
+    "https://openaccess.uoc.edu/bitstream/10609/139647/1/Tecnicas%20y%20herramientas%20para%20el%20disen%C2%BFo%20de%20experiencia%20del%20usuario%20UX.pdf",
+    "https://mitpressbookstore.mit.edu/book/9798361489602",
+    "https://biblio.unq.edu.ar/qfind/Record/32877/Similar",
+    "https://es.scribd.com/document/820170633/ipo3",
+    "https://es.scribd.com/document/655845587/Customer-Experience",
+    "https://www.skillshare.com/es/classes/ux-para-principiantes-crea-experiencias-encantadoras-aprendiendo-los-conceptos-basicos/617389039",
+    "https://justinmind.com/es/ux-diseno/libros"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 27,
+  "usd": null,
+  "segundos": null,
+  "fetches": 94
+ }
+}
