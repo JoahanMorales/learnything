@@ -1,0 +1,729 @@
+{
+ "tema_id": "B06",
+ "nombre": "MIT OpenCourseWare 18.01SC Single Variable Calculus (Fall 2010)",
+ "tipo_benchmark": "referencia",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "álgebra y trigonometría de bachillerato; haber visto cálculo ayuda pero no es necesario",
+  "idiomas": [
+   "en"
+  ],
+  "ritmo": "estudio independiente; MIT espera unas 150 h en total, una hora o más por sesión",
+  "presupuesto_usd": 0,
+  "meta": "entender derivadas e integrales de una variable y resolver problemas con ellas"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/syllabus/",
+   "las 13 páginas de parte, las 4 de examen y la del examen final"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §13"
+ },
+ "notas": [
+  "Lista de sesiones y de Problem Sets leída en cada página de parte. No se abrieron los PDF de problemas, así que no se describe su contenido.",
+  "El programa no da minutos por sesión ni por parte: minutos = null. Total declarado: unas 150 h.",
+  "El curso no tiene proyectos ni certificado (investigación §13)."
+ ],
+ "meta": {
+  "objetivo_final": "Derivar e integrar funciones de una variable y aplicarlo a gráficas, optimización, áreas, volúmenes y series.",
+  "evidencia_final": "Conjuntos de problemas y exámenes resueltos y autocalificados con las soluciones."
+ },
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Unidad 1, parte A: Definition and Basic Rules",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Derivar funciones con la definición de límite y con las reglas de derivación."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Unidad 1, parte B: Implicit Differentiation and Inverse Functions",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Derivar funciones implícitas, inversas, exponenciales y logarítmicas."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Examen 1",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comprobar por tu cuenta el dominio de las reglas de derivación (unidad 1)."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Unidad 2, parte A: Approximation and Curve Sketching",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Aproximar funciones y trazar gráficas usando derivadas."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Unidad 2, parte B: Optimization, Related Rates and Newton's Method",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Resolver problemas aplicados de máximos y mínimos y de razones relacionadas."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Unidad 2, parte C: Mean Value Theorem, Antiderivatives and Differential Equations",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Usar el teorema del valor medio, calcular antiderivadas y resolver ecuaciones diferenciales separables."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Examen 2",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comprobar por tu cuenta el dominio de las aplicaciones de la derivada (unidad 2)."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Unidad 3, parte A: Definition of the Definite Integral and First Fundamental Theorem",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Evaluar integrales con sumas de Riemann y con el teorema fundamental del cálculo."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Unidad 3, parte B: Second Fundamental Theorem, Areas, Volumes",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Aplicar el segundo teorema fundamental y calcular áreas y volúmenes."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Unidad 3, parte C: Average Value, Probability and Numerical Integration",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Usar integrales para promedios y probabilidad, y aproximarlas numéricamente."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Examen 3",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comprobar por tu cuenta el dominio de la integral definida y sus aplicaciones (unidad 3)."
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Unidad 4, parte A: Trigonometric Powers, Trigonometric Substitution and Completing the Square",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Integrar con potencias y sustituciones trigonométricas."
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Unidad 4, parte B: Partial Fractions, Integration by Parts, Arc Length, and Surface Area",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Integrar por fracciones parciales y por partes, y calcular longitudes de arco y áreas de superficie."
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Unidad 4, parte C: Parametric Equations and Polar Coordinates",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Trabajar con curvas paramétricas y coordenadas polares."
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Examen 4",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comprobar por tu cuenta el dominio de las técnicas de integración (unidad 4)."
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Unidad 5, parte A: L'Hospital's Rule and Improper Integrals",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Evaluar formas indeterminadas con L'Hôpital y decidir si una integral impropia converge."
+   ]
+  },
+  {
+   "id": "c17",
+   "titulo": "Unidad 5, parte B: Taylor Series",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Decidir la convergencia de una serie y encontrar la serie de Taylor de una función."
+   ]
+  },
+  {
+   "id": "c18",
+   "titulo": "Examen final",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comprobar el dominio de todo el curso."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Unidad 1, parte A: Definition and Basic Rules",
+   "objetivo": "Derivar funciones con la definición de límite y con las reglas de derivación.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/",
+     "tipo": "curso",
+     "titulo": "Unidad 1, parte A: Definition and Basic Rules (sesiones 1–12): derivadas, límites y continuidad, seno y coseno, reglas del producto, cociente y cadena, derivadas de orden superior",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Inicio del curso: la derivada como razón de cambio y sus reglas básicas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 1, al final de la parte (el curso pide revisarlo al empezar para ir trabajando hacia él). Los conjuntos de problemas y los exámenes del curso traen soluciones para que el alumno se revise solo.",
+   "horas_declaradas": "≈ 1 h o más por sesión (programa del curso)"
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Unidad 1, parte B: Implicit Differentiation and Inverse Functions",
+   "objetivo": "Derivar funciones implícitas, inversas, exponenciales y logarítmicas.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-b-implicit-differentiation-and-inverse-functions/",
+     "tipo": "curso",
+     "titulo": "Unidad 1, parte B: Implicit Differentiation and Inverse Functions (sesiones 13–20): derivación implícita, funciones inversas, exponencial y logaritmo, funciones hiperbólicas",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Extiende las reglas de la parte A a funciones definidas implícitamente y a exponenciales.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 2, al final de la parte (el curso pide revisarlo al empezar para ir trabajando hacia él). Los conjuntos de problemas y los exámenes del curso traen soluciones para que el alumno se revise solo.",
+   "horas_declaradas": "≈ 1 h o más por sesión (programa del curso)"
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Examen 1",
+   "objetivo": "Comprobar por tu cuenta el dominio de las reglas de derivación (unidad 1).",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/exam-1/",
+     "tipo": "ejercicio",
+     "titulo": "Examen 1 (sesiones 21–22: repaso y materiales del examen)",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cierra la unidad: una sesión de repaso y el examen de las reglas de derivación (unidad 1).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Sesión de repaso y examen de la unidad (el programa da una hora para cada examen de unidad), con soluciones para calificarse uno mismo.",
+   "horas_declaradas": "1 h el examen"
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Unidad 2, parte A: Approximation and Curve Sketching",
+   "objetivo": "Aproximar funciones y trazar gráficas usando derivadas.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-a-approximation-and-curve-sketching/",
+     "tipo": "curso",
+     "titulo": "Unidad 2, parte A: Approximation and Curve Sketching (sesiones 23–28): aproximación lineal y cuadrática, trazado de gráficas",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Primera aplicación de las derivadas de la unidad 1.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 3, al final de la parte (el curso pide revisarlo al empezar para ir trabajando hacia él). Los conjuntos de problemas y los exámenes del curso traen soluciones para que el alumno se revise solo.",
+   "horas_declaradas": "≈ 1 h o más por sesión (programa del curso)"
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Unidad 2, parte B: Optimization, Related Rates and Newton's Method",
+   "objetivo": "Resolver problemas aplicados de máximos y mínimos y de razones relacionadas.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-b-optimization-related-rates-and-newtons-method/",
+     "tipo": "curso",
+     "titulo": "Unidad 2, parte B: Optimization, Related Rates and Newton's Method (sesiones 29–33): problemas de optimización, razones relacionadas, método de Newton",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Sigue con aplicaciones: problemas con enunciado que se resuelven derivando.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 4, al final de la parte (el curso pide revisarlo al empezar para ir trabajando hacia él). Los conjuntos de problemas y los exámenes del curso traen soluciones para que el alumno se revise solo.",
+   "horas_declaradas": "≈ 1 h o más por sesión (programa del curso)"
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "titulo": "Unidad 2, parte C: Mean Value Theorem, Antiderivatives and Differential Equations",
+   "objetivo": "Usar el teorema del valor medio, calcular antiderivadas y resolver ecuaciones diferenciales separables.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-c-mean-value-theorem-antiderivatives-and-differential-equations/",
+     "tipo": "curso",
+     "titulo": "Unidad 2, parte C: Mean Value Theorem, Antiderivatives and Differential Equations (sesiones 34–40): teorema del valor medio, diferenciales, antiderivadas, sustitución, ecuaciones diferenciales separables",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Puente entre derivar e integrar: introduce las antiderivadas que la unidad 3 necesita.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 5, al final de la parte (el curso pide revisarlo al empezar para ir trabajando hacia él). Los conjuntos de problemas y los exámenes del curso traen soluciones para que el alumno se revise solo.",
+   "horas_declaradas": "≈ 1 h o más por sesión (programa del curso)"
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "titulo": "Examen 2",
+   "objetivo": "Comprobar por tu cuenta el dominio de las aplicaciones de la derivada (unidad 2).",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/exam-2/",
+     "tipo": "ejercicio",
+     "titulo": "Examen 2 (sesiones 41–42: repaso y materiales del examen)",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cierra la unidad: una sesión de repaso y el examen de las aplicaciones de la derivada (unidad 2).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Sesión de repaso y examen de la unidad (el programa da una hora para cada examen de unidad), con soluciones para calificarse uno mismo.",
+   "horas_declaradas": "1 h el examen"
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "titulo": "Unidad 3, parte A: Definition of the Definite Integral and First Fundamental Theorem",
+   "objetivo": "Evaluar integrales con sumas de Riemann y con el teorema fundamental del cálculo.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-a-definition-of-the-definite-integral-and-first-fundamental-theorem/",
+     "tipo": "curso",
+     "titulo": "Unidad 3, parte A: Definition of the Definite Integral and First Fundamental Theorem (sesiones 43–50): integral definida, sumas de Riemann, teorema fundamental del cálculo",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Abre la integración usando las antiderivadas de la unidad 2, parte C.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 6, al final de la parte (el curso pide revisarlo al empezar para ir trabajando hacia él). Los conjuntos de problemas y los exámenes del curso traen soluciones para que el alumno se revise solo.",
+   "horas_declaradas": "≈ 1 h o más por sesión (programa del curso)"
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "titulo": "Unidad 3, parte B: Second Fundamental Theorem, Areas, Volumes",
+   "objetivo": "Aplicar el segundo teorema fundamental y calcular áreas y volúmenes.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-b-second-fundamental-theorem-areas-volumes/",
+     "tipo": "curso",
+     "titulo": "Unidad 3, parte B: Second Fundamental Theorem, Areas, Volumes (sesiones 51–59): segundo teorema fundamental, ln(x), áreas, volúmenes de revolución",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Aplica la integral de la parte A a geometría.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 7, al final de la parte (el curso pide revisarlo al empezar para ir trabajando hacia él). Los conjuntos de problemas y los exámenes del curso traen soluciones para que el alumno se revise solo.",
+   "horas_declaradas": "≈ 1 h o más por sesión (programa del curso)"
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "titulo": "Unidad 3, parte C: Average Value, Probability and Numerical Integration",
+   "objetivo": "Usar integrales para promedios y probabilidad, y aproximarlas numéricamente.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-c-average-value-probability-and-numerical-integration/",
+     "tipo": "curso",
+     "titulo": "Unidad 3, parte C: Average Value, Probability and Numerical Integration (sesiones 60–65): promedios, promedios ponderados, probabilidad, integración numérica",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Más aplicaciones de la integral, ahora a ciencia y probabilidad.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 8, al final de la parte (el curso pide revisarlo al empezar para ir trabajando hacia él). Los conjuntos de problemas y los exámenes del curso traen soluciones para que el alumno se revise solo.",
+   "horas_declaradas": "≈ 1 h o más por sesión (programa del curso)"
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "titulo": "Examen 3",
+   "objetivo": "Comprobar por tu cuenta el dominio de la integral definida y sus aplicaciones (unidad 3).",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/exam-3/",
+     "tipo": "ejercicio",
+     "titulo": "Examen 3 (sesiones 66–67: repaso y materiales del examen)",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cierra la unidad: una sesión de repaso y el examen de la integral definida y sus aplicaciones (unidad 3).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Sesión de repaso y examen de la unidad (el programa da una hora para cada examen de unidad), con soluciones para calificarse uno mismo.",
+   "horas_declaradas": "1 h el examen"
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c12"
+   ],
+   "titulo": "Unidad 4, parte A: Trigonometric Powers, Trigonometric Substitution and Completing the Square",
+   "objetivo": "Integrar con potencias y sustituciones trigonométricas.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-a-trigonometric-powers-trigonometric-substitution-and-completing-the-square/",
+     "tipo": "curso",
+     "titulo": "Unidad 4, parte A: Trigonometric Powers, Trigonometric Substitution and Completing the Square (sesiones 68–73): potencias trigonométricas, sustitución trigonométrica, completar el cuadrado",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Empieza las técnicas de integración para integrales que la unidad 3 no resolvía.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 9, al final de la parte (el curso pide revisarlo al empezar para ir trabajando hacia él). Los conjuntos de problemas y los exámenes del curso traen soluciones para que el alumno se revise solo.",
+   "horas_declaradas": "≈ 1 h o más por sesión (programa del curso)"
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c13"
+   ],
+   "titulo": "Unidad 4, parte B: Partial Fractions, Integration by Parts, Arc Length, and Surface Area",
+   "objetivo": "Integrar por fracciones parciales y por partes, y calcular longitudes de arco y áreas de superficie.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/",
+     "tipo": "curso",
+     "titulo": "Unidad 4, parte B: Partial Fractions, Integration by Parts, Arc Length, and Surface Area (sesiones 74–79): fracciones parciales, integración por partes, longitud de arco, área de superficie",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Más técnicas, aplicadas de nuevo a geometría.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 10, al final de la parte (el curso pide revisarlo al empezar para ir trabajando hacia él). Los conjuntos de problemas y los exámenes del curso traen soluciones para que el alumno se revise solo.",
+   "horas_declaradas": "≈ 1 h o más por sesión (programa del curso)"
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c14"
+   ],
+   "titulo": "Unidad 4, parte C: Parametric Equations and Polar Coordinates",
+   "objetivo": "Trabajar con curvas paramétricas y coordenadas polares.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-c-parametric-equations-and-polar-coordinates/",
+     "tipo": "curso",
+     "titulo": "Unidad 4, parte C: Parametric Equations and Polar Coordinates (sesiones 80–84): curvas paramétricas, coordenadas polares",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cierra la unidad 4 con otras formas de describir curvas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 11, al final de la parte (el curso pide revisarlo al empezar para ir trabajando hacia él). Los conjuntos de problemas y los exámenes del curso traen soluciones para que el alumno se revise solo.",
+   "horas_declaradas": "≈ 1 h o más por sesión (programa del curso)"
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c15"
+   ],
+   "titulo": "Examen 4",
+   "objetivo": "Comprobar por tu cuenta el dominio de las técnicas de integración (unidad 4).",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/exam-4/",
+     "tipo": "ejercicio",
+     "titulo": "Examen 4 (sesiones 85–86: repaso y materiales del examen)",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cierra la unidad: una sesión de repaso y el examen de las técnicas de integración (unidad 4).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Sesión de repaso y examen de la unidad (el programa da una hora para cada examen de unidad), con soluciones para calificarse uno mismo.",
+   "horas_declaradas": "1 h el examen"
+  },
+  {
+   "n": 16,
+   "conceptos": [
+    "c16"
+   ],
+   "titulo": "Unidad 5, parte A: L'Hospital's Rule and Improper Integrals",
+   "objetivo": "Evaluar formas indeterminadas con L'Hôpital y decidir si una integral impropia converge.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-5-exploring-the-infinite/part-a-lhospitals-rule-and-improper-integrals/",
+     "tipo": "curso",
+     "titulo": "Unidad 5, parte A: L'Hospital's Rule and Improper Integrals (sesiones 87–93): regla de L'Hôpital, tasas de crecimiento, integrales impropias",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Última unidad: lleva límites e integrales al infinito.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Las sesiones traen problemas trabajados y videos de recitación; en la lista de sesiones de esta parte no aparece un Problem Set propio. Su contenido entra en el examen final.",
+   "horas_declaradas": "≈ 1 h o más por sesión (programa del curso)"
+  },
+  {
+   "n": 17,
+   "conceptos": [
+    "c17"
+   ],
+   "titulo": "Unidad 5, parte B: Taylor Series",
+   "objetivo": "Decidir la convergencia de una serie y encontrar la serie de Taylor de una función.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-5-exploring-the-infinite/part-b-taylor-series/",
+     "tipo": "curso",
+     "titulo": "Unidad 5, parte B: Taylor Series (sesiones 94–101): series infinitas, comparación, series de potencias, series de Taylor",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cierra el curso con series, apoyadas en las integrales impropias de la parte A.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Las sesiones traen problemas trabajados y videos de recitación; en la lista de sesiones de esta parte no aparece un Problem Set propio. Su contenido entra en el examen final.",
+   "horas_declaradas": "≈ 1 h o más por sesión (programa del curso)"
+  },
+  {
+   "n": 18,
+   "conceptos": [
+    "c18"
+   ],
+   "titulo": "Examen final",
+   "objetivo": "Comprobar el dominio de todo el curso.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/final-exam/",
+     "tipo": "ejercicio",
+     "titulo": "Final Exam",
+     "autor": "David Jerison (MIT OpenCourseWare)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Examen final que cubre las cinco unidades.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Examen final (el programa le da tres horas), con soluciones.",
+   "horas_declaradas": "3 h"
+  }
+ ],
+ "horas_totales": 150,
+ "costo_total_usd": 0,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}

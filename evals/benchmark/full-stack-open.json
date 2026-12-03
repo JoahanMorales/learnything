@@ -1,0 +1,641 @@
+{
+ "tema_id": "B02",
+ "nombre": "Full Stack Open (Universidad de Helsinki)",
+ "tipo_benchmark": "referencia",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "ya programa con soltura en algún lenguaje (la página habla de al menos 100–200 h de práctica), con nociones de web, bases de datos y Git; no es para principiantes",
+  "idiomas": [
+   "en"
+  ],
+  "ritmo": "flexible; una parte ≈ una semana de 15–20 h",
+  "presupuesto_usd": 0,
+  "meta": "desarrollar aplicaciones web modernas con React, Node y sus pruebas"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://fullstackopen.com/en/",
+   "https://fullstackopen.com/en/part0/general_info",
+   "https://fullstackopen.com/en/part0/ … /part14/",
+   "las 23 secciones de las partes 0–5 en fullstackopen.com/en/partN/…",
+   "repositorio oficial github.com/fullstack-hy2020/fullstack-hy2020.github.io, src/content/6–11/en, en el commit 9960db5 que el sitio enlaza como «old content»"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §6"
+ },
+ "notas": [
+  "Partes 0–5: nombres y numeración de los ejercicios leídos en cada sección del sitio.",
+  "Partes 6–14: el sitio dice que el material se mudó a courses.mooc.fi (aplicación que no cargó con una descarga simple). Para las partes 6–11 se leyeron los ejercicios en la copia archivada del repositorio oficial; puede diferir de la versión vigente. Partes 12–14: solo el título.",
+  "El sitio no da minutos por parte: minutos = null. Horas: «averaging 15–20 hours» por parte."
+ ],
+ "meta": {
+  "objetivo_final": "Construir, probar y desplegar aplicaciones web de pila completa con React y Node.",
+  "evidencia_final": "Repositorios en GitHub con las aplicaciones de los ejercicios (agenda telefónica desplegada, lista de blogs con pruebas) y el certificado del curso."
+ },
+ "proyecto": {
+  "titulo": "Aplicaciones que crecen por partes (phonebook, blog list)",
+  "entregable": "Agenda telefónica de pila completa desplegada en internet (parte 3) y lista de blogs con backend, frontend y pruebas (partes 4–5)",
+  "destinatario": "El sistema de entregas del curso; la agenda queda pública en internet. El curso ofrece aparte un proyecto de pila completa con créditos, no transcrito aquí.",
+  "pasos": [
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "credenciales": [
+  {
+   "url": "https://fullstackopen.com/en/part0/general_info",
+   "nombre": "Certificado de Full Stack Open",
+   "emisor": "Universidad de Helsinki",
+   "tipo": "constancia",
+   "costo_usd": 0,
+   "idioma": "en",
+   "que_prueba": "Entregó suficientes ejercicios de las partes 0–5 para aprobar. Los créditos ECTS piden además aprobar un examen.",
+   "obtenido_con": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Parte 0: Fundamentals of Web apps",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar qué pasa entre el navegador y el servidor cuando se carga una página tradicional y una aplicación de una sola página."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Parte 1: Introduction to React",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Escribir componentes de React con props, estado y manejadores de eventos, y depurarlos."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Parte 2: Communicating with server",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Renderizar colecciones, manejar formularios y leer y modificar datos de un servidor desde React."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Parte 3: Programming a server with NodeJS and Express",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Programar una API REST con Node y Express, guardar datos en MongoDB y desplegar la aplicación en internet."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Parte 4: Testing Express servers, user administration",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Estructurar un backend, escribir pruebas unitarias y de integración, y agregar usuarios con autenticación por token."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Parte 5: Testing React apps, React Router",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Hacer el inicio de sesión en el frontend, probar componentes de React y la aplicación de extremo a extremo, y usar rutas y librerías de UI."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Parte 6: Advanced state management",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Sacar el estado de los componentes de React a una librería de manejo de estado."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Parte 7: Custom hooks, esbuild",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Escribir hooks propios y entender cómo se empaqueta una aplicación de React."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Parte 8: GraphQL",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir un servidor y un cliente GraphQL con base de datos, sesión de usuario y suscripciones."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Parte 9: TypeScript",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Usar TypeScript en el backend con Express y en el frontend con React."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Parte 10: React Native",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir una aplicación móvil nativa con React Native."
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Parte 11: CI/CD",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Montar integración y despliegue continuos para una aplicación."
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Parte 12: Containers",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Usar contenedores en el desarrollo y despliegue de aplicaciones."
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Parte 13: Using relational databases",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Usar bases de datos relacionales desde Node."
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Parte 14: Next.JS",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir aplicaciones con Next.js."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Parte 0: Fundamentals of Web apps",
+   "objetivo": "Explicar qué pasa entre el navegador y el servidor cuando se carga una página tradicional y una aplicación de una sola página.",
+   "recursos": [
+    {
+     "url": "https://fullstackopen.com/en/part0/",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 0: Fundamentals of Web apps",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Punto de partida: organización del curso y panorama de cómo funciona una aplicación web (HTML, CSS, formularios, peticiones HTTP, SPA).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios 0.1–0.6: repasar HTML, CSS y formularios con tutoriales indicados, y dibujar tres diagramas de secuencia de lo que ocurre entre navegador y servidor (crear una nota, abrir la SPA, crear una nota en la SPA). Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Parte 1: Introduction to React",
+   "objetivo": "Escribir componentes de React con props, estado y manejadores de eventos, y depurarlos.",
+   "recursos": [
+    {
+     "url": "https://fullstackopen.com/en/part1/",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 1: Introduction to React",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Primera parte con código: React y el JavaScript que hace falta para entenderlo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios 1.1–1.14: tres aplicaciones pequeñas que crecen por pasos: «course information» (1.1–1.5), «unicafe», que junta opiniones y calcula estadísticas (1.6–1.11), y «anecdotes» (1.12–1.14). Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Parte 2: Communicating with server",
+   "objetivo": "Renderizar colecciones, manejar formularios y leer y modificar datos de un servidor desde React.",
+   "recursos": [
+    {
+     "url": "https://fullstackopen.com/en/part2/",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 2: Communicating with server",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Sigue con React sobre la parte 1: listas, formularios, peticiones al backend y estilos básicos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios 2.1–2.20: continúa «course information» (pasos 6–10), construye una agenda telefónica («phonebook», 12 pasos) que guarda sus datos en un servidor, y «data for countries», que consume una API pública. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Parte 3: Programming a server with NodeJS and Express",
+   "objetivo": "Programar una API REST con Node y Express, guardar datos en MongoDB y desplegar la aplicación en internet.",
+   "recursos": [
+    {
+     "url": "https://fullstackopen.com/en/part3/",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 3: Programming a server with NodeJS and Express",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Pasa al lado del servidor: el backend que faltaba para la agenda de la parte 2.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios 3.1–3.22: escribir el backend de la agenda telefónica paso a paso, desplegarlo en internet junto con el frontend de la parte 2 («Full Stack Phonebook»), conectarlo a MongoDB, validar datos y configurar el linter. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Parte 4: Testing Express servers, user administration",
+   "objetivo": "Estructurar un backend, escribir pruebas unitarias y de integración, y agregar usuarios con autenticación por token.",
+   "recursos": [
+    {
+     "url": "https://fullstackopen.com/en/part4/",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 4: Testing Express servers, user administration",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Continúa el backend de la parte 3 con pruebas y administración de usuarios.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios 4.1–4.23: una aplicación nueva, «blog list»: su backend, funciones auxiliares con pruebas unitarias, pruebas de la API y usuarios con inicio de sesión por token. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "titulo": "Parte 5: Testing React apps, React Router",
+   "objetivo": "Hacer el inicio de sesión en el frontend, probar componentes de React y la aplicación de extremo a extremo, y usar rutas y librerías de UI.",
+   "recursos": [
+    {
+     "url": "https://fullstackopen.com/en/part5/",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 5: Testing React apps, React Router",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Regresa al frontend para ponerle interfaz al backend de blogs de la parte 4 y probarlo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios 5.1–5.31: el frontend de «blog list» en 12 pasos, sus pruebas de componentes, pruebas de extremo a extremo, y versiones con rutas y con estilos. Con las partes 0–5 se obtiene el certificado del curso base; quien quiere créditos universitarios presenta además un examen. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "titulo": "Parte 6: Advanced state management",
+   "objetivo": "Sacar el estado de los componentes de React a una librería de manejo de estado.",
+   "recursos": [
+    {
+     "url": "https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-state-management",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 6: Advanced state management",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Extensión sobre las partes 1–5: el estado, que hasta aquí vivía dentro de los componentes, se mueve fuera de ellos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios de la parte 6: rehacer «unicafe» y «anecdotes» (las aplicaciones de la parte 1) con manejo de estado externo, en más de 14 pasos. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "titulo": "Parte 7: Custom hooks, esbuild",
+   "objetivo": "Escribir hooks propios y entender cómo se empaqueta una aplicación de React.",
+   "recursos": [
+    {
+     "url": "https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-extension",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 7: Custom hooks, esbuild",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Temas sueltos de React después de la parte 6: hooks propios, empaquetado, componentes de clase y organización del código.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios 7.1–7.20: hooks propios (useField, useAnecdotes) y luego mejoras a una aplicación existente: frontend y backend en un mismo repositorio, error boundary, rutas inexistentes, formato automático y manejo de estado. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "titulo": "Parte 8: GraphQL",
+   "objetivo": "Construir un servidor y un cliente GraphQL con base de datos, sesión de usuario y suscripciones.",
+   "recursos": [
+    {
+     "url": "https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-graphql",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 8: GraphQL",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Alternativa a la API REST de las partes 3–5.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios 8.1–8.26: una aplicación de biblioteca (libros y autores): consultas y mutaciones en el servidor, vistas en React, base de datos, inicio de sesión, filtro por género y suscripciones. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "titulo": "Parte 9: TypeScript",
+   "objetivo": "Usar TypeScript en el backend con Express y en el frontend con React.",
+   "recursos": [
+    {
+     "url": "https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-typescript",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 9: TypeScript",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Agrega tipos a lo aprendido en las partes 1–5.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios 9.1–9.30: calculadoras de línea de comandos y con Express (índice de masa corporal, ejercicio), el backend de «Patientor» (una aplicación de expedientes de pacientes) en 7 pasos y su frontend en 10. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "titulo": "Parte 10: React Native",
+   "objetivo": "Construir una aplicación móvil nativa con React Native.",
+   "recursos": [
+    {
+     "url": "https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-react-native",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 10: React Native",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Lleva React (partes 1–5) y GraphQL (parte 8) a móviles.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios 10.1–10.26 (aprox.): una aplicación móvil de repositorios reseñados: lista, barra, inicio de sesión, datos con Apollo Client, pruebas, vista de un repositorio y formularios de reseña y de registro. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "horas_declaradas": "2 créditos; horas no indicadas"
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c12"
+   ],
+   "titulo": "Parte 11: CI/CD",
+   "objetivo": "Montar integración y despliegue continuos para una aplicación.",
+   "recursos": [
+    {
+     "url": "https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-continuous-integration",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 11: CI/CD",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Se ocupa de cómo llega a producción lo que se programó en las partes anteriores.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios 11.1–11.21: flujos de trabajo de lint, build y pruebas para un proyecto de ejemplo, despliegue automático a un proveedor de hosting con chequeo de salud, pull requests, versionado, protección de la rama principal y, al final, un pipeline para una aplicación propia. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c13"
+   ],
+   "titulo": "Parte 12: Containers",
+   "objetivo": "Usar contenedores en el desarrollo y despliegue de aplicaciones.",
+   "recursos": [
+    {
+     "url": "https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-containers",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 12: Containers",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Sigue a CI/CD (parte 11) en la serie de extensiones.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "No se pudo leer: el material de esta parte se mudó a courses.mooc.fi, que no cargó sin navegador, y no hay copia en el repositorio archivado. El curso declara ejercicios en todas sus partes, pero aquí no se transcriben.",
+   "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c14"
+   ],
+   "titulo": "Parte 13: Using relational databases",
+   "objetivo": "Usar bases de datos relacionales desde Node.",
+   "recursos": [
+    {
+     "url": "https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-relational-databases",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 13: Using relational databases",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Alternativa relacional al MongoDB de la parte 3.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "No se pudo leer: el material de esta parte se mudó a courses.mooc.fi, que no cargó sin navegador, y no hay copia en el repositorio archivado. El curso declara ejercicios en todas sus partes, pero aquí no se transcriben.",
+   "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c15"
+   ],
+   "titulo": "Parte 14: Next.JS",
+   "objetivo": "Construir aplicaciones con Next.js.",
+   "recursos": [
+    {
+     "url": "https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-nextjs",
+     "tipo": "curso",
+     "titulo": "Full Stack Open, Part 14: Next.JS",
+     "autor": "Universidad de Helsinki (Matti Luukkainen y colaboradores)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Última extensión listada en el índice en inglés.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "No se pudo leer: el material de esta parte se mudó a courses.mooc.fi, que no cargó sin navegador, y no hay copia en el repositorio archivado. El curso declara ejercicios en todas sus partes, pero aquí no se transcriben.",
+   "horas_declaradas": null
+  }
+ ],
+ "horas_totales": null,
+ "costo_total_usd": 0,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}

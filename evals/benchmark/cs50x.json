@@ -1,0 +1,760 @@
+{
+ "tema_id": "B01",
+ "nombre": "CS50x 2026 (Harvard): CS50's Introduction to Computer Science",
+ "tipo_benchmark": "referencia",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "desde cero; el curso se dirige a personas con o sin experiencia previa en programación (dice que dos tercios de sus alumnos nunca habían tomado computación)",
+  "idiomas": [
+   "en"
+  ],
+  "ritmo": "a tu propio ritmo; el FAQ estima 10–20 h por semana para cada problem set",
+  "presupuesto_usd": 0,
+  "meta": "aprender a programar y a pensar como programador, y terminar con un proyecto propio"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://cs50.harvard.edu/x/weeks/0/ … /10/",
+   "https://cs50.harvard.edu/x/weeks/ai/",
+   "https://cs50.harvard.edu/x/psets/0/ … /9/",
+   "https://cs50.harvard.edu/x/project/",
+   "https://cs50.harvard.edu/x/certificate/"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §3"
+ },
+ "notas": [
+  "Los temas de cada semana y los nombres de los problemas se leyeron en las páginas de semana y de problem set; no se abrió la página de cada problema, así que no se describen más allá de su nombre.",
+  "Las páginas no dan la duración de las clases: minutos = null.",
+  "Autocalificación (check50, style50, 70 % para aprobar) y horas por semana: FAQ del curso, según la investigación §3."
+ ],
+ "meta": {
+  "objetivo_final": "Programar con soltura básica en C, Python, SQL y web, y resolver problemas con algoritmos y estructuras de datos.",
+  "evidencia_final": "Un proyecto final propio con video de demostración y README, más los problem sets aprobados."
+ },
+ "proyecto": {
+  "titulo": "Final Project",
+  "entregable": "Software propio con video de máximo 3 minutos y README.md",
+  "destinatario": "El que el alumno elija; la página pide resolver un problema real o impactar a su comunidad; hay una galería pública de proyectos finales.",
+  "pasos": [
+   13
+  ]
+ },
+ "credenciales": [
+  {
+   "url": "https://cs50.harvard.edu/x/certificate/",
+   "nombre": "CS50 Certificate",
+   "emisor": "Harvard CS50",
+   "tipo": "constancia",
+   "costo_usd": 0,
+   "idioma": "en",
+   "que_prueba": "70 % o más en cada problem set y en el proyecto final. Hay un certificado verificado de edX, de pago (precio no indicado en las páginas abiertas).",
+   "obtenido_con": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Semana 0: Scratch",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Pensar un problema como entradas, salidas y algoritmo, y armar un programa con funciones, condicionales, ciclos y eventos en Scratch."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Semana 1: C",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Escribir, compilar y correr programas en C con variables, tipos, condicionales y ciclos, usando la terminal."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Semana 2: Arrays",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Usar arreglos, cadenas y argumentos de línea de comandos, y depurar un programa en C."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Semana 3: Algorithms",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comparar algoritmos de búsqueda y ordenamiento por su tiempo de ejecución y escribir funciones recursivas."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Semana 4: Memory",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Manejar apuntadores, memoria dinámica y archivos en C."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Semana 5: Data Structures",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir y usar listas ligadas, tablas hash, árboles y tries con apuntadores."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Semana 6: Python",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Reescribir en Python los programas hechos en C y usar módulos y paquetes."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Semana 7: SQL",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Consultar y diseñar bases de datos relacionales con SQL y reconocer condiciones de carrera e inyección de SQL."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Inteligencia artificial (clase sin número de semana)",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar a grandes rasgos cómo funcionan la IA generativa, el aprendizaje automático y los modelos de lenguaje."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Semana 8: HTML, CSS, JavaScript",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar cómo viaja una página por internet (TCP/IP, DNS, HTTP) y construir páginas con HTML, CSS y JavaScript."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Semana 9: Flask",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir una aplicación web con Flask: rutas, peticiones y respuestas, sesiones y cookies, con base de datos."
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Semana 10: The End",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Cerrar el curso y elegir el proyecto final."
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Proyecto final",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Diseñar, construir y presentar un software propio que use lo aprendido en el curso."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Semana 0: Scratch",
+   "objetivo": "Pensar un problema como entradas, salidas y algoritmo, y armar un programa con funciones, condicionales, ciclos y eventos en Scratch.",
+   "recursos": [
+    {
+     "url": "https://cs50.harvard.edu/x/weeks/0/",
+     "tipo": "video",
+     "titulo": "Week 0 Scratch: lecture y studio",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Arranque del curso: representación (binario, ASCII, RGB), algoritmos y pseudocódigo, y los mismos conceptos de programación con bloques, sin sintaxis.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://cs50.harvard.edu/x/psets/0/",
+     "tipo": "ejercicio",
+     "titulo": "Problem Set 0",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Primer entregable: un proyecto propio en Scratch.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 0, «Starting from Scratch»: crear un proyecto propio en Scratch (tema libre) y entregarlo. Se entrega por el sistema del curso.",
+   "horas_declaradas": "10–20 h por semana para el problem set (FAQ); la duración de la clase no está en la página"
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Semana 1: C",
+   "objetivo": "Escribir, compilar y correr programas en C con variables, tipos, condicionales y ciclos, usando la terminal.",
+   "recursos": [
+    {
+     "url": "https://cs50.harvard.edu/x/weeks/1/",
+     "tipo": "video",
+     "titulo": "Week 1 C: lecture, shorts y section",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Pasa de bloques a texto: los mismos condicionales, ciclos y funciones de la semana 0 ahora en C, con compilador, tipos y línea de comandos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://cs50.harvard.edu/x/psets/1/",
+     "tipo": "ejercicio",
+     "titulo": "Problem Set 1",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Problemas en dos niveles («less comfortable» y «more comfortable») para que el alumno elija.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 1: Hello, World (completar), Hello, It's Me, una versión de Mario y Cash o Credit, según qué tan cómodo se sienta el alumno. Cada problema se entrega con submit50 y se califica solo: corrección con check50 y estilo con style50; se aprueba con 70 %.",
+   "horas_declaradas": "10–20 h por semana para el problem set (FAQ); la duración de la clase no está en la página"
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Semana 2: Arrays",
+   "objetivo": "Usar arreglos, cadenas y argumentos de línea de comandos, y depurar un programa en C.",
+   "recursos": [
+    {
+     "url": "https://cs50.harvard.edu/x/weeks/2/",
+     "tipo": "video",
+     "titulo": "Week 2 Arrays: lecture, shorts y section",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Sobre el C de la semana 1 agrega arreglos y cadenas, cómo se compila en realidad y cómo depurar; el caso de uso es criptografía.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://cs50.harvard.edu/x/psets/2/",
+     "tipo": "ejercicio",
+     "titulo": "Problem Set 2",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Problemas de texto y cifrado que usan arreglos y cadenas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 2: Scrabble, Readability y Caesar o Substitution (cifrado), según nivel. Cada problema se entrega con submit50 y se califica solo: corrección con check50 y estilo con style50; se aprueba con 70 %.",
+   "horas_declaradas": "10–20 h por semana para el problem set (FAQ); la duración de la clase no está en la página"
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Semana 3: Algorithms",
+   "objetivo": "Comparar algoritmos de búsqueda y ordenamiento por su tiempo de ejecución y escribir funciones recursivas.",
+   "recursos": [
+    {
+     "url": "https://cs50.harvard.edu/x/weeks/3/",
+     "tipo": "video",
+     "titulo": "Week 3 Algorithms: lecture, shorts y section",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Con arreglos ya vistos, estudia búsqueda lineal y binaria, burbuja, selección y merge sort, notación asintótica y recursión.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://cs50.harvard.edu/x/psets/3/",
+     "tipo": "ejercicio",
+     "titulo": "Problem Set 3",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Problemas de análisis de ordenamientos y de sistemas de votación.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 3: Sort, Plurality y Runoff (Tideman es opcional y más difícil). Cada problema se entrega con submit50 y se califica solo: corrección con check50 y estilo con style50; se aprueba con 70 %.",
+   "horas_declaradas": "10–20 h por semana para el problem set (FAQ); la duración de la clase no está en la página"
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Semana 4: Memory",
+   "objetivo": "Manejar apuntadores, memoria dinámica y archivos en C.",
+   "recursos": [
+    {
+     "url": "https://cs50.harvard.edu/x/weeks/4/",
+     "tipo": "video",
+     "titulo": "Week 4 Memory: lecture, shorts y section",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Abre lo que las semanas 1–3 escondían: apuntadores, stack y heap, fallas de segmentación y lectura y escritura de archivos e imágenes.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://cs50.harvard.edu/x/psets/4/",
+     "tipo": "ejercicio",
+     "titulo": "Problem Set 4",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Problemas con archivos de audio e imagen reales.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 4: Volume, una versión de Filter (filtros de imagen) y Recover. Cada problema se entrega con submit50 y se califica solo: corrección con check50 y estilo con style50; se aprueba con 70 %.",
+   "horas_declaradas": "10–20 h por semana para el problem set (FAQ); la duración de la clase no está en la página"
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "titulo": "Semana 5: Data Structures",
+   "objetivo": "Construir y usar listas ligadas, tablas hash, árboles y tries con apuntadores.",
+   "recursos": [
+    {
+     "url": "https://cs50.harvard.edu/x/weeks/5/",
+     "tipo": "video",
+     "titulo": "Week 5 Data Structures: lecture, shorts y section",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Usa los apuntadores y la memoria dinámica de la semana 4 para armar estructuras de datos: pilas, colas, listas ligadas, árboles, tablas hash y tries.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://cs50.harvard.edu/x/psets/5/",
+     "tipo": "ejercicio",
+     "titulo": "Problem Set 5",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Dos problemas, uno de ellos un corrector ortográfico.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 5: Inheritance y Speller. Cada problema se entrega con submit50 y se califica solo: corrección con check50 y estilo con style50; se aprueba con 70 %.",
+   "horas_declaradas": "10–20 h por semana para el problem set (FAQ); la duración de la clase no está en la página"
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "titulo": "Semana 6: Python",
+   "objetivo": "Reescribir en Python los programas hechos en C y usar módulos y paquetes.",
+   "recursos": [
+    {
+     "url": "https://cs50.harvard.edu/x/weeks/6/",
+     "tipo": "video",
+     "titulo": "Week 6 Python: lecture, shorts y section",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cambia de lenguaje: las mismas ideas de las semanas 1–5 (funciones, variables, condicionales, ciclos) en Python, más módulos y paquetes.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://cs50.harvard.edu/x/psets/6/",
+     "tipo": "ejercicio",
+     "titulo": "Problem Set 6",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Vuelve a pedir problemas de las semanas 1 y 2, ahora en Python, y agrega uno nuevo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 6: Hello, Mario, Cash o Credit y Readability otra vez, ahora en Python, más DNA. Cada problema se entrega con submit50 y se califica solo: corrección con check50 y estilo con style50; se aprueba con 70 %.",
+   "horas_declaradas": "10–20 h por semana para el problem set (FAQ); la duración de la clase no está en la página"
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "titulo": "Semana 7: SQL",
+   "objetivo": "Consultar y diseñar bases de datos relacionales con SQL y reconocer condiciones de carrera e inyección de SQL.",
+   "recursos": [
+    {
+     "url": "https://cs50.harvard.edu/x/weeks/7/",
+     "tipo": "video",
+     "titulo": "Week 7 SQL: lecture, shorts y section",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Agrega datos persistentes: tablas, tipos, restricciones, índices y transacciones; se usa desde Python (semana 6).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://cs50.harvard.edu/x/psets/7/",
+     "tipo": "ejercicio",
+     "titulo": "Problem Set 7",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Tres problemas de consultas sobre bases de datos dadas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 7: Songs, Movies y Fiftyville. Cada problema se entrega con submit50 y se califica solo: corrección con check50 y estilo con style50; se aprueba con 70 %.",
+   "horas_declaradas": "10–20 h por semana para el problem set (FAQ); la duración de la clase no está en la página"
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "titulo": "Inteligencia artificial (clase sin número de semana)",
+   "objetivo": "Explicar a grandes rasgos cómo funcionan la IA generativa, el aprendizaje automático y los modelos de lenguaje.",
+   "recursos": [
+    {
+     "url": "https://cs50.harvard.edu/x/weeks/ai/",
+     "tipo": "video",
+     "titulo": "Artificial Intelligence: lecture",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Clase panorámica entre la semana 7 y la 8: ingeniería de prompts, árboles de decisión, minimax, aprendizaje automático y por refuerzo, redes neuronales, transformers y alucinaciones.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página de esta clase solo lista la lección; no asigna problem set.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "titulo": "Semana 8: HTML, CSS, JavaScript",
+   "objetivo": "Explicar cómo viaja una página por internet (TCP/IP, DNS, HTTP) y construir páginas con HTML, CSS y JavaScript.",
+   "recursos": [
+    {
+     "url": "https://cs50.harvard.edu/x/weeks/8/",
+     "tipo": "video",
+     "titulo": "Week 8 HTML, CSS, JavaScript: lecture, shorts y section",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cambia de programas de terminal a la web: internet y HTTP, y luego HTML, CSS y JavaScript con eventos y DOM.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://cs50.harvard.edu/x/psets/8/",
+     "tipo": "ejercicio",
+     "titulo": "Problem Set 8",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Dos problemas; el segundo es una página personal propia.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 8: Trivia y Homepage. Cada problema se entrega con submit50 y se califica solo: corrección con check50 y estilo con style50; se aprueba con 70 %.",
+   "horas_declaradas": "10–20 h por semana para el problem set (FAQ); la duración de la clase no está en la página"
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "titulo": "Semana 9: Flask",
+   "objetivo": "Construir una aplicación web con Flask: rutas, peticiones y respuestas, sesiones y cookies, con base de datos.",
+   "recursos": [
+    {
+     "url": "https://cs50.harvard.edu/x/weeks/9/",
+     "tipo": "video",
+     "titulo": "Week 9 Flask: lecture, shorts y section",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Junta Python (semana 6), SQL (semana 7) y HTML/CSS/JS (semana 8) en un servidor web con Flask.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://cs50.harvard.edu/x/psets/9/",
+     "tipo": "ejercicio",
+     "titulo": "Problem Set 9",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Dos aplicaciones web con base de datos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Problem Set 9: Birthdays y Finance. Cada problema se entrega con submit50 y se califica solo: corrección con check50 y estilo con style50; se aprueba con 70 %.",
+   "horas_declaradas": "10–20 h por semana para el problem set (FAQ); la duración de la clase no está en la página"
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c12"
+   ],
+   "titulo": "Semana 10: The End",
+   "objetivo": "Cerrar el curso y elegir el proyecto final.",
+   "recursos": [
+    {
+     "url": "https://cs50.harvard.edu/x/weeks/10/",
+     "tipo": "video",
+     "titulo": "Week 10 The End: lecture y seminars",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Clase de cierre y seminarios optativos; desde aquí se pasa al proyecto final.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Sin problem set: la página manda al proyecto final.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c13"
+   ],
+   "titulo": "Proyecto final",
+   "objetivo": "Diseñar, construir y presentar un software propio que use lo aprendido en el curso.",
+   "recursos": [
+    {
+     "url": "https://cs50.harvard.edu/x/project/",
+     "tipo": "ejercicio",
+     "titulo": "Final Project",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Especificación del proyecto final: tema libre, cualquier lenguaje; se pide que resuelva un problema real, impacte a tu comunidad o cambie el mundo, y que sobreviva al curso.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://cs50.harvard.edu/x/certificate/",
+     "tipo": "articulo",
+     "titulo": "CS50 Certificate",
+     "autor": "David J. Malan (Harvard, CS50)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Dice qué se necesita para el certificado gratuito: 70 % o más en cada problem set y en el proyecto final.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Construir un software propio (ideas de la página: aplicación web con JavaScript, Python y SQL; app iOS o Android; juego; extensión de Chrome; programa de línea de comandos; hardware). Debe exigir más tiempo y esfuerzo que un problem set; se puede hacer en equipo de hasta tres. Se entrega con un video de máximo 3 minutos que lo muestra funcionando y un README.md que lo explica. La página sugiere fijar metas (resultado bueno, mejor, óptimo).",
+   "horas_declaradas": null
+  }
+ ],
+ "horas_totales": null,
+ "costo_total_usd": 0,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}
