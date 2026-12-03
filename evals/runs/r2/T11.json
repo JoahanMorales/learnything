@@ -1,0 +1,1239 @@
+{
+ "tema_id": "T11",
+ "generador": "agente-r2 (claude-sonnet-5-5 subagente, playbook v2)",
+ "notas": "Sin temario: mapa_temario lista 15 bloques esenciales de ML para quien ya sabe Python (matemática mínima, datos, modelos clásicos, evaluación, no supervisado, aprendizaje profundo). Duración 'extensa': horas_totales = 30.23 h de recursos + 81 h de práctica = 111.23 h, unas 11 semanas a 10 h/sem. Los minutos de varios libros y cursos son estimados (minutos_estimado true) salvo los que la propia página da (Inria 6 h y 3 h, Decision Forests 2.5 h, Clustering 110 min). Decisiones: formatos solo curso, video y libro (la documentación de scikit-learn es artículo, no pedido); idioma en primero con 2 recursos en es (3Blue1Brown Español, Dot CSV); se descartó SVM por tiempo y por uso actual, y las ediciones 2018 de CS229 porque YouTube las devuelve 401 (no incrustables); Palmer Penguins confirmado leyendo la página Practice de Decision Forests. Google for Developers aporta 5 de 17 recursos (29 %) y d2l.ai 4 (24 %). Limitaciones: 2 recursos (cursos de Inria) sin señales observadas, aceptados por ser el curso de los desarrolladores de scikit-learn; el primer paso con Python puro evita depender de NumPy, que ningún recurso enseña; la lección de CS229 es de 2008. Se descartaron por señal débil los videos de pandas con < 5,000 vistas (3,312; 535; 1,588; 402) y el de 5 h de Adrian Cancino (sin tramos observables). Nota: d2l.ai usa su paquete d2l en los capítulos del paso 13 en adelante; se instala con pip.",
+ "mapa_temario": [
+  {
+   "subtema": "Álgebra lineal para ML",
+   "paso": 1
+  },
+  {
+   "subtema": "Cálculo, autodiff y probabilidad",
+   "paso": 2
+  },
+  {
+   "subtema": "Datos tabulares con pandas",
+   "paso": 3
+  },
+  {
+   "subtema": "Regresión lineal y descenso de gradiente",
+   "paso": 4
+  },
+  {
+   "subtema": "Regresión logística",
+   "paso": 5
+  },
+  {
+   "subtema": "Flujo scikit-learn y pipelines",
+   "paso": 6
+  },
+  {
+   "subtema": "Métricas de clasificación",
+   "paso": 7
+  },
+  {
+   "subtema": "Sobreajuste y validación cruzada",
+   "paso": 8
+  },
+  {
+   "subtema": "Regularización",
+   "paso": 9
+  },
+  {
+   "subtema": "Árboles, bosques y boosting",
+   "paso": 10
+  },
+  {
+   "subtema": "Aprendizaje no supervisado: PCA (paso 11) y k-means (paso 12)",
+   "paso": 11
+  },
+  {
+   "subtema": "Softmax y entrenamiento de redes en PyTorch",
+   "paso": 13
+  },
+  {
+   "subtema": "Perceptrón multicapa y backpropagation",
+   "paso": 14
+  },
+  {
+   "subtema": "Redes convolucionales",
+   "paso": 15
+  },
+  {
+   "subtema": "Transformers y proyecto integrador",
+   "paso": 16
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Álgebra lineal: vectores, matrices y transformaciones",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Leer una matriz como una transformación del espacio",
+    "Componer dos transformaciones como producto de matrices"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Cálculo, gradientes y diferenciación automática",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Calcular gradientes parciales y aplicar la regla de la cadena",
+    "Usar autograd de PyTorch y comprobarlo contra la fórmula analítica"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Probabilidad básica para ML",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Distinguir distribuciones, esperanza y varianza",
+    "Estimar probabilidades por simulación"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Datos tabulares con pandas",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Cargar, filtrar, agrupar y limpiar un DataFrame"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Regresión lineal y descenso de gradiente",
+   "prerrequisitos": [
+    "c1",
+    "c2"
+   ],
+   "objetivos": [
+    "Plantear la función de costo y minimizarla con descenso de gradiente",
+    "Contrastar con la ecuación normal"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Regresión logística",
+   "prerrequisitos": [
+    "c5",
+    "c3"
+   ],
+   "objetivos": [
+    "Pasar de una puntuación lineal a una probabilidad con la sigmoide",
+    "Entrenar con log-loss"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Flujo de trabajo con scikit-learn y pipelines",
+   "prerrequisitos": [
+    "c4",
+    "c6"
+   ],
+   "objetivos": [
+    "Separar entrenamiento y prueba y ajustar un estimador con fit/predict/score",
+    "Combinar preprocesamiento numérico y categórico en un pipeline"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Métricas de clasificación",
+   "prerrequisitos": [
+    "c6",
+    "c7"
+   ],
+   "objetivos": [
+    "Leer una matriz de confusión",
+    "Elegir entre exactitud, precisión, recall y AUC según el costo del error"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Sobreajuste y validación cruzada",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Diagnosticar sobreajuste y subajuste con curvas de validación",
+    "Estimar el error con validación cruzada"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Regularización",
+   "prerrequisitos": [
+    "c5",
+    "c6",
+    "c9"
+   ],
+   "objetivos": [
+    "Penalizar la complejidad con L2",
+    "Elegir la fuerza de regularización con datos de validación"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Árboles, bosques y boosting",
+   "prerrequisitos": [
+    "c9",
+    "c10"
+   ],
+   "objetivos": [
+    "Entrenar un árbol, un random forest y un modelo de gradient boosting",
+    "Explicar por qué el boosting puede sobreajustar y el bosque aleatorio menos"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Reducción de dimensión con PCA",
+   "prerrequisitos": [
+    "c1",
+    "c7"
+   ],
+   "objetivos": [
+    "Proyectar datos a pocos componentes y medir la varianza explicada"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Clustering con k-means",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Implementar el ciclo asignar-actualizar",
+    "Elegir k con el método del codo"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Softmax y entrenamiento de redes en PyTorch",
+   "prerrequisitos": [
+    "c2",
+    "c6"
+   ],
+   "objetivos": [
+    "Entrenar un clasificador multiclase con un bucle de entrenamiento en PyTorch"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Perceptrón multicapa y backpropagation",
+   "prerrequisitos": [
+    "c14",
+    "c10"
+   ],
+   "objetivos": [
+    "Explicar la propagación hacia atrás sobre un grafo computacional",
+    "Entrenar un MLP con dropout"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Redes convolucionales",
+   "prerrequisitos": [
+    "c15"
+   ],
+   "objetivos": [
+    "Aplicar convoluciones, relleno, zancada y pooling",
+    "Entrenar una LeNet"
+   ]
+  },
+  {
+   "id": "c17",
+   "titulo": "Atención y transformers",
+   "prerrequisitos": [
+    "c15",
+    "c1"
+   ],
+   "objetivos": [
+    "Calcular atención por producto punto escalado",
+    "Explicar por qué un transformer sustituye a la recurrencia"
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Interpretar una matriz como una transformación del espacio y componer transformaciones.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=YJfS4_m_0Z8",
+     "tipo": "video",
+     "titulo": "Transformaciones lineales y matrices | Esencia del álgebra lineal, capítulo 3",
+     "autor": "3Blue1Brown Español",
+     "idioma": "es",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: la intuición geométrica de por qué una matriz de pesos es una transformación (lo que hará cada capa de una red), sin cálculo todavía · Autoridad: canal de traducción oficial de 3Blue1Brown, 415,365 vistas observadas.",
+     "senales": {
+      "vistas": 415365,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018-01-01"
+     },
+     "obtenido_con": "q-003"
+    }
+   ],
+   "practica": "(~2 h) En Python puro, sin librerías: implementa matvec(A, v) y aplícala a î=(1,0), ĵ=(0,1) y (2,3) con una rotación de 90° y un corte [[1,1],[0,1]]. Éxito: las columnas de A coinciden con las imágenes de î y ĵ, la imagen de (2,3) coincide con 2·(columna 1)+3·(columna 2), y dibujas a mano el cuadrado unidad antes y después de cada transformación."
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2",
+    "c3"
+   ],
+   "objetivo": "Manejar tensores de PyTorch, calcular gradientes con autograd y razonar con probabilidad básica.",
+   "recursos": [
+    {
+     "url": "https://d2l.ai/chapter_preliminaries/index.html",
+     "tipo": "libro",
+     "titulo": "Dive into Deep Learning: Preliminaries",
+     "autor": "Zhang, Lipton, Li y Smola (d2l.ai)",
+     "idioma": "en",
+     "minutos": 180,
+     "costo_usd": 0,
+     "por_que": "Agrega: operaciones de álgebra lineal en código (transpuesta, producto, normas) sobre la intuición del paso 1, más cálculo (derivadas parciales, regla de la cadena), autograd y probabilidad con código ejecutable · Autoridad: libro de texto abierto de d2l.ai (adoptado por universidades según su portada) y base declarada del tramo de aprendizaje profundo (pasos 13–15).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "minutos_estimado": true,
+     "tramo": "Secciones: Data Manipulation (tensores), Linear Algebra (operaciones en código: transpuesta, producto, normas), Calculus, Automatic Differentiation, Probability and Statistics; omitir Documentation"
+    }
+   ],
+   "practica": "(~3 h) Con tensores de PyTorch: (a) para f(w)=||Xw−y||² con datos aleatorios, compara el gradiente de autograd con la fórmula 2Xᵀ(Xw−y); (b) simula 10,000 tiradas de dos dados y compara la frecuencia de suma 7 con 1/6. Éxito: diferencia de gradientes < 1e-4 y frecuencia dentro de ±0.01."
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Cargar, filtrar, agrupar y limpiar datos tabulares con pandas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=2uvysYbKdjM&pp=0gcJCdgAo7VqN5tD",
+     "tipo": "video",
+     "titulo": "Complete Python Pandas Data Science Tutorial! (2025 Updated Edition)",
+     "autor": "Keith Galli",
+     "idioma": "en",
+     "minutos": 94,
+     "costo_usd": 0,
+     "por_que": "Agrega: DataFrames, filtrado, valores faltantes y GroupBy, la base para el pipeline del paso 6; el único recurso de pandas de la ruta · Autoridad: 831,883 vistas observadas, edición 2025 actualizada.",
+     "senales": {
+      "vistas": 831883,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-06-29"
+     },
+     "obtenido_con": "q-005",
+     "tramo": "Video completo, min 0:00–1:34:11"
+    }
+   ],
+   "practica": "(~3 h) Con el dataset del repositorio KeithGalli/complete-pandas-tutorial, responde 5 preguntas (media por grupo, conteo por categoría, filas con valores faltantes, nueva columna derivada, 3 filas filtradas con dos condiciones). Éxito: cada respuesta se obtiene con una sola expresión de pandas y se verifica a mano en 2 filas."
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Plantear regresión lineal y minimizarla con descenso de gradiente y con la ecuación normal.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=5u4G23_OohI",
+     "tipo": "video",
+     "titulo": "Lecture 2 | Machine Learning (Stanford)",
+     "autor": "Andrew Ng (Stanford)",
+     "idioma": "en",
+     "minutos": 76,
+     "costo_usd": 0,
+     "por_que": "Agrega: la deducción completa del costo de mínimos cuadrados, descenso de gradiente por lotes y ecuación normal; el único recurso de regresión lineal · Autoridad: curso CS229 de Stanford impartido por Andrew Ng, canal institucional, 852,704 vistas observadas. De 2008 a propósito: la deducción no envejece (las ediciones 2018 devuelven 401, no incrustables).",
+     "senales": {
+      "vistas": 852704,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2008-07-22"
+     },
+     "obtenido_con": "q-002",
+     "tramo": "Lección 2 completa, min 0:00–1:16"
+    }
+   ],
+   "practica": "(~5 h) Con tensores de PyTorch (sin sklearn ni nn): genera y=3x+2+ruido, entrena regresión lineal por descenso de gradiente y resuelve lo mismo con la ecuación normal (torch.linalg.solve). Éxito: ambos pesos dentro de 0.05 de (3, 2), el costo baja en cada época con una tasa bien elegida, y se ve que una tasa demasiado grande diverge."
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Pasar de regresión lineal a regresión logística con sigmoide y log-loss.",
+   "recursos": [
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Logistic Regression",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 40,
+     "costo_usd": 0,
+     "por_que": "Agrega: sigmoide y log-loss, que se apoyan en el costo y el gradiente del paso 4; el único recurso de regresión logística · Autoridad: curso oficial de Google (developers.google.com), base declarada junto con Decision Forests y Clustering.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "minutos_estimado": true,
+     "tramo": "Logistic regression, Calculating a probability with the sigmoid function y solo la parte de log-loss de Loss and regularization (la regularización es del paso 9)"
+    }
+   ],
+   "practica": "(~4 h) Implementa regresión logística binaria desde cero con tensores (sigmoide, log-loss, descenso de gradiente) sobre dos nubes gaussianas 2D sintéticas, con división 80/20. Éxito: exactitud ≥ 95 % en la parte de prueba y el log-loss de entrenamiento decrece en cada época."
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Ajustar un primer modelo con scikit-learn y combinar preprocesamiento numérico y categórico en un pipeline.",
+   "recursos": [
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/predictive_modeling_pipeline/predictive_modeling_module_intro.html",
+     "tipo": "curso",
+     "titulo": "Scikit-learn course, Módulo 1: The predictive modeling pipeline",
+     "autor": "Inria (equipo scikit-learn)",
+     "idioma": "en",
+     "minutos": 360,
+     "costo_usd": 0,
+     "por_que": "Sin alternativa con autoridad en formato curso: las alternativas gratis que aparecieron en las búsquedas eran documentación de scikit-learn (artículo, formato no pedido). Agrega: la API fit/predict/score, la división entrenamiento/prueba, ColumnTransformer y one-hot; usa pandas (paso 3) y un clasificador lineal (paso 5) · Autoridad: curso oficial de los desarrolladores de scikit-learn, publicado por Inria, gratuito.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-006",
+     "tramo": "Módulo 1 completo: exploración de datos tabulares, ajuste con datos numéricos, datos categóricos (tiempo del módulo: 6 h según su página)"
+    }
+   ],
+   "practica": "(~4 h) Con el dataset adult census del módulo: construye un Pipeline con ColumnTransformer (estandarizar numéricas, one-hot en categóricas) y LogisticRegression. Éxito: la exactitud en prueba supera a la de predecir siempre la clase mayoritaria y el pipeline se reajusta con una sola llamada a fit."
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Elegir y calcular métricas de clasificación según el costo de cada error.",
+   "recursos": [
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/classification",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Classification",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Agrega: matriz de confusión, exactitud, precisión, recall, umbrales y ROC/AUC; ningún paso anterior evalúa más allá de la exactitud · Autoridad: curso oficial de Google (developers.google.com).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-007",
+     "minutos_estimado": true,
+     "tramo": "Módulo Classification: thresholds y matriz de confusión, accuracy/precision/recall, ROC y AUC (omitir prediction bias)"
+    }
+   ],
+   "practica": "(~3 h) Con el pipeline del paso 6, saca las probabilidades de prueba y calcula a mano (pandas/tensores) matriz de confusión, precisión y recall en los umbrales 0.3, 0.5 y 0.7, y el AUC con la regla del trapecio. Éxito: la exactitud calculada a mano en 0.5 coincide con pipeline.score, y la tabla muestra que al subir el umbral la precisión sube y el recall baja."
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Diagnosticar sobreajuste y subajuste con curvas de validación y estimar el error con validación cruzada.",
+   "recursos": [
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/overfit/overfit_module_intro.html",
+     "tipo": "curso",
+     "titulo": "Scikit-learn course, Módulo 2: Selecting the best model",
+     "autor": "Inria (equipo scikit-learn)",
+     "idioma": "en",
+     "minutos": 180,
+     "costo_usd": 0,
+     "por_que": "Sin alternativa con autoridad en formato curso: las alternativas gratis que aparecieron en las búsquedas eran documentación (artículo, formato no pedido). Agrega: validación cruzada, curvas de validación y de aprendizaje, y sesgo frente a varianza (los modelos del módulo son cajas negras con un hiperparámetro) · Autoridad: curso oficial de los desarrolladores de scikit-learn, publicado por Inria; su página da 3 h.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-008",
+     "tramo": "Módulo 2 completo: Overfitting and underfitting, Validation and learning curves, Bias versus variance trade-off (3 h según su página)"
+    }
+   ],
+   "practica": "(~4 h) Con el pipeline del paso 6 (cambia el clasificador a kNN, estimador que explica el módulo 1) y el dataset del módulo: dibuja la curva de validación de n_neighbors con validación cruzada de 5 particiones. Éxito: marcas la zona de subajuste y la de sobreajuste, eliges un valor justificado con media ± desviación, y repites con otra semilla sin que cambie la conclusión."
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Reducir el sobreajuste penalizando la complejidad con regularización L2.",
+   "recursos": [
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/overfitting/regularization",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Overfitting: L2 regularization",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: la penalización L2, la tasa de regularización λ y la parada temprana, el único recurso sobre regularización; usa el sobreajuste del paso 8 · Autoridad: curso oficial de Google (developers.google.com).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009",
+     "minutos_estimado": true,
+     "tramo": "Página L2 regularization (y la página Model complexity que la precede si hace falta)"
+    }
+   ],
+   "practica": "(~5 h) A tu regresión lineal del paso 4 agrégale penalización L2 y ajústala a 20 puntos ruidosos con un polinomio de grado 10 (construido a mano con tensores). Barre λ en {0, 0.01, 0.1, 1, 10} con validación cruzada del paso 8. Éxito: el error de validación con el λ elegido es menor que con λ=0 y la gráfica de error contra λ tiene un mínimo interior."
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Entrenar árboles, bosques aleatorios y gradient boosting, y saber cuándo cada uno sobreajusta.",
+   "recursos": [
+    {
+     "url": "https://developers.google.com/machine-learning/decision-forests",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Decision Forests",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 150,
+     "costo_usd": 0,
+     "por_que": "Agrega: árboles de decisión, random forest (out-of-bag) y gradient boosted trees con su regularización y parada temprana; el único recurso sobre árboles de toda la ruta · Autoridad: curso oficial de Google (developers.google.com), 2.5 h según su página.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "minutos_estimado": true,
+     "tramo": "Decision trees, Random forests, Gradient Boosted Decision Trees, Overfitting y early stopping, y la página Practice (Palmer Penguins con YDF); omitir Other topics (2.5 h el curso entero)"
+    }
+   ],
+   "practica": "(~6 h) Con la biblioteca YDF y el dataset Palmer Penguins de la página Practice del curso (CSV enlazado en esa página): entrena un árbol, un random forest y un gradient boosted trees. Éxito: tabla de exactitud de validación para los tres, el random forest ≥ el árbol, y un gráfico de entrenamiento contra validación que muestre el sobreajuste de boosting sin parada temprana."
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Reducir dimensión con PCA y leer la varianza explicada.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=FgakZw6K1QQ",
+     "tipo": "video",
+     "titulo": "StatQuest: Principal Component Analysis (PCA), Step-by-Step",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 22,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es un componente principal y cómo se calcula con álgebra lineal (pasos 1 y 2); el único recurso que explica PCA · Autoridad: 3,829,388 vistas observadas.",
+     "senales": {
+      "vistas": 3829388,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018-04-02"
+     },
+     "obtenido_con": "q-011"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Lsue2gEM9D0",
+     "tipo": "video",
+     "titulo": "StatQuest: PCA in Python",
+     "autor": "StatQuest with Josh Starmer",
+     "idioma": "en",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: el mismo método ejecutado con scikit-learn y pandas (demostración, no otra explicación) · Autoridad: 233,232 vistas observadas.",
+     "senales": {
+      "vistas": 233232,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018-01-08"
+     },
+     "obtenido_con": "q-011",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "(~4 h) Con los dígitos de scikit-learn (64 píxeles), proyecta a 2 componentes y a k componentes. Éxito: reportas el menor k que explica ≥ 90 % de la varianza y la gráfica 2D separa visiblemente al menos 3 dígitos."
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Agrupar sin etiquetas con k-means y elegir k.",
+   "recursos": [
+    {
+     "url": "https://developers.google.com/machine-learning/clustering",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Clustering",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Agrega: el ciclo asignar-actualizar de k-means, sus ventajas y desventajas y el método del codo; el único recurso de clustering · Autoridad: curso oficial de Google (developers.google.com), 110 min el curso entero según su página.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-012",
+     "minutos_estimado": true,
+     "tramo": "k-means: What is k-means clustering, Advantages and disadvantages, Evaluating results; omitir similitud manual y autoencoders (110 min el curso entero)"
+    }
+   ],
+   "practica": "(~5 h) Implementa k-means con tensores y pruébalo en 3 nubes gaussianas sintéticas con 10 inicializaciones aleatorias. Éxito: la suma de distancias nunca crece entre iteraciones, la gráfica del codo para k=1..8 muestra el codo en k=3, y conservas la mejor de las 10 corridas."
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Entrenar un clasificador multiclase softmax con un bucle de entrenamiento en PyTorch.",
+   "recursos": [
+    {
+     "url": "https://d2l.ai/chapter_linear-classification/softmax-regression-scratch.html",
+     "tipo": "libro",
+     "titulo": "Dive into Deep Learning: Linear Neural Networks for Classification",
+     "autor": "Zhang, Lipton, Li y Smola (d2l.ai)",
+     "idioma": "en",
+     "minutos": 170,
+     "costo_usd": 0,
+     "por_que": "Agrega: softmax, entropía cruzada, el dataset Fashion-MNIST y el bucle de entrenamiento en PyTorch, que la regresión logística binaria del paso 5 no cubre · Autoridad: libro de texto abierto de d2l.ai, base declarada del tramo de aprendizaje profundo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-013",
+     "minutos_estimado": true,
+     "tramo": "Secciones: Object-Oriented Design for Implementation (capítulo anterior; define Module, DataModule y Trainer), Softmax Regression, The Image Classification Dataset, The Base Classification Model, Softmax Regression Implementation from Scratch y Concise Implementation"
+    }
+   ],
+   "practica": "(~5 h) Entrena softmax regression en Fashion-MNIST con el bucle de entrenamiento de PyTorch del capítulo, y calcula la exactitud por clase. Éxito: exactitud de prueba ≥ 0.80 y puedes explicar qué clases confunde más."
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Entrenar un perceptrón multicapa y explicar la propagación hacia atrás.",
+   "recursos": [
+    {
+     "url": "https://www.d2l.ai/chapter_multilayer-perceptrons/index.html",
+     "tipo": "libro",
+     "titulo": "Dive into Deep Learning: Multilayer Perceptrons",
+     "autor": "Zhang, Lipton, Li y Smola (d2l.ai)",
+     "idioma": "en",
+     "minutos": 210,
+     "costo_usd": 0,
+     "por_que": "Agrega: capas ocultas, activaciones, propagación hacia atrás sobre el grafo computacional y dropout; el único recurso de backpropagation · Autoridad: libro de texto abierto de d2l.ai, base declarada del tramo de aprendizaje profundo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-014",
+     "minutos_estimado": true,
+     "tramo": "Secciones: Multilayer Perceptrons, Implementation of Multilayer Perceptrons, Forward Propagation Backward Propagation and Computational Graphs, Dropout; omitir Numerical Stability y Predicting House Prices"
+    }
+   ],
+   "practica": "(~8 h) Entrena un MLP de 1–2 capas ocultas en Fashion-MNIST, con y sin dropout, y calcula a mano el gradiente de una capa de 2 neuronas para comprobar que coincide con autograd. Éxito: exactitud de prueba ≥ 0.85, reportas la brecha entrenamiento–prueba con y sin dropout, y los gradientes manual y autograd difieren < 1e-5."
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Aplicar convoluciones, relleno, zancada y pooling y entrenar una LeNet.",
+   "recursos": [
+    {
+     "url": "https://d2l.ai/chapter_convolutional-neural-networks/lenet.html",
+     "tipo": "libro",
+     "titulo": "Dive into Deep Learning: Convolutional Neural Networks (hasta LeNet)",
+     "autor": "Zhang, Lipton, Li y Smola (d2l.ai)",
+     "idioma": "en",
+     "minutos": 150,
+     "costo_usd": 0,
+     "por_que": "Agrega: la operación de convolución, canales, pooling y la arquitectura LeNet, que el MLP del paso 14 no explota (invarianza a la traslación) · Autoridad: libro de texto abierto de d2l.ai, base declarada del tramo de aprendizaje profundo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-015",
+     "minutos_estimado": true,
+     "tramo": "Secciones: From Fully Connected Layers to Convolutions, Convolutions for Images, Padding and Stride, Multiple Input and Multiple Output Channels, Pooling, Convolutional Neural Networks (LeNet)"
+    }
+   ],
+   "practica": "(~8 h) Entrena una LeNet en Fashion-MNIST con el mismo bucle del paso 13, y compárala contra tu MLP del paso 14 con el mismo número de épocas. Éxito: exactitud de prueba ≥ 0.89, menos parámetros que el MLP si lo contabilizas, y explicas en 5 líneas por qué ayuda la convolución."
+  },
+  {
+   "n": 16,
+   "conceptos": [
+    "c17"
+   ],
+   "objetivo": "Calcular atención por producto punto escalado y explicar por qué el transformer sustituye a la recurrencia; cerrar con un proyecto integrador.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=aL-EmKuB078",
+     "tipo": "video",
+     "titulo": "¿Qué es un TRANSFORMER? La Red Neuronal que lo cambió TODO!",
+     "autor": "Dot CSV",
+     "idioma": "es",
+     "minutos": 19,
+     "costo_usd": 0,
+     "por_que": "Agrega: atención con consultas, llaves y valores y el contraste con las redes recurrentes, usando álgebra de matrices del paso 1 y redes del paso 14; el único recurso de transformers · Autoridad: canal Dot CSV, 405,082 vistas observadas.",
+     "senales": {
+      "vistas": 405082,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-09-27"
+     },
+     "obtenido_con": "q-016"
+    }
+   ],
+   "practica": "(~12 h) (a, 3 h) Implementa softmax(QKᵀ/√d)V con tensores sobre 5 tokens aleatorios; éxito: las filas de pesos suman 1 y con máscara causal los pesos hacia tokens futuros son 0. (b, 9 h) Proyecto integrador con el dataset del paso 6: compara regresión logística (pipeline), random forest y gradient boosted trees con validación cruzada de 5 particiones, métricas del paso 7 y una página de conclusiones; éxito: tabla con media ± desviación de exactitud y AUC, modelo elegido con su justificación, y una nota sobre fuga de datos y sobreajuste."
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "listas y funciones de Python (el nivel declarado)",
+    "columnas de una matriz como imágenes de î y ĵ (lo muestra el propio video)"
+   ],
+   "visto_en": [
+    1
+   ]
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "idea de matriz como transformación",
+    "transpuesta, producto y normas (las enseña el propio capítulo)",
+    "Python"
+   ],
+   "visto_en": [
+    1,
+    2
+   ]
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "Python (el nivel declarado)"
+   ],
+   "visto_en": []
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "gradiente y derivadas parciales",
+    "tensores de PyTorch y autograd (práctica)",
+    "producto matriz-vector, transpuesta y ecuación normal (la deduce la lección)"
+   ],
+   "visto_en": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "costo y descenso de gradiente (la sigmoide y el log-loss los enseña el propio módulo)",
+    "tensores (práctica)",
+    "probabilidad básica"
+   ],
+   "visto_en": [
+    4,
+    2,
+    2
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "pandas (el curso explora los datos con DataFrames)",
+    "clasificador lineal de regresión logística (práctica)",
+    "kNN y árbol aparecen como estimadores de ejemplo explicados en sus lecciones"
+   ],
+   "visto_en": [
+    3,
+    5
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "probabilidades de salida y umbral de la regresión logística",
+    "pipeline de scikit-learn (práctica)",
+    "tensores o pandas para calcular a mano"
+   ],
+   "visto_en": [
+    5,
+    6,
+    2
+   ]
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "Pipeline y fit/score de scikit-learn",
+    "exactitud como métrica",
+    "n_neighbors como hiperparámetro (explicado en el módulo) y profundidad de árbol como caja negra con un hiperparámetro (los árboles se enseñan a fondo en el paso 10)"
+   ],
+   "visto_en": [
+    6,
+    7
+   ]
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "sobreajuste y validación cruzada",
+    "regresión lineal y su costo (práctica)",
+    "tensores"
+   ],
+   "visto_en": [
+    8,
+    4,
+    2
+   ]
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "sobreajuste y regularización/parada temprana",
+    "validación",
+    "dataset penguins y biblioteca YDF (los trae la página Practice incluida en el tramo)"
+   ],
+   "visto_en": [
+    8,
+    9
+   ]
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "matrices y transformaciones lineales",
+    "scikit-learn y pandas (el video de demostración)"
+   ],
+   "visto_en": [
+    1,
+    6
+   ]
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "distancias entre vectores",
+    "tensores (práctica)"
+   ],
+   "visto_en": [
+    1,
+    2
+   ]
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "tensores y autograd",
+    "regresión logística y log-loss",
+    "clases Module, DataModule y Trainer de d2l (sección Object-Oriented Design incluida en el tramo)",
+    "PyTorch (el capítulo enseña su bucle de entrenamiento)"
+   ],
+   "visto_en": [
+    2,
+    5,
+    13
+   ]
+  },
+  {
+   "paso": 14,
+   "usa": [
+    "softmax y bucle de entrenamiento",
+    "regularización",
+    "gradientes y regla de la cadena"
+   ],
+   "visto_en": [
+    13,
+    9,
+    2
+   ]
+  },
+  {
+   "paso": 15,
+   "usa": [
+    "red entrenada con PyTorch",
+    "MLP para comparar"
+   ],
+   "visto_en": [
+    13,
+    14
+   ]
+  },
+  {
+   "paso": 16,
+   "usa": [
+    "producto de matrices",
+    "softmax",
+    "redes entrenadas",
+    "pipeline, validación cruzada y métricas (proyecto integrador)",
+    "random forest y GBT con YDF"
+   ],
+   "visto_en": [
+    1,
+    13,
+    14,
+    6,
+    8,
+    7,
+    10
+   ]
+  }
+ ],
+ "horas_totales": 111.23,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "Google Machine Learning Crash Course español regresión lineal",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developers.google.com/machine-learning/crash-course/linear-regression",
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/programming-exercise",
+    "https://developers.google.com/machine-learning/crash-course/exercises",
+    "https://developers.google.com/machine-learning/crash-course/descending-into-ml/linear-regression?hl=es_419",
+    "https://developers.google.com/machine-learning/crash-course/descending-into-ml/video-lecture?hl=es_419",
+    "https://developers.google.com/machine-learning/crash-course/prereqs-and-prework",
+    "https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function",
+    "https://developers.google.com/machine-learning/crash-course/logistic-regression",
+    "https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization",
+    "https://developers.google.com/machine-learning/crash-course/logistic-regression/video-lecture?hl=es_419"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "Stanford CS229 Machine Learning lecture Andrew Ng full course",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLA89DCFA6ADACE599",
+    "https://youtube.com/playlist?cbrd=1&list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+    "https://www.youtube.com/watch?v=UzxYlbK2c7E",
+    "https://www.youtube.com/playlist?list=PL36862FE77EBAE2A0",
+    "https://www.youtube.com/watch?v=bUv9bfMPMb4",
+    "https://www.youtube.com/watch?v=5u4G23_OohI",
+    "https://www.youtube.com/watch?v=qyyJKd-zXRE",
+    "https://www.youtube.com/watch?v=ZZGTuAkF-Hw",
+    "https://www.youtube.com/watch?v=RtxI449ZjSc",
+    "https://www.youtube.com/watch?v=ey2PE5xi9-A"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "3Blue1Brown Español Transformaciones lineales y matrices Esencia del álgebra lineal capítulo 3",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=YJfS4_m_0Z8",
+    "https://www.youtube.com/watch?v=kYB8IZa5AuE%2F",
+    "https://www.youtube.com/@3blue1brownespanol/videos",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=YJfS4_m_0Z8",
+    "https://www.youtube.com/@3blue1brownespanol/posts",
+    "https://www.youtube.com/watch?v=NgdGgg7t0Us",
+    "https://www.youtube.com/watch?v=99GSiwV_tfg&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=99GSiwV_tfg",
+    "https://www.youtube.com/watch?v=XkY2DOUCWMU",
+    "https://www.youtube.com/playlist?list=PLkoaXOTFHiqhVDo0nWybNmihCP_4BjOFR"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "Dive into Deep Learning linear algebra calculus probability preliminaries section",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://d2l.ai/pdf/parts/Dive-into-Deep-Learning-basics-pytorch.pdf",
+    "https://classic.d2l.ai/chapter_preface/index.html",
+    "https://classic.d2l.ai/chapter_preliminaries/index.html",
+    "https://d2l.ai/chapter_preliminaries/index.html",
+    "https://d2l.ai/chapter_preface/",
+    "https://d2l.ai/chapter_preface/index.html",
+    "https://classic.d2l.ai/chapter_appendix-mathematics-for-deep-learning/index.html",
+    "https://arxiv.org/pdf/2106.11342",
+    "https://d2l.ai/chapter_basics/"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "Keith Galli Complete Python Pandas Data Science Tutorial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=2uvysYbKdjM",
+    "https://www.youtube.com/watch?v=_tWrlYbb4Ds",
+    "https://m.youtube.com/watch?v=vsa9GGzMFXQ&pp=ygUSI3JlZ3VsYXJleG9yZXNzaW9u",
+    "https://m.youtube.com/watch?v=i7v2m-ebXB4&pp=0gcJCfwAo7VqN5tD",
+    "https://m.youtube.com/watch?v=M9Itm95JzL0",
+    "https://www.youtube.com/watch?v=_BA5kFO7w44",
+    "https://www.youtube.com/watch?v=2uvysYbKdjM&pp=0gcJCdgAo7VqN5tD",
+    "https://m.youtube.com/watch?v=rhTgpY76XWc",
+    "https://www.youtube.com/watch?v=ogNGyBYlHW0",
+    "https://m.youtube.com/watch?v=Ewgy-G9cmbg"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "scikit-learn MOOC first model with scikit-learn numerical data categorical data preprocessing",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/03_categorical_pipeline_column_transformer.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_introduction.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/01_tabular_data_exploration.html",
+    "https://inria.github.io/scikit-learn-mooc/predictive_modeling_pipeline/02_numerical_pipeline_index.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/03_categorical_pipeline_sol_02.html",
+    "https://inria.github.io/scikit-learn-mooc/predictive_modeling_pipeline/predictive_modeling_module_intro.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_sol_03.html",
+    "https://inria.github.io/scikit-learn-mooc/predictive_modeling_pipeline/wrap_up_quiz.html",
+    "https://inria.github.io/scikit-learn-mooc/linear_models/linear_models_wrap_up_quiz.html",
+    "https://inria.github.io/scikit-learn-mooc/trees/trees_wrap_up_quiz.html"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "Machine Learning Crash Course classification accuracy precision recall ROC AUC",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+    "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc",
+    "https://developers.google.com/machine-learning/crash-course/classification",
+    "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc?hl=fr&skip_cache=true",
+    "https://developers.google.com/machine-learning/glossary/metrics",
+    "https://developers.google.com/machine-learning/crash-course/classification/video-lecture?hl=fr",
+    "https://developers.google.com/machine-learning/crash-course/MCE/mc-il-classification-precision-and-recall",
+    "https://developers.google.com/machine-learning/crash-course?__hstc=20629287.e0a9baa880ba021009ef53e96215a9cf.1720005822374.1721587437691.1721628816568.44&__hssc=20629287.1.1721628816568&__hsfp=1052833534",
+    "https://developers.google.com/machine-learning/crash-course/exercises",
+    "https://developers.google.com/machine-learning/crash-course/classification/quiz"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "scikit-learn MOOC cross-validation overfit underfit selecting the best model module",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_validation_curve.html",
+    "https://inria.github.io/scikit-learn-mooc/evaluation/evaluation_module_intro.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/parameter_tuning_nested.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_learning_curve.html",
+    "https://inria.github.io/scikit-learn-mooc/overfit/learning_validation_curves_quiz_m2_02.html",
+    "https://inria.github.io/scikit-learn-mooc/overfit/overfit_module_intro.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_nested.html",
+    "https://inria.github.io/scikit-learn-mooc/overfit/overfit_wrap_up_quiz.html",
+    "https://inria.github.io/scikit-learn-mooc/overfit/overfit_take_away.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_introduction.html"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "Machine Learning Crash Course datasets generalization overfitting L2 regularization",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developers.google.com/machine-learning/crash-course/overfitting/regularization",
+    "https://developers.google.com/machine-learning/crash-course/overfitting",
+    "https://developers.google.com/machine-learning/crash-course/overfitting/model-complexity",
+    "https://developers.google.com/machine-learning/crash-course/regularization-for-simplicity/l2-regularization?hl=es_419",
+    "https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization",
+    "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+    "https://developers.google.com/machine-learning/crash-course/overfitting/interpreting-loss-curves",
+    "https://developers.google.com/machine-learning/glossary/fundamentals",
+    "https://developers.google.com/machine-learning/glossary",
+    "https://developers.google.com/machine-learning/crash-course/logistic-regression"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "Google decision forests course random forest gradient boosted trees",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developers.google.com/machine-learning/decision-forests/summary",
+    "https://developers.google.com/machine-learning/decision-forests/practice",
+    "https://developers.google.com/machine-learning/decision-forests/intro-to-decision-forests-real",
+    "https://developers.google.com/machine-learning/decision-forests/intro-to-gbdt",
+    "https://developers.google.com/machine-learning/decision-forests",
+    "https://developers.google.com/machine-learning/glossary/df",
+    "https://developers.google.com/machine-learning/decision-forests/overfitting-gbdt",
+    "https://developers.google.com/machine-learning/glossary",
+    "https://developers.google.com/machine-learning/decision-forests/decision-trees",
+    "https://developers.google.com/machine-learning/decision-forests/other-topics"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "StatQuest Principal Component Analysis (PCA) clearly explained",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=FgakZw6K1QQ",
+    "https://www.youtube.com/watch?v=Lsue2gEM9D0",
+    "https://www.youtube.com/watch?v=oRvgq966yZg",
+    "https://www.youtube.com/watch?v=HMOI_lkzW08&pp=0gcJCf0Ao7VqN5tD",
+    "https://www.youtube.com/watch?v=qdEH2NanRws",
+    "https://www.youtube.com/watch?v=0Jp4gsfOLMs",
+    "https://www.youtube.com/watch?v=zKAhwvvsW2M",
+    "https://www.youtube.com/watch?v=_6UjscCJrYE&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=GEn-_dAyYME",
+    "https://www.youtube.com/watch?v=kDgtXdeCbZg"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "Google machine learning clustering course k-means",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developers.google.com/machine-learning/clustering/kmeans/overview",
+    "https://developers.google.com/machine-learning/clustering/summary",
+    "https://developers.google.com/machine-learning/clustering/workflow",
+    "https://developers.google.com/machine-learning/clustering",
+    "https://developers.google.com/machine-learning/clustering/clustering-algorithms",
+    "https://developers.google.com/machine-learning/clustering/kmeans/advantages-disadvantages",
+    "https://developers.google.com/machine-learning/glossary/clustering",
+    "https://developers.google.com/machine-learning/clustering/kmeans/evaluate-results",
+    "https://codelabs.developers.google.com/codelabs/bigquery-data-science-notebooks",
+    "https://developers.google.com/machine-learning/glossary/?hl=en"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "Dive into Deep Learning Linear Neural Networks for Classification softmax regression image classification dataset",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://classic.d2l.ai/",
+    "http://www.d2l.ai./",
+    "https://ja.d2l.ai/chapter_deep-learning-basics/fashion-mnist.html",
+    "https://d2l.ai/pdf/parts/Dive-into-Deep-Learning-basics-pytorch.pdf",
+    "https://d2l.ai/chapter_linear-classification/softmax-regression-scratch.html",
+    "http://preview.d2l.ai/d2l-en/master/chapter_linear-networks/softmax-regression-concise.html",
+    "https://classic.d2l.ai/chapter_linear-networks/softmax-regression-scratch.html",
+    "https://arxiv.org/pdf/2106.11342",
+    "https://arxiv.org/pdf/1306.0239"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "Dive into Deep Learning Multilayer Perceptrons chapter MLP backpropagation weight decay dropout",
+   "herramienta": "web_search",
+   "resultados": [
+    "http://www.d2l.ai./",
+    "https://www.d2l.ai/chapter_multilayer-perceptrons/index.html",
+    "https://classic.d2l.ai/",
+    "https://classic.d2l.ai/chapter_multilayer-perceptrons/index.html",
+    "https://ja.d2l.ai/chapter_deep-learning-basics/mlp-gluon.html",
+    "https://ja.d2l.ai/chapter_deep-learning-basics/mlp-scratch.html",
+    "https://arxiv.org/pdf/2106.11342",
+    "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+    "https://d2l.ai/chapter_preface/index.html"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "Dive into Deep Learning Convolutional Neural Networks chapter convolutions for images pooling LeNet",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://classic.d2l.ai/chapter_convolutional-neural-networks/lenet.html",
+    "https://classic.d2l.ai/index.html",
+    "https://classic.d2l.ai/chapter_convolutional-neural-networks/index.html",
+    "https://en.d2l.ai/",
+    "https://d2l.ai/pdf/parts/Dive-into-Deep-Learning-basics-pytorch.pdf",
+    "https://pt.d2l.ai/chapter_convolutional-neural-networks/index.html",
+    "https://d2l.ai/chapter_convolutional-neural-networks/pooling.html",
+    "https://d2l.ai/chapter_convolutional-neural-networks/lenet.html",
+    "https://arxiv.org/pdf/1903.00102"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "DOTCSV ¿Qué es un Transformer? Inteligencia Artificial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/dotcsv",
+    "https://www.youtube.com/c/dotcsv",
+    "https://www.youtube.com/watch?v=Fmhj8-jqxUU",
+    "https://www.youtube.com/@DotCSV",
+    "https://www.youtube.com/watch?v=4goxXl2Lk_M",
+    "https://www.youtube.com/watch?v=3iHT4RVhDhA",
+    "https://www.youtube.com/watch?v=aL-EmKuB078",
+    "https://www.youtube.com/watch?v=ZYK0ReOWW6Y",
+    "https://arxiv.org/pdf/2302.09327"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "https://developers.google.com/machine-learning/decision-forests/practice",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://storage.googleapis.com/download.tensorflow.org/data/palmer_penguins/penguins.csv",
+    "https://allisonhorst.github.io/palmerpenguins/articles/intro.html",
+    "https://ydf.readthedocs.io",
+    "https://colab.research.google.com/"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": 5612157,
+  "busquedas": 33,
+  "usd": 1.93,
+  "segundos": 1122,
+  "fetches": 41,
+  "usd_asesor_opus": 1.6,
+  "medido": "orquestador, transcripción del subagente: usd = claude-sonnet-5-5 a precio de lista; usd_asesor_opus = llamadas al asesor (claude-opus-5-5, in 4 / out 20 por M) aparte; segundos = activos (tope 10 min por intervalo)"
+ }
+}

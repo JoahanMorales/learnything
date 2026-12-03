@@ -1,0 +1,854 @@
+{
+ "tema_id": "T04",
+ "generador": "agente-r2 (claude-sonnet-5-5 subagente, playbook v2)",
+ "notas": "Tema pedido: 6 h en total (3 h/sem x 2 sem), solo video, en español, gratis, desde cero. Con 6 h el contenido en video es corto (1.39 h = 23 %); las prácticas con tiempo y criterio de éxito llevan el resto (4.6 h). Un recurso por paso, sin segundos recursos. Cuatro videos de la serie StratosTech (curso base declarado, 40 % de la ruta; 2016, de la era de Windows Phone pero con conceptos vigentes), dos de Leo Baquero (curso de edición, 2022) y uno por autor en el resto. Todos con >= 46,631 vistas observadas. Limitaciones: (1) no incluí fotografía nocturna ni modo Pro a fondo: los videos en español que encontré eran de una marca concreta, de cámaras réflex o con < 5,000 vistas; (2) ningún video de la ruta es de México; casi todos son de España; (3) la hora dorada no tiene recurso propio (el único video en español que encontré era un planificador de la app PhotoPills de 16 min, de uso muy específico); (4) el paso 8 (retrato) repite brevemente la composición del paso 6 al aplicarla, la práctica las separa; (5) las vistas se leyeron de la página de cada video con curl; las descripciones de los videos de la serie StratosTech no coinciden en el capítulo 4 (usé el título). La 'duración' se tomó de lengthSeconds (metadato).",
+ "mapa_temario": [
+  {
+   "subtema": "La cámara del celular, ajustes básicos y ventajas",
+   "paso": 1
+  },
+  {
+   "subtema": "Exposición y control de luz en pantalla",
+   "paso": 2
+  },
+  {
+   "subtema": "Enfoque y bloqueo de enfoque",
+   "paso": 3
+  },
+  {
+   "subtema": "Movimiento y velocidad de obturación",
+   "paso": 4
+  },
+  {
+   "subtema": "Calidad de la luz: dura y suave",
+   "paso": 5
+  },
+  {
+   "subtema": "Composición: tercios, líneas, encuadre, simetría",
+   "paso": 6
+  },
+  {
+   "subtema": "Ángulos, lente angular y zoom",
+   "paso": 7
+  },
+  {
+   "subtema": "Retrato con celular",
+   "paso": 8
+  },
+  {
+   "subtema": "Edición de luz con app gratuita",
+   "paso": 9
+  },
+  {
+   "subtema": "Edición de color y serie coherente (proyecto final)",
+   "paso": 10
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "La cámara del celular y sus ajustes básicos",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Ubicar lentes, flash, HDR, resolución y cuadrícula en tu celular",
+    "Decir qué ventajas y límites tiene la cámara del celular"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Exposición: controlar cuánta luz entra en la foto",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Elegir el punto de exposición con un toque",
+    "Aclarar u oscurecer una foto con el deslizador de exposición"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Enfoque y bloqueo de enfoque",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Enfocar el sujeto con un toque",
+    "Bloquear enfoque y exposición para recomponer"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Velocidad de obturación y movimiento",
+   "prerrequisitos": [
+    "c2",
+    "c3"
+   ],
+   "objetivos": [
+    "Congelar o difuminar un sujeto en movimiento",
+    "Reconocer cuándo una foto sale movida y cómo evitarlo"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Calidad de la luz: dura y suave",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Distinguir luz dura y luz suave por sus sombras",
+    "Elegir la luz según el sujeto"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Composición",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Aplicar regla de tercios, líneas guía, encuadre, simetría y llenar el cuadro",
+    "Revisar una foto con la cuadrícula activa"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Ángulos, lente angular y zoom",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Cambiar la altura y la distancia para variar el resultado",
+    "Elegir entre lente angular y zoom según la escena"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Retrato con celular",
+   "prerrequisitos": [
+    "c3",
+    "c5",
+    "c6"
+   ],
+   "objetivos": [
+    "Elegir fondo y luz para un retrato",
+    "Enfocar los ojos y dirigir a la persona"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Edición de luz en el celular",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Corregir exposición, contraste, luces y sombras con Lightroom Mobile"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Edición de color y estilo coherente",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Ajustar temperatura, tinte y saturación",
+    "Dar un color homogéneo a una serie"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Proyecto: seleccionar y presentar una serie",
+   "prerrequisitos": [
+    "c6",
+    "c10"
+   ],
+   "objetivos": [
+    "Elegir 5 fotos de una serie con un tema y presentarlas editadas"
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Conocer qué hace tu cámara y ubicar sus ajustes principales para dejar de disparar a ciegas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=YcMZxwKISyQ",
+     "tipo": "video",
+     "titulo": "Curso de fotografía móvil - Introducción a la fotografía | Capítulo 1",
+     "autor": "StratosTech",
+     "idioma": "es",
+     "minutos": 6.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: los conceptos básicos de una cámara y las ventajas de la fotografía móvil, que sirven de base a todo el resto. · Autoridad: 300,639 vistas observadas; es el capítulo 1 de la serie que se usa como curso base de la ruta. Curso base declarado: 4 de los 10 videos son de esta serie de 4 capítulos de StratosTech (2016, pensada para teléfonos de entonces; los conceptos de exposición, enfoque y obturación siguen vigentes). ",
+     "senales": {
+      "vistas": 300639,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-07-11"
+     },
+     "obtenido_con": "q-004"
+    }
+   ],
+   "practica": "Abre la app de cámara de tu celular y anota en una lista dónde están: cuántas lentes tiene, flash, HDR, resolución y cuadrícula (Ajustes de la cámara). Limpia la lente con un paño, activa la cuadrícula y toma 10 fotos de un mismo objeto de tu casa. Éxito: lista con las 5 funciones ubicadas y 10 fotos, con 2 elegidas y una frase de por qué son tus mejores. (~0.3 h)"
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Controlar con un toque y con el deslizador cuánta luz entra en la foto.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=_SKK67m-4pg",
+     "tipo": "video",
+     "titulo": "Curso de fotografía móvil - El uso de la luz | Capítulo 2",
+     "autor": "StratosTech",
+     "idioma": "es",
+     "minutos": 10.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo controlar la luz de la escena con el control de exposición de la cámara, que el paso 1 solo ubicó. · Autoridad: 134,204 vistas observadas; capítulo 2 del curso base.",
+     "senales": {
+      "vistas": 134204,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-07-25"
+     },
+     "obtenido_con": "q-004"
+    }
+   ],
+   "practica": "Busca una escena con ventana al fondo. Toma 3 fotos: tocando la parte clara, tocando la parte oscura y moviendo el deslizador de exposición hasta equilibrar. Éxito: 3 versiones de la misma escena (una oscura, una muy clara, una equilibrada) con una línea que diga qué toque o ajuste produjo cada una. (~0.5 h)"
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Enfocar el sujeto con intención y bloquear el enfoque para recomponer.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=p8jCl_Io5qY",
+     "tipo": "video",
+     "titulo": "Curso de fotografía móvil - El enfoque | Capítulo 3",
+     "autor": "StratosTech",
+     "idioma": "es",
+     "minutos": 8.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: las técnicas para ajustar el enfoque y perfeccionarlo, que se suman a la exposición del paso 2. · Autoridad: 80,482 vistas observadas; capítulo 3 del curso base.",
+     "senales": {
+      "vistas": 80482,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-09-08"
+     },
+     "obtenido_con": "q-001"
+    }
+   ],
+   "practica": "Pon una taza a 30 cm y una planta a 2 m. Toca para enfocar cada una y toma la misma foto en cada caso; después bloquea enfoque y exposición (toque largo, si tu celular lo permite) y recompón. Éxito: 2 fotos con distinto sujeto nítido y 1 foto con el bloqueo, más una frase sobre cuándo usarías el bloqueo. (~0.4 h)"
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Entender por qué una foto sale movida y cómo congelar o difuminar el movimiento.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=slWiQzZg6jY",
+     "tipo": "video",
+     "titulo": "Curso de fotografía móvil - La velocidad de obturación | Capítulo 4",
+     "autor": "StratosTech",
+     "idioma": "es",
+     "minutos": 10.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: la velocidad de obturación y su efecto sobre el movimiento, que el enfoque (paso 3) no explica. · Autoridad: 72,764 vistas observadas; capítulo 4 del curso base. La descripción del video repite la del capítulo 3, pero el título y la lista de capítulos indican velocidad de obturación.",
+     "senales": {
+      "vistas": 72764,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-10-13"
+     },
+     "obtenido_con": "q-004"
+    }
+   ],
+   "practica": "Fotografía algo que se mueva (una persona caminando, tu mascota o un ventilador) con disparo normal y con ráfaga (mantén pulsado el botón); si tu celular tiene modo Pro o Manual, prueba además una velocidad rápida (1/500) y una lenta (1/30). Éxito: 4 fotos y una tabla de 2 columnas que diga cuál congela el movimiento y cuál lo difumina. (~0.5 h)"
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Reconocer luz dura y luz suave y elegir la que conviene a tu sujeto.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=AEs_v3faTfs",
+     "tipo": "video",
+     "titulo": "Garciconsejos: Luz Dura y Luz Suave | Antonio Garci",
+     "autor": "Antonio Garci",
+     "idioma": "es",
+     "minutos": 2.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: la diferencia visual entre luz dura y suave, con el mismo modelo bajo ambas, sobre la exposición del paso 2. · Autoridad: 29,559 vistas observadas; autor fotógrafo con aula virtual y cursos propios en Domestika (según la descripción del video).",
+     "senales": {
+      "vistas": 29559,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-10-24"
+     },
+     "obtenido_con": "q-003"
+    }
+   ],
+   "practica": "Fotografía el mismo objeto (o a un voluntario) al sol directo del mediodía, en sombra abierta y junto a una ventana. Éxito: 3 fotos rotuladas dura o suave y 2 frases que digan cómo cambian las sombras y qué luz usarías para un retrato. (~0.5 h)"
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Componer la foto con tercios, líneas guía, encuadre y simetría usando la cuadrícula.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=IbLF8Zy9MUM",
+     "tipo": "video",
+     "titulo": "9 consejos de composicion fotografica",
+     "autor": "Taller De Render",
+     "idioma": "es",
+     "minutos": 3.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: las 9 técnicas de composición (tercios, líneas guía, diagonales, encuadre, figura-fondo, llenar el cuadro, ojo dominante, patrones, simetría) que permiten usar la cuadrícula activada en el paso 1. · Autoridad: 64,969 vistas observadas; la lista se basa en el trabajo del fotógrafo Steve McCurry (descripción del video). Es corto: la práctica carga el tiempo.",
+     "senales": {
+      "vistas": 64969,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2015-03-24"
+     },
+     "obtenido_con": "q-002"
+    }
+   ],
+   "practica": "Con la cuadrícula activa, toma una foto por técnica, mínimo 5 distintas (tercios, líneas guía, diagonal, encuadre, simetría o patrones), en tu casa o calle. Éxito: 5 fotos rotuladas con su técnica; en cada una el sujeto está en una intersección o la línea guía lleva al sujeto. (~0.5 h)"
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Cambiar altura, distancia y lente para que la misma escena se vea distinta.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=aXV6R9CsqLo",
+     "tipo": "video",
+     "titulo": "CÓMO hacer MEJORES FOTOS con el MÓVIL y su cámara ANGULAR -Curso FOTOGRAFÍA-",
+     "autor": "clipset",
+     "idioma": "es",
+     "minutos": 10.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: el uso de la cámara angular y de los conceptos básicos aplicados en vivo, sobre la composición del paso 6. · Autoridad: 65,190 vistas observadas; el video es parte de un curso en tres episodios del canal clipset y su descripción promociona los Huawei P40 (enlaces de compra), aunque los conceptos sirven en cualquier celular.",
+     "senales": {
+      "vistas": 65190,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-07-30"
+     },
+     "obtenido_con": "q-004"
+    }
+   ],
+   "practica": "Fotografía la misma fachada o cuarto desde 3 posiciones (a la altura de los ojos, agachado y desde arriba) y, si tu celular tiene lente angular o zoom, una más con cada uno. Éxito: 3 a 5 fotos con una frase por foto sobre qué cambió en la escena y cuál elegirías. (~0.4 h)"
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Hacer un retrato con fondo, luz y enfoque cuidados.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=ssRqNDltqPQ",
+     "tipo": "video",
+     "titulo": "Aprende cómo hacer buenas fotos con el móvil",
+     "autor": "Kike Arnaiz",
+     "idioma": "es",
+     "minutos": 6.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: una sesión de retrato hecha solo con un móvil (localización, iluminación para retratos, dirección de modelos y creatividad), que junta lo de los pasos 2 a 6; su parte de composición repite lo del paso 6 y aquí solo se aplica. · Autoridad: 194,323 vistas observadas; autor con curso propio de retoque (según la descripción del video).",
+     "senales": {
+      "vistas": 194323,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018-10-02"
+     },
+     "obtenido_con": "q-008"
+    }
+   ],
+   "practica": "Retrata a un familiar o amigo junto a una ventana: elige un fondo sin elementos que distraigan, enfoca los ojos tocando la pantalla, ajusta la exposición y usa el modo retrato si tu celular lo tiene. Toma 10 y elige 2. Éxito: 2 retratos con ojos nítidos, luz suave y fondo limpio, con una frase que diga qué decisión del paso 2, 3, 5 o 6 aplicaste. (~0.5 h)"
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Corregir la luz de una foto en el celular con Lightroom Mobile.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=NqWz6JknwDQ",
+     "tipo": "video",
+     "titulo": "CURSO GRATIS PARA EDITAR FOTOS CON MÓVIL | Luces y Sombras! Parte 1/4",
+     "autor": "Leo Baquero",
+     "idioma": "es",
+     "minutos": 12.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: el módulo de Luz de Lightroom Mobile (exposición, contraste, luces, sombras), que corrige lo que no se pudo resolver al disparar. · Autoridad: 182,580 vistas observadas; capítulo 1 de un curso gratuito de 4 partes (de la descripción del video).",
+     "senales": {
+      "vistas": 182580,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-10-31"
+     },
+     "obtenido_con": "q-011"
+    }
+   ],
+   "practica": "Instala Lightroom Mobile (versión gratuita), importa 2 fotos de tus pasos anteriores (una oscura y una muy clara) y edita solo el módulo de Luz. Éxito: 2 pares antes y después con los valores que cambiaste y sin perder detalle en las zonas más claras ni en las más oscuras. (~0.4 h)"
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10",
+    "c11"
+   ],
+   "objetivo": "Dar un color coherente a una serie de 5 fotos y presentarla como proyecto final.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=F2MFWHBHUxE",
+     "tipo": "video",
+     "titulo": "CURSO GRATIS PARA EDITAR FOTOS CON MÓVIL | Color! Parte 2/4",
+     "autor": "Leo Baquero",
+     "idioma": "es",
+     "minutos": 13.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: los módulos de Color de Lightroom Mobile (temperatura, tinte, saturación), que se suman a la luz del paso 9. · Autoridad: 46,631 vistas observadas; capítulo 2 del mismo curso.",
+     "senales": {
+      "vistas": 46631,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-11-02"
+     },
+     "obtenido_con": "q-015"
+    }
+   ],
+   "practica": "Proyecto final: de todas tus fotos elige 5 que cuenten un tema (por ejemplo, mi barrio por la mañana), edítalas con luz y color coherentes en Lightroom Mobile y guárdalas en un álbum. Éxito: 5 fotos con color homogéneo, cada una con una línea que diga qué técnica de los pasos 2 a 9 aplicaste, y 2 descartadas con la razón. (~0.6 h)"
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "App de cámara y Ajustes de cámara de tu propio celular (se ubican en esta práctica)"
+   ],
+   "visto_en": [
+    1
+   ]
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "App de cámara, cuadrícula y fotos de prueba (1)",
+    "toque para exponer y deslizador de exposición (video del paso 2)"
+   ],
+   "visto_en": [
+    1,
+    2
+   ]
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "Toque para enfocar y bloqueo (video del paso 3)",
+    "exposición del paso 2"
+   ],
+   "visto_en": [
+    2,
+    3
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "Ráfaga y modo Pro del propio celular (ubicados en 1)",
+    "exposición (2) y enfoque (3)",
+    "velocidad de obturación (video del paso 4)"
+   ],
+   "visto_en": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "Exposición (2) para comparar tomas",
+    "luz dura y suave (video del paso 5)"
+   ],
+   "visto_en": [
+    2,
+    5
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "Cuadrícula activada en 1",
+    "toque para enfocar (3)",
+    "técnicas de composición (video del paso 6)"
+   ],
+   "visto_en": [
+    1,
+    3,
+    6
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "Composición (6)",
+    "enfoque (3)",
+    "lente angular y zoom (video del paso 7)"
+   ],
+   "visto_en": [
+    3,
+    6,
+    7
+   ]
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "Luz suave junto a ventana (5)",
+    "enfocar ojos (3)",
+    "exposición (2)",
+    "composición (6)",
+    "modo retrato ubicado en 1",
+    "dirección y fondo (video del paso 8)"
+   ],
+   "visto_en": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "Fotos de pasos 2 a 8",
+    "exposición como concepto (2)",
+    "módulo de Luz de Lightroom Mobile (video del paso 9)"
+   ],
+   "visto_en": [
+    2,
+    9
+   ]
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "Lightroom Mobile y módulo de Luz (9)",
+    "módulos de Color (video del paso 10)",
+    "técnicas de los pasos 2 a 9 para elegir y rotular la serie"
+   ],
+   "visto_en": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "horas_totales": 5.99,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "fotografía con celular para principiantes curso básico configuración cámara rejilla enfoque exposición",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=FYxc3NnEcHw",
+    "https://www.youtube.com/watch?v=IPAXjN1HeG0",
+    "https://www.youtube.com/watch?v=-kZGNN_oc2s&vl=de",
+    "https://www.youtube.com/watch?v=MJptsYxrP_A&vl=en",
+    "https://www.youtube.com/watch?v=9_Qm797b3Xc&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=zNWtubWppps",
+    "https://www.youtube.com/watch?v=-wmZFMA1yeM",
+    "https://www.youtube.com/watch?v=p8jCl_Io5qY",
+    "https://www.youtube.com/watch?v=636JvYV5s9k",
+    "https://www.youtube.com/watch?v=InnKU5bB8eQ"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "composición fotográfica con celular regla de tercios líneas guía encuadre",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=ed3BioOhfhQ",
+    "https://m.youtube.com/watch?v=vQsLcEJkF6c",
+    "https://m.youtube.com/watch?v=Lr7ohOGbaG4",
+    "https://www.youtube.com/watch?v=2k0n_Sz_39Q",
+    "https://www.youtube.com/watch?v=Ebd-P77YcVQ",
+    "https://www.youtube.com/watch?v=uS9IzIBuARk",
+    "https://www.youtube.com/watch?v=IbLF8Zy9MUM",
+    "https://www.youtube.com/watch?v=VvWfDLxj65U",
+    "https://www.youtube.com/watch?v=NSa3PnsRE3g",
+    "https://www.youtube.com/watch?v=u9nTpf0N3As"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "luz natural fotografía celular hora dorada luz dura suave dirección de la luz",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Hb7Kse_69sA",
+    "https://www.youtube.com/shorts/_bGB-KYmsvs",
+    "https://www.youtube.com/shorts/F84r53m94nE",
+    "https://www.youtube.com/watch?v=Rh8WfGfyBVU",
+    "https://www.youtube.com/watch?v=7DxZrcG6VJM",
+    "https://www.youtube.com/shorts/lYHpxCAn71k",
+    "https://www.youtube.com/shorts/onDhfWVYH1k",
+    "https://www.youtube.com/watch?v=sCyZc1dyzt4",
+    "https://www.youtube.com/watch?v=AEs_v3faTfs",
+    "https://www.youtube.com/shorts/B7bdSOBcWfY"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "Curso de fotografía móvil StratosTech capítulo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLSpgcjZTuDM5I2Kiho78kUvfVlFYZ7Z3J",
+    "https://www.youtube.com/watch?v=YcMZxwKISyQ",
+    "https://www.youtube.com/watch?v=z88OxUyjkqY&pp=0gcJCfwAo7VqN5tD",
+    "https://www.youtube.com/playlist?list=PLKrIQ-wOJ94C6Mh4Bh2NdoXPHfVRVGte-",
+    "https://www.youtube.com/watch?v=slWiQzZg6jY",
+    "https://www.youtube.com/watch?v=3Gud2F-HqSw",
+    "https://www.youtube.com/watch?v=OP6ldp9bGE8",
+    "https://www.youtube.com/watch?v=aXV6R9CsqLo",
+    "https://www.youtube.com/watch?v=_SKK67m-4pg",
+    "https://www.youtube.com/watch?v=IPAXjN1HeG0"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "retrato con celular modo retrato desenfoque de fondo poses luz español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=00e_9luVgHM",
+    "https://www.youtube.com/shorts/sTymVHw9QC4",
+    "https://www.youtube.com/shorts/bf5O-u4Hb3E",
+    "https://www.youtube.com/watch?v=l-bmUSTvAPg&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=_00mSM8uLJA",
+    "https://www.youtube.com/watch?v=34LFh4nXaEE",
+    "https://www.youtube.com/watch?v=1LCaq3qQ9Q4",
+    "https://www.youtube.com/watch?v=FKIk4Lkv2-0",
+    "https://www.youtube.com/watch?v=mzkKbJtKxHo",
+    "https://www.youtube.com/watch?v=gSB7-FzAjVY"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "editar fotos en el celular Snapseed tutorial en español desde cero",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=mdJYHpd3z48",
+    "https://www.youtube.com/playlist?list=PLvnkiiIjVHo-9LtGqdjjBt9cASbAZ34ih",
+    "https://www.youtube.com/watch?v=5ebhIyomAW0",
+    "https://www.youtube.com/watch?v=tU0ZNL2Cqvw",
+    "https://www.youtube.com/watch?v=BRpLLqNlPjA",
+    "https://www.youtube.com/watch?v=HVFdpnsoCdk",
+    "https://www.youtube.com/watch?v=hTEymPMUmgY",
+    "https://www.youtube.com/watch?v=jX-c92DYCLs",
+    "https://www.youtube.com/watch?v=f10Roie996o",
+    "https://www.youtube.com/watch?v=IDHnRmq1VZo"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "Curso de fotografía móvil - La composición Capítulo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=IEMt2e7w3jw&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://www.youtube.com/shorts/fC06M__AXgs",
+    "https://www.youtube.com/watch?v=uEoncO8InWg",
+    "https://www.youtube.com/watch?v=SN3EUAvkMJo",
+    "https://www.youtube.com/watch?v=kNcXMqYaKqM",
+    "https://www.youtube.com/watch?v=K8YNfmQubok",
+    "https://www.youtube.com/watch?v=g50gaWj5HcM",
+    "https://www.youtube.com/watch?v=TK3rAqcqkn0",
+    "https://www.youtube.com/watch?v=AW5iR3l7JX0",
+    "https://www.youtube.com/watch?v=-uMAOtsuz-U"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "Curso de fotografía móvil - Edición y retoque Capítulo StratosTech",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLSpgcjZTuDM5I2Kiho78kUvfVlFYZ7Z3J",
+    "https://www.youtube.com/playlist?list=PLKrIQ-wOJ94C6Mh4Bh2NdoXPHfVRVGte-",
+    "https://www.youtube.com/watch?v=ssRqNDltqPQ",
+    "https://www.youtube.com/watch?v=z88OxUyjkqY",
+    "https://www.youtube.com/playlist?list=PLiaqdAwaW2Q_codwyrpkyeMRpFqGP6T4F",
+    "https://www.youtube.com/watch?v=aXV6R9CsqLo",
+    "https://m.youtube.com/watch?v=dg8qnbbeb0E",
+    "https://www.youtube.com/watch?v=IPAXjN1HeG0",
+    "https://www.youtube.com/watch?v=OP6ldp9bGE8",
+    "https://www.youtube.com/playlist?list=PLCkARKC--sHQ0-O7nnNYFaK5a6xI0tsJL"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "retratos con el celular consejos cómo hacer mejores fotos de personas luz ángulo fondo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=LyZSg3yXjgg",
+    "https://www.youtube.com/shorts/lNW5KF9Aus0",
+    "https://www.youtube.com/watch?v=pVEhjbcP-_0",
+    "https://www.youtube.com/watch?v=00e_9luVgHM",
+    "https://www.youtube.com/watch?v=7HvpzAAi6yg",
+    "https://www.youtube.com/watch?v=V9CXvhTr7Po",
+    "https://www.youtube.com/watch?v=BSbKWNpNWpk",
+    "https://www.youtube.com/shorts/bf5O-u4Hb3E",
+    "https://www.youtube.com/shorts/ALD9WNAzc14",
+    "https://www.youtube.com/watch?v=ZrS2soZAYtA"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "modo pro celular ISO velocidad de obturación balance de blancos explicado Android iPhone fotos nocturnas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=xL_W0KY2aCQ",
+    "https://www.youtube.com/shorts/MA7P4pf9L4Y?cbrd=1",
+    "https://m.youtube.com/watch?pp=ygUPI2FuZHJvaWRwcm90aXBz&v=xKCI1pOT2Gc",
+    "https://www.youtube.com/watch?v=HcjVTzy07P4",
+    "https://www.youtube.com/watch?v=tuHnz8yBEno&vl=en",
+    "https://www.youtube.com/watch?v=FMiJ97s7B18",
+    "https://www.youtube.com/watch?v=xpOHtDWXEtM",
+    "https://www.youtube.com/watch?v=GUz2t1NSQJY",
+    "https://www.youtube.com/watch?v=c82vTNw0Fl4"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "Lightroom móvil tutorial en español edición básica fotos celular Adobe",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=8KkkF8w0x14",
+    "https://www.youtube.com/watch?v=IWDNY0bj00M",
+    "https://www.youtube.com/watch?v=8c95ZS0pi_s",
+    "https://www.youtube.com/watch?v=RoFLODAwszI",
+    "https://www.youtube.com/watch?v=NqWz6JknwDQ",
+    "https://www.youtube.com/watch?v=egjWhlrDr7o",
+    "https://www.youtube.com/watch?v=MU90sq6T-hY",
+    "https://www.youtube.com/watch?v=YRiH8nA7i7w",
+    "https://www.youtube.com/watch?v=KIm5F-CeMYI",
+    "https://www.youtube.com/watch?v=yqvpCaFp948"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "Paula Barber Fotografía Episodio curso fotografía con celular composición luz retratos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLKrIQ-wOJ94C6Mh4Bh2NdoXPHfVRVGte-",
+    "https://www.youtube.com/channel/UCPGcK9iqryGmsVgThQTXQ2A",
+    "https://www.youtube.com/watch?v=U2UsaSYbmMs",
+    "https://www.youtube.com/watch?v=qdg3t8Wy3i4",
+    "https://www.youtube.com/playlist?list=PLSpgcjZTuDM5I2Kiho78kUvfVlFYZ7Z3J",
+    "https://www.youtube.com/watch?v=3mSyClZnJLc",
+    "https://www.youtube.com/watch?v=OP6ldp9bGE8",
+    "https://www.youtube.com/watch?v=fZMbiWpaQEI",
+    "https://www.youtube.com/watch?v=_SKK67m-4pg",
+    "https://www.youtube.com/watch?v=HJAq_domBaQ"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "composición fotos con el móvil encuadre líneas simetría primer plano trucos fotografía móvil español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=Lr7ohOGbaG4",
+    "https://www.youtube.com/shorts/RzYbNyxQyBA",
+    "https://www.youtube.com/watch?v=f7nt49HXNJk",
+    "https://www.youtube.com/shorts/Aqlwtk1yEQE",
+    "https://www.youtube.com/watch?v=Rw_gg44SYv4",
+    "https://m.youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=9k1J5y_6HQA",
+    "https://www.youtube.com/watch?v=csq9LAye8Pc",
+    "https://www.youtube.com/watch?v=ynt_g2oA6T0",
+    "https://www.youtube.com/watch?v=r0Uf0VQ-cgc",
+    "https://m.youtube.com/shorts/rhoMm2dhBBk"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "cómo hacer fotos de noche con el móvil modo noche trípode consejos poca luz",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/shorts/lNW5KF9Aus0",
+    "https://www.youtube.com/watch?v=naJJT4ADPlA",
+    "https://www.youtube.com/watch?v=CywMSZxSnbQ",
+    "https://www.youtube.com/shorts/RT8lAKVHdqs",
+    "https://www.youtube.com/watch?v=s0FJ33-t2AI",
+    "https://m.youtube.com/watch?pp=ygULI2xvd3BpY3R1cmU%3D&v=BkjW0L5NBmE",
+    "https://www.youtube.com/watch?v=Gchl4WY12Wc",
+    "https://www.youtube.com/watch?v=BGOsX68U6iI",
+    "https://www.youtube.com/watch?v=xpOHtDWXEtM",
+    "https://www.youtube.com/watch?v=MvDjD8I3eg8"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "CURSO GRATIS PARA EDITAR FOTOS CON MÓVIL Leo Baquero Parte 2/4 color",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=F2MFWHBHUxE",
+    "https://www.youtube.com/playlist?list=PLTukPelH6ee4SDVua6stOx6jH9oF_PT-T",
+    "https://www.youtube.com/watch?v=GQZr8Xq7E2A",
+    "https://www.youtube.com/watch?v=wASw7HI-sJs",
+    "https://www.youtube.com/watch?v=gk4XMkYqWPY",
+    "https://youtube.com/watch?pp=ygUMI2VkaWNpb25mb3Rv&v=NqWz6JknwDQ",
+    "https://www.youtube.com/watch?v=AVporYn5j6s",
+    "https://www.youtube.com/watch?v=a2unt-CWuZc",
+    "https://www.youtube.com/playlist?list=PLSpgcjZTuDM5I2Kiho78kUvfVlFYZ7Z3J",
+    "https://www.youtube.com/watch?v=qIBbcvFRurM"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": 2984344,
+  "busquedas": 15,
+  "usd": 1.0,
+  "segundos": 614,
+  "fetches": 77,
+  "usd_asesor_opus": 0.0,
+  "medido": "orquestador, transcripción del subagente: usd = claude-sonnet-5-5 a precio de lista; usd_asesor_opus = llamadas al asesor (claude-opus-5-5, in 4 / out 20 por M) aparte; segundos = activos (tope 10 min por intervalo)"
+ }
+}

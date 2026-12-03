@@ -1,0 +1,1276 @@
+{
+ "tema_id": "T12",
+ "generador": "agente-r2 (claude-sonnet-5-5 subagente, playbook v2)",
+ "notas": "Sin temario: lista propia de 16 bloques esenciales de cocina básica y nutrición desde cero (mapa_temario). Ritmo 3 h/sem x 4 semanas = 12 h; horas_totales = Σ minutos/60 + Σ práctica = 12.00 h: los recursos suman 151 min (2.5 h) y la práctica carga el resto. Un recurso por idea: 16 pasos, 1 recurso cada uno. Minutos estimados (minutos_estimado: true) en los 4 artículos, por conteo de palabras leído en la página (≈ 200 palabras/min); los videos usan lengthSeconds observado. Señales: vistas y fecha de publicación observadas en la página de cada video; likes y rating = null (no observados); artículos de dominio institucional con la fecha de la página (la guía CDMX no muestra fecha, null). Fuente local: 4 artículos de gobierno o universidad de México (Senasica, UNAM, CDMX, Profeco), la NOM-051 mexicana explicada por Katy Quevedo y 3 videos de recetas mexicanas por su título o canal (Jauja Cocina Mexicana, Cocina Fresca, arroz blanco mexicano). No pude verificar el país de los demás canales y no lo afirmo; sus técnicas son universales. Limitaciones: 70 °C es la cifra OMS vía Senasica; la NOM-251 mexicana pide 74 °C para aves (visto en un resultado de búsqueda, no usado como recurso). Arroz: el video elegido (5,225 vistas) está apenas sobre el umbral de 5,000; los otros videos de arroz que revisé tenían 4,266 y 4,807 vistas. Quedan fuera: la Jarra del Buen Beber, la tabla nutrimental y la lista de ingredientes de la etiqueta (no busqué un recurso específico; el PDF de lectura de etiquetas de la CDMX dio 404 tras el redirect), frituras y cocción al vapor (solo nombradas en el paso 7). La práctica del paso 13 requiere un horno. Autores: ningún autor o canal repite más de 1 recurso (máx. 1 de 16). Presupuesto 0 USD: los alimentos de la práctica no cuentan como costo de recursos. costo_generacion.fetches (103) = 13 WebFetch + 11 curl + 46 páginas de video (yt.py) + 13 descripciones de video (desc.py) + 20 comprobaciones de liveness (live.py); no incluye las ejecuciones de check.py.",
+ "mapa_temario": [
+  {
+   "subtema": "Higiene e inocuidad en la cocina: las 5 claves",
+   "paso": 1
+  },
+  {
+   "subtema": "Nutrientes: macronutrientes y micronutrientes",
+   "paso": 2
+  },
+  {
+   "subtema": "Alimentación balanceada: Plato del Bien Comer",
+   "paso": 3
+  },
+  {
+   "subtema": "Leer etiquetas: sellos de advertencia NOM-051",
+   "paso": 4
+  },
+  {
+   "subtema": "Utensilios y equipo básico",
+   "paso": 5
+  },
+  {
+   "subtema": "Cuchillo y cortes básicos",
+   "paso": 6
+  },
+  {
+   "subtema": "Métodos de cocción: calor seco y húmedo",
+   "paso": 7
+  },
+  {
+   "subtema": "Hervir: huevo duro y control de tiempo",
+   "paso": 8
+  },
+  {
+   "subtema": "Leguminosas: frijoles de la olla",
+   "paso": 9
+  },
+  {
+   "subtema": "Saltear, sofreír y rehogar",
+   "paso": 10
+  },
+  {
+   "subtema": "Cereales: arroz blanco",
+   "paso": 11
+  },
+  {
+   "subtema": "Cocción segura de pollo (pechuga a la sartén)",
+   "paso": 12
+  },
+  {
+   "subtema": "Horno: verduras asadas",
+   "paso": 13
+  },
+  {
+   "subtema": "Planear menú semanal y lista de compras",
+   "paso": 14
+  },
+  {
+   "subtema": "Conservar, rotar alimentos y manejar sobras",
+   "paso": 15
+  },
+  {
+   "subtema": "Integración: comida completa",
+   "paso": 16
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "tablas, esponja, trapos y refrigerador de tu cocina (nada que enseñar antes)"
+   ],
+   "visto_en": []
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "alimentos de tu cocina (práctica); sin herramienta nueva"
+   ],
+   "visto_en": []
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "nutrientes (macro y micro) para ubicar el aporte de cada grupo",
+    "comidas que ya sabes preparar"
+   ],
+   "visto_en": [
+    2
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "nutrientes y porciones (para comparar productos)"
+   ],
+   "visto_en": [
+    2
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "lavado de utensilios (clave 1)",
+    "ollas, sartén, tabla y cuchillo de tu cocina (inventario)"
+   ],
+   "visto_en": [
+    1
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "cuchillo y tabla del inventario",
+    "lavado de tabla y cuchillo (clave 1)"
+   ],
+   "visto_en": [
+    5,
+    1
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "limpieza de utensilios (clave 1)",
+    "platillos que ya conoces (práctica)"
+   ],
+   "visto_en": [
+    1
+   ]
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "hervir (calor húmedo)",
+    "olla del inventario",
+    "lavado de manos con huevo crudo y refrigerar antes de 2 h (claves 1 y 4)"
+   ],
+   "visto_en": [
+    7,
+    5,
+    1
+   ]
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "hervir (calor húmedo)",
+    "olla con tapa",
+    "refrigerar antes de 2 h (clave 4)"
+   ],
+   "visto_en": [
+    7,
+    8,
+    5,
+    1
+   ]
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "cortes de cebolla, jitomate y calabacita",
+    "calor seco en sartén",
+    "sartén del inventario"
+   ],
+   "visto_en": [
+    6,
+    7,
+    5
+   ]
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "sofrito de cebolla y ajo",
+    "hervir tapado (calor húmedo)",
+    "olla con tapa"
+   ],
+   "visto_en": [
+    10,
+    8,
+    5
+   ]
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "sartén y calor seco",
+    "clave 2 y clave 3 (70 °C)",
+    "cortes de la ensalada"
+   ],
+   "visto_en": [
+    10,
+    1,
+    6
+   ]
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "cortes de calabacita, zanahoria y cebolla",
+    "calor seco como método",
+    "horno y charola: equipo que debes tener; ningún paso lo enseña y la práctica lo declara"
+   ],
+   "visto_en": [
+    6,
+    7
+   ]
+  },
+  {
+   "paso": 14,
+   "usa": [
+    "tres grupos del plato",
+    "sellos de los productos",
+    "platillos de los pasos 8–13"
+   ],
+   "visto_en": [
+    3,
+    4,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "paso": 15,
+   "usa": [
+    "5 °C y 2 h (clave 4)",
+    "frijoles del paso 9 y arroz del paso 11",
+    "caducidad y consumo preferente: se enseña en el recurso de este mismo paso"
+   ],
+   "visto_en": [
+    1,
+    9,
+    11
+   ]
+  },
+  {
+   "paso": 16,
+   "usa": [
+    "sofrito y salteado",
+    "pechuga a la sartén y ensalada",
+    "tres grupos",
+    "claves de higiene y refrigeración de sobras",
+    "caldo de lentejas: hervir y sofrito"
+   ],
+   "visto_en": [
+    10,
+    12,
+    6,
+    3,
+    1,
+    15,
+    8
+   ]
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Inocuidad en casa: las 5 claves (limpieza, separar crudo y cocido, cocción completa, temperaturas seguras, agua y materias primas)",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Aplicar las 5 claves en tu cocina",
+    "Recordar 70 °C de cocción, 60 °C para mantener caliente, 5 °C o menos para refrigerar y máximo 2 h a temperatura ambiente"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Nutrientes: macronutrientes y micronutrientes",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Distinguir carbohidratos, grasas y proteínas de vitaminas y minerales",
+    "Decir qué aporta cada uno y dónde se encuentra"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Plato del Bien Comer (tres grupos y porciones)",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Nombrar los tres grupos del plato",
+    "Armar una comida y un día de comidas con los tres grupos"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Etiquetado frontal de advertencia (NOM-051)",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Reconocer los sellos de advertencia y las leyendas",
+    "Comparar dos productos por número de sellos"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Utensilios y equipo básico de cocina",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Reconocer los 10 utensilios básicos",
+    "Decidir qué tienes, qué te falta y qué puedes improvisar"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Cuchillo y cortes básicos",
+   "prerrequisitos": [
+    "c1",
+    "c5"
+   ],
+   "objetivos": [
+    "Sostener el cuchillo y guiarlo con la garra",
+    "Cortar cebolla, zanahoria y jitomate con piezas parejas"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Métodos de cocción: calor seco y calor húmedo",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Clasificar un platillo por su método de cocción",
+    "Elegir un método para cada alimento"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Hervir y controlar el tiempo (huevo duro)",
+   "prerrequisitos": [
+    "c1",
+    "c7"
+   ],
+   "objetivos": [
+    "Cocer un huevo al punto que quieres",
+    "Enfriarlo y guardarlo con seguridad"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Cocer leguminosas: frijoles de la olla",
+   "prerrequisitos": [
+    "c7",
+    "c8"
+   ],
+   "objetivos": [
+    "Cocer frijoles hasta que estén suaves",
+    "Sazonar con sal y aromáticos"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Saltear, sofreír y rehogar",
+   "prerrequisitos": [
+    "c6",
+    "c7"
+   ],
+   "objetivos": [
+    "Distinguir saltear, sofreír y rehogar",
+    "Saltear verduras sin quemarlas"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Cocer arroz blanco mexicano (sofrito y absorción)",
+   "prerrequisitos": [
+    "c8",
+    "c10"
+   ],
+   "objetivos": [
+    "Medir arroz y agua en proporción 1:2",
+    "Cocer arroz suelto sin destapar la olla"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Cocinar pollo de forma segura (pechuga a la sartén)",
+   "prerrequisitos": [
+    "c1",
+    "c10"
+   ],
+   "objetivos": [
+    "Cocer una pechuga sin zonas rosadas",
+    "Evitar la contaminación cruzada con carne cruda"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Calor seco en horno: verduras asadas",
+   "prerrequisitos": [
+    "c6",
+    "c7"
+   ],
+   "objetivos": [
+    "Preparar y hornear verduras sin que se peguen",
+    "Ajustar tiempo según el tamaño de las piezas"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Planear el menú semanal y la lista de compras",
+   "prerrequisitos": [
+    "c3",
+    "c4"
+   ],
+   "objetivos": [
+    "Armar un menú de 5 comidas con los tres grupos",
+    "Escribir una lista de compras agrupada y basada en lo que ya tienes"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Conservar alimentos y sobras: refrigerar, rotar, fechas",
+   "prerrequisitos": [
+    "c1",
+    "c4"
+   ],
+   "objetivos": [
+    "Guardar sobras de forma segura",
+    "Distinguir caducidad de consumo preferente"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Integrar: preparar una comida completa",
+   "prerrequisitos": [
+    "c6",
+    "c9",
+    "c10",
+    "c12",
+    "c14",
+    "c15"
+   ],
+   "objetivos": [
+    "Cocinar una comida con los tres grupos del plato, higiene y cocción segura"
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Aplicar en tu cocina las 5 claves de inocuidad y citar las temperaturas clave (70 °C, 60 °C, 5 °C, 2 h).",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/senasica/articulos/como-contribuimos-a-la-inocuidad-desde-casa?idiom=es",
+     "tipo": "articulo",
+     "titulo": "¿Cómo contribuimos a la inocuidad desde casa?",
+     "autor": "SENASICA (Gobierno de México)",
+     "idioma": "es",
+     "minutos": 2,
+     "costo_usd": 0,
+     "minutos_estimado": true,
+     "por_que": "Agrega: las 5 claves de la OMS en lenguaje de cocina doméstica con las cifras que se usan en toda la ruta (70 °C, 60 °C, 5 °C, 2 h); es la base de higiene de los pasos siguientes · Autoridad: organismo oficial de México (Senasica, gob.mx), artículo de 2016 sobre las claves de la OMS.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-06-01"
+     },
+     "obtenido_con": "q-001"
+    }
+   ],
+   "practica": "Haz una lista de verificación de 5 filas (una por clave) y evalúa tu cocina con ella: estado de tablas, esponja, trapos, lugar donde guardas la carne cruda y si tu refrigerador está frío. Corrige al menos 3 puntos (por ejemplo, tabla separada para carne cruda, trapo limpio, crudos abajo en el refrigerador). Éxito: lista de 5 filas con sí/no y 3 correcciones hechas. (~25 min)"
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Distinguir macronutrientes de micronutrientes y decir qué aporta cada uno.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=oCsk56KWmT4",
+     "tipo": "video",
+     "titulo": "Nutrición | Macronutrientes y Micronutrientes | 3º ESO",
+     "autor": "Bioprofe Ana",
+     "idioma": "es",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: separa en un solo video carbohidratos, grasas, proteínas, minerales y vitaminas con ejemplos (capítulos por nutriente), sin entrar aún en cómo armar un plato · Autoridad: canal educativo de ciencias con 68,208 vistas observadas; nivel escolar con contenido universal, no depende del país.",
+     "senales": {
+      "vistas": 68208,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-10-13"
+     },
+     "obtenido_con": "q-004"
+    }
+   ],
+   "practica": "Elige 10 alimentos de tu cocina y llena una tabla: nutriente principal (carbohidrato, grasa o proteína) y, si el video lo menciona, una vitamina o mineral que aporta. Éxito: 10 filas completas y al menos un alimento de cada macronutriente. (~25 min)"
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Armar un día de comidas con los tres grupos del Plato del Bien Comer.",
+   "recursos": [
+    {
+     "url": "https://gaceta.facmed.unam.mx/index.php/2018/05/28/plato-del-bien-comer-herramienta-para-la-salud/",
+     "tipo": "articulo",
+     "titulo": "Plato del bien comer: herramienta para la salud",
+     "autor": "Gaceta Facultad de Medicina, UNAM (V. Cuatecatl)",
+     "idioma": "es",
+     "minutos": 3,
+     "costo_usd": 0,
+     "minutos_estimado": true,
+     "por_que": "Agrega: pasa de nutrientes a una guía de comida mexicana con tres grupos, 5 porciones diarias de frutas y verduras y tres comidas con dos colaciones · Autoridad: Gaceta de la Facultad de Medicina de la UNAM (universidad pública de México), 2018.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018-05-28"
+     },
+     "obtenido_con": "q-017"
+    }
+   ],
+   "practica": "Diseña un día completo (desayuno, comida, cena y 2 colaciones) con comidas que ya sabes preparar. En cada comida marca qué alimento cubre cada grupo del plato y cuenta tus porciones de frutas y verduras. Éxito: cada comida principal con al menos un alimento de cada grupo y 5 porciones de frutas y verduras en el día. (~30 min)"
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Leer los sellos de advertencia de un empaque y comparar dos productos.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Irnrd6Dcf7s",
+     "tipo": "video",
+     "titulo": "NUEVO ETIQUETADO DE ALIMENTOS | Sellos nutricionales | NOM 051 | México 2020 | Cómo leer etiquetas",
+     "autor": "Katy Quevedo",
+     "idioma": "es",
+     "minutos": 13,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué significa cada octágono de la NOM-051 y por qué existe, con capítulos de descripción de sellos y perfil de nutrimentos; sirve para elegir qué comprar antes de planear el menú · Autoridad: 31,020 vistas observadas; trata una norma oficial mexicana.",
+     "senales": {
+      "vistas": 31020,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-09-18"
+     },
+     "obtenido_con": "q-005"
+    }
+   ],
+   "practica": "Reúne 5 empaques (en tu casa o en una tienda). Anota cuántos sellos y qué leyendas trae cada uno y ordénalos de menos a más sellos. Para 2 productos del mismo tipo (por ejemplo dos cereales) decide cuál comprarías y explica en una frase por qué. Éxito: tabla de 5 productos con sellos y leyendas y una comparación argumentada. (~35 min)"
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Reconocer los 10 utensilios básicos y decidir qué tienes, qué te falta y qué puedes improvisar.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=KLgZRTWhzNA",
+     "tipo": "video",
+     "titulo": "10 Utensilios basicos de cocina para aprender a cocinar",
+     "autor": "Jatna Cooks",
+     "idioma": "es",
+     "minutos": 16,
+     "costo_usd": 0,
+     "por_que": "Agrega: la lista de herramientas que usarás en los pasos de corte, hervido, salteado y horno, para no improvisar a medias · Autoridad: 57,284 vistas observadas; canal de cocina para principiantes.",
+     "senales": {
+      "vistas": 57284,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018-10-03"
+     },
+     "obtenido_con": "q-016"
+    }
+   ],
+   "practica": "Haz un inventario de tu cocina frente a los 10 utensilios del video: tienes / te falta / puedes improvisar con lo que ya hay (presupuesto 0). Confirma que tienes al menos olla con tapa, sartén, tabla, cuchillo y cuchara. Éxito: tabla de 10 filas y una lista de lo que te falta para los pasos siguientes, con su sustituto. (~20 min)"
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Usar el cuchillo con seguridad y cortar verduras en piezas parejas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=zVZzlsGN0Z8",
+     "tipo": "video",
+     "titulo": "8 técnicas de corte que debes dominar en la cocina",
+     "autor": "Umami (chef Kenyi Heanna)",
+     "idioma": "es",
+     "minutos": 22,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo agarrar el cuchillo, la garra, el afilado con chaira y los cortes básicos, todo con un chef profesional y con la tabla y el cuchillo del paso anterior · Autoridad: 24,709 vistas observadas, chef profesional como instructor; técnica universal.",
+     "senales": {
+      "vistas": 24709,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-09-16"
+     },
+     "obtenido_con": "q-003"
+    }
+   ],
+   "practica": "Con tu cuchillo y una tabla firme (sobre un paño húmedo), corta 1 cebolla en cubos, 2 zanahorias en rodajas y bastones y 2 jitomates en cubos, aplicando la garra. Éxito: ningún corte con las yemas expuestas, piezas del mismo tipo con tamaño parejo (dentro de unos 2 mm entre sí) y tabla y cuchillo lavados al terminar (clave 1 del paso 1). (~40 min)"
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Clasificar un platillo por su método de cocción (calor seco o húmedo) y elegir el método.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=BP-jsFlEa6o",
+     "tipo": "video",
+     "titulo": "LOS MÉTODOS DE COCCIÓN | TÉCNICAS CULINARIAS",
+     "autor": "Vegan Lecter",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: la transmisión del calor y los tipos de cocción (hervir, vapor, saltear, hornear, freír) con vegetales; es el mapa general que usan los pasos de huevo, frijoles, saltear, arroz, pollo y horno, que aquí no se repiten · Autoridad: 81,867 vistas observadas; explica fundamentos aplicables a cualquier cocina.",
+     "senales": {
+      "vistas": 81867,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-10-06"
+     },
+     "obtenido_con": "q-009"
+    }
+   ],
+   "practica": "Escribe 10 platillos que comes en una semana (por ejemplo frijoles, huevo, pollo, arroz) y para cada uno anota el método principal con calor seco o húmedo y un alimento de tu cocina que cocerías con otro método. Éxito: 10 filas, cada una con método y justificación de una frase. (~25 min)"
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Cocer huevo duro al punto deseado, enfriarlo y pelarlo.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=hRqPm1J-q-4",
+     "tipo": "video",
+     "titulo": "¿Cómo cocinar y pelar Huevos duros? - Ciencia y Cocina",
+     "autor": "Heinz Wuth - Ciencia y Cocina",
+     "idioma": "es",
+     "minutos": 21,
+     "costo_usd": 0,
+     "por_que": "Agrega: el hervido con control de tiempo aplicado a un solo alimento (por qué la yema se pone verde, qué pasa si no se enfría) con capítulos por problema · Autoridad: 285,385 vistas observadas, canal de divulgación de ciencia y cocina de un cocinero con libro propio.",
+     "senales": {
+      "vistas": 285385,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-02-21"
+     },
+     "obtenido_con": "q-007"
+    }
+   ],
+   "practica": "Cuece 3 huevos con tiempos distintos contando desde que el agua hierve (por ejemplo 7, 10 y 13 min), enfría con agua fría o hielo, pela y corta cada uno. Anota color de yema, textura y si se pela sin romper. Guarda los que sobren en el refrigerador antes de 2 h (clave 4 del paso 1) y lávate las manos antes y después de manipular huevo crudo. Éxito: tabla de 3 tiempos con yema descrita y elección de tu punto favorito. (~35 min)"
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Cocer frijoles de la olla hasta que estén suaves y sazonados.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=53OSouvZmhU&xstg=CAMSBhUDze3xHw%3D%3D",
+     "tipo": "video",
+     "titulo": "Frijoles de la Olla. Frijoles Mexicanos",
+     "autor": "Jauja Cocina Mexicana",
+     "idioma": "es",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: el procedimiento mexicano completo de frijoles de olla (lavado, agua, aromáticos, sal) que aplica el hervido del paso 8 a una leguminosa · Autoridad: 2,121,358 vistas observadas, canal de cocina mexicana.",
+     "senales": {
+      "vistas": 2121358,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2014-04-20"
+     },
+     "obtenido_con": "q-008"
+    }
+   ],
+   "practica": "Cuece 250 g de frijol en olla siguiendo el video y prueba un grano cada 20 min cerca del final. Anota hora de inicio y hora en que quedó suave. Enfría y guarda una porción en recipiente tapado en el refrigerador antes de 2 h (clave 4). Éxito: granos que se aplastan con el tenedor, caldo que cubre los frijoles y tiempo total anotado. (~50 min de tu atención; el resto de la cocción es tiempo pasivo y no se cuenta)"
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Distinguir saltear, sofreír y rehogar y saltear verduras sin quemarlas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=BFCXpkCbfJI",
+     "tipo": "video",
+     "titulo": "Diferencias entre SALTEAR, SOFREÍR y REHOGAR",
+     "autor": "Evacuinera",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: el calor seco en sartén con poca grasa que el paso 7 solo nombró, separado en tres técnicas con tiempos · Autoridad: 21,611 vistas observadas en su página de YouTube.",
+     "senales": {
+      "vistas": 21611,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-09-18"
+     },
+     "obtenido_con": "q-009"
+    }
+   ],
+   "practica": "Corta 1/2 cebolla, 1 jitomate y 1 calabacita (cortes del paso 6), sofríe la cebolla y el jitomate en poco aceite y saltea la calabacita a fuego medio-alto. Anota qué hiciste en cada técnica. Éxito: verduras con color y sin partes quemadas, y una frase tuya que defina saltear, sofreír y rehogar. (~40 min)"
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Cocer arroz blanco suelto con la proporción 1:2 de arroz y agua.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=VJ1GYy3lo1s",
+     "tipo": "video",
+     "titulo": "ARROZ BLANCO MEXICANO (con porciones exactas para que te quede perfecto)",
+     "autor": "Recetas en corto",
+     "idioma": "es",
+     "minutos": 3,
+     "costo_usd": 0,
+     "por_que": "Agrega: la receta de arroz blanco mexicano con proporciones exactas y el tiempo tapado, que aplica el sofrito del paso 10 y el hervido del paso 8 a un cereal · Autoridad: sólo alcanzó 5,225 vistas observadas (cerca del umbral de 5,000); sin alternativa con más vistas en español mexicano tras dos búsquedas de arroz (q-008, q-014).",
+     "senales": {
+      "vistas": 5225,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-05-06"
+     },
+     "obtenido_con": "q-014"
+    }
+   ],
+   "practica": "Cuece 1 taza de arroz con 2 tazas de agua, cebolla y ajo (como el video), sin destapar la olla durante el tiempo indicado. Mide siempre con el mismo vaso. Éxito: arroz con granos sueltos, sin zona cruda ni pegada, y una nota con la proporción usada. (~35 min)"
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Cocer una pechuga de pollo en sartén sin zonas rosadas y sin contaminar otros alimentos.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=OjqJgP444ac",
+     "tipo": "video",
+     "titulo": "COMO ASAR PECHUGA DE POLLO en SARTÉN Jugosas y Doraditas TIPS para comida o cena",
+     "autor": "Cocina con Leyla",
+     "idioma": "es",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: demostración de pechuga a la sartén que aplica el calor seco del paso 10 a una carne de ave, la que más exige las claves 2 y 3 del paso 1 · Autoridad: 266,645 vistas observadas, canal de recetas.",
+     "senales": {
+      "vistas": 266645,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-07-14"
+     },
+     "obtenido_con": "q-013"
+    }
+   ],
+   "practica": "Cuece 1 pechuga siguiendo el video, con tabla y cuchillo exclusivos para pollo crudo y lavado de manos y utensilios antes de pasar a la ensalada (clave 2 del paso 1). Comprueba que el centro llegue a 70 °C con termómetro o, sin termómetro, que no quede rosado y los jugos salgan claros. Prepara una ensalada con los cortes del paso 6. Éxito: pechuga sin zona rosada ni quemada, y ensalada lista. (~35 min)"
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Preparar verduras asadas al horno sin que se peguen y con las piezas bien cocidas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=H5OIbuVr8RA",
+     "tipo": "video",
+     "titulo": "Verduras Al Horno: Por ESTO Se Te Pegan (Receta Muy Detallada Con Trucos)",
+     "autor": "Paulina Cocina",
+     "idioma": "es",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: el calor seco de horno (los pasos anteriores usaron sartén y olla) con trucos para que no se peguen y tiempo según el tamaño de las piezas · Autoridad: 1,956,155 vistas observadas en su página de YouTube; receta detallada.",
+     "senales": {
+      "vistas": 1956155,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-10-16"
+     },
+     "obtenido_con": "q-015"
+    }
+   ],
+   "practica": "Con tu horno (necesitas uno, o un horno de tostador), corta calabacita, zanahoria y cebolla con los cortes del paso 6 y hornéalas con la temperatura y el tiempo que da el video. Revisa a la mitad de la cocción. Éxito: verduras tiernas por dentro, doradas y sin pegarse a la charola, y una nota de temperatura y tiempo que usaste. (~35 min)"
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Planear 5 comidas con los tres grupos y una lista de compras agrupada.",
+   "recursos": [
+    {
+     "url": "https://www.salud.cdmx.gob.mx/avances/salud-en-tu-vida-salud-para-el-bienestar/guia-de-compra-saludable-con-saludentuvida",
+     "tipo": "articulo",
+     "titulo": "Guía de compra saludable con #SaludEnTuVida",
+     "autor": "Secretaría de Salud de la Ciudad de México",
+     "idioma": "es",
+     "minutos": 2,
+     "costo_usd": 0,
+     "minutos_estimado": true,
+     "por_que": "Agrega: pasa del plato de un día al menú semanal y a la lista de compras ordenada por categorías y según lo que ya tienes · Autoridad: Secretaría de Salud de la CDMX (gobierno local de México); la página no muestra fecha de publicación.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-020"
+    }
+   ],
+   "practica": "Arma un menú de 5 comidas principales con platillos de los pasos 8–13 (huevo, frijoles, verduras salteadas, arroz, pollo, verduras al horno) y una lista de compras agrupada por categorías (verduras y frutas, cereales, leguminosas, origen animal), tachando lo que ya tienes. Revisa los sellos de 3 productos de la lista (paso 4). Éxito: cada comida con los tres grupos y lista agrupada sin repetir lo que ya tienes. (~45 min)"
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Guardar y rotar alimentos y sobras de forma segura y leer la fecha de caducidad.",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/profeco/articulos/fecha-de-caducidad-y-de-consumo-preferente",
+     "tipo": "articulo",
+     "titulo": "Fecha de caducidad y de consumo preferente",
+     "autor": "Profeco (Gobierno de México)",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "minutos_estimado": true,
+     "por_que": "Agrega: la diferencia entre caducidad y consumo preferente, la rotación del producto más antiguo y los recipientes herméticos, que complementan el 'refrigerar a 5 °C y 2 h' del paso 1 · Autoridad: Procuraduría Federal del Consumidor, artículo de 2021 en gob.mx.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-09-22"
+     },
+     "obtenido_con": "q-012"
+    }
+   ],
+   "practica": "Reorganiza tu refrigerador: crudos abajo y separados de cocidos, recipientes tapados con fecha en cinta, lo más viejo al frente, y guarda una porción de frijoles del paso 9 y de arroz del paso 11. Lee en 3 productos la fecha de caducidad o de consumo preferente. Éxito: lista de 6 puntos cumplidos (crudos abajo, fechas escritas, rotación, recipientes tapados, 3 fechas leídas, refrigerador frío). (~35 min)"
+  },
+  {
+   "n": 16,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Cocinar una comida completa que reúna higiene, cortes, cocción segura y plato balanceado.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=C6kA6uTim_Q",
+     "tipo": "video",
+     "titulo": "¿Cómo preparar Sopa de Lentejas a la Mexicana? - Cocina Fresca",
+     "autor": "Cocina Fresca",
+     "idioma": "es",
+     "minutos": 2,
+     "costo_usd": 0,
+     "por_que": "Agrega: una receta nueva que combina sofrito de jitomate y ajo con una leguminosa distinta al frijol, para armar el platillo de proyecto · Autoridad: 74,200 vistas observadas en su página de YouTube.",
+     "senales": {
+      "vistas": 74200,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2015-05-18"
+     },
+     "obtenido_con": "q-021"
+    }
+   ],
+   "practica": "Cocina una comida completa para ti y otra persona: sopa de lentejas (video, con las cantidades que da), pechuga a la sartén con ensalada (paso 12), tortillas y una fruta. Revisa tu mesa con la lista de las 5 claves (paso 1) y con los tres grupos (paso 3). Éxito: un alimento de cada grupo, pechuga sin zona rosada, sobras guardadas en menos de 2 h y una nota con 3 cosas que mejorarías. (~59 min)"
+  }
+ ],
+ "horas_totales": 12.0,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "inocuidad de alimentos cuatro claves lavado de manos contaminación cruzada cocinar enfriar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://iris.who.int/server/api/core/bitstreams/567757ef-976b-4e02-96fc-6d64a7d3c420/content",
+    "https://www3.paho.org/hq/dmdocuments/manual-manipuladores-alimentos-2014.pdf",
+    "https://www3.paho.org/par/dmdocuments/5%20Claves%20Final%20Imprenta%20INAN%2009.pdf",
+    "https://iris.who.int/server/api/core/bitstreams/2deeed0d-dcf3-4f66-9de3-27c928e5faaf/content",
+    "https://www3.paho.org/hq/dmdocuments/2010/5_claves_esp.pdf",
+    "https://www.gob.mx/senasica/articulos/como-contribuimos-a-la-inocuidad-desde-casa?idiom=es",
+    "https://www.gob.mx/semarnat/articulos/la-inocuidad-de-los-alimentos-es-asunto-de-todos-y-todas",
+    "https://www.gob.mx/cms/uploads/attachment/file/1102887/GU_A_ABC_ESPA_OL_10-09-26.pdf",
+    "http://www.dgis.salud.gob.mx/infografias/09InocuidadAlimentos.pdf",
+    "https://zacatlan.gob.mx/normativa/nacional/NORMa%20oficial%20NOM-093-SSA%20PRACTICAS%20DE%20HIGINE%20Y%20SANIDAD%20EN%20PREPARACION%20DE%20ALIENTOS.pdf"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "Plato del Bien Comer y Jarra del Buen Beber guía de alimentación saludable México",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://aprendeencasa.sep.gob.mx/primaria/el-plato-del-bien-comer-y-de-la-jarra-del-bien-beber/",
+    "https://www.policiabancaria.cdmx.gob.mx/storage/app/media/DOCS%20PDF%202025/plato%20del%20bien%20comer%20curvas.pdf",
+    "https://diftepotzotlan.gob.mx/uploads/INFORMACI%C3%83%E2%80%9CN%20DE%20INTERES_/NUTRICIONALES/TRIPTICO%20PAQUETE%20ALIMENTARIO%20.pdf",
+    "https://consejosescolares.sep.gob.mx/work/models/conapase/Resource/739/2/images/ALIMENTACION_SALUDABLE_Y_ESTABLECIMIENTOS_DE_CONSUMO_ESCOLAR_2023.pdf",
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/el-plato-del-bien-comer-y/",
+    "https://www.gob.mx/cms/uploads/attachment/file/895465/ManualNutricio_nPAMS.pdf",
+    "https://difestatal.puebla.gob.mx/comite-de-etica-y-prevencion-de-conflictos-de-interes-del-sedif/download/2810_14dbd426a35d6e9fe87f0d8cc2a5b592",
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/las-recetas-de-la-milpa/",
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/cuido-mi-salud-mediante-la-alimentacion/",
+    "https://www.gob.mx/cms/uploads/attachment/file/939275/GUI_A_ALIM_MEXICO.pdf"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "cómo usar un cuchillo de cocina cortes básicos para principiantes español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=zVZzlsGN0Z8",
+    "https://www.youtube.com/watch?v=mZbgSELf-vc",
+    "https://www.youtube.com/watch?v=Z7SwhTZ5tOM",
+    "https://www.youtube.com/watch?v=eHtHq9FL4Rk",
+    "https://www.youtube.com/watch?v=-aD3WNeMRUg",
+    "https://www.youtube.com/shorts/oWVSnGMUhJ8",
+    "https://www.youtube.com/watch?v=aasFEkEsb7E",
+    "https://www.youtube.com/watch?v=nSi3rpg3E-M",
+    "https://www.youtube.com/watch?v=bwUrHLKdOs0",
+    "https://youtube.com/watch?pp=0gcJCRsBo7VqN5tD&v=2Pc8B18TIdw"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "macronutrientes carbohidratos proteínas grasas micronutrientes vitaminas minerales qué son",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=uMtETx3AYaA",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=lO0B8xwoRpk",
+    "https://www.youtube.com/watch?v=oCsk56KWmT4",
+    "https://www.youtube.com/watch?v=iBMeB7y6mQI",
+    "https://www.youtube.com/watch?v=9p0dlYlmaNQ",
+    "https://www.youtube.com/watch?v=3WCy5y-iEXg",
+    "https://www.youtube.com/watch?v=m3mEwuu8dk8",
+    "https://www.youtube.com/watch?v=zI5N6e5rjcM",
+    "https://www.youtube.com/watch?v=1xmxYOLaqRI",
+    "https://www.youtube.com/watch?v=mBW3gHiWCck"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "NOM-051 etiquetado frontal sellos de advertencia cómo leer etiquetas de alimentos Secretaría de Salud",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=FXH3LApXdcE",
+    "https://www.youtube.com/watch?v=DwEM7ir2d3g",
+    "https://www.youtube.com/watch?v=JMZ7gTtXEHo",
+    "https://www.youtube.com/watch?v=1GBQKPJbWYg",
+    "https://www.youtube.com/watch?v=OjBuwlIE-xg",
+    "https://www.youtube.com/watch?v=okOpNwcB8uA",
+    "https://www.youtube.com/watch?v=Irnrd6Dcf7s",
+    "https://www.youtube.com/watch?v=T_OdgFFyYzQ",
+    "https://www.youtube.com/watch?v=AKc2tALfRAc",
+    "https://www.youtube.com/watch?v=TETP9yQFgrk"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "NOM-051 etiquetado frontal sellos de advertencia cómo leer etiquetas de alimentos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/654130/MANUAL_DE_LA_MODIFICACION_NOM-051_.pdf",
+    "http://saludnl.gob.mx/regulacion-sanitaria/cursos/wp-content/uploads/2020/10/ETOCT2020_MANETQ_NOM051_v3.2.pdf",
+    "https://cms311.cdmx.gob.mx/wp-content/uploads/2024/11/Lectura-de-etiquetas.pdf",
+    "https://dof.gob.mx/2020/SEECO/NOM_051.pdf",
+    "https://www.snice.gob.mx/~oracle/SNICE_DOCS/11102019pdf-noms_20200210-20191011.pdf",
+    "https://www.gob.mx/cofepris/es/articulos/cofepris-publica-manual-sobre-modificacion-a-la-nom-051-y-nuevas-medidas-que-entran-en-vigor-el-1-de-junio?idiom=es",
+    "https://sidof.segob.gob.mx/notas/docFuente/5575205",
+    "https://www.gob.mx/segalmex/articulos/etiquetado-la-importancia-de-lo-que-comemos?idiom=es",
+    "https://dof.gob.mx/nota_detalle.php?codigo=5575205&fecha=11%2F10%2F2019",
+    "https://dof.gob.mx/2020/SEECO/Respuestas_PROY_NOM_051_SCFI_SSA1_2010.pdf"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "cómo cocer huevo duro y huevo estrellado temperatura de cocción pollo 74 °C",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=8cW_FPUeuwA",
+    "https://www.youtube.com/watch?v=gZMqI6_qR5w",
+    "https://www.youtube.com/watch?v=hRqPm1J-q-4",
+    "https://www.youtube.com/shorts/aGej-r5wL1E",
+    "https://www.youtube.com/watch?v=4YnotTi--xs&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=rJaMitUv6-s",
+    "https://www.youtube.com/watch?v=Rjra4Vjrq_I",
+    "https://www.youtube.com/watch?v=9zEGBPQJtks",
+    "https://www.youtube.com/shorts/s0XIiiOjzso",
+    "https://www.youtube.com/post/UgkxQAdEBKx1Z0MDypEOpULVV-StKgDUA-RM"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "cómo cocer frijoles de la olla y arroz rojo mexicano paso a paso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=RcTifQyaxEI",
+    "https://www.youtube.com/watch?v=QJ914hBowQU",
+    "https://www.youtube.com/watch?v=Auo3Cy4XOrg",
+    "https://www.youtube.com/watch?v=jzq2vlPyjSg",
+    "https://www.youtube.com/watch?v=T-YRcTnlmSM",
+    "https://www.youtube.com/watch?v=53OSouvZmhU&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=e4_ggmvBh8o",
+    "https://www.youtube.com/watch?v=tY8GEQ_X3RQ",
+    "https://m.youtube.com/watch?v=sELl6CI3ZLw",
+    "https://www.youtube.com/watch?v=5hjYwLSktl0"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "métodos de cocción hervir saltear freír hornear al vapor diferencias técnicas básicas de cocina explicadas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=DMpiEgrjISs",
+    "https://www.youtube.com/watch?v=BFCXpkCbfJI",
+    "https://www.youtube.com/watch?v=AqdYU-lyYIs",
+    "https://www.youtube.com/watch?v=CqmMVVsFHzk",
+    "https://www.youtube.com/watch?v=vaLINsA6dRQ",
+    "https://www.youtube.com/watch?v=BP-jsFlEa6o",
+    "https://www.youtube.com/watch?v=8qP3Zlbh7Hc",
+    "https://m.youtube.com/watch?v=J4VlWNQCmdQ",
+    "https://www.youtube.com/shorts/GESmKhdsVKE",
+    "https://www.youtube.com/watch?v=ULH8HStk39Q"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "temperatura interna segura carne de pollo cocción termómetro de cocina consejos de seguridad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/197511/NMX-F-605-NORMEX-2016__7_de_diciembre_de_2015_firmada__002_.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/7501/manual-de-manejo-higienico-de-alimentos.pdf",
+    "https://dof.gob.mx/normasOficiales/3980/salud/salud.htm",
+    "https://dof.gob.mx/nota_detalle.php?codigo=5133449&fecha=01%2F03%2F2010&print=true",
+    "https://www.septlaxcala.gob.mx/tiempocompleto/alimentacion/alimentacion/normatividad/NOM_251_SSA1_2009.pdf",
+    "https://www.paho.org/sites/default/files/manual-manipuladores-alimentos-2014.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/158493/Gu_a_de_buenas_pr_cticas_de_higiene_en_establecimientos_de_servicios_de_alimentos_y_bebidas.pdf",
+    "https://www.emro.who.int/health-topics/food-safety/questions-and-answers.html",
+    "https://cdn.who.int/media/docs/default-source/food-safety/five-keys-to-safer-food-poster/5kys-spanish.pdf",
+    "https://salud.gob.mx/unidades/cdi/nom/213ssa102.html"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "menú semanal económico planificar compras de la semana lista del súper ahorrar comida México",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/profeco/documentos/dia-de-la-familia-cuanto-cuesta-una-comida-familiar?state=published",
+    "https://www.profeco.gob.mx/precios/canasta/primeran/2025/QQPPRIMERAN_021725.pdf",
+    "https://qqph.profeco.gob.mx/storage/attachment/primeran/2026/QQPPRIMERAN_011226.pdf",
+    "https://www.gob.mx/profeco/documentos/cuanto-gastas-en-comer-sano?state=published",
+    "https://www.gob.mx/profeco/prensa/ofrecen-todos-los-supermercados-precios-de-24-productos-basicos-por-abajo-de-1-039-pesos",
+    "https://www.gob.mx/profeco/prensa/reporte-semanal-comparativo-de-precios-de-los-productos-de-la-canasta-basica-166199?idiom=es",
+    "https://www.gob.mx/profeco/prensa/soriana-sigue-al-frente-con-precios-bajos-de-la-canasta-basica?idiom=es-MX",
+    "https://www.gob.mx/cms/uploads/attachment/file/1071506/v5__MA_ANERA_DEL_PUEBLO_16_DE_ABRIL_DE_2026_compressed__1_.pdf",
+    "https://www.ssaver.gob.mx/proteccioncontrariesgossanitarios/wp-content/uploads/sites/10/2024/07/2024-MENUS-SALUDABLES-28-FEB.pdf",
+    "https://www.gob.mx/profeco/prensa/tiendas-heb-y-la-comer-las-mas-caras-en-canasta-basica?idiom=es"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "cómo guardar alimentos en el refrigerador congelar sobras cuánto tiempo duran",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://portal.zapopan.gob.mx/medioambiente/documentos/guia_evitar_desperdicio_alimentos.pdf",
+    "https://www.gob.mx/profeco/articulos/fecha-de-caducidad-y-de-consumo-preferente",
+    "https://www.paho.org/en/health-emergencies/who-golden-rules-safe-food-preparation",
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/la-conservacion-de-los-alimentos/",
+    "https://difem.edomex.gob.mx/sites/difem.edomex.gob.mx/files/files/DIFEM/Archivos_electronicos/Guia_Prac_Ali.pdf",
+    "https://data.salud.cdmx.gob.mx//ssdf/portalut/archivo/Articulos/Art121F_I/Normatividad/lineamientos/Normas-de-Higiene-en-el-Servicio-de-Dietologia.pdf",
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/temperatura-y-tiempo-en-la-preparacion-de-los-alimentos/",
+    "https://www.salud.gob.mx/unidades/cdi/documentos/manejo.pdf",
+    "https://salud.michoacan.gob.mx/preven-las-enfermedades-transmitidas-por-alimentos/",
+    "https://dof.gob.mx/nota_detalle.php?codigo=5177531&fecha=10%2F02%2F2011"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "cómo cocinar pechuga de pollo en sartén jugosa sin que quede cruda por dentro paso a paso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=OjqJgP444ac",
+    "https://www.youtube.com/watch?v=0oxWGhvYrlg",
+    "https://www.youtube.com/watch?v=_eszaAIiOqw",
+    "https://m.youtube.com/watch?pp=ygUPI3BvbGxvZW5zYXJ0w6lu&v=QrKQom-QJKw",
+    "https://www.youtube.com/watch?v=Kl5pQSAT8is",
+    "https://www.youtube.com/watch?v=YaaiYH7l86E",
+    "https://www.youtube.com/watch?v=M5XLE2WlngA",
+    "https://www.youtube.com/watch?v=F59jbhJxgWA",
+    "https://www.youtube.com/watch?v=f5XG06ltf_Q",
+    "https://www.youtube.com/watch?v=py5FF3lXVpc"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "cómo hacer arroz blanco mexicano suelto receta básica proporción de agua",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=VJ1GYy3lo1s",
+    "https://www.youtube.com/watch?v=jnjrpMooZ8E",
+    "https://www.youtube.com/shorts/DuXLlNT-OB8",
+    "https://www.youtube.com/watch?v=cTQnHjWSNzM",
+    "https://www.youtube.com/shorts/E5zXCrNyTUA",
+    "https://www.youtube.com/watch?v=IuM3n21Fg1g",
+    "https://www.youtube.com/watch?v=v7K47gyzNAs",
+    "https://www.youtube.com/watch?v=Z-cq0pTlEHY",
+    "https://www.youtube.com/watch?v=TQrUdDaLMe0",
+    "https://youtube.com/shorts/nXlUiq4Qa4E?cbrd=1"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "verduras asadas al horno temperatura y tiempo cómo hornear verduras fácil",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=VZfHlg0RGAk",
+    "https://www.youtube.com/watch?v=9UJQrRHkN4E",
+    "https://m.youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=kal1Le0HfUI",
+    "https://www.youtube.com/watch?v=H5OIbuVr8RA",
+    "https://www.youtube.com/watch?v=MsPl48jfNho",
+    "https://www.youtube.com/watch?v=r21TbJCOR5M",
+    "https://www.youtube.com/watch?v=NwpPmwQZzL0",
+    "https://www.youtube.com/watch?v=1Oci0-2e3qQ",
+    "https://www.youtube.com/watch?v=A8D4BuW1DLg",
+    "https://www.youtube.com/watch?v=Y0-swRRv7gU"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "equipo básico de cocina para principiantes utensilios imprescindibles ollas sartenes tabla",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=1G9slxrWMuY",
+    "https://www.youtube.com/watch?v=Cjt9yR5P42E",
+    "https://youtube.com/watch?pp=0gcJCf8Ao7VqN5tD&v=A5TuotjZ2u4",
+    "https://www.youtube.com/watch?v=x8afoQn_PXs&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=BRTx7fvX2DU&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=A7K0sp382PU",
+    "https://www.youtube.com/watch?v=KLgZRTWhzNA",
+    "https://www.youtube.com/watch?v=RYu0kDzCKdA",
+    "https://youtube.com/watch?pp=0gcJCccJAYcqIYzv&v=1G9slxrWMuY",
+    "https://youtube.com/watch?v=Wgz-MLhBQ-Q%3Fhd%3D1"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "Plato del Bien Comer grupos de alimentos porciones alimentación correcta nutrición explicación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/agricultura|dgsiap/es/articulos/el-plato-del-bien-comer",
+    "https://aprendeencasa.sep.gob.mx/primaria/el-plato-del-bien-comer-y-de-la-jarra-del-bien-beber/",
+    "https://gaceta.facmed.unam.mx/index.php/2018/05/28/plato-del-bien-comer-herramienta-para-la-salud/",
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/los-tres-grupos-de-alimentos/",
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/el-plato-del-bien-comer-y/",
+    "https://www.imss.gob.mx/sites/all/statics/salud/guias_salud/alimentacion-saludable-2019.pdf",
+    "https://www.sev.gob.mx/clasesdesdecasa/documentos/df7381426bef3b03e3bb47ebdc7dbaa5FT-Biolog%C3%ADa_1.pdf",
+    "https://www.universum.unam.mx/assets/educacion/360/pdf/plato/primaria1-plato-del-bien-comer.pdf",
+    "https://iebem.morelos.gob.mx/sites/iebem.edu.mx/files/6_folleto_plato_bien_comer_0.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/28260/Manual_para_la_preparacio_n_e_higiene_de_alimentos_y_bebidas.pdf"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "Plato del Bien Comer y Jarra del Buen Beber explicación Secretaría de Salud IMSS",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=2fmbjguxHm8",
+    "https://www.youtube.com/watch?v=bu1SqXr95Yc",
+    "https://www.youtube.com/watch?v=LinTsbUxvdo",
+    "https://www.youtube.com/watch?v=Wyyfj2SfMio",
+    "https://www.youtube.com/watch?v=EVTGYRi3Ams",
+    "https://youtube.com/watch?pp=0gcJCccJAYcqIYzv&v=lBgRzHl9_jk",
+    "https://www.youtube.com/watch?v=zn0WMg9CYk0",
+    "https://www.youtube.com/watch?v=d_-smShSiZM",
+    "https://www.youtube.com/watch?v=YF6H8GddzpQ",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=MR8PHSP10hE"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "cómo planear el menú semanal y la lista de compras para principiantes ahorrar dinero y comer sano",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=2NRKQN4Dw7E",
+    "https://www.youtube.com/watch?v=2mN-dY8PiIA",
+    "https://www.youtube.com/watch?v=QzL_OVtghEU",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=B7jtBf_7HSU",
+    "https://www.youtube.com/watch?v=sEbkPZFOi-U",
+    "https://www.youtube.com/watch?v=aOWNskyynVw",
+    "https://www.youtube.com/playlist?list=PLdTDvEdpcj0V4-VmlDsyzyqYrv2mYHqGn",
+    "https://www.youtube.com/watch?v=tUIrSG4Ejo4",
+    "https://www.youtube.com/watch?v=MUwF5WgzerU",
+    "https://www.youtube.com/watch?v=KhwuMrMSrCg"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "planificación de menús semanales saludables guía para organizar comidas de la semana nutriólogo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.imss.gob.mx/sites/all/statics/salud/guias_salud/alimentacion-saludable-2019.pdf",
+    "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/225GRR.pdf",
+    "https://meditic.facmed.unam.mx/index.php/alimentacion/",
+    "https://www.gob.mx/issste/prensa/una-dieta-saludable-satisface-necesidades-biologicas-psicologicas-y-culturales-issste?idiom=es-MX",
+    "https://www.salud.cdmx.gob.mx/avances/salud-en-tu-vida-salud-para-el-bienestar/guia-de-compra-saludable-con-saludentuvida",
+    "https://difestatal.puebla.gob.mx/lgcg/download/2802_656f27708691476fb487f50eeeb28254",
+    "https://www.imss.gob.mx/sites/all/statics/salud/guias_salud/mujeres/Guia_mujeres_nutricion.pdf",
+    "https://www.planeacion.sep.gob.mx/VidaSaludable/docs/DVS_Modulo3_Cuaderno.pdf",
+    "https://www.imss.gob.mx/sites/all/statics/salud/guias_salud/adultos_mayores/Guia_adultosmay_nutricion.pdf",
+    "http://sitios.dif.gob.mx/dgadc/wp-content/uploads/2018/04/Gu%C3%ADa-men%C3%BAs-CCN-2018-180327.pdf"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "sopa de lentejas receta fácil paso a paso cómo hacer sopa de lentejas mexicana",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=0-4mo_rxv28",
+    "https://m.youtube.com/watch?pp=ygULI2NvY2lub3JpY28%3D&v=sq7YZRK9B4I",
+    "https://www.youtube.com/watch?v=rs9zM__Z680",
+    "https://www.youtube.com/watch?v=-0OSV8gyNiY",
+    "https://www.youtube.com/watch?v=mH2ft7uw_oY&pp=0gcJCdgAo7VqN5tD",
+    "https://m.youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=-d5BsYddCHI",
+    "https://www.youtube.com/watch?v=C6kA6uTim_Q",
+    "https://www.youtube.com/watch?v=zWVolEYRc4Y",
+    "https://www.youtube.com/watch?v=ySmxsq0icQ0",
+    "https://www.youtube.com/watch?v=FTLr_Y68R5E"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": 6855851,
+  "busquedas": 21,
+  "usd": 1.88,
+  "segundos": 1078,
+  "fetches": 103,
+  "usd_asesor_opus": 0.87,
+  "medido": "orquestador, transcripción del subagente: usd = claude-sonnet-5-5 a precio de lista; usd_asesor_opus = llamadas al asesor (claude-opus-5-5, in 4 / out 20 por M) aparte; segundos = activos (tope 10 min por intervalo)"
+ }
+}
