@@ -843,10 +843,12 @@
   }
  ],
  "costo_generacion": {
-  "tokens": null,
+  "tokens": 2984344,
   "busquedas": 15,
-  "usd": null,
-  "segundos": null,
-  "fetches": 77
+  "usd": 1.0,
+  "segundos": 614,
+  "fetches": 77,
+  "usd_asesor_opus": 0.0,
+  "medido": "orquestador, transcripción del subagente: usd = claude-sonnet-5-5 a precio de lista; usd_asesor_opus = llamadas al asesor (claude-opus-5-5, in 4 / out 20 por M) aparte; segundos = activos (tope 10 min por intervalo)"
  }
 }
