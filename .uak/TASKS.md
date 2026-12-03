@@ -27,7 +27,7 @@ State lives on the `claims` branch (`uak status`); this file holds only tasks. F
 - **Priority:** P0
 - **Estimate:** 8 h
 - **Rubric / Spec:** `evals/RUBRIC.md` v2 §4–§5, `evals/judge-v2.md`, `evals/benchmark/expectativas.md`
-- **Depends on:** EVAL-002
+- **Depends on:** EVAL-001
 - **Paths:** evals/, docs/research/pedagogia/, .uak/TASKS.md
 - **Freeze-Allowed:** no
 - **Acceptance:**
