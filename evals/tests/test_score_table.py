@@ -85,5 +85,17 @@ class ScoreLineTests(unittest.TestCase):
         self.assertEqual(lines[3], "| odin | 3 | 2 | 4 | 1 | 2 | 56.2 |")
 
 
+
+class BenchmarkPackTests(unittest.TestCase):
+    def test_benchmark_blind_hides_labels_and_keeps_profile(self):
+        import benchmark_pack
+
+        route = {"tema_id": "C02", "nombre": "roadmap.sh", "tipo_benchmark": "control", "fuente": {}, "notas": ["x"],
+                 "perfil": {"nivel": "desde cero"}, "pasos": [{"n": 1}]}
+        b = benchmark_pack.blind(route, "J123")
+        self.assertEqual(b, {"tema_id": "J123", "perfil": {"nivel": "desde cero"}, "pasos": [{"n": 1}]})
+        self.assertEqual(route["tema_id"], "C02")
+
+
 if __name__ == "__main__":
     unittest.main()
