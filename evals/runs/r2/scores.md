@@ -42,7 +42,10 @@ auditoría de procedencia. Si T14 sigue en el set de desarrollo, y cómo, lo dec
 | r1, 13 temas | 2.46 | 2.00 | 2.00 | 1.92 | 3.00 | 2.77 | 3.38 | 58.1 | | |
 | **Δ por dimensión** | **+0.38** | **+0.54** | **+0.85** | **+1.69** | **+0.23** | **+0.62** | **+0.62** | | | |
 
-Tabla generada con `python -I -X utf8 evals/tools/score_table.py <codes sin T14> "evals/runs/{round}/judge-v1" r2 r1`.
+Tabla generada con `python -I -X utf8 evals/tools/score_table.py evals/runs/r2/judge-v1/codes-13.json
+"evals/runs/{round}/judge-v1" r2 r1`. `codes-13.json` es el mapa ciego sin T14 de ninguna ronda. Con `codes.json`
+(el mapa completo) el script compara 13 rutas de r2 con 14 de r1 (57.4), y esa comparación no vale. Sin `-X utf8`,
+la consola de Windows corta el script en la "Δ".
 Puntaje = Σ (Dn / 4 × peso), pesos D1 20 · D2 15 · D3 20 · D4 20 · D5 10 · D6 10 · D7 5.
 
 **Todos los temas suben.** Las subidas más grandes son T13 (+41.2), T09 (+32.5), T08 (+30.0) y T07 (+28.8). Las más chicas
@@ -143,7 +146,8 @@ las respuestas de WebSearch/WebFetch de la transcripción, no en el log que escr
 **Generación**, medida en la transcripción de cada subagente:
 - **USD Sonnet:** `evals/tools/gen_stats.py`, precios de lista de `claude-sonnet-5-5`.
 - **USD asesor:** llamadas del subagente a la herramienta de asesor (`claude-opus-5-5`, entrada 4 y salida 20 por
-  millón). `gen_stats.py` no las ve: van en `usage.iterations`, con tipo `advisor_message`.
+  millón). `gen_stats.py` no las ve: van en `usage.iterations`, con tipo `advisor_message`. Se miden con
+  `evals/tools/advisor_cost.py` (nuevo en r2).
 
 | Tema | WebSearch | Tokens | Salida | Min activos | USD Sonnet | USD asesor | USD total |
 |---|---|---|---|---|---|---|---|
