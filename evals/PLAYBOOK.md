@@ -130,6 +130,35 @@ regla dice qué de r1 la motivó. Campos nuevos: el esquema (`RUBRIC.md` §2) ad
     Autoridad: <señal o institución>". Sin frases de relleno ("ejemplo claro", "buen video", "mismo propósito"). (r1:
     D6 = 3.0; los `por_que` genéricos se concentraban en los segundos y terceros recursos de cada paso.)
 
+## Pendiente para v3 (lecciones de r2, sin aplicar)
+Salen de `evals/runs/r2/scores.md`. Se escriben como reglas cuando se arme el brief de r3. Antes de eso, el humano
+calibra al juez (`RUBRIC.md` §5) y decide qué pasa con T14.
+- **Cobertura (D1 2.85):** el tope de 8–16 pasos con un recurso por paso recortó bloques (T01 U6, T03 balanceo y CD,
+  T11 SVM y RNN, T02 cuatro subtemas). El tope crece con las horas, o un paso cubre 2–3 ideas con un recurso cada una;
+  el `mapa_temario` copia todos los subtemas del temario palabra por palabra, y la cobertura llega al 100 % antes de
+  cerrar.
+- **Secuencia (D2 2.54, la más débil):** `chequeo_prerrequisitos` apunta a la sección o el minuto del recurso que enseña
+  cada cosa que usa la práctica, no a un número de paso. Sin recurso que la enseñe, se agrega el recurso o se quita de
+  la práctica. No saltar secciones de libro de las que dependen las citadas (T01 4.3, 5.1, 5.3; T13 13.2; T07
+  halogenuros).
+- **Piso de contenido (D5):** el contenido bajó a 6–34 % de las horas (mediana 21 %). Pedir ≥ 25–30 % de las horas en
+  recursos, y en "extensa" recursos con profundidad.
+- **Vigencia con la autoridad (D4):** 5 de 13 rutas perdieron −1 por recursos técnicos de más de 6 años sin razón
+  escrita (videos viejos con muchas vistas). El umbral de vistas no basta: fecha ≤ 6 años donde la vigencia importa, o
+  razón escrita.
+- **Fuentes universitarias:** decir en el brief que el juez reclasifica con un hecho escrito, para no descartar apuntes
+  universitarios que el auto-chequeo no reconoce (T02 descartó uv.mx y unrc.edu.ar). Ampliar la lista de
+  `judge_evidence.py` cambia la evidencia del juez y obliga a recalificar.
+- **Minutos estimados** en casi todos los artículos: medirlos con el conteo de palabras de la página, o preferir
+  duración publicada.
+- **Formatos reales:** cada formato pedido con al menos una instancia real (T02 sin `ejercicio` y con "libros" que son
+  tesis y apuntes; T10 12 videos y 3 libros).
+
 ## Historial
 - **r1 (2026-12-02)** · playbook v0 · juez v0 sin calibrar · 14 rutas de desarrollo, todas pasan G1–G7 ·
   **68.6 / 100** · débiles: D4 2.21, D3 2.29, D1 2.93 · ~1.84 USD de modelo por ruta · generó v1 (reglas 1–16).
+  Con el juez v1: **57.4 / 100** (`runs/r1/scores-judge-v1.md`).
+- **r2 (2026-12-02)** · playbook v2 · juez v1 sin calibrar · 13 rutas, todas pasan G1–G7. T14 no se generó: un
+  clasificador de seguridad cortó al generador. **77.6 / 100** contra 58.1 de r1 en los mismos 13 temas (**+19.5**,
+  sobre el ruido) · débiles: D2 2.54, D1 2.85, D3 2.85 · 2.78 USD por ruta con el asesor (r1 comparable 2.30) ·
+  dejó "Pendiente para v3", aún sin reglas.
