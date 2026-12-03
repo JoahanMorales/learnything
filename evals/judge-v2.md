@@ -103,14 +103,6 @@ una»; un decimal dentro de ese rango lo respeta).
   `Datos:`. Tercios: con N pasos, el primer tercio son los primeros max(1, ⌊N/3⌋) y el último tercio los últimos
   max(1, ⌊N/3⌋). Un paso `sin dato` corta una racha de pasos seguidos.
 
-Por qué así (razones escritas antes de ver puntajes v2.2): (1) los umbrales 50/65/90 convertían una diferencia de
-`comprueba` en 4 pasos en 2 puntos de D7 (T09 de r2: 4 y 2); (2) sin proyecto con destinatario la tabla no pasaba de
-2 y dejaba igual v = 94 % y v = 64 %; con la fórmula, v alta sin proyecto llega a 3.0 y el proyecto real da el punto
-que falta; (3) p = 0.75 para un proyecto real que empieza tarde no estaba en la propuesta inicial (1 / 0.5 / 0): se
-agrega porque la tabla v2.1 ya daba 3 a «v ≥ 65 y proyecto» sin importar cuándo empieza y reservaba el 4 para el que
-empieza antes del último tercio; un proyecto real tardío vale más que uno sin destinatario y menos que uno temprano;
-(4) medio punto por `atorado` en lugar de 1 por cada 2 completos, para no crear otro umbral.
-
 **Línea `Datos:`** (la instancia la escribe; son los tres juicios que no salen de la tabla):
 - `proyecto`: `real` si hay un proyecto integrador (un entregable que reúne lo de 3 o más pasos, o que crece a lo largo
   de varios) cuyo entregable y destinatario existen y están al alcance del alumno (regla del proyecto inventado,
@@ -173,19 +165,10 @@ D8·15) / 4 / 60 × 100. La primera línea de la instancia es `<código> | D2 n 
 transcribió o de un recurso que no cargó, no de la ruta. En una ruta generada, una práctica vacía o vaga escrita por
 la ruta cuenta como siempre (`consume`, `no`).
 
-**Cómo se leen las expectativas con v2.2** (fijado antes de calificar; `expectativas.md` no cambia):
-- El valor de una ruta en cada dimensión es el promedio de sus dos instancias. «D7 ≥ 3» es ≥ 3.00, «D7 ≤ 1» es ≤ 1.00.
-- 3, 4 y 7 (lo que el juez dice): pasan si las dos instancias lo dicen.
-- 8: falla si alguna ruta de referencia promedia más de 2 `atorado` entre sus dos instancias (se reporta también el
-  máximo de una sola instancia).
-- 9: sentido estricto, igual que con v2.1: las 13 rutas de r2 por debajo de CS50x y de The Odin Project en D7. Se
-  reporta además cuántas quedan abajo y el promedio de r2.
-- 10: T11 queda entre las 3 primeras de las 13 de r2 en D7.
-- Ruido de una dimensión = promedio, sobre las 13 rutas del benchmark, de la diferencia absoluta entre sus dos
-  instancias (se reporta también el máximo).
-- **Validado** si falla menos de 3 expectativas y el ruido de D7 es ≤ 0.5.
-
 ## Cómo se corre (orquestador)
+La instancia no lee este archivo completo: `tools/judge_brief.py` copia a su carpeta las secciones «Qué recibe cada
+instancia» a «Benchmark» como `juez.md`. Así no ve el historial, los nombres de las rutas del benchmark ni lo que se
+espera de ellas (`benchmark/README.md` §Validación).
 1. `judge_evidence.py` por ruta, con código aleatorio; el mapa se publica después de calificar.
 2. Dos instancias nuevas de `claude-sonnet-5-5` por ruta, cada una con su propio código y sin ver a la otra. Hacen la
    Fase A completa **antes** de escribir la primera línea de puntajes (el script lee la línea que empieza con el
@@ -197,7 +180,7 @@ la ruta cuenta como siempre (`consume`, `no`).
    carpeta, leídos a mano de su Cierre y de su línea D7, y se dice que la tabla es de una sola instancia anterior.
 
 ### Prompt de la instancia
-> Eres el juez v2 de learnything. Lee `evals/judge-v2.md` completo y `evals/judge.md` §Reglas de evidencia y §Cómo
+> Eres el juez v2 de learnything. Lee `<carpeta>/juez.md` completo y `evals/judge.md` §Reglas de evidencia y §Cómo
 > calificar (para D1–D4). Ruta `<código>`: `<carpeta>/<código>.route.json`, evidencia `<carpeta>/<código>.evidence.md`.
 > Solicitud: `<fila o perfil>`. Temario: `<archivo o "ninguno">`. No leas nada más del repo. Primero haz la Fase A
 > completa, como alumno, sin usar lo que tú sabes del tema, clasificando cada paso con «Definiciones por paso»;
@@ -221,3 +204,11 @@ la ruta cuenta como siempre (`consume`, `no`).
   y cuya práctica no dice cómo se comprueba, en el benchmark y en rutas generadas (v2.1 lo marcaba `no`); (4) dos
   instancias por ruta, promedio y brecha reportada como ruido; (5) cómo se leen las expectativas con decimales, fijado
   antes de calificar. Las fórmulas y definiciones se escribieron antes de ver ningún puntaje v2.2.
+  Razones de las fórmulas: (1) los umbrales 50/65/90 convertían una diferencia de
+  `comprueba` en 4 pasos en 2 puntos de D7 (T09 de r2: 4 y 2); (2) sin proyecto con destinatario la tabla no pasaba de
+  2 y dejaba igual v = 94 % y v = 64 %; con la fórmula, v alta sin proyecto llega a 3.0 y el proyecto real da el punto
+  que falta; (3) p = 0.75 para un proyecto real que empieza tarde no estaba en la propuesta inicial (1 / 0.5 / 0): se
+  agrega porque la tabla v2.1 ya daba 3 a «v ≥ 65 y proyecto» sin importar cuándo empieza y reservaba el 4 para el que
+  empieza antes del último tercio; un proyecto real tardío vale más que uno sin destinatario y menos que uno temprano;
+  (4) medio punto por `atorado` en lugar de 1 por cada 2 completos, para no crear otro umbral.
+  (6) la instancia lee `juez.md` (solo las reglas), no este archivo: el historial nombra rutas del benchmark y de r2.

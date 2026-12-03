@@ -16,12 +16,13 @@
   "fecha": "2026-12-03",
   "paginas_abiertas": [
    "https://www.justinguitar.com/classes/beginner-guitar-course-grade-one (y -grade-two, -grade-three)",
-   "las 23 páginas de módulo en justinguitar.com/modules/…"
+   "las 23 páginas de módulo en justinguitar.com/modules/…",
+   "justinguitar.com/guitar-lessons/: one-minute-changes-exercise-b1-110, module-1-practice-routine-b1-116, when-to-move-on-from-module-1-b1-118, module-2-practice-routine-b1-209, how-to-pass-grade-1-b1-710, module-8-practice-b2-810 (navegador, 2026-12-03)"
   ],
   "investigacion": "docs/research/pedagogia/validated-roadmaps.md §14"
  },
  "notas": [
-  "Títulos de módulos y de lecciones, número de lecciones y duración de video leídos en los datos de las páginas del sitio. No se abrió cada lección: la práctica se describe a partir de los títulos de las lecciones del módulo.",
+  "Títulos de módulos y de lecciones, número de lecciones y duración de video leídos en los datos de las páginas del sitio. Se abrieron con navegador las lecciones «One Minute Changes Exercise», «Module 1 Practice Routine», «When to move on from Module 1?», «Module 2 Practice Routine», «How to PASS Grade 1» y «Module 8 Practice»; en los demás módulos la práctica se describe a partir de los títulos de sus lecciones y el paso lo dice.",
   "minutos = duración de video del módulo según el sitio; es tiempo de video, no de práctica. El sitio no declara horas de práctica.",
   "Sin certificado (investigación §14)."
  ],
@@ -273,7 +274,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Ejercicio «One Minute Changes» (cambios de acorde contra reloj), canciones fáciles de 2 acordes con la app de canciones, y la primera rutina de práctica; una lección dice cuándo pasar al módulo 2. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Ejercicio «One Minute Changes»: elegir dos acordes (A y D), contar cuántos cambios salen en un minuto y anotar el resultado en cada sesión; la meta declarada es unos 60 cambios por minuto. Canciones fáciles de 2 acordes con la app de canciones. La lección «Module 1 Practice Routine» da una sesión de 20 minutos con minutos por ejercicio (afinar 1, acorde D 3, acorde A 3, dedo ancla 2, cambios A→D 1, cambios D→A 1, canciones de 2 acordes 10) y dice cuándo pasar al módulo 2: «You've memorized both the A and D chords», «You can make at least 30 chord changes in one minute», «You had a go at playing a song».",
    "horas_declaradas": null
   },
   {
@@ -303,7 +304,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Cambios de acorde, el riff del tema de Peter Gunn y canciones del módulo 2 (ya con A, D y E). El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Cambios de acorde, el riff del tema de Peter Gunn y canciones del módulo 2 (ya con A, D y E). La lección «Module 2 Practice Routine» da una sesión de 20 minutos con minutos por ejercicio (práctica de cada acorde E, D y A, dedo ancla, «One Minute Changes» A→D y A→E, entre otros) y recomienda 4 sesiones por semana. No se leyó si esa lección da criterio para pasar al módulo 3.",
    "horas_declaradas": null
   },
   {
@@ -333,7 +334,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Patrones de rasgueo con subidas, el riff de Seven Nation Army y canciones del módulo 3. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Patrones de rasgueo con subidas, el riff de Seven Nation Army y canciones del módulo 3. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -363,7 +364,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Estiramientos de dedos, práctica con metrónomo, el riff de Sunshine of Your Love y canciones del módulo 4. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Estiramientos de dedos, práctica con metrónomo, el riff de Sunshine of Your Love y canciones del módulo 4. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -393,7 +394,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Armar tu propio cancionero, el riff de Come As You Are y canciones del módulo 5. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Armar tu propio cancionero, el riff de Come As You Are y canciones del módulo 5. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -423,7 +424,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Ejercicio de forzar cambios de acorde, patrón en 6/8 y canciones del módulo 6. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Ejercicio de forzar cambios de acorde, patrón en 6/8 y canciones del módulo 6. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -453,7 +454,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Memorizar canciones fáciles, práctica de consolidación y una lección «How to PASS Grade 1» que dice qué hay que poder tocar para pasar de grado. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Memorizar canciones fáciles y práctica de consolidación. La lección «How to PASS Grade 1» lista 5 cosas que hay que poder hacer antes del grado 2: afinar la guitarra con afinador; tocar de memoria los 8 acordes (A, D, E, Am, Dm, Em, C, G) en cualquier orden, sonando bien al menos el 50 % de las veces; 30 cambios de acorde en 1 minuto con cualquier par; el patrón de rasgueo «Old Faithful» a 80 pulsos por minuto con metrónomo, sin perder el pulso; y 5 canciones fáciles de memoria. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
    "horas_declaradas": null
   },
   {
@@ -483,7 +484,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Riff de Wish You Were Here, notas en posición abierta y canciones del módulo 8. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Riff de Wish You Were Here, notas en posición abierta y canciones del módulo 8. La lección «Module 8 Practice» da una sesión de 30 minutos con minutos por ejercicio (acordes «stuck 3 & 4» 3, escala pentatónica menor de Mi 2, cambios G→D 1 + 1, rasgueo nuevo 3, riff 3, notas abiertas 2, canciones nuevas 10, repaso de repertorio 5), pide practicarlo al menos 2 semanas y lista lo que hay que poder hacer para pasar al módulo siguiente (empieza por tocar de memoria todos los acordes nuevos y decir su nombre; el resto de la lista no se transcribió).",
    "horas_declaradas": null
   },
   {
@@ -513,7 +514,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Armar tu propio libro de acordes, ejercicio de meñique, riff de Californication y canciones del módulo 9. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Armar tu propio libro de acordes, ejercicio de meñique, riff de Californication y canciones del módulo 9. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -543,7 +544,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Improvisación con escala mayor, cambios con F, riff de La Bamba, 5 progresiones de acordes comunes y canciones del módulo 10. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Improvisación con escala mayor, cambios con F, riff de La Bamba, 5 progresiones de acordes comunes y canciones del módulo 10. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -573,7 +574,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Happy Birthday en fingerstyle, un ejercicio de composición con dados («Dice Songwriting») y canciones del módulo 11. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Happy Birthday en fingerstyle, un ejercicio de composición con dados («Dice Songwriting») y canciones del módulo 11. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -603,7 +604,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Riff de Enter Sandman, escribir riffs propios y canciones con power chords. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Riff de Enter Sandman, escribir riffs propios y canciones con power chords. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -633,7 +634,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Solo de blues para principiantes, riff de shuffle de 12 compases, improvisación y canciones de blues. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Solo de blues para principiantes, riff de shuffle de 12 compases, improvisación y canciones de blues. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -663,7 +664,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Desarrollar repertorio, tocar de pie, grabarse en casa y una lección de consolidación para salir de estancamientos. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Desarrollar repertorio, tocar de pie, grabarse en casa y una lección de consolidación para salir de estancamientos. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -693,7 +694,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Ejercicio Finger Gym, tocar con otra persona usando capo, y transcribir canciones de oído en 4 pasos. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Ejercicio Finger Gym, tocar con otra persona usando capo, y transcribir canciones de oído en 4 pasos. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -723,7 +724,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Tocar Greensleeves y una melodía, acordes rodados en fingerstyle. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Tocar Greensleeves y una melodía, acordes rodados en fingerstyle. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -753,7 +754,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Transcribir riffs fáciles de oído; rasgueos con pulgar y dedos. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Transcribir riffs fáciles de oído; rasgueos con pulgar y dedos. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -783,7 +784,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Riff de blues solista, «triad chips» y transcribir acordes abiertos de oído. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Riff de blues solista, «triad chips» y transcribir acordes abiertos de oído. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -813,7 +814,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Práctica de canciones, aprender a cantar y transcribir power chords de oído. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Práctica de canciones, aprender a cantar y transcribir power chords de oído. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -843,7 +844,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Coescribir una canción, grabarte y producir lo básico, y transcribir riffs menos fáciles. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Coescribir una canción, grabarte y producir lo básico, y transcribir riffs menos fáciles. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -873,7 +874,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Diez ideas para salir de un estancamiento y transcripción con capo. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Diez ideas para salir de un estancamiento y transcripción con capo. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   },
   {
@@ -903,7 +904,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Transcribir riffs difíciles y la rutina puente hacia el nivel intermedio. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "practica": "Transcribir riffs difíciles y la rutina puente hacia el nivel intermedio. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
    "horas_declaradas": null
   }
  ],

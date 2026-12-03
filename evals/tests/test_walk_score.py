@@ -181,5 +181,18 @@ class D8Tests(unittest.TestCase):
         self.assertEqual(walk_score.d8(rows, {"proyecto": "no", "inicia": None, "primer_pct": 80})["valor"], 0.0)
 
 
+class JudgeBriefTests(unittest.TestCase):
+    def test_brief_keeps_the_rules_and_drops_history_and_route_names(self):
+        import judge_brief
+
+        here = os.path.dirname(os.path.abspath(__file__))
+        text = open(os.path.join(here, "..", "judge-v2.md"), encoding="utf-8").read()
+        b = judge_brief.brief(text)
+        for must in ("Definiciones por paso", "Datos:", "sin dato", "## Benchmark", "D7 = 4 × (0.75 × v + 0.25 × p)"):
+            self.assertIn(must, b)
+        for leak in ("Historial", "Odin", "CS50", "Full Stack Open", "T09", "T11", "Validado", "expectativa"):
+            self.assertNotIn(leak, b)
+
+
 if __name__ == "__main__":
     unittest.main()

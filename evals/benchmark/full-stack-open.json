@@ -19,13 +19,13 @@
    "https://fullstackopen.com/en/part0/general_info",
    "https://fullstackopen.com/en/part0/ … /part14/",
    "las 23 secciones de las partes 0–5 en fullstackopen.com/en/partN/…",
-   "repositorio oficial github.com/fullstack-hy2020/fullstack-hy2020.github.io, src/content/6–11/en, en el commit 9960db5 que el sitio enlaza como «old content»"
+   "courses.mooc.fi/org/uh-cs/courses/full-stack-open-{state-management, extension, graphql, typescript, react-native, continuous-integration, containers, relational-databases, nextjs}: página del curso y sus capítulos (navegador, 2026-12-03)"
   ],
   "investigacion": "docs/research/pedagogia/validated-roadmaps.md §6"
  },
  "notas": [
   "Partes 0–5: nombres y numeración de los ejercicios leídos en cada sección del sitio.",
-  "Partes 6–14: el sitio dice que el material se mudó a courses.mooc.fi (aplicación que no cargó con una descarga simple). Para las partes 6–11 se leyeron los ejercicios en la copia archivada del repositorio oficial; puede diferir de la versión vigente. Partes 12–14: solo el título.",
+  "Partes 6–14 (pasos 7–15): el material vive en courses.mooc.fi. Se abrió con navegador cada capítulo de los nueve cursos y se leyeron los títulos de los ejercicios, la sección «Submitting exercises» y las frases de las instrucciones que hablan de pruebas, despliegue y entrega. Responder los ejercicios pide cuenta; las instrucciones se leen sin ella. La versión vigente usa Zustand en la parte 6 (la copia archivada usaba Redux).",
   "El sitio no da minutos por parte: minutos = null. Horas: «averaging 15–20 hours» por parte."
  ],
  "meta": {
@@ -385,7 +385,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Ejercicios de la parte 6: rehacer «unicafe» y «anecdotes» (las aplicaciones de la parte 1) con manejo de estado externo, en más de 14 pasos. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "practica": "29 ejercicios, todos obligatorios: «Unicafe revisited» (rehacer la aplicación de la parte 1 con Zustand), «Anecdotes» en 14 pasos (votar, crear, ordenar, filtrar, guardar en un servidor) y «Query Anecdotes» en 7 pasos (TanStack Query y Context). Se parte de la plantilla github.com/fullstack-hy2020/fs-statemanagement, que trae pruebas automáticas (Playwright) de cada aplicación: hay ejercicios de control («checkup», «final check») que piden correrlas con `npm test` y que pasen en local, y un flujo de GitHub Actions las corre en el repositorio. Todo se entrega en un solo repositorio propio de GitHub; el curso revisa los ejercicios al entregar el último y entonces da la nota, el certificado y los créditos.",
    "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
   },
   {
@@ -415,7 +415,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Ejercicios 7.1–7.20: hooks propios (useField, useAnecdotes) y luego mejoras a una aplicación existente: frontend y backend en un mismo repositorio, error boundary, rutas inexistentes, formato automático y manejo de estado. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "practica": "22 ejercicios, todos obligatorios: hooks propios (`useField`, `useAnecdotes`, ejercicios 1–7) y la ampliación de «blog list» (la aplicación de las partes 4–5) en 13 pasos, con frontend y backend en un mismo repositorio. La plantilla github.com/fullstack-hy2020/fs-extension trae pruebas automáticas de las dos aplicaciones (`routed-anecdotes-tests`, `bloglist-tests`); los ejercicios de control piden correrlas en local y que pasen. Todo se entrega en un solo repositorio propio de GitHub; el curso revisa los ejercicios al entregar el último y entonces da la nota, el certificado y los créditos.",
    "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
   },
   {
@@ -445,7 +445,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Ejercicios 8.1–8.26: una aplicación de biblioteca (libros y autores): consultas y mutaciones en el servidor, vistas en React, base de datos, inicio de sesión, filtro por género y suscripciones. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "practica": "29 ejercicios (4 opcionales, de suscripciones y n+1): una aplicación de biblioteca (libros y autores): consultas y mutaciones en el servidor (1–7), vistas en React (8–12), base de datos y usuarios (13–16), inicio de sesión, filtro por género y caché (18–23). Los ejercicios 17 y 24 («Checkup») corren pruebas automáticas del backend y del frontend (`tests-chapter4`, `tests-chapter5`); el último ejercicio pide que todas esas pruebas pasen en el repositorio de GitHub: «If tests do not pass, your submission will be rejected». Todo se entrega en un solo repositorio propio de GitHub; el curso revisa los ejercicios al entregar el último y entonces da la nota, el certificado y los créditos.",
    "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
   },
   {
@@ -475,7 +475,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Ejercicios 9.1–9.30: calculadoras de línea de comandos y con Express (índice de masa corporal, ejercicio), el backend de «Patientor» (una aplicación de expedientes de pacientes) en 7 pasos y su frontend en 10. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "practica": "34 ejercicios: calculadoras de línea de comandos y con Express (índice de masa corporal, ejercicio; 1–7), el backend de «Patientor» (expedientes de pacientes) en 7 pasos, dos aplicaciones pequeñas de React con tipos («Course», «Flight diaries») y el frontend de Patientor en 10 pasos. Tres ejercicios de control (8, 16 y 33) corren las pruebas automáticas que trae la plantilla (`healthapp-tests`, `patientor-api-tests`, `patientor-tests`). Todo se entrega en un solo repositorio propio de GitHub; el curso revisa los ejercicios al entregar el último y entonces da la nota, el certificado y los créditos.",
    "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
   },
   {
@@ -505,7 +505,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Ejercicios 10.1–10.26 (aprox.): una aplicación móvil de repositorios reseñados: lista, barra, inicio de sesión, datos con Apollo Client, pruebas, vista de un repositorio y formularios de reseña y de registro. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "practica": "29 ejercicios (1 opcional): una aplicación móvil de repositorios reseñados que crece ejercicio a ejercicio: lista, barra, inicio de sesión con validación, datos con Apollo Client, guardar el token, cerrar sesión, vista de un repositorio, formularios de reseña y de registro, orden y filtro. Varios enunciados traen la imagen de cómo debe verse el resultado («should look something like this»), y los ejercicios 17 y 18 piden escribir pruebas de la lista y del formulario. En las instrucciones leídas no aparecen pruebas automáticas del curso para esta parte. Todo se entrega en un solo repositorio propio de GitHub; el curso revisa los ejercicios al entregar el último y entonces da la nota, el certificado y los créditos.",
    "horas_declaradas": "2 créditos; horas no indicadas"
   },
   {
@@ -535,7 +535,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "Ejercicios 11.1–11.21: flujos de trabajo de lint, build y pruebas para un proyecto de ejemplo, despliegue automático a un proveedor de hosting con chequeo de salud, pull requests, versionado, protección de la rama principal y, al final, un pipeline para una aplicación propia. Los ejercicios se suben a un repositorio propio en GitHub y se marcan como hechos en el sistema de entregas del curso; la nota depende de cuántos se entregan.",
+   "practica": "23 ejercicios: flujos de GitHub Actions para un proyecto de ejemplo (lint, build, pruebas, pruebas de extremo a extremo; el proyecto trae pruebas y errores de lint rotos que hay que arreglar hasta que el flujo quede en verde), despliegue a un proveedor de hosting con enlace público en el README, despliegue automático y chequeo de salud, pull request con todos los chequeos pasando, versionado, protección de la rama principal, notificaciones, y al final un pipeline para una aplicación propia. Cada ejercicio se comprueba viendo el flujo pasar o fallar en GitHub y la aplicación responder en su URL. Todo se entrega en un solo repositorio propio de GitHub; el curso revisa los ejercicios al entregar el último y entonces da la nota, el certificado y los créditos.",
    "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
   },
   {
@@ -565,7 +565,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "No se pudo leer: el material de esta parte se mudó a courses.mooc.fi, que no cargó sin navegador, y no hay copia en el repositorio archivado. El curso declara ejercicios en todas sus partes, pero aquí no se transcriben.",
+   "practica": "24 ejercicios: usar contenedores desde la terminal (1–4), contenerizar una aplicación de Node, Docker Compose, MongoDB y Redis para el backend de una aplicación de tareas («todo», 5–12), su frontend, pruebas durante la construcción de la imagen, entorno de desarrollo en contenedores y Nginx como proxy inverso delante de frontend y backend (13 en adelante). La plantilla trae `todo-tests` con pruebas de la aplicación y definiciones de GitHub Actions que las corren en el repositorio. Todo se entrega en un solo repositorio propio de GitHub; el curso revisa los ejercicios al entregar el último y entonces da la nota, el certificado y los créditos.",
    "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
   },
   {
@@ -595,7 +595,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "No se pudo leer: el material de esta parte se mudó a courses.mooc.fi, que no cargó sin navegador, y no hay copia en el repositorio archivado. El curso declara ejercicios en todas sus partes, pero aquí no se transcriben.",
+   "practica": "27 ejercicios: el backend de una aplicación de blogs sobre PostgreSQL con Sequelize: conexión y primer servicio (1–4), estructura, manejo de errores, usuarios, dueño de cada blog, búsqueda, orden y autores (5–16), migraciones, lista de lectura y control de sesiones (18–25). Los ejercicios 17 y 26 («Checkup», «The final check») corren las pruebas automáticas de github.com/fullstack-hy2020/tests (fs-psql) con `npm test`, y un flujo de GitHub Actions las corre en el repositorio. Todo se entrega en un solo repositorio propio de GitHub; el curso revisa los ejercicios al entregar el último y entonces da la nota, el certificado y los créditos.",
    "horas_declaradas": "15–20 h (una parte ≈ una semana, según la página de información general)"
   },
   {
@@ -625,7 +625,7 @@
      "obtenido_con": null
     }
    ],
-   "practica": "No se pudo leer: el material de esta parte se mudó a courses.mooc.fi, que no cargó sin navegador, y no hay copia en el repositorio archivado. El curso declara ejercicios en todas sus partes, pero aquí no se transcriben.",
+   "practica": "25 ejercicios (aprox.; se leyeron los títulos de los capítulos 2–4): una aplicación de blogs con Next.js: lista, alta, página de un blog, «like», orden y búsqueda (1–6); despliegue en Vercel, base de datos con Drizzle ORM y usuarios (7–10); inicio de sesión, registro, validaciones, estilos, página propia con token de API y lista de lectura (11 en adelante). El ejercicio 7 pide desplegar la aplicación en Vercel (queda en una URL pública). En las instrucciones leídas no aparecen pruebas automáticas del curso para esta parte. Todo se entrega en un solo repositorio propio de GitHub; el curso revisa los ejercicios al entregar el último y entonces da la nota, el certificado y los créditos.",
    "horas_declaradas": null
   }
  ],

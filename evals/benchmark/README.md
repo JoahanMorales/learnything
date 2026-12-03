@@ -15,3 +15,19 @@ Un JSON por ruta, en la forma de `RUBRIC.md` §2 hasta donde aplica:
   fuente no da ninguna razón (listas de cursos o de enlaces), el texto lo dice tal cual.
 
 No llevan `log_busquedas` ni pasan por `check.py`: no son rutas generadas, y solo se califican D2, D3, D6, D7 y D8.
+
+## Validación con el juez v2.2
+Cada ruta la califican 2 instancias a ciegas; D7 y D8 los calcula `tools/walk_score.py` de la tabla por paso
+(`../judge-v2.md` §Fase B). Resultados en `resultados-v2.2.md`; los de v2.0 y v2.1 siguen en `resultados.md`.
+
+**Cómo se leen las expectativas con v2.2** (fijado antes de calificar; `expectativas.md` no cambia):
+- El valor de una ruta en cada dimensión es el promedio de sus dos instancias. «D7 ≥ 3» es ≥ 3.00, «D7 ≤ 1» es ≤ 1.00.
+- 3, 4 y 7 (lo que el juez dice): pasan si las dos instancias lo dicen.
+- 8: falla si alguna ruta de referencia promedia más de 2 `atorado` entre sus dos instancias (se reporta también el
+  máximo de una sola instancia).
+- 9: sentido estricto, igual que con v2.1: las 13 rutas de r2 por debajo de CS50x y de The Odin Project en D7. Se
+  reporta además cuántas quedan abajo y el promedio de r2.
+- 10: T11 queda entre las 3 primeras de las 13 de r2 en D7.
+- Ruido de una dimensión = promedio, sobre las 13 rutas del benchmark, de la diferencia absoluta entre sus dos
+  instancias (se reporta también el máximo).
+- **Validado** si falla menos de 3 expectativas y el ruido de D7 es ≤ 0.5.
