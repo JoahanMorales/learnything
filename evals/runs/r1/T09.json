@@ -1,0 +1,1708 @@
+{
+ "tema_id": "T09",
+ "generador": "agente-r1 (claude-sonnet subagente, playbook v0)",
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "UX vs UI y el rol del diseñador",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar la diferencia entre experiencia de usuario, interfaz y diseño de producto",
+    "Identificar que partes de un producto son UX y cuales UI"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Proceso de diseño: design thinking y diseño centrado en el usuario",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Nombrar las fases (empatizar, definir, idear, prototipar, probar) y como se iteran",
+    "Redactar un problema de diseño (problem statement) accionable"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Investigación de usuarios",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Elegir un método de investigación según la pregunta",
+    "Planear y conducir entrevistas sin sesgar al participante"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Personas, empathy maps y journey maps",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Sintetizar hallazgos de entrevistas en una persona y un empathy map",
+    "Construir un journey map con puntos de dolor y oportunidades"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Arquitectura de la información",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Organizar contenido con card sorting",
+    "Producir un mapa de sitio y validarlo con tree testing"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Bocetos y wireframes",
+   "prerrequisitos": [
+    "c4",
+    "c5"
+   ],
+   "objetivos": [
+    "Bosquejar flujos y pantallas de baja fidelidad",
+    "Distinguir wireframe, mockup y prototipo"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Usabilidad y heurísticas de Nielsen",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Definir usabilidad (eficacia, eficiencia, satisfacción)",
+    "Aplicar las 10 heurísticas en una evaluación heurística"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Principios visuales: Gestalt, jerarquía, espacio, alineación y retícula",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Aplicar jerarquía visual, espacio en blanco y alineación para guiar la mirada",
+    "Maquetar con una retícula"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Tipografía y color en interfaces",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Definir una escala tipográfica y una paleta funcional de color",
+    "Justificar elecciones de tipo y color por legibilidad y significado"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Figma: frames, auto layout y componentes",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Construir pantallas con frames y auto layout",
+    "Crear componentes e instancias reutilizables"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Prototipos interactivos en Figma",
+   "prerrequisitos": [
+    "c10",
+    "c6"
+   ],
+   "objetivos": [
+    "Conectar pantallas con interacciones y transiciones",
+    "Compartir un prototipo navegable para pruebas"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Sistemas de diseño",
+   "prerrequisitos": [
+    "c9",
+    "c10"
+   ],
+   "objetivos": [
+    "Explicar diseño atómico y diferencia entre guía de estilos y sistema de diseño",
+    "Definir variables/tokens y una librería de componentes en Figma"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Accesibilidad y WCAG",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Aplicar los principios POUR y los criterios de contraste de WCAG",
+    "Auditar una pantalla con una lista de verificación de accesibilidad"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Pruebas de usabilidad",
+   "prerrequisitos": [
+    "c7",
+    "c11"
+   ],
+   "objetivos": [
+    "Planear una prueba moderada con tareas realistas",
+    "Analizar hallazgos y priorizar problemas por severidad"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Caso de estudio para portafolio",
+   "prerrequisitos": [
+    "c14",
+    "c12",
+    "c13"
+   ],
+   "objetivos": [
+    "Estructurar un caso de estudio: problema, proceso, decisiones, resultados",
+    "Publicar un primer caso de estudio en un portafolio"
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Explicar con tus palabras que es UX, que es UI y como se relacionan, y reconocer el contexto de una decision de diseño.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=4WluMTM2oss",
+     "tipo": "video",
+     "titulo": "Introducción al diseño UX/UI y la metáfora del escritorio | Curso Diseño UX/UI (1/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 31.4,
+     "costo_usd": 0,
+     "por_que": "Panorama del curso y de la disciplina; sirve de mapa para todo lo que sigue y no entra en detalle de ningun método.",
+     "senales": {
+      "vistas": 63883,
+      "likes": 2957,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-07-09"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=8oA-wRL7R3c",
+     "tipo": "video",
+     "titulo": "UX vs UI: diferencias, relación y contexto | Curso Diseño UX/UI (3/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 41.6,
+     "costo_usd": 0,
+     "por_que": "Agrega la distincion UX vs UI con ejemplos y como el contexto cambia las decisiones; la primera clase solo situa la disciplina.",
+     "senales": {
+      "vistas": 10841,
+      "likes": 486,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-07-14"
+     },
+     "obtenido_con": "q-012"
+    }
+   ],
+   "practica": "(~2 h) Elige 2 apps que uses a diario. Para cada una escribe media página: que decisiones son de UX (flujo, utilidad) y cuales de UI (aspecto, componentes), con 3 capturas anotadas."
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Describir el proceso de diseño centrado en el usuario y redactar un problem statement para el proyecto de portafolio que seguiras en toda la ruta.",
+   "recursos": [
+    {
+     "url": "https://www.nngroup.com/videos/design-thinking/",
+     "tipo": "video",
+     "titulo": "Design Thinking 101 (3 min. video)",
+     "autor": "Nielsen Norman Group",
+     "idioma": "en",
+     "minutos": 3,
+     "costo_usd": 0,
+     "por_que": "Resumen autoritativo de las fases del proceso en 3 minutos (en inglés); fija el vocabulario antes del video largo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ubEWCL6nsWY",
+     "tipo": "video",
+     "titulo": "Metodologías UX: Design Thinking y User Centered Design | Curso Diseño UX/UI (7/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 23.8,
+     "costo_usd": 0,
+     "por_que": "Compara design thinking con diseño centrado en el usuario en español y cuando conviene cada uno; agrega el marco metodológico sobre el video corto.",
+     "senales": {
+      "vistas": 4394,
+      "likes": 199,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-07-23"
+     },
+     "obtenido_con": "q-012"
+    }
+   ],
+   "practica": "(~2 h) Elige un problema real de tu entorno (p. ej. inscribirse a una actividad escolar). Escribe el problem statement y un plan de 5 líneas con una actividad por fase del proceso; será tu proyecto de portafolio."
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Elegir métodos de investigación apropiados y conducir entrevistas con usuarios sin guiar sus respuestas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=UVC3YXtqUgA",
+     "tipo": "video",
+     "titulo": "UX Research: métodos, tipos y herramientas de investigación | Curso Diseño UX/UI (11/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 46.7,
+     "costo_usd": 0,
+     "por_que": "Catalogo de métodos de investigación (cualitativos, cuantitativos, herramientas); decide cual usar antes de entrevistar.",
+     "senales": {
+      "vistas": 3221,
+      "likes": 119,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-08-01"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.nngroup.com/videos/interview-mistakes-to-avoid/",
+     "tipo": "video",
+     "titulo": "Five User Interview Mistakes to Avoid (in 5 Minutes) (Video)",
+     "autor": "Nielsen Norman Group",
+     "idioma": "en",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Errores concretos al entrevistar (preguntas guiadas, falta de repregunta); aplica la técnica sobre el catálogo del video anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-007"
+    }
+   ],
+   "practica": "(~3 h) Redacta una guía de 8 preguntas abiertas, entrevista a 3 personas sobre tu problema (20 min c/u), graba o anota y subraya 10 citas textuales."
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Sintetizar tus entrevistas en una persona, un empathy map y un journey map con oportunidades de mejora.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=UPKHHFXOXNU",
+     "tipo": "video",
+     "titulo": "UX Mapping: los métodos para mapear usuarios | Curso Diseño UX/UI (12/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 14.9,
+     "costo_usd": 0,
+     "por_que": "Vision general de los métodos de mapeo para elegir cual usar.",
+     "senales": {
+      "vistas": 2128,
+      "likes": 84,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-08-04"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=IeE_dgjQqyI",
+     "tipo": "video",
+     "titulo": "UX Personas y Empathy Maps: conocer a tu usuario | Curso Diseño UX/UI (13/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 30.5,
+     "costo_usd": 0,
+     "por_que": "Como construir personas y empathy maps a partir de datos; no repite el panorama del video anterior.",
+     "senales": {
+      "vistas": 2092,
+      "likes": 81,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-08-06"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.nngroup.com/videos/personas-101/",
+     "tipo": "video",
+     "titulo": "Personas 101 (Video)",
+     "autor": "Nielsen Norman Group (Kim Flaherty)",
+     "idioma": "en",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Criterios de NN/g para que una persona se base en evidencia y no en estereotipos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-031"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ZP6YnUSqNT4",
+     "tipo": "video",
+     "titulo": "Journey Map: el viaje del usuario paso a paso | Curso Diseño UX/UI (14/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 23.3,
+     "costo_usd": 0,
+     "por_que": "Pasos para trazar el recorrido de un usuario, con puntos de dolor y oportunidades; agrega la dimensión temporal que el empathy map no tiene.",
+     "senales": {
+      "vistas": 1875,
+      "likes": 83,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-08-11"
+     },
+     "obtenido_con": "q-012"
+    }
+   ],
+   "practica": "(~2.5 h) Con tus 3 entrevistas crea 1 persona, 1 empathy map y 1 journey map del proceso actual en Figma/FigJam o en papel; marca 3 puntos de dolor."
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Organizar el contenido de un producto con card sorting, derivar un mapa de sitio y validarlo con tree testing.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=IcXRaod3NpA",
+     "tipo": "video",
+     "titulo": "Arquitectura de la información: card sorting y mapas de sitio | Curso Diseño UX/UI (34/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 35.2,
+     "costo_usd": 0,
+     "por_que": "Fundamentos de arquitectura de la información, card sorting y mapas de sitio en español.",
+     "senales": {
+      "vistas": 1820,
+      "likes": 90,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-10-01"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=NSTTBGqHUZg",
+     "tipo": "video",
+     "titulo": "[Recetas de Diseño] ¿Cómo realizar un Cardsorting?",
+     "autor": "Diseño Duoc UC",
+     "idioma": "es",
+     "minutos": 4.5,
+     "costo_usd": 0,
+     "por_que": "Receta corta paso a paso para correr un card sorting; agrega el procedimiento practico sobre la teoria del video largo.",
+     "senales": {
+      "vistas": 5153,
+      "likes": 166,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-05-10"
+     },
+     "obtenido_con": "q-010"
+    },
+    {
+     "url": "https://www.nngroup.com/videos/tree-testing/",
+     "tipo": "video",
+     "titulo": "Tree Testing to Evaluate Information Architecture Categories (Video)",
+     "autor": "Nielsen Norman Group",
+     "idioma": "en",
+     "minutos": 3,
+     "costo_usd": 0,
+     "por_que": "Como validar la estructura resultante con tree testing, paso que el card sorting solo no cubre.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-030"
+    }
+   ],
+   "practica": "(~2.5 h) Escribe 20-25 tarjetas con las funciones de tu producto, haz card sorting abierto con 3-5 personas, dibuja el mapa de sitio resultante y pide a 2 personas que encuentren 3 elementos en el arbol."
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Bosquejar flujos y pantallas de baja fidelidad antes de abrir una herramienta de diseño.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=GOBUsO7kV00",
+     "tipo": "video",
+     "titulo": "Wireframes en UX: La guía definitiva sobre qué son y cómo crearlos",
+     "autor": "Espacio UX",
+     "idioma": "es",
+     "minutos": 12.4,
+     "costo_usd": 0,
+     "por_que": "Define wireframe vs mockup vs prototipo y sus niveles de fidelidad.",
+     "senales": {
+      "vistas": 3644,
+      "likes": 90,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-03-09"
+     },
+     "obtenido_con": "q-011"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Tsecq8yZtAQ",
+     "tipo": "video",
+     "titulo": "Tutorial Wireframes baja fidelidad dibujados a mano",
+     "autor": "Profe Marti",
+     "idioma": "es",
+     "minutos": 15.5,
+     "costo_usd": 0,
+     "por_que": "Demostracion de bocetos a mano; agrega la técnica practica que el video conceptual no muestra.",
+     "senales": {
+      "vistas": 3327,
+      "likes": 68,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-02-16"
+     },
+     "obtenido_con": "q-011"
+    }
+   ],
+   "practica": "(~2.5 h) Dibuja a mano el flujo principal de tu producto (5-8 pantallas) y repítelo 2 veces con variaciones; elige la mejor y fotografíala."
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Definir usabilidad y evaluar una interfaz con las 10 heurísticas de Nielsen, justificando cada hallazgo.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=FLptRNDAB8g",
+     "tipo": "video",
+     "titulo": "Usabilidad: eficacia, eficiencia y satisfacción | Curso Diseño UX/UI (18/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 37.0,
+     "costo_usd": 0,
+     "por_que": "Define usabilidad (eficacia, eficiencia, satisfaccion); es el criterio con el que se juzgan las heurísticas.",
+     "senales": {
+      "vistas": 1309,
+      "likes": 78,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-08-20"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=16UJSexwssw",
+     "tipo": "video",
+     "titulo": "Las 10 heurísticas de Nielsen y la evaluación heurística | Curso Diseño UX/UI (21/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 44.2,
+     "costo_usd": 0,
+     "por_que": "Explica las 10 heurísticas de Nielsen y como correr una evaluacion heurística.",
+     "senales": {
+      "vistas": 1432,
+      "likes": 64,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-08-29"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.informit.com/store/dont-make-me-think-revisited-a-common-sense-approach-to-9780321965516",
+     "tipo": "libro",
+     "titulo": "Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability (3rd ed., eBook)",
+     "autor": "Steve Krug",
+     "idioma": "en",
+     "minutos": 150,
+     "minutos_estimado": true,
+     "costo_usd": 34.39,
+     "por_que": "Libro de referencia en usabilidad (216 páginas, se lee en una tarde); aporta el criterio de sentido comun y la mentalidad de 'no hagas pensar al usuario' que complementa la lista formal de heurísticas. Precio observado del eBook en la tienda de la editorial (InformIT).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2013-12-24"
+     },
+     "obtenido_con": "q-026"
+    }
+   ],
+   "practica": "(~2 h) Evalúa con las 10 heurísticas el flujo principal de una app real (p. ej. el sitio de tu escuela) y reporta 10 problemas con heurística violada, severidad 0-4 y captura."
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Guiar la mirada del usuario con jerarquía visual, espacio en blanco, alineación y retícula.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Hxz__Yg4dcY",
+     "tipo": "video",
+     "titulo": "Principios de la Gestalt en el diseño de interfaces | Curso Diseño UX/UI (29/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 39.6,
+     "costo_usd": 0,
+     "por_que": "Principios de la Gestalt: por que el cerebro agrupa elementos; base teórica de los siguientes videos.",
+     "senales": {
+      "vistas": 1047,
+      "likes": 63,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-09-17"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=e2mzaycwsck",
+     "tipo": "video",
+     "titulo": "Jerarquía visual ¿qué es y cómo usarla? - Curso de Figma",
+     "autor": "Edutin Academy",
+     "idioma": "es",
+     "minutos": 7.3,
+     "costo_usd": 0,
+     "por_que": "Definicion practica de jerarquía visual con ejemplos en Figma.",
+     "senales": {
+      "vistas": 1217,
+      "likes": 38,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-06-07"
+     },
+     "obtenido_con": "q-014"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=I63-hO_EaWw",
+     "tipo": "video",
+     "titulo": "Espacio en blanco: macro y micro espacio | Curso Diseño UX/UI (32/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 20.0,
+     "costo_usd": 0,
+     "por_que": "Macro y micro espacio en blanco; agrega el uso del vacio como herramienta.",
+     "senales": {
+      "vistas": 807,
+      "likes": 59,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-09-24"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=IiMJ_vCsWHY",
+     "tipo": "video",
+     "titulo": "Alineación de elementos en una interfaz | Curso Diseño UX/UI (33/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 15.1,
+     "costo_usd": 0,
+     "por_que": "Alineacion de elementos; completa el trio con espacio y jerarquía.",
+     "senales": {
+      "vistas": 847,
+      "likes": 63,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-09-26"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Ytyba5cjjhI",
+     "tipo": "video",
+     "titulo": "Aprender a diseñar con RETÍCULAS 🍉7 componentes  y 4 tipos",
+     "autor": "mariana costa sandía",
+     "idioma": "es",
+     "minutos": 21.6,
+     "costo_usd": 0,
+     "por_que": "Componentes y tipos de reticula para maquetar con orden.",
+     "senales": {
+      "vistas": 19986,
+      "likes": 998,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-11-06"
+     },
+     "obtenido_con": "q-014"
+    }
+   ],
+   "practica": "(~2.5 h) Toma una pantalla desordenada (tu wireframe o una app) y rediséñala en Figma o papel: define retícula, jerarquía de 3 niveles y espacios consistentes; compara antes/despues."
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Definir una paleta de color funcional y una escala tipografica justificadas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Ff0kM82Xz7g",
+     "tipo": "video",
+     "titulo": "Teoría y psicología del color en el diseño UI | Curso Diseño UX/UI (30/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 34.2,
+     "costo_usd": 0,
+     "por_que": "Teoria y psicología del color aplicada a UI (paletas, roles de color).",
+     "senales": {
+      "vistas": 1286,
+      "likes": 80,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-09-19"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=V_icLtWRXuc",
+     "tipo": "video",
+     "titulo": "Tipografía en UI: serif, sans serif, estilos y tamaños | Curso Diseño UX/UI (31/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 39.3,
+     "costo_usd": 0,
+     "por_que": "Tipografia en UI: familias, estilos y tamaños; no repite los fundamentos de jerarquía del paso anterior.",
+     "senales": {
+      "vistas": 990,
+      "likes": 68,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-09-22"
+     },
+     "obtenido_con": "q-012"
+    }
+   ],
+   "practica": "(~1.5 h) Para tu proyecto elige una tipografía y define una escala (H1, H2, cuerpo, caption) y una paleta (primario, neutros, estados de exito/error) con 3 razones por eleccion."
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Diseñar pantallas en Figma usando frames, auto layout y componentes reutilizables.",
+   "recursos": [
+    {
+     "url": "https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025",
+     "tipo": "curso",
+     "titulo": "Course overview: Figma Design for beginners (2025)",
+     "autor": "Figma",
+     "idioma": "en",
+     "minutos": 150,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Curso oficial gratuito que construye un portafolio desde cero (formas, texto, frames, auto layout, componentes, prototipos); la duración total no aparece en la página, por eso es estimada. Es la fuente oficial de las bases de la herramienta.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-05"
+     },
+     "obtenido_con": "q-032"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=OCONRejYEnk",
+     "tipo": "video",
+     "titulo": "🖍️Tutorial #5.1 Auto Layout | Curso Figma desde cero en español (2023) | Ejercicios | Avanzado",
+     "autor": "Carlos Damián - UX UI Freelancer",
+     "idioma": "es",
+     "minutos": 10.4,
+     "costo_usd": 0,
+     "por_que": "Refuerza auto layout en español con ejercicios; el curso oficial esta en inglés.",
+     "senales": {
+      "vistas": 19463,
+      "likes": 533,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-02-09"
+     },
+     "obtenido_con": "q-003"
+    },
+    {
+     "url": "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=ObOQk3DTU-s",
+     "tipo": "video",
+     "titulo": "🖍️Tutorial #5 Componentes e instancias | Curso Figma desde cero en español | Básico 2023",
+     "autor": "Carlos Damián - UX UI Freelancer",
+     "idioma": "es",
+     "minutos": 5.0,
+     "costo_usd": 0,
+     "por_que": "Componentes e instancias en español, en 5 minutos; aterriza el concepto que el curso oficial toca de pasada.",
+     "senales": {
+      "vistas": 20503,
+      "likes": 373,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-01-12"
+     },
+     "obtenido_con": "q-003"
+    }
+   ],
+   "practica": "(~3.5 h) En Figma, pasa tu mejor wireframe a pantallas de alta fidelidad (3-5) usando auto layout y al menos 4 componentes (boton, input, tarjeta, barra de navegación)."
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Crear un prototipo navegable con interacciones y transiciones.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=536PMDkvNKk",
+     "tipo": "video",
+     "titulo": "Tutorial Completo de Prototipado en Figma 2025 | Cómo Crear Prototipos Interactivos Paso a Paso",
+     "autor": "KnowHow Academy Spanish",
+     "idioma": "es",
+     "minutos": 11.4,
+     "costo_usd": 0,
+     "por_que": "Tutorial en español de prototipado: conexiones, triggers y animaciones paso a paso; el curso oficial del paso anterior solo introduce prototipos.",
+     "senales": {
+      "vistas": 1977,
+      "likes": 22,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-02-13"
+     },
+     "obtenido_con": "q-016"
+    }
+   ],
+   "practica": "(~2 h) Conecta tus pantallas en un prototipo con el flujo principal y 2 microinteracciones (hover/press y una transición); comparte el enlace y comprueba que alguien pueda completar la tarea."
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Montar un mini sistema de diseño con tokens/variables y componentes organizados con diseño atómico.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=uZPof5Z5ceA",
+     "tipo": "video",
+     "titulo": "Sistemas de diseño vs guías de estilos | Curso Diseño UX/UI (37/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 33.5,
+     "costo_usd": 0,
+     "por_que": "Diferencia entre sistema de diseño y guía de estilos; que debe contener un sistema.",
+     "senales": {
+      "vistas": 1334,
+      "likes": 89,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-10-08"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=XGiYeGnM1Uw",
+     "tipo": "video",
+     "titulo": "Diseño atómico: átomos, moléculas y organismos | Curso Diseño UX/UI (35/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 18.6,
+     "costo_usd": 0,
+     "por_que": "Diseño atómico: átomos, moléculas, organismos; aterriza la organización de componentes.",
+     "senales": {
+      "vistas": 1084,
+      "likes": 64,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-10-03"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://atomicdesign.bradfrost.com/",
+     "tipo": "libro",
+     "titulo": "Atomic Design (lectura gratuita en línea)",
+     "autor": "Brad Frost",
+     "idioma": "en",
+     "minutos": 120,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Libro de referencia del enfoque, de lectura libre en línea; leer los primeros capítulos (principios y proceso) amplia el video en español con el razonamiento original. Duracion estimada: capítulos 1-3.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016"
+     },
+     "obtenido_con": "q-024"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=EvQ0wNytdsM",
+     "tipo": "video",
+     "titulo": "Cómo usar variables en Figma - Color, número, texto, colecciones, modos, tokens, booleanos",
+     "autor": "Carlos Damián - UX UI Freelancer",
+     "idioma": "es",
+     "minutos": 36.8,
+     "costo_usd": 0,
+     "por_que": "Variables de Figma (color, número, texto, colecciones, modos, tokens) en español; la parte operativa que los videos anteriores no cubren.",
+     "senales": {
+      "vistas": 2900,
+      "likes": 90,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-11-04"
+     },
+     "obtenido_con": "q-020"
+    }
+   ],
+   "practica": "(~2 h) Define en Figma una colección de variables (colores, espaciado, radios) para tu proyecto y refactoriza tus componentes para que las usen; documenta cada uno en una página 'Sistema'."
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Aplicar WCAG (principios POUR, contraste, alternativas de texto) para auditar y corregir una pantalla.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=qMQLHn7ho5E",
+     "tipo": "video",
+     "titulo": "Accesibilidad: color, tipografía e imágenes accesibles | Curso Diseño UX/UI (17/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 54.1,
+     "costo_usd": 0,
+     "por_que": "Accesibilidad en color, tipografía e imagenes aplicada a diseño de interfaces en español.",
+     "senales": {
+      "vistas": 1848,
+      "likes": 104,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-08-18"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=1AcLRO3OjwI",
+     "tipo": "video",
+     "titulo": "Contraste de color accesible en e-Learning: PARTE 1 (Comprobación de textos y gráficos en WCAG 2)",
+     "autor": "Mario Almonte Moreno",
+     "idioma": "es",
+     "minutos": 7.9,
+     "costo_usd": 0,
+     "por_que": "Demostracion de la comprobación de contraste de WCAG con una herramienta; agrega la practica de medicion que el video anterior solo menciona.",
+     "senales": {
+      "vistas": 606,
+      "likes": 15,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-09-22"
+     },
+     "obtenido_con": "q-017"
+    },
+    {
+     "url": "https://www.edx.org/learn/web-accessibility/the-world-wide-web-consortium-w3c-introduction-to-web-accessibility",
+     "tipo": "curso",
+     "titulo": "W3Cx: Introduction to Web Accessibility (modo auditar, gratis)",
+     "autor": "W3C Web Accessibility Initiative / edX",
+     "idioma": "en",
+     "minutos": 180,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "por_que": "Curso oficial del W3C (el mismo contenido que 'Digital Accessibility Foundations'); basta cursar las secciones de principios y estándares, no el curso completo de 16-20 h. Auditarlo es gratis; el certificado verificado (99 USD) no se usa.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-018"
+    }
+   ],
+   "practica": "(~1.5 h) Audita 3 pantallas de tu proyecto: verifica contraste AA de todo el texto, tamaños táctiles, etiquetas y orden de foco; corrige y anota 5 cambios."
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Planear, ejecutar y analizar una prueba de usabilidad moderada con 5 participantes.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=tXl3Ebjysgk",
+     "tipo": "video",
+     "titulo": "Pruebas de usabilidad I: tipos y por qué bastan 5 usuarios | Curso Diseño UX/UI (22/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 44.3,
+     "costo_usd": 0,
+     "por_que": "Tipos de pruebas de usabilidad y por que bastan 5 usuarios.",
+     "senales": {
+      "vistas": 1599,
+      "likes": 68,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-09-01"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=QlRcNfJGnzY",
+     "tipo": "video",
+     "titulo": "Pruebas de usabilidad II: cómo planear y aplicar una prueba | Curso Diseño UX/UI (23/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 41.5,
+     "costo_usd": 0,
+     "por_que": "Como planear y aplicar la prueba: tareas, guion, análisis; agrega el procedimiento sobre los tipos del video previo.",
+     "senales": {
+      "vistas": 1084,
+      "likes": 57,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-09-03"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.nngroup.com/videos/introducing-a-usability-test/",
+     "tipo": "video",
+     "titulo": "Introducing a Usability Test to the Participant with a Demonstration of the Facilitator's Script (Video)",
+     "autor": "Nielsen Norman Group",
+     "idioma": "en",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Demostracion de como abrir una sesión y leer el guion al participante; ejemplo practico de facilitacion.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-022"
+    },
+    {
+     "url": "https://www.nngroup.com/videos/remote-usability-test-part-1/",
+     "tipo": "video",
+     "titulo": "Running a Remote Usability Test, Part 1 (Video)",
+     "autor": "Nielsen Norman Group",
+     "idioma": "en",
+     "minutos": 3,
+     "costo_usd": 0,
+     "por_que": "Como adaptar la prueba a sesiones remotas; util para probar tu prototipo a distancia.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-022"
+    }
+   ],
+   "practica": "(~2.5 h) Escribe 3 tareas, prueba tu prototipo con 5 personas (10-15 min c/u, pensando en voz alta), registra problemas con severidad y lista 5 cambios priorizados."
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Publicar un caso de estudio que cuente el problema, el proceso, las decisiones y los resultados de tu proyecto.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=ejyKTB1aZGY",
+     "tipo": "video",
+     "titulo": "Cómo crear tu primer portafolio UX SIN experiencia + Mi primer caso de estudio",
+     "autor": "Grecia Omana",
+     "idioma": "es",
+     "minutos": 11.2,
+     "costo_usd": 0,
+     "por_que": "Primer caso de estudio sin experiencia en español: como elegir proyecto y presentarlo.",
+     "senales": {
+      "vistas": 31502,
+      "likes": 1686,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-01-31"
+     },
+     "obtenido_con": "q-021"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=jt1WroGHvBs",
+     "tipo": "video",
+     "titulo": "Creating a UX Design Portfolio Case Study",
+     "autor": "NNgroup",
+     "idioma": "en",
+     "minutos": 3.1,
+     "costo_usd": 0,
+     "por_que": "Criterios de NN/g sobre que incluir y como estructurar el caso; agrega la perspectiva de quien contrata sobre el video anterior.",
+     "senales": {
+      "vistas": 46929,
+      "likes": 1512,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-11-08"
+     },
+     "obtenido_con": "q-021"
+    }
+   ],
+   "practica": "(~4 h) Redacta y publica (Notion, Figma Sites o página propia) un caso de estudio de 800-1200 palabras de tu proyecto: problema, investigación, IA y wireframes, UI y sistema, pruebas, resultados y aprendizajes, con imagenes."
+  }
+ ],
+ "horas_totales": 60.0,
+ "costo_total_usd": 34.39,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "curso UX UI diseño desde cero introducción experiencia de usuario vs interfaz de usuario",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLMln30SKTZi1vVlKjK-bidBacyN9JTJhJ",
+    "https://www.youtube.com/watch?v=BL8hfpwyEOQ",
+    "https://www.youtube.com/watch?v=GS5NSguwqko",
+    "https://www.youtube.com/watch?v=NeUEctMZ6_g&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://youtube.com/watch?pp=ygUKI3VpdXhsZWFybg%3D%3D&v=pyQAiRuqUSM",
+    "https://www.youtube.com/watch?v=Gtjc5wAyY5A",
+    "https://www.youtube.com/playlist?list=PL0m_zkvImj28snld7b-e0R5opkuffczwN",
+    "https://www.youtube.com/watch?v=rJmmIkfpeAU",
+    "https://www.youtube.com/watch?v=N5F3kaRgs6A",
+    "https://www.youtube.com/playlist?list=PLwgL9IEA0PxXwYSLBFSEuxZigG07_iet-"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "Nielsen Norman Group UX basics video course 10 usability heuristics",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.nngroup.com/contents/self-paced-courses/10-usability-heuristics-from-theory-to-practice/",
+    "https://www.udemy.com/course/ux-reviews/",
+    "https://echai.ventures/startingup/r/jakob-nielsen-s-10-usability-heuristics-video--r-jakob-nielsen-s-10-usability-heuristics-",
+    "https://www.nngroup.com/contents/self-paced-courses/heuristic-evaluations-how-to-plan-conduct-and-report-results/",
+    "https://www.nngroup.com/videos/heuristic-evaluation/",
+    "https://www.nngroup.com/articles/ux-basics-study-guide/",
+    "https://www.udemy.com/course/ux-audit-using-heuristic-evaluation/",
+    "https://echai.ventures/startingup/from/nielsen-norman-group-youtube",
+    "https://www.udemy.com/ux-reviews/",
+    "https://www.nngroup.com/articles/?asset=videos&page=84",
+    "https://www.udemy.com/course/ux-audits-using-heuristic-evaluation/",
+    "https://www.udemy.com/course/ux-design-research-better-ux-using-heuristic-evaluation/",
+    "https://www.progress.com/amp/ux-crash-course-nielsens-usability-heuristics/dWU5d09jQTFGZndVVnJod2xERzk5TENYb204PQ2",
+    "https://learning-software-engineering.github.io/Topics/User_Experience/Usability_Heuristics.html",
+    "https://www.skillshare.com/en/classes/ux-design-and-research-better-ux-using-heuristic-evaluation/1564860072?via=similar-classes",
+    "https://www.nngroup.com/topic/heuristic-evaluation/?page=2",
+    "https://www.wearedevelopers.com/en/videos/743/it-s-easy-to-create-a-good-looking-product-but-what-about-a-useful-one"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "Figma curso en español desde cero componentes auto layout",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=OCONRejYEnk",
+    "https://www.youtube.com/watch?v=e7O--BztO0o",
+    "https://www.youtube.com/watch?v=wLqso7-z2EE",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=ObOQk3DTU-s",
+    "https://www.youtube.com/playlist?list=PLMln30SKTZi2tDNYrwgV9hRI19V-Ke9yx",
+    "https://www.youtube.com/watch?v=qmv13e7wvm0",
+    "https://www.youtube.com/watch?v=DfwuRj5VPFc",
+    "https://www.youtube.com/watch?v=FhNv50hvwbE",
+    "https://m.youtube.com/watch?pp=0gcJCf0Ao7VqN5tD&v=ZBzDaL01bAQ",
+    "https://www.youtube.com/watch?v=mzNiBoq4kHs"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "Don't Make Me Think Steve Krug book price",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.informit.com/store/dont-make-me-think-revisited-a-common-sense-approach-to-9780321965516",
+    "https://www.walmart.com/ip/537796072",
+    "https://www.informit.com/store/dont-make-me-think-rev-4-a-common-sense-approach-to-9780135958728",
+    "https://www.informit.com/store/dont-make-me-think-rev-4-a-common-sense-approach-to-9780135958643",
+    "https://www.informit.com/store/dont-make-me-think-revisited-a-common-sense-approach-9780133597288",
+    "https://www.peachpit.com/store/dont-make-me-think-rev-4-a-common-sense-approach-to-9780135958728",
+    "https://peachpit.com/title/0321965515",
+    "https://www.thriftbooks.com/w/dont-make-me-think-a-common-sense-approach-to-web-usability-second-edition_steve-krug/249342",
+    "https://geo.itunes.apple.com/us/book/isbn9780133597264",
+    "https://www.betterworldbooks.com/product/detail/9780133597264",
+    "https://biblio.com/dont-make-me-think-revisited-by-krug-steve/work/3974920",
+    "https://www.barnesandnoble.com/s/9780321965516"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "Google UX Design Professional Certificate Coursera Fundamentos del diseño de la experiencia de usuario español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.coursera.org/professional-certificates/diseno-de-experiencia-del-usuario-ux-de-google/",
+    "https://www.coursera.org/specializations/ux-design-certificate",
+    "https://es.coursera.org/lecture/foundations-user-experience-design/welcome-to-the-google-ux-design-certificate-YJS5i",
+    "https://es.coursera.org/lecture/aspectos-basicos-del-diseno-de-la-experiencia-del-usuario-ux/bienvenido-al-certificado-de-diseno-de-ux-de-google-YJS5i",
+    "https://www.coursera.org/learn/diseno-de-ux-para-el-bien-social-y-preparacion-para-trabajo",
+    "https://www.coursera.org/learn/primeros-pasos-en-el-proceso-de-diseno-de-ux-empatizar-definir-e-idear",
+    "https://blog.coursera.org/three-entry-level-certificates-from-google-now-available-in-spanish/",
+    "https://www.coursera.org/google-career-certificates",
+    "https://www-china.coursera.org/professional-certificates/google-ux-design",
+    "https://www.coursera.org/learn/ux-design-jobs"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "design thinking proceso de diseño explicado fases empatizar definir idear prototipar probar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=I1WhWaLfIMM",
+    "https://www.youtube.com/watch?v=0muztuHX2EQ",
+    "https://www.youtube.com/watch?v=CFdPSVRvD6M",
+    "https://www.youtube.com/watch?v=SF5UqGfeOLQ",
+    "https://www.youtube.com/watch?v=QnjUzzjyYtE",
+    "https://www.youtube.com/watch?v=lsd7kn9NH9U",
+    "https://www.youtube.com/watch?v=7-wWcejJo70",
+    "https://www.youtube.com/shorts/ca60u4a6Olo",
+    "https://www.youtube.com/shorts/EDV0tJtqT3w",
+    "https://www.youtube.com/watch?v=iYQRH8q9pPc"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "User Interviews NN/g how to conduct user interviews video",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.nngroup.com/videos/probing-user-interviews/",
+    "https://www.nngroup.com/topic/interviewing-users/",
+    "https://www.nngroup.com/videos/funnel-technique-interviews/",
+    "https://www.nngroup.com/videos/ai-interviewers/",
+    "https://www.nngroup.com/videos/better-hiring-interviews/",
+    "https://www.nngroup.com/videos/interview-mistakes-to-avoid/",
+    "https://www.nngroup.com/videos/research-journey-mapping/",
+    "https://www.nngroup.com/videos/presenting-ux-case-study/",
+    "https://www.nngroup.com/videos/ux-portfolios-interviews/",
+    "https://www.nngroup.com/videos/4-steps-field-studies/"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "entrevistas a usuarios personas journey map investigación UX tutorial en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=tYdpZH5m040",
+    "https://www.youtube.com/watch?v=YmFlcF6QPCA&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=ZP6YnUSqNT4",
+    "https://www.youtube.com/watch?v=19FQiVQSNQg",
+    "https://www.youtube.com/watch?v=IeE_dgjQqyI",
+    "https://www.youtube.com/watch?v=O1-ow6yyGKk",
+    "https://www.youtube.com/watch?v=lSmVM7k1Mpo",
+    "https://www.youtube.com/watch?v=iTgMSSB9rEU",
+    "https://www.youtube.com/watch?v=7qJZ4h3vKH8",
+    "https://www.youtube.com/watch?v=qMvUDkpXklQ"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "jonmircha Curso Diseño UX / UI playlist completa",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=0M2EGfCxMEo",
+    "https://www.youtube.com/watch?v=C4pqO9v4gmM",
+    "https://www.youtube.com/watch?v=XGiYeGnM1Uw",
+    "https://www.youtube.com/watch?v=UVC3YXtqUgA",
+    "https://www.youtube.com/watch?v=wDJrwH2HZNk",
+    "https://www.youtube.com/watch?v=WmZbWHDPuRQ",
+    "https://www.youtube.com/watch?v=uZPof5Z5ceA",
+    "https://www.youtube.com/watch?v=i0VOg8mZ_pw",
+    "https://www.youtube.com/watch?v=4WluMTM2oss",
+    "https://www.youtube.com/watch?v=T9dQqhP9VA4"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "arquitectura de información card sorting sitemap UX explicado",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=-icR4aA7j84",
+    "https://www.youtube.com/watch?v=bH1zdz-lDMM",
+    "https://www.youtube.com/watch?v=70QziJYQZoI",
+    "https://www.youtube.com/watch?v=9ux5OMaO7Bk",
+    "https://m.youtube.com/watch?v=mIMFADzQvBM",
+    "https://www.youtube.com/watch?v=duoEMpdnPtU",
+    "https://www.youtube.com/watch?v=NSTTBGqHUZg",
+    "https://www.youtube.com/watch?v=B0IT9gJWpnw",
+    "https://www.youtube.com/watch?v=Ok94F5pd7z0",
+    "https://www.youtube.com/watch?v=jvdaa8GFHzs"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "wireframes bocetos low-fidelity tutorial UX en español wireframing",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Tsecq8yZtAQ",
+    "https://www.youtube.com/watch?v=3x-W0sPC7cU",
+    "https://www.youtube.com/watch?v=EXc3Mg2q05M",
+    "https://www.youtube.com/watch?v=JUo-jItwA1c",
+    "https://www.youtube.com/watch?v=K79icjeOcn8",
+    "https://www.youtube.com/watch?v=GOBUsO7kV00",
+    "https://www.youtube.com/shorts/-E99Nok3cD4",
+    "https://www.youtube.com/playlist?list=PLTZYG7bZ1u6qLH3g9sg9atZG6DS5jZ5vf",
+    "https://www.youtube.com/watch?v=qYmD-7O9tyQ",
+    "https://www.youtube.com/watch?v=1JSm_LS_RY4"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "https://jonmircha.com/ux-ui",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLvq-jIkSeTUYzH3wNAN3wz_kM69CZWcuP",
+    "https://www.youtube.com/watch?v=4WluMTM2oss",
+    "https://www.youtube.com/watch?v=WmZbWHDPuRQ",
+    "https://www.youtube.com/watch?v=8oA-wRL7R3c",
+    "https://www.youtube.com/watch?v=vP54K9Z29xg",
+    "https://www.youtube.com/watch?v=SLJP27tsVO8",
+    "https://www.youtube.com/watch?v=3xW3t2uirP0",
+    "https://www.youtube.com/watch?v=ubEWCL6nsWY",
+    "https://www.youtube.com/watch?v=YGa9hHz2TEQ",
+    "https://www.youtube.com/watch?v=mHSfcLmIKwM",
+    "https://www.youtube.com/watch?v=wDJrwH2HZNk",
+    "https://www.youtube.com/watch?v=UVC3YXtqUgA",
+    "https://www.youtube.com/watch?v=UPKHHFXOXNU",
+    "https://www.youtube.com/watch?v=IeE_dgjQqyI",
+    "https://www.youtube.com/watch?v=ZP6YnUSqNT4",
+    "https://www.youtube.com/watch?v=8UchzS4Mn6c",
+    "https://www.youtube.com/watch?v=T9dQqhP9VA4",
+    "https://www.youtube.com/watch?v=qMQLHn7ho5E",
+    "https://www.youtube.com/watch?v=FLptRNDAB8g",
+    "https://www.youtube.com/watch?v=Pn2aOr3m044",
+    "https://www.youtube.com/watch?v=kCN8bAp1O-k",
+    "https://www.youtube.com/watch?v=16UJSexwssw",
+    "https://www.youtube.com/watch?v=tXl3Ebjysgk",
+    "https://www.youtube.com/watch?v=QlRcNfJGnzY",
+    "https://www.youtube.com/watch?v=Lmu785kf8TY",
+    "https://www.youtube.com/watch?v=XAWbNozqshk",
+    "https://www.youtube.com/watch?v=dEbecD0I8Mg",
+    "https://www.youtube.com/watch?v=TBae_heL1CA",
+    "https://www.youtube.com/watch?v=gsncbrUSYug",
+    "https://www.youtube.com/watch?v=Hxz__Yg4dcY",
+    "https://www.youtube.com/watch?v=Ff0kM82Xz7g",
+    "https://www.youtube.com/watch?v=V_icLtWRXuc",
+    "https://www.youtube.com/watch?v=I63-hO_EaWw",
+    "https://www.youtube.com/watch?v=IiMJ_vCsWHY",
+    "https://www.youtube.com/watch?v=IcXRaod3NpA",
+    "https://www.youtube.com/watch?v=XGiYeGnM1Uw",
+    "https://www.youtube.com/watch?v=C4pqO9v4gmM",
+    "https://www.youtube.com/watch?v=uZPof5Z5ceA",
+    "https://www.youtube.com/watch?v=i0VOg8mZ_pw",
+    "https://www.youtube.com/watch?v=0M2EGfCxMEo",
+    "https://www.youtube.com/watch?v=f4OThGSCodA"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "heurísticas de usabilidad de Nielsen explicadas con ejemplos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=1gBV5PmiQz4",
+    "https://www.youtube.com/watch?v=sIP71g8ueK0",
+    "https://m.youtube.com/watch?v=95HRpTguD0Q",
+    "https://m.youtube.com/watch?pp=ygUTI21lam9yYWRldXNhYmlsaWRhZA%3D%3D&v=yZm60-Ra0hk",
+    "https://www.youtube.com/watch?v=_4xs1n4wCEg",
+    "https://www.youtube.com/watch?v=IYrKEu3qoJI",
+    "https://www.youtube.com/watch?v=2Su0luVpvuM",
+    "https://www.youtube.com/watch?v=T4DCKzZAHic&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=ETGtsleVOpE",
+    "https://www.youtube.com/watch?v=B56Bz3T_aEw"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "jerarquía visual tipografía color retícula principios de diseño UI para principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=_F4MTXXydWA",
+    "https://www.youtube.com/watch?v=-HUPKHmp_Y0",
+    "https://www.youtube.com/watch?v=8OTbyWndY9M",
+    "https://www.youtube.com/watch?v=Z8iJKqUzrgo&vl=en-US",
+    "https://www.youtube.com/watch?v=Ytyba5cjjhI",
+    "https://www.youtube.com/watch?v=DBHBmeNhYrY",
+    "https://www.youtube.com/watch?v=G5Wjrbu_18M",
+    "https://www.youtube.com/watch?v=Sk8ojG9iZtY",
+    "https://www.youtube.com/watch?v=e2mzaycwsck",
+    "https://www.youtube.com/watch?v=vyZl1vkT5sE"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "Figma Learn Design basics course beginners official Figma YouTube prototyping",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025",
+    "https://help.figma.com/hc/en-us/categories/360002051613-Get-started",
+    "https://www.figma.com/resource-library/getting-started-in-design/",
+    "https://help.figma.com/hc/en-us/categories/360002051613-Designing-and-prototyping",
+    "https://help.figma.com/hc/en-us/sections/23691657321239-Courses-and-collections",
+    "https://www.figma.com/community/file/1499455316701927850/figma-design-for-beginners-2025-course-assets",
+    "https://forum.figma.com/product-updates-3/new-course-figma-design-for-beginners-40069",
+    "https://www.youtube.com/playlist?list=PLgGbWId6zgaUKv1EH7m6XdwGUGCtlwNBd",
+    "https://www.figma.com/community/file/1522820033759162193/complete-figma-course",
+    "https://www.figma.com/resource-library/k-12-design-basics/"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "Figma prototipos interactivos tutorial español conexiones transiciones smart animate",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=536PMDkvNKk",
+    "https://www.youtube.com/watch?v=7Q5I3-LEhjs",
+    "https://www.youtube.com/watch?v=klru0jBXZvE",
+    "https://www.youtube.com/watch?v=w3VkDQcPb0c",
+    "https://www.youtube.com/watch?v=qC7fn2IM0cM",
+    "https://www.youtube.com/watch?v=5Se7kxM-_RY",
+    "https://www.youtube.com/watch?v=aw0yo-tu3Nc",
+    "https://www.youtube.com/watch?v=6j6GxWTCtoY",
+    "https://www.youtube.com/watch?v=KD-EsBfWJmY",
+    "https://m.youtube.com/watch?v=02fO4qVnbc0"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "accesibilidad web WCAG 2.2 introducción curso en español contraste POUR principios",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=1AcLRO3OjwI",
+    "https://www.youtube.com/@ADDAW-pp6xt",
+    "https://www.youtube.com/watch?v=hhjB4V_ySWo",
+    "https://www.youtube.com/watch?v=KMB_2Htl9dg",
+    "https://www.youtube.com/watch?v=qjVjlAJC6IM",
+    "https://www.youtube.com/watch?v=HN3EeuQnb4o",
+    "https://www.youtube.com/watch?v=7BlY8RAv-go",
+    "https://www.youtube.com/watch?v=zsZCZA4UeJA",
+    "https://www.youtube.com/watch?v=YtmnchmKXAc",
+    "https://www.youtube.com/watch?v=8Ogq2hjB07g"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "W3C WAI Introduction to Web Accessibility free course",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.w3.org/WAI/courses/foundations-course/",
+    "https://www.w3.org/blog/2019/free-online-course-introduction-to-web-accessibility/",
+    "https://www.edx.org/learn/web-accessibility/the-world-wide-web-consortium-w3c-introduction-to-web-accessibility",
+    "https://www.w3.org/press-releases/2019/intro-web-accessibility-course/",
+    "https://www.w3.org/WAI/courses/list/",
+    "https://www.w3.org/WAI/",
+    "https://www.w3.org/WAI/EO/wiki/Promoting_W3Cx_Intro_Course",
+    "https://www.w3.org/WAI/EO/wiki/WAI_Curricula/W3Cx_MOOC_Introduction_to_Web_Accessibility",
+    "https://lists.w3.org/Archives/Public/public-wai-announce/2020JanMar/0001.html",
+    "https://lists.w3.org/Archives/Public/public-wai-announce/2020AprJun/0001.html"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "pruebas de usabilidad moderadas cómo hacer test de usabilidad con usuarios tutorial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=eDf_xZTwauE",
+    "https://www.youtube.com/watch?v=dLBq0ch_EhE",
+    "https://www.youtube.com/watch?v=ZkDafFDtJ1Y",
+    "https://www.youtube.com/watch?v=twwfMBE7PnY",
+    "https://www.youtube.com/watch?v=aLZNQro8YVI",
+    "https://www.youtube.com/watch?v=HNuucAFJgfQ",
+    "https://www.youtube.com/watch?v=r45OT-DX-KI",
+    "https://youtube.com/watch?pp=0gcJCfcAhR29_xXO&v=EYUL0N1Fjhg",
+    "https://www.youtube.com/watch?v=jIrW-vkElBM",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=bcfqmx2hnUQ"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "design system Figma variables styles tokens tutorial en español sistema de diseño desde cero",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=VsL5scpdT00",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=HNJmWKndUA4",
+    "https://www.youtube.com/watch?v=87HgZnsM2Hc",
+    "https://www.youtube.com/watch?v=ljyeSkPiWQQ",
+    "https://m.youtube.com/watch?pp=ygUTI-2UvOq3uOuniOunpOuJtOyWvA%3D%3D&v=Yu7MzVgx2Ko",
+    "https://www.youtube.com/watch?v=BSRM5QSYq5k",
+    "https://www.youtube.com/watch?v=CKf8i36OUsY",
+    "https://www.youtube.com/watch?v=EvQ0wNytdsM",
+    "https://www.youtube.com/watch?v=OMGTP2QpfiY",
+    "https://www.youtube.com/watch?v=GsyVIHeYMbc"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "caso de estudio UX portafolio cómo estructurar case study diseñador UX",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ejyKTB1aZGY",
+    "https://www.youtube.com/shorts/rX9wn5MLcbM",
+    "https://www.youtube.com/watch?v=fAOkZ8sjQ9c",
+    "https://www.youtube.com/watch?v=jt1WroGHvBs",
+    "https://www.youtube.com/watch?v=cqHM7pay82E",
+    "https://www.youtube.com/watch?v=g0iALvuuUY4",
+    "https://www.youtube.com/watch?v=UKLVtXfXjUA",
+    "https://www.youtube.com/watch?v=fQvOAyvDYxo",
+    "https://m.youtube.com/watch?v=k0KBgKcrgwY",
+    "https://www.youtube.com/watch?v=YrR0VwFtrTE"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "NN/g video usability testing 101 how to run a usability test",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.nngroup.com/articles/usability-testing-101/",
+    "https://www.nngroup.com/articles/qual-usability-testing-study-guide/",
+    "https://www.nngroup.com/videos/remote-usability-test-part-1/",
+    "https://www.nngroup.com/articles/usability-101-introduction-to-usability/",
+    "https://www.nngroup.com/videos/introducing-a-usability-test/",
+    "https://www.nngroup.com/videos/remote-usability-test-part-2/",
+    "https://www.nngroup.com/videos/how-setup-mobile-usability-test/",
+    "https://www.nngroup.com/videos/how-setup-desktop-usability-test/",
+    "https://www.nngroup.com/topic/user-testing/?asset=videos&page=2",
+    "https://www.nngroup.com/articles/remote-usability-testing-study-guide/"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "https://www.informit.com/store/dont-make-me-think-rev-4-a-common-sense-approach-to-9780135958728",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.informit.com/store/dont-make-me-think-rev-4-a-common-sense-approach-to-9780135958728"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "Atomic Design Brad Frost free online book",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://shop.bradfrost.com/",
+    "https://atomicdesign.bradfrost.com/foreword",
+    "https://v9.bradfrost.com/books/",
+    "https://bradfrost.com/blog/post/atomic-design-out-now/",
+    "https://bradfrost.com/?p=8854",
+    "https://bradfrost.com/blog/post/atomic-design-book/",
+    "https://atomicdesign.bradfrost.com/outline",
+    "https://bradfrost.com/?p=10480",
+    "https://bradfrost.com/?p=10030",
+    "https://atomicdesign.bradfrost.com/",
+    "https://www.creativebloq.com/netmag/brad-frost-writes-truly-unique-web-design-book-11513860",
+    "https://www.smashingmagazine.com/atomic-design-workflow/",
+    "https://github.com/schalkventer/reading-notes/blob/main/atomic-design.md",
+    "https://github.com/danmv/atomic-design",
+    "https://www.oreilly.com/library/view/frontend-architecture-for/9781491926772/ch16.html",
+    "https://www.goodreads.com/book/show/35496817",
+    "https://bradfrost.com/blog/post/ceasing-sales-of-atomic-design-paperback-version/"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "libro gratis UX usabilidad diseño de interacción en español PDF open access",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.scribd.com/document/994330895/LIBRO-UX",
+    "https://ar.linkedin.com/in/camila-basso-852204a6",
+    "https://mitpressbookstore.mit.edu/book/9798361489602",
+    "https://uy.linkedin.com/in/sofia-marist%C3%A1n-forestier-a51a84208/en",
+    "https://blog.uxtweak.com/es/libros-de-ux-y-libros-de-diseno-de-ux/",
+    "https://justinmind.com/es/ux-diseno/libros",
+    "https://tienda.elsevier.com/books/the-ux-book/hartson/978-0-12-385241-0",
+    "https://www.perlego.com/es/discover/subtopic/201/human-computer-interaction/books",
+    "https://clickup.com/es-ES/blog/129290/libros-de-diseno-ux/",
+    "https://www.kobo.com/mx/es/ebooks/user-interfaces",
+    "https://ftp.isdi.co.cu/Biblioteca/BIBLIOTECA%20UNIVERSITARIA%20DEL%20ISDI/COLECCION%20DE%20LIBROS%20ELECTRONICOS/LE-1666/LE-1666.pdf",
+    "https://www.goodreads.com/book/show/24944791",
+    "https://qa3.perlego.com/es/discover/subtopic/237/ui-ux-design/books",
+    "https://www.skillshare.com/es/classes/ux-para-principiantes-crea-experiencias-encantadoras-aprendiendo-los-conceptos-basicos/617389039",
+    "https://cursa.app/es/libro-electronico-gratis/conocimientos-basicos-y-avanzados-de-ux-ui-experiencia-de-usuario",
+    "https://openaccess.uoc.edu/bitstream/10609/139647/1/Tecnicas%20y%20herramientas%20para%20el%20disen%C2%BFo%20de%20experiencia%20del%20usuario%20UX.pdf"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "https://www.informit.com/store/dont-make-me-think-revisited-a-common-sense-approach-to-9780321965516",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.informit.com/store/dont-make-me-think-revisited-a-common-sense-approach-to-9780321965516"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "https://openaccess.uoc.edu/bitstream/10609/139647/1/Tecnicas%20y%20herramientas%20para%20el%20disen%C2%BFo%20de%20experiencia%20del%20usuario%20UX.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-028",
+   "consulta": "NN/g Design Thinking 101 video Sarah Gibbons",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.nngroup.com/articles/design-thinking/",
+    "https://www.nngroup.com/videos/design-thinking/",
+    "https://www.nngroup.com/people/sarah-gibbons/",
+    "https://www.nngroup.com/articles/author/sarah-gibbons/",
+    "https://www.nngroup.com/articles/design-thinking-practitioners-say/",
+    "https://www.nngroup.com/videos/design-thinking-learners-journey/",
+    "https://www.nngroup.com/articles/design-thinking-study-guide/",
+    "https://www.youtube.com/watch?v=6lmvCqvmjfE",
+    "https://www.nngroup.com/videos/design-thinking-top-3-challenges-and-solutions/",
+    "https://www.nngroup.com/articles/design-thinking-learners-journey/"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "NN/g 10 Usability Heuristics for User Interface Design video Jakob Nielsen",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.nngroup.com/articles/ten-usability-heuristics/",
+    "https://www.nngroup.com/videos/know-anything-ux/",
+    "https://www.youtube.com/watch?v=ETGtsleVOpE",
+    "https://www.youtube.com/watch?v=hWc0Fd2AS3s",
+    "https://www.youtube.com/watch?v=AznzEJI9BUo",
+    "https://www.youtube.com/watch?v=hFN_CLNv2pQ",
+    "https://www.youtube.com/watch?v=T4DCKzZAHic&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=3DdUdidmiP4",
+    "https://www.youtube.com/watch?v=6_e1AiOZHC0&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=ORLwo9S0dkk"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "NN/g video Information Architecture card sorting tree testing",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.nngroup.com/videos/tree-testing/",
+    "https://www.nngroup.com/articles/quantitative-research-study-guide/",
+    "https://www.nngroup.com/videos/card-sorting-why-when/",
+    "https://www.nngroup.com/articles/tree-testing/",
+    "https://www.nngroup.com/videos/polyhierarchy-information-architecture/",
+    "https://www.nngroup.com/articles/ia-study-guide/",
+    "https://www.nngroup.com/videos/latch-framework/",
+    "https://www.nngroup.com/videos/information-architecture-models/",
+    "https://www.nngroup.com/videos/open-vs-closed-card-sorting/",
+    "https://www.nngroup.com/videos/ia-dendrogram/"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "NN/g video personas journey mapping 101 empathy mapping",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.nngroup.com/videos/journey-mapping-101/",
+    "https://www.nngroup.com/videos/empathy-map/",
+    "https://www.nngroup.com/videos/using-empathy-maps/",
+    "https://www.nngroup.com/videos/personas-101/",
+    "https://www.youtube.com/watch?v=2W13ext26kQ",
+    "https://www.nngroup.com/articles/empathy-mapping/",
+    "https://www.nngroup.com/articles/ux-mapping-methods-study-guide/",
+    "https://www.nngroup.com/videos/when-to-empathy-map/",
+    "https://www.youtube.com/watch?v=9HwpR3Njq00",
+    "https://nngroup.com/videos/customer-journey-mapping-steps/?autoplay="
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025",
+    "https://help.figma.com/hc/en-us/sections/30880632542743-Figma-Design-for-beginners"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "https://www.w3.org/WAI/courses/foundations-course/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.w3.org/WAI/courses/foundations-course/"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "https://help.figma.com/hc/en-us/sections/30880632542743-Figma-Design-for-beginners",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/sections/30880632542743-Figma-Design-for-beginners"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "Carlos Damián Curso Figma desde cero en español tutorial frames formas texto interfaz",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=VdS9ZGHHXWQ",
+    "https://www.youtube.com/playlist?list=PLXBlGbM9Q1iQKjHEUEXWF4-SkCJ8JWCU7",
+    "https://www.youtube.com/watch?v=iFx2jJH5SB8",
+    "https://www.youtube.com/watch?v=KC00B8rnxq8",
+    "https://www.youtube.com/watch?v=SqO_-olNvnU",
+    "https://www.youtube.com/watch?v=gf5Fo1-TirA",
+    "https://www.youtube.com/playlist?list=PL_w-MwAtNZROouWiq63eekjGTn7nLxA9u",
+    "https://www.youtube.com/playlist?list=PLP7LlHfxfuM_rLnUpAsUatkulxncCmDAF",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=gf5Fo1-TirA",
+    "https://www.youtube.com/playlist?list=PLRbmnqUTnl8OPnSoeI8yznD9ML_83DaE3"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "Laws of UX leyes de la UX Fitts Hick Jakob explicadas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=5aov5VyS98g",
+    "https://youtube.com/playlist?list=PLECH3YfomTQYhSZYHHTRqTLmI4yB_SGIp",
+    "https://www.youtube.com/watch?v=ErBnEqNFiwk",
+    "https://www.youtube.com/watch?v=6RHk9A43dn4",
+    "https://www.youtube.com/watch?v=tZfybXMHacc",
+    "https://www.youtube.com/watch?v=Xiyy24p4M08",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3797466/",
+    "https://arxiv.org/pdf/1906.00905",
+    "https://arxiv.org/pdf/2208.09061"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 29,
+  "usd": null,
+  "segundos": 780,
+  "fetches": 75
+ },
+ "notas": "Sin temario publico para el tema; el grafo (15 conceptos) sigue la lista de contenidos pedida y se apoyo en el indice publico del curso gratuito 'Curso Diseño UX/UI' de jonmircha (40 clases, en español), cuyas URLs vienen del fetch registrado en q-012. Metadatos de videos de YouTube (duracion, vistas, likes, fecha, canal) leidos de la pagina del video con curl/python (unas 55 peticiones, contadas en fetches junto con 7 WebFetch, 1 playlist, 1 API de Figma bloqueada y 11 paginas de nngroup.com para leer la duracion observada); no se usaron como fuente de URLs. YouTube empezo a pedir captcha hacia el final y no se insistio; por eso no hay videos nuevos de ultima hora. Minutos estimados (minutos_estimado=true): curso oficial de Figma (pagina sin duracion), lectura de Krug (150), Atomic Design (capitulos 1-3, 120) y W3Cx (solo secciones de principios y estandares, 180). Libro de pago: Don't Make Me Think, Revisited 3a ed., eBook 34.39 USD en la pagina de InformIT (fetch q-026); la 4a edicion figura como preventa. Google UX Design (Coursera) se descarto por duracion (certificado de 7 cursos, mucho mas largo que las 60 h disponibles; no se midio su duracion exacta). El PDF de la UOC y la pagina de W3C dieron Access Denied/403 al verificador; se uso la version de edX (modo auditar, gratis). No se pauso la sesion: segundos = date +%s final menos inicial. Las horas de practica (36 h) son estimadas por el agente; contenido medido 24 h."
+}

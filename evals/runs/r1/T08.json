@@ -1,0 +1,896 @@
+{
+ "tema_id": "T08",
+ "generador": "agente-r1 (claude-sonnet subagente, playbook v0)",
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Partes de la guitarra y postura",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Nombrar las partes de la guitarra acústica",
+    "Sentarse sin tensión y sostener el instrumento"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Afinación estándar",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Afinar las seis cuerdas con un afinador",
+    "Reconocer cuándo se desafina"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Notas, acordes y diagramas",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Leer diagramas de acordes",
+    "Numerar dedos, cuerdas y trastes"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Acordes abiertos básicos",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Tocar los primeros acordes abiertos limpios"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Cambios de acorde",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Cambiar de acorde con dedos ancla y guía",
+    "Alcanzar 30 cambios por minuto"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Pulso, metrónomo y figuras",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Seguir un metrónomo",
+    "Leer redondas, blancas, negras y corcheas"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Rasgueo y patrones",
+   "prerrequisitos": [
+    "c5",
+    "c6"
+   ],
+   "objetivos": [
+    "Tocar ritmos de negras y corcheas",
+    "Mantener 70 BPM"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Primeras canciones completas",
+   "prerrequisitos": [
+    "c5",
+    "c7"
+   ],
+   "objetivos": [
+    "Tocar una canción completa a tempo"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Cejilla (barré)",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Hacer un Fa mayor o Si menor con cejilla"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Arpegios y fingerpicking",
+   "prerrequisitos": [
+    "c5",
+    "c6"
+   ],
+   "objetivos": [
+    "Tocar arpegios sobre acordes abiertos"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Tablaturas y cifrado americano",
+   "prerrequisitos": [
+    "c3",
+    "c4"
+   ],
+   "objetivos": [
+    "Leer tablaturas simples",
+    "Traducir cifrado americano a nombres de acordes"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Notas del mástil y escala mayor",
+   "prerrequisitos": [
+    "c11"
+   ],
+   "objetivos": [
+    "Ubicar las notas",
+    "Tocar la escala de Do mayor"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Escala pentatónica",
+   "prerrequisitos": [
+    "c12"
+   ],
+   "objetivos": [
+    "Tocar la pentatónica menor en La, posición 1"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Teoría mínima: campo armónico y grados I-IV-V",
+   "prerrequisitos": [
+    "c12",
+    "c4"
+   ],
+   "objetivos": [
+    "Armar el campo armónico mayor",
+    "Usar I-IV-V"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Repertorio, capo y grabación",
+   "prerrequisitos": [
+    "c8",
+    "c9",
+    "c10",
+    "c14"
+   ],
+   "objetivos": [
+    "Tocar canciones completas a tempo",
+    "Grabarse y comparar"
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "objetivo": "Sostener la guitarra con buena postura, nombrar sus partes, afinarla con un afinador gratuito, leer diagramas de acordes y tocar tus primeros acordes y un primer arpegio sin tensión.",
+   "recursos": [
+    {
+     "url": "https://m.youtube.com/watch?v=eJGs9_kgRyg",
+     "tipo": "video",
+     "titulo": "Aprende cómo tocar Guitarra DESDE CERO: Clase 1 FÁCIL para PRINCIPIANTES. Curso COMPLETO paso a paso",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 66,
+     "costo_usd": 0,
+     "por_que": "Es la base de toda la ruta y abre el hilo de un solo profesor: una sola clase cubre partes de la guitarra, afinación, posición sin tensión, numeración de dedos/cuerdas/trastes, diferencia nota-acorde, diagramas y primeros acordes (según su descripción). Se elige sobre clases sueltas de postura o afinación para no repetir esas introducciones después.",
+     "senales": {
+      "vistas": 4254196,
+      "likes": 137914,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-09-07"
+     },
+     "obtenido_con": "q-001"
+    }
+   ],
+   "practica": "Semana 1, unas 4,0 h de práctica después del video: 6 días x 40 min. Cada día, 5 min afinando de cero con un afinador gratuito (app o web); 10 min de postura y numeración de dedos, cuerdas y trastes; 25 min con los acordes y el arpegio que enseña la clase. Meta: que las seis cuerdas suenen limpias en cada acorde y medir tus cambios por minuto entre dos acordes sin metrónomo (línea base). Graba 30 s de video de tu postura y de un acorde para compararlo al final."
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c4",
+    "c5"
+   ],
+   "objetivo": "Tocar los acordes abiertos que de verdad se usan, cambiar entre ellos con dedos ancla y guía y leer las figuras rítmicas básicas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=kP5PsSjo2EY",
+     "tipo": "video",
+     "titulo": "Guitarra desde cero: Clase 2 | Cómo tocar canciones con acordes fáciles",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 29,
+     "costo_usd": 0,
+     "por_que": "Continuación directa de la Clase 1 (su descripción la enlaza): agrega ordenar los acordes por dificultad, versiones simplificadas de F, Bm y Cm, dedos ancla y guía para cambiar, saber cuándo cambiar y las figuras rítmicas básicas. Nada de esto se vio en el paso 1.",
+     "senales": {
+      "vistas": 63669,
+      "likes": 1478,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-09-27"
+     },
+     "obtenido_con": "q-024"
+    }
+   ],
+   "practica": "Semana 2, unas 4,0 h de práctica: 7 días x 35 min. 10 min de colocar los dedos en el aire antes de tocar y 25 min de cambios entre pares de acordes de la clase. Mide cambios por minuto con cronómetro: de tu línea base a 30 cambios/min entre dos acordes con la técnica de dedo ancla. Usa la versión simplificada de F o Bm si la completa no sale. Graba 1 min de cambios al final de la semana."
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c6",
+    "c7"
+   ],
+   "objetivo": "Llevar el pulso con metrónomo y tocar rasgueos de negras y corcheas sobre uno y dos acordes sin parar.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=EX6zQf1CW-E",
+     "tipo": "video",
+     "titulo": "¿Cómo Usar El Metrónomo? (Principiantes)",
+     "autor": "Quique Contreras",
+     "idioma": "es",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega lo que el paso 2 no trae: un pulso externo. Es corto y sirve de herramienta para todo el resto de la ruta; se usa aquí para contar y ajustar los BPM antes de rasguear.",
+     "senales": {
+      "vistas": 41730,
+      "likes": 1056,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-06-09"
+     },
+     "obtenido_con": "q-021"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=kTnZ2QTry0E",
+     "tipo": "video",
+     "titulo": "Los Ritmos MÁS FÁCILES de Guitarra para PRINCIPIANTES",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Mismo profesor que la Clase 2. La Clase 2 solo introdujo las figuras (redondas a corcheas); aquí se convierten en ritmos concretos de mano derecha con negras y corcheas, listos para tocarlos con el metrónomo del video anterior.",
+     "senales": {
+      "vistas": 161122,
+      "likes": 5911,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-07-31"
+     },
+     "obtenido_con": "q-005"
+    }
+   ],
+   "practica": "Semanas 2-3, unas 3,5 h de práctica: 6 días x 35 min con un metrónomo gratuito. Empieza a 60 BPM con negras sobre un solo acorde 2 min; luego el ritmo de corcheas del video 4 min sin detenerte; luego dos acordes cambiando cada compás. Meta: 4 min continuos de corcheas a 70 BPM y un cambio de acorde a tiempo cada compás a 60 BPM (15 cambios/min); sube de 5 en 5 BPM solo si sale 3 veces seguidas. Graba 1 min con el metrónomo audible."
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Tocar completa una primera canción real, con sus cambios y su ritmo, a tempo constante.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=CQGh36UeWQs",
+     "tipo": "video",
+     "titulo": "12 Canciones FÁCILES y FAMOSAS en ESPAÑOL | Cómo tocarlas en GUITARRA 🎸 (Acordes + Ritmo)",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Aplica lo de los pasos 2 y 3 (acordes, cambios, ritmos) a canciones reales, con capítulos: La Bamba (00:54), Lamento Boliviano (02:14), Me gustas tú (05:19), La Camisa Negra (06:34), La Llorona (17:07), entre otras. Es el primer paso donde todo se junta; no explica técnica nueva.",
+     "senales": {
+      "vistas": 485994,
+      "likes": 17489,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-09-21"
+     },
+     "obtenido_con": "q-028"
+    }
+   ],
+   "practica": "Semanas 3-4, unas 3,5 h de práctica: 6 días x 35 min. Del video, elige 'La Bamba' (00:54) o 'Lamento Boliviano' (02:14) y aprende los acordes, el orden y el ritmo que él muestra; 10 min de cambios sueltos y 25 min de la canción completa. Meta: la canción entera a 70 BPM con metrónomo sin parar y luego una segunda canción del video ('Me gustas tú', 05:19). Graba la primera canción de principio a fin."
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Hacer una cejilla limpia (Fa mayor o Si menor) con técnica, o usar la versión simplificada mientras la mano se fortalece.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=-D0XfscJHtE&pp=ygURI2d1aXRhcnJhcGVyZmVjdGE%3D",
+     "tipo": "video",
+     "titulo": "Cómo hacer CEJILLA EN GUITARRA 🎸 Tips y Ejercicios para guitarra acústica y eléctrica.",
+     "autor": "Crea Tu Música",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Trata la técnica de la cejilla (barré) con ejercicios, algo que la Clase 2 solo esquivó con versiones simplificadas de F y Bm. Es corto y práctico; el capo se ve al final de la ruta.",
+     "senales": {
+      "vistas": 12139,
+      "likes": 533,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-07-10"
+     },
+     "obtenido_con": "q-022"
+    }
+   ],
+   "practica": "Semanas 4-5, unas 3,0 h de práctica: 6 días x 30 min, sin más de 10 min seguidos de cejilla para no lastimar la mano. Haz los ejercicios del video; luego pasa de un acorde que ya sabes a Fa mayor o Si menor y regresa. Meta: que las 6 cuerdas suenen en 8 de 10 intentos y 20 cambios/min entre ese acorde y uno abierto a 60 BPM. Graba 30 s del intento."
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Tocar arpegios sobre acordes abiertos con pulgar y dedos de la mano derecha y mantener un tempo estable.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=IENO7-HW4bM",
+     "tipo": "video",
+     "titulo": "7 ARPEGIOS de Guitarra para PRINCIPIANTES. ¡Suena romántico! ❤️",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "La Clase 1 solo dio un primer ejercicio de arpegio; este agrega siete patrones de arpegio (según su título), de modo que no repite la introducción de la mano derecha.",
+     "senales": {
+      "vistas": 47973,
+      "likes": 2490,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-06-13"
+     },
+     "obtenido_con": "q-020"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=nreRBH3_UIQ",
+     "tipo": "video",
+     "titulo": "el MEJOR ARPEGIO de Guitarra 🏆 NO PODRÁS PARAR de tocarlo!!!",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Suma un patrón más, popular en el canal (más de 60 mil vistas), para llevar el arpegio a una canción completa en la práctica.",
+     "senales": {
+      "vistas": 61507,
+      "likes": 2391,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-04-26"
+     },
+     "obtenido_con": "q-029"
+    }
+   ],
+   "practica": "Semana 5, unas 3,0 h de práctica: 6 días x 30 min con metrónomo. Aprende dos de los arpegios del primer video y el del segundo; 10 min de cada uno sobre un solo acorde y 10 min cambiando de acorde. Meta: 80 BPM sin errores durante 2 min. Aplica un arpegio a la progresión de 'La Llorona' del video del paso 4 (17:07) y graba 1 min."
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Leer tablaturas y hojas de letra con cifrado americano (C, G, Am...) para aprender canciones sin que alguien te las muestre.",
+   "recursos": [
+    {
+     "url": "https://m.youtube.com/watch?v=IIYFXt1ZVcg",
+     "tipo": "video",
+     "titulo": "🚨10 MELODÍAS y Canciones FÁCILES para Principiantes: Aprender a Tocar Guitarra Acústica Fácil",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Las tablaturas ya se presentaron en la Clase 1; aquí se practica leerlas con diez melodías sencillas, que fija la lectura sin repetir la explicación.",
+     "senales": {
+      "vistas": 193024,
+      "likes": 2394,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-10-22"
+     },
+     "obtenido_con": "q-023"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=POpnqf1u5Hs",
+     "tipo": "video",
+     "titulo": "🔥 QUEMA las HOJAS de Letra & Acordes: Cómo saber CUÁNDO CAMBIAR de ACORDE?",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Enseña a leer una hoja de letra con acordes y a saber cuándo cambiar dentro de la canción. Complementa la lectura de tablaturas con la lectura de cifrados de canciones, sin volver a explicar cómo es el cambio mismo (paso 2).",
+     "senales": {
+      "vistas": 374642,
+      "likes": 21517,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-04-19"
+     },
+     "obtenido_con": "q-018"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=f64uW79h7aA",
+     "tipo": "video",
+     "titulo": "Cifrado Americano en Guitarra: Cómo Leer los Acordes y Entenderlos de una Vez",
+     "autor": "Estudio El Cancionero",
+     "idioma": "es",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Único recurso de la ruta dedicado al cifrado americano en guitarra (C, G, Am...); explica cómo leer los acordes de las hojas del video anterior. Su canal es pequeño, por eso se usa solo para este dato.",
+     "senales": {
+      "vistas": null,
+      "likes": 2,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-02-22"
+     },
+     "obtenido_con": "q-010"
+    }
+   ],
+   "practica": "Semana 6, unas 2,5 h de práctica: 5 días x 30 min. 15 min de tablaturas: toca tres melodías del video a 60 BPM, de la tabla a los dedos. 15 min de cifrado: reescribe en cifrado americano los acordes de una canción del paso 4 (por ejemplo, Do = C, Sol = G) y verifica que suenan igual. Meta: 3 melodías a 60 BPM sin parar y una hoja de acordes completa en cifrado."
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Ubicar las notas en el mástil y tocar la escala de Do mayor en primera posición como base para la teoría.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Uft42InLtwM",
+     "tipo": "video",
+     "titulo": "🧠 Cómo Memorizar Todas las Notas de la Guitarra [RÁPIDO y FÁCIL]",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Primer paso de teoría aplicada: aprender dónde están las notas en el mástil, necesario antes de escalas y grados. Las clases anteriores solo dieron posiciones de acordes, no el nombre de las notas del mástil.",
+     "senales": {
+      "vistas": 578491,
+      "likes": 23661,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-02-05"
+     },
+     "obtenido_con": "q-030"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=_vclP6eH8qs&pp=0gcJCdgAo7VqN5tD",
+     "tipo": "video",
+     "titulo": "Escala DO MAYOR en Guitarra 💥 FÁCIL para Principiantes [NIVEL -1]",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Con las notas del mástil conocidas, aquí se toca la primera escala (Do mayor en primera posición) con consejos de práctica. Es la base de los grados y el campo armónico del paso 10.",
+     "senales": {
+      "vistas": 174993,
+      "likes": 5901,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-07-10"
+     },
+     "obtenido_con": "q-026"
+    }
+   ],
+   "practica": "Semana 6, unas 2,5 h de práctica: 5 días x 30 min. 10 min nombrando notas en las cuerdas que muestra el video; 20 min de la escala de Do mayor con metrónomo. Meta: nombrar 20 notas al azar (cuerda y traste) en menos de 60 s y la escala completa a 80 BPM sin errores. Graba 1 min."
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Tocar la escala pentatónica menor en La, posición 1, e improvisar con ella sobre una base de dos acordes.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=RWMA7UkG7jM",
+     "tipo": "video",
+     "titulo": "Descubre el PASO ESENCIAL para tocar la Escala PENTATÓNICA en la Guitarra",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Pasa de la escala mayor de siete notas a la pentatónica (ejemplos en La menor, según su descripción), la forma más usada para improvisar. Se apoya en el nombre de notas del paso anterior.",
+     "senales": {
+      "vistas": 41672,
+      "likes": 1876,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-06-11"
+     },
+     "obtenido_con": "q-011"
+    }
+   ],
+   "practica": "Semana 7, unas 2,0 h de práctica: 4 días x 30 min. Escala subiendo y bajando a 70 BPM; luego improvisa 5 min sobre una base de Am y G que tú mismo rasgueas. Meta: 1 min de improvisación con la pentatónica sin parar a 70 BPM. Graba y compárala con tu grabación de la escala de Do mayor."
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Construir el campo armónico de una tonalidad mayor y usar los grados I-IV-V para acompañar y entender canciones.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=9eBXREAupvs",
+     "tipo": "video",
+     "titulo": "El CAMPO ARMÓNICO de GUITARRA explicado para PRINCIPIANTES",
+     "autor": "Karma Guitar",
+     "idioma": "es",
+     "minutos": 16,
+     "costo_usd": 0,
+     "por_que": "Une la escala mayor del paso 8 con los acordes: según su descripción, enseña a hallar los acordes de cualquier canción con el campo armónico de la tonalidad. Es otro canal porque en las búsquedas Calabrés no ofreció un video corto de campo armónico.",
+     "senales": {
+      "vistas": 14517,
+      "likes": 729,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-09-09"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=IHWdzgcZrzE",
+     "tipo": "video",
+     "titulo": "🎸 Progresión de Acordes I IV V 🎸",
+     "autor": "Mi Guitarra Electrica",
+     "idioma": "es",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Aplica el campo armónico recién visto a la progresión más común (I-IV-V); es el uso práctico de los grados para acompañar canciones, no repite la construcción de acordes.",
+     "senales": {
+      "vistas": 4903,
+      "likes": 161,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-07-30"
+     },
+     "obtenido_con": "q-012"
+    }
+   ],
+   "practica": "Semana 7, unas 2,0 h de práctica: 4 días x 30 min. Escribe a mano el campo armónico de Do mayor y de Sol mayor (siete acordes cada uno) y compruébalo en la guitarra. Toca I-IV-V en C, G y D a 70 BPM, 8 compases cada una. Identifica el grado de cada acorde de una de las canciones del paso 4. Meta: I-IV-V en tres tonalidades sin parar y la canción con sus grados anotados."
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Tocar completas dos canciones a tempo con metrónomo, usando capo si hace falta, y compararte con tus grabaciones anteriores.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=lYgaE9nYyQE",
+     "tipo": "video",
+     "titulo": "💃🏻 APRENDE A TOCAR la Guitarra con 5 Canciones FÁCILES de Pop Español [Nivel -1]",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 14,
+     "costo_usd": 0,
+     "por_que": "Canciones adicionales a las 12 del paso 4, con otro repertorio; sirve de segunda canción para el proyecto final, ahora tocada con el criterio de grados del paso 10.",
+     "senales": {
+      "vistas": 101133,
+      "likes": 2921,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-09-11"
+     },
+     "obtenido_con": "q-028"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=qcM8KaYI_wM",
+     "tipo": "video",
+     "titulo": "Domina el Capo con los 10 Usos Esenciales: [Guía Completa de la Cejilla o Capotraste]",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Cierra la ruta con el capo (cejilla/capotraste) y sus usos. No repite la cejilla de barré del paso 5; es otra herramienta para adaptar el repertorio final a tu voz.",
+     "senales": {
+      "vistas": 49571,
+      "likes": 2053,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-06-23"
+     },
+     "obtenido_con": "q-006"
+    }
+   ],
+   "practica": "Semanas 7-8, unas 5,3 h de práctica: 7 días x 45 min. Elige una de las 5 canciones del primer video y una de las 12 del paso 4 (por ejemplo 'La Camisa Negra', 06:34); con el capo ajusta la tonalidad a tu voz. Meta: tocar ambas completas a 80 BPM con metrónomo, con al menos 40 cambios/min en el cambio más rápido, y un arpegio en una de ellas. Graba las dos y compáralas con tus grabaciones de las semanas 1 y 4. Si alguna sale a menos de 70 BPM, vuelve a practicar su ritmo del paso 3."
+  }
+ ],
+ "horas_totales": 40,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "curso de guitarra acústica desde cero clase 1 partes de la guitarra postura",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=R7doeanLm_o",
+    "https://m.youtube.com/watch?v=eJGs9_kgRyg",
+    "https://www.youtube.com/watch?v=E92koeFisJw",
+    "https://www.youtube.com/watch?v=pqBGsUHd0VE",
+    "https://www.youtube.com/playlist?list=PLYpmEcSELIdM7MP833Rr5bMDdfK-NuD3g",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=PqN-rlV6Tp4",
+    "https://www.youtube.com/watch?v=17xwHb-dBZA",
+    "https://www.youtube.com/watch?v=vvDmHgWsXdo",
+    "https://www.youtube.com/playlist?list=PLZ120nH6gMxH8A9TCZ9-ucgA3WJrqvbuf",
+    "https://www.youtube.com/watch?v=HKEO1iuApFo"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "David Calabrés rasgueo guitarra patrones ritmo principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNW6uxUMlauS_qYF6aqLc-nQ",
+    "https://www.youtube.com/user/davidcalabres",
+    "https://www.youtube.com/watch?v=kTnZ2QTry0E",
+    "https://m.youtube.com/watch?pp=2AEAkAIB&v=kTnZ2QTry0E",
+    "https://www.youtube.com/@davidcalabres?cbrd=1",
+    "https://www.youtube.com/channel/UCASTF4etltuBwPDPHC7wcIw",
+    "https://www.youtube.com/@davidcalabres/videos",
+    "https://youtube.com/watch?pp=ygUQI3BhY2llbmNpYWNvcmRlcw%3D%3D&v=6qqUHsYSNWA",
+    "https://www.youtube.com/watch?v=6qqUHsYSNWA",
+    "https://www.youtube.com/watch?v=_hSioUA_lGc&pp=ygUOI2N1cnNvZGVyaXRtb3M%3D"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "David Calabrés cejilla guitarra cómo hacer la cejilla",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=qcM8KaYI_wM",
+    "https://www.youtube.com/playlist?list=PLNjl4UTfi7GE-qoJhRxbffC8D0l7AnmEm",
+    "https://www.youtube.com/watch?v=rVYrR1toRh4",
+    "https://www.youtube.com/watch?v=dipfp0XtcHQ&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=hlqfdNvwTgE",
+    "https://www.youtube.com/watch?v=Bc8DytIMtVU",
+    "https://www.youtube.com/watch?v=k7SwyZDPfn0",
+    "https://www.youtube.com/watch?v=ZotdZHTngR4",
+    "https://www.youtube.com/watch?v=j-Q19V9tpfo",
+    "https://www.youtube.com/watch?v=-D0XfscJHtE&pp=ygURI2d1aXRhcnJhcGVyZmVjdGE%3D"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "David Calabrés cifrado americano acordes letras guitarra leer cifrados",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/channel/UCASTF4etltuBwPDPHC7wcIw",
+    "https://www.youtube.com/@davidcalabres?cbrd=1",
+    "https://www.youtube.com/c/davidcalabres/videos",
+    "https://www.youtube.com/watch?v=SRrxwT8HrA8",
+    "https://www.youtube.com/watch?v=5sJYUcpTfYE",
+    "https://www.youtube.com/watch?v=f64uW79h7aA",
+    "https://www.youtube.com/watch?v=kr-HwwDk3v0",
+    "https://www.youtube.com/watch?v=TRU4p7eEcqk",
+    "https://www.youtube.com/watch?v=bPQEnqnXg1s",
+    "https://www.youtube.com/watch?v=EjvdRYwnWgg"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "David Calabrés escala pentatónica guitarra principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=RWMA7UkG7jM",
+    "https://www.youtube.com/user/davidcalabres",
+    "https://www.youtube.com/channel/UCASTF4etltuBwPDPHC7wcIw",
+    "https://www.youtube.com/@davidcalabres/videos",
+    "https://www.youtube.com/watch?v=v4RhI_OBetc",
+    "https://www.youtube.com/watch?v=ML1thiwVTNQ",
+    "https://www.youtube.com/watch?v=DjCvCf0DLfY",
+    "https://www.youtube.com/watch?v=hulAD7T1RlQ",
+    "https://www.youtube.com/watch?v=6qqUHsYSNWA&pp=ygUQI3BhY2llbmNpYWNvcmRlcw%3D%3D",
+    "https://www.youtube.com/watch?v=kTnZ2QTry0E"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "David Calabrés campo armónico acordes grados I IV V teoría guitarra",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/channel/UCASTF4etltuBwPDPHC7wcIw",
+    "https://www.youtube.com/c/davidcalabres/videos",
+    "https://www.youtube.com/user/davidcalabres",
+    "https://www.youtube.com/watch?v=6qqUHsYSNWA",
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNVZAhvx4JBtI7bJf-2N1bSt",
+    "https://www.youtube.com/watch?v=9eBXREAupvs",
+    "https://www.youtube.com/watch?v=IHWdzgcZrzE",
+    "https://www.youtube.com/watch?v=3UQ_r5vFT6Q",
+    "https://youtube.com/watch?pp=ygUeI2NsYXNlc2RlZ3VpdGFycmFwcmluY2lwaWFudGVz&v=6qqUHsYSNWA",
+    "https://m.youtube.com/watch?pp=ygUPI25vdGFzeWd1aXRhcnJh&v=6qqUHsYSNWA"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "David Calabrés cambiar rápido de acordes trucos guitarra Nivel -1",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=i68llJZNdGc",
+    "https://m.youtube.com/watch?pp=ygUMI3RpcG9zYWNvcmRl&v=6qqUHsYSNWA",
+    "https://m.youtube.com/watch?pp=ygURI3JpdG1vc2RlZ3VpdGFycmE%3D&v=kTnZ2QTry0E",
+    "https://www.youtube.com/channel/UCASTF4etltuBwPDPHC7wcIw",
+    "https://m.youtube.com/watch?v=eJGs9_kgRyg",
+    "https://www.youtube.com/c/davidcalabres/videos",
+    "https://www.youtube.com/watch?v=POpnqf1u5Hs",
+    "https://www.youtube.com/watch?v=OzfhQ_GFu68",
+    "https://www.youtube.com/watch?v=6qqUHsYSNWA",
+    "https://youtube.com/watch?pp=ygUeI2NsYXNlc2RlZ3VpdGFycmFwcmluY2lwaWFudGVz&v=6qqUHsYSNWA"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "David Calabrés arpegios guitarra principiantes clase técnica mano derecha",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/channel/UCASTF4etltuBwPDPHC7wcIw",
+    "https://www.youtube.com/user/davidcalabres",
+    "https://m.youtube.com/watch?pp=ygURI3JpdG1vc2RlZ3VpdGFycmE%3D&v=kTnZ2QTry0E",
+    "https://www.youtube.com/c/davidcalabres/videos",
+    "https://www.youtube.com/@davidcalabres?cbrd=1",
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNUOAatd8bpCxUjrgWje5srq",
+    "https://www.youtube.com/watch?v=IENO7-HW4bM",
+    "https://www.youtube.com/watch?v=r7aInya-Bkw",
+    "https://www.youtube.com/watch?v=eJGs9_kgRyg&pp=ygUIIzFmw6FjaWw%3D",
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNXttxDGznuuj-Lb6y27ny3D"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "cómo usar el metrónomo con la guitarra principiantes llevar el tiempo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=pbgrf8s32dA",
+    "https://www.youtube.com/watch?v=Gu2cs8HSWwo&xstg=CAMSBhUD_LL2Hw%3D%3D",
+    "https://www.youtube.com/watch?v=QmX6r_1aapM&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://m.youtube.com/watch?v=iF5fyXcXhIg",
+    "https://www.youtube.com/watch?v=b-YrepQIKiw&vl=en-US",
+    "https://www.youtube.com/watch?v=ZZIP8sL7-ak",
+    "https://www.youtube.com/watch?v=5q_M6qFGIXw",
+    "https://www.youtube.com/watch?v=PUqWBZyA3CE",
+    "https://www.youtube.com/watch?v=2SeVTGfyroE",
+    "https://www.youtube.com/watch?v=EX6zQf1CW-E"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "cejilla en guitarra para principiantes Si menor Fa mayor técnica ejercicios curso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/shorts/inUleQGvz_Q",
+    "https://www.youtube.com/watch?v=7Sj0tTATXc8",
+    "https://www.youtube.com/watch?v=-D0XfscJHtE&pp=ygURI2d1aXRhcnJhcGVyZmVjdGE%3D",
+    "https://www.youtube.com/playlist?list=PLNjl4UTfi7GE-qoJhRxbffC8D0l7AnmEm",
+    "https://www.youtube.com/watch?v=aLY2YQwuF0A",
+    "https://www.youtube.com/watch?v=c53jNpBruqA",
+    "https://www.youtube.com/watch?v=63uWlIJXQGs",
+    "https://www.youtube.com/watch?v=DcM8G_cjyzs",
+    "https://www.youtube.com/watch?v=Bc8DytIMtVU",
+    "https://www.youtube.com/watch?v=mZVCHzryIO4"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "cómo leer tablaturas de guitarra principiantes David Calabrés",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=J2aYPQvc_80",
+    "https://m.youtube.com/watch?pp=ygUQI3BhY2llbmNpYWNvcmRlcw%3D%3D&v=6qqUHsYSNWA",
+    "https://www.youtube.com/watch?v=6qqUHsYSNWA&pp=ygUQI3BhY2llbmNpYWNvcmRlcw%3D%3D",
+    "https://m.youtube.com/watch?pp=ygURI3JpdG1vc2RlZ3VpdGFycmE%3D&v=kTnZ2QTry0E",
+    "https://www.youtube.com/watch?v=6qqUHsYSNWA&pp=ygUPI25vdGFzeWd1aXRhcnJh",
+    "https://www.youtube.com/watch?v=unD71IGJSQc&vl=es-MX",
+    "https://www.youtube.com/channel/UCASTF4etltuBwPDPHC7wcIw",
+    "https://www.youtube.com/@davidcalabres/videos",
+    "https://m.youtube.com/watch?v=IIYFXt1ZVcg",
+    "https://www.youtube.com/watch?v=Ip52WO3n9-w"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "Guitarra desde cero Clase 2 cómo tocar canciones con acordes fáciles Nivel -1",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=kP5PsSjo2EY",
+    "https://www.youtube.com/watch?v=L9b1Qky9mvw",
+    "https://www.youtube.com/watch?v=J0F0KYxWljs",
+    "https://www.youtube.com/watch?v=KHAVrXKkClM",
+    "https://www.youtube.com/playlist?list=PL124nQbsxdkUsT11Sk1uUyXElc8Nh0Gxf",
+    "https://www.youtube.com/watch?v=Zs1CCJJNArw",
+    "https://www.youtube.com/watch?v=5nfOiyMi8pQ",
+    "https://www.youtube.com/watch?v=q6vu2PoeN8g",
+    "https://www.youtube.com/watch?v=08ifP1kaeS4",
+    "https://www.youtube.com/watch?v=USQqxhYPMQc"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "escala de Do mayor en guitarra primera posición principiantes cómo practicar escalas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=_vclP6eH8qs&pp=2AEAkAIB",
+    "https://www.youtube.com/watch?v=_vclP6eH8qs&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=DhjpX7WTlZU",
+    "https://www.youtube.com/watch?v=8biY_vNur3Y",
+    "https://www.youtube.com/watch?v=KkGuEKtlN8s",
+    "https://www.youtube.com/watch?v=iMWe52T8FSE",
+    "https://www.youtube.com/watch?v=BTJ6rKwq_cg",
+    "https://www.youtube.com/watch?v=JRFed4n5N3U",
+    "https://www.youtube.com/watch?v=WYYvtz3kPWs",
+    "https://www.youtube.com/watch?v=0hHQoFGytQw"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "David Calabrés canciones fáciles pop internacional guitarra acordes ritmo tutorial completo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=CQGh36UeWQs",
+    "https://m.youtube.com/watch?v=kTnZ2QTry0E&pp=2AEAkAIB",
+    "https://m.youtube.com/watch?v=6qqUHsYSNWA&pp=ygUQI3BhY2llbmNpYWNvcmRlcw%3D%3D",
+    "https://m.youtube.com/watch?v=J2aYPQvc_80&pp=0gcJCfcAhR29_xXO",
+    "https://www.youtube.com/channel/UCASTF4etltuBwPDPHC7wcIw",
+    "https://www.youtube.com/watch?v=lYgaE9nYyQE",
+    "https://www.youtube.com/c/davidcalabres/videos",
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNUIUkK4_yVq0Irjk7DM3dJh",
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNX8q8tEDVUezsofm0sFDKtj",
+    "https://www.youtube.com/watch?v=kTnZ2QTry0E"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "David Calabrés tutorial canción guitarra arpegio acordes completa principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/c/davidcalabres/videos",
+    "https://www.youtube.com/channel/UCASTF4etltuBwPDPHC7wcIw",
+    "https://www.youtube.com/watch?v=r7aInya-Bkw",
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNUOAatd8bpCxUjrgWje5srq",
+    "https://www.youtube.com/user/davidcalabres",
+    "https://m.youtube.com/watch?pp=ygURI2FwcmVuZGFhZ3VpdGFycmE%3D&v=6qqUHsYSNWA",
+    "https://www.youtube.com/@davidcalabres?cbrd=1",
+    "https://www.youtube.com/watch?v=kShyDBXyFbk",
+    "https://www.youtube.com/watch?v=CQGh36UeWQs",
+    "https://www.youtube.com/watch?v=nreRBH3_UIQ"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "Rasgueos de guitarra por qué no me salen las 3 claves de los ritmos David Calabrés",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNW6uxUMlauS_qYF6aqLc-nQ",
+    "https://www.youtube.com/watch?v=ryljpsXZrng&pp=ygUQI3Jhc2d1ZW9ndWl0YXJyYQ%3D%3D",
+    "https://www.youtube.com/watch?v=ML1thiwVTNQ",
+    "https://www.youtube.com/@davidcalabres?cbrd=1",
+    "https://www.youtube.com/watch?v=Te0lXv5foXw",
+    "https://www.youtube.com/channel/UCASTF4etltuBwPDPHC7wcIw",
+    "https://www.youtube.com/watch?v=Uft42InLtwM",
+    "https://www.youtube.com/c/davidcalabres/videos",
+    "https://www.youtube.com/watch?v=7oUas6KL1H0",
+    "https://www.youtube.com/watch?v=Z7ovFSSi6d0"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 30,
+  "usd": null,
+  "segundos": 65495,
+  "fetches": 0
+ },
+ "notas": "Tema sin temario publico; los bloques salen del brief (partes/postura, afinacion, acordes, cambios, rasgueo y metronomo, cejilla, arpegios, tabs y cifrado, escalas, teoria I-IV-V, canciones) y de las descripciones de la Clase 1 y 2 de Calabres. Hilo: la serie Guitarra desde cero de David Calabres, completada con sus videos sueltos. Se hicieron 30 busquedas; el log guarda las 16 que aportan alguna URL usada, con todos sus resultados. Metadatos (duracion, vistas, likes, fecha, autor, descripcion) leidos de la pagina del video con urllib y oEmbed (decenas de peticiones), solo como metadato y no como fuente de URLs; fetches (WebFetch) = 0. El buscador no devolvio un video de metronomo ni de campo armonico de Calabres, por eso esos dos temas usan otros canales. Senal baja: f64uW79h7aA (cifrado, 2 likes, vistas no visibles) y IHWdzgcZrzE. minutos = lengthSeconds observado, redondeado al entero. segundos = diferencia medida entre dos date +%s (65495 s), pero incluye una pausa larga de la sesion (cruzo la medianoche); el trabajo activo fue mucho menor."
+}

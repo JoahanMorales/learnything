@@ -9,5 +9,66 @@ el pipeline. Cada regla dice de qué corrida salió y qué falla corrigió, para
 3. Videos: se encuentran con búsqueda web restringida a youtube.com y se verifican con la API de YouTube.
 4. Antes de aceptar un recurso, revisar que no repita lo que ya cubre un paso anterior.
 
+## v1 (tras la ronda 1, 2026-12-02)
+Las reglas de v0 siguen. Estas se agregan; cada una dice de qué rutas de r1 salió (`evals/runs/r1/scores.md`).
+
+### Búsqueda: qué consultas dieron recursos buenos en español
+1. **[r1] Videos con `allowed_domains: ["youtube.com"]`, no con `site:youtube.com` en el texto.** Con el operador en la
+   consulta casi no salieron URLs de video (T01, T02, T07); con el filtro de dominio sí, en las 14 rutas. Sumar a la
+   consulta el subtema exacto del temario y "español" o el nombre de una institución (Canal Once, TV UNAM, INAH TV).
+2. **[r1] Libros abiertos por sección con el dominio del editor.** `allowed_domains: ["openstax.org"]` + el título de la
+   sección ("4.4 El teorema del valor medio") devolvió una página en español por tema: la mejor fuente de lecturas para
+   materias de ciencias (T01, T07, T13). Lo mismo con `nhmdemexico.colmex.mx` para historia (T10).
+3. **[r1] Fuentes oficiales mexicanas por dominio.** `gob.mx`, `revista.condusef.gob.mx`, `inegi.org.mx`, `imss.gob.mx`,
+   `profeco.gob.mx`, `who.int`/`paho.org` dieron recursos con autoridad y datos reales para la práctica (T06, T12, T13).
+4. **[r1] El índice de un curso o libro da sus lecciones.** Un fetch de la página índice (`jonmircha.com/ux-ui`,
+   `d2l.ai`, Google MLCC, `nhmdemexico.colmex.mx/carta.php`) devolvió un enlace por lección (T09, T10, T11). Se
+   registra como `web_fetch` con `consulta` = la URL del índice y `resultados` = las lecciones usadas. Falla r1: T10
+   registró cada capítulo con un fetch de sí mismo (procedencia circular); el orquestador lo corrigió.
+5. **[r1] Temarios en PDF:** WebFetch devuelve el binario. Descargar y extraer con `pdftotext`/`pypdf`, y registrar el
+   temario en el log y en `temario_fuente` (T01, T02, T07, T13). Con fotos reales (T02, T07) esto aún no se probó.
+6. **[r1] Metadatos de video:** oEmbed da título y canal sin cuota; vistas, fecha y duración salen de la página del video,
+   que YouTube corta con 429 o captcha si se piden muchas seguidas (T08, T10, T11, T12). Espaciar las peticiones y,
+   si no hay señales, buscar el video con una consulta que muestre vistas en el fragmento.
+
+### Fuentes que fallan G2: reemplazar, nunca excusar
+7. **[r1]** Timeout, 403, 404, 429 o captcha en r1: `learnenglish.britishcouncil.org` (todo el sitio), `w3.org`,
+   `sat.gob.mx`, `www.condusef.gob.mx` (TLS), `burodecredito.com.mx`, `blog.bmv.com.mx`, USDA/`foodsafety.gov`,
+   `picoctf.org`, salas individuales de `tryhackme.com` (429; usar su guía pública), `repositorio.colmex.mx` y
+   `libros.colmex.mx`, PDFs del INEHRM, `openaccess.uoc.edu`, OpenLearn, Amazon. URLs con tildes literales fallan:
+   usar la forma `%C3%AD` que dé otra búsqueda.
+
+### Calidad: dónde perdió puntos r1 (juez v0) y la regla que lo corrige
+8. **[r1] D3 · un solo recurso que explica por idea.** La pérdida más repetida: casi cada paso pone un artículo y un
+   video que explican el mismo subtema (T01, T02, T11, T13), o tres fuentes sobre STAR (T05) o inocuidad (T12).
+   Regla: un recurso principal explica; un segundo entra solo si hace otra cosa (ejercicios resueltos, demostración,
+   laboratorio) y su `por_que` dice cuál. Nunca dos explicaciones del mismo subtema, ni en el mismo paso ni en otro.
+9. **[r1] D3 · cursos largos solo por tramos.** Playlists de 6 h o cursos de 2–3 h que cubren pasos siguientes
+   (T03 Kubernetes/AWS/Terraform, T09 Figma/W3Cx, T10 cap. 7) se traslapan con los recursos de esos pasos. Citar solo
+   las lecciones o minutos del paso, o no usarlo junto a recursos sueltos.
+10. **[r1] D4 · autoridad verificable.** Videos de canales con < 1,000 vistas elegidos "por ajuste al tema" (T01, T02,
+    T05, T09, T13) y rutas con señales vacías en más de la mitad de los recursos (T07 100 %, T11 93 %, T12 76 %)
+    fueron lo peor calificado. Regla: preferir canal institucional o con audiencia; un canal chico solo si no hay
+    alternativa y el `por_que` lo dice; llenar `senales` antes de elegir, no después. Un solo canal no debe dar
+    la mitad de la ruta (T09: 20 de 42).
+11. **[r1] D2 · pasada final de prerrequisitos, incluida la práctica.** El juez encontró prácticas que usan lo que se
+    enseña después (T02 SQL en los pasos 7–8 antes de los pasos 10–11; T06 liquidez; T12 hervir y asar sin recurso) y
+    secciones de libro saltadas de las que depende la siguiente (T01 derivadas de eˣ y ln antes de Taylor; T13 la t de
+    Student). Regla: para cada paso, listar lo que piden sus recursos y su práctica; cada cosa debe estar en un paso
+    anterior. Al citar un libro por secciones, no saltar una de la que dependa otra citada.
+12. **[r1] D1 · mapa temario → pasos.** Con temario, listar cada unidad y subtema y el paso que lo cubre antes de
+    buscar; los bloques sin paso costaron puntos (T07 aromáticos y petroquímica; T10 los años 70).
+13. **[r1] D5 · nivel por recurso.** Un recurso por encima del nivel pedido baja D5 (T05: system design de 38 min con un
+    Staff Engineer para B1). Revisar el nivel de cada recurso, no solo el del tema.
+
+### Proceso y costo
+14. **[r1] Guardar el JSON temprano y cada 2–3 pasos.** Un corte de sesión perdió tres rutas a medias.
+15. **[r1] Medir el tiempo desde la transcripción, no con `date +%s`.** Tres rutas registraron ~65,900 s por una pausa
+    de la sesión; el tiempo activo real fue 1,680–2,809 s.
+16. **[r1] Costo del agente libre: 0.65–2.73 USD por ruta** (Sonnet 5.5, 12–50 búsquedas, 1.8–12.3 M tokens, casi todo
+    lectura de caché del propio bucle). La meta de fase 2 es ≤ 0.05 USD: el pipeline no puede ser un bucle de agente
+    largo; necesita búsquedas en lote por concepto y una sola pasada de selección.
+
 ## Historial
-_(vacío: se llena con cada corrida)_
+- **r1 (2026-12-02)** · playbook v0 · juez v0 sin calibrar · 14 rutas de desarrollo, todas pasan G1–G7 ·
+  **68.6 / 100** · débiles: D4 2.21, D3 2.29, D1 2.93 · ~1.84 USD de modelo por ruta · generó v1 (reglas 1–16).
