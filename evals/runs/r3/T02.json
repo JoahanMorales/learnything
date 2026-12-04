@@ -1,0 +1,2720 @@
+{
+ "tema_id": "T02",
+ "generador": "agente-r3 (claude-sonnet-5-5 subagente, playbook v3)",
+ "notas": "Ruta de 17 pasos (el 17 es opcional) en 5 etapas, 40.5 h en total: 10.5 h de contenido (26 %) y 30.0 h de práctica; apunta a 5 h/sem x 10 sem = 50 h y queda en -19 %, dentro de la tolerancia. Primer resultado visible: paso 2, a unas 3.4 h (8 % de las horas): PostgreSQL instalado y tres consultas que devuelven 8, 4 y 2 filas. El proyecto empieza en el paso 4 (versión mínima: el diagrama de una organización real) y el repositorio se entrega en el paso 16. Apoyo que se retira: pasos 1-5 con apoyo cerrado (diapositivas de referencia, lecciones calificadas o solución publicada; el paso 4 solo con una lista de requisitos y la revisión de la persona responsable), pasos 6-11 con pedido claro y sin ejemplo igual, pasos 12-16 con tareas sobre tu propia base y el paso 16 sin plantilla (tú decides el README y la estructura). Credenciales: AprendeSQL ofrece diploma gratuito (leído hoy en su página de progreso); otras (Oracle, Capacítate para el empleo) no entraron: no pude leer su precio o requisitos en una página pública. Formatos: el usuario aceptó video, libro y ejercicio. Los 'libro' marcados como diapositivas son apuntes universitarios (Sevilla, UNAM, UV, UChile); el libro real es el de Editorial Unimagdalena (caps. 11 y 12), que va completo en un solo paso porque cada URL solo puede usarse una vez; por eso los caps. 8 a 10 (diseño y normalización) se cubren con Sevilla y con videos. Minutos: los videos y apuntes se midieron (duración publicada o palabras/200 sobre el texto del PDF, sin diapositivas repetidas por animaciones); las lecciones de Khan Academy y AprendeSQL, la guía de GitHub y las páginas del curso son interactivas, su duración es una estimación (minutos_estimado). No pude verificar: (1) que el video del paso 5 trate la unión o categoría (2.3.3), no logré leer su transcripción (YouTube devolvió 429); (2) que algún recurso cubra la clasificación de los SGBD (1.2.3) más allá de la clasificación de modelos de datos de la UNAM; (3) el texto exacto de 4.2.1 del temario, el PDF extraído trae 'Compatibilidady de unión' y copié 'Compatibilidad de unión'. Limitaciones de fuentes: descarté varios videos por pocas vistas o por ser viejos; el de cálculo relacional (724 vistas) es débil y está declarado; no encontré mejor en español de 2021 o posterior. datos.gob.mx respondió 403 y no ofrezco la variante con datos abiertos. La guía de GitHub Docs para crear el repositorio solo existe en inglés en lo que pude abrir, por eso es el sitio del proyecto y no un recurso. 6 de los 34 recursos (AprendeSQL) no tienen señales numéricas observables: es una debilidad declarada; los apuntes universitarios (Sevilla, UV, UChile, Unimagdalena) tampoco las tienen pero su `por_que` nombra la institución (regla 30). Las cifras de costo_generacion son aproximadas: las búsquedas cuentan las llamadas de WebSearch y los fetches incluyen WebFetch más comandos de descarga o lectura de metadatos. Las horas de práctica de los pasos 16 y 17 pueden quedarse cortas. La práctica ofensiva no aplica (tema no es de seguridad).",
+ "temario_fuente": "https://www.escom.ipn.mx/docs/oferta/uaISC2020/basesDatos_ISC2020.pdf",
+ "meta": {
+  "objetivo_final": "Diseñar e implementar una base de datos relacional en PostgreSQL a partir de un problema real (modelo ER extendido, esquema normalizado, SQL y programación en el SGBD), y resolver consultas en álgebra relacional, cálculo relacional y SQL, cubriendo el programa de Bases de Datos de ESCOM IPN.",
+  "evidencia_final": "Un repositorio público en GitHub con el diagrama ER, el esquema normalizado, los scripts SQL, el informe de 8 consultas y las respuestas de la persona responsable de una organización real que lo revisó; opcionalmente, el diploma gratuito de AprendeSQL."
+ },
+ "proyecto": {
+  "titulo": "Base de datos para una organización real: del problema al repositorio",
+  "entregable": "Repositorio público con README, diagrama entidad-relación extendido, esquema normalizado (3FN) con sus dependencias funcionales, scripts esquema.sql, datos_ejemplo.sql (datos inventados), objetos.sql (vista, función, disparador, procedimiento), permisos.sql y consultas.sql con 8 consultas respondidas.",
+  "destinatario": "La persona responsable de una organización pequeña que el alumno conoce (un negocio familiar, un club o grupo escolar o una biblioteca comunitaria): es una persona conocida del alumno, no un programa con convocatoria. El trabajo se publica en un repositorio de GitHub (sitio_url) y se le presenta en persona y se le deja la copia.",
+  "pasos": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "sitio_url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository",
+  "obtenido_con": "q-041",
+  "verificado": "2026-12-03: abrí la guía oficial de GitHub 'Creating a new repository' (carga completa; pasos: menú 'Create something new' > New repository > nombre y descripción > visibilidad) y la página 'GitHub's plans', que dice para la cuenta personal gratis: 'you can work with unlimited collaborators on unlimited public repositories with a full feature set'. No hay convocatoria ni requisito de nivel; se necesita una cuenta gratuita de GitHub que crea el alumno. Intenté abrir datos.gob.mx para una variante con datos abiertos y respondió 403, por eso no la ofrezco.",
+  "eleccion": "El alumno elige la organización (negocio familiar, club o grupo escolar o biblioteca comunitaria) y si el repositorio es público con datos inventados o solo entrega el .sql a la persona responsable."
+ },
+ "credenciales": [
+  {
+   "url": "https://www.aprendesql.dev/progreso",
+   "nombre": "Diploma AprendeSQL (certificado PDF con URL pública verificable)",
+   "emisor": "AprendeSQL (midudev)",
+   "tipo": "constancia",
+   "costo_usd": 0,
+   "idioma": "es",
+   "que_prueba": "Constancia de curso en línea: se obtiene completando los ejercicios y aprobando 7 exámenes sin supervisión, con inicio de sesión de GitHub; prueba SQL (consultas, manipulación y definición de datos, SQL avanzado), no diseño ER ni normalización. Según el emisor ('Gratis, con tu cuenta de GitHub').",
+   "revisado": "aprox., revisado 2026-12-03",
+   "obtenido_con": "q-046"
+  }
+ ],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Fundamentos y diseño conceptual",
+   "pasos": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 2,
+   "titulo": "Diseño lógico: modelo relacional, SQL básico y normalización",
+   "pasos": [
+    6,
+    7,
+    8
+   ],
+   "recurso_columna": "Curso Bases de Datos 2025-26, Universidad de Sevilla (temas 3 y 6, por tramos)"
+  },
+  {
+   "n": 3,
+   "titulo": "Álgebra y cálculo relacional",
+   "pasos": [
+    9,
+    10,
+    11
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 4,
+   "titulo": "SQL completo y programación dentro del SGBD",
+   "pasos": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "recurso_columna": "Libro Bases de datos relacionales (Editorial Unimagdalena), caps. 11 y 12"
+  },
+  {
+   "n": 5,
+   "titulo": "Entrega del proyecto y credencial opcional",
+   "pasos": [
+    16,
+    17
+   ],
+   "recurso_columna": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Base de datos, SGBD, usuarios y ciclo de vida",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Distinguir archivo, base de datos y SGBD y nombrar los tipos de usuario y las fases del ciclo de vida."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Arquitectura de tres niveles, independencia, cliente-servidor y modelos de datos",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Dibujar los tres niveles, ubicar las dos independencias y clasificar los modelos de datos."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Consultas simples con SELECT (filtrar, ordenar, quitar duplicados)",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Escribir consultas con WHERE, ORDER BY y DISTINCT y predecir cuántas filas devuelven."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Modelo entidad-relación: entidades, atributos, vínculos y diagrama",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Dibujar un diagrama ER con claves y cardinalidades para un problema real."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Modelo entidad-relación extendido: jerarquías, composición y unión",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Modelar especialización, generalización, composición y categorías cuando el problema lo pide."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Modelo relacional, restricciones y transformación desde el ER",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Escribir el esquema relacional con claves y restricciones a partir del diagrama."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "SQL: definición y manipulación de datos (DDL y DML)",
+   "prerrequisitos": [
+    "c3",
+    "c6"
+   ],
+   "objetivos": [
+    "Crear tablas con restricciones y modificar sus datos en PostgreSQL."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Dependencias funcionales y normalización (1FN a 3FN)",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Inferir dependencias, hallar claves candidatas y descomponer hasta 3FN."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Álgebra relacional: selección, proyección y operaciones de conjuntos",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Expresar consultas con selección, proyección, unión, intersección y diferencia."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Álgebra relacional: reunión, agrupación y división",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Expresar consultas con join, agrupación y división."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Cálculo relacional de tuplas y de dominios",
+   "prerrequisitos": [
+    "c9",
+    "c10"
+   ],
+   "objetivos": [
+    "Escribir consultas como fórmulas y traducirlas desde el álgebra."
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "SQL: agrupación y reunión",
+   "prerrequisitos": [
+    "c3",
+    "c7",
+    "c10"
+   ],
+   "objetivos": [
+    "Escribir consultas con GROUP BY, HAVING y joins de varias tablas."
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "SQL: operaciones de conjuntos y subconsultas anidadas y correlacionadas",
+   "prerrequisitos": [
+    "c12",
+    "c11"
+   ],
+   "objetivos": [
+    "Escribir consultas con UNION, EXCEPT, IN, EXISTS y NOT EXISTS."
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Vistas, funciones, disparadores y procedimientos almacenados",
+   "prerrequisitos": [
+    "c7",
+    "c12"
+   ],
+   "objetivos": [
+    "Programar objetos dentro del SGBD que automaticen reglas del negocio."
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Transacciones (propiedades y estados) y permisos",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Explicar los estados de una transacción y controlar el acceso con GRANT y REVOKE."
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Entrega de un proyecto de base de datos con destinatario real",
+   "prerrequisitos": [
+    "c4",
+    "c8",
+    "c12",
+    "c14",
+    "c15"
+   ],
+   "objetivos": [
+    "Publicar el repositorio con modelo, scripts e informe y presentarlo a quien lo usa."
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "1.1 Aspectos básicos de las bases de datos",
+   "paso": 1
+  },
+  {
+   "subtema": "1.1.1. Características",
+   "paso": 1
+  },
+  {
+   "subtema": "1.1.2. Archivos vs bases de datos",
+   "paso": 2
+  },
+  {
+   "subtema": "1.1.3. Usuarios",
+   "paso": 1
+  },
+  {
+   "subtema": "1.1.4. Ciclo de vida",
+   "paso": 1
+  },
+  {
+   "subtema": "1.2 Sistema gestor de base de datos",
+   "paso": 1
+  },
+  {
+   "subtema": "1.2.1. Módulos componentes",
+   "paso": 1
+  },
+  {
+   "subtema": "1.2.2. Lenguajes",
+   "paso": 1
+  },
+  {
+   "subtema": "1.2.3. Clasificación",
+   "paso": 1
+  },
+  {
+   "subtema": "1.3 Sistema de base de datos",
+   "paso": 1
+  },
+  {
+   "subtema": "1.3.1. Arquitectura de tres niveles",
+   "paso": 1
+  },
+  {
+   "subtema": "1.3.2. Independencia de datos",
+   "paso": 1
+  },
+  {
+   "subtema": "1.3.3. Arquitectura cliente – servidor y centralizada",
+   "paso": 1
+  },
+  {
+   "subtema": "1.4 Modelos de datos",
+   "paso": 1
+  },
+  {
+   "subtema": "1.4.1 Importancia",
+   "paso": 1
+  },
+  {
+   "subtema": "1.4.2 Clasificación",
+   "paso": 1
+  },
+  {
+   "subtema": "2.1 Aspectos teóricos del modelo entidad - relación",
+   "paso": 4
+  },
+  {
+   "subtema": "2.1.1. Entidades",
+   "paso": 4
+  },
+  {
+   "subtema": "2.1.2. Atributos",
+   "paso": 4
+  },
+  {
+   "subtema": "2.1.3. Vínculos",
+   "paso": 4
+  },
+  {
+   "subtema": "2.2 Trazado de diagramas entidad – relación",
+   "paso": 4
+  },
+  {
+   "subtema": "2.3 Modelo entidad – relación extendido",
+   "paso": 5
+  },
+  {
+   "subtema": "2.3.1. Especialización y generalización",
+   "paso": 5
+  },
+  {
+   "subtema": "2.3.2. Composición",
+   "paso": 5
+  },
+  {
+   "subtema": "2.3.3. Unión",
+   "paso": 5
+  },
+  {
+   "subtema": "3.1 Aspectos básicos del modelo relacional",
+   "paso": 6
+  },
+  {
+   "subtema": "3.1.1. Esquema de base de datos relacional",
+   "paso": 6
+  },
+  {
+   "subtema": "3.1.2 Restricciones",
+   "paso": 6
+  },
+  {
+   "subtema": "3.2 Transformación del modelo entidad – relación (extendido) al modelo relacional",
+   "paso": 6
+  },
+  {
+   "subtema": "3.3 Introducción a SQL",
+   "paso": 7
+  },
+  {
+   "subtema": "3.3.1. Lenguaje de definición de datos",
+   "paso": 7
+  },
+  {
+   "subtema": "3.3.2. Lenguaje de manipulación de datos",
+   "paso": 7
+  },
+  {
+   "subtema": "3.4 Dependencias funcionales",
+   "paso": 8
+  },
+  {
+   "subtema": "3.4.1. Inferencia de dependencias funcionales",
+   "paso": 8
+  },
+  {
+   "subtema": "3.5 Normalización",
+   "paso": 8
+  },
+  {
+   "subtema": "3.5.1. Formas normales",
+   "paso": 8
+  },
+  {
+   "subtema": "4.1 Operaciones básicas de base de datos relacionales",
+   "paso": 9
+  },
+  {
+   "subtema": "4.1.1 Selección",
+   "paso": 9
+  },
+  {
+   "subtema": "4.1.2. Proyección",
+   "paso": 9
+  },
+  {
+   "subtema": "4.2 Operaciones de la teoría de conjuntos",
+   "paso": 9
+  },
+  {
+   "subtema": "4.2.1. Compatibilidad de unión",
+   "paso": 9
+  },
+  {
+   "subtema": "4.2.2. Operaciones de conjuntos",
+   "paso": 9
+  },
+  {
+   "subtema": "4.3 Operaciones de reunión",
+   "paso": 10
+  },
+  {
+   "subtema": "4.4 Funciones agregadas y agrupación",
+   "paso": 10
+  },
+  {
+   "subtema": "4.4.1. Funciones agregadas",
+   "paso": 10
+  },
+  {
+   "subtema": "4.4.2. Agrupación",
+   "paso": 10
+  },
+  {
+   "subtema": "4.5 División",
+   "paso": 10
+  },
+  {
+   "subtema": "4.6 Cálculo relacional",
+   "paso": 11
+  },
+  {
+   "subtema": "5.1 Consultas simples",
+   "paso": 3
+  },
+  {
+   "subtema": "5.1.1. Eliminación de duplicados",
+   "paso": 3
+  },
+  {
+   "subtema": "5.1.2. Ordenamiento",
+   "paso": 3
+  },
+  {
+   "subtema": "5.1.3. Funciones agregadas y agrupación",
+   "paso": 12
+  },
+  {
+   "subtema": "5.2 Consultas con más de una relación",
+   "paso": 13
+  },
+  {
+   "subtema": "5.2.1. Operaciones de conjuntos",
+   "paso": 13
+  },
+  {
+   "subtema": "5.2.2. Reunión",
+   "paso": 12
+  },
+  {
+   "subtema": "5.3 Subconsultas",
+   "paso": 13
+  },
+  {
+   "subtema": "5.3.1. Consultas anidadas",
+   "paso": 13
+  },
+  {
+   "subtema": "5.3.2. Consultas anidadas correlacionadas",
+   "paso": 13
+  },
+  {
+   "subtema": "5.4 Transacciones",
+   "paso": 15
+  },
+  {
+   "subtema": "5.4.1. Propiedades",
+   "paso": 15
+  },
+  {
+   "subtema": "5.4.2. Estados",
+   "paso": 15
+  },
+  {
+   "subtema": "5.5 Manejo de vistas",
+   "paso": 14
+  },
+  {
+   "subtema": "5.6 Disparadores y procedimientos almacenados",
+   "paso": 14
+  },
+  {
+   "subtema": "5.7 Asignación de permisos",
+   "paso": 15
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c2"
+   ],
+   "objetivo": "Explicar con tus palabras qué es una base de datos y un SGBD, quiénes la usan, cómo se diseña (ciclo de vida) y cómo se organiza (tres niveles, independencia, cliente-servidor).",
+   "recursos": [
+    {
+     "url": "https://www.siccaad.unam.mx/media/materials/AEML670608/Tema_I._Introduccion_a_las_BD.pdf",
+     "tipo": "libro",
+     "titulo": "Introducción a las bases de datos (Tema I, Bases de Datos)",
+     "autor": "Facultad de Ingeniería, UNAM (Departamento de Computación)",
+     "idioma": "es",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: el panorama completo del bloque I en 49 diapositivas: BD y SGBD, lenguajes DDL/DML/DCL, módulos y diccionario de datos, esquemas externo/conceptual/interno, independencia, niveles de diseño, administrador y usuarios, modelos conceptuales y lógicos. Es el único recurso que cubre todo el bloque I del temario y es de una universidad mexicana. · Autoridad: Facultad de Ingeniería de la UNAM (dominio .unam.mx); apuntes de cátedra, no libro.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "tramo": "diapositivas 3 a 48",
+     "obtenido_con": "q-004"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=49zdlyLSwhQ",
+     "tipo": "video",
+     "titulo": "Modelo Cliente Servidor, Explicación Simple",
+     "autor": "Fazt",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: una explicación de cinco minutos de cliente-servidor (quién pide y quién responde), la pieza del temario 1.3.3 que las diapositivas de la UNAM no traen. · Autoridad: 133,646 vistas observadas hoy. Vigencia: el video es de 2017, pero el modelo cliente-servidor no ha cambiado; por eso se acepta aunque tenga más de 6 años.",
+     "senales": {
+      "vistas": 133646,
+      "likes": 2403,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-12-02"
+     },
+     "funcion": "demostracion",
+     "obtenido_con": "q-060"
+    }
+   ],
+   "practica": "Haz (~1 h): Sin abrir los apuntes, dibuja en una hoja el sistema de la biblioteca de una escuela con los tres niveles (dos vistas externas distintas, por ejemplo alumno y bibliotecario; una tabla en el nivel conceptual; un archivo con su índice en el nivel interno). Escribe 3 renglones: un cambio que no obligue a tocar el nivel conceptual (independencia física) y uno que no obligue a tocar las vistas (independencia lógica), y marca dónde estaría el servidor y dónde los clientes. Anota también los tres tipos de usuario que intervienen. Comprueba: compara tu dibujo con las diapositivas de los esquemas y de la independencia del mismo PDF de la UNAM: 3 de 3 niveles en el orden correcto, 2 de 2 independencias bien ubicadas y los 3 tipos de usuario (administrador, programador, usuario final); lo que no coincida lo corriges con otro color. Sirve para: es el primer apartado, 'Arquitectura', del informe que entregarás en el paso 16; también fija el vocabulario de todos los pasos siguientes."
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c3"
+   ],
+   "objetivo": "Distinguir un sistema de archivos de una base de datos, instalar PostgreSQL y ver tu primera consulta funcionando.",
+   "recursos": [
+    {
+     "url": "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-1.pdf",
+     "tipo": "libro",
+     "titulo": "Tema 1: Introducción a las Bases de Datos (BD 2025-26)",
+     "autor": "Luis Valencia Cabrera, Universidad de Sevilla",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: el contraste entre sistemas de ficheros y bases de datos (redundancia, inconsistencia, dependencia datos-programas), los agentes del entorno y las ventajas e inconvenientes, que la UNAM solo enuncia (1.1.2 del temario). · Autoridad: curso universitario vigente 2025-26 de la Universidad de Sevilla, con las diapositivas completas publicadas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "tramo": "diapositivas 45 a 116 (de 152)",
+     "obtenido_con": "q-054"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=KBtrtOAVLYQ",
+     "tipo": "video",
+     "titulo": "Cómo Instalar PostgreSQL en Windows Paso a Paso 2026",
+     "autor": "Códigos de Programación - MR",
+     "idioma": "es",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: instalación de PostgreSQL con pgAdmin en Windows, paso a paso, para tener el SGBD con el que harás todo el proyecto. · Autoridad: 5,836 vistas observadas hoy y publicado en agosto de 2026; el canal es personal, por eso es un apoyo de laboratorio y no una explicación teórica.",
+     "senales": {
+      "vistas": 5836,
+      "likes": 158,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-08-25"
+     },
+     "funcion": "laboratorio",
+     "obtenido_con": "q-033"
+    },
+    {
+     "url": "https://es.khanacademy.org/computing/hour-of-code/hour-of-code-lessons/hour-of-sql/pt/querying-the-table",
+     "tipo": "ejercicio",
+     "titulo": "Consultar la tabla (Hora de SQL)",
+     "autor": "Khan Academy",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: tu primer SELECT sobre una tabla real, escrito y calificado en el navegador. · Autoridad: Khan Academy (dominio institucional); lección interactiva con ejercicios calificados automáticamente. Duración no medible (página interactiva): 20 min es una estimación.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "ejercicios",
+     "minutos_estimado": true,
+     "obtenido_con": "q-009"
+    }
+   ],
+   "practica": "Haz (~1.5 h): Instala PostgreSQL con el video, crea la base `escuela` y la tabla `alumnos(id, nombre, carrera)` con 8 filas inventadas (cuatro de la carrera 'ISC', dos de 'LCD', dos de 'IA'). Escribe sin mirar la lección tres consultas: todas las filas, solo las de 'ISC' y solo las de 'IA'. Escribe además 3 renglones: qué problemas tendría guardar esos alumnos en tres archivos de texto copiados por tres programas distintos. Comprueba: tu primera consulta devuelve 8 filas, la segunda 4 y la tercera 2, y `SELECT version();` muestra PostgreSQL en pantalla; tus 3 problemas deben aparecer en la lista de desventajas de los sistemas de ficheros del tramo de la Universidad de Sevilla (redundancia, inconsistencia, dependencia entre datos y programas). Sirve para: deja instalado y funcionando el SGBD que usarás en todo el proyecto; es tu primer resultado visible."
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Escribir consultas simples que quitan duplicados, ordenan y filtran filas.",
+   "recursos": [
+    {
+     "url": "https://www.aprendesql.dev/ordenando-resultados",
+     "tipo": "ejercicio",
+     "titulo": "Ordenando y eliminando duplicados: ORDER BY y DISTINCT",
+     "autor": "midudev (AprendeSQL)",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: ORDER BY y DISTINCT, el contenido exacto de los puntos 5.1.1 y 5.1.2 del temario, con ejercicios calificados en el navegador (las lecciones no piden instalar nada ni abrir cuenta). · Autoridad: curso gratuito en español de un autor conocido en la comunidad de programación en español; sin señales numéricas observables en la página. Duración estimada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "minutos_estimado": true,
+     "obtenido_con": "q-048"
+    },
+    {
+     "url": "https://www.aprendesql.dev/filtrando-datos",
+     "tipo": "ejercicio",
+     "titulo": "Filtrando datos: WHERE y operadores",
+     "autor": "midudev (AprendeSQL)",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: WHERE con operadores de comparación y lógicos, necesario para casi toda consulta posterior. · Autoridad: misma serie; duración estimada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "ejercicios",
+     "minutos_estimado": true,
+     "obtenido_con": "q-059"
+    },
+    {
+     "url": "https://es.khanacademy.org/computing/computer-programming/sql/more-advanced-sql-queries/pc/challenge-karaoke-song-selector",
+     "tipo": "ejercicio",
+     "titulo": "Desafío: seleccionar canciones de karaoke",
+     "autor": "Khan Academy",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: un desafío calificado que combina filtros con AND, OR e IN sobre una lista de canciones. · Autoridad: Khan Academy (dominio institucional); duración no medible (página interactiva), estimada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "ejercicios",
+     "minutos_estimado": true,
+     "obtenido_con": "q-067"
+    }
+   ],
+   "practica": "Haz (~1.5 h): Con la tabla `alumnos` del paso 2 ampliada a 12 filas (agrega columna `promedio` y repite al menos dos carreras), escribe sin ayuda 5 consultas: (a) las carreras distintas sin repetir, (b) los alumnos ordenados por nombre descendente, (c) los de promedio entre 8 y 10 ordenados por promedio, (d) los cuyo nombre empieza con 'A' o 'M', (e) los de 'ISC' o 'LCD' con promedio menor a 7. Antes de ejecutar cada una, escribe en papel cuántas filas esperas. Comprueba: las 5 consultas devuelven exactamente el número de filas que calculaste en papel (5 de 5) y los ejercicios de las dos lecciones de AprendeSQL y el desafío de Khan Academy aparecen en verde en su autocalificador. Sirve para: es la base de las consultas que formarán el informe del proyecto (paso 16) y la práctica de 5.1.1 y 5.1.2."
+  },
+  {
+   "n": 4,
+   "etapa": 1,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Modelar un problema real con el modelo entidad-relación: entidades, atributos, vínculos y diagrama.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=J-zum0Z96g4&vl=es",
+     "tipo": "video",
+     "titulo": "Curso modelo entidad relacion (MER): Aprende a Diseñar tus Bases de Datos",
+     "autor": "DiscoDurodeRoer",
+     "idioma": "es",
+     "minutos": 23,
+     "costo_usd": 0,
+     "por_que": "Agrega: entidades, atributos, claves, vínculos y cardinalidades 1:1, 1:N y N:M con su notación y ejemplos de diagramas, que es el núcleo del bloque II del temario. · Autoridad: 101,317 vistas observadas hoy, publicado en diciembre de 2024.",
+     "senales": {
+      "vistas": 101317,
+      "likes": 2784,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-12-21"
+     },
+     "obtenido_con": "q-001"
+    }
+   ],
+   "practica": "Haz (~2 h): Elige la organización real para el proyecto (un negocio familiar, un club o grupo de tu escuela, una biblioteca comunitaria; a ti te toca elegir cuál). Habla 20 minutos con la persona responsable y hazle 6 preguntas: qué datos guarda hoy, dónde, qué pregunta cada semana, qué se le pierde. Anota solo la estructura de los datos, nunca nombres ni datos personales de terceros. Dibuja en papel el diagrama entidad-relación: al menos 4 entidades con atributos e identificador, y al menos 3 vínculos con cardinalidad, uno de ellos N:M. Es la fase 1 y 2 del proyecto. Comprueba: la lista de requisitos se cumple: (1) cada entidad tiene un identificador subrayado, (2) cada vínculo muestra su cardinalidad en los dos extremos, (3) hay un vínculo N:M, (4) cada atributo pertenece a una sola entidad; además enséñale el diagrama a la persona responsable y anota cuáles de 3 frases que tú escribiste (por ejemplo 'un cliente hace muchos pedidos') leyó ella sin que le expliques nada. Sirve para: es el diagrama versión 1 de tu proyecto; el paso 5 lo mejora y el paso 6 lo convierte en tablas."
+  },
+  {
+   "n": 5,
+   "etapa": 1,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Ampliar el diagrama con especialización, generalización, composición y unión (categorías).",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=BlN95AO1u-c",
+     "tipo": "video",
+     "titulo": "02_Modelo Entidad/Relación y modelo ERE (Entidad/Relación Extendido).",
+     "autor": "Isabel Cruz Granados",
+     "idioma": "es",
+     "minutos": 38,
+     "costo_usd": 0,
+     "por_que": "Agrega: el modelo entidad-relación extendido: superclases y subclases, especialización y generalización, composición y tipos de unión, con ejemplos dibujados. El título del video menciona el modelo ERE completo, pero no pude confirmar con la transcripción que trate la unión (categoría); lo declaro como limitación. · Autoridad: 54,332 vistas observadas hoy, publicado en mayo de 2021.",
+     "senales": {
+      "vistas": 54332,
+      "likes": 1546,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-05-23"
+     },
+     "obtenido_con": "q-053"
+    },
+    {
+     "url": "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-2-Anexo-2.pdf",
+     "tipo": "libro",
+     "titulo": "Tema 2, Anexo 2: Más sobre jerarquías. Agregaciones (BD 2025-26)",
+     "autor": "Luis Valencia Cabrera, Universidad de Sevilla",
+     "idioma": "es",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: tipos de jerarquía (total/parcial, disjunta/solapada) y agregación con ejemplos resueltos en diapositivas, para decidir la notación en tu diagrama. · Autoridad: curso universitario vigente 2025-26 de la Universidad de Sevilla.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "demostracion",
+     "obtenido_con": "q-054"
+    },
+    {
+     "url": "https://www.cs.us.es/cursos/bd-2025/problemas/EjercicioParquesNaturales.pdf",
+     "tipo": "libro",
+     "titulo": "Ejercicio Parques Naturales (enunciado)",
+     "autor": "Universidad de Sevilla, Bases de Datos 2025-26",
+     "idioma": "es",
+     "minutos": 3,
+     "costo_usd": 0,
+     "por_que": "Agrega: un enunciado completo con una jerarquía de especies (vegetales, animales, minerales) y su solución publicada en la página de materiales del curso (https://www.cs.us.es/cursos/bd-2025/Contents.html, archivo ParquesNaturales.png). · Autoridad: problema del curso universitario de la Universidad de Sevilla.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "ejercicios",
+     "obtenido_con": "q-054"
+    }
+   ],
+   "practica": "Haz (~2 h): Resuelve sin mirar los apuntes el ejercicio 'Parques Naturales': diagrama entidad-relación extendido con la jerarquía de especies y las restricciones que pide. Luego revisa tu diagrama del proyecto: agrega al menos una jerarquía, una composición o una agregación que tenga sentido en la organización y decide si hace falta una unión (si no, escribe por qué no). Comprueba: compara tu diagrama de Parques Naturales con la solución publicada (ParquesNaturales.png, enlazada desde la página de materiales del curso): mismas entidades, la jerarquía de especies con sus 3 subtipos y no más de 2 diferencias; las que encuentres las corriges. Sirve para: es el diagrama versión 2 del proyecto, el que se convierte en tablas en el paso 6."
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Convertir el diagrama entidad-relación en un esquema relacional con claves y restricciones.",
+   "recursos": [
+    {
+     "url": "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-3.pdf",
+     "tipo": "libro",
+     "titulo": "Tema 3: Diseño lógico - Modelo relacional (BD 2025-26)",
+     "autor": "Luis Valencia Cabrera, Universidad de Sevilla",
+     "idioma": "es",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Agrega: propiedades de las relaciones, claves (primaria, candidata, foránea), restricciones de integridad y las reglas para pasar de diagrama a esquema (N:M, jerarquías, entidades débiles). · Autoridad: curso universitario vigente 2025-26 de la Universidad de Sevilla; base declarada de la etapa 2.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "tramo": "diapositivas 20 a 130 (de 132)",
+     "obtenido_con": "q-054"
+    }
+   ],
+   "practica": "Haz (~2 h): Transforma tu diagrama versión 2 del proyecto en un esquema relacional escrito, con la notación R(A, B, C), clave primaria subrayada y claves foráneas marcadas. Decide y escribe una regla por cada vínculo N:M y por cada jerarquía. Agrega las restricciones que describe el tema: campos requeridos (NOT NULL), el rango de valores permitidos y un valor predeterminado en los campos que lo ameriten, y marca las claves candidatas. Comprueba: la lista de requisitos se cumple: (1) hay una tabla por entidad más una por cada N:M, (2) cada clave foránea apunta a una clave primaria que existe en otra tabla, (3) ninguna tabla tiene atributos que contengan listas de valores, (4) el esquema declara al menos un campo requerido, un rango de valores, un valor predeterminado y una clave candidata marcada. Sirve para: es el esquema que implementarás en el paso 7 y que normalizarás en el paso 8."
+  },
+  {
+   "n": 7,
+   "etapa": 2,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Crear tablas, insertar, modificar y borrar datos con SQL.",
+   "recursos": [
+    {
+     "url": "https://es.khanacademy.org/computing/hour-of-code/hour-of-code-lessons/hour-of-sql/pt/creating-a-table-and-inserting-data",
+     "tipo": "ejercicio",
+     "titulo": "Crear una tabla e insertar datos (Hora de SQL)",
+     "autor": "Khan Academy",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: CREATE TABLE e INSERT escritos y calificados en el navegador, el lenguaje de definición y manipulación de datos del punto 3.3. · Autoridad: Khan Academy (dominio institucional); la práctica de esa lección usa SQLite, pero la sintaxis básica es estándar. Duración estimada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "minutos_estimado": true,
+     "obtenido_con": "q-037"
+    },
+    {
+     "url": "https://es.khanacademy.org/computing/computer-programming/sql/modifying-databases-with-sql/pt/changing-rows-with-update-and-delete",
+     "tipo": "ejercicio",
+     "titulo": "Cambiar renglones con UPDATE y DELETE",
+     "autor": "Khan Academy",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: modificar y borrar filas con su WHERE. · Autoridad: Khan Academy; duración estimada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "ejercicios",
+     "minutos_estimado": true,
+     "obtenido_con": "q-009"
+    },
+    {
+     "url": "https://www.aprendesql.dev/claves-foraneas/",
+     "tipo": "ejercicio",
+     "titulo": "Claves foráneas: FOREIGN KEY",
+     "autor": "midudev (AprendeSQL)",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo declarar una clave foránea y qué pasa cuando se inserta una fila que no existe en la tabla referenciada, justo lo que pide la práctica. · Autoridad: curso gratuito en español de un autor conocido en la comunidad; sin señales numéricas observables. Duración estimada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "ejercicios",
+     "minutos_estimado": true,
+     "obtenido_con": "q-047"
+    }
+   ],
+   "practica": "Haz (~1.5 h): En PostgreSQL crea la base de tu proyecto y las tablas de tu esquema del paso 6 (tipos INTEGER, VARCHAR, DATE, NUMERIC; PRIMARY KEY, FOREIGN KEY, NOT NULL). Inserta al menos 6 filas inventadas por tabla (nunca datos reales de personas). Haz un UPDATE de 2 filas y un DELETE de 1. Intenta insertar una fila con una clave foránea que no existe. Comprueba: un archivo `esquema.sql` se ejecuta de principio a fin en una base vacía sin errores; la inserción con clave foránea inexistente falla con un mensaje de violación de clave foránea; `SELECT count(*)` en cada tabla da 6 o más. Sirve para: es la fase 4 del proyecto (implementación) en su primera versión y la práctica de 3.3.1 y 3.3.2."
+  },
+  {
+   "n": 8,
+   "etapa": 2,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Encontrar dependencias funcionales, inferir otras y llevar tu esquema a tercera forma normal.",
+   "recursos": [
+    {
+     "url": "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-6.pdf",
+     "tipo": "libro",
+     "titulo": "Tema 6: Normalización en Bases de Datos Relacionales (BD 2025-26)",
+     "autor": "Luis Valencia Cabrera, Universidad de Sevilla",
+     "idioma": "es",
+     "minutos": 24,
+     "costo_usd": 0,
+     "por_que": "Agrega: dependencias funcionales (plena, parcial, transitiva), axiomas de Armstrong para inferir, claves candidatas y 1FN, 2FN y 3FN con ejemplos paso a paso. · Autoridad: curso universitario vigente 2025-26 de la Universidad de Sevilla.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "tramo": "diapositivas 42 a 201 (de 204)",
+     "obtenido_con": "q-054"
+    },
+    {
+     "url": "https://www.cs.us.es/cursos/bd-2025/problemas/BD_problemas_6.pdf",
+     "tipo": "libro",
+     "titulo": "BD problemas 6: Normalización (enunciados)",
+     "autor": "Universidad de Sevilla, Bases de Datos 2025-26",
+     "idioma": "es",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: enunciados de dependencias y formas normales para practicar. · Autoridad: problemario del mismo curso; no publica soluciones, por eso la comprobación se hace con los criterios del tramo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "ejercicios",
+     "obtenido_con": "q-025"
+    }
+   ],
+   "practica": "Haz (~2 h): Sobre el esquema del paso 6 que implementaste en el paso 7 escribe las dependencias funcionales de cada tabla (al menos 6 en total), calcula una clave candidata por tabla con los axiomas de Armstrong y decide si cada tabla está en 1FN, 2FN y 3FN. Descompón las que no lo estén. Además resuelve el ejercicio 1 (verdadero o falso) del problemario. Comprueba: la lista de requisitos se cumple: en cada tabla final, ninguna columna que no sea clave depende de una parte de la clave (2FN) ni de otra columna que no es clave (3FN), y todas las dependencias que escribiste se pueden leer en el esquema; además explícale a un compañero por qué una de tus tablas se partió en dos y verifica que lo repite con sus palabras. Sirve para: es la fase 3 del proyecto (solución): el esquema normalizado que implementaste y que queda en tu repositorio final."
+  },
+  {
+   "n": 9,
+   "etapa": 3,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Resolver consultas con selección, proyección y las operaciones de conjuntos del álgebra relacional.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=hsNZnJjYXGM",
+     "tipo": "video",
+     "titulo": "Álgebra Relacional - operadores básicos",
+     "autor": "Antonio FI UPM",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega: selección, proyección, renombrado y las operaciones de conjuntos (unión, intersección, diferencia) con su compatibilidad de unión, explicadas con ejemplos en pizarra. · Autoridad: 35,308 vistas observadas hoy; el nombre del canal sugiere un profesor de la Universidad Politécnica de Madrid (no verificado); publicado en febrero de 2023.",
+     "senales": {
+      "vistas": 35308,
+      "likes": 809,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-02-20"
+     },
+     "obtenido_con": "q-011"
+    },
+    {
+     "url": "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase9-OperacionesBDRelacionales-I_respuestas.pdf",
+     "tipo": "libro",
+     "titulo": "Álgebra relacional: operaciones sobre BD relacionales, con ejercicios y respuestas",
+     "autor": "Universidad Veracruzana, Facultad de Estadística e Informática",
+     "idioma": "es",
+     "minutos": 2,
+     "costo_usd": 0,
+     "por_que": "Agrega: ejercicios de la base EMPLEADOS con sus respuestas en álgebra relacional, para comprobar. · Autoridad: apuntes de la Universidad Veracruzana (México). Vigencia: material de 2020; el álgebra relacional no cambió, por eso se acepta.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "ejercicios",
+     "tramo": "diapositivas 34 a 40",
+     "obtenido_con": "q-024"
+    }
+   ],
+   "practica": "Haz (~1.5 h): Sin mirar las respuestas del PDF, resuelve en álgebra relacional los ejercicios de la base EMPLEADOS que aparecen en las diapositivas 35 y 36. Luego escribe en álgebra tres consultas de tu proyecto: una con selección y proyección, una con unión de dos listas compatibles y una con diferencia (por ejemplo 'los que nunca...'). Comprueba: compara con las respuestas de las diapositivas 37 a 40 del mismo PDF: 4 de 4 expresiones equivalentes (puede cambiar el orden de operaciones). Sirve para: es la práctica de 4.1 y 4.2 y la base del cálculo relacional del paso 11."
+  },
+  {
+   "n": 10,
+   "etapa": 3,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Resolver consultas con reunión, agrupación y división en álgebra relacional.",
+   "recursos": [
+    {
+     "url": "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-4.pdf",
+     "tipo": "libro",
+     "titulo": "Tema 4: Álgebra Relacional (BD 2025-26)",
+     "autor": "Gabriel Chaves Benítez, Universidad de Sevilla",
+     "idioma": "es",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: concatenación (join), equijoin y natural, división y agrupación con ejemplos de la relación EMPLEADO. · Autoridad: curso universitario vigente 2025-26 de la Universidad de Sevilla.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "tramo": "diapositivas 25 a 38 (de 41)",
+     "obtenido_con": "q-054"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=aeRsupxQ6Qw",
+     "tipo": "video",
+     "titulo": "Álgebra Relacional - operadores derivados (incluye división)",
+     "autor": "Antonio FI UPM",
+     "idioma": "es",
+     "minutos": 16,
+     "costo_usd": 0,
+     "por_que": "Agrega: los operadores derivados (reunión natural, intersección, división) con ejemplos resueltos paso a paso; la división es lo que más cuesta con solo diapositivas. · Autoridad: 18,241 vistas observadas hoy, publicado en febrero de 2023.",
+     "senales": {
+      "vistas": 18241,
+      "likes": 489,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-02-20"
+     },
+     "funcion": "demostracion",
+     "obtenido_con": "q-011"
+    },
+    {
+     "url": "https://users.dcc.uchile.cl/~mnmonsal/BD/maestra/guiaAlgebra.pdf",
+     "tipo": "libro",
+     "titulo": "Guía de Álgebra Relacional (problemas y soluciones selectas)",
+     "autor": "Claudio Gutiérrez y Mauricio Monsalve, Universidad de Chile",
+     "idioma": "es",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: problemas conceptuales (división, joins, cotas de cardinalidad) y problemas tipo con soluciones selectas al final. Incluye una introducción corta de cálculo relacional que usarás en el paso 11. · Autoridad: guía de la Universidad de Chile. Vigencia: guía de 2007; el álgebra relacional es estable, por eso se acepta.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "ejercicios",
+     "obtenido_con": "q-003"
+    }
+   ],
+   "practica": "Haz (~1.5 h): Resuelve de la guía, sin ver las soluciones, los problemas conceptuales 1, 4, 5 y 9 y la consulta 1 de 'Álgebra alcohólica'. Luego escribe en álgebra tres consultas de tu proyecto: una con join de tres tablas, una con agrupación (cuántos por categoría) y una con división ('los que tienen todos los...'). Comprueba: compara con la sección 'Soluciones selectas' de la guía: las respuestas a los problemas 1, 4, 5 y 9 y a la consulta 1 coinciden (5 de 5); las tres de tu proyecto las evalúas a mano sobre 4 o 5 filas inventadas y el resultado coincide con lo que esperas. Sirve para: las 3 consultas entran como consultas 1, 2 y 3 del informe del proyecto (paso 16)."
+  },
+  {
+   "n": 11,
+   "etapa": 3,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Expresar una consulta en cálculo relacional de tuplas y de dominios.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=2u6U89TMSCU",
+     "tipo": "video",
+     "titulo": "Expresiones del Cálculo Relacional de Tuplas",
+     "autor": "Germán Espinoza Zúñiga",
+     "idioma": "es",
+     "minutos": 29,
+     "costo_usd": 0,
+     "por_que": "Agrega: la forma {t | P(t)}, los cuantificadores existencial y universal y la traducción desde el álgebra. Entre los videos en español que revisé fue el único de 2021 o posterior sobre el tema. · Autoridad: 724 vistas observadas hoy, por debajo del umbral de 5,000, y canal personal sin respaldo institucional verificado: es una debilidad declarada. El apoyo adicional es la parte de cálculo de la guía del paso 10.",
+     "senales": {
+      "vistas": 724,
+      "likes": 12,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-05-16"
+     },
+     "obtenido_con": "q-016"
+    }
+   ],
+   "practica": "Haz (~1 h): Toma las consultas 1 y 3 de la 'Álgebra alcohólica' y tus tres consultas del paso 10. Escribe cada una en cálculo relacional de tuplas ({t | ...}) y una de ellas también en cálculo de dominios, sin mirar el video. Comprueba: para cada consulta evalúa a mano tu fórmula sobre 4 o 5 tuplas inventadas y compara el resultado con el de la expresión en álgebra de las soluciones selectas de la guía o de tu paso 10: es el mismo conjunto en las 5 consultas. Sirve para: la práctica de 4.6; además te enseña a leer una subconsulta como un cuantificador, que usarás en el paso 13."
+  },
+  {
+   "n": 12,
+   "etapa": 4,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Agrupar, resumir y combinar tablas con SQL.",
+   "recursos": [
+    {
+     "url": "https://es.khanacademy.org/computing/hour-of-code/hour-of-code-lessons/hour-of-sql/pt/aggregating-data",
+     "tipo": "ejercicio",
+     "titulo": "Agregar datos (Hora de SQL)",
+     "autor": "Khan Academy",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: COUNT, SUM, AVG y GROUP BY escritos y calificados en el navegador, la parte 5.1.3 del temario. · Autoridad: Khan Academy; duración estimada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "minutos_estimado": true,
+     "obtenido_con": "q-037"
+    },
+    {
+     "url": "https://es.khanacademy.org/computing/computer-programming/sql/relational-queries-in-sql/pt/joining-related-tables",
+     "tipo": "ejercicio",
+     "titulo": "Unir tablas relacionadas con JOIN",
+     "autor": "Khan Academy",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: el JOIN interno entre dos tablas. · Autoridad: Khan Academy; duración estimada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "ejercicios",
+     "minutos_estimado": true,
+     "obtenido_con": "q-037"
+    },
+    {
+     "url": "https://es.khanacademy.org/computing/computer-programming/sql/relational-queries-in-sql/pt/combining-multiple-joins",
+     "tipo": "ejercicio",
+     "titulo": "Combinar múltiples JOINs",
+     "autor": "Khan Academy",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: uniones de tres o más tablas. · Autoridad: Khan Academy; duración estimada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "ejercicios",
+     "minutos_estimado": true,
+     "obtenido_con": "q-038"
+    }
+   ],
+   "practica": "Haz (~2 h): Sobre la base de PostgreSQL de tu proyecto escribe 5 consultas sin ejemplo a la vista: un JOIN de dos tablas con filtro, un JOIN de tres tablas, una agrupación con COUNT y HAVING, una con SUM por categoría y un LEFT JOIN para encontrar filas sin registros relacionados. Antes de ejecutar cada una escribe cuántas filas esperas. Pasa tres de las consultas del paso 10 a SQL. Comprueba: las 5 consultas devuelven exactamente el número de filas que calculaste a mano con los datos del paso 7 (5 de 5), y las tres traducidas dan el mismo resultado que tu evaluación en álgebra del paso 10. Sirve para: son las consultas 4 a 8 del informe del proyecto (paso 16) y la práctica de 5.1.3 y 5.2.2."
+  },
+  {
+   "n": 13,
+   "etapa": 4,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Combinar resultados con operaciones de conjuntos y resolver con subconsultas anidadas y correlacionadas.",
+   "recursos": [
+    {
+     "url": "https://www.aprendesql.dev/combinando-resultados",
+     "tipo": "ejercicio",
+     "titulo": "Combinando resultados: UNION, INTERSECT y EXCEPT",
+     "autor": "midudev (AprendeSQL)",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: UNION, INTERSECT y EXCEPT en SQL, la contraparte de las operaciones de conjunto del paso 9 (5.2.1). · Autoridad: curso gratuito en español de un autor conocido en la comunidad; sin señales numéricas observables. Duración estimada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "minutos_estimado": true,
+     "obtenido_con": "q-047"
+    },
+    {
+     "url": "https://www.aprendesql.dev/subconsultas/",
+     "tipo": "ejercicio",
+     "titulo": "Subconsultas: consultas dentro de consultas",
+     "autor": "midudev (AprendeSQL)",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: subconsultas con IN, EXISTS y correlacionadas (5.3.1 y 5.3.2). · Autoridad: misma serie; duración estimada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "ejercicios",
+     "minutos_estimado": true,
+     "obtenido_con": "q-047"
+    }
+   ],
+   "practica": "Haz (~1.5 h): Sobre tu base de datos escribe cuatro consultas nuevas: una con UNION o EXCEPT entre dos listas compatibles, una subconsulta anidada con IN, una correlacionada con EXISTS y una 'quiénes nunca...' con NOT EXISTS. Reescribe la de EXISTS como cálculo relacional de tuplas (paso 11) y la de EXCEPT en álgebra (paso 9). Comprueba: los ejercicios de las dos lecciones salen en verde en el autocalificador y las cuatro consultas devuelven los números de filas que calculaste a mano antes de ejecutarlas; la versión en álgebra y la de cálculo dan el mismo conjunto. Sirve para: completa el informe del proyecto con consultas con subconsultas (paso 16) y reúne en una sola práctica lo de los pasos 9, 11 y 12."
+  },
+  {
+   "n": 14,
+   "etapa": 4,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Programar dentro del SGBD: vistas, funciones, disparadores y procedimientos almacenados.",
+   "recursos": [
+    {
+     "url": "https://editorial.unimagdalena.edu.co/Content/ArchivosLibros/tempx1x2x3x4x5x6x7x8x9x0/librox1x2x3-4271/f654d4fe69a43c0cf1b7aa4e9853151c.pdf",
+     "tipo": "libro",
+     "titulo": "Bases de datos relacionales. Un enfoque aplicado y orientado a resultados de aprendizaje, caps. 11 y 12",
+     "autor": "Ernesto Galvis Lista y Alexander Bustamante Martínez, Editorial Unimagdalena",
+     "idioma": "es",
+     "minutos": 97,
+     "costo_usd": 0,
+     "por_que": "Agrega: el libro base de la ruta, en PostgreSQL: implementación del diseño lógico (CREATE, INSERT, índices) y vistas, funciones, disparadores y procedimientos almacenados con ejemplos ejecutables, que el temario pide en 5.5 y 5.6. Es el libro base declarado de la etapa 4. · Autoridad: libro universitario con ISBN 978-958-746-613-3 (pdf), Editorial Unimagdalena, 2023, de acceso abierto.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "tramo": "capítulos 11 y 12, pp. 217 a 279",
+     "obtenido_con": "q-028"
+    }
+   ],
+   "practica": "Haz (~2.5 h): Con las tablas del paso 7 y los joins del paso 12, crea en tu base de datos: una vista que una 2 o más tablas como reporte, una función que calcule algo útil, un disparador que registre en una tabla `bitacora` cada UPDATE de una tabla clave (valor anterior y nuevo) y un procedimiento almacenado que inserte un registro validando un dato. Hazlo con tu dominio, no con el ejemplo del libro. Comprueba: el archivo `objetos.sql` corre sin errores; tras un UPDATE de una fila de la tabla clave, `SELECT * FROM bitacora` muestra una fila nueva con el valor anterior y el nuevo; el procedimiento, llamado con un dato inválido, devuelve el error que definiste. Sirve para: agrega a tu proyecto lo que lo hace un sistema y no solo tablas; va al repositorio final del paso 16."
+  },
+  {
+   "n": 15,
+   "etapa": 4,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Explicar y aplicar transacciones (propiedades y estados) y controlar permisos con GRANT y REVOKE.",
+   "recursos": [
+    {
+     "url": "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase13-LenguajeSQL-III.pdf",
+     "tipo": "libro",
+     "titulo": "Lenguaje de consultas (SQL) III: usuarios y autorización, transacciones",
+     "autor": "Universidad Veracruzana, Facultad de Estadística e Informática",
+     "idioma": "es",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Agrega: las propiedades de una transacción y su diagrama de estados (activa, parcialmente comprometida, fallida, abortada, comprometida) y los comandos de usuarios y autorización (5.4 y 5.7). · Autoridad: apuntes de la Universidad Veracruzana (México). Vigencia: material de 2020, tema estable.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "tramo": "diapositivas 20 a 46",
+     "obtenido_con": "q-057"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=JAxgsKy8Q0k",
+     "tipo": "video",
+     "titulo": "Aprende a utilizar Roles en Privilegios en postgreSQL - Parte 1 de 2",
+     "autor": "Instructor Alejandro Guzman",
+     "idioma": "es",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Agrega: crear roles en PostgreSQL y otorgarles privilegios con GRANT y REVOKE, que las diapositivas dan en forma genérica. · Autoridad: 11,880 vistas observadas hoy, publicado en junio de 2021.",
+     "senales": {
+      "vistas": 11880,
+      "likes": 225,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-06-24"
+     },
+     "funcion": "demostracion",
+     "obtenido_con": "q-031"
+    }
+   ],
+   "practica": "Haz (~2 h): Sin mirar las diapositivas, dibuja el diagrama de estados de una transacción con todas sus transiciones. En tu base del paso 7 escribe una transacción BEGIN...COMMIT que mueva un valor entre dos filas (por ejemplo, traspasar existencias), con el disparador del paso 14 activo, y otra que termine con ROLLBACK provocado por un error. Crea un rol `lector` con permiso de solo lectura sobre dos tablas, y quítale el permiso de una de ellas. Comprueba: tu diagrama tiene los 5 estados y las transiciones del PDF de la Universidad Veracruzana; después del ROLLBACK, los valores de las dos filas son los mismos de antes; conectado como `lector`, SELECT funciona sobre la primera tabla y un SELECT sobre la tabla revocada devuelve 'permission denied'. Sirve para: agrega al repositorio el script de roles (`permisos.sql`), que verá la persona responsable de la organización."
+  },
+  {
+   "n": 16,
+   "etapa": 5,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Entregar el proyecto: repositorio público con el modelo, el esquema normalizado, los scripts y el informe de ocho consultas, y presentarlo a la persona responsable.",
+   "recursos": [
+    {
+     "url": "https://es.khanacademy.org/computing/computer-programming/sql/more-advanced-sql-queries/pp/project-data-dig",
+     "tipo": "ejercicio",
+     "titulo": "Proyecto: exploración de datos",
+     "autor": "Khan Academy",
+     "idioma": "es",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Agrega: un mini proyecto de preguntas sobre un conjunto de datos respondidas solo con consultas SQL (HAVING, CASE, AND/OR); es el modelo en pequeño del informe de ocho consultas que entregas. Para crear el repositorio usa la guía oficial de GitHub Docs (https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository), que está en inglés y por eso no cuenta como recurso de la ruta: es el sitio de entrega del proyecto. · Autoridad: Khan Academy (dominio institucional); duración estimada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "minutos_estimado": true,
+     "obtenido_con": "q-037"
+    }
+   ],
+   "practica": "Haz (~2.5 h): Crea un repositorio público en GitHub con: un README (qué organización, para quién, cómo correr los scripts), tu diagrama entidad-relación extendido como imagen, el esquema normalizado con las dependencias funcionales, `esquema.sql`, `datos_ejemplo.sql` (datos inventados), `objetos.sql`, `permisos.sql` y `consultas.sql` con las 8 consultas (una con JOIN de 3 tablas, una con agrupación y HAVING, una con subconsulta correlacionada, una que use tu vista, cada una con la pregunta en español arriba). Tú decides la estructura del README y de las carpetas. Presenta el proyecto 20 minutos a la persona responsable de la organización, anota 3 correcciones que te pide y aplica una. Termina con 5 renglones: qué aprendí, qué cambiaría. Comprueba: la URL del repositorio abre sin iniciar sesión y muestra el README; al clonarlo en una carpeta nueva y correr los scripts en el orden del README en una base vacía no hay errores; la persona responsable contesta 3 preguntas sobre su organización usando solo tus consultas (anota cuáles contestó). Sirve para: es la entrega al destinatario y tu evidencia final de la ruta; el repositorio es lo que puedes enseñar como portafolio."
+  },
+  {
+   "n": 17,
+   "etapa": 5,
+   "conceptos": [
+    "c1",
+    "c3",
+    "c7",
+    "c12",
+    "c13",
+    "c15"
+   ],
+   "objetivo": "Opcional: obtener el diploma gratuito de AprendeSQL, que prueba SQL (no diseño ni normalización).",
+   "recursos": [
+    {
+     "url": "https://www.aprendesql.dev/",
+     "tipo": "ejercicio",
+     "titulo": "Aprende SQL gratis (curso interactivo, 29 lecciones y 7 exámenes)",
+     "autor": "midudev (AprendeSQL)",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: la lista de las 29 lecciones y los 7 exámenes para cubrir los que no hiciste en los pasos 2 a 15 (valores nulos, vistas, índices, ventana, transacciones, etc.) antes de pedir el diploma. · Autoridad: curso gratuito en español; sin señales numéricas observables. Duración de la página estimada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "minutos_estimado": true,
+     "obtenido_con": "q-046"
+    }
+   ],
+   "practica": "Haz (~2 h): Entra con tu cuenta de GitHub a AprendeSQL, completa las lecciones y ejercicios que faltan de las 29 y presenta los 7 exámenes. Si no alcanzas el diploma en estas horas, sigue en tus ratos libres; el diploma es opcional. Comprueba: la página 'Tu progreso y certificado' muestra los 7 exámenes aprobados y el diploma en PDF con una URL pública que puedes abrir; si no llegas, anota el número de exámenes aprobados. Sirve para: es la credencial gratuita que respalda tus consultas de SQL ante quien revise tu repositorio; no prueba diseño ER ni normalización.",
+   "opcional": true
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 2,
+   "usa": [
+    "qué es una base de datos y un SGBD",
+    "tabla, fila y columna"
+   ],
+   "visto_en": [
+    "paso 1 · UNAM Tema I, diapositivas sobre BD, SGBD y esquemas"
+   ]
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "SELECT sobre una tabla",
+    "la tabla alumnos en PostgreSQL"
+   ],
+   "visto_en": [
+    "paso 2 · Khan 'Consultar la tabla'",
+    "paso 2 · práctica: tabla alumnos"
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "la idea de nivel conceptual y de modelo conceptual",
+    "entidad como tipo de objeto del problema"
+   ],
+   "visto_en": [
+    "paso 1 · UNAM Tema I, modelos conceptuales y niveles de diseño"
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "diagrama entidad-relación versión 1",
+    "cardinalidades y claves"
+   ],
+   "visto_en": [
+    "paso 4 · video DiscoDurodeRoer y práctica del paso 4"
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "diagrama extendido versión 2",
+    "identificador de una entidad"
+   ],
+   "visto_en": [
+    "paso 5 · práctica: diagrama versión 2",
+    "paso 4 · video, claves y cardinalidades"
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "esquema relacional del paso 6",
+    "tipos de datos y claves foráneas",
+    "SELECT"
+   ],
+   "visto_en": [
+    "paso 6 · BD-Tema-3, claves y restricciones (diapositivas 20 a 76)",
+    "paso 7 · AprendeSQL, lección de claves foráneas",
+    "paso 2 · primeras consultas"
+   ]
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "esquema relacional con tablas y claves",
+    "datos de ejemplo para probar dependencias"
+   ],
+   "visto_en": [
+    "paso 6 · BD-Tema-3, claves",
+    "paso 7 · práctica: esquema en PostgreSQL"
+   ]
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "relación, tupla y atributo",
+    "claves y esquema relacional"
+   ],
+   "visto_en": [
+    "paso 6 · BD-Tema-3, propiedades de las relaciones"
+   ]
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "selección, proyección, unión y diferencia",
+    "claves foráneas para unir tablas"
+   ],
+   "visto_en": [
+    "paso 9 · video de operadores básicos y práctica",
+    "paso 6 · BD-Tema-3, claves foráneas"
+   ]
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "selección, proyección, join y división",
+    "consultas del paso 10 en álgebra"
+   ],
+   "visto_en": [
+    "pasos 9 y 10 · videos de álgebra y prácticas",
+    "paso 10 · guía de la Universidad de Chile, sección de cálculo"
+   ]
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "SELECT con WHERE, ORDER BY y DISTINCT",
+    "tablas y datos de tu base",
+    "consultas del paso 10 en álgebra"
+   ],
+   "visto_en": [
+    "paso 3 · lecciones de AprendeSQL",
+    "paso 7 · práctica: base con datos",
+    "paso 10 · práctica de álgebra"
+   ]
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "JOIN y agrupación",
+    "unión y diferencia en álgebra",
+    "cuantificadores del cálculo"
+   ],
+   "visto_en": [
+    "paso 12 · Khan JOIN y Agregar datos",
+    "paso 9 · video de operadores básicos",
+    "paso 11 · video de cálculo relacional"
+   ]
+  },
+  {
+   "paso": 14,
+   "usa": [
+    "tablas y datos de tu base",
+    "UPDATE",
+    "JOIN"
+   ],
+   "visto_en": [
+    "paso 7 · Khan UPDATE y DELETE, práctica",
+    "paso 12 · Khan JOIN"
+   ]
+  },
+  {
+   "paso": 15,
+   "usa": [
+    "UPDATE sobre filas reales",
+    "el disparador de bitácora",
+    "usuarios y el lenguaje de control DCL",
+    "tablas de tu proyecto"
+   ],
+   "visto_en": [
+    "paso 7 · Khan UPDATE y DELETE",
+    "paso 14 · libro caps. 11 y 12, disparadores",
+    "paso 1 · UNAM Tema I, lenguaje DCL y tipos de usuario"
+   ]
+  },
+  {
+   "paso": 16,
+   "usa": [
+    "los scripts y el diagrama de los pasos anteriores",
+    "crear un repositorio en un sitio de alojamiento"
+   ],
+   "visto_en": [
+    "pasos 4 a 15 · prácticas del proyecto",
+    "paso 16 · Khan Academy, proyecto de exploración de datos y la guía de GitHub Docs (sitio de entrega, en inglés)"
+   ]
+  },
+  {
+   "paso": 17,
+   "usa": [
+    "SQL de los pasos 3, 7, 12, 13 y 15"
+   ],
+   "visto_en": [
+    "pasos 3, 7, 12, 13 y 15 · lecciones y prácticas de SQL"
+   ]
+  }
+ ],
+ "horas_totales": 40.5,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "consulta": "curso bases de datos modelo entidad relación español universidad video",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLfKXnJPGTzkycxjCDugAIN0POQ7L7U3oc",
+    "https://www.youtube.com/watch?v=J-zum0Z96g4&vl=es",
+    "https://www.youtube.com/watch?v=nYvsnvxaz54",
+    "https://www.youtube.com/watch?v=rAO_wHWqF4s",
+    "https://www.youtube.com/watch?v=TBP9_k07bkc",
+    "https://www.youtube.com/watch?v=ksP2tN_wRqQ",
+    "https://www.youtube.com/watch?v=31uwEiC3vG8",
+    "https://www.youtube.com/watch?v=l5PDQtUVye8",
+    "https://www.youtube.com/playlist?list=PLM8XywipQpGCyWl1UlQ1y4igA07VNqdLa",
+    "https://www.youtube.com/watch?v=FV4QhFQg7QY"
+   ],
+   "id": "q-001"
+  },
+  {
+   "consulta": "apuntes bases de datos modelo relacional normalización SQL universidad libro abierto pdf",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.fdi.ucm.es/profesor/fernan/MTIG_/Tema%202%20Dise%C3%B1o.pdf",
+    "https://www.uazuay.edu.ec/sites/default/files/public/analisis/El%20modelo%20relacional.pdf",
+    "https://es.scribd.com/document/761585681/CursoIniciacionSQL",
+    "https://www.ecoeediciones.com/wp-content/uploads/2018/01/Bases-de-datos-en-SQL-server.pdf",
+    "https://ccia.ugr.es/~cdemesa/bd/docs/tema5BBDD.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000836890/3/0836890.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase6-ModeloDeDatos_parteIII_ModeloRelacionalFinal.pdf",
+    "https://es.scribd.com/document/1029216742/SQL-Normalizacion",
+    "https://www.fdi.ucm.es/profesor/fernan/BD/BD01%20Introducci%C3%B3n.pdf",
+    "https://zenodo.org/records/5893372/files/ADBD.pdf"
+   ],
+   "id": "q-002"
+  },
+  {
+   "consulta": "álgebra relacional problemas resueltos selección proyección reunión división universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.fdi.ucm.es/profesor/albertoe/BBDD/temario/04_AlgebraRelacional_AE.pdf",
+    "https://campus.mdp.utn.edu.ar/mod/resource/view.php?id=66983",
+    "https://es.scribd.com/document/428503493/edr",
+    "https://ccia.ugr.es/~cdemesa/bd/docs/tema6BBDD.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/BD/Tema%202%20Modelo%20relacional.pdf",
+    "https://archivos.csif.es/archivos/andalucia/ensenanza/revistas/csicsif/revista/pdf/Numero_24/ANGEL_COBO_1.pdf",
+    "https://www.uv.mx/personal/lizhernandez/files/2013/05/5.-Algebra-Relacional_parte-1.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase9-OperacionesBDRelacionales-I-1.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase10-OperacionesBDRelacionales-II-1.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/BD/Pr%C3%A1ctica%20ARE.pdf",
+    "https://pucevirtual.puce.edu.ec/wp-content/docscev/2026/01/CVCYS_N3_A5_C9.pdf",
+    "https://www.fing.edu.uy/tecnoinf/maldonado/cursos/bd2/materiales/teo/bd2-teorico01.pdf",
+    "https://docs.google.com/document/d/1MeiPRs0o1AvnTrKo7QxEXU0sX5ufz6MVCatpspl4vsM/export?format=pdf",
+    "https://eva.fing.edu.uy/mod/resource/view.php?id=193905",
+    "https://users.dcc.uchile.cl/~mnmonsal/BD/maestra/guiaAlgebra.pdf",
+    "https://ocw.uc3m.es/pluginfile.php/732/mod_page/content/22/modelo_dinamica1.pdf",
+    "https://eva.fing.edu.uy/mod/resource/view.php?id=193891",
+    "https://openaccess.uoc.edu/bitstream/10609/69205/4/Bases%20de%20datos_M%c3%b3dulo%202_El%20modelo%20relacional%20y%20el%20%c3%a1lgebra%20relacional.pdf"
+   ],
+   "id": "q-003"
+  },
+  {
+   "consulta": "Fundamentos de bases de datos notas de clase Facultad de Ingeniería UNAM",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000836890/3/0836890.pdf",
+    "https://dgire.unam.mx/images/planes/lic/16/1763.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000758072/3/0758072.pdf",
+    "https://www.siccaad.unam.mx/media/materials/AEML670608/Tema_I._Introduccion_a_las_BD.pdf",
+    "https://www.fciencias.unam.mx/sites/default/files/temario/1534.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000241541/3/0241541.pdf",
+    "https://dgire.unam.mx/images/planes/lic/16/0608.pdf",
+    "https://www.cuautitlan.unam.mx/licenciaturas/itse/descargas/BASES_DATOS.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000236613/3/0236613.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000228093/3/0228093.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000228092/3/0228092.pdf",
+    "https://www.cuautitlan.unam.mx/licenciaturas/informatica/descargas/semestre5/introdb.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000650031/3/0650031_A1.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000216695/3/0216695.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000161305/3/0161305.pdf",
+    "https://core.ac.uk/download/55528149.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000230109/3/0230109.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000648580/3/0648580_A1.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000143775/3/0143775.pdf"
+   ],
+   "id": "q-004"
+  },
+  {
+   "consulta": "curso completo de bases de datos relacionales clases universidad playlist introducción SGBD arquitectura tres niveles",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Jk-1Pm43lcU",
+    "https://m.youtube.com/watch?v=UrE6XNFP_lE",
+    "https://www.youtube.com/watch?v=26ls5lNiijk",
+    "https://www.youtube.com/watch?v=OuJerKzV5T0",
+    "https://www.youtube.com/watch?v=ibhgVps4BWM",
+    "https://www.youtube.com/playlist?list=PLucm8g_ezqNoNHU8tjVeHmRGBFnjDIlxD",
+    "https://www.youtube.com/watch?v=_xjq6Uwc5PU",
+    "https://www.youtube.com/watch?v=UpvmRSAlWjc",
+    "https://www.youtube.com/watch?v=HhOeNCHgiQI",
+    "https://www.youtube.com/watch?v=OuJerKzV5T0&pp=0gcJCdgAo7VqN5tD"
+   ],
+   "id": "q-005"
+  },
+  {
+   "consulta": "libro bases de datos gratis open textbook español modelo relacional SQL diseño de bases de datos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/chapter/modulo-1-las-bases-de-datos/export/pdf",
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/page/objetivos-y-contenidos/export/pdf",
+    "https://www.abebooks.com/SQL-bases-datos-Packs-libros-Desde/32321324101/bd",
+    "https://prelibros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/export/pdf",
+    "https://www.jstor.org/stable/j.ctv123x524",
+    "https://libros.uleam.edu.ec/wp-content/uploads/2022/07/Ana%CC%81lisis-y-disen%CC%83o-de-base-de-datos.pdf",
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/chapter/introduccion/export/pdf",
+    "https://elsolucionario.net/bases-datos-relacionales-matilde-celma-gimenez-1ra-edicion/",
+    "https://www.oreilly.com/library/view/aprender-sql-3a/9781098180713/app01.html",
+    "https://cs.grinnell.edu/^42867296/dcatrvuo/zlyukog/xtrernsportt/que+es+una+base+de+datos.pdf",
+    "https://cs.grinnell.edu/^27973567/nconcernk/ptestq/bgoj/modelos+de+base+de+datos.pdf",
+    "https://leanpub.com/modelacionsqlestandar",
+    "https://ddd.uab.cat/pub/procur/2019-20/g102186a2019-20iSPA.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000836890/3/0836890.pdf",
+    "https://www.perlego.com/book/1921388/diseo-de-bases-de-datos-pdf",
+    "https://sedici.unlp.edu.ar/bitstream/handle/10915/52939/Documento_completo.pdf?sequence=1",
+    "https://elsolucionario.net/sistemas-gestores-de-bases-de-datos-m-j-ramos-ramos-f-montero-1ed/",
+    "https://elsolucionario.net/bases-de-datos-mercedes-marques-1ra-edicion/"
+   ],
+   "id": "q-006"
+  },
+  {
+   "consulta": "libros.catedu.es Bases de datos relacionales y lenguaje SQL módulo diagrama entidad relación consultas SQL",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql",
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/export/html",
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/page/objetivos-y-contenidos",
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/page/lenguaje-ddl-XbJ/revisions/15280",
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/chapter/modulo-1-las-bases-de-datos/export/html",
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/page/que-es-una-base-de-datos",
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/chapter/modulo-2-diseno-de-una-base-de-datos",
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/page/herramientas-de-bases-de-datos-para-uso-en-clase",
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/page/consultas-calculadas",
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/page/herramientas-para-trabajar-con-bases-de-datos-relacionales"
+   ],
+   "id": "q-007"
+  },
+  {
+   "consulta": "ejercicios SQL con solución consultas SELECT JOIN subconsultas banco de ejercicios resueltos español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://sarreplec.caib.es/pluginfile.php/9845/mod_resource/content/2/EjerciciosResueltosdeSQLBorjaS.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/MTIG_/Pr%C3%A1ct.%203.%20SQL.pdf",
+    "https://es.scribd.com/document/1063305739/Practica-2MySQL",
+    "https://www.fdi.ucm.es/profesor/albertoe/BBDD/temario/05_SQL_AE.pdf",
+    "https://bbdd.dlsi.ua.es/recursos/gibbd/gibBD - Ejercicios solucionados.pdf",
+    "https://es.scribd.com/document/670187197/Cap09a10",
+    "https://es.scribd.com/document/930026746/SQL-Practica",
+    "https://www.scribd.com/document/925941982/Solved-SQL-exercises",
+    "https://www.datacamp.com/es/tutorial/correlated-subquery",
+    "https://core.ac.uk/download/61449984.pdf",
+    "https://core.ac.uk/download/61449997.pdf",
+    "https://users.dcc.uchile.cl/~mnmonsal/BD/maestra/guiaSQL.pdf",
+    "https://campus.datacamp.com/es/courses/data-driven-decision-making-in-sql/data-driven-decision-making-with-olap-sql-queries?ex=5",
+    "https://personales.unican.es/crespoj/informacion/relacionales/bdatos.pdf",
+    "https://es.scribd.com/document/378749017/Libro-Consultas-SQL",
+    "https://jaume-av.github.io/ADA/2BDARelacionals/SQLambExercicis.pdf",
+    "https://es.scribd.com/document/1041774012/05-CONSULTAS-SQL",
+    "https://fr.slideshare.net/slideshow/sql1-2/24783602",
+    "https://studylib.es/doc/9510588/ejercicios-resueltos-tema-6-1-",
+    "https://campus.datacamp.com/es/courses/improving-query-performance-in-sql-server/query-performance-tuning?ex=8"
+   ],
+   "id": "q-008"
+  },
+  {
+   "consulta": "Khan Academy Introducción a SQL consultar y administrar datos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.khanacademy.org/computing/sql",
+    "https://www.khanacademy.org/computing/computer-programming/sql",
+    "https://es.khanacademy.org/computing/computer-programming/sql/sql-basics/v/welcome-to-sql",
+    "https://www.khanacademy.org/computing/in-class-11-informatics-practices/x76bb6fb98a3e6cac:introduction-to-structured-query-language-sql",
+    "https://es.khanacademy.org/computer-programming/sql-documentation",
+    "https://es.khanacademy.org/computing/computer-programming/sql/relational-queries-in-sql/pc/challenge-bobbys-hobbies",
+    "https://es.khanacademy.org/computing/computer-programming/sql/modifying-databases-with-sql/pt/changing-rows-with-update-and-delete",
+    "https://es.khanacademy.org/computing/hour-of-code/hour-of-code-lessons/hour-of-sql/pt/querying-the-table",
+    "https://support.khanacademy.org/hc/en-us/articles/202260394-What-programming-languages-do-you-teach",
+    "https://es.khanacademy.org/computing/computer-programming/sql/modifying-databases-with-sql/pt/altering-tables-after-creation"
+   ],
+   "id": "q-009"
+  },
+  {
+   "consulta": "PostgreSQL triggers y funciones almacenadas CREATE TRIGGER CREATE PROCEDURE documentación en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.datacamp.com/es/doc/postgresql/create-trigger",
+    "https://coddy.tech/docs/es/postgresql/triggers",
+    "https://www.datacamp.com/es/doc/postgresql/introduction-to-triggers",
+    "https://pt.slideshare.net/slideshow/postgres-trigger/15576472",
+    "https://www.ibiblio.org/pub/Linux/docs/LuCaS/Postgresql-es/web/navegable/todopostgresql/triggers.html",
+    "https://www.ibiblio.org/pub/Linux/docs/LuCaS/Postgresql-es/web/navegable/programmer/triggers.html",
+    "https://www.ibiblio.org/pub/linux/docs/LuCaS/Postgresql-es/web/navegable/programmer/triggers.html",
+    "https://www.datacamp.com/pt/doc/postgresql/create-trigger",
+    "https://www.datacamp.com/es/doc/postgresql/category/triggers",
+    "https://www.postgresql.org/docs/7.2/triggers.html",
+    "https://www.ibiblio.org/pub/Linux/docs/LuCaS/Postgresql-es/web/navegable/todopostgresql/sql-createtrigger.html",
+    "https://www.datacamp.com/es/doc/postgresql/debugging",
+    "https://www.guru99.com/es/postgresql-trigger-create-drop.html",
+    "https://www.datacamp.com/es/doc/postgresql/after-triggers",
+    "https://www.datacamp.com/es/doc/postgresql/use-cases",
+    "https://www.datacamp.com/it/doc/postgresql/category/triggers"
+   ],
+   "id": "q-010"
+  },
+  {
+   "consulta": "UNAM Facultad de Ingeniería bases de datos clase modelo relacional álgebra relacional",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=s4buCX22J_Y",
+    "https://www.youtube.com/watch?v=r-U0Y5FAdkI",
+    "https://www.youtube.com/playlist?list=PLfKXnJPGTzkycxjCDugAIN0POQ7L7U3oc",
+    "https://www.youtube.com/watch?v=E-tIwv8jDhE",
+    "https://www.youtube.com/watch?v=aeRsupxQ6Qw",
+    "https://www.youtube.com/watch?v=hsNZnJjYXGM",
+    "https://www.youtube.com/watch?v=YwLiGAFK1vI",
+    "https://www.youtube.com/watch?v=qeWWPsLc4sY",
+    "https://arxiv.org/pdf/2502.09035"
+   ],
+   "id": "q-011"
+  },
+  {
+   "consulta": "álgebra relacional división reunión natural ejemplos clase en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=C8GwPaerbvM",
+    "https://www.youtube.com/watch?v=yZaE3Cqoysw",
+    "https://www.youtube.com/watch?v=DRg81LXYkyw",
+    "https://www.youtube.com/watch?v=0zK9dTzzoD4",
+    "https://www.youtube.com/watch?v=9Y7DGS9KJ-o",
+    "https://www.youtube.com/watch?v=YbkzfKW8FhI",
+    "https://www.youtube.com/watch?v=aeRsupxQ6Qw",
+    "https://www.youtube.com/watch?v=K2epLH0tJuE",
+    "https://www.youtube.com/playlist?list=PLdoTFRH60cIDTo_-mZvnuwg_uJeMbu6ZP"
+   ],
+   "id": "q-012"
+  },
+  {
+   "consulta": "normalización bases de datos dependencias funcionales primera segunda tercera forma normal BCNF ejemplos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Kk-Fy-Tz0DQ",
+    "https://www.youtube.com/watch?v=2dcW8vBqC0c",
+    "https://www.youtube.com/watch?v=k9b9aMfEr8o",
+    "https://www.youtube.com/watch?v=P9O1RicLy9I",
+    "https://www.youtube.com/watch?v=Nlp1UGsbgR0",
+    "https://www.youtube.com/watch?v=m7kpSO6kqY8",
+    "https://arxiv.org/pdf/cs/0701114",
+    "https://www.youtube.com/watch?v=ig_CUc_5wuM",
+    "https://arxiv.org/pdf/1204.0176"
+   ],
+   "id": "q-013"
+  },
+  {
+   "consulta": "MySQL triggers disparadores ejemplo BEFORE INSERT AFTER UPDATE tutorial en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=O4-_MY60Z_Q",
+    "https://www.youtube.com/watch?v=8moLmKXQ0Hk",
+    "https://www.youtube.com/watch?v=jVbj72YO-8s",
+    "https://www.youtube.com/watch?v=bGQbgejFyBo",
+    "https://www.youtube.com/watch?v=J6SifVJTgd0",
+    "https://www.youtube.com/watch?v=JMJqfPgOzTo",
+    "https://www.youtube.com/watch?v=juMZEo9274c",
+    "https://www.youtube.com/watch?v=C2s-qbcyIS8",
+    "https://www.youtube.com/watch?v=GWRg6g_6YNE",
+    "https://www.youtube.com/watch?v=deazXG-Wc2U"
+   ],
+   "id": "q-014"
+  },
+  {
+   "consulta": "procedimientos almacenados MySQL CREATE PROCEDURE parámetros IN OUT tutorial español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=SqFSG24ffyI",
+    "https://www.youtube.com/watch?v=2eHUZBK75YU",
+    "https://m.youtube.com/watch?pp=ygUII215c3Fsc3A%3D&v=9gueIEwUHnA",
+    "https://www.youtube.com/watch?v=Q57ljBbx50I",
+    "https://www.youtube.com/watch?v=4N3coPS6hT8",
+    "https://www.youtube.com/watch?v=2r73wo3KBf4",
+    "https://www.youtube.com/watch?v=Cbsa4Yacfuo",
+    "https://www.youtube.com/watch?v=vrXbvc8pmY0",
+    "https://www.youtube.com/watch?v=-so7FPZm2Co",
+    "https://www.youtube.com/watch?v=XJIW8azgkjA"
+   ],
+   "id": "q-015"
+  },
+  {
+   "consulta": "cálculo relacional de tuplas y de dominios explicación ejemplos bases de datos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Xd7dXE7EgNQ",
+    "https://www.youtube.com/watch?v=_xsbtqTMeX8",
+    "https://www.youtube.com/watch?v=2u6U89TMSCU",
+    "https://www.youtube.com/watch?v=Zjk__4DNO2s",
+    "https://www.youtube.com/watch?v=l0nlU_JQOgg",
+    "https://www.youtube.com/watch?v=5MoodW79Cl4",
+    "https://www.youtube.com/watch?v=YbkzfKW8FhI",
+    "https://arxiv.org/pdf/2309.11818",
+    "https://arxiv.org/pdf/1803.01445"
+   ],
+   "id": "q-016"
+  },
+  {
+   "consulta": "Cálculo relacional orientado a tuplas ejemplos consultas cuantificador existencial universal clase",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.mat.uson.mx/lcota/PPT/CALCULO RELACIONAL (BD).pdf",
+    "https://paca.ime.usp.br/mod/resource/view.php?id=37713",
+    "https://paca.ime.usp.br/mod/resource/view.php?id=25808",
+    "https://paca.ime.usp.br/mod/resource/view.php?id=35835",
+    "https://paca.ime.usp.br/mod/resource/view.php?id=33318",
+    "https://um.es/docencia/barzana/IAGP/Iagp09.pdf",
+    "https://ic.unicamp.br/~santanch/classic/teaching/db/2019-2/slides/bd06-calculo-v02.pdf",
+    "https://piazza.com/class_profile/get_resource/ix6co4anpqo4iq/j8dh5yy262n1wc",
+    "https://www.fdi.ucm.es/profesor/fernan/BD/Tema%202%20Modelo%20relacional.pdf",
+    "https://wikipedia.com/wiki/Tuple_calculus"
+   ],
+   "id": "q-017"
+  },
+  {
+   "consulta": "MySQL procedimientos almacenados stored procedure ejemplo paso a paso curso desde cero Workbench",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=LRtgL-DcOb0",
+    "https://www.youtube.com/watch?v=iDiFyCF7m5M",
+    "https://www.youtube.com/watch?v=Y7SyH4bfMtg",
+    "https://www.youtube.com/watch?v=_3xpoo7Mnbs",
+    "https://www.youtube.com/watch?v=KGqEq4ETNLc",
+    "https://www.youtube.com/watch?v=kYmuQlOoqk8",
+    "https://www.youtube.com/watch?v=Ls6Ow3Ale1Q",
+    "https://www.youtube.com/watch?v=sJSu6UhihOk",
+    "https://www.youtube.com/watch?v=WdievoP6570",
+    "https://www.youtube.com/watch?v=zgUjXWIto8Y?cc_load_policy%3D1"
+   ],
+   "id": "q-018"
+  },
+  {
+   "consulta": "transacciones propiedades ACID estados de una transacción activa parcialmente confirmada fallida abortada explicación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ATJentklWr8",
+    "https://clinicaltrials.gov/study/NCT03753789",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7290056",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9933374/",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6625602",
+    "https://cdn.clinicaltrials.gov/large-docs/81/NCT03441581/Prot_000.pdf",
+    "https://arxiv.org/pdf/2302.04500",
+    "https://arxiv.org/pdf/cs/0411084",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6336095"
+   ],
+   "id": "q-019"
+  },
+  {
+   "consulta": "uv.mx personal ermeneses Bases de datos Clase introducción modelo de datos Clase1 Clase2 Clase3",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/TemarioPrimerParcial.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase3-ModeloDeDatos-parteII.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase2-Intro-AntecedentesSGBD.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase2-ModelosDeDatos-parteI.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase5-BasesDeDatosEstructuradas-DisenoLogico.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase4-BasesDeDatosEstructuradas-DisenoConceptual.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2017/03/BDAClase23.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2017/03/BDAClase26v2.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2017/03/Tarea1Solucion.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase8-Lenguaje-SQL-I.pdf"
+   ],
+   "id": "q-020"
+  },
+  {
+   "consulta": "instalar MySQL Server y MySQL Workbench paso a paso Windows español 2024 crear base de datos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=AP-LloZZhTM",
+    "https://www.youtube.com/watch?v=eK58Oeg5L9M",
+    "https://www.youtube.com/watch?v=KvC7iM6O4ik",
+    "https://www.youtube.com/watch?v=aweAG0Zn1As",
+    "https://www.youtube.com/watch?v=unjlhan8wsk",
+    "https://www.youtube.com/watch?v=2AAvzfykCqQ&vl=es",
+    "https://www.youtube.com/watch?v=SVRpbjHFVEw&vl=es",
+    "https://www.youtube.com/watch?v=8M0x3GEs-Wg",
+    "https://www.youtube.com/watch?v=yvuBJkSmiFM",
+    "https://www.youtube.com/watch?v=Q3ysuUWfS4M"
+   ],
+   "id": "q-021"
+  },
+  {
+   "consulta": "modelo entidad relación extendido especialización generalización herencia unión categoría disjunta solapada clase",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=nsX7wVnwmtM",
+    "https://www.youtube.com/watch?v=GMFrikeK80I",
+    "https://www.youtube.com/watch?v=0EqmT9Drhac",
+    "https://www.youtube.com/watch?v=zf-jq-b0zWs",
+    "https://www.youtube.com/watch?v=deSWzfqc1d4",
+    "https://www.youtube.com/watch?v=gnpG82dW4Go",
+    "https://www.youtube.com/watch?v=e_Yai_06jvk",
+    "https://www.youtube.com/watch?v=Ph7W0vYwWTY",
+    "https://arxiv.org/pdf/cs/0410053"
+   ],
+   "id": "q-022"
+  },
+  {
+   "consulta": "transformación modelo entidad relación a modelo relacional pasar diagrama ER a tablas relaciones 1:N N:M claves foráneas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ePOE6TtbFOc",
+    "https://www.youtube.com/watch?v=hRLVqibEqY8",
+    "https://www.youtube.com/watch?v=2zpyUgD-Dcg",
+    "https://www.youtube.com/watch?v=uibk7H0gbmg",
+    "https://www.youtube.com/watch?v=zEYpOxysbfE",
+    "https://www.youtube.com/watch?v=Ki6HDNP9-Rk",
+    "https://www.youtube.com/watch?v=i5c6oREVRFo",
+    "https://www.youtube.com/watch?v=UY5b7rsbCFA",
+    "https://www.youtube.com/watch?v=fPu5jsMipak"
+   ],
+   "id": "q-023"
+  },
+  {
+   "consulta": "ejercicios resueltos álgebra relacional enunciados y soluciones expresiones selección proyección producto reunión división pdf universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.fdi.ucm.es/profesor/fernan/BD/Tema%202%20Modelo%20relacional.pdf",
+    "https://paginaspersonales.deusto.es/dipina/BD/tema2-algebra-calculo-relacional.pdf",
+    "http://tupdigital.web.unq.edu.ar/wp-content/uploads/sites/87/2017/10/UNQ-AlgebraRelacional.pdf",
+    "https://www.uv.mx/personal/lizhernandez/files/2013/05/5.-Algebra-Relacional_parte-2.pdf",
+    "https://www.fing.edu.uy/tecnoinf/maldonado/cursos/bd2/materiales/teo/bd2-teorico01.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase9-OperacionesBDRelacionales-I_respuestas.pdf",
+    "https://www.fing.edu.uy/tecnoinf/mvd/cursos/bd2/material/teo/bd2-teorico01.pdf",
+    "https://lienzos.uv.mx/Uploads/resources/LenguajeAlgebraRelacional_18e0.pdf",
+    "https://dcc.fceia.unr.edu.ar/sites/default/files/uploads/materias/LCC-TBD-Practica-02-AR.pdf"
+   ],
+   "id": "q-024"
+  },
+  {
+   "consulta": "problemas resueltos de bases de datos modelo entidad-relación normalización dependencias funcionales soluciones pdf universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.fdi.ucm.es/profesor/fernan/MTIG_/Tema%202%20Dise%C3%B1o.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/problemas/BD_problemas_2.pdf",
+    "https://w3.ual.es/~mtorres/BD/bdt5.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000202817/3/0202817.pdf",
+    "https://users.dcc.uchile.cl/~mnmonsal/BD/maestra/guiasOLD.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/problemas/BD_problemas_6.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000184770/3/0184770.pdf",
+    "https://users.dcc.uchile.cl/~mnmonsal/BD/guias/g-modeloER.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000650031/3/0650031_A1.pdf",
+    "https://es.slideshare.net/slideshow/bbdd/31866441"
+   ],
+   "id": "q-025"
+  },
+  {
+   "consulta": "libro acceso abierto \"bases de datos\" relacionales editorial universitaria ISBN descarga gratuita modelo relacional SQL normalización",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://libroweb.alfaomega.com.mx/book/489/free",
+    "https://librosgratis.dev/leer/bases-de-datos-relacionales-unimagdalena/",
+    "https://openlibro.com/libro/bases-de-datos-relacionales/",
+    "https://biblioteca.univalle.edu.ni/files/original/ab7e4b3b41434ef80591ba9a3f4e798a16f9b24b.pdf",
+    "https://openlibro.com/libro/introduccion-a-las-bases-de-datos/",
+    "https://openlibro.com/libro/sql/",
+    "https://openlibro.com/libro/bases-de-datos-2/",
+    "https://openlibro.com/libro/bases-de-datos/",
+    "https://cursotecaplus.com/bases-de-datos-pdf-gratis/"
+   ],
+   "id": "q-026"
+  },
+  {
+   "consulta": "Introducción a las bases de datos libro Universidad Politécnica de Valencia editorial UPV riunet bases de datos relacionales diseño",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://libros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/chapter/modulo-1-las-bases-de-datos/export/pdf",
+    "https://www.uv.es/recursos/fatwirepub/guias/33846-CAS-2025-26.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-1-Anexo.pdf",
+    "https://www.uv.es/recursos/fatwirepub/guias/33846-CAS-2026-27.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/BD/BD01%20Introducci%C3%B3n.pdf",
+    "https://www.casadellibro.com.co/libros-ebooks/nevado-cabello-maria-antonia/20077995",
+    "https://www.ui1.es/sites/default/files/page_guides/files/gd_grado_informatica_bases_de_datos.pdf",
+    "https://es.slideshare.net/slideshow/bbdd/31866441",
+    "https://ocw.ehu.eus/file.php/129/herrami_gestion/m1t1.pdf",
+    "https://repositorioinstitucional.ceu.es/jspui/bitstream/10637/9337/1/Tratamiento_TISD-01_RGarciaCarmona_2016.pdf",
+    "https://virtual.urbe.edu/librotexto/005_74_CON_1/indice.pdf",
+    "https://prelibros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/export/pdf",
+    "https://zenodo.org/records/5893372/files/ADBD.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/MTIG_/Tema%202%20Dise%C3%B1o.pdf",
+    "https://docs.google.com/document/d/1nW8MdDUOX2kxr890fhaKDoIElzYanH2HqOcChzzPYTE/export?format=pdf",
+    "https://www.ucm.es/estudios/grado-informacionydocumentacion2019-plan-805384",
+    "https://portaldi2.uv.es/gestion/programas_2005-2006/PDFs/14748.pdf",
+    "https://ocw.unican.es/pluginfile.php/1839/course/section/1447/Tema1.pdf"
+   ],
+   "id": "q-027"
+  },
+  {
+   "consulta": "Bases de datos relacionales. Un enfoque aplicado y orientado a resultados de aprendizaje Galvis Lista Bustamante Martínez Editorial Unimagdalena",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://editorial.unimagdalena.edu.co/Content/ArchivosLibros/tempx1x2x3x4x5x6x7x8x9x0/librox1x2x3-4271/fe092af71d63b71b4f86e02c82b1f379_preview.pdf",
+    "https://editorial.unimagdalena.edu.co/Content/ArchivosLibros/tempx1x2x3x4x5x6x7x8x9x0/librox1x2x3-4271/f654d4fe69a43c0cf1b7aa4e9853151c.pdf",
+    "https://laccei.org/LACCEI2024-CostaRica/papers/Contribution_871_final_a.pdf",
+    "https://docs.google.com/document/d/1zTkb5AGHEgY73juKQdYoLg6mZ2MidRI4UzrSQt44eS8/export?format=pdf",
+    "https://www.edx.org/es/learn/relational-databases",
+    "https://www.ui1.es/sites/default/files/page_guides/files/gd_grado_informatica_bases_de_datos.pdf",
+    "https://www.jstor.org/stable/j.ctv123x524",
+    "https://moodle.unach.edu.ec/pluginfile.php/4454383/mod_resource/content/1/CONTENIDO%202.pdf",
+    "https://www.digitalocean.com/community/tutorials/understanding-relational-databases-es?pp=env",
+    "https://www.digitalocean.com/community/tutorials/understanding-relational-databases-es?pp=iaqb"
+   ],
+   "id": "q-028"
+  },
+  {
+   "consulta": "arquitectura de tres niveles ANSI SPARC nivel externo conceptual interno independencia de datos lógica y física explicación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=dEwmY5ggaBs",
+    "https://www.youtube.com/watch?v=HGCb8UJIraA",
+    "https://arxiv.org/pdf/2509.01617",
+    "https://www.youtube.com/watch?v=3HhIyhI1gkw",
+    "https://www.youtube.com/watch?v=c7m0IAjQ_5I",
+    "https://www.youtube.com/watch?v=ax2cuLXkYuo",
+    "https://www.youtube.com/watch?v=o7lvkpP0LBo",
+    "https://www.youtube.com/watch?v=ylMQf5Gauk4",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5611076"
+   ],
+   "id": "q-029"
+  },
+  {
+   "consulta": "sistema de archivos vs base de datos DBMS usuarios de una base de datos administrador ciclo de vida introducción bases de datos clase",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=fgq2dyr9hBM",
+    "https://www.youtube.com/watch?v=yPaaaD23LaE",
+    "https://arxiv.org/pdf/2007.12477",
+    "https://arxiv.org/pdf/2502.17734",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6388683",
+    "https://arxiv.org/pdf/1810.01745",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9948626",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10924465",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10397211"
+   ],
+   "id": "q-030"
+  },
+  {
+   "consulta": "PostgreSQL GRANT REVOKE roles usuarios permisos privilegios tutorial español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=fMyrmABI-SY",
+    "https://www.youtube.com/watch?v=dNpKruOucEs",
+    "https://www.youtube.com/watch?v=Rb82v8ibnK0",
+    "https://www.youtube.com/watch?v=yVFwaiPhx1w",
+    "https://www.youtube.com/watch?v=JAxgsKy8Q0k",
+    "https://www.youtube.com/watch?v=N9GIT9y_zTM",
+    "https://www.youtube.com/watch?v=B7RVdd0y1kA",
+    "https://www.youtube.com/watch?v=6YTD48mu7z0",
+    "https://www.youtube.com/watch?v=eXkxWvUsNkE",
+    "https://www.youtube.com/watch?v=i3G-g-EAvxI"
+   ],
+   "id": "q-031"
+  },
+  {
+   "consulta": "transacciones SQL BEGIN COMMIT ROLLBACK propiedades ACID PostgreSQL ejemplo español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=_lOX7CecEfs",
+    "https://www.youtube.com/watch?v=Oy2NpxfV9ok",
+    "https://www.youtube.com/watch?v=DvJq4L41ru0",
+    "https://www.youtube.com/watch?v=iFmL8Ys46Z0",
+    "https://www.youtube.com/watch?v=xiTfest5ApU",
+    "https://www.youtube.com/watch?v=oJz9CYXSevc",
+    "https://www.youtube.com/watch?v=pid-6swoRDY",
+    "https://www.youtube.com/watch?v=wIjT_QqSgpU",
+    "https://www.youtube.com/watch?v=kcorcvwXuNQ",
+    "https://www.youtube.com/watch?v=f9SLKMIhPrk"
+   ],
+   "id": "q-032"
+  },
+  {
+   "consulta": "instalar PostgreSQL y pgAdmin Windows paso a paso español 2025 crear base de datos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=KBtrtOAVLYQ",
+    "https://www.youtube.com/watch?v=KIwC3ppvmvw",
+    "https://www.youtube.com/watch?v=eq-MandG9dU&vl=es",
+    "https://www.youtube.com/watch?v=x_rOMNmlMLk",
+    "https://www.youtube.com/watch?v=uDQYga8Pw28",
+    "https://www.youtube.com/watch?v=xjPsx_-ye9A",
+    "https://www.youtube.com/watch?v=gFtswXFopTw",
+    "https://www.youtube.com/watch?v=plvz-KbPYVA",
+    "https://www.youtube.com/watch?v=Fom9y1PFrEM",
+    "https://www.youtube.com/watch?v=hVmcjwpagN8"
+   ],
+   "id": "q-033"
+  },
+  {
+   "consulta": "SQL JOIN INNER LEFT RIGHT FULL explicado ejemplos curso SQL español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=gZYkDjpqFxo",
+    "https://www.youtube.com/watch?v=aY7z4HcHm5M",
+    "https://www.youtube.com/watch?v=qyhGIdH3sCo",
+    "https://www.youtube.com/watch?v=qCfMFF1SjjQ",
+    "https://www.youtube.com/watch?v=2a1wOP-Z7M4",
+    "https://www.youtube.com/watch?v=aY7z4HcHm5M&vl=es-US",
+    "https://www.youtube.com/watch?v=pvf4QwCaEDM",
+    "https://www.youtube.com/watch?v=nGJEqmis_D0",
+    "https://www.youtube.com/watch?v=8grUQO38J6A",
+    "https://www.youtube.com/watch?v=6sKLldBIEmk"
+   ],
+   "id": "q-034"
+  },
+  {
+   "consulta": "subconsultas SQL IN EXISTS subconsulta correlacionada explicación ejemplos español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=l7PvZKSCWiw",
+    "https://www.youtube.com/watch?v=QAkCknWPSqY",
+    "https://www.youtube.com/watch?v=G8VUzPF14Xw",
+    "https://www.youtube.com/watch?v=nPRBFMHj0zM",
+    "https://www.youtube.com/watch?v=tnSET_SZwLg",
+    "https://www.youtube.com/watch?v=sP6MCZ9patk",
+    "https://www.youtube.com/watch?v=v8l79CnJmYU",
+    "https://www.youtube.com/watch?v=rEhuabDTX_c",
+    "https://www.youtube.com/watch?v=djz9lhbmRoY",
+    "https://www.youtube.com/watch?v=jmIr2ZGAgxo"
+   ],
+   "id": "q-035"
+  },
+  {
+   "consulta": "categoría o unión (tipo unión) modelo entidad relación extendido superclases subclases Elmasri ejemplo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://uddo.unab.cl/archivos/None/ATDF103/recursos/atdf103_s4_elmasiri4.pdf",
+    "https://lucid.co/es/diagrama/diagrama-entidad-relacion/tutorial-diagrama-entidad-relacion-extendido",
+    "https://www.uazuay.edu.ec:443/sites/default/files/public/analisis/Modelado%20de%20bases%20de%20datos.pdf",
+    "https://Www.wikipedia.org/wiki/Enhanced_entity%E2%80%93relationship_model",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase5-ModelosDeDatos_parteII_ER-Extendido-1.pdf",
+    "https://people.eecs.ku.edu/~saiedian/Pub/Journal/1997-Saiedian-IST-ER-spanish.pdf",
+    "https://www.uazuay.edu.ec/sites/default/files/public/analisis/Modelo%20E-R.pdf",
+    "https://www.tutorialspoint.com/modeling-of-union-types-using-categories",
+    "https://www.tutorialspoint.com/article/modeling-of-union-types-using-categories",
+    "https://paca.ime.usp.br/mod/resource/view.php?id=28617"
+   ],
+   "id": "q-036"
+  },
+  {
+   "consulta": "Khan Academy SQL consultas más avanzadas GROUP BY HAVING funciones agregadas COUNT SUM",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.khanacademy.org/computing/hour-of-code/hour-of-code-lessons/hour-of-sql/pt/aggregating-data",
+    "https://es.khanacademy.org/computing/ap-computer-science-principles/data-analysis-101/data-tools/a/learning-from-data-sets",
+    "https://es.khanacademy.org/computer-programming/sql-documentation",
+    "https://es.khanacademy.org/computing/hour-of-code/hour-of-code-lessons/hour-of-sql/pt/querying-the-table",
+    "https://es.khanacademy.org/computing/sql",
+    "https://es.khanacademy.org/computing/hour-of-code/hour-of-code-lessons/hour-of-sql/pt/creating-a-table-and-inserting-data",
+    "https://es.khanacademy.org/computing/computer-programming/sql/relational-queries-in-sql/pt/joining-related-tables",
+    "https://es.khanacademy.org/computing/computer-programming/sql/more-advanced-sql-queries/pp/project-data-dig",
+    "https://es.khanacademy.org/computing/computer-programming/sql/relational-queries-in-sql/pc/challenge-bobbys-hobbies",
+    "https://es.khanacademy.org/computing/computer-programming/sql/modifying-databases-with-sql/pt/changing-rows-with-update-and-delete"
+   ],
+   "id": "q-037"
+  },
+  {
+   "consulta": "Khan Academy SQL uniones internas JOIN consultas relacionales varias tablas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.khanacademy.org/computing/computer-programming/sql/relational-queries-in-sql/pt/joining-related-tables",
+    "https://es.khanacademy.org/computing/computer-programming/sql/relational-queries-in-sql/pt/combining-multiple-joins",
+    "https://es.khanacademy.org/computing/sql",
+    "https://es.khanacademy.org/computer-programming/new/sql",
+    "https://es.khanacademy.org/computing/computer-programming/sql/relational-queries-in-sql/pc/challenge-bobbys-hobbies",
+    "https://es.khanacademy.org/computing/hour-of-code/hour-of-code-lessons/hour-of-sql/pt/querying-the-table",
+    "https://es.khanacademy.org/computing/hour-of-code/hour-of-code-lessons/hour-of-sql/pt/creating-a-table-and-inserting-data",
+    "https://es.khanacademy.org/hourofcode",
+    "https://es.khanacademy.org/computing/computer-programming/sql/modifying-databases-with-sql/pt/changing-rows-with-update-and-delete",
+    "https://es.khanacademy.org/math/statistics-probability/probability-library/basic-set-ops/v/intersection-and-union-of-sets"
+   ],
+   "id": "q-038"
+  },
+  {
+   "consulta": "curso gratuito bases de datos SQL constancia certificado en español Capacítate para el empleo Saberes MX Aprende.org",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://hotmart.com/es/marketplace/productos/fundamentos-de-sql/Q84937574D",
+    "https://hotmart.com/es/marketplace/productos/curso-de-introduccion-a-sql/L89487613M",
+    "https://edutin.com/sh-15142",
+    "https://www.freecodecamp.org/espanol/news/aprende-sql-curso-desde-cero-en-espanol/",
+    "https://alison.com/es/curso/bases-de-datos-sentencias-dml-y-administracion-de-sql-server",
+    "https://alison.com/es/curso/sql-para-principiantes",
+    "https://cursa.app/es/curso-gratis/introduccion-a-las-bases-de-datos-egji",
+    "https://edx.org/es/learn/sql/ibm-sql-aplicado-en-la-ciencia-de-datos",
+    "https://hotmart.com/es/marketplace/productos/curso-de-sql-desde-cero/F88774567E",
+    "https://edutin.com/sh-14040",
+    "https://www.edx.org/es/es/aprende/programacion-sql",
+    "https://cursa.app/es/curso-gratis/base-de-datos-edf",
+    "https://alison.com/es/curso/diplomatura-en-bases-de-datos-y-t-sql",
+    "https://www-cloudfront-alias.coursera.org/learn/introduction-to-databases-es",
+    "https://alison.com/es/curso/sql-server-para-analisis-de-datos",
+    "https://www.guru99.com/es/best-sql-certification-courses.html",
+    "https://hackceleration.com/es/curso/gratis/sql",
+    "https://cursa.app/es/curso-gratis/sql-server-completo-bfjf",
+    "https://www.datacamp.com/es/courses/introduction-to-relational-databases-in-sql"
+   ],
+   "id": "q-039"
+  },
+  {
+   "consulta": "Oracle Database Foundations certification free exam SQL fundamentals Oracle University 2026",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.udemy.com/course/oracle-database-sql-certified-exam-preparation/",
+    "https://cr.linkedin.com/in/kendallgomezcervantes",
+    "https://www.udemy.com/course/oracle-database-sql-certified-associate-exams/",
+    "https://practicetestgeeks.com/oracle-database-foundations-associate",
+    "https://www.udemy.com/course/oracle-database-sql-1z0-071-practice-exams",
+    "https://cr.linkedin.com/in/min-h-81a71250/es",
+    "https://www.oracle.com/education/certification/",
+    "https://practicetestgeeks.com/1z0-006-oracle-database-foundations-associate/1z0-006-practice-test-pdf",
+    "https://practicetestgeeks.com/oracle-database-foundations-associate/amp",
+    "https://blogs.oracle.com/sql/free-developer-resources-to-help-you-get-started-with-oracle-database",
+    "https://www.udemy.com/course/1z0-006-oracle-database-foundations-practice-test/",
+    "https://www.udemy.com/course/oracle-database-sql-certified-associate-exam-1z0-071/",
+    "https://ae.linkedin.com/in/marwanhajahmed",
+    "https://www.udemy.com/course/oracle-sql-1z0-071-exam-prep-2026/",
+    "https://hr.linkedin.com/in/ivicafister",
+    "https://education.oracle.com/registration",
+    "https://www.udemy.com/course/oracle-sql-simulation/"
+   ],
+   "id": "q-040"
+  },
+  {
+   "consulta": "GitHub Docs crear un repositorio nuevo repositorio público guía",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/get-started/start-your-journey/creating-a-repository-for-your-project-on-github",
+    "https://docs.github.com/en/enterprise-server@3.19/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template",
+    "https://docs.github.com/es/enterprise-server@3.21/repositories/creating-and-managing-repositories",
+    "https://docs.github.com/en/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories"
+   ],
+   "id": "q-041"
+  },
+  {
+   "consulta": "AprendeSQL midudev curso gratis SQL certificado lecciones",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://hackceleration.com/es/curso/gratis/sql",
+    "https://apps.apple.com/es/app/sql-course-learn-certify/id6736427918?l=es-ES",
+    "https://apps.apple.com/es/app/sql-course-learn-certify/id6736427918?l=ca",
+    "https://apps.apple.com/us/app/sql-course-learn-certify/id6736427918?l=es-MX",
+    "https://apps.apple.com/cl/app/sql-aprende-y-certif%C3%ADcate/id6736427918",
+    "https://www.edx.org/es/es/aprende/programacion-sql",
+    "https://www.edx.org/aprende/programacion-sql",
+    "https://www.datacamp.com/es/courses/sql-foundations",
+    "https://ar.linkedin.com/in/jonathan-nacif-334a11399",
+    "https://uy.linkedin.com/in/natalia-godoy-",
+    "https://www.freecodecamp.org/espanol/news/aprende-sql-curso-desde-cero-en-espanol/",
+    "https://www.udemy.com/es/course/professional-certificate-in-sql-and-sql-for-data-analysis",
+    "https://alison.com/es/curso/sql-para-principiantes",
+    "https://leanpub.com/aprende-sql",
+    "https://edx.org/es/course/introduction-to-sql-2",
+    "https://mx.linkedin.com/in/david-ortega-3073b93a",
+    "https://www.guru99.com/es/best-sql-certification-courses.html",
+    "https://coddy.tech/landing/es/sql",
+    "https://edx.org/es/learn/sql/ibm-sql-aplicado-en-la-ciencia-de-datos"
+   ],
+   "id": "q-042"
+  },
+  {
+   "consulta": "Curso básico de SQL Fundación Carlos Slim Académica Telmex gratis constancia",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://hackceleration.com/es/curso/gratis/sql",
+    "https://www.infobae.com/mexico/2025/08/23/este-es-el-nuevo-curso-gratuito-que-ofrece-carlos-slim-para-saber-como-resolver-problemas-a-traves-de-los-algoritmos/",
+    "https://facialix.com/?p=6569",
+    "https://facialix.com/?p=7265",
+    "https://ar.linkedin.com/in/jonathan-nacif-334a11399",
+    "https://www.edx.org/es/es/aprende/programacion-sql",
+    "https://www.posta.com.mx/mexico/aprende-ingles-y-excel-gratis-con-fundacion-slim/vl1557197",
+    "https://github.com/gokoshijr/curso-sql",
+    "https://es.scribd.com/document/1039994158/SQL-Basico",
+    "https://edx.org/es/course/introduction-to-sql-2",
+    "https://www-cloudfront-alias.coursera.org/learn/introduction-to-databases-es",
+    "https://hotmart.com/es/marketplace/productos/fundamentos-de-sql/Q84937574D",
+    "https://hotmart.com/es/marketplace/productos/curso-de-introduccion-a-sql/L89487613M",
+    "https://hotmart.com/es/marketplace/productos/curso-de-sql-desde-cero/F88774567E",
+    "https://www.freecodecamp.org/espanol/news/aprende-sql-curso-desde-cero-en-espanol/",
+    "https://edx.org/es/learn/sql/ibm-sql-aplicado-en-la-ciencia-de-datos"
+   ],
+   "id": "q-043"
+  },
+  {
+   "consulta": "Capacítate para el Empleo curso Administrador de bases de datos gratuito certificado",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://aprende.org/cursos/view/69",
+    "https://fundacioncarlosslim.org/capacitate-para-el-empleo-ofrece-el-curso-administrador-de-bases-de-datos-relacionales/",
+    "https://fundacioncarlosslim.org/capacitate-para-el-empleo-ofrece-el-curso-administrador-de-bases-de-datos-no-relacionales/",
+    "https://capacitateparaelempleo.org/cursos/view/28",
+    "https://aprende.org/cursos/69",
+    "https://fundacioncarlosslim.org/curso-gratis-enterate-como-administrar-crear-limpiar-manejar-y-optimizar-una-base-de-datos/",
+    "https://fundacioncarlosslim.org/capacitate-para-el-empleo-imparte-el-curso-curador-de-datos/",
+    "https://fundacioncarlosslim.org/capacitate-para-el-empleo-ofrece-el-curso-administrador-de-la-nube/",
+    "https://fundacioncarlosslim.org/capacitate-para-el-empleo-tecnologia/",
+    "https://aprende.org/cursos/view/123"
+   ],
+   "id": "q-044"
+  },
+  {
+   "consulta": "GitHub Free plan unlimited public repositories pricing plans",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/pricing",
+    "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+    "https://github.com/pricing?locale=es-419",
+    "https://github.com/pricing/calculator",
+    "https://github.com/github/docs/blob/main/content/get-started/learning-about-github/githubs-plans.md",
+    "https://docs.github.com/en/billing/concepts/product-billing/github-packages",
+    "https://github.com/orgs/community/discussions/158496",
+    "https://github.com/features/copilot/plans",
+    "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts"
+   ],
+   "id": "q-045"
+  },
+  {
+   "consulta": "aprendesql.dev AprendeSQL curso interactivo SQL gratis midudev",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.aprendesql.dev/",
+    "https://midu.dev/plan-de-estudio/sql-la-ruta-del-backend/",
+    "https://midu.dev/retos/",
+    "https://www.aprendesql.dev/playground/",
+    "https://www.aprendesql.dev/progreso",
+    "https://midu.dev/retos/sql-la-ruta-del-backend/el-club-de-lectura/",
+    "https://midu.dev/retos/sql-la-ruta-del-backend/el-gran-pizzero",
+    "https://midu.dev/retos/sql-la-ruta-del-backend/concurso-de-superheroes",
+    "https://www.aprendesql.dev/consultas-select-basicas/",
+    "https://www.aprendesql.dev/funciones-de-agregacion"
+   ],
+   "id": "q-046"
+  },
+  {
+   "consulta": "aprendesql.dev uniendo tablas JOINs externos LEFT RIGHT FULL OUTER JOIN",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.aprendesql.dev/joins-externos/",
+    "https://www.aprendesql.dev/",
+    "https://www.aprendesql.dev/uniendo-tablas/",
+    "https://www.aprendesql.dev/glosario",
+    "https://www.aprendesql.dev/examen/joins",
+    "https://www.aprendesql.dev/combinando-resultados",
+    "https://www.aprendesql.dev/subconsultas/",
+    "https://www.aprendesql.dev/nosql",
+    "https://www.aprendesql.dev/vistas",
+    "https://www.aprendesql.dev/claves-foraneas/"
+   ],
+   "id": "q-047"
+  },
+  {
+   "consulta": "aprendesql.dev subconsultas consultas dentro de consultas; UNION INTERSECT EXCEPT combinando resultados",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.aprendesql.dev/combinando-resultados",
+    "https://www.aprendesql.dev/",
+    "https://www.aprendesql.dev/glosario",
+    "https://www.aprendesql.dev/subconsultas/",
+    "https://www.aprendesql.dev/examen/avanzado",
+    "https://www.aprendesql.dev/expresiones-de-tabla-comunes/",
+    "https://www.aprendesql.dev/uniendo-tablas/",
+    "https://www.aprendesql.dev/examen/joins",
+    "https://www.aprendesql.dev/orden-de-ejecucion",
+    "https://www.aprendesql.dev/ordenando-resultados"
+   ],
+   "id": "q-048"
+  },
+  {
+   "consulta": "aprendesql.dev agrupando datos GROUP BY HAVING; ordenando resultados ORDER BY DISTINCT",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.aprendesql.dev/",
+    "https://www.aprendesql.dev/agrupando-datos",
+    "https://www.aprendesql.dev/orden-de-ejecucion",
+    "https://www.aprendesql.dev/glosario",
+    "https://www.aprendesql.dev/ordenando-resultados",
+    "https://www.aprendesql.dev/funciones-de-ventana/",
+    "https://www.aprendesql.dev/subconsultas/",
+    "https://www.aprendesql.dev/funciones-de-agregacion",
+    "https://www.aprendesql.dev/combinando-resultados",
+    "https://www.aprendesql.dev/expresiones-de-tabla-comunes/"
+   ],
+   "id": "q-049"
+  },
+  {
+   "consulta": "aprendesql.dev transacciones BEGIN COMMIT ROLLBACK; vistas CREATE VIEW; creando tablas CREATE TABLE claves foráneas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.aprendesql.dev/",
+    "https://www.aprendesql.dev/transacciones/",
+    "https://www.aprendesql.dev/glosario",
+    "https://www.aprendesql.dev/vistas",
+    "https://www.aprendesql.dev/sqlite-con-node/",
+    "https://www.aprendesql.dev/modificando-tablas",
+    "https://www.aprendesql.dev/examen/ddl",
+    "https://www.aprendesql.dev/examen/avanzado",
+    "https://www.aprendesql.dev/motores-de-bases-de-datos/",
+    "https://www.aprendesql.dev/orden-de-ejecucion"
+   ],
+   "id": "q-050"
+  },
+  {
+   "consulta": "estados de una transacción activa parcialmente comprometida fallida abortada comprometida diagrama apuntes bases de datos universidad pdf",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.guru99.com/es/dbms-transaction-management.html",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6446086",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6868408",
+    "https://dev.to/karanpratapsingh/system-design-transactions-2f3e",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12066999",
+    "https://msdn.microsoft.com/en-us/library/ms681727(v=vs.85)",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6678696",
+    "https://technet.microsoft.com/en-us/library/cc772600",
+    "https://www.mintlify.com/karanpratapsingh/system-design/databases/transactions",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6336095"
+   ],
+   "id": "q-051"
+  },
+  {
+   "consulta": "arquitectura de tres niveles externo conceptual interno independencia lógica física módulos del SGBD ciclo de vida apuntes pdf universidad México",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ccia.ugr.es/~cdemesa/bd/docs/tema2BBDD.pdf",
+    "https://ocw.uc3m.es/pluginfile.php/2818/mod_page/content/16/tema3.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase3-Arquitectura-Funciones-Componentes-1.pdf",
+    "https://openaccess.uoc.edu/bitstream/10609/6786/15/Bases%20de%20dades_M%c3%b2dul1_Sistemes%20de%20base.pdf",
+    "https://archivos.csif.es/archivos/andalucia/ensenanza/revistas/csicsif/revista/pdf/Numero_35/JOSEFA PEREZ_1.pdf",
+    "https://es.scribd.com/document/1062441497/COMPUTACION",
+    "https://w3.ual.es/~mtorres/BD/bdt1.pdf",
+    "https://rua.ua.es/dspace/bitstream/10045/3452/1/T8sgbdV2.pdf",
+    "https://ocw.unican.es/pluginfile.php/1839/course/section/1447/Tema1.pdf",
+    "https://www.siccaad.unam.mx/media/materials/AEML670608/Tema_I._Introduccion_a_las_BD.pdf"
+   ],
+   "id": "q-052"
+  },
+  {
+   "consulta": "categorías en el modelo entidad relación extendido subclase de la unión de varias superclases propietario vehículo ejemplo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=gnpG82dW4Go",
+    "https://www.youtube.com/watch?v=FL6FcZYO55g",
+    "https://www.youtube.com/watch?v=0EqmT9Drhac",
+    "https://www.youtube.com/watch?v=nsX7wVnwmtM",
+    "https://www.youtube.com/watch?v=GMFrikeK80I",
+    "https://www.youtube.com/watch?v=zf-jq-b0zWs",
+    "https://www.youtube.com/watch?v=BlN95AO1u-c",
+    "https://www.youtube.com/watch?v=FyGBVvJZ-ZM",
+    "https://www.youtube.com/watch?v=bP0d1yhvZHc"
+   ],
+   "id": "q-053"
+  },
+  {
+   "consulta": "https://www.cs.us.es/cursos/bd-2025/Contents.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.cs.us.es/cursos/bd-2025/Contents.html\",",
+    "https://www.cs.us.es/cursos/bd-2025/problemas/BD_problemas_4.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/problemas/BD_problemas_6.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/problemas/EjercicioParquesNaturales.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/problemas/Ejercicio_Diagrama_ER_1.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/problemas/Ejercicio_Diagrama_ER_2.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/problemas/Ejercicio_Diagrama_ER_3.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/problemas/ParquesNaturales.png",
+    "https://www.cs.us.es/cursos/bd-2025/problemas/parquesNaturales.sql",
+    "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-1.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-2-Anexo-2.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-3.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-4.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-6.pdf"
+   ],
+   "id": "q-054"
+  },
+  {
+   "consulta": "datos.gob.mx conjuntos de datos abiertos descargar CSV portal de datos abiertos de México",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://historico.datos.gob.mx/busca/dataset?res_format=CSV&_theme_limit=0",
+    "https://historico.datos.gob.mx/busca/organization/85c3e301-bd2f-4dc8-b643-65780a5c6974",
+    "https://www.datos.gob.mx/dataset/plan_apertura_datos_ciit",
+    "https://historico.datos.gob.mx/busca/organization/presidencia",
+    "https://historico.datos.gob.mx/busca/group/snieg",
+    "https://www.datos.gob.mx/dataset/plan_apertura_datos_conasami",
+    "https://www.datos.gob.mx/dataset/plan_apertura_datos_sepomex",
+    "https://www.datos.gob.mx/dataset/plan_apertura_datos_inm",
+    "https://www.datos.gob.mx/dataset/plan_apertura_datos_gafsacomm",
+    "https://www.datos.gob.mx/dataset/plan_apertura_datos_tren_maya"
+   ],
+   "id": "q-055"
+  },
+  {
+   "consulta": "diagrama de estados de una transacción: activa, parcialmente comprometida, comprometida, fallida, abortada (bases de datos)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Nasdoz9vVok",
+    "https://www.youtube.com/watch?v=UkfWH3RHIJk",
+    "https://youtube.com/watch?pp=ygUVI3RyYW5zYWN0aW9ubGlmZWN5Y2xl&v=UkfWH3RHIJk",
+    "https://www.youtube.com/watch?v=wnc0ryCDGdg",
+    "https://www.youtube.com/watch?v=wOm6qE_uQOI",
+    "https://www.youtube.com/watch?v=kHNbSc8kDf8",
+    "https://www.youtube.com/watch?v=8BlQ4hBZyjo",
+    "https://www.youtube.com/watch?v=KgMxqkkfbSE",
+    "https://www.youtube.com/playlist?list=PLomoBLy7mXHysJF_yOQ0zGVgIv7WkHcnE",
+    "https://www.youtube.com/watch?v=Mw53LWJygw8"
+   ],
+   "id": "q-056"
+  },
+  {
+   "consulta": "estados de una transacción activa parcialmente comprometida fallida abortada apuntes bases de datos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase13-LenguajeSQL-III.pdf",
+    "https://w3.ual.es/~mtorres/BD/bdt6.pdf",
+    "https://tesiunamdocumentos.dgb.unam.mx/ppt2002/0317228/0317228.pdf",
+    "https://www.cuautitlan.unam.mx/licenciaturas/informatica/descargas/optativas_eleccion/bdav.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2017/03/Clase6-1.pdf",
+    "https://tesiunamdocumentos.dgb.unam.mx/pmig2016/0209293/0209293.pdf",
+    "https://ru.dgb.unam.mx/server/api/core/bitstreams/acf4fc93-2afb-44a4-8a2b-7291c1a9f493/content",
+    "https://rodas.us.es/rodas/file/39af9b51-9a6b-4bb2-9ad2-0be7476a7c0f/1/Teor%C3%ADa/IISSI-ESP-1C-13%20-%20Gesti%C3%B3n%20de%20Transacciones.pdf",
+    "https://ru.dgb.unam.mx/server/api/core/bitstreams/3faeb699-4c37-47b0-9eb0-3278208e6327/content"
+   ],
+   "id": "q-057"
+  },
+  {
+   "consulta": "aprendesql.dev añadiendo registros INSERT INTO; modificando datos UPDATE; eliminando registros DELETE; creando tablas CREATE TABLE",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.aprendesql.dev/",
+    "https://www.aprendesql.dev/sqlite-con-node/",
+    "https://www.aprendesql.dev/glosario",
+    "https://www.aprendesql.dev/transacciones/",
+    "https://www.aprendesql.dev/creando-tablas",
+    "https://www.aprendesql.dev/motores-de-bases-de-datos/",
+    "https://www.aprendesql.dev/mysql-con-node",
+    "https://www.aprendesql.dev/claves-foraneas/",
+    "https://www.aprendesql.dev/insertando-registros",
+    "https://www.aprendesql.dev/modificando-datos"
+   ],
+   "id": "q-058"
+  },
+  {
+   "consulta": "aprendesql.dev filtrando datos WHERE y operadores; búsquedas avanzadas BETWEEN IN LIKE; valores nulos NULL; examen fundamentos de SELECT",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.aprendesql.dev/busquedas-avanzadas/",
+    "https://www.aprendesql.dev/",
+    "https://www.aprendesql.dev/glosario",
+    "https://www.aprendesql.dev/filtrando-datos",
+    "https://www.aprendesql.dev/examen/fundamentos",
+    "https://www.aprendesql.dev/subconsultas/",
+    "https://www.aprendesql.dev/joins-externos/",
+    "https://www.aprendesql.dev/orden-de-ejecucion",
+    "https://www.aprendesql.dev/agrupando-datos",
+    "https://www.aprendesql.dev/sqlite-con-node/"
+   ],
+   "id": "q-059"
+  },
+  {
+   "consulta": "arquitectura cliente-servidor de bases de datos centralizada sistema cliente servidor explicación clase bases de datos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=333DMVJQoaM",
+    "https://www.youtube.com/watch?v=h2w9xx5FF9Q",
+    "https://www.youtube.com/watch?v=KA7Ngcgth0Q",
+    "https://www.youtube.com/watch?v=Q5Q6GImE7tg",
+    "https://arxiv.org/pdf/1210.6154",
+    "https://www.youtube.com/watch?v=lLAfd4w6tqE",
+    "https://www.youtube.com/watch?v=CkJsh-5p0OE",
+    "https://www.youtube.com/watch?v=CjbB53L1eeA",
+    "https://www.youtube.com/watch?v=49zdlyLSwhQ"
+   ],
+   "id": "q-060"
+  },
+  {
+   "consulta": "https://www.escom.ipn.mx/docs/oferta/uaISC2020/basesDatos_ISC2020.pdf",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-061"
+  },
+  {
+   "consulta": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-062"
+  },
+  {
+   "consulta": "https://www.aprendesql.dev/progreso",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-063"
+  },
+  {
+   "consulta": "https://www.aprendesql.dev/",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-064"
+  },
+  {
+   "consulta": "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-065"
+  },
+  {
+   "consulta": "docs.github.com es crear un repositorio nuevo Documentación de GitHub",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories",
+    "https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/get-started/start-your-journey/creating-a-repository-for-your-project-on-github",
+    "https://docs.github.com/en/enterprise-server@3.20/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template",
+    "https://docs.github.com/es/enterprise-server@3.21/repositories/creating-and-managing-repositories",
+    "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site",
+    "https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop"
+   ],
+   "id": "q-066"
+  },
+  {
+   "consulta": "Khan Academy SQL consultas más avanzadas subconsultas IN AND OR operadores lógicos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.khanacademy.org/computing/sql",
+    "https://es.khanacademy.org/computing/computer-programming/sql/more-advanced-sql-queries/pp/project-data-dig",
+    "https://es.khanacademy.org/computing/computer-programming/sql/more-advanced-sql-queries/pc/challenge-karaoke-song-selector",
+    "https://es.khanacademy.org/computing/computer-programming/programming/logic-if-statements/pt/logical-operators",
+    "https://es.khanacademy.org/computing/ap-computer-science-principles/programming-101/boolean-logic/e/compound-booleans-with-logical-operators",
+    "https://es.khanacademy.org/computing/computer-programming/programming/logic-if-statements/a/review-logic-and-if-statements",
+    "https://es.khanacademy.org/computing/computer-programming/sql/relational-queries-in-sql/pt/combining-multiple-joins",
+    "https://es.khanacademy.org/computing/ap-computer-science-principles/programming-101",
+    "https://es.khanacademy.org/computing/ap-computer-science-principles/programming-101/boolean-logic/e/nested-conditionals",
+    "https://es.khanacademy.org/computing/computer-programming/sql/relational-queries-in-sql/pt/joining-related-tables"
+   ],
+   "id": "q-067"
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 67,
+  "usd": null,
+  "segundos": null,
+  "fetches": 84
+ }
+}
