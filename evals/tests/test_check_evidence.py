@@ -74,6 +74,15 @@ class TextTests(unittest.TestCase):
         self.assertEqual(estado, "leída")
         self.assertTrue(avisos)
 
+    def test_a_short_page_that_is_only_a_firewall_or_access_denied_notice_is_not_read(self):
+        estado, motivo, _ = ce.status("The URL you requested has been blocked\nWeb Page Blocked!\n" + "x" * 200, "<html></html>")
+        self.assertEqual(estado, "no leída")
+        self.assertIn("bloqueo", motivo)
+        self.assertEqual(ce.status("Access Denied\nYou don't have permission to access this server. " + "x" * 150,
+                                   "<html></html>")[0], "no leída")
+        self.assertEqual(ce.status("A lesson that explains why access denied errors happen. " + "x" * 3000,
+                                   "<html></html>")[0], "leída")
+
 
 class PackTests(unittest.TestCase):
     def test_pack_copies_the_same_text_for_every_judge_and_lists_unreadable_pages(self):

@@ -17,7 +17,8 @@ scripts and styles: what the page showed on load, including menus, not a summary
 the text of its pages (pdf_text.py); the binary is not kept. The HTTP status of a plain request is recorded next to
 it as extra information; the browser text decides.
   leída      the browser returned at least MIN_CHARS characters of text and no browser error page
-  no leída   with the reason: browser error (ERR_…), timeout, no text, PDF without text, not attempted
+  no leída   with the reason: browser error (ERR_…), timeout, no text, PDF without text, not attempted, or a short
+             page (under BLOCK_MAX characters) that is only a firewall or access-denied notice (BLOCKED)
 A read page whose text looks like a block or an error (bot check, "enable JavaScript", 404…) stays `leída` with an
 `aviso`: the judge reads the text and decides. Pages that ask for an account or a bot check are stored as shown;
 nothing is done to get past them.
@@ -59,6 +60,8 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 URL_RE = re.compile(r"https?://[^\s<>\"'«»)\]]+")
 WARN = ("verify you are human", "just a moment", "client challenge", "captcha", "enable javascript",
         "couldn't load", "page not found", "404", "access denied", "sign in to continue", "inicia sesión para")
+BLOCKED = ("web page blocked", "has been blocked", "access denied", "you don't have permission to access")
+BLOCK_MAX = 1000
 SKIP = {"script", "style", "noscript", "template", "svg"}
 BLOCK = {"p", "div", "li", "ul", "ol", "tr", "table", "section", "article", "header", "footer", "nav", "main", "aside",
          "h1", "h2", "h3", "h4", "h5", "h6", "br", "pre", "blockquote", "form", "button", "option", "dt", "dd", "title",
@@ -142,6 +145,9 @@ def status(text, dom):
     if len(text) < MIN_CHARS:
         return "no leída", f"sin texto ({len(text)} caracteres)", []
     low = text.lower()
+    hit = [w for w in BLOCKED if w in low] if len(text) < BLOCK_MAX else []
+    if hit:
+        return "no leída", f"la página devolvió un bloqueo («{hit[0]}»)", []
     return "leída", "", [w for w in WARN if w in low]
 
 
