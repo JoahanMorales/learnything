@@ -1,0 +1,3125 @@
+{
+ "tema_id": "T03",
+ "generador": "agente-r4 (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Primer resultado visible: paso 2, a 6.5 h de 76.1 (9 %): la página de Datasette con facetas sobre el CSV de ejemplo, en tu máquina. Total 76.1 h (estudio 15.6 h = 21 %, práctica 60.5 h) contra 'extensa' a 8 h/sem (tope 12 semanas = 96 h). El estudio queda por debajo del piso de 25 %: no lo subí bajando las horas, porque la práctica se midió con la tabla; la ruta es práctica por diseño (construir, desplegar y operar). Medí minutos con la duración que publica cada módulo o unidad de Learn y la de los tutoriales de HashiCorp, o palabras ÷ 200 (prosa) y ÷ 100 (comandos); el video de midudev (111 min) y el de Ariel DevOps (39.8 min) van × 1.5. No pude recortar el video de midudev porque la descripción no trae capítulos. Casi todas las páginas las leí con un script de descarga (abierta_con = web_fetch); con el navegador integrado leí la página de datos.gob.mx del directorio y el precio del AZ-900 en es-mx (la página de puertos de Cloudflare la descarté porque responde 403 a las herramientas de revisión). No pude abrir el CSV del directorio (el servidor de repodatos.atdt.gob.mx rechazó curl, WebFetch y el navegador y no lo rodeé): las columnas y el tamaño reales del CSV no están verificados, por eso el paso 2 manda a la persona a leer el nombre de la columna con sqlite-utils schema y no lo escribe. Pasos cuya comprobación no mostró lo que quería: paso 2 (CSV real sin ver), 9 (Azure: el alta y el presupuesto dependen de la cuenta y de si la suscripción de prueba permite presupuestos; no lo verifiqué), 10 y 12 (necesitan la cuenta de Azure; la señal que no depende de la cuenta es hello-world y el cálculo del plan), 13 (la señal es el sitio con Jalisco 4, que solo se ve tras desplegar) y 19 (el resultado solo se ve dentro de la cuenta). Siete comprobaciones son del tipo laboratorio sobre páginas de documentación que citan una salida esperada: no son laboratorios con calificador. Aunque el brief fija tres recursos solo con el tercero en ejercicios, usé funcion=ejercicios para dos guías de comandos (Configurando Git; Creating an account) por ser lo más cercano. No usé los ejercicios de plantilla de Learn (Prueba de Git 60 min, Paseo guiado por GitHub 58 min, CI 40 min) porque dependen de una plantilla en tu cuenta y sus equivalentes están en las prácticas. La instalación de Git (Pro Git) y de Terraform (HashiCorp) se cita en la práctica por URL, no como recurso, por el tope de tres recursos. Credencial: AZ-900, 59 USD según la página es-mx (precio basado en el país o región), sin reconocimiento de empleadores afirmado, y entra al presupuesto de 100 USD; la ruta cubre solo parte de lo que mide. El ejemplo del proyecto (opendatabs/datasette-bs) es de una organización, no de un principiante, y no vi su fecha de último cambio. Autoridad: el verificador de evidencia marca 38 % de los recursos como sin señal porque no reconoce sus dominios (docs.github.com, prometheus.io, trivy.dev, sre.google, atlassian.com, datasette y otros); cada uno dice su autoridad en su por_que. Cifras sin verificar: los 25 MB del límite de tamaño y los puertos de cAdvisor y Grafana, que la práctica deja a lo que muestre el video; 'fetches' es una estimación (no llevé cuenta exacta).",
+ "meta": {
+  "objetivo_final": "Publicar y operar tú solo un sitio de datos abiertos de México con un pipeline completo: código en GitHub, imagen de contenedor, despliegue automático en una máquina virtual de la nube, la misma imagen en Kubernetes local, monitoreo y un manual con el que otra persona lo restaura.",
+  "evidencia_final": "Un repositorio público de GitHub con README, workflows, Terraform y manifiestos; un sitio Datasette que responde en la IP pública de tu máquina virtual; un panel de Grafana; un informe de incidente y un manual de recuperación; y una persona que restauró el servicio solo con tu README."
+ },
+ "proyecto": {
+  "titulo": "Directorio de museos de México publicado con Datasette y desplegado con un pipeline",
+  "entregable": "Un repositorio público con el CSV del directorio, el script que arma la base, el Dockerfile, los workflows de pruebas, publicación y despliegue, el código de Terraform, los manifiestos de Kubernetes, el monitoreo, el informe de un incidente y el manual; y el sitio funcionando en una máquina virtual.",
+  "destinatario": "una persona que organice visitas culturales (una maestra, una biblioteca pública o un colectivo cultural de tu estado): recibe la dirección del sitio y el README, y una segunda persona que restaura el servicio solo con ese README",
+  "pasos": [
+   2,
+   3,
+   6,
+   7,
+   8,
+   10,
+   12,
+   13,
+   15,
+   16,
+   17,
+   18
+  ],
+  "sitio_url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+  "obtenido_con": "q-002",
+  "verificado": "2026-12-04: la página de inicio rápido abre y explica cómo crear un repositorio público (nombre, visibilidad, README); el ejemplo de destino, el repositorio datasette-bs de Open Data Basel-Stadt, es público, con Dockerfile, carpeta .github/workflows y licencia MIT; es de una organización y no de un principiante, y no vi la fecha de su último cambio.",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+   "url_ejemplo": "https://github.com/opendatabs/datasette-bs",
+   "vio": "Descripción del repositorio de ejemplo: «Files which document how datasette is running in Docker on the DMZ server of Open Data Basel-Stadt»; carpetas .github/workflows, data, plugins, static/bs y templates, un Dockerfile y un README.",
+   "por_que_no": null
+  },
+  "eleccion": "Eliges qué directorio del Sistema de Información Cultural publicas para tu destinatario (museos, bibliotecas, teatros, galerías...), y si lo quieres, una rama opcional: arreglar un error en la documentación de uno de los proyectos que usaste y proponer el cambio con un pull request."
+ },
+ "credenciales": [
+  {
+   "url": "https://learn.microsoft.com/es-mx/credentials/certifications/azure-fundamentals/",
+   "nombre": "Microsoft Certified: Azure Fundamentals (examen AZ-900)",
+   "emisor": "Microsoft",
+   "tipo": "examen",
+   "costo_usd": 59,
+   "idioma": "es",
+   "que_prueba": "examen supervisado de conocimientos generales de nube y de Azure; esta ruta cubre solo una parte de su contenido (el paso 19 dice cuál), no lo reemplaza y su resultado solo se ve dentro de la cuenta de quien lo presenta",
+   "revisado": "aprox., revisado 2026-12-04",
+   "obtenido_con": "q-004"
+  }
+ ],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Primer sitio de datos abiertos en tu máquina y en GitHub",
+   "pasos": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 2,
+   "titulo": "Contenedor, pruebas automáticas e imagen publicada",
+   "pasos": [
+    6,
+    7,
+    8
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 3,
+   "titulo": "Tu servicio en la nube: cuenta, máquina, código y despliegue",
+   "pasos": [
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 4,
+   "titulo": "Kubernetes, observabilidad y seguridad",
+   "pasos": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 5,
+   "titulo": "Operación, entrega y credencial opcional",
+   "pasos": [
+    18,
+    19
+   ],
+   "recurso_columna": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Control de versiones con Git",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Instalar y configurar Git",
+    "Crear un repositorio y hacer commits con mensaje",
+    "Leer el historial"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Colaboración en GitHub",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Publicar un repositorio",
+    "Trabajar con ramas y pull requests"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Redes y HTTP: DNS, puertos y servidores",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar qué hace el DNS y qué es un puerto",
+    "Pedir una página con curl y leer su código de estado"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Datos abiertos y publicación con Datasette",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Convertir un CSV en una base SQLite",
+    "Publicarla con Datasette y facetas",
+    "Leer la licencia y la fuente de un dato abierto"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Conceptos de nube y de DevOps",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Distinguir IaaS, PaaS y SaaS",
+    "Explicar la responsabilidad compartida",
+    "Situar qué es DevOps"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Contenedores y Docker",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Escribir un Dockerfile",
+    "Correr un contenedor con puertos y volúmenes",
+    "Levantar un servicio con Compose"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Integración continua",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Escribir un workflow que corra pruebas en cada push",
+    "Leer un fallo del pipeline"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Registro de imágenes y publicación automática",
+   "prerrequisitos": [
+    "c6",
+    "c7"
+   ],
+   "objetivos": [
+    "Construir y subir una imagen desde un workflow",
+    "Dejar una imagen pública y bajarla sin cuenta"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Cuenta y costos en la nube",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Crear una cuenta gratuita",
+    "Poner un presupuesto con alertas",
+    "Borrar lo que no usas"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Máquina virtual, SSH y puertos abiertos",
+   "prerrequisitos": [
+    "c3",
+    "c6",
+    "c9"
+   ],
+   "objetivos": [
+    "Crear una VM Linux",
+    "Entrar por SSH con clave",
+    "Abrir un puerto y correr un contenedor"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Infraestructura como código con Terraform",
+   "prerrequisitos": [
+    "c6",
+    "c10"
+   ],
+   "objetivos": [
+    "Escribir recursos y variables",
+    "Leer un plan antes de aplicarlo",
+    "Destruir lo creado"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Despliegue continuo",
+   "prerrequisitos": [
+    "c8",
+    "c10"
+   ],
+   "objetivos": [
+    "Guardar secretos en GitHub",
+    "Desplegar por SSH desde un workflow"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Orquestación con Kubernetes",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Explicar pods, nodos, Deployments y Services",
+    "Actualizar, revertir y escalar un Deployment"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Observabilidad con Prometheus y Grafana",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Recolectar métricas de contenedores",
+    "Armar un panel y detectar una caída"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Seguridad e identidad en la nube",
+   "prerrequisitos": [
+    "c10"
+   ],
+   "objetivos": [
+    "Escanear una imagen",
+    "Restringir el acceso por SSH",
+    "Decidir quién puede qué"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Operación e incidentes",
+   "prerrequisitos": [
+    "c12",
+    "c14"
+   ],
+   "objetivos": [
+    "Provocar y restaurar una caída",
+    "Escribir un informe sin culpa y un manual"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Control de versiones con Git y GitHub",
+   "paso": 1
+  },
+  {
+   "subtema": "Redes y HTTP para despliegues",
+   "paso": 4
+  },
+  {
+   "subtema": "Conceptos de nube y de DevOps",
+   "paso": 5
+  },
+  {
+   "subtema": "Contenedores con Docker",
+   "paso": 6
+  },
+  {
+   "subtema": "Integración continua",
+   "paso": 7
+  },
+  {
+   "subtema": "Registro de imágenes y despliegue continuo",
+   "paso": 13
+  },
+  {
+   "subtema": "Máquinas virtuales y SSH en la nube",
+   "paso": 10
+  },
+  {
+   "subtema": "Infraestructura como código con Terraform",
+   "paso": 12
+  },
+  {
+   "subtema": "Orquestación con Kubernetes",
+   "paso": 15
+  },
+  {
+   "subtema": "Monitoreo y observabilidad",
+   "paso": 16
+  },
+  {
+   "subtema": "Seguridad e identidad",
+   "paso": 17
+  },
+  {
+   "subtema": "Operación, incidentes y manuales",
+   "paso": 18
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Usar Git en tu máquina: instalarlo, crear un repositorio, hacer commits con mensaje y leer el historial.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/es-es/training/modules/intro-to-git/",
+     "tipo": "curso",
+     "titulo": "Introducción a Git",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 18,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es el control de versiones y los comandos para preparar, confirmar y leer el historial (git add, git commit, git log) · Autoridad: curso oficial de Microsoft en learn.microsoft.com; el módulo declara 86 min en total, de los que se usan 18 (visto en la misma página y en cada unidad).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "unidades 0, 1 y 3 (introducción, qué es el control de versiones, comandos básicos de Git: 3 + 5 + 10 min); se omiten el ejercicio de 60 min, que usa una plantilla de GitHub y se cubre con tu práctica, la evaluación y el resumen"
+    },
+    {
+     "url": "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Obteniendo-un-repositorio-Git",
+     "tipo": "articulo",
+     "titulo": "Fundamentos de Git: Obteniendo un repositorio Git",
+     "autor": "Scott Chacon y Ben Straub (Pro Git)",
+     "idioma": "es",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega: crear un repositorio con git init y hacer el primer add y commit, lo que las unidades de Learn no muestran · Autoridad: libro Pro Git alojado en git-scm.com, el sitio del proyecto Git (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-056",
+     "funcion": "laboratorio",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Configurando-Git-por-primera-vez",
+     "tipo": "articulo",
+     "titulo": "Configurando Git por primera vez",
+     "autor": "Scott Chacon y Ben Straub (Pro Git)",
+     "idioma": "es",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: poner tu nombre y correo en Git con git config, requisito para que haga commits · Autoridad: libro Pro Git alojado en git-scm.com, el sitio del proyecto Git (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-057",
+     "funcion": "ejercicios",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~2 h): Comprueba si tienes Git con `git --version`; si no responde, instálalo con el gestor de paquetes de tu distribución como indica la sección de instalación de Pro Git, en https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Instalaci%C3%B3n-de-Git (~20 min). Configura tu nombre y correo con `git config`. En una carpeta nueva practica-git, sin mirar los textos, inicia el repositorio con `git init` y haz exactamente tres commits con estos mensajes: (1) «Primer commit: README», con un README.md de una línea; (2) «Agrega .gitignore», con un .gitignore que contenga las líneas *.db y .venv/; (3) «Agrega carpeta datos», con el archivo datos/museos_ejemplo.csv que solo tiene el encabezado nombre,estado,tipo,visitas_2025. Comprueba: `git log --oneline` imprime tres líneas y, después del código de cada una, los mensajes en este orden de arriba abajo: Agrega carpeta datos, Agrega .gitignore, Primer commit: README; `git log --oneline | wc -l` imprime 3; `git status` imprime en su última línea nothing to commit, working tree clean (en español, el equivalente que muestre tu Git); `ls datos` imprime museos_ejemplo.csv. Si algo difiere, tu historial no es el pedido: rehaz el commit que falla. Sirve para: son los comandos de Git que usas todos los pasos siguientes; en el paso 3 los aplicas al repositorio real del proyecto.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "calculado con git (git init + tres commits con esos mensajes) ejecutado en un repositorio temporal el 2026-12-04: git log --oneline, git log --oneline | wc -l (3), git status ('nothing to commit, working tree clean') y ls datos (museos_ejemplo.csv) imprimieron lo escrito"
+   },
+   "horas": {
+    "estudio": 0.47,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Convertir un CSV de datos abiertos de México en una base SQLite y verla en una página de Datasette que corre en tu máquina.",
+   "recursos": [
+    {
+     "url": "https://datasette.io/tutorials/clean-data",
+     "tipo": "articulo",
+     "titulo": "Cleaning data with sqlite-utils and Datasette",
+     "autor": "Datasette (proyecto de Simon Willison)",
+     "idioma": "en",
+     "minutos": 16,
+     "costo_usd": 0,
+     "por_que": "Agrega: importar un CSV con sqlite-utils insert, quitar y renombrar columnas con sqlite-utils transform, ver el esquema y abrir la base en Datasette con facetas · Autoridad: tutorial en el sitio oficial datasette.io, enlazado desde la documentación oficial (visto en https://docs.datasette.io/en/stable/getting_started.html).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-007",
+     "tramo": "completo (1,591 palabras, texto con comandos ÷ 100)"
+    },
+    {
+     "url": "https://docs.datasette.io/en/stable/installation.html#installation",
+     "tipo": "articulo",
+     "titulo": "Installation - Datasette documentation",
+     "autor": "Datasette",
+     "idioma": "en",
+     "minutos": 14,
+     "costo_usd": 0,
+     "por_que": "Agrega: instalar Datasette (pip install datasette) y arrancarlo, que el tutorial solo enlaza · Autoridad: documentación oficial del proyecto en docs.datasette.io (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-007",
+     "tramo": "secciones de instalación con pip (1,394 palabras ÷ 100)",
+     "funcion": "laboratorio"
+    },
+    {
+     "url": "https://www.datos.gob.mx/dataset/sistema_informacion_cultural_espacios_culturales",
+     "tipo": "articulo",
+     "titulo": "Sistema de Información Cultural: espacios culturales (datos.gob.mx)",
+     "autor": "Secretaría de Cultura",
+     "idioma": "es",
+     "minutos": 2,
+     "costo_usd": 0,
+     "por_que": "Agrega: los datos reales con los que practicas, directorios de museos, bibliotecas y teatros en CSV bajo licencia CC BY 4.0 · Autoridad: publicado por la Secretaría de Cultura en el portal oficial datos.gob.mx, que la propia página nombra (visto en la misma página, abierta con el navegador integrado).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-017",
+     "funcion": "ejercicios",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~3.5 h): (1) Crea un entorno virtual (`python3 -m venv .venv` y `. .venv/bin/activate`) e instala datasette y sqlite-utils con pip como indican las guías (~30 min). (2) Pon en datos/museos_ejemplo.csv, debajo del encabezado, estas 6 filas: Museo de Prueba 1,Oaxaca,historia,1200 / Museo de Prueba 2,Oaxaca,arte,800 / Museo de Prueba 3,Jalisco,arte,2500 / Museo de Prueba 4,Jalisco,ciencia,1800 / Museo de Prueba 5,Jalisco,arte,600 / Museo de Prueba 6,Chiapas,historia,950. Impórtalo con sqlite-utils a museos_ejemplo.db (tabla museos), sírvelo con datasette (localhost, puerto 8001) y facetea por estado. (3) En la página https://www.datos.gob.mx/dataset/sistema_informacion_cultural_espacios_culturales descarga con tu navegador el CSV del «Directorio de museos» (el servidor rechazó a curl y a mis herramientas; si tampoco te deja, usa otro CSV de esa página o de datos.gob.mx de menos de 20 MB), guárdalo como datos/museos.csv, impórtalo a museos.db (tabla museos), quita con sqlite-utils transform las columnas de correo electrónico y de teléfonos (son datos de contacto: no los publiques) y ábrelo en Datasette con una faceta por la columna de estado (su nombre exacto lo ves con sqlite-utils schema museos.db). Comprueba: con el CSV de ejemplo, la faceta estado muestra Jalisco 3, Oaxaca 2 y Chiapas 1; con el CSV real, el estado con más museos y su cantidad que muestra la faceta de Datasette coinciden con lo que imprime `python3 -c \"import csv,collections; c=collections.Counter(r['COLUMNA'] for r in csv.DictReader(open('datos/museos.csv',encoding='utf-8-sig'))); print(c.most_common(1))\"` (sustituye COLUMNA por el nombre exacto); si no coinciden, revisa la codificación del CSV o filas con saltos de línea. Sirve para: es el primer resultado visible y la base de datos de tu proyecto; el paso 3 la publica.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "calculado con Python (csv + sqlite3) sobre las 6 filas de la práctica el 2026-12-04: Jalisco 3, Oaxaca 2, Chiapas 1; la cifra del CSV real la calcula la persona con el script de la práctica"
+   },
+   "horas": {
+    "estudio": 0.53,
+    "practica": 3.5
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Crear tu cuenta, publicar el proyecto como repositorio público de GitHub y trabajar con una rama y un pull request.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/es-es/training/modules/introduction-to-github/",
+     "tipo": "curso",
+     "titulo": "Introducción a GitHub",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 34,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es GitHub y el flujo de ramas, commits y pull requests, que el paso 1 no cubre (solo Git local) · Autoridad: curso oficial de Microsoft en learn.microsoft.com; el módulo declara 98 min, de los que se usan 34 (visto en cada unidad).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-012",
+     "tramo": "unidades 2 a 5 (qué es GitHub, flujo de GitHub, plataforma colaborativa, administración: 8 + 8 + 8 + 10 min); se omiten la introducción, el ejercicio de 58 min con plantilla de GitHub, la evaluación y el resumen"
+    },
+    {
+     "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+     "tipo": "articulo",
+     "titulo": "Quickstart for repositories",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Agrega: crear un repositorio público desde la web, clonarlo y subir un cambio por una rama, el paso práctico que el módulo describe sin ejecutar · Autoridad: documentación oficial de GitHub en docs.github.com (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-002",
+     "tramo": "completo (915 palabras ÷ 100)",
+     "funcion": "laboratorio"
+    },
+    {
+     "url": "https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github",
+     "tipo": "articulo",
+     "titulo": "Creating an account on GitHub",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: el alta de una cuenta personal y la verificación del correo, que el módulo da por hecha · Autoridad: documentación oficial de GitHub en docs.github.com (visto en la misma página; 432 palabras ÷ 100).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-043",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~3 h): Crea tu cuenta de GitHub si no la tienes con https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github y verifica tu correo (~15 min). Con https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories crea en la web un repositorio público llamado museos-abiertos-mx con README, clónalo en tu computadora con `git clone` (lo viste en el paso 1) y copia dentro tu carpeta de datos del paso 2: datos/museos_ejemplo.csv y datos/museos.csv. Agrega datos/LEEME.md con la fuente (el nombre del directorio y la página del conjunto en datos.gob.mx), la licencia que dice esa página y la fecha de descarga; un script build.sh que reconstruya museos_ejemplo.db y museos.db desde los CSV con sqlite-utils; y un .gitignore con *.db y .venv/. Haz commit y sube con `git push --set-upstream origin HEAD` (como en la página). Sin mirar el módulo, crea en la web de GitHub una rama mejora-leeme, cambia en ella una línea del README, abre un pull request hacia main y fusiónalo tú; luego baja main a tu clon con `git pull`. Comprueba: en una ventana privada del navegador (sin sesión) abre github.com/tu-usuario/museos-abiertos-mx (tu usuario en lugar de tu-usuario): se ven el README, la carpeta datos, build.sh y la rama main; `git log --oneline` en tu clon, ya con main actualizada, muestra al menos 4 commits y el último es la fusión o el cambio del README. Riesgo: una cuenta recién creada puede tardar en crear repositorios hasta verificar el correo. Sirve para: es la primera versión del proyecto, ya puesta donde va a quedar; los pasos 6 a 18 la hacen crecer.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "obtenido_con": "q-002",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "to skip the prompts supply the repository name and a visibility flag ( --public , --private , or --internal ).",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.79,
+    "practica": 3.0
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Explicar qué pasa entre un navegador y un servidor (DNS, HTTP, puerto) y comprobarlo con curl y un servidor local.",
+   "recursos": [
+    {
+     "url": "https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+     "tipo": "articulo",
+     "titulo": "Cómo funciona la web",
+     "autor": "MDN Web Docs (Mozilla)",
+     "idioma": "es",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: el recorrido cliente-servidor, DNS que traduce el nombre a una IP y la petición HTTP sobre TCP/IP · Autoridad: documentación de Mozilla en developer.mozilla.org, referencia pública de la web (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-054",
+     "tramo": "completo (2,238 palabras ÷ 200)"
+    },
+    {
+     "url": "https://developer.mozilla.org/es/docs/Glossary/Port",
+     "tipo": "articulo",
+     "titulo": "Puerto (Glosario de MDN)",
+     "autor": "MDN Web Docs (Mozilla)",
+     "idioma": "es",
+     "minutos": 1,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es un puerto y que HTTP usa el 80 y HTTPS el 443 por defecto, idea que el artículo anterior no explica · Autoridad: glosario de Mozilla en developer.mozilla.org, referencia pública de la web (visto en la misma página, que dice «el puerto por defecto para el protocolo HTTP es 80»).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-060",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.5 h): En una carpeta vacía crea hola.txt con una línea: hola desde mi servidor. Arranca `python3 -m http.server 8765 --bind 127.0.0.1` y, desde otra terminal, pide el archivo con curl, pide un archivo que no existe (con `curl -s -o /dev/null -w \"%{http_code}\"`) y pide solo las cabeceras (`curl -sI`). Detén el servidor y repite la primera petición. Luego, con `dig` o `nslookup`, resuelve el nombre de tu propio repositorio de GitHub (github.com) y anota la IP. Por último escribe en LEEME_REDES.md (en tu repositorio) 5 frases con tus palabras: qué hizo el DNS, qué hizo el puerto 8765 y por qué el navegador no necesita escribir el 80. Comprueba: `curl -s localhost:8765/hola.txt` imprime hola desde mi servidor; la petición al archivo inexistente imprime 404; `curl -sI` imprime en la primera línea HTTP/1.0 200 OK; con el servidor detenido el código HTTP que imprime curl es 000 y `echo $?` imprime 7. Si alguno cambia, tu servidor no está donde crees: revisa el puerto. Sirve para: es el modelo mental que usarás para abrir puertos de tu máquina virtual (paso 10) y para leer el Service de Kubernetes (paso 15).",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "calculado con python -m http.server 8765 --bind 127.0.0.1 y curl en la terminal el 2026-12-04: 'hola desde mi servidor', 404, 'HTTP/1.0 200 OK', 000 y salida 7 con el servidor detenido"
+   },
+   "horas": {
+    "estudio": 0.2,
+    "practica": 2.5
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 1,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Distinguir IaaS, PaaS y SaaS, el modelo de responsabilidad compartida y qué cambia entre un servidor tuyo y uno en la nube, y situar DevOps.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/es-es/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/",
+     "tipo": "curso",
+     "titulo": "Descripción de los conceptos de la nube (Azure Fundamentals, 3 módulos)",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 56,
+     "costo_usd": 0,
+     "por_que": "Agrega: informática en la nube, responsabilidad compartida, modelos público/privado/híbrido, ventajas y los tipos IaaS/PaaS/SaaS · Autoridad: ruta oficial de Microsoft en learn.microsoft.com; los tres módulos declaran 24, 19 y 13 min (visto en las páginas de cada módulo).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-049",
+     "tramo": "los 3 módulos de la ruta: informática en la nube (24 min), ventajas de los servicios en la nube (19 min) y tipos de servicio en la nube (13 min)"
+    },
+    {
+     "url": "https://learn.microsoft.com/es-es/training/modules/introduction-to-devops/",
+     "tipo": "curso",
+     "titulo": "Introducción a DevOps",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 14,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es DevOps, el recorrido de adopción, equipos y prácticas, que los módulos de nube no tocan · Autoridad: curso oficial de Microsoft en learn.microsoft.com; el módulo declara 42 min y se usan 14 (visto en cada unidad).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-023",
+     "tramo": "unidades 2 a 6 (qué es DevOps, recorrido, equipos, prácticas ágiles, objetivos compartidos: 3 + 4 + 2 + 3 + 2 min); se omiten Azure DevOps, licencias, control de código fuente y Git local (ya vistos en los pasos 1 y 3) y GitHub"
+    }
+   ],
+   "practica": "Haz (~2 h): Escribe docs/NUBE.md en tu repositorio con una tabla de 6 servicios que conoces o que aparecen en las lecciones, con columnas: servicio, IaaS/PaaS/SaaS, qué mantienes tú y qué mantiene el proveedor. Sin abrir las lecciones, clasifica estos 6 casos y compáralos con la clave: (1) una máquina virtual Linux en la que instalas tu propio Docker; (2) un servicio que ejecuta tu aplicación sin que administres el sistema operativo; (3) un correo electrónico alojado que solo usas con tu cuenta; (4) un disco virtual que alquilas; (5) un servicio de bases de datos administrado; (6) tu propio servidor en tu casa. Escribe además, en tres líneas, qué piezas de tu proyecto (datos, imagen de contenedor, servidor) serían tuyas y cuáles del proveedor si lo despliegas en una máquina virtual. Comprueba: clave: (1) IaaS, tú mantienes el sistema operativo hacia arriba; (2) PaaS, el proveedor mantiene el sistema operativo y la plataforma; (3) SaaS; (4) IaaS; (5) PaaS; (6) no es nube pública: lo mantienes todo tú. Según la lección sobre PaaS, «el proveedor de nube mantiene la infraestructura física, la seguridad física y la conexión a Internet». 5 de 6 correctos o repasa la lección de tipos de servicio. Sirve para: decide en el paso 10 qué desplegarás tú en una máquina virtual y en qué se diferencia de una plataforma administrada.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "copiado de la unidad «Describir plataforma como servicio» del módulo de tipos de servicio en la nube (Microsoft Learn, leída el 2026-12-04): «el proveedor de nube mantiene la infraestructura física, la seguridad física y la conexión a Internet»; el resto de la clave aplica las definiciones IaaS/PaaS/SaaS del mismo módulo"
+   },
+   "horas": {
+    "estudio": 1.17,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Empaquetar tu aplicación Datasette en una imagen de contenedor, correrla y persistir datos con volúmenes y Compose.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=wZnddhLrmiM&xstg=CAMSBhUDzO3xHw%3D%3D",
+     "tipo": "video",
+     "titulo": "Curso de Docker desde cero hasta despliegue a producción",
+     "autor": "midudev",
+     "idioma": "es",
+     "minutos": 111,
+     "costo_usd": 0,
+     "por_que": "Agrega: instalar Docker, run/ps/logs/exec, Dockerfile y caché de capas, .dockerignore, volúmenes y bind mounts y Docker Compose, según la lista de su descripción · Autoridad: 183,472 vistas observadas el 2026-12-04 (página del video), publicado el 2026-07-02, por un divulgador de desarrollo con canal de gran audiencia; recurso reciente.",
+     "senales": {
+      "vistas": 183472,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-07-02"
+     },
+     "obtenido_con": "q-010",
+     "tramo": "video completo (6,666 s = 111 min; × 1.5 porque se va haciendo lo que muestra); sus partes de IA local, MCP y Vercel no se usan"
+    },
+    {
+     "url": "https://github.com/simonw/datasette/blob/main/Dockerfile",
+     "tipo": "articulo",
+     "titulo": "datasette/Dockerfile (repositorio oficial)",
+     "autor": "Simon Willison (Datasette)",
+     "idioma": "en",
+     "minutos": 1,
+     "costo_usd": 0,
+     "por_que": "Agrega: un Dockerfile real y corto del propio proyecto para comparar con el tuyo (versión fijada, puerto 8001) · Autoridad: archivo del repositorio oficial simonw/datasette, del autor del proyecto (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-040",
+     "tramo": "el archivo completo (151 palabras)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3.5 h): Escribe sin mirar el video un Dockerfile que parta de una imagen de Python pequeña, instale datasette con pip, copie museos_ejemplo.db y museos.db a /data y arranque `datasette /data/museos_ejemplo.db /data/museos.db -h 0.0.0.0 -p 8001`. Constrúyelo (`docker build -t museos:1 .`), córrelo con `-p 8001:8001` y abre en tu navegador localhost, puerto 8001. Después escribe un compose.yaml que levante lo mismo, con los .db montados como volumen de solo lectura, y arranca con `docker compose up -d`. Compara tu Dockerfile con el de Datasette y anota dos diferencias en docs/DOCKER.md. Comprueba: en la página de museos_ejemplo la faceta estado muestra Jalisco 3, Oaxaca 2 y Chiapas 1 (los mismos números del paso 2); `docker ps` lista tu contenedor con 0.0.0.0:8001->8001/tcp; si borras el contenedor y lo vuelves a levantar con compose, los datos siguen. Si la faceta sale vacía o `docker ps` no lista el puerto, el .db no entró en la imagen. Sirve para: es el contenedor que publicas en el paso 8, despliegas en el paso 10 y corres en Kubernetes en el paso 15.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "calculado con Python (csv + sqlite3) sobre las 6 filas del paso 2 el 2026-12-04: Jalisco 3, Oaxaca 2, Chiapas 1"
+   },
+   "horas": {
+    "estudio": 2.81,
+    "practica": 3.5
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 2,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Hacer que cada push a GitHub ejecute tus pruebas solo, y leer un fallo del pipeline.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/es-es/training/modules/github-actions-ci/",
+     "tipo": "curso",
+     "titulo": "Creación de flujos de trabajo de integración continua mediante Acciones de GitHub",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es la integración continua y cómo se escribe un workflow de GitHub Actions (eventos, jobs, steps, runners) · Autoridad: curso oficial de Microsoft en learn.microsoft.com; el módulo declara 81 min y se usa la unidad de contenido de 9 (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-029",
+     "tramo": "unidad 2 (cómo usar Acciones de GitHub para crear flujos de CI: 9 min); se omiten la introducción, el ejercicio de 40 min con plantilla de GitHub (tu práctica lo reemplaza), la evaluación y el resumen"
+    },
+    {
+     "url": "https://docs.github.com/en/actions/guides/building-and-testing-python",
+     "tipo": "articulo",
+     "titulo": "Building and testing Python",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 22,
+     "costo_usd": 0,
+     "por_que": "Agrega: el workflow concreto para un proyecto Python (setup-python, instalar dependencias, correr pytest), que el módulo da en general · Autoridad: documentación oficial de GitHub en docs.github.com (visto en la misma página; 2,214 palabras ÷ 100).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-042",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~3.5 h): En tu repositorio crea museos.py con dos funciones: por_estado(ruta), que lee un CSV con el módulo csv y devuelve un diccionario {estado: cantidad de museos}, y total_visitas(ruta), que suma la columna visitas_2025. Escribe tests/test_museos.py con dos pruebas que usen datos/museos_ejemplo.csv: una que espere {Oaxaca: 2, Jalisco: 3, Chiapas: 1} y otra que espere un total de 7850. Agrega requirements.txt con pytest y un workflow .github/workflows/ci.yml, escrito sin copiar el del módulo (solo con esta lista: se dispara en push y en pull_request, usa una máquina Ubuntu, instala Python, instala requirements.txt, corre `python -m pytest -q`). Primero sube a propósito la prueba con Jalisco: 4 (equivocada), mira en la pestaña Actions de tu repositorio el run en rojo y lee el mensaje; luego corrige a Jalisco: 3 y sube de nuevo. Al final protege la rama main para que un pull request necesite el check de CI en verde (Settings > Branches) si tu cuenta lo permite. Comprueba: en local `python -m pytest -q` imprime al final 2 passed; con el 4 equivocado imprime 1 failed, 1 passed y en el error aparece {'Jalisco': 3} != {'Jalisco': 4}; en GitHub el run del commit equivocado sale con una cruz roja y el del corregido con una palomita verde. Si el run en verde no aparece, mira que el archivo esté en .github/workflows/ con extensión .yml. Sirve para: es la compuerta del proyecto: el paso 8 construye la imagen solo si estas pruebas pasan, y el 13 despliega después.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "calculado con pytest 9.1.1 en una carpeta temporal el 2026-12-04, con museos.py, tests/test_museos.py y datos/museos_ejemplo.csv iguales a los de la práctica: '2 passed'; con Jalisco: 4 imprime '1 failed, 1 passed' y {'Jalisco': 3} != {'Jalisco': 4}"
+   },
+   "horas": {
+    "estudio": 0.52,
+    "practica": 3.5
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 2,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Publicar tu imagen de contenedor en un registro público desde un workflow, para que cualquiera la descargue sin cuenta.",
+   "recursos": [
+    {
+     "url": "https://docs.github.com/en/actions/use-cases-and-examples/publishing-packages/publishing-docker-images",
+     "tipo": "articulo",
+     "titulo": "Publishing Docker images",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 24,
+     "costo_usd": 0,
+     "por_que": "Agrega: el workflow que construye una imagen y la sube a un registro con docker/build-push-action, que el curso de CI no cubre · Autoridad: documentación oficial de GitHub en docs.github.com (visto en la misma página; 2,406 palabras ÷ 100).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "tramo": "completo, con atención a la sección del registro de contenedores de GitHub"
+    },
+    {
+     "url": "https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry",
+     "tipo": "articulo",
+     "titulo": "Working with the Container registry",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 19,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se llaman, permiten y se publican las imágenes en ghcr.io y cuándo una imagen es pública · Autoridad: documentación oficial de GitHub en docs.github.com (visto en la misma página; 1,887 palabras ÷ 100).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2.5 h): Agrega a tu repositorio un workflow .github/workflows/publicar.yml que se dispare al subir a main, que corra las pruebas del paso 7, ejecute build.sh (instalando antes sqlite-utils) para generar los .db y, solo si pasan las pruebas, construya la imagen del Dockerfile del paso 6 y la suba a ghcr.io con la etiqueta latest y con el hash corto del commit (usa el GITHUB_TOKEN del workflow, no una clave tuya). Sigue https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry para dejar el paquete público en la configuración del paquete (Package settings). Escribe en docs/IMAGEN.md cómo se llama tu imagen (ghcr.io, tu usuario de GitHub en minúsculas, museos). Comprueba: en una máquina sin sesión en ghcr.io (o después de `docker logout ghcr.io`), `docker pull ghcr.io/USUARIO/museos:latest` (con tu usuario en minúsculas) termina con Status: Downloaded newer image o Image is up to date; `docker run --rm -p 8001:8001 ghcr.io/USUARIO/museos:latest` y la faceta estado de museos_ejemplo muestra Jalisco 3, Oaxaca 2, Chiapas 1. Según la página, public container images se pueden bajar sin autenticarse. Si el pull pide autenticación, el paquete sigue privado: cámbialo en su configuración. Sirve para: esa imagen es la que despliegas en la máquina virtual (pasos 10 y 13) y en Kubernetes (paso 15).",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry",
+    "obtenido_con": "q-011",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "You can also access public container images anonymously.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.72,
+    "practica": 2.5
+   }
+  },
+  {
+   "n": 9,
+   "etapa": 3,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Tener una cuenta de Azure con un tope de gasto y avisos, y el hábito de borrar lo que creas.",
+   "recursos": [
+    {
+     "url": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account",
+     "tipo": "articulo",
+     "titulo": "Azure account (cuenta gratuita de Azure)",
+     "autor": "Microsoft Azure",
+     "idioma": "en",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué incluye la cuenta gratuita, qué pide el alta y qué servicios son siempre gratuitos, para no pagar sin querer · Autoridad: página oficial de Microsoft Azure en azure.microsoft.com (visto en la misma página; ~3,400 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-044",
+     "tramo": "completo; en inglés porque la versión en español no la encontré con la búsqueda"
+    },
+    {
+     "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/cost-mgt-alerts-monitor-usage-spending",
+     "tipo": "articulo",
+     "titulo": "Uso de alertas de Cost Management para supervisar el uso y el gasto",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se crea una alerta de presupuesto y qué avisa, la red de seguridad de todo lo que sigue · Autoridad: documentación oficial de Microsoft en learn.microsoft.com (visto en la misma página; 1,205 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-027",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2.5 h): Lee en https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account qué datos pide el alta y qué incluye la cuenta; si no puedes o no quieres dar esos datos, escribe en docs/NUBE.md por qué y salta a Kubernetes (paso 14) con minikube, anotando qué pasos de nube no hiciste. Si sí: crea tu cuenta gratuita, entra al portal y crea un grupo de recursos llamado rg-museos en una región cercana. Siguiendo https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/cost-mgt-alerts-monitor-usage-spending crea un presupuesto mensual de 5 USD con alertas al 50 % y al 90 % a tu correo (si tu suscripción de prueba no deja crear presupuestos, anótalo y usa la regla de reserva: borrar el grupo de recursos al terminar cada sesión de trabajo). Escribe docs/COSTOS.md con tres reglas tuyas: qué pones siempre en una etiqueta, cuándo apagas la máquina y cuándo borras el grupo. Comprueba: en Cost Management > Presupuestos aparece tu presupuesto con la cantidad y los umbrales que escribiste; según la página, la alerta de presupuesto avisa «cuando el gasto, en función del uso o coste, alcanza o supera la cantidad definida». Riesgo: sin el aviso de gasto una máquina olvidada cuesta dinero: no crees recursos hasta tener el presupuesto o la regla de reserva escrita. Sirve para: es el piso de seguridad de los pasos 10, 12 y 17; sin él no sigas.",
+   "chequeo": {
+    "tipo": "laboratorio",
+    "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/cost-mgt-alerts-monitor-usage-spending",
+    "obtenido_con": "q-027",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Las alertas de presupuesto le envían una notificación cuando el gasto, en función del uso o coste, alcanza o supera la cantidad definida en la condición de alerta del presupuesto.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.38,
+    "practica": 2.5
+   }
+  },
+  {
+   "n": 10,
+   "etapa": 3,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Crear una máquina virtual Linux en Azure, entrar por SSH, instalar Docker y servir tu sitio desde ahí a mano.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/es-es/azure/virtual-machines/linux/quick-create-cli",
+     "tipo": "articulo",
+     "titulo": "Inicio rápido: Creación de una máquina virtual Linux con la CLI de Azure",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: los comandos az para crear grupo, VM, claves SSH y abrir puertos, el paso que el curso de conceptos solo describe · Autoridad: documentación oficial de Microsoft en learn.microsoft.com (visto en la misma página; 820 palabras ÷ 100).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-026"
+    },
+    {
+     "url": "https://docs.docker.com/engine/install/ubuntu/",
+     "tipo": "articulo",
+     "titulo": "Install Docker Engine on Ubuntu",
+     "autor": "Docker Docs",
+     "idioma": "en",
+     "minutos": 18,
+     "costo_usd": 0,
+     "por_que": "Agrega: la instalación oficial de Docker Engine en la VM con el repositorio apt y la prueba con hello-world · Autoridad: documentación oficial en docs.docker.com, de la empresa que mantiene Docker (visto en la misma página; 1,809 palabras ÷ 100).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-037",
+     "funcion": "laboratorio"
+    },
+    {
+     "url": "https://learn.microsoft.com/es-es/azure/virtual-machines/linux/create-cli-complete",
+     "tipo": "articulo",
+     "titulo": "Creación de un entorno de Linux con la CLI de Azure",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 3,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se agrega una regla de entrada a un grupo de seguridad de red con az network nsg rule create, que el inicio rápido no muestra · Autoridad: documentación oficial de Microsoft en learn.microsoft.com (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-026",
+     "tramo": "solo la sección «Crear un grupo de seguridad de red» (unas 250 palabras ÷ 100)",
+     "funcion": "ejercicios",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~4 h): Con la CLI de Azure y la guía del inicio rápido crea en rg-museos una máquina virtual Ubuntu del tamaño más pequeño que tu suscripción permita, con clave SSH (no contraseña). Agrega al grupo de seguridad de red de la máquina una regla de entrada para el puerto 8001 con `az network nsg rule create`, como en la sección «Crear un grupo de seguridad de red» de la guía de entorno completo (prioridad 1001; el nombre del grupo lo ves en el portal, en tu VM > Redes). Entra por SSH desde tu terminal. Instala Docker Engine siguiendo https://docs.docker.com/engine/install/ubuntu/ y corre `sudo docker run hello-world`. Baja tu imagen publicada en el paso 8 con `sudo docker pull ghcr.io/USUARIO/museos:latest` y corre `sudo docker run -d --restart unless-stopped -p 8001:8001 ghcr.io/USUARIO/museos:latest`. Abre en tu navegador la IP pública de la máquina (la que da `az vm show --show-details --query publicIps` con el nombre de tu grupo y de tu VM) con el puerto 8001 y mira museos_ejemplo. Al terminar la sesión detén (Stop) la máquina en el portal o borra el grupo de recursos (regla del paso 9). Anota en docs/DESPLIEGUE.md cada comando que usaste, en orden: el paso 12 lo reescribe como código. Comprueba: según la página de Docker, cuando el contenedor hello-world corre, «it prints a confirmation message and exits»; `sudo docker ps` en la máquina lista tu contenedor con 0.0.0.0:8001->8001/tcp; desde tu computadora la faceta estado de museos_ejemplo muestra Jalisco 3, Oaxaca 2, Chiapas 1. Si la página no abre, el puerto 8001 no está permitido en el grupo de seguridad de red de la VM. Sirve para: es el primer despliegue real, a mano; los pasos 11 a 13 lo automatizan.",
+   "chequeo": {
+    "tipo": "laboratorio",
+    "url": "https://docs.docker.com/engine/install/ubuntu/",
+    "obtenido_con": "q-037",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "When the container runs, it prints a confirmation message and exits.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.49,
+    "practica": 4.0
+   }
+  },
+  {
+   "n": 11,
+   "etapa": 3,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Describir contenedores como código con Terraform en tu máquina y ver el plan antes de aplicar un cambio.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/eu-es/training/modules/terraform-introduction-to-infrastructure-as-code/",
+     "tipo": "curso",
+     "titulo": "Introducción a la infraestructura como código con Terraform",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 28,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué problema resuelve la infraestructura como código y el ciclo escribir, planificar, aplicar · Autoridad: módulo de Microsoft Learn en learn.microsoft.com; declara 28 min (visto en la misma página; el texto salió en es-es aunque la dirección es eu-es).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-020"
+    },
+    {
+     "url": "https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-build",
+     "tipo": "curso",
+     "titulo": "Build infrastructure (Docker provider)",
+     "autor": "HashiCorp Developer",
+     "idioma": "en",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: el primer terraform init, plan y apply sobre contenedores locales, sin cuenta de nube · Autoridad: tutorial de HashiCorp, la empresa que desarrolla Terraform, en developer.hashicorp.com (visto en la misma página, que declara 10 min).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-016",
+     "funcion": "laboratorio"
+    },
+    {
+     "url": "https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-change?in=terraform%2Fdocker-get-started",
+     "tipo": "curso",
+     "titulo": "Change infrastructure (Docker provider)",
+     "autor": "HashiCorp Developer",
+     "idioma": "en",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué muestra el plan cuando cambias un recurso que obliga a reemplazarlo · Autoridad: tutorial de HashiCorp en developer.hashicorp.com (visto en la misma página, que declara 4 min).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-016",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~3.5 h): Instala Terraform con la página de instalación de HashiCorp, https://developer.hashicorp.com/terraform/install?product_intent=terraform (~25 min). En la carpeta terraform/local de tu repositorio escribe main.tf con el proveedor docker, un docker_image para ghcr.io/USUARIO/museos:latest y un docker_container llamado museos que publique el puerto interno 8001 en el externo 8002. Corre `terraform init`, `terraform plan` y `terraform apply` (~1 h). Abre en tu navegador localhost, puerto 8002: debe verse museos_ejemplo. Cambia el puerto externo a 8003 y corre `terraform plan` antes de aplicar; lee en el plan qué recursos se destruyen y se crean y por qué; aplica y comprueba. Agrega .terraform/ y *.tfstate* a .gitignore (el estado puede contener datos sensibles). Mira las instrucciones de https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-change?in=terraform%2Fdocker-get-started para comparar con tu cambio. Comprueba: `terraform apply` termina con Apply complete! Resources: 2 added, 0 changed, 0 destroyed (la imagen y el contenedor); tras cambiar el puerto, `terraform plan` imprime Plan: 1 to add, 0 to change, 1 to destroy, igual que el tutorial para un cambio de puerto que fuerza el reemplazo. Si el plan dice otra cosa, cambiaste más de una cosa: deshaz y repite con solo el puerto. Sirve para: así describirás la máquina de Azure en el paso 12 y por qué el plan es tu red de seguridad antes de tocar algo real.",
+   "chequeo": {
+    "tipo": "laboratorio",
+    "url": "https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-change?in=terraform%2Fdocker-get-started",
+    "obtenido_con": "q-016",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Plan: 1 to add, 0 to change, 1 to destroy.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.7,
+    "practica": 3.5
+   }
+  },
+  {
+   "n": 12,
+   "etapa": 3,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Crear en Azure con código la misma máquina del paso 10, con variables, y destruirla de forma repetible.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-terraform",
+     "tipo": "articulo",
+     "titulo": "Quickstart: Create a Linux VM with Terraform",
+     "autor": "Microsoft Learn",
+     "idioma": "en",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega: el código del proveedor azurerm para grupo de recursos, red, grupo de seguridad y VM Linux · Autoridad: documentación oficial de Microsoft en learn.microsoft.com (visto en la misma página; 1,489 palabras ÷ 100).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-036",
+     "tramo": "completo (la parte de estado remoto se deja)"
+    },
+    {
+     "url": "https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-variables?in=terraform%2Fdocker-get-started",
+     "tipo": "curso",
+     "titulo": "Define input variables (Docker provider)",
+     "autor": "HashiCorp Developer",
+     "idioma": "en",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo declarar y pasar variables, para que region y prefijo no queden escritos en el código · Autoridad: tutorial de HashiCorp en developer.hashicorp.com (visto en la misma página, que declara 4 min).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-016",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~4 h): En terraform/azure escribe con el inicio rápido de Azure, y con variables para el prefijo y la región (sin escribir tu nombre ni tu IP en el código), la misma máquina del paso 10: grupo de recursos, red, IP pública, grupo de seguridad con los puertos 22 y 8001, interfaz y VM Ubuntu con tu clave SSH pública. Deja la instalación de Docker en la máquina como paso manual y anótalo en docs/DESPLIEGUE.md. Corre `terraform plan` y lee el plan completo antes de aplicar; aplica; entra por SSH; corre tu imagen como en el paso 10; después `terraform destroy`. Comprueba: `terraform plan` imprime Plan: N to add, 0 to change, 0 to destroy, y N es igual a lo que imprime `grep -c '^resource' *.tf` en la carpeta (mientras no uses count ni for_each); tras `terraform destroy`, el portal de Azure ya no muestra ese grupo de recursos. Si N es mayor, usaste count o for_each; si el destroy se queda a medias, vuelve a correrlo. Riesgo: sin destroy la VM sigue cobrando. Sirve para: es la receta repetible que usarás en el paso 18 para reconstruir el servicio tras un incidente.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "calculado con la regla de Terraform de contar una instancia por bloque resource cuando no hay count ni for_each; no lo corrí contra Azure (sin cuenta), solo el patrón del tutorial de Docker del paso 11"
+   },
+   "horas": {
+    "estudio": 0.32,
+    "practica": 4.0
+   }
+  },
+  {
+   "n": 13,
+   "etapa": 3,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Hacer que un push a main termine con tu sitio actualizado en la máquina virtual, sin tocar la máquina a mano.",
+   "recursos": [
+    {
+     "url": "https://github.com/appleboy/ssh-action",
+     "tipo": "articulo",
+     "titulo": "appleboy/ssh-action: GitHub Action para ejecutar comandos por SSH",
+     "autor": "Bo-Yi Wu (appleboy)",
+     "idioma": "en",
+     "minutos": 18,
+     "costo_usd": 0,
+     "por_que": "Agrega: la acción que entra por SSH a la máquina y corre un script con el host, el usuario y la clave como secretos, el último eslabón entre tu imagen y tu servidor · Autoridad: 6.3k estrellas y 675 forks vistos en la página de GitHub del repositorio el 2026-12-04 (1,835 palabras ÷ 100).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-034"
+    },
+    {
+     "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
+     "tipo": "articulo",
+     "titulo": "Using secrets in GitHub Actions",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 19,
+     "costo_usd": 0,
+     "por_que": "Agrega: crear secretos de repositorio y leerlos en un workflow sin que aparezcan en el código · Autoridad: documentación oficial de GitHub en docs.github.com (visto en la misma página; 1,948 palabras ÷ 100).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-033",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~3.5 h): Crea una clave SSH nueva solo para despliegues con `ssh-keygen -t ed25519`, sin contraseña, en una carpeta fuera de tu repositorio; agrega la clave pública al archivo authorized_keys del usuario de tu máquina virtual del paso 10 (o del paso 12 si la recreaste). Guarda la clave privada, la IP y el usuario como tres secretos del repositorio (Settings > Secrets and variables > Actions) con los nombres VM_SSH_KEY, VM_HOST y VM_USER; no imprimas nunca su valor. Agrega .github/workflows/desplegar.yml, que se dispara cuando termina bien el workflow del paso 8 y, con la acción de ssh-action, ejecuta en la máquina: bajar la imagen, quitar el contenedor viejo y levantar el nuevo con el mismo comando del paso 10. Pruébalo: agrega al final de datos/museos_ejemplo.csv la fila `Museo de Prueba 7,Jalisco,arte,300`, regenera museos_ejemplo.db con tu build.sh, sube a main y espera a que los tres workflows (CI, publicar, desplegar) salgan en verde en la pestaña Actions. Comprueba: tras el despliegue, en tu navegador (IP pública de la máquina, puerto 8001) la faceta estado de museos_ejemplo muestra Jalisco 4, Oaxaca 2, Chiapas 1 (antes mostraba Jalisco 3) y la tabla tiene 7 filas; antes de subir, el cálculo local de la suma de visitas da 8150. Si el sitio sigue mostrando Jalisco 3, el despliegue corrió pero bajó la imagen vieja: revisa que publicar.yml haya terminado antes. Riesgo: la clave privada en el repositorio es un fallo grave: si la subiste por error, bórrala de la VM y créala de nuevo. Sirve para: es el primer ciclo completo de código a producción, y el que usarás en el paso 18 para reaccionar a un incidente.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "calculado con Python (csv + sqlite3) el 2026-12-04 sobre el CSV de 6 filas más la fila 7 de la práctica: Jalisco 4, Oaxaca 2, Chiapas 1, 7 filas y suma de visitas 8150"
+   },
+   "horas": {
+    "estudio": 0.62,
+    "practica": 3.5
+   }
+  },
+  {
+   "n": 14,
+   "etapa": 4,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Explicar qué problema resuelve Kubernetes y tener un clúster de práctica en tu computadora con tu sitio corriendo en él.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/es/docs/concepts/overview/what-is-kubernetes/",
+     "tipo": "articulo",
+     "titulo": "¿Qué es Kubernetes?",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "es",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: por qué existen los orquestadores, qué hace Kubernetes y qué no hace, y las palabras que usarás (pod, nodo, clúster) · Autoridad: documentación oficial del proyecto en kubernetes.io (visto en la misma página; 1,458 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028"
+    },
+    {
+     "url": "https://minikube.sigs.k8s.io/docs/start/",
+     "tipo": "articulo",
+     "titulo": "minikube start",
+     "autor": "minikube (Kubernetes SIG)",
+     "idioma": "en",
+     "minutos": 22,
+     "costo_usd": 0,
+     "por_que": "Agrega: instalar minikube y kubectl y arrancar un clúster local, que la documentación de Kubernetes pide hacer antes · Autoridad: documentación oficial de minikube en minikube.sigs.k8s.io, proyecto del propio Kubernetes (visto en la misma página; 2,233 palabras ÷ 100).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-053",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~3.5 h): Instala minikube y kubectl siguiendo https://minikube.sigs.k8s.io/docs/start/ y arranca el clúster con `minikube start` (el Docker del paso 6 sirve de controlador si la guía lo ofrece). Escribe en docs/K8S.md, con tus palabras, en una línea cada una, qué es un pod, un nodo, un clúster, un Deployment y un Service, y compáralas con el artículo ¿Qué es Kubernetes?. Crea un Deployment de una réplica con tu imagen de ghcr.io del paso 8, exponlo con `kubectl expose` como en el paso 4 de la página (tipo NodePort, puerto 8001) y abre el sitio con `minikube service museos`. Comprueba: según la página de minikube el clúster se arranca «from a terminal with administrator access (but not logged in as root), run: minikube start»; `kubectl get po -A` (o `minikube kubectl -- get po -A`) lista los pods del sistema y, tras crear el tuyo, `kubectl get pods` imprime tu pod en estado Running; en la dirección que abre `minikube service museos`, la faceta estado de museos_ejemplo muestra Jalisco 4, Oaxaca 2, Chiapas 1 (la base con la fila 7 del paso 13). Si el pod queda en ImagePullBackOff, la imagen del paso 8 no es pública. Sirve para: es el mismo sitio corriendo bajo un orquestador; el paso 15 lo actualiza sin cortar el servicio.",
+   "chequeo": {
+    "tipo": "laboratorio",
+    "url": "https://minikube.sigs.k8s.io/docs/start/",
+    "obtenido_con": "q-053",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "From a terminal with administrator access (but not logged in as root), run: minikube start",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.48,
+    "practica": 3.5
+   }
+  },
+  {
+   "n": 15,
+   "etapa": 4,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Actualizar, revertir y escalar tu aplicación en Kubernetes sin cortar el servicio.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+     "tipo": "articulo",
+     "titulo": "Deployments",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 35,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se crea, actualiza, revierte y escala un Deployment, y cómo se lee su estado · Autoridad: referencia oficial en kubernetes.io (visto en la misma página; 7,530 palabras en total).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028",
+     "tramo": "solo las secciones Creating a Deployment, Updating a Deployment, Rolling Back a Deployment y Scaling a Deployment (3,488 palabras ÷ 100); el resto de la página se omite"
+    }
+   ],
+   "practica": "Haz (~3.5 h): Borra el Deployment del paso 14 (`kubectl delete deployment museos`) y vuelve a crear el de tu sitio, ahora con 3 réplicas y escrito en un archivo museos.yaml dentro de k8s/ en tu repositorio (sin copiar el YAML de la página: usa la sección Creating a Deployment de https://kubernetes.io/docs/concepts/workloads/controllers/deployment/ solo para revisar el tuyo; su ejemplo es de nginx). Aplica con `kubectl apply -f` y exponlo con `kubectl expose` como en el paso 14. Actualiza la imagen a la etiqueta del hash corto de un commit del paso 8 con `kubectl set image`, mira `kubectl rollout status` mientras corre, provoca un error poniendo una etiqueta que no existe, revierte con `kubectl rollout undo`, y escala a 5 réplicas y de nuevo a 3. Apunta en docs/K8S.md qué comando usaste para cada cosa y qué viste. Comprueba: `kubectl rollout status deployment/museos` imprime deployment \"museos\" successfully rolled out (la misma frase que en la página de Deployments para nginx-deployment); `kubectl get deployment museos` imprime 3/3 en READY al final; con la etiqueta inexistente el rollout no termina y los pods nuevos quedan en ImagePullBackOff mientras los viejos siguen respondiendo. Si algo no cuadra, borra con `kubectl delete -f` y aplica de nuevo. Sirve para: es el mecanismo con el que el paso 18 recupera el servicio tras un fallo, y va a ser lo que observas en el paso 16.",
+   "chequeo": {
+    "tipo": "laboratorio",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "obtenido_con": "q-028",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "deployment \"nginx-deployment\" successfully rolled out",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.58,
+    "practica": 3.5
+   }
+  },
+  {
+   "n": 16,
+   "etapa": 4,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Ver cuánta CPU y memoria usa tu contenedor y saber cuándo deja de responder, con Prometheus y Grafana.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=PCJwJpbln6Q",
+     "tipo": "video",
+     "titulo": "STACK MONITOREO con GRAFANA Y PROMETHEUS",
+     "autor": "Ariel DevOps",
+     "idioma": "es",
+     "minutos": 40,
+     "costo_usd": 0,
+     "por_que": "Agrega: levantar Prometheus, cAdvisor, el exportador de nodo y Grafana con Docker y armar un panel, en español · Autoridad: 49,206 vistas observadas el 2026-12-04 (página del video), publicado el 2021-09-15; es el más viejo de la ruta y sigue dentro de los 6 años.",
+     "senales": {
+      "vistas": 49206,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-09-15"
+     },
+     "obtenido_con": "q-030",
+     "tramo": "video completo (2,387 s ≈ 39.8 min; × 1.5 porque se va haciendo lo que muestra)"
+    },
+    {
+     "url": "https://prometheus.io/docs/prometheus/latest/getting_started/",
+     "tipo": "articulo",
+     "titulo": "Getting started | Prometheus",
+     "autor": "Prometheus (documentación oficial)",
+     "idioma": "en",
+     "minutos": 14,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se escribe prometheus.yml y qué es un target y una consulta PromQL, la parte que el video muestra rápido · Autoridad: documentación oficial del proyecto en prometheus.io (visto en la misma página; 1,438 palabras ÷ 100).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-031",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~3.5 h): En una carpeta monitoreo/ de tu repositorio escribe un compose.yaml que levante tu contenedor museos, cAdvisor, Prometheus y Grafana, y un prometheus.yml que tenga a cAdvisor como target (los puertos y la ruta de métricas los da el video). Sigue https://prometheus.io/docs/prometheus/latest/getting_started/ para abrir la página de estado de Prometheus y probar una consulta. Genera tráfico con un bucle de curl a tu sitio (con `for i in $(seq 1 200); do curl -s localhost:8001 > /dev/null; done` si tu sitio está en localhost, puerto 8001) y arma en Grafana un panel con la memoria de tu contenedor museos y otro con su CPU. Para el paso 18, agrega una regla o un panel que muestre cuándo tu sitio no responde. Comprueba: según la página, «Prometheus should start up. You should also be able to browse to a status page about itself at localhost:9090»; en Status > Targets el job de cAdvisor aparece en UP; tu panel muestra una curva de memoria distinta de cero para museos; al detener el contenedor museos con `docker stop`, el target o el panel lo refleja en menos de 1 minuto. Si el target sale DOWN, revisa el nombre del servicio y el puerto en prometheus.yml. Sirve para: es la vista que usas en el paso 18 para darte cuenta de un incidente antes que tus usuarios.",
+   "chequeo": {
+    "tipo": "laboratorio",
+    "url": "https://prometheus.io/docs/prometheus/latest/getting_started/",
+    "obtenido_con": "q-031",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Prometheus should start up. You should also be able to browse to a status page about itself at localhost:9090",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 1.24,
+    "practica": 3.5
+   }
+  },
+  {
+   "n": 17,
+   "etapa": 4,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Reducir la exposición de tu servicio: escanear la imagen, cerrar el SSH a tu IP y decidir quién puede qué, sin guía paso a paso.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/es-es/training/modules/describe-azure-identity-access-security/",
+     "tipo": "curso",
+     "titulo": "Describir las características de identidad, acceso y seguridad de Azure",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 36,
+     "costo_usd": 0,
+     "por_que": "Agrega: identidad, autenticación y autorización, roles, defensa en profundidad y Zero Trust, el vocabulario para decidir quién puede qué · Autoridad: módulo oficial de Microsoft en learn.microsoft.com; declara 47 min y se usan 36 (visto en cada unidad).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-050",
+     "tramo": "unidades 2 a 9 (directorio, autenticación, identidades externas, acceso condicional, RBAC, confianza cero, defensa en profundidad, Defender for Cloud: 6+6+3+3+5+3+4+6 min); se omiten introducción, evaluación y resumen"
+    },
+    {
+     "url": "https://trivy.dev/docs/latest/getting-started/",
+     "tipo": "articulo",
+     "titulo": "Getting started | Trivy",
+     "autor": "Aqua Security (Trivy)",
+     "idioma": "en",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: el comando para escanear una imagen de contenedor y buscar vulnerabilidades conocidas · Autoridad: documentación oficial de Trivy en trivy.dev, el sitio del proyecto (visto en la misma página; 820 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-032",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~4 h): (1) Escanea tu imagen con Trivy siguiendo https://trivy.dev/docs/latest/getting-started/ (ahí la página da el comando `trivy image` con una imagen de ejemplo) y filtra por severidad alta y crítica con la opción que te muestre `trivy image --help`; guarda el número de hallazgos en docs/SEGURIDAD.md. Cambia la imagen base de tu Dockerfile a una versión más reciente o más pequeña, reconstruye, vuelve a escanear y anota los dos números. (2) En el grupo de seguridad de red de tu máquina virtual (portal, o la regla del paso 10 como modelo) deja el puerto 22 solo para tu IP actual (la que te muestra tu proveedor de internet) y deja el 8001 abierto; verifica con `ssh` desde otra red (los datos de tu teléfono) que el SSH ya no responde. Vuelve a poner en el secreto VM_HOST lo que haga falta si tu IP cambió. (3) Sin plantilla ni lista de pasos: decide y escribe en docs/ACCESOS.md quién puede qué en tu sistema (tú, el workflow de despliegue, un compañero que revisará el servicio en el paso 18 y cualquier visitante): qué acceso tiene cada uno, por qué, y cómo se le quita; aplica al menos un cambio concreto que salga de esa lista (por ejemplo, un usuario SSH aparte para el compañero con una clave distinta). Comprueba: el escaneo después de cambiar la base imprime menos hallazgos altos y críticos que el de antes (si no bajó, anota por qué: la base nueva puede traer otros); `ssh` desde la red del teléfono no conecta mientras desde tu casa sí; docs/ACCESOS.md nombra los cuatro accesos y tu cambio. Sirve para: el compañero del paso 18 entra con lo que decidiste aquí.",
+   "chequeo": {
+    "tipo": "laboratorio",
+    "url": "https://trivy.dev/docs/latest/getting-started/",
+    "obtenido_con": "q-032",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Scan a container image from a registry with the default scanner, which is the Vulnerabilities scanner: trivy image python:3.4-alpine",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.67,
+    "practica": 4.0
+   }
+  },
+  {
+   "n": 18,
+   "etapa": 5,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Operar tu servicio: detectar una caída provocada, restaurarlo, escribir el informe del incidente y el manual, y entregarlo a quien lo va a usar.",
+   "recursos": [
+    {
+     "url": "https://sre.google/workbook/postmortem-culture/",
+     "tipo": "articulo",
+     "titulo": "Postmortem Culture: Learning from Failure (The SRE Workbook)",
+     "autor": "Google SRE",
+     "idioma": "en",
+     "minutos": 37,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es un postmortem sin culpa, qué contiene y cómo se fomenta la cultura de aprender del fallo · Autoridad: publicado por el equipo de ingeniería de confiabilidad de Google en sre.google, el sitio de su libro (visto en la misma página; 7,432 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-038",
+     "tramo": "capítulo completo (7,432 palabras ÷ 200)"
+    },
+    {
+     "url": "https://www.atlassian.com/es/incident-management/postmortem/templates",
+     "tipo": "articulo",
+     "titulo": "Plantillas de informes de incidentes (postmortem)",
+     "autor": "Atlassian",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: una plantilla concreta en español con secciones (resumen, cronología, causa raíz, acciones) para tu informe, que el capítulo de Google describe en general · Autoridad: guía de gestión de incidentes de Atlassian, empresa de software de equipos, en atlassian.com/es (visto en la misma página; la página completa tiene 2,938 palabras).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-048",
+     "tramo": "solo la plantilla y la lista de sus campos; se omite la introducción de qué es un postmortem, que el capítulo de Google ya explicó",
+     "funcion": "demostracion",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~4.5 h): (1) Provoca un incidente real en tu servicio: en la máquina virtual haz `docker stop museos` o publica una imagen con una etiqueta mala en k8s/ y mira que el panel del paso 16 y el sitio lo muestran caído; apunta la hora en que empezó y la hora en que lo notaste. Restáuralo con el pipeline del paso 13 o con `kubectl rollout undo` del paso 15 y apunta la hora en que volvió (~1 h). (2) Escribe docs/POSTMORTEM-1.md en 5 secciones (resumen, cronología con horas, causa, qué funcionó, qué cambiarás) sin culpar a nadie, con la plantilla de la página de Atlassian como guía, y docs/RUNBOOK.md: los comandos exactos para recrear todo desde cero con tus archivos de Terraform, el workflow y el sitio (~1.5 h). (3) Consigue a una persona (un compañero, un familiar con interés en tecnología) que reciba solo la dirección de tu repositorio y el README, y mírala mientras restaura el servicio en minikube o en una máquina nueva, sin ayudarla; anota cada vez que se atore y corrige el README con eso (~1.5 h). (4) Entrega el sitio al destinatario: manda a una persona que organice visitas culturales (una maestra, una biblioteca pública, un colectivo) la dirección pública del sitio, el README y una frase de qué puede hacer con él, y pregúntale una cosa que cambiaría. Escribe 5 líneas en docs/REFLEXION.md: qué aprendiste, qué cambiarías, qué sigue (~0.5 h). Elige tú qué directorio publicas para esa persona (museos, bibliotecas, teatros...). Comprueba: la persona restaura el servicio y ve en su pantalla la faceta estado de museos_ejemplo con Jalisco 4, Oaxaca 2, Chiapas 1 sin que le expliques nada fuera del README; el postmortem tiene hora de inicio, de detección y de restauración, y la diferencia entre ellas; el destinatario te respondió. Sirve para: es la entrega final del proyecto a una persona real, con el manual que otra persona pudo seguir.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "lo comprueba la persona que restaura el servicio con solo el README y la que recibe el sitio; la cifra de la faceta (Jalisco 4, Oaxaca 2, Chiapas 1) viene del cálculo con Python del paso 13"
+   },
+   "horas": {
+    "estudio": 0.79,
+    "practica": 4.5
+   }
+  },
+  {
+   "n": 19,
+   "etapa": 5,
+   "conceptos": [
+    "c5",
+    "c9",
+    "c15"
+   ],
+   "opcional": true,
+   "objetivo": "Opcional: preparar el examen AZ-900 (Azure Fundamentals) con lo que tu ruta aún no cubrió, y decidir si lo presentas.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/az-900",
+     "tipo": "articulo",
+     "titulo": "Guía de estudio para el examen AZ-900: Aspectos básicos de Microsoft Azure",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: las aptitudes que mide el examen y su peso, para saber qué te falta · Autoridad: guía oficial del emisor del examen en learn.microsoft.com (visto en la misma página; 1,649 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-035"
+    },
+    {
+     "url": "https://learn.microsoft.com/es-es/training/paths/azure-fundamentals-describe-azure-architecture-services/",
+     "tipo": "curso",
+     "titulo": "Azure Fundamentals: describir la arquitectura y los servicios de Azure (ruta)",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 121,
+     "costo_usd": 0,
+     "por_que": "Agrega: los componentes de arquitectura, cómputo, redes y almacenamiento que tu ruta usó pero no explicó; lo de identidad ya lo cubre el paso 17 y lo de nube en general el paso 5 · Autoridad: ruta oficial de Microsoft en learn.microsoft.com; los módulos declaran 28, 33, 24 y 36 min (vistos en las páginas de cada módulo).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-052",
+     "tramo": "solo 4 módulos de la ruta: componentes arquitectónicos principales (28 min), proceso (33 min), redes (24 min) y almacenamiento (36 min); se omite identidad (ya cubierta en el paso 17) y administración y gobernanza",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.5 h): Abre la guía de estudio y, para cada área que mide el examen, escribe en docs/AZ900.md una línea: dónde la practicaste en esta ruta (el número de paso) o «laguna». Para las lagunas, repasa solo los módulos del curso que las cubren. Sin abrir los módulos, escribe 10 preguntas de opción múltiple con su respuesta sobre regiones, zonas de disponibilidad, grupos de recursos, suscripciones, redes virtuales y almacenamiento; después compáralas con cada módulo y corrige. Decide si presentas el examen: su costo es 59 USD según la página del examen en https://learn.microsoft.com/es-mx/credentials/certifications/azure-fundamentals/ (es un examen supervisado y, según el emisor, el precio depende del país o la región). Comprueba: al terminar tienes un archivo con todas las áreas de la guía clasificadas y al menos 8 de tus 10 preguntas coinciden con la respuesta del módulo; si presentas el examen, el resultado solo se ve dentro de tu cuenta de Microsoft (no lo puedo comprobar desde fuera). Sirve para: te dice con honestidad qué pruebas del examen cubre tu ruta; no la reemplaza.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "la clave son los textos de los módulos de Learn, que abrí por su índice y su duración, no unidad por unidad; el resultado del examen solo se ve dentro de la cuenta de quien lo presenta"
+   },
+   "horas": {
+    "estudio": 2.14,
+    "practica": 1.5
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "terminal de Linux (nivel pedido)",
+    "git init, git add, git commit, git log, git status",
+    "git config user.name y user.email",
+    "git --version",
+    "instalar Git con el gestor de paquetes"
+   ],
+   "visto_en": [
+    "Nivel de entrada: Linux básico",
+    "Pro Git «Obteniendo un repositorio Git» (git init, add, commit, clone)",
+    "Learn intro-to-git, unidad 3 (git add, git commit, git log)",
+    "Pro Git «Configurando Git por primera vez» (git config --global user.name)",
+    "Pro Git «Instalación de Git» (apt-get install git), citada en la práctica; no es recurso por el tope de 3"
+   ],
+   "pide": "Los tres commits con mensajes dados. Brecha: git status se lee en la práctica pero la unidad 3 de Learn no lo desarrolla (el resultado esperado está escrito en la práctica); `wc -l` y `ls` son Linux básico."
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "entorno virtual de Python y pip",
+    "sqlite-utils insert/transform/schema",
+    "datasette y facetas",
+    "descargar un CSV de datos.gob.mx",
+    "contar filas con un script de Python"
+   ],
+   "visto_en": [
+    "Learn y tutorial: Datasette «Cleaning data» (sqlite-utils insert --csv, transform --drop, schema, facetas)",
+    "Datasette «Installation» (pip install datasette)",
+    "Página del SIC en datos.gob.mx (dónde bajar el CSV)",
+    "Nivel de entrada: Linux básico; el venv y el script de conteo son Python básico que no cubre ningún recurso (brecha declarada)"
+   ],
+   "pide": "El tutorial de Datasette pide una terminal con Python y pip; no pide cuenta. Brecha: la práctica usa `python3 -m venv` y un script csv.Counter que ningún recurso enseña; se da el script completo en la práctica."
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "crear una cuenta de GitHub",
+    "crear un repositorio público con README",
+    "git clone",
+    "git add/commit y git push --set-upstream origin HEAD",
+    "rama y pull request desde la web",
+    "git pull"
+   ],
+   "visto_en": [
+    "GitHub Docs «Creating an account on GitHub»",
+    "GitHub quickstart (git add, commit, push --set-upstream origin HEAD)",
+    "Pro Git «Obteniendo un repositorio Git» (git clone), paso 1",
+    "Learn introduction-to-github, unidades 3 (ramas y PR) y 2 (git clone)"
+   ],
+   "pide": "El quickstart pide una cuenta de GitHub (se enseña a crearla en este mismo paso). Brecha: git pull solo aparece nombrado en Pro Git; la práctica lo escribe sin detalle."
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "python3 -m http.server",
+    "curl con -s, -o, -w, -I",
+    "dig o nslookup",
+    "código de estado HTTP",
+    "puerto"
+   ],
+   "visto_en": [
+    "MDN «Cómo funciona la web» (cliente, servidor, DNS, HTTP)",
+    "MDN Glosario «Puerto» (puertos 80 y 443)",
+    "Linux básico (nivel de entrada) para curl y la terminal"
+   ],
+   "pide": "Sin ejercicios externos. Brecha: curl, dig y http.server no los explica un recurso; la práctica da los comandos completos."
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "IaaS, PaaS, SaaS",
+    "responsabilidad compartida",
+    "escribir una tabla en Markdown"
+   ],
+   "visto_en": [
+    "Learn ruta de conceptos de la nube, módulo «tipos de servicio en la nube» (IaaS/PaaS/SaaS) y el de computación en la nube (responsabilidad compartida)",
+    "Learn introduction-to-devops, unidades 2 a 6"
+   ],
+   "pide": "La clave de la práctica sale de la unidad «Describir plataforma como servicio» del módulo de tipos de servicio."
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "Dockerfile, docker build, docker run -p, docker ps",
+    "docker compose y volúmenes",
+    "datasette -h 0.0.0.0 -p 8001",
+    "instalar Docker"
+   ],
+   "visto_en": [
+    "midudev, curso de Docker (instalación, run, ps, Dockerfile, volúmenes, Compose; según la descripción del video, sin capítulos)",
+    "simonw/datasette Dockerfile",
+    "Paso 2: datasette y los .db"
+   ],
+   "pide": "El video no tiene ejercicios. Brecha: no medí que el video cubra la bandera -h 0.0.0.0 de datasette; la práctica la da escrita."
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "pytest",
+    "un workflow .github/workflows/ci.yml con on, runs-on, setup-python, run",
+    "leer la pestaña Actions",
+    "csv de Python"
+   ],
+   "visto_en": [
+    "Learn github-actions-ci, unidad 2 (workflows de CI)",
+    "GitHub Docs «Building and testing Python» (setup-python, pip install, pytest)",
+    "Paso 2: el CSV de ejemplo y el script de Python",
+    "Paso 3: repositorio en GitHub"
+   ],
+   "pide": "El ejercicio de 40 min del módulo (plantilla de GitHub) no se usa. Brecha: el código de museos.py lo da la práctica en palabras, no un recurso."
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "workflow con GITHUB_TOKEN",
+    "docker/build-push-action o docker build y push",
+    "ghcr.io y paquete público",
+    "build.sh y sqlite-utils en CI"
+   ],
+   "visto_en": [
+    "GitHub Docs «Publishing Docker images»",
+    "GitHub Docs «Working with the Container registry»",
+    "Paso 7: CI con pytest",
+    "Paso 6: Dockerfile",
+    "Paso 3: build.sh"
+   ],
+   "pide": "Lo que piden las páginas: un repositorio de GitHub con Actions; sin cuenta extra."
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "cuenta de Azure",
+    "portal de Azure",
+    "grupo de recursos",
+    "presupuesto y alerta",
+    "etiquetas"
+   ],
+   "visto_en": [
+    "Página «Azure account» (qué incluye y qué pide el alta)",
+    "Learn «alertas de Cost Management» (presupuesto y alertas)",
+    "Paso 5: conceptos de nube (suscripción, recurso)"
+   ],
+   "pide": "El alta pide datos de verificación que no leí en detalle; la práctica ofrece la salida con minikube si no se puede. Brecha: el portal no tiene recurso; la práctica nombra los menús."
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "az group create / az vm create",
+    "ssh con clave",
+    "az network nsg rule create",
+    "az vm show --show-details",
+    "instalar Docker en Ubuntu",
+    "docker run -d --restart",
+    "detener la máquina desde el portal"
+   ],
+   "visto_en": [
+    "Learn «Inicio rápido: máquina virtual Linux con la CLI de Azure» (az group create, az vm create, publicIps)",
+    "Learn «Creación de un entorno de Linux con la CLI de Azure», sección del grupo de seguridad de red (az network nsg rule create)",
+    "Docker Docs «Install Docker Engine on Ubuntu»",
+    "Paso 6: docker run -p",
+    "Paso 8: la imagen pública en ghcr.io",
+    "Paso 9: cuenta y grupo de recursos"
+   ],
+   "pide": "El inicio rápido pide la CLI de Azure instalada y una suscripción; la instalación de la CLI no está en ningún recurso (brecha declarada)."
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "terraform init, plan, apply",
+    "proveedor docker, docker_image, docker_container",
+    "instalar Terraform",
+    ".gitignore de .terraform y tfstate"
+   ],
+   "visto_en": [
+    "Learn «Introducción a la infraestructura como código con Terraform»",
+    "HashiCorp «Build infrastructure (Docker provider)» (init, apply, 2 recursos)",
+    "HashiCorp «Change infrastructure» (plan de cambio de puerto)",
+    "Paso 6: docker y la imagen"
+   ],
+   "pide": "El tutorial Build dice que continúa del tutorial de instalación (Terraform CLI 0.15 o más y Docker). La instalación de Terraform se cubre con la página de instalación de HashiCorp citada en la práctica (no es recurso por el tope de tres); Docker ya se instaló en el paso 6."
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "proveedor azurerm",
+    "recursos de red, VM y grupo de seguridad",
+    "variables de entrada",
+    "terraform destroy"
+   ],
+   "visto_en": [
+    "Learn «Quickstart: Create a Linux VM with Terraform»",
+    "HashiCorp «Define input variables»",
+    "Paso 11: init/plan/apply",
+    "Paso 10: la VM manual y sus puertos"
+   ],
+   "pide": "El inicio rápido pide una cuenta de Azure y la CLI autenticada (pasos 9 y 10)."
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "ssh-keygen",
+    "authorized_keys",
+    "secretos del repositorio",
+    "workflow_run",
+    "appleboy/ssh-action",
+    "docker pull/rm/run en la VM"
+   ],
+   "visto_en": [
+    "GitHub Docs «Using secrets in GitHub Actions»",
+    "appleboy/ssh-action README",
+    "Paso 8: el workflow que publica la imagen",
+    "Paso 10: el comando docker run de la VM"
+   ],
+   "pide": "Brecha: ssh-keygen y authorized_keys no los enseña un recurso (Linux básico); `workflow_run` no lo leí en las páginas: la práctica dice «cuando termina bien el workflow del paso 8» y la persona puede usar un disparo por push a main."
+  },
+  {
+   "paso": 14,
+   "usa": [
+    "minikube start",
+    "kubectl get po -A",
+    "kubectl create deployment",
+    "kubectl expose --type=NodePort",
+    "minikube service"
+   ],
+   "visto_en": [
+    "Kubernetes «¿Qué es Kubernetes?» (pod, nodo, clúster)",
+    "minikube «minikube start» (instalación, get po -A, create deployment, expose, minikube service)",
+    "Paso 6: Docker como controlador"
+   ],
+   "pide": "minikube pide 2 CPU, 2 GB de memoria libre y 20 GB de disco, y Docker u otro controlador (lo dice la página)."
+  },
+  {
+   "paso": 15,
+   "usa": [
+    "kubectl apply -f",
+    "kubectl set image",
+    "kubectl rollout status/undo",
+    "kubectl scale",
+    "YAML de un Deployment"
+   ],
+   "visto_en": [
+    "Kubernetes «Deployments», secciones Creating, Updating, Rolling Back y Scaling",
+    "Paso 14: minikube y kubectl expose"
+   ],
+   "pide": "El ejemplo de la página usa nginx; la práctica lo sustituye por tu imagen. Brecha: la imagen con etiqueta de hash la crea el paso 8."
+  },
+  {
+   "paso": 16,
+   "usa": [
+    "docker compose con varios servicios",
+    "prometheus.yml con targets",
+    "cAdvisor",
+    "Grafana",
+    "consulta PromQL básica",
+    "bucle for con curl"
+   ],
+   "visto_en": [
+    "Ariel DevOps, STACK MONITOREO con GRAFANA Y PROMETHEUS",
+    "Prometheus «Getting started»",
+    "Paso 6: compose.yaml"
+   ],
+   "pide": "Brecha: no medí en el video cuántos minutos cubre el compose de cAdvisor; la práctica depende de que el video dé los puertos."
+  },
+  {
+   "paso": 17,
+   "usa": [
+    "trivy image",
+    "grupo de seguridad de red",
+    "ssh desde otra red",
+    "usuarios SSH y claves",
+    "roles y mínimo privilegio"
+   ],
+   "visto_en": [
+    "Learn «Describir identidad, acceso y seguridad de Azure» (RBAC, defensa en profundidad)",
+    "Trivy «Getting started»",
+    "Paso 10: reglas del grupo de seguridad"
+   ],
+   "pide": "Brecha: la opción de severidad de Trivy no está en la página abierta; la práctica manda a `trivy image --help`. La tarea (3) no tiene plantilla a propósito."
+  },
+  {
+   "paso": 18,
+   "usa": [
+    "docker stop o una etiqueta mala para provocar la caída",
+    "kubectl rollout undo",
+    "informe postmortem",
+    "README y runbook",
+    "pedir a otra persona que lo siga"
+   ],
+   "visto_en": [
+    "Google SRE «Postmortem Culture»",
+    "Atlassian «Plantillas de informes de incidentes»",
+    "Paso 13: el despliegue",
+    "Paso 15: rollout undo",
+    "Paso 16: el panel de caída",
+    "Paso 12: Terraform"
+   ],
+   "pide": "Sin ejercicios externos."
+  },
+  {
+   "paso": 19,
+   "usa": [
+    "lectura de la guía de estudio",
+    "módulos de arquitectura, cómputo, redes y almacenamiento de Azure"
+   ],
+   "visto_en": [
+    "Learn guía de estudio AZ-900",
+    "Learn ruta de arquitectura y servicios de Azure (4 módulos)",
+    "Paso 5: conceptos de nube",
+    "Paso 17: identidad"
+   ],
+   "pide": "El examen no exige terminar un curso; la página de la credencial dice el costo (59 USD según el emisor) y que es supervisado."
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "Learn: Introducción a Git",
+   "ideas": [
+    "qué es el control de versiones",
+    "git add, git commit, git log"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a las unidades 0, 1 y 3; se omite el ejercicio de 60 min"
+  },
+  {
+   "paso": 1,
+   "recurso": "Pro Git: Obteniendo un repositorio Git",
+   "ideas": [
+    "git init",
+    "git add y git commit del primer proyecto",
+    "git clone"
+   ],
+   "ya_explicadas": [
+    "git add y git commit (también en la unidad 3 de Learn)"
+   ],
+   "accion": "ninguna: solapa ~2 min de add/commit, y es el único que muestra git init y git clone"
+  },
+  {
+   "paso": 1,
+   "recurso": "Pro Git: Configurando Git por primera vez",
+   "ideas": [
+    "git config user.name y user.email",
+    "git config --list"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 2,
+   "recurso": "Datasette: Cleaning data",
+   "ideas": [
+    "importar un CSV con sqlite-utils",
+    "quitar columnas con transform",
+    "esquema",
+    "facetas en Datasette"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 2,
+   "recurso": "Datasette: Installation",
+   "ideas": [
+    "instalar Datasette con pip",
+    "arrancarlo"
+   ],
+   "ya_explicadas": [
+    "que Datasette abre una base (el tutorial lo muestra al final)"
+   ],
+   "accion": "tramo: solo las secciones de instalación con pip"
+  },
+  {
+   "paso": 2,
+   "recurso": "datos.gob.mx: espacios culturales",
+   "ideas": [
+    "qué directorios hay y su licencia"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: es la fuente de datos de la práctica, no una explicación"
+  },
+  {
+   "paso": 3,
+   "recurso": "Learn: Introducción a GitHub",
+   "ideas": [
+    "qué es GitHub",
+    "flujo de ramas, commits y pull requests",
+    "plataforma colaborativa",
+    "administración"
+   ],
+   "ya_explicadas": [
+    "git clone (unidad 2; ya visto en Pro Git del paso 1)"
+   ],
+   "accion": "tramo recortado a las unidades 2 a 5; se omiten el ejercicio de 58 min y la evaluación"
+  },
+  {
+   "paso": 3,
+   "recurso": "GitHub Docs: Quickstart for repositories",
+   "ideas": [
+    "crear un repositorio",
+    "git add/commit y push --set-upstream"
+   ],
+   "ya_explicadas": [
+    "crear una rama y un PR (el módulo de Learn lo muestra por la web)"
+   ],
+   "accion": "ninguna: es el paso práctico; el módulo no ejecuta nada"
+  },
+  {
+   "paso": 3,
+   "recurso": "GitHub Docs: Creating an account",
+   "ideas": [
+    "crear la cuenta y verificar el correo"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 4,
+   "recurso": "MDN: Cómo funciona la web",
+   "ideas": [
+    "cliente y servidor",
+    "DNS",
+    "HTTP sobre TCP/IP"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 4,
+   "recurso": "MDN: Puerto (glosario)",
+   "ideas": [
+    "puerto",
+    "80 y 443 por defecto"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 5,
+   "recurso": "Learn: conceptos de la nube (3 módulos)",
+   "ideas": [
+    "computación en la nube",
+    "responsabilidad compartida",
+    "público, privado, híbrido",
+    "ventajas",
+    "IaaS, PaaS, SaaS"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 5,
+   "recurso": "Learn: Introducción a DevOps",
+   "ideas": [
+    "qué es DevOps",
+    "recorrido de adopción",
+    "equipos y prácticas ágiles",
+    "objetivos compartidos"
+   ],
+   "ya_explicadas": [
+    "qué es GitHub (unidad 8), control de código fuente (10), Git local (11), GitHub (13): ya vistos en los pasos 1 y 3"
+   ],
+   "accion": "tramo recortado a las unidades 2 a 6"
+  },
+  {
+   "paso": 6,
+   "recurso": "midudev: Curso de Docker desde cero hasta despliegue a producción",
+   "ideas": [
+    "instalar Docker",
+    "run, ps, logs, exec",
+    "Dockerfile y capas",
+    ".dockerignore",
+    "volúmenes y bind mounts",
+    "Compose",
+    "Docker Hub"
+   ],
+   "ya_explicadas": [],
+   "accion": "video largo citado completo: la descripción no trae capítulos y no pude recortar el tramo; el alumno ve hasta Compose y se declara que sus partes de IA local, MCP y Vercel no se usan"
+  },
+  {
+   "paso": 6,
+   "recurso": "Datasette: Dockerfile",
+   "ideas": [
+    "un Dockerfile corto y real"
+   ],
+   "ya_explicadas": [
+    "Dockerfile (el video lo enseña)"
+   ],
+   "accion": "ninguna: es una demostración para comparar con el Dockerfile del alumno"
+  },
+  {
+   "paso": 7,
+   "recurso": "Learn: Acciones de GitHub para CI",
+   "ideas": [
+    "integración continua",
+    "workflows, jobs, steps",
+    "runners"
+   ],
+   "ya_explicadas": [
+    "qué es integración continua (se mencionó en DevOps del paso 5, unas líneas)"
+   ],
+   "accion": "tramo recortado a la unidad 2"
+  },
+  {
+   "paso": 7,
+   "recurso": "GitHub Docs: Building and testing Python",
+   "ideas": [
+    "setup-python",
+    "instalar dependencias",
+    "correr pytest"
+   ],
+   "ya_explicadas": [
+    "estructura de un workflow (unidad del módulo)"
+   ],
+   "accion": "ninguna: es el ejemplo concreto de Python"
+  },
+  {
+   "paso": 8,
+   "recurso": "GitHub Docs: Publishing Docker images",
+   "ideas": [
+    "workflow que construye y sube una imagen",
+    "docker/build-push-action"
+   ],
+   "ya_explicadas": [
+    "estructura de un workflow (paso 7)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 8,
+   "recurso": "GitHub Docs: Working with the Container registry",
+   "ideas": [
+    "nombres de imagen en ghcr.io",
+    "visibilidad del paquete",
+    "pull anónimo"
+   ],
+   "ya_explicadas": [
+    "login con GITHUB_TOKEN (también en Publishing Docker images)"
+   ],
+   "accion": "ninguna: se acepta el solapamiento del login"
+  },
+  {
+   "paso": 9,
+   "recurso": "Azure account",
+   "ideas": [
+    "qué incluye la cuenta gratuita",
+    "qué pide el alta",
+    "servicios gratuitos"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 9,
+   "recurso": "Learn: alertas de Cost Management",
+   "ideas": [
+    "presupuesto",
+    "alertas de presupuesto"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 10,
+   "recurso": "Learn: máquina virtual Linux con la CLI de Azure",
+   "ideas": [
+    "az group create, az vm create",
+    "clave SSH",
+    "IP pública"
+   ],
+   "ya_explicadas": [
+    "qué es un grupo de recursos (paso 9)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 10,
+   "recurso": "Docker Docs: Install Docker Engine on Ubuntu",
+   "ideas": [
+    "repositorio apt de Docker",
+    "hello-world"
+   ],
+   "ya_explicadas": [
+    "qué es Docker (paso 6)"
+   ],
+   "accion": "ninguna: solo la instalación"
+  },
+  {
+   "paso": 10,
+   "recurso": "Learn: entorno de Linux con la CLI de Azure",
+   "ideas": [
+    "regla de grupo de seguridad de red"
+   ],
+   "ya_explicadas": [
+    "az group create (ya en el inicio rápido)"
+   ],
+   "accion": "tramo recortado a la sección del grupo de seguridad de red"
+  },
+  {
+   "paso": 11,
+   "recurso": "Learn: Terraform, infraestructura como código",
+   "ideas": [
+    "qué es IaC",
+    "ciclo escribir, planificar, aplicar"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 11,
+   "recurso": "HashiCorp: Build infrastructure (Docker)",
+   "ideas": [
+    "terraform init y apply sobre contenedores"
+   ],
+   "ya_explicadas": [
+    "ciclo init/plan/apply (presentado en general por el módulo de Learn)"
+   ],
+   "accion": "ninguna: es la versión práctica; se acepta el solapamiento"
+  },
+  {
+   "paso": 11,
+   "recurso": "HashiCorp: Change infrastructure (Docker)",
+   "ideas": [
+    "plan de un cambio que reemplaza un recurso"
+   ],
+   "ya_explicadas": [
+    "terraform apply (tutorial anterior)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 12,
+   "recurso": "Learn: Quickstart Linux VM con Terraform",
+   "ideas": [
+    "proveedor azurerm",
+    "recursos de red y VM"
+   ],
+   "ya_explicadas": [
+    "init/plan/apply (paso 11)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 12,
+   "recurso": "HashiCorp: Define input variables",
+   "ideas": [
+    "variables de entrada"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 13,
+   "recurso": "appleboy/ssh-action",
+   "ideas": [
+    "ejecutar comandos por SSH desde un workflow",
+    "host, usuario y clave como secretos"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 13,
+   "recurso": "GitHub Docs: Using secrets",
+   "ideas": [
+    "crear secretos del repositorio",
+    "leerlos en un workflow"
+   ],
+   "ya_explicadas": [
+    "uso de secretos con ssh-action (el README de la acción los muestra)"
+   ],
+   "accion": "ninguna: se acepta el solapamiento"
+  },
+  {
+   "paso": 14,
+   "recurso": "Kubernetes: ¿Qué es Kubernetes?",
+   "ideas": [
+    "qué problema resuelve",
+    "pod, nodo, clúster"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 14,
+   "recurso": "minikube: minikube start",
+   "ideas": [
+    "instalar minikube",
+    "arrancar el clúster",
+    "primer Deployment y Service"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 15,
+   "recurso": "Kubernetes: Deployments",
+   "ideas": [
+    "crear, actualizar, revertir y escalar un Deployment",
+    "leer el estado del rollout"
+   ],
+   "ya_explicadas": [
+    "crear un Deployment y exponerlo (paso 14)"
+   ],
+   "accion": "tramo recortado a cuatro secciones; el resto de la página no se lee"
+  },
+  {
+   "paso": 16,
+   "recurso": "Ariel DevOps: STACK MONITOREO con GRAFANA Y PROMETHEUS",
+   "ideas": [
+    "compose con Prometheus, cAdvisor, node exporter y Grafana",
+    "un panel"
+   ],
+   "ya_explicadas": [
+    "prometheus.yml con targets (también en la documentación de Prometheus)"
+   ],
+   "accion": "ninguna: el video es el recorrido y la documentación la referencia; se acepta el solapamiento"
+  },
+  {
+   "paso": 16,
+   "recurso": "Prometheus: Getting started",
+   "ideas": [
+    "prometheus.yml",
+    "targets",
+    "primera consulta"
+   ],
+   "ya_explicadas": [
+    "prometheus.yml (video)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 17,
+   "recurso": "Learn: identidad, acceso y seguridad de Azure",
+   "ideas": [
+    "directorio",
+    "autenticación",
+    "RBAC",
+    "confianza cero",
+    "defensa en profundidad"
+   ],
+   "ya_explicadas": [
+    "responsabilidad compartida (paso 5)"
+   ],
+   "accion": "tramo recortado a las unidades 2 a 9"
+  },
+  {
+   "paso": 17,
+   "recurso": "Trivy: Getting started",
+   "ideas": [
+    "trivy image"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 18,
+   "recurso": "Google SRE: Postmortem Culture",
+   "ideas": [
+    "qué es un postmortem sin culpa",
+    "contenido",
+    "cultura de aprender del fallo"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 18,
+   "recurso": "Atlassian: plantillas de postmortem",
+   "ideas": [
+    "plantilla de informe",
+    "campos"
+   ],
+   "ya_explicadas": [
+    "qué es un postmortem (capítulo de Google)"
+   ],
+   "accion": "tramo recortado a la plantilla y sus campos"
+  },
+  {
+   "paso": 19,
+   "recurso": "Learn: guía de estudio AZ-900",
+   "ideas": [
+    "áreas que mide el examen"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 19,
+   "recurso": "Learn: ruta de arquitectura y servicios de Azure",
+   "ideas": [
+    "componentes de arquitectura",
+    "cómputo",
+    "redes",
+    "almacenamiento"
+   ],
+   "ya_explicadas": [
+    "identidad y seguridad (paso 17) y conceptos de nube (paso 5)"
+   ],
+   "accion": "tramo recortado a cuatro módulos; se omiten identidad y gobernanza"
+  }
+ ],
+ "horas_totales": 76.12,
+ "costo_total_usd": 59,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "Missing Semester MIT version control Git lecture notes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://missing.csail.mit.edu/2020/version-control/",
+    "https://missing.csail.mit.edu/2026/version-control/",
+    "https://missing.csail.mit.edu/2026/",
+    "https://missing.csail.mit.edu/2019/version-control/",
+    "https://missing.csail.mit.edu/",
+    "https://missing.csail.mit.edu/2019/",
+    "https://missing.csail.mit.edu/2020/metaprogramming/",
+    "https://missing.csail.mit.edu/2020/course-shell/",
+    "https://missing.csail.mit.edu/2026/code-quality/",
+    "https://missing.csail.mit.edu/2026/beyond-code/"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "GitHub docs quickstart for repositories create a repository",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/get-started/start-your-journey/creating-a-repository-for-your-project-on-github",
+    "https://docs.github.com/get-started/quickstart/hello-world",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template",
+    "https://docs.github.com/en/pages/quickstart",
+    "https://docs.github.com/en/get-started/learning-to-code/getting-started-with-git",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "Datasette getting started install csv sqlite-utils serve docs",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.datasette.io/en/stable/getting_started.html",
+    "https://docs.datasette.io/en/0.29.1/getting_started.html"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "Microsoft Learn describe cloud concepts Azure Fundamentals módulo ¿Qué es la computación en la nube?",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
+    "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-fundamentals/",
+    "https://learn.microsoft.com/es-es/certifications/azure-fundamentals/",
+    "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/",
+    "https://learn.microsoft.com/es-mx/training/azure/",
+    "https://learn.microsoft.com/es-mx/credentials/certifications/azure-fundamentals/"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "Docker get started workshop containerize an application Dockerfile",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.docker.com/guides/walkthroughs/containerize-your-app/",
+    "https://docs.docker.com/guides/docker-concepts/building-images/writing-a-dockerfile",
+    "https://docs.docker.com/guides/?tags=labs"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "https://docs.datasette.io/en/stable/getting_started.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://docs.datasette.io/en/stable/installation.html",
+    "https://datasette.io/tutorials/clean-data",
+    "https://datasette.io/tutorials/explore",
+    "https://datasette.io/tutorials/learn-sql",
+    "https://docs.datasette.io/en/stable/installation.html#installation"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "datos.gob.mx conjunto de datos CSV catálogo abierto descargar recursos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://historico.datos.gob.mx/busca/dataset/produccion-mensual-de-matriculas-consulares-de-alta-seguridad-en-las-representacion-de-mexico-e",
+    "https://historico.datos.gob.mx/busca/dataset/estadisticas-oportunas-de-finanzas-publicas-principales-indicadores-fiscales",
+    "https://historico.datos.gob.mx/busca/dataset?res_format=CSV&tags=indicadores&vocab_gov_types=Federal",
+    "https://datos.gob.mx/busca/dataset/produccion-de-gas-natural-por-regiones-maritimas-y-campos-seleccionados",
+    "https://datos.gob.mx/dataset/libros_publicados",
+    "https://www.datos.gob.mx/dataset/plan_apertura_datos_sepomex",
+    "https://historico.datos.gob.mx/busca/dataset/informacion-cfe",
+    "https://historico.datos.gob.mx/busca/dataset/coleccion-nacional-de-insectos"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "Docker Getting Started workshop containerize persist data volumes Compose",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.docker.com/reference/compose-file/volumes/",
+    "https://docs.docker.com/compose/gettingstarted/",
+    "https://docs.docker.com/engine/storage/volumes.md",
+    "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-docker-compose",
+    "https://docs.docker.com/guides/lab-compose-quickstart/"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "curso Docker desde cero español contenedores tutorial completo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PL9k8nMt_92otYkJSUzpMDXZ_4yMqc7nEM",
+    "https://www.youtube.com/playlist?list=PLO9JpmNAsqM5Fz4MSdjdXdmuK6jCpsbWa",
+    "https://www.youtube.com/watch?v=H1d_8Z6FVw4",
+    "https://www.youtube.com/watch?v=wZnddhLrmiM&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://www.youtube.com/playlist?list=PLTDhSVtYdnF4qNqjJ_y1tVU-lKHTgkKW8",
+    "https://www.youtube.com/playlist?list=PLu_htiBDhr8EpdB_xYvWGceFVpWGK8DkR",
+    "https://www.youtube.com/watch?v=Wgo3Q5sIxi4",
+    "https://www.youtube.com/playlist?list=PLVyAISlzr0b0",
+    "https://www.youtube.com/playlist?list=PLQpe1zyko1phYOibEoOksV4QX0R0WpVln",
+    "https://www.youtube.com/watch?v=ZPCmQcuVigo"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "GitHub Actions quickstart build and test workflow Docker publish image GitHub Container Registry",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/actions/use-cases-and-examples/publishing-packages/publishing-docker-images",
+    "https://docs.github.com/en/packages/managing-github-packages-using-github-actions-workflows/publishing-and-installing-a-package-with-github-actions",
+    "https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry",
+    "https://docs.github.com/en/packages/quickstart",
+    "https://docs.github.com/en/actions/how-tos/deploy/deploy-to-third-party-platforms/docker-to-azure-app-service"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "Introducción a Git y GitHub módulo Microsoft Learn español repositorio confirmar cambios",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/contribute/content/git-github-fundamentals",
+    "https://learn.microsoft.com/es-es/training/github/",
+    "https://learn.microsoft.com/es-es/training/paths/github-foundations/",
+    "https://learn.microsoft.com/es-es/training/modules/introduction-to-github/",
+    "https://learn.microsoft.com/es-es/devops/develop/git/what-is-git",
+    "https://learn.microsoft.com/es-es/training/paths/az-400-work-git-for-enterprise-devops/"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "GitHub Actions inicio rápido flujo de trabajo en español docs",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/actions/get-started/quickstart",
+    "https://docs.github.com/en/enterprise-cloud@latest/actions/get-started/quickstart",
+    "https://docs.github.com/en/actions/get-started/understand-github-actions",
+    "https://docs.github.com/es/enterprise-server@3.20/actions/get-started",
+    "https://docs.github.com/en/actions/tutorials/create-an-example-workflow",
+    "https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows?learn=getting_started",
+    "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "Kubernetes tutorial aprende los fundamentos de Kubernetes crear un clúster minikube desplegar aplicación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/tutorials/hello-minikube/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/create-cluster/cluster-intro/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/",
+    "https://kubernetes.io/docs/setup/minikube/",
+    "https://kubernetes.io/docs/tasks/run-application/run-stateless-application-deployment/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+    "https://kubernetes.io/docs/tasks/tools/install-minikube/"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "curso Terraform en español infraestructura como código desde cero",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLeOszMAqAlIaJxJFOgwbj2GigdbNIj_NB",
+    "https://www.youtube.com/watch?v=9OG9ZwvTPQY",
+    "https://www.youtube.com/watch?v=UKrf6qyfyoo",
+    "https://www.youtube.com/watch?v=1NEDyznePfs",
+    "https://www.youtube.com/watch?v=VOcK19qkOBM",
+    "https://www.youtube.com/watch?v=4ho0Hb0h39g",
+    "https://www.youtube.com/watch?v=EN1CnJIK-n4",
+    "https://www.youtube.com/watch?v=IfIgTXJphYY",
+    "https://www.youtube.com/watch?v=S8BbWk4n7eM",
+    "https://www.youtube.com/watch?v=-0Qq-8aHC-Y&vl=es"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "Terraform tutorials get started Docker provider build infrastructure",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-build",
+    "https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-outputs?in=terraform%2Fdocker-get-started",
+    "https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-change?in=terraform%2Fdocker-get-started",
+    "https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-variables?in=terraform%2Fdocker-get-started"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "datos.gob.mx directorio bibliotecas públicas Red Nacional de Bibliotecas CSV Secretaría de Cultura",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.datos.gob.mx/dataset/sistema_informacion_cultural_espacios_culturales/resource/ad0593fb-cd90-4f16-99d9-97d8af68f01e",
+    "https://datos.gob.mx/busca/dataset?tags=DGB",
+    "https://historico.datos.gob.mx/busca/dataset/espacios-culturales--directorio--bibliotecas-de-la-direccion-general-de-bibliotecas",
+    "https://www.datos.gob.mx/dataset/sistema_informacion_cultural_espacios_culturales",
+    "https://datos.gob.mx/dataset/bibliotecas_abiertas_publico",
+    "https://datos.gob.mx/dataset/sistema_informacion_cultural_espacios_culturales/resource/a4299aa9-40e5-41f0-bc9f-bd9461a3a03d",
+    "https://www.datos.gob.mx/dataset/?tags=biblioteca"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "datos.gob.mx directorio de unidades médicas centros de salud CSV base de datos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.datos.gob.mx/dataset/directorio_unidades_medicas_imss_bienestar",
+    "https://www.datos.gob.mx/dataset/nombre_unidades_medicas_nivel_atencion",
+    "https://datos.gob.mx/dataset/unidades_medicas_modulo_gerontologico",
+    "https://www.datos.gob.mx/group/salud"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "Microsoft Learn Introducción a los contenedores de Docker módulo Azure",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/learn/modules/intro-to-docker-containers/?WT.mc_id=javascript-36613-wachegha",
+    "https://learn.microsoft.com/en-us/shows/reactor/introduction-to-containers-in-azure-with-docker",
+    "https://learn.microsoft.com/en-us/training/modules/intro-to-containers/",
+    "https://learn.microsoft.com/es-es/windows/dev-environment/docker/overview",
+    "https://learn.microsoft.com/es-es/training/modules/design-container-build-strategy/",
+    "https://learn.microsoft.com/es-es/azure/docker"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "Microsoft Learn Terraform infraestructura como código Azure módulo introducción",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/en-us/training/paths/terraform-fundamentals/",
+    "https://learn.microsoft.com/en-us/training/modules/terraform-introduction-to-infrastructure-as-code/",
+    "https://learn.microsoft.com/en-us/samples/azure-samples/terraform-fundamentals-labs/terraform-fundamentals-labs/",
+    "https://learn.microsoft.com/eu-es/training/modules/terraform-introduction-to-infrastructure-as-code/",
+    "https://learn.microsoft.com/es-es/shows/devops-lab/deploying-your-azure-infrastructure-with-terraform",
+    "https://learn.microsoft.com/es-es/azure/developer/terraform/get-started-windows-powershell"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "Microsoft Learn Kubernetes Azure Kubernetes Service introducción módulo clúster implementar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/paths/intro-to-kubernetes-on-azure/",
+    "https://learn.microsoft.com/es-es/azure/aks/learn/quick-kubernetes-deploy-cli",
+    "https://learn.microsoft.com/es-es/azure/aks/what-is-aks",
+    "https://learn.microsoft.com/en-us/training/modules/deploy-azure-kubernetes-service-cluster/",
+    "https://learn.microsoft.com/es-es/training/modules/deploy-applications-azure-kubernetes-service/",
+    "https://learn.microsoft.com/es-es/training/paths/deploy-manage-containers-azure-kubernetes-service/",
+    "https://learn.microsoft.com/es-es/training/modules/aks-deploy-container-app/",
+    "https://learn.microsoft.com/es-es/azure/aks/core-aks-concepts"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "Microsoft Learn GitHub Actions automatizar flujo de trabajo de desarrollo ruta de aprendizaje",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/paths/github-actions/",
+    "https://learn.microsoft.com/es-es/training/paths/github-actions-2/",
+    "https://learn.microsoft.com/en-us/training/modules/learn-continuous-integration-github-actions/",
+    "https://learn.microsoft.com/en-us/training/modules/github-actions-ci/",
+    "https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/gh-200"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "Microsoft Learn Introducción a DevOps integración continua entrega continua módulo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/modules/introduction-to-devops/",
+    "https://learn.microsoft.com/en-us/training/modules/deliver-with-devops/",
+    "https://learn.microsoft.com/es-es/training/paths/devops-foundations-core-principles-practices/",
+    "https://learn.microsoft.com/es-es/training/modules/explore-continuous-integration",
+    "https://learn.microsoft.com/es-es/training/modules/develop-with-devops/"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "Introducción a Git módulo Training Microsoft Learn control de código fuente",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/modules/intro-to-git/",
+    "https://learn.microsoft.com/es-es/training/modules/describe-how-git-manages-source-control/",
+    "https://learn.microsoft.com/es-es/training/paths/github-foundations/",
+    "https://learn.microsoft.com/es-es/training/modules/introduction-to-source-control/",
+    "https://learn.microsoft.com/es-es/training/modules/introduction-to-devops/"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "qué es DNS cómo funciona HTTP puertos servidor web explicación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.cloudflare.com/learning/dns/what-is-dns/",
+    "https://www.cloudflare.com/learning/network-layer/what-is-a-computer-port/",
+    "https://www.cloudflare.com/learning/dns/dns-over-tls/",
+    "https://www.cloudflare.com/en-au/learning/dns/what-is-dns/"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "Azure crear máquina virtual Linux CLI de Azure inicio rápido conexión SSH claves",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/azure/virtual-machines/linux/quick-create-cli",
+    "https://learn.microsoft.com/es-es/azure/virtual-machines/linux/create-cli-complete",
+    "https://learn.microsoft.com/es-es/azure/virtual-machines/linux/ssh-from-windows",
+    "https://learn.microsoft.com/es-es/azure/virtual-machines/linux/tutorial-manage-vm"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "Azure Cost Management crear presupuesto alerta cuenta gratuita de Azure",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
+    "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/cost-mgt-alerts-monitor-usage-spending",
+    "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/quick-create-budget-template",
+    "https://learn.microsoft.com/es-es/training/modules/analyze-costs-create-budgets-azure-cost-management/",
+    "https://learn.microsoft.com/es-es/azure/cloud-adoption-framework/ready/azure-setup-guide/manage-costs"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "Kubernetes tutoriales español Aprende los fundamentos de Kubernetes Deployment Service",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "https://kubernetes.io/docs/tutorials/",
+    "https://kubernetes.io/es/docs/concepts/overview/working-with-objects/kubernetes-objects/",
+    "https://kubernetes.io/es/docs/concepts/configuration/overview/",
+    "https://kubernetes.io/docs/tutorials/hello-minikube/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/",
+    "https://kubernetes.io/es/docs/concepts/overview/what-is-kubernetes/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "Creación de flujos de trabajo de integración continua mediante Acciones de GitHub módulo Training",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/modules/github-actions-ci/",
+    "https://learn.microsoft.com/es-es/training/modules/learn-continuous-integration-github-actions/",
+    "https://learn.microsoft.com/es-es/training/paths/github-actions/",
+    "https://learn.microsoft.com/es-es/training/modules/github-actions-cd/",
+    "https://learn.microsoft.com/es-es/training/github/",
+    "https://learn.microsoft.com/es-es/training/modules/implement-github-actions/"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "Prometheus Grafana monitoreo tutorial en español curso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=PCJwJpbln6Q",
+    "https://www.youtube.com/watch?v=kdTK4zFpf1s",
+    "https://www.youtube.com/watch?v=_mJPvzMStPI",
+    "https://www.youtube.com/watch?v=dqrobGvAKhE",
+    "https://www.youtube.com/watch?v=2JStXdEZSPU",
+    "https://www.youtube.com/watch?v=Dzl8sMqArhc"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "Prometheus getting started configure scrape targets first steps",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://prometheus.io/docs/prometheus/latest/getting_started/",
+    "https://prometheus.io/docs/introduction/first_steps/",
+    "https://next.prometheus.io/docs/introduction/first_steps/",
+    "https://next.prometheus.io/docs/guides/file-sd/",
+    "https://prometheus.io/docs/guides/dockerswarm/"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "Trivy scan container image vulnerabilities getting started docs",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://trivy.dev/docs/latest/guide/target/container_image/",
+    "https://trivy.dev/docs/latest/getting-started/",
+    "https://github.com/aquasecurity/trivy",
+    "https://trivy.dev/docs/latest/guide/references/configuration/cli/trivy_image/"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "GitHub Actions usar secretos en GitHub Actions secretos del repositorio",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
+    "https://docs.github.com/en/actions/concepts/security/secrets",
+    "https://docs.github.com/en/actions/reference/security/secure-use",
+    "https://docs.github.com/en/get-started/learning-to-code/storing-your-secrets-safely",
+    "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "appleboy ssh-action GitHub Action SSH remote commands deploy",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/appleboy/ssh-action",
+    "https://github.com/marketplace/actions/ssh-remote-commands",
+    "https://github.com/appleboy/ssh-action/blob/master/action.yml",
+    "https://github.com/appleboy/ssh-action/tree/v1.0.3"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "AZ-900 guía de estudio examen Microsoft Azure Fundamentals aptitudes medidas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/az-900",
+    "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900?WT.mc_id=studentamb_165290",
+    "https://learn.microsoft.com/es-es/credentials/certifications/azure-fundamentals/"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "Terraform crear máquina virtual Linux en Azure inicio rápido azurerm",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-terraform",
+    "https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-cluster-create-terraform",
+    "https://learn.microsoft.com/es-es/azure/developer/terraform/create-vm-cluster-with-infrastructure",
+    "https://learn.microsoft.com/es-es/azure/azure-linux/quickstart-terraform"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "Install Docker Engine on Ubuntu apt repository docs",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.docker.com/engine/install/ubuntu/",
+    "https://docs.docker.com/engine/install/",
+    "https://docs.docker.com/engine/install/debian/",
+    "https://docs.docker.com/desktop/setup/install/linux/ubuntu/",
+    "https://docs.docker.com/compose/install/linux/"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "postmortem culture learning from failure blameless Site Reliability Engineering",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://sre.google/workbook/postmortem-culture/",
+    "https://sre.google/sre-book/lessons-learned/",
+    "https://sre.google/resources/practices-and-processes/incident-management-guide/",
+    "https://sre.google/workbook/how-sre-relates/"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "minikube start get started local Kubernetes cluster docker driver",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://minikube.sigs.k8s.io/docs/drivers/docker/",
+    "https://minikube.sigs.k8s.io/docs/faq/",
+    "https://minikube.sigs.k8s.io/docs/tutorials/kubernetes_101/module1/",
+    "https://minikube.sigs.k8s.io/docs/handbook/controls/",
+    "https://minikube.sigs.k8s.io/docs/handbook/config/",
+    "https://minikube.sigs.k8s.io/docs/commands/"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "open source project deploy Datasette Docker open data México GitHub Actions repository",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/simonw/datasette",
+    "https://github.com/opendatabs/datasette-bs",
+    "https://github.com/simonw/datasette/blob/main/Dockerfile"
+   ]
+  },
+  {
+   "id": "q-041",
+   "consulta": "Describir los componentes de la arquitectura de Azure regiones zonas de disponibilidad módulo Training AZ-900",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/shows/learn-live/aspectos-basicos-azure/",
+    "https://learn.microsoft.com/es-es/azure/reliability/regions-overview",
+    "https://learn.microsoft.com/es-es/azure/availability-zones/az-overview"
+   ]
+  },
+  {
+   "id": "q-042",
+   "consulta": "Building and testing Python GitHub Actions workflow pytest setup-python",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/actions/guides/building-and-testing-python",
+    "https://docs.github.com/en/enterprise-server@3.20/actions/tutorials/build-and-test-code/python",
+    "https://docs.github.com/en/actions",
+    "https://docs.github.com/en/actions/get-started/quickstart"
+   ]
+  },
+  {
+   "id": "q-043",
+   "consulta": "Creating an account on GitHub sign up free account docs",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github",
+    "https://docs.github.com/en/get-started/onboarding/getting-started-with-your-github-account",
+    "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts"
+   ]
+  },
+  {
+   "id": "q-044",
+   "consulta": "crear cuenta gratuita de Azure suscripción créditos 12 meses servicios gratuitos requisitos tarjeta",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account",
+    "https://azure.microsoft.com/es-mx/pricing/offers/ms-azr-0017g",
+    "https://azure.microsoft.com/en-us/free/students",
+    "https://learn.microsoft.com/es-es/azure/cost-management-billing/manage/upgrade-azure-subscription",
+    "https://learn.microsoft.com/es-es/shows/azure-friday/azure-free-account"
+   ]
+  },
+  {
+   "id": "q-045",
+   "consulta": "curso Kubernetes desde cero en español completo pods deployments services minikube",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLrb1e2Mp6N_uJSNsV-7SqLFaBdImJsI5x",
+    "https://www.youtube.com/watch?v=BSjaRj99-_I",
+    "https://www.youtube.com/watch?v=xYChl44JFFQ",
+    "https://www.youtube.com/watch?v=Djrb4T3em2Q"
+   ]
+  },
+  {
+   "id": "q-046",
+   "consulta": "Kubernetes tutoriales Hello Minikube Aprende los fundamentos exponer tu aplicación Service NodePort",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/tutorials/hello-minikube/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/",
+    "https://kubernetes.io/docs/tasks/access-application-cluster/service-access-application-cluster/",
+    "https://kubernetes.io/docs/tutorials/stateless-application/expose-external-ip-address/",
+    "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_expose/"
+   ]
+  },
+  {
+   "id": "q-047",
+   "consulta": "principio de privilegios mínimos control de acceso basado en rol RBAC Azure grupos de seguridad de red NSG puertos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/azure/security/fundamentals/overview",
+    "https://learn.microsoft.com/es-es/training/paths/implement-network-security-controls-azure/",
+    "https://learn.microsoft.com/es-es/azure/well-architected/service-guides/virtual-network",
+    "https://learn.microsoft.com/es-es/azure/cloud-adoption-framework/ready/azure-setup-guide/manage-access",
+    "https://learn.microsoft.com/es-es/azure/bastion/bastion-nsg"
+   ]
+  },
+  {
+   "id": "q-048",
+   "consulta": "cómo escribir un postmortem de incidentes sin culpa plantilla guía español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.atlassian.com/es/incident-management/postmortem/templates",
+    "https://www.atlassian.com/es/incident-management/postmortem/meeting",
+    "https://www.atlassian.com/es/incident-management/postmortem/reports",
+    "https://www.atlassian.com/es/incident-management/postmortem/5-whys",
+    "https://www.atlassian.com/es/software/confluence/templates/incident-postmortem"
+   ]
+  },
+  {
+   "id": "q-049",
+   "consulta": "Microsoft Azure Fundamentals: Describe Azure architecture and services ruta de aprendizaje Training es-es",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/en-us/training/paths/azure-fundamentals-describe-azure-architecture-services/",
+    "https://learn.microsoft.com/es-es/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/",
+    "https://learn.microsoft.com/ca-es/training/paths/azure-fundamentals-describe-azure-architecture-services/",
+    "https://learn.microsoft.com/en-us/training/azure/"
+   ]
+  },
+  {
+   "id": "q-050",
+   "consulta": "Descripción de la identidad, el acceso y la seguridad de Azure módulo Training",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/modules/describe-azure-identity-access-security/",
+    "https://learn.microsoft.com/es-es/training/paths/secure-identity-access/",
+    "https://learn.microsoft.com/es-es/training/modules/secure-network-connectivity-azure/"
+   ]
+  },
+  {
+   "id": "q-051",
+   "consulta": "Describir los componentes arquitectónicos principales de Azure módulo Training",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/modules/describe-core-architectural-components-of-azure/",
+    "https://learn.microsoft.com/es-es/events/learn-events/learnlive-aspectos-basicos-azure"
+   ]
+  },
+  {
+   "id": "q-052",
+   "consulta": "Descripción de los servicios de proceso de Azure máquinas virtuales módulo Training",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/modules/describe-azure-compute-networking-services/",
+    "https://learn.microsoft.com/es-mx/training/modules/describe-azure-compute-networking-services/",
+    "https://learn.microsoft.com/es-es/training/paths/azure-fundamentals-describe-azure-architecture-services/"
+   ]
+  },
+  {
+   "id": "q-053",
+   "consulta": "minikube start installation Step 1 kubectl minikube install Linux binary",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://minikube.sigs.k8s.io/docs/start/",
+    "https://minikube.sigs.k8s.io/docs/handbook/kubectl/",
+    "https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/"
+   ]
+  },
+  {
+   "id": "q-054",
+   "consulta": "MDN Introducción a la web ¿Qué es un servidor web? Cómo funciona Internet HTTP DNS puertos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developer.mozilla.org/es/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server",
+    "https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+    "https://developer.mozilla.org/es/docs/Learn_web_development/Howto/Web_mechanics",
+    "https://developer.mozilla.org/es/docs/Learn/Common_questions/Web_mechanics/Pages_sites_servers_and_search_engines"
+   ]
+  },
+  {
+   "id": "q-056",
+   "consulta": "Pro Git libro español Fundamentos de Git Obteniendo un repositorio Git guardando cambios git-scm.com",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://git-scm.com/book/es/v2",
+    "https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Fundamentos-de-Git",
+    "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Resumen",
+    "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Etiquetado",
+    "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Obteniendo-un-repositorio-Git",
+    "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Deshacer-Cosas"
+   ]
+  },
+  {
+   "id": "q-057",
+   "consulta": "Pro Git español Instalación de Git, Configurando Git por primera vez, Guardando cambios en el Repositorio, Ver el histórico de confirmaciones",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://git-scm.com/book/es/v2",
+    "https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Instalaci%C3%B3n-de-Git",
+    "https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Configurando-Git-por-primera-vez",
+    "https://git-scm.com/book/en/v2/Getting-Started-Installing-Git"
+   ]
+  },
+  {
+   "id": "q-058",
+   "consulta": "Azure CLI az vm open-port abrir puertos máquina virtual Linux grupo de seguridad de red",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/en-us/training/modules/manage-virtual-machines-with-azure-cli/8-installing-software",
+    "https://learn.microsoft.com/en-us/training/modules/manage-virtual-machines-with-azure-cli/2-create-a-vm",
+    "https://learn.microsoft.com/azure/virtual-machines/linux/create-cli-complete"
+   ]
+  },
+  {
+   "id": "q-059",
+   "consulta": "HashiCorp Terraform tutorial Docker get started Install Terraform CLI Install docker-install",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developer.hashicorp.com/terraform/tutorials/docker-get-started",
+    "https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-build",
+    "https://developer.hashicorp.com/terraform/tutorials/state/state-import?amp=&amp=",
+    "https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-outputs?in=terraform%2Fdocker-get-started",
+    "https://developer.hashicorp.com/terraform/tutorials",
+    "https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-change?in=terraform%2Fdocker-get-started",
+    "https://developer.hashicorp.com/terraform/install?product_intent=terraform"
+   ]
+  },
+  {
+   "id": "q-060",
+   "consulta": "qué es un puerto de red TCP número de puerto 80 443 explicación servidor web desarrolladores",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements",
+    "https://developer.mozilla.org/es/docs/Glossary/Port",
+    "https://developer.mozilla.org/es/docs/Web/HTTP/Sesi%C3%B3n"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 57,
+  "usd": null,
+  "segundos": null,
+  "fetches": 90
+ }
+}
