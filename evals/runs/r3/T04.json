@@ -1,0 +1,1049 @@
+{
+ "tema_id": "T04",
+ "generador": "agente-r3 (claude-sonnet-5-5 subagente, playbook v3)",
+ "notas": "Tema sin temario: la lista de 14 bloques esenciales para quien parte de cero está en mapa_temario. Ritmo: 3 h/sem x 2 semanas = 6 h; la ruta suma 6.07 h (99 min de video, 265 min de práctica). Primer resultado visible: paso 1, a las 0.6 h (7 min de video + 30 min de práctica = 10 % de las horas): una foto nítida de su tema. Proyecto desde el paso 1 (versión mínima: 1 foto), con 5 fotos finales publicadas en el paso 7. Credenciales: [] (Parte A de la investigación y búsquedas propias). En español encontré 'Fotografía usando celular' de Cursa (2 h 37 min, 'certificado digital de finalización gratis' según la propia página, que solo vi en el resultado de búsqueda, no abrí) y cursos de Alison, edX y Edutin, cuyo certificado es de pago ('fuera de tu presupuesto'). No entra ninguna: un curso de 2.6 h repetiría lo de la ruta y la llevaría a unas 9 h (fuera de las 6 h), y mis búsquedas con esos nombres (Capacítate para el empleo, Saberes MX, Santander Open Academy) no devolvieron ninguna página de esos sitios, así que no pude comprobar si tienen un curso de fotografía. Lo que no cubre la ruta: hora dorada y planificación de la luz (el video de PhotoPills enseña su app de pago), máscaras y geometría de Lightroom (posible suscripción), modo manual o RAW. Límites que no pude verificar: no pude ver el contenido de los videos (YouTube bloqueó los subtítulos), solo títulos, descripciones, capítulos y metadatos; los capítulos publicados solo existen para Bogtechs e Ippolito, por eso chequeo_prerrequisitos apunta a 'video completo' en los demás. La ayuda de Adobe devolvió 403 y la página de Lightroom móvil no dice qué controles son gratis; la ruta pide solo luz y color y da el editor de la galería como alternativa. Vigencia: dos videos de composición/ángulos son de 2016 y 2020 (conceptos que no cambian con la tecnología), dos de edición de 2022 (Lightroom móvil cambia) y el de Commons de 2021 (su por_que remite a la página oficial). Los números de vistas se observaron con curl a la página del video el 2026-12-03. Se ejecutaron 25 WebSearch y 8 WebFetch (2 devolvieron 403) más unas 110 consultas curl a páginas de video y 1 a oEmbed.",
+ "meta": {
+  "objetivo_final": "Tomar con tu celular fotos nítidas, bien expuestas y bien encuadradas de un lugar u objeto de tu colonia, retocarlas en el teléfono y publicarlas con licencia libre.",
+  "evidencia_final": "Una serie de 5 fotos propias de tu colonia subidas a Wikimedia Commons, con título, descripción, categoría y licencia libre, cuyas páginas abren en una URL pública sin iniciar sesión, y la opinión escrita de una persona que no eres tú sobre cuál es la mejor y por qué."
+ },
+ "proyecto": {
+  "titulo": "Mi colonia en Wikimedia Commons: serie de 5 fotos",
+  "entregable": "5 fotos propias de un mismo tema de tu colonia (una planta o árbol, un paisaje o rincón de un parque, un objeto cotidiano útil sin marca visible, o un edificio o monumento antiguo), editadas con un estilo común y publicadas en Wikimedia Commons con título, descripción, categoría y licencia libre.",
+  "destinatario": "Quienes buscan imágenes libres de tu tema o de tu colonia en Wikimedia Commons y Wikipedia (editores y lectores), y una persona que conoces y que elige la mejor foto de la serie y dice por qué.",
+  "pasos": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "sitio_url": "https://commons.wikimedia.org/wiki/Commons:Welcome/es",
+  "obtenido_con": "q-026",
+  "verificado": "2026-12-03: abrí Commons:Welcome/es (carga; dice que el proyecto contiene 150 887 541 archivos; última edición de la página 10 de agosto de 2026; 'No necesitas conocimiento técnico para colaborar aquí'; para subir archivos hay que estar registrado). Commons:First steps/Uploading files/es (carga): las imágenes deben ser educativas, de licencia libre y en formato libre; las obras propias se aceptan; el asistente pide título, descripción, fecha, licencia y categorías. Commons:First steps/Contributing/es (carga): se pueden subir fotos de paisajes, plantas y objetos útiles hechos por uno mismo; las fotos de personas en lugares públicos tienen condiciones de consentimiento según normas locales (por eso la ruta pide fotos sin personas identificables); no se pueden subir obras de otras personas (logotipos, portadas, obras protegidas) ni fotos que las muestren, salvo las de dominio público como edificios o estatuas antiguos (por eso la ruta excluye murales, marcas y letreros). No hay convocatoria ni fecha límite: acepta a una persona sin experiencia. No pude comprobar hoy que una cuenta recién creada suba de inmediato ni que la página de Commons indique cuántos archivos fuera de alcance se borran.",
+  "eleccion": "El alumno elige el tema de la serie entre cuatro opciones que Commons acepta de obra propia (planta o árbol; paisaje o rincón de un parque; objeto cotidiano útil sin marca visible; edificio o monumento antiguo; nunca murales, logotipos ni letreros comerciales) y decide con qué criterio escoge sus 5 fotos finales (paso 6)."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Tu cámara y la luz",
+   "pasos": [
+    1,
+    2
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 2,
+   "titulo": "Mirar y encuadrar",
+   "pasos": [
+    3,
+    4
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 3,
+   "titulo": "Editar en el celular",
+   "pasos": [
+    5,
+    6
+   ],
+   "recurso_columna": "Curso gratis para editar fotos con móvil (Lightroom Mobile), Leo Baquero, partes 1 y 2 de 4: https://www.youtube.com/watch?v=NqWz6JknwDQ y https://www.youtube.com/watch?v=F2MFWHBHUxE"
+  },
+  {
+   "n": 4,
+   "titulo": "Publicar y mostrar",
+   "pasos": [
+    7
+   ],
+   "recurso_columna": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Cámara del celular: lente limpio, enfoque y exposición con un toque",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Limpiar el lente y sostener el celular sin mover",
+    "Tocar la pantalla para enfocar y ajustar la exposición hasta que el sujeto se vea nítido y sin zonas totalmente blancas"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Lentes, resolución y formato de la foto",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Elegir entre los lentes que tiene tu celular",
+    "Dejar la cámara en la mayor resolución y saber qué formato guarda"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Luz dura y luz suave",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Reconocer una luz por el borde de sus sombras",
+    "Elegir la luz que conviene a un tema"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Composición: regla de los tercios",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Colocar el sujeto y el horizonte sobre líneas o cruces de tercios",
+    "Saber cuándo el centro funciona mejor"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Encuadre y planos",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Distinguir plano general, medio y de detalle y usarlos sobre un mismo tema"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Ángulos de cámara y distancia",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Cambiar la altura del celular (a nivel, desde abajo, desde arriba) y notar el efecto"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Edición de la luz en el celular",
+   "prerrequisitos": [
+    "c1",
+    "c3"
+   ],
+   "objetivos": [
+    "Ajustar exposición, contraste, luces, sombras, blancos y negros sin quemar ni aplastar la imagen"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Edición del color y estilo común",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Ajustar temperatura y saturación y repetirlos en varias fotos para que parezcan un conjunto"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Elegir las mejores fotos de una serie",
+   "prerrequisitos": [
+    "c1",
+    "c3",
+    "c4",
+    "c6"
+   ],
+   "objetivos": [
+    "Descartar fotos con criterios escritos y quedarse con 5 distintas entre sí"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Fotos propias y licencia libre",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Saber que la foto es tuya y qué significa publicarla con licencia libre"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Subir y describir fotos en Wikimedia Commons",
+   "prerrequisitos": [
+    "c10",
+    "c2"
+   ],
+   "objetivos": [
+    "Subir con el asistente, con título, descripción, fecha, licencia y categoría"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Recibir la opinión de otra persona",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Mostrar la serie a alguien, anotar qué elige y por qué, y decidir qué cambiarías"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Limpiar el lente y sostener el celular firme",
+   "paso": 1
+  },
+  {
+   "subtema": "Enfocar y exponer tocando la pantalla",
+   "paso": 1
+  },
+  {
+   "subtema": "Elegir el lente del celular (ultra gran angular, principal, zoom)",
+   "paso": 1
+  },
+  {
+   "subtema": "Resolución y formato de la foto",
+   "paso": 1
+  },
+  {
+   "subtema": "Luz dura y luz suave",
+   "paso": 2
+  },
+  {
+   "subtema": "Regla de los tercios",
+   "paso": 3
+  },
+  {
+   "subtema": "Encuadre y planos (general, medio, detalle)",
+   "paso": 4
+  },
+  {
+   "subtema": "Ángulos de cámara y distancia al sujeto",
+   "paso": 4
+  },
+  {
+   "subtema": "Edición de la luz: exposición, contraste, luces, sombras",
+   "paso": 5
+  },
+  {
+   "subtema": "Edición del color: temperatura y saturación",
+   "paso": 6
+  },
+  {
+   "subtema": "Elegir las mejores fotos de una serie",
+   "paso": 6
+  },
+  {
+   "subtema": "Fotos propias y licencia libre",
+   "paso": 7
+  },
+  {
+   "subtema": "Subir, titular, describir y categorizar una foto en Wikimedia Commons",
+   "paso": 7
+  },
+  {
+   "subtema": "Pedir la opinión de otra persona sobre tu serie",
+   "paso": 7
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c2"
+   ],
+   "objetivo": "Tomar una foto nítida y bien expuesta de un tema de tu colonia que Commons acepte, con el lente limpio y la resolución más alta, y elegir ese tema como el de tu serie.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=oaTiWQt_K1s",
+     "tipo": "video",
+     "titulo": "7 Trucos para MEJORAR las fotos con tu Smartphone | Samsung Galaxy",
+     "autor": "Bogtechs",
+     "idioma": "es",
+     "minutos": 7.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: lentes del celular, tocar para enfocar y exponer, resolución, formatos y limpieza del lente, en 7 minutos y sin material de otra herramienta. El título dice Samsung Galaxy: lo que se usa aquí (lente, toque en pantalla, resolución) existe en cualquier celular; si tu menú se llama distinto, búscalo por su función. · Autoridad: video de 2025 con 11,348 vistas observadas.",
+     "senales": {
+      "vistas": 11348,
+      "likes": 531,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-05-26"
+     },
+     "obtenido_con": "q-013",
+     "tramo": "min 1:31–2:48 (Tip 1: lentes) y min 4:03–10:11 (Tips 3 a 6: enfoque y exposición, resolución, formatos, limpiar el lente); se omite el Tip 2 (composición), que se enseña en el paso 3"
+    }
+   ],
+   "practica": "Haz (~30 min): limpia el lente con un paño seco y elige el tema de tu serie entre lo que Commons acepta de obra propia (Commons:First steps/Contributing/es): una planta o árbol, un paisaje o rincón de un parque, un objeto cotidiano útil sin marca visible (una banca, una herramienta, un utensilio), o un edificio o monumento antiguo; sin personas identificables, sin logotipos, marcas ni letreros comerciales y sin murales u obras de arte recientes en el cuadro, porque Commons no admite fotos que muestren obras protegidas de otras personas. Con el video cerrado, toma tres fotos del mismo sujeto: (A) tocando la pantalla sobre el sujeto, (B) tocando sobre un fondo lejano, (C) tocando sobre el sujeto y corrigiendo la exposición con el control que muestra el video hasta que no queden zonas totalmente blancas en él. Comprueba: abre las tres en la galería y haz zoom al 100 %: en A se distingue un detalle pequeño del sujeto (una letra, la veta, una hoja); en B el sujeto sale visiblemente menos nítido que en A; en C el sujeto no tiene zonas completamente blancas ni completamente negras; la cámara está en su resolución más alta (el ajuste está en la configuración de la cámara). Sirve para: es la versión mínima de tu proyecto (1 foto nítida del tema, tomada ya) y fija el sujeto sobre el que trabajarás en los pasos 2 a 7."
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Distinguir luz dura de luz suave por el borde de sus sombras y elegir cuál usarás para tu tema.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=39cULIJ1q0o",
+     "tipo": "video",
+     "titulo": "Luz Dura vs Luz Suave en Fotografía: Cómo y cuándo usarlas",
+     "autor": "Luciano Ippolito • Fotografía • Video • Formación",
+     "idioma": "es",
+     "minutos": 9.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué hace distinta a la luz dura (0:33) y a la suave (4:31), un error común con luz dura y para qué sirve cada una, con fotos comparadas; es lo que se aplica en tu serie. Está pensado para retratos: el criterio (borde de la sombra) vale igual para lugares y objetos. · Autoridad: canal de formación fotográfica, video de 2025 con 5,513 vistas observadas.",
+     "senales": {
+      "vistas": 5513,
+      "likes": 291,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-06-11"
+     },
+     "obtenido_con": "q-004"
+    }
+   ],
+   "practica": "Haz (~35 min): fotografía el sujeto de tu paso 1 en dos luces distintas: una con sol directo (luz dura) y otra a la sombra, en un día nublado o a un lado de una ventana (luz suave). Toma 2 fotos por luz, tocando para enfocar y corrigiendo la exposición como en el paso 1. Comprueba: en las fotos de luz dura, el borde de las sombras es marcado y se puede señalar con el dedo dónde termina la sombra; en las de luz suave, la sombra se difumina y no hay un borde claro; escribe una línea con la luz que elegirás para tu serie y qué muestra mejor de tu tema (textura, color o forma). Sirve para: define la luz de tu serie; las fotos de la luz elegida son candidatas a la serie final."
+  },
+  {
+   "n": 3,
+   "etapa": 2,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Encuadrar con la regla de los tercios y saber cuándo conviene centrar.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Up-jAVRisQQ",
+     "tipo": "video",
+     "titulo": "COMPOSICIÓN FOTOGRÁFICA - La Regla de LOS TERCIOS",
+     "autor": "RBG Escuela",
+     "idioma": "es",
+     "minutos": 18.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: explica la regla de los tercios con ejemplos y el efecto de cada colocación del sujeto y del horizonte. Es la primera pieza de composición de la ruta. Video de 2016: la composición no depende de la versión de ningún celular, por eso se conserva a pesar de la fecha. · Autoridad: 738,191 vistas y 21,839 likes observados.",
+     "senales": {
+      "vistas": 738191,
+      "likes": 21839,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-09-21"
+     },
+     "obtenido_con": "q-005"
+    }
+   ],
+   "practica": "Haz (~40 min): en tu tema (o en 3 rincones de tu colonia si el tema es pequeño), toma 3 parejas de fotos sin mirar el video: en cada pareja, una con el sujeto centrado y otra con el sujeto o el horizonte sobre una línea o cruce de tercios (si tu cámara tiene la opción de cuadrícula, está en los ajustes de la cámara y ayuda a verlos). Comprueba: en las 3 fotos de tercios, el horizonte (si hay) cae sobre una de las dos líneas horizontales y no en el centro, y el sujeto principal queda sobre una línea o un cruce y no está cortado por el borde; además enséñale las 3 parejas a otra persona sin decirle cuál es cuál: en 2 de 3 parejas debe elegir la de tercios y decirte hacia dónde miró primero. Sirve para: foto 2 de tu serie; si la persona elige una foto distinta de la tuya, anota por qué."
+  },
+  {
+   "n": 4,
+   "etapa": 2,
+   "conceptos": [
+    "c5",
+    "c6"
+   ],
+   "objetivo": "Fotografiar un mismo tema con planos y ángulos distintos.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=nSRPcVk8s0g",
+     "tipo": "video",
+     "titulo": "Curso de Fotografía básica. Ángulos, encuadres. planos y composición para Celular y Reflex",
+     "autor": "Pepe Horta",
+     "idioma": "es",
+     "minutos": 27.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: planos (general, medio, detalle), encuadres y ángulos de cámara para celular, que el paso 3 no cubre (allí solo tercios). Video de 2020: planos y ángulos no cambian con la tecnología. · Autoridad: curso básico con 8,377 vistas y 399 likes observados; canal individual, sin alternativa más reciente en español con 5,000 vistas tras dos búsquedas.",
+     "senales": {
+      "vistas": 8377,
+      "likes": 399,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-04-14"
+     },
+     "obtenido_con": "q-008",
+     "tramo": "video completo (27:32)"
+    }
+   ],
+   "practica": "Haz (~35 min): sobre tu tema toma 6 fotos sin mirar el video: 3 planos (general que muestra todo el lugar con su entorno, medio, y de detalle de una textura o pieza) y, repitiendo uno de esos planos con otros 2 ángulos (uno con el celular a ras del suelo o más abajo que el sujeto, otro desde arriba), además del que ya tienes a nivel de los ojos. Aplica el enfoque y la exposición del paso 1, la luz elegida en el paso 2 y los tercios del paso 3. Comprueba: en el plano de detalle el sujeto ocupa al menos la mitad del cuadro; en el general se ven el sujeto y lo que lo rodea; de los dos ángulos, uno quedó claramente a nivel de los ojos y el otro claramente más bajo o más alto (se nota en la perspectiva de las líneas verticales y en la cantidad de cielo o suelo); no hay dos fotos del conjunto con el mismo plano y el mismo ángulo. Sirve para: junta el material de tu serie; de estas 6 fotos saldrán 2 o 3 de las 5 finales."
+  },
+  {
+   "n": 5,
+   "etapa": 3,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Mejorar la luz de una foto en Lightroom móvil sin quemar ni aplastar la imagen.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=NqWz6JknwDQ",
+     "tipo": "video",
+     "titulo": "CURSO GRATIS PARA EDITAR FOTOS CON MÓVIL | Luces y Sombras! Parte 1/4",
+     "autor": "Leo Baquero",
+     "idioma": "es",
+     "minutos": 12.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: los controles de luz de Lightroom móvil (exposición, contraste, luces, sombras, blancos, negros) aplicados a fotos reales; primer capítulo del curso de edición que es la columna de la etapa 3. Se omiten los capítulos de máscaras y geometría: la ayuda de Adobe que pude abrir no dice qué controles son gratis y la búsqueda sugirió que esos dos sí piden suscripción. · Autoridad: 182,626 vistas y 9,293 likes observados; publicado en 2022 (la interfaz puede haber cambiado un poco).",
+     "senales": {
+      "vistas": 182626,
+      "likes": 9293,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-10-31"
+     },
+     "obtenido_con": "q-020",
+     "tramo": "Parte 1 de 4 (luz), video completo"
+    }
+   ],
+   "practica": "Haz (~25 min): instala Lightroom móvil (gratis; pide una cuenta gratuita de Adobe que creas tú) y edita la luz de la foto más plana o más oscura de las que tomaste en los pasos 1 a 4, sin mirar el video; guarda la original y la editada. Si algún control no aparece en tu versión gratuita, usa el equivalente en el editor de la galería de tu celular. Comprueba: pon original y editada lado a lado: en la editada se ve más detalle en las sombras del sujeto que antes no se veía, y no hay zonas del sujeto completamente blancas; muéstrale las dos a una persona sin decirle cuál es la editada: debe reconocerla y decir que se ve natural, sin zonas quemadas ni demasiado oscuras. Sirve para: foto 3 de tu serie, ya con la luz retocada, y entrena la edición que repetirás en el paso 6."
+  },
+  {
+   "n": 6,
+   "etapa": 3,
+   "conceptos": [
+    "c8",
+    "c9"
+   ],
+   "objetivo": "Dar a 5 fotos de tu tema un mismo estilo de color y elegir las 5 que forman tu serie.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=F2MFWHBHUxE",
+     "tipo": "video",
+     "titulo": "CURSO GRATIS PARA EDITAR FOTOS CON MÓVIL | Color! Parte 2/4",
+     "autor": "Leo Baquero",
+     "idioma": "es",
+     "minutos": 13.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: temperatura, matiz, saturación y vibración en Lightroom móvil, para que varias fotos compartan un color; sigue al capítulo de luz del paso 5 sin repetirlo. · Autoridad: 46,635 vistas y 3,251 likes observados; mismo curso de 2022.",
+     "senales": {
+      "vistas": 46635,
+      "likes": 3251,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-11-02"
+     },
+     "obtenido_con": "q-020",
+     "tramo": "Parte 2 de 4 (color), video completo"
+    }
+   ],
+   "practica": "Haz (~45 min): de todas tus fotos de los pasos 1 a 5 (unas 20), elige 5 sin plantilla: decides tú el criterio, pero cada foto debe cumplir lo que ya sabes (sujeto nítido y bien expuesto, luz elegida, tercios o un plano o ángulo distinto a las demás). Si te faltan fotos para llegar a 5 buenas, toma nuevas ahora con el enfoque del paso 1 y la luz del paso 2 sin mirar nada. Edita las 5 con la luz del paso 5 y los mismos valores de temperatura y saturación del paso 6. Comprueba: anota los valores de temperatura y saturación de cada foto: no difieren más de 10 puntos entre ellas; ningún plano más ángulo se repite en más de 2 fotos; cada una tiene el sujeto nítido al 100 % y ninguna zona del sujeto es totalmente blanca. Sirve para: es la serie final de tu proyecto, lista para subir en el paso 7."
+  },
+  {
+   "n": 7,
+   "etapa": 4,
+   "conceptos": [
+    "c10",
+    "c11",
+    "c12"
+   ],
+   "objetivo": "Publicar las 5 fotos en Wikimedia Commons con licencia libre, mostrarlas a una persona y escribir qué aprendiste.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=GvfdRfZ_CmI",
+     "tipo": "video",
+     "titulo": "Tutorial: Subir una foto propia a Wikimedia Commons",
+     "autor": "Wikimedistas de Uruguay",
+     "idioma": "es",
+     "minutos": 10.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: todo el recorrido de la subida con una cuenta nueva, con la foto propia y el asistente, en español. Sin alternativa con autoridad: los videos de Wikimedia Chile (899 y 237 vistas) y el de Wiki Consultas (2,013 vistas) tampoco llegan a 5,000 vistas; este es de un capítulo de Wikimedia. El asistente puede verse distinto hoy: sigue también los pasos de la página oficial Commons:Primeros pasos/Subir archivos. · Autoridad: capítulo de Wikimedia (institucional), 2021, 485 vistas observadas.",
+     "senales": {
+      "vistas": 485,
+      "likes": 7,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-05-29"
+     },
+     "obtenido_con": "q-002"
+    }
+   ],
+   "practica": "Haz (~55 min): crea tu cuenta gratuita en Wikimedia Commons y sube tus 5 fotos con el asistente de subida, sin mirar el video: cada una con un título que diga qué es y dónde está, una descripción de una frase, la fecha en que la tomaste, una categoría y la licencia libre que ofrece el asistente; sin personas identificables, logotipos, marcas ni letreros comerciales ni obras de arte recientes en ninguna (Commons no admite obras protegidas de otros). Luego muestra la serie a una persona que no sea de tu casa o por un chat: pídele que elija la mejor foto y diga por qué. Escribe 3 líneas: qué aprendiste y qué cambiarías. Comprueba: abre cada una de las 5 páginas de archivo en una ventana de incógnito sin iniciar sesión: carga, muestra la licencia, la descripción y al menos una categoría; las 5 siguen publicadas al día siguiente sin aviso de borrado; la persona eligió una foto y dio una razón; tienes escritas tus 3 líneas. Sirve para: es la entrega de tu proyecto a quien busque fotos libres de tu colonia (editores y lectores de Wikipedia y de Commons) y cierra la ruta con tu reflexión."
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "tocar para enfocar y corregir la exposición",
+    "limpiar el lente",
+    "resolución máxima de la cámara",
+    "elegir un sujeto sin personas identificables"
+   ],
+   "visto_en": [
+    "paso 1 · Bogtechs, min 4:03–5:45 (Tip 3: enfoque y exposición), min 5:45–7:23 (Tip 4: resolución), min 8:47–10:11 (Tip 6: limpiar el lente)"
+   ]
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "enfoque y exposición del paso 1",
+    "luz dura y luz suave",
+    "borde de la sombra como criterio"
+   ],
+   "visto_en": [
+    "paso 1 · Bogtechs, min 4:03–5:45",
+    "paso 2 · Ippolito, 0:33 (luz dura) y 4:31 (luz suave)"
+   ]
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "regla de los tercios (horizonte y sujeto sobre líneas o cruces)",
+    "cuadrícula de la cámara, solo como ayuda opcional",
+    "enfoque y exposición del paso 1"
+   ],
+   "visto_en": [
+    "paso 3 · RBG Escuela, video completo (sin capítulos publicados)",
+    "paso 1 · Bogtechs, min 4:03–5:45",
+    "la ubicación de la cuadrícula en los ajustes de la cámara no se enseña en ningún recurso: la práctica solo la menciona como ayuda opcional y la comprobación no depende de ella"
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "planos general, medio y de detalle",
+    "ángulos a nivel, desde abajo y desde arriba",
+    "enfoque/exposición, luz y tercios de los pasos 1 a 3"
+   ],
+   "visto_en": [
+    "paso 4 · Pepe Horta, video completo (sin capítulos publicados; el título anuncia ángulos, encuadres, planos y composición)",
+    "paso 3 · tercios",
+    "paso 2 · luz elegida"
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "Lightroom móvil con cuenta gratuita de Adobe",
+    "controles de luz: exposición, contraste, luces, sombras, blancos, negros",
+    "comparar original y editada"
+   ],
+   "visto_en": [
+    "paso 5 · Leo Baquero parte 1 (luz), video completo",
+    "la descarga de la app y la cuenta de Adobe no se enseñan en un recurso: son pasos de instalación que el alumno hace él mismo; no pude abrir la ayuda de Adobe (403)"
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "controles de color: temperatura y saturación",
+    "criterios de selección: nitidez y exposición (paso 1), luz (paso 2), tercios (paso 3), plano y ángulo (paso 4)",
+    "edición de luz del paso 5"
+   ],
+   "visto_en": [
+    "paso 6 · Leo Baquero parte 2 (color), video completo",
+    "paso 1 · Bogtechs min 4:03–5:45",
+    "paso 3 · RBG Escuela",
+    "paso 4 · Pepe Horta",
+    "paso 5 · Leo Baquero parte 1"
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "cuenta gratuita en Commons",
+    "asistente de subida: título, descripción, fecha, licencia libre, categoría",
+    "foto propia y licencia libre",
+    "ventana de incógnito para comprobar la página pública",
+    "opinión de otra persona sobre la serie"
+   ],
+   "visto_en": [
+    "paso 7 · Wikimedistas de Uruguay, video completo (sin capítulos publicados; el título anuncia subir una foto propia)",
+    "paso 7 · página oficial Commons:First steps/Uploading files/es (lista los pasos del asistente)",
+    "fotos y edición: pasos 1 a 6"
+   ]
+  }
+ ],
+ "horas_totales": 6.07,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "fotografía con celular para principiantes enfoque exposición tutorial español (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=FYxc3NnEcHw",
+    "https://www.youtube.com/watch?v=IPAXjN1HeG0",
+    "https://www.youtube.com/watch?v=3mSyClZnJLc",
+    "https://www.youtube.com/watch?v=P6c6yQAoDX8",
+    "https://www.youtube.com/watch?v=HBA-MoJi46s",
+    "https://www.youtube.com/watch?v=zNWtubWppps",
+    "https://www.youtube.com/watch?v=636JvYV5s9k",
+    "https://www.youtube.com/watch?v=ZuWq4I0u1Xs",
+    "https://www.youtube.com/watch?v=p8jCl_Io5qY",
+    "https://www.youtube.com/watch?v=4jEp9mqATYw&xstg=CAMSBhUDzO3xHw%3D%3D"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "cómo subir fotos a Wikimedia Commons paso a paso tutorial (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=85bsWJ1L6yw",
+    "https://www.youtube.com/watch?v=GvfdRfZ_CmI",
+    "https://www.youtube.com/watch?v=vQ3BWrDEI_8",
+    "https://www.youtube.com/watch?v=_0-wgOpYkFQ",
+    "https://www.youtube.com/watch?v=xMBeODoSZlE",
+    "https://www.youtube.com/watch?v=u8D1R3HY7qs",
+    "https://www.youtube.com/watch?v=ZBhwcFvHDEs",
+    "https://www.youtube.com/watch?v=pAy_kBBqs0U",
+    "https://www.youtube.com/watch?v=ByFt0uNmG-g",
+    "https://www.youtube.com/watch?v=vx6xFjHDyLg"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "https://commons.wikimedia.org/wiki/Commons:Bienvenido",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-004",
+   "consulta": "luz natural fotografía celular hora dorada luz dura suave principiantes (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Hb7Kse_69sA",
+    "https://www.youtube.com/shorts/F84r53m94nE",
+    "https://www.youtube.com/watch?v=Z6mdrlXh06o",
+    "https://www.youtube.com/shorts/_bGB-KYmsvs",
+    "https://www.youtube.com/watch?v=L1p1kld8csg",
+    "https://www.youtube.com/watch?v=Rh8WfGfyBVU",
+    "https://www.youtube.com/watch?v=7DxZrcG6VJM",
+    "https://youtube.com/watch?pp=0gcJCa0JAYcqIYzv&v=39cULIJ1q0o",
+    "https://www.youtube.com/watch?v=AEs_v3faTfs",
+    "https://www.youtube.com/watch?v=sCyZc1dyzt4"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "composición fotográfica regla de los tercios líneas guía encuadre fotos con el móvil (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=vQsLcEJkF6c",
+    "https://m.youtube.com/watch?v=ed3BioOhfhQ",
+    "https://www.youtube.com/shorts/7EC6g2k_5ks",
+    "https://www.youtube.com/watch?v=2k0n_Sz_39Q",
+    "https://www.youtube.com/watch?v=Up-jAVRisQQ",
+    "https://www.youtube.com/watch?v=Ebd-P77YcVQ",
+    "https://www.youtube.com/watch?v=uS9IzIBuARk",
+    "https://www.youtube.com/watch?v=CLz084Frx08",
+    "https://www.youtube.com/watch?v=21ZAuUICla8",
+    "https://www.youtube.com/watch?v=NSa3PnsRE3g"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "editar fotos en el celular Snapseed tutorial principiantes en español (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Jym3_bYMDxU",
+    "https://www.youtube.com/watch?v=5ebhIyomAW0",
+    "https://www.youtube.com/watch?v=jX-c92DYCLs",
+    "https://www.youtube.com/watch?v=HVFdpnsoCdk",
+    "https://www.youtube.com/watch?v=tU0ZNL2Cqvw",
+    "https://www.youtube.com/watch?v=FAQya9OXR9M",
+    "https://www.youtube.com/watch?v=mdJYHpd3z48",
+    "https://www.youtube.com/watch?v=tPLl9zSv-eA",
+    "https://www.youtube.com/watch?v=IDHnRmq1VZo",
+    "https://www.youtube.com/watch?v=f10Roie996o"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "https://commons.wikimedia.org/wiki/Commons:Primeros_pasos",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://commons.wikimedia.org/wiki/Commons:First_steps/Contributing/es",
+    "https://commons.wikimedia.org/wiki/Special:UploadWizard"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "composición fotográfica para principiantes líneas guía encuadre simetría fondo fotos celular 2024 (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=e68l9G4VQ-k",
+    "https://www.youtube.com/watch?v=PM6DLL_CQes",
+    "https://www.youtube.com/watch?v=nSRPcVk8s0g",
+    "https://www.youtube.com/watch?v=PncEPu6Gv24",
+    "https://www.youtube.com/watch?v=Gc2CdryIct8",
+    "https://www.youtube.com/watch?v=iHHk6wN_QHs&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://www.youtube.com/shorts/kvHFzBWOZEU",
+    "https://www.youtube.com/watch?v=zfRSGEzcYCc",
+    "https://www.youtube.com/watch?v=DAkudnpaPLI",
+    "https://www.youtube.com/watch?v=8fpK0XJl-qM"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "cámara del celular lente gran angular teleobjetivo zoom modo retrato cuándo usar cada uno (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=1PO7KPUHPIg",
+    "https://www.youtube.com/watch?v=hYnJPph_4f4",
+    "https://www.youtube.com/watch?v=ZjuM-gvbAJM",
+    "https://www.youtube.com/watch?v=EUmMuBCOq6M",
+    "https://www.youtube.com/watch?v=zNYsRqk8Mog",
+    "https://www.youtube.com/watch?v=FlpNpehgZOE",
+    "https://www.youtube.com/watch?v=-igrE1H0OnA",
+    "https://www.youtube.com/watch?v=c7VV5QCmvyk",
+    "https://www.youtube.com/watch?v=0CqtqvIMySQ",
+    "https://www.youtube.com/watch?v=qkv-4sIug30"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "toca para enfocar bloquear enfoque y exposición AE/AF cámara iPhone Android tutorial (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=4RqR_OgjXc4",
+    "https://www.youtube.com/watch?v=oz4Wd70wl1I",
+    "https://www.youtube.com/watch?v=4Po-Wj20qt8",
+    "https://www.youtube.com/watch?v=nHJisrA6Mfo",
+    "https://www.youtube.com/watch?v=5zCYjzOCWxE",
+    "https://www.youtube.com/watch?v=VaI2gVgd2yg",
+    "https://www.youtube.com/watch?v=pybdkgMS6Ds",
+    "https://m.youtube.com/watch?pp=ygURI2FyYXZ2aWFhbmV4cG9zZWQ%3D&v=nHJisrA6Mfo",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=ca7BrpiAxJk",
+    "https://www.youtube.com/watch?v=17Gr6bVF8Tc&vl=en-US"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "Snapseed curso completo editar fotos móvil enderezar recortar luminosidad contraste 2023 (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=r02xrl_BdBs",
+    "https://www.youtube.com/watch?v=GQZr8Xq7E2A",
+    "https://www.youtube.com/watch?v=dbZhqlvc-7A",
+    "https://www.youtube.com/watch?v=dwFq4DINYzo",
+    "https://www.youtube.com/watch?v=Hg-MrdsExlU",
+    "https://www.youtube.com/playlist?list=PL1FjVBYiUdJ_WacrVtVda5-J68yRC-tiC",
+    "https://www.youtube.com/watch?v=KP8l4v5zgPc&vl=en",
+    "https://www.youtube.com/watch?v=JVRDwblwSq0",
+    "https://www.youtube.com/playlist?list=PLvnkiiIjVHo-9LtGqdjjBt9cASbAZ34ih",
+    "https://www.youtube.com/shorts/gJ5qNuGW9EI"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "editar fotos con el celular gratis Snapseed tutorial completo paso a paso (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=YN2z23zE4lk",
+    "https://www.youtube.com/watch?v=1ePOV8rH78Q",
+    "https://www.youtube.com/watch?v=EXK38AcXIJ0",
+    "https://www.youtube.com/watch?v=GQZr8Xq7E2A",
+    "https://www.youtube.com/watch?v=HVFdpnsoCdk",
+    "https://www.youtube.com/watch?v=dwFq4DINYzo",
+    "https://www.youtube.com/watch?v=44rGcOSDA00",
+    "https://www.youtube.com/watch?v=NFm16poF38M",
+    "https://www.youtube.com/watch?v=VNjCpi7fVNU",
+    "https://www.youtube.com/watch?v=FAQya9OXR9M"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "cómo sacar mejores fotos con tu celular trucos enfoque exposición luz composición curso (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=IPAXjN1HeG0",
+    "https://www.youtube.com/watch?v=PM6DLL_CQes",
+    "https://youtube.com/watch?pp=0gcJCbAJAYcqIYzv&v=oaTiWQt_K1s",
+    "https://www.youtube.com/watch?v=3mSyClZnJLc",
+    "https://www.youtube.com/watch?v=FYxc3NnEcHw",
+    "https://www.youtube.com/watch?v=_SKK67m-4pg",
+    "https://www.youtube.com/watch?v=aXV6R9CsqLo",
+    "https://www.youtube.com/playlist?list=PLKrIQ-wOJ94C6Mh4Bh2NdoXPHfVRVGte-",
+    "https://www.youtube.com/watch?v=v0JPHBR-MOg",
+    "https://www.youtube.com/watch?v=krnwo18wj_Y"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "ángulos de cámara en fotografía con celular perspectiva contrapicado picado a nivel de ojos (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=BL3zPzaEnro",
+    "https://www.youtube.com/watch?v=Dt4DWdSg5v0",
+    "https://www.youtube.com/watch?v=i5JOucpSZbM",
+    "https://www.youtube.com/watch?v=dpIEuP2Np2k",
+    "https://www.youtube.com/watch?v=OrLZ2CT6H7A",
+    "https://www.youtube.com/watch?v=S5MH3srlu28",
+    "https://www.youtube.com/shorts/8LPSZRXDDz0",
+    "https://www.youtube.com/shorts/zd7BjRMDogM?cbrd=1",
+    "https://www.youtube.com/shorts/1kR2CiYh5c4",
+    "https://m.youtube.com/watch?v=KbIXRAauYdI"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "para qué sirve cada lente del celular ultra gran angular principal telefoto macro explicado (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=hYnJPph_4f4",
+    "https://www.youtube.com/watch?v=wN9aKaWhexc",
+    "https://www.youtube.com/watch?v=jYIF5iaOSCk",
+    "https://www.youtube.com/watch?v=_KjPTm9fGiA",
+    "https://www.youtube.com/watch?v=_9py-449cWc",
+    "https://www.youtube.com/watch?v=0CqtqvIMySQ",
+    "https://www.youtube.com/watch?v=qqlDnVdU_os",
+    "https://www.youtube.com/watch?v=xe7a-yhuQJo",
+    "https://www.youtube.com/watch?v=Ck89PP8GtLw",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=8EsI4rjjtqE"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "tutorial Snapseed 2023 editar fotos móvil curva selectivo pincel detalles principiantes español (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=J_J9zH3utTA",
+    "https://www.youtube.com/watch?v=zYBT855zyCg",
+    "https://www.youtube.com/watch?v=xVyZKISjp9k",
+    "https://www.youtube.com/watch?v=z1Y3GGNFZWA",
+    "https://www.youtube.com/watch?v=GSiNuEkouNc",
+    "https://www.youtube.com/watch?v=x2o039FROtc",
+    "https://www.youtube.com/watch?v=QPqDF59slaI",
+    "https://www.youtube.com/watch?v=XKTeTC4-rpQ",
+    "https://www.youtube.com/playlist?list=PLkwUx9A3diqplhjcgTD4t2LXE4ouEkLLN",
+    "https://youtube.com/watch?pp=ygUNI3NuYXBzZWVkaWtrYQ%3D%3D&v=LO4qA-_FUVk"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "Apple Soporte cómo editar fotos en el iPhone recortar enderezar ajustar luz (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=aJHwgVMASdE",
+    "https://www.youtube.com/watch?v=GnB4nvgzBY4",
+    "https://www.youtube.com/watch?v=HylL3JMI0FY",
+    "https://www.youtube.com/watch?v=RM0XWJm_MJQ",
+    "https://www.youtube.com/watch?v=eOStPyBfZ3M",
+    "https://www.youtube.com/watch?v=6vb5IgMq82U",
+    "https://www.youtube.com/watch?v=0ZDArj0rMA8",
+    "https://www.youtube.com/watch?v=i-bopc6EoV8",
+    "https://www.youtube.com/watch?v=oWWFZvAmhYA&vl=en",
+    "https://m.youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=sFGvHkPFSmM"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "Google Fotos editor tutorial recortar enderezar brillo contraste sombras Android español (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=rIjc7H65ZcU",
+    "https://www.youtube.com/watch?v=7GF1c_lYvzE",
+    "https://www.youtube.com/watch?v=K6lmhWWsiVU",
+    "https://www.youtube.com/watch?v=xngmKZIWUiU",
+    "https://www.youtube.com/watch?v=H1EMIJxhxI8",
+    "https://www.youtube.com/watch?v=ALrxzZmB-Jw",
+    "https://www.youtube.com/watch?v=tPXRD16WybY",
+    "https://www.youtube.com/watch?v=sKGOq7InP7U",
+    "https://www.youtube.com/watch?v=YyDsCAVytyc&vl=en-US",
+    "https://m.youtube.com/watch?v=_pqBuXc0Grg"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "Snapseed tutorial 2024 cómo editar fotos desde cero Android iPhone (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=f-zbCe72Baw",
+    "https://www.youtube.com/watch?v=YN2z23zE4lk",
+    "https://www.youtube.com/watch?v=izzMiI9t9kw",
+    "https://www.youtube.com/watch?v=BRpLLqNlPjA",
+    "https://www.youtube.com/watch?v=GQZr8Xq7E2A",
+    "https://www.youtube.com/watch?v=CCOlVPLP9Xw",
+    "https://www.youtube.com/watch?v=kQMdOVkhIGU",
+    "https://www.youtube.com/watch?v=h2tXKFI3cXg",
+    "https://www.youtube.com/watch?v=l7ObLWZc_TI",
+    "https://www.youtube.com/playlist?list=PLvnkiiIjVHo-9LtGqdjjBt9cASbAZ34ih"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "Lightroom móvil gratis tutorial editar fotos celular principiantes español 2023 (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=8KkkF8w0x14",
+    "https://www.youtube.com/watch?v=RoFLODAwszI",
+    "https://www.youtube.com/watch?v=egjWhlrDr7o",
+    "https://www.youtube.com/watch?v=MU90sq6T-hY",
+    "https://www.youtube.com/watch?v=NqWz6JknwDQ",
+    "https://www.youtube.com/watch?v=IWDNY0bj00M",
+    "https://www.youtube.com/watch?v=F2MFWHBHUxE",
+    "https://www.youtube.com/watch?v=V4zuUxUypZ8",
+    "https://www.youtube.com/watch?v=yqvpCaFp948",
+    "https://www.youtube.com/watch?v=C1G0HOCBLb4"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "cámara ultra gran angular vs zoom 2x 3x celular cuándo usar cada lente fotografía móvil tutorial (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=3FqRMi9laPo",
+    "https://www.youtube.com/watch?v=_KjPTm9fGiA",
+    "https://www.youtube.com/watch?v=iPRDFoIcWwE",
+    "https://www.youtube.com/watch?v=0CqtqvIMySQ",
+    "https://www.youtube.com/watch?v=1a7cdB_KfZE",
+    "https://www.youtube.com/watch?v=L8q3vk9ibh4",
+    "https://www.youtube.com/watch?v=qqlDnVdU_os",
+    "https://www.youtube.com/watch?v=-XkivEmyGHo",
+    "https://www.youtube.com/shorts/w0IgTwNyTuY",
+    "https://www.youtube.com/shorts/9nhGGbECvl0"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "Adobe Lightroom móvil gratis app editar fotos plan gratuito Android iOS (allowed_domains adobe.com, apps.apple.com, play.google.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.adobe.com/products/photoshop-lightroom/mobile.html",
+    "https://helpx.adobe.com/lightroom/mobile/get-started/download-and-install-lightroom.html",
+    "https://helpx.adobe.com/lightroom/mobile/app-subscriptions-and-account/upgrade-to-paid-subscription.html",
+    "https://helpx.adobe.com/lightroom/mobile/get-started/adobe-lightroom-on-mobile-faq.html",
+    "https://www.adobe.com/ie/products/photoshop-lightroom/mobile.html",
+    "https://www.adobe.com/pr/products/photoshop-lightroom/mobile.html",
+    "https://helpx.adobe.com/br/mobile-apps/help/lightroom-mobile-faq.html",
+    "https://helpx.adobe.com/cl/mobile-apps/help/lightroom-mobile-faq.html",
+    "https://helpx.adobe.com/it/mobile-apps/help/lightroom-mobile-faq.html",
+    "https://www.adobe.com/br/products/photoshop-lightroom/mobile.html"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "https://www.adobe.com/products/photoshop-lightroom/mobile.html",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-024",
+   "consulta": "Leo Baquero CURSO GRATIS PARA EDITAR FOTOS CON MÓVIL Parte 3/4 Parte 4/4 Lightroom Mobile (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=AVporYn5j6s",
+    "https://www.youtube.com/watch?v=gk4XMkYqWPY",
+    "https://www.youtube.com/watch?v=NqWz6JknwDQ",
+    "https://www.youtube.com/watch?v=F2MFWHBHUxE",
+    "https://www.youtube.com/watch?v=_IB35D6mhCU",
+    "https://www.youtube.com/watch?v=bNyi5jEivmE",
+    "https://www.youtube.com/watch?v=TMiN0RzUCOA",
+    "https://www.youtube.com/watch?v=RoFLODAwszI",
+    "https://www.youtube.com/watch?v=cYZHnR9ar1U",
+    "https://www.youtube.com/playlist?list=PLeKnkpXojs3T2CBqzfwUcwh1z0cjqTBuM"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "cómo elegir tus mejores fotos seleccionar descartar edición fotográfica serie fotográfica coherente (allowed_domains youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=9_-iPlJ_hoY",
+    "https://www.youtube.com/watch?v=YlSa8VfljsM",
+    "https://www.youtube.com/watch?v=PZNJqiEj74E",
+    "https://www.youtube.com/watch?v=uE6u8yZ--No",
+    "https://www.youtube.com/watch?v=W1xdXapMr4M",
+    "https://www.youtube.com/watch?v=83h7mBd_V6Q",
+    "https://www.youtube.com/watch?v=D0EtPeAtO7s",
+    "https://www.youtube.com/watch?v=2N23aKz-y5M",
+    "https://www.youtube.com/watch?v=Op4lX-mgbsM",
+    "https://www.youtube.com/playlist?list=PLDT4nkBmCHy5QUvmXNAwEOGaICuyO9VVF"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "Wikimedia Commons Bienvenido subir archivos propios licencia libre (allowed_domains commons.wikimedia.org)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://commons.wikimedia.org/wiki/Commons:Welcome/es",
+    "https://commons.wikimedia.org/wiki/Commons:First_steps/Uploading_files/es",
+    "https://commons.wikimedia.org/wiki/Commons:FAQ/es",
+    "https://commons.wikimedia.org/wiki/Commons:Upload",
+    "https://commons.wikimedia.org/wiki/Commons:First_steps/Contributing/es",
+    "https://commons.wikimedia.org/wiki/Commons:Copyright_tags/es",
+    "https://commons.wikimedia.org/wiki/Commons:Benvenuto",
+    "https://commons.wikimedia.org/wiki/Commons:Welcome/an",
+    "https://commons.wikimedia.org/wiki/Commons:V%C3%A4lkommen",
+    "https://commons.wikimedia.org/wiki/Commons:Licensmallar"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "https://commons.wikimedia.org/wiki/Commons:First_steps/Contributing/es",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://commons.wikimedia.org/wiki/Commons:First_steps/Account/es",
+    "https://commons.wikimedia.org/wiki/Commons:First_steps/Uploading_files/es",
+    "https://commons.wikimedia.org/wiki/Special:UploadWizard"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "https://commons.wikimedia.org/wiki/Commons:Welcome/es",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-029",
+   "consulta": "https://commons.wikimedia.org/wiki/Commons:First_steps/Uploading_files/es",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-030",
+   "consulta": "curso gratis fotografía con celular constancia gratuita en español Capacítate para el empleo Santander Open Academy",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://cursa.app/es/curso-gratis/fotografia-usando-celular-cdii",
+    "https://hotmart.com/es/marketplace/productos/hagsxd-fotografia-con-celular-3i68z/K97404465O",
+    "https://www.edx.org/es/aprende/fotografia",
+    "https://www.baenegocios.com/sociedad/este-curso-gratuito-te-ensena-fotografia-con-el-celular-desde-cero-20250611-0004.html",
+    "https://alison.com/es/curso/fotografia-digital-principiante",
+    "https://edx.org/es/course/fundamentos-de-fotografia-documental",
+    "https://www.baenegocios.com/amp/Este-curso-gratuito-te-ensena-fotografia-con-el-celular-desde-cero-20250611-0004/",
+    "https://pe.linkedin.com/in/oscarsaavedrasocola/en",
+    "https://hotmart.com/es/marketplace/productos/domina-la-fotografia-movil-y-mejora-tu-marketing-digital/K103453573R",
+    "https://alison.com/es/curso/fotografia-digital-para-principiantes",
+    "https://dev8.alison.com/es/curso/fotografia-de-paisajes-conceptos-basicos-del-equipo-enfoque-y-filtros",
+    "https://alison.com/es/cursos/introduccion-a-la-fotografia-digital/contenido",
+    "https://www.g-talent.net/collections/imagenes-y-videos/products/fotografia-con-tu-celular-captura-imagenes-profesionales",
+    "https://www.g-talent.net/collections/cursos-nuevos/products/fotografia-con-tu-celular-captura-imagenes-profesionales",
+    "https://www.g-talent.net/collections/best-selling-collection/products/fotografia-con-tu-celular-captura-imagenes-profesionales",
+    "https://cursa.app/es/fotografia-es"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "curso de fotografía básica gratis certificado gratuito español aprende.org OR saberes.gob.mx OR capacitateparaelempleo.org",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.edx.org/es/aprende/fotografia",
+    "https://cursa.app/es/curso-gratis/fotografia-hjj",
+    "https://alison.com/es/curso/fotografia-digital-principiante",
+    "https://edutin.com/curso-de-fotografia-basica-2355",
+    "https://alison.com/es/cursos-de-certificado/fotografia",
+    "https://alison.com/es/curso/fotografia-de-paisajes-conceptos-basicos-del-equipo-enfoque-y-filtros",
+    "https://dev8.alison.com/es/curso/fotografia-de-paisajes-conceptos-basicos-del-equipo-enfoque-y-filtros",
+    "https://edutin.com/curso-de-Fotografia-2079",
+    "https://www.edutin.com/curso-de-fotografia",
+    "https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-2025/especialidades/IMST0007.pdf",
+    "https://edutin.com/cursos/view/2355",
+    "https://alison.com/es/etiquetar/fotografía",
+    "https://udemy.com/course/fundamentos-de-la-fotografia-spanish/",
+    "https://www.g-talent.net/collections/catalogo-vendidos-fb/products/aprende-fotografia-digital-desde-cero-de-novato-a-pro"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 25,
+  "usd": null,
+  "segundos": null,
+  "fetches": 119
+ }
+}
