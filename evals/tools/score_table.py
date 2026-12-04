@@ -21,6 +21,7 @@ steps left out as `sin dato`.
 --v23 (judge-v2.md v2.3): the same tables with the graded D7 of walk_score.py (version "2.3"). The detail lines add
 the `comprueba` counts, the project factors d, f and m, and the verified-only D7. On a v2.2 output it gives the v2.3
 formula over v2.2 cells (`sí` and `real` at full credit), which is an upper bound, not a v2.3 judgement.
+--v24 (judge-v2.md v2.4): the v2.3 tables with the proportional open-practice adjustment (walk_score.py "2.4").
 v2.2.1: a D7 with fewer than 3 steps with data is `sin dato` (None). The table shows it as such; that route's score
 uses only the dimensions with data (weights renormalized) and carries a `*`; averages and gaps skip it.
 """
@@ -179,10 +180,10 @@ def avg(rows, k):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     bench = "--benchmark" in sys.argv[1:]
-    if "--v22" in sys.argv[1:] or "--v23" in sys.argv[1:]:
+    if {"--v22", "--v23", "--v24"} & set(sys.argv[1:]):
         judges = {}
         cur = load(json.load(open(args[0], encoding="utf-8")), args[1], args[2], True, judges,
-                   "2.3" if "--v23" in sys.argv[1:] else "2.2")
+                   walk_score.version_flag(sys.argv[1:]))
         if not cur:
             raise SystemExit(f"no judge outputs for {args[2]}")
         if bench:

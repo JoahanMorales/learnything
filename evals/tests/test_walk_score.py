@@ -293,5 +293,43 @@ class V23Tests(unittest.TestCase):
         self.assertAlmostEqual(walk_score.detail(text, version="2.3")["D7"]["valor"], 4.0)
 
 
+class V24Tests(unittest.TestCase):
+    """judge-v2.md v2.4: the open-practice adjustment of the first third is proportional; the rest is v2.3."""
+
+    DATOS = "proyecto=no · proyecto_inicia=— · primer_resultado_pct=5"
+
+    def d7(self, rows, version="2.4"):
+        return walk_score.detail(table(*rows) + f"Datos: {self.DATOS}" + chr(10), version=version)["D7"]
+
+    def test_open_practice_in_first_third_is_penalized_by_its_share(self):
+        rest = [row23(n) for n in range(5, 13)]
+        one = [row23(1, apoyo="abierto"), row23(2), row23(3), row23(4)] + rest
+        two = [row23(1, apoyo="abierto"), row23(2, apoyo="abierto"), row23(3), row23(4)] + rest
+        full = [row23(n, apoyo="abierto") for n in range(1, 5)] + rest
+        self.assertAlmostEqual(self.d7(one)["valor"], 3.0 - 0.25)
+        self.assertAlmostEqual(self.d7(two)["valor"], 3.0 - 0.5)
+        self.assertAlmostEqual(self.d7(full)["valor"], 2.0)
+
+    def test_open_first_third_and_guided_last_third_do_not_add_up_the_larger_one_counts(self):
+        rows = ([row23(1, apoyo="abierto"), row23(2), row23(3), row23(4)] + [row23(n) for n in range(5, 9)]
+                + [row23(n, apoyo="guiado") for n in range(9, 13)])
+        self.assertAlmostEqual(self.d7(rows)["valor"], 2.0)   # guided: 2 * 1 - 1 = 1 > open: 0.25
+        rows[-1] = row23(12)
+        self.assertAlmostEqual(self.d7(rows)["valor"], 3.0 - 0.5)   # guided 3 of 4: 0.5 > open 0.25
+        rows[-2] = row23(11)
+        self.assertAlmostEqual(self.d7(rows)["valor"], 3.0 - 0.25)  # guided 2 of 4: 0 < open 0.25
+
+    def test_a_sin_dato_step_of_the_first_third_leaves_the_share(self):
+        rows = [row23(1, apoyo="abierto"), row23(2, apoyo="sin dato"), row23(3)] + [row23(n) for n in range(4, 10)]
+        self.assertAlmostEqual(self.d7(rows)["valor"], 3.0 - 0.5)
+
+    def test_v23_keeps_the_whole_point_and_everything_else_is_equal(self):
+        rows = [row23(1, apoyo="abierto"), row23(2), row23(3), row23(4)] + [row23(n) for n in range(5, 13)]
+        self.assertAlmostEqual(self.d7(rows, "2.3")["valor"], 2.0)
+        same = [row23(1), row23(2, comprueba="declarada"), row23(3, comprueba="sin abrir"), row23(4, comprueba="débil")]
+        a, b = self.d7(same, "2.3"), self.d7(same, "2.4")
+        self.assertEqual((a["valor"], a["verificado"], a["v"], a["p"]), (b["valor"], b["verificado"], b["v"], b["p"]))
+
+
 if __name__ == "__main__":
     unittest.main()

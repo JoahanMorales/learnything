@@ -26,12 +26,15 @@ v2.3 (judge-v2.md §v2.3, `--v23` or version="2.3"): credit is graded instead of
        -1 if more than 2 steps in a row have produce = sigue or consume
   D7 verificado (reported, not scored): the same formula with only verified credit (débil, declarada and sin abrir
        count 0; persona counts as sin destinatario).
-  D8 is the same in both versions.
+  D8 is the same in every version.
+v2.4 (judge-v2.md §v2.4, `--v24` or version="2.4"): the v2.3 formula with one change in the support adjustment:
+       -o, o = share of the first-third steps with data whose apoyo = abierto (v2.3: a whole -1 for any), and
+       -max(0, 2g - 1) for the guided last third; the two do not add up, the larger one counts.
 A cell `sin dato` takes the step out of the count it belongs to (produce, comprueba, valor: v · puedo: a and t) and
 breaks a run of passive steps. Thirds: with N rows, the first third is steps 1..max(1, N // 3) and the last third the
 final max(1, N // 3) rows.
 
-Usage: python -X utf8 -I evals/tools/walk_score.py JUDGE.md [DATOS.json CODE] [--v23]
+Usage: python -X utf8 -I evals/tools/walk_score.py JUDGE.md [DATOS.json CODE] [--v23 | --v24]
 """
 import itertools
 import json
@@ -198,8 +201,9 @@ def _factible(rows):
     return sum(r["puedo"] != "atorado" for r in data) / len(data) if data else None
 
 
-def d7_v23(rows, datos):
-    """v2.3: graded credit per step and per project (module docstring). Also the verified-only D7."""
+def d7_v23(rows, datos, abierto_proporcional=False):
+    """v2.3: graded credit per step and per project (module docstring). Also the verified-only D7.
+    abierto_proporcional (v2.4): the open-practice adjustment is the share of open steps in the first third."""
     k = _third(rows)
     data = [r for r in rows if None not in (r["produce"], r["comprueba"], r["valor"])]
     cuenta = {c: sum(r["comprueba"] == c for r in data) for c in VOCAB["comprueba"] + ("no abierta",)}
@@ -235,7 +239,17 @@ def d7_v23(rows, datos):
     abiertos = [r["n"] for r in rows[:k] if r["apoyo"] == "abierto"]
     tail = [r["apoyo"] for r in rows[-k:] if r["apoyo"] is not None]
     g = sum(a == "guiado" for a in tail) / len(tail) if tail else 0.0
-    if abiertos:
+    if abierto_proporcional:
+        head = [r["apoyo"] for r in rows[:k] if r["apoyo"] is not None]
+        o = len(abiertos) / len(head) if head else 0.0
+        if o > 0 and o >= 2 * g - 1:
+            ajustes.append(f"-{o:.2f} práctica abierta en {o * 100:.0f} % del primer tercio "
+                           f"(paso{'s' if len(abiertos) > 1 else ''} {', '.join(map(str, abiertos))})")
+            total += o
+        elif 2 * g - 1 > 0:
+            ajustes.append(f"-{2 * g - 1:.2f} último tercio guiado en {g * 100:.0f} %")
+            total += 2 * g - 1
+    elif abiertos:
         ajustes.append(f"-1 práctica abierta en el primer tercio (paso {abiertos[0]})")
         total += 1
     elif 2 * g - 1 > 0:
@@ -268,20 +282,27 @@ def d8(rows, datos):
 
 def detail(text, datos=None, version="2.2"):
     """D7, D8 and their inputs for one judge output; `datos` replaces a missing `Datos:` line.
-    version "2.2" reproduces the published v2.2 tables; "2.3" uses the graded D7."""
+    version "2.2" reproduces the published v2.2 tables; "2.3" uses the graded D7; "2.4" the graded D7 with the
+    proportional open-practice adjustment."""
     rows = parse_rows(text)
     datos = parse_datos(text) or datos
     if datos is None:
         raise ValueError("sin línea `Datos:` ni datos aparte")
-    return {"D7": (d7_v23 if version == "2.3" else d7)(rows, datos), "D8": d8(rows, datos), "sin_dato": sin_dato(rows), "pasos": len(rows),
+    d7_fn = {"2.3": d7_v23, "2.4": lambda r, d: d7_v23(r, d, abierto_proporcional=True)}.get(version, d7)
+    return {"D7": d7_fn(rows, datos), "D8": d8(rows, datos), "sin_dato": sin_dato(rows), "pasos": len(rows),
             "datos": datos}
+
+
+def version_flag(argv):
+    """Formula version named by the flags: --v24, --v23, or 2.2 (the published v2.2 tables)."""
+    return "2.4" if "--v24" in argv else "2.3" if "--v23" in argv else "2.2"
 
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     text = open(args[0], encoding="utf-8").read()
     datos = json.load(open(args[1], encoding="utf-8")).get(args[2]) if len(args) > 2 else None
-    print(json.dumps(detail(text, datos, "2.3" if "--v23" in sys.argv[1:] else "2.2"), ensure_ascii=False, indent=1))
+    print(json.dumps(detail(text, datos, version_flag(sys.argv[1:])), ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
