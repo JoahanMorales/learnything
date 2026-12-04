@@ -1,0 +1,3096 @@
+{
+ "tema_id": "T11",
+ "generador": "agente-r4 (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Ruta de 72.63 h (≈7.3 semanas a 10 h por semana), dentro del tope de 12 semanas (120 h) de «extensa»; estudio = 29 % de las horas. No hay temario fijo: mapa_temario lista 15 bloques esenciales de ML aplicado para alguien que ya sabe Python (supervisado, evaluación, modelos clásicos, no supervisado, redes y CNN, equidad, entrega). Quedan fuera por alcance: texto y transformers, aprendizaje por refuerzo y series de tiempo.\nPrimer resultado visible: paso 2, a las 4.7 h (≈6 % de las horas): una gráfica de la tasa de accidentes con víctimas por tipo de accidente con datos reales de INEGI; el primer modelo (paso 5) queda listo a las 10.4 h.\nDatos: INEGI ATUS 2025, descargado hoy (zip de unos 120 MB; atus_anual_2025.csv con 380,391 filas, igual al total publicado por INEGI). Todas las cifras esperadas de las prácticas las calculé hoy con Python 3.12.4, pandas 2.2.3, scikit-learn 1.6.1, NumPy 1.26.4 y torch 2.8.0 (CPU) sobre ese CSV (Yucatán, CVE_ENT 31); con otras versiones pueden moverse unas milésimas, por eso cada cifra lleva tolerancia. Cifras copiadas de una página: 380,391 (INEGI, página abierta en el navegador) y 9,360 / 43.2 % / 59.5 % / 57.4 % / 22.3 % (README de Luisaftr/Real-Data-Case, navegador), que además recalculé con el CSV. Las salidas de las soluciones de Inria (0.766, 0.874 ± 0.003, 0.622 ± 0.136...) las leí con WebFetch.\nComprobaciones: 6 con solución publicada de Inria (pasos 5 a 9 y 11), 1 dato conocido (paso 2), 2 publicación (pasos 4 y 23), 1 persona (paso 22) y 13 autocontenidas con valores calculados (pasos 1, 3, 10, 12 a 21). Lo que no pude abrir ni verificar: si la constancia propia de Kaggle tiene página pública por defecto (paso 23: se declara que el resultado se ve dentro de la cuenta); la sesión con otra persona del paso 22 (no se puede comprobar de antemano); Binder y el uso de los cuadernos de Inria en una máquina local (los ejercicios de Inria se abren en su página y se corren pegando el código en tu cuaderno o clonando https://github.com/INRIA/scikit-learn-mooc/, cuyos datos están en su carpeta datasets/; no corrí esos cuadernos). Ningún paso con cita de página depende de ver un video.\nExcepciones y riesgos declarados: (1) el Ejercicio M1.05 (paso 7) y la búsqueda en malla del paso 12 usan HistGradientBoosting como caja cerrada antes de explicarlo en el paso 15; (2) la regresión logística se usa en los pasos 7 a 10 antes de su explicación del paso 11; (3) F.cross_entropy y load_digits del paso 20 no los enseña un recurso citado: la práctica los nombra; (4) los módulos de clustering y reducción de dimensiones de Inria están marcados «en desarrollo» en el sitio; (5) los cuadernos y ejercicios de Inria usan sus propios conjuntos (censo de adultos, transfusión de sangre, pingüinos), no ATUS, por eso cada paso lleva además su práctica sobre ATUS; (6) las diapositivas y los videos del MOOC en YouTube y los cuestionarios no se citan (las soluciones de los cuestionarios no son públicas); (7) un repositorio de GitHub de cuenta nueva puede quedar limitado.\nAutoridad (selfcheck del script): en bruto, 25 de 46 recursos (54 %) salen «sin señal»; 22 son del MOOC de Inria, el curso base declarado en cada `por_que` (escrito por desarrolladores principales de scikit-learn según learninglab.inria.fr; inria.github.io no está en la lista de dominios del script, regla 30 de instituciones), y el autor Inria queda en 49 % por ser el curso base. Los 3 restantes (Molnar ×1, Kaggle ×2) no son universidades y quedan sin señal (3 de 46, 6.5 %); a McKinney le puse su señal observada en Goodreads (4.17 con 186 reseñas, edición 3.ª), con lo que el script lo cuenta como alta. Vigencia: Pro Git v2 (2014) y el video de Dot CSV (2020) llevan su razón escrita; el resto es de 2022 o posterior. Español: Pro Git (4 páginas), Dot CSV y la página de equidad de Google en español (traducción de la versión en inglés) suman 6 de 46 recursos; el resto es inglés porque el orden pedido es en, es y no encontré equivalentes en español de la misma calidad abiertos y vigentes.\nPasada de horas: medí con la tabla (prosa ÷200, texto con código o fórmulas ÷100, video ×1.25 o ×1.5 si se programa, instalar 20–30 min, cuenta 10–15 min, primera publicación 20–30 min). Recortes por esa pasada: el paso 8 pasó de ≈7,000 a ≈5,800 palabras (se omiten «Contents» y «More detail regarding cross_validate», que repetían el paso 6), el tramo de MLP del paso 19 de ≈3,060 a ≈770 palabras (se omite lo que micrograd ya mostró), el de tensores del paso 18 a las secciones que usa la práctica y el de d2l LeNet a 2 secciones. Total 72.23 h contra el tope de 120 h; no alargué la ruta.\nPasos con 3 recursos: el 3 (instalar Git, git init y clone, ciclo add/commit: tres cosas distintas) y el 9 (métricas, fuga de etiqueta de Google y el ejercicio): excepción deliberada a la regla de 2 recursos.\nCredencial: Kaggle «Machine Learning Explainability» (gratuita, 4 h estimadas, constancia sin examen, según el emisor; página leída hoy). El Open Badge del MOOC de Inria en FUN no entra porque su página no dice el costo. La constancia de Kaggle «Intro to Machine Learning» repetiría lo que la ruta ya enseña. Los pasos con 2 recursos del mismo autor o curso son capítulos o cuadernos distintos de un mismo libro o curso base.",
+ "meta": {
+  "objetivo_final": "Entrenar, evaluar y explicar modelos de aprendizaje automático con scikit-learn y PyTorch sobre datos reales, y entregar un proyecto reproducible que otra persona puede clonar y ejecutar.",
+  "evidencia_final": "Un repositorio público de GitHub con el cuaderno, el script entrenar.py, la tabla de comparación de modelos, un README con sus límites y la sección de equidad, y la confirmación escrita de una persona que lo reprodujo siguiendo solo el README."
+ },
+ "proyecto": {
+  "titulo": "¿Qué accidentes viales dejan víctimas? Un modelo con los datos abiertos de INEGI (ATUS 2025, Yucatán)",
+  "entregable": "Repositorio público de GitHub (atus-victimas-yucatan) con cuaderno de análisis, script entrenar.py, tabla de modelos comparados, README tipo ficha del modelo (datos, resultados, columnas excluidas, equidad, limitaciones) y una reflexión corta.",
+  "destinatario": "Una persona de tu universidad o comunidad de datos (compañero, docente o quien revise portafolios) que clona el repositorio, ejecuta el script con el CSV de INEGI y repite tus cifras; cualquier visitante de GitHub puede abrirlo sin cuenta.",
+  "pasos": [
+   2,
+   3,
+   4,
+   7,
+   9,
+   15,
+   21,
+   22
+  ],
+  "sitio_url": "https://git-scm.com/book/es/v2/GitHub-Mantenimiento-de-un-proyecto",
+  "obtenido_con": "q-016",
+  "verificado": "2026-12-04: la guía de Pro Git abre sin cuenta e indica «New repository» para crear el repositorio. El ejemplo https://github.com/Luisaftr/Real-Data-Case abre sin cuenta, es de estudiantes de TSU en Ciencia de Datos de la UPY, estaba activo en noviembre de 2026 y su README trae la cobertura de Yucatán y las cifras de víctimas. Los datos ATUS 2025 se descargan sin cuenta desde https://www.inegi.org.mx/programas/accidentes/ (pestaña «Datos abiertos»); el archivo atus_anual_2025.csv tiene 380,391 filas, el total que publica INEGI. Sin convocatoria. Riesgo: una cuenta nueva de GitHub puede quedar limitada.",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://git-scm.com/book/es/v2/GitHub-Mantenimiento-de-un-proyecto",
+   "url_ejemplo": "https://github.com/Luisaftr/Real-Data-Case",
+   "vio": "Pro Git (es) 6.3: «Comienza pulsando el botón \"New repository\" en el lado derecho de tu página principal». README del ejemplo: «Cobertura Yucatán (clave 31): 9,360 accidentes en 53 de los 106 municipios» y «43.2% de los accidentes tiene heridos o fallecidos».",
+   "por_que_no": null
+  },
+  "eleccion": "El estado (Yucatán, con las cifras esperadas de la ruta, u otro cambiando CVE_ENT y comparando solo con tu tabla) y, en el paso 15, el modelo que entregas según el criterio que tú escribas."
+ },
+ "credenciales": [
+  {
+   "url": "https://www.kaggle.com/learn/machine-learning-explainability",
+   "nombre": "Kaggle Learn: Machine Learning Explainability (constancia de curso)",
+   "emisor": "Kaggle (Google)",
+   "tipo": "constancia",
+   "costo_usd": 0,
+   "idioma": "en",
+   "que_prueba": "constancia de curso, sin examen supervisado, según el emisor: prueba haber completado 5 lecciones con ejercicios de explicabilidad (importancia por permutación, gráficas parciales, valores SHAP); no prueba el resto de la ruta ni tiene reconocimiento de empleadores verificado",
+   "revisado": "aprox., revisado 2026-12-04",
+   "obtenido_con": "q-019"
+  }
+ ],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Entorno, datos y publicación",
+   "pasos": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "recurso_columna": "Python for Data Analysis, 3.ª ed. (McKinney) y Pro Git"
+  },
+  {
+   "n": 2,
+   "titulo": "El flujo de modelado y cómo evaluarlo",
+   "pasos": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "recurso_columna": "scikit-learn MOOC de Inria"
+  },
+  {
+   "n": 3,
+   "titulo": "Modelos clásicos: lineales, árboles, ensambles y no supervisado",
+   "pasos": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "recurso_columna": "scikit-learn MOOC de Inria"
+  },
+  {
+   "n": 4,
+   "titulo": "Redes neuronales",
+   "pasos": [
+    17,
+    18,
+    19,
+    20
+   ],
+   "recurso_columna": "Dive into Deep Learning (d2l.ai)"
+  },
+  {
+   "n": 5,
+   "titulo": "Equidad, entrega y credencial",
+   "pasos": [
+    21,
+    22,
+    23
+   ],
+   "recurso_columna": "Machine Learning Crash Course (Google)"
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Entorno de trabajo: Python científico y Jupyter",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Instalar pandas, scikit-learn, matplotlib y Jupyter",
+    "Ejecutar un cuaderno de principio a fin"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Datos tabulares con pandas",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Cargar un CSV, filtrar filas y resumir columnas",
+    "Graficar una tasa por categoría"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Control de versiones y publicación con Git y GitHub",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Guardar versiones con commits e ignorar archivos",
+    "Publicar un repositorio público y abrirlo sin sesión"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Aprendizaje supervisado y línea base",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Usar fit, predict y score",
+    "Separar entrenamiento y prueba y comparar contra un clasificador de clase mayoritaria",
+    "Explicar por qué se escala"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Preprocesamiento y pipelines",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Codificar columnas categóricas",
+    "Armar un pipeline con ColumnTransformer"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Generalización y validación cruzada",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Distinguir sobreajuste de subajuste",
+    "Usar ShuffleSplit y curvas de validación"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Métricas de clasificación y fuga de información",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Leer una matriz de confusión, precisión y recall",
+    "Mover el umbral de decisión",
+    "Detectar columnas que filtran la respuesta"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Modelos lineales, descenso del gradiente y regularización",
+   "prerrequisitos": [
+    "c4",
+    "c7"
+   ],
+   "objetivos": [
+    "Calcular un paso de descenso del gradiente a mano",
+    "Controlar el sobreajuste con C"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Ajuste de hiperparámetros",
+   "prerrequisitos": [
+    "c6",
+    "c8"
+   ],
+   "objetivos": [
+    "Usar GridSearchCV sin contaminar la evaluación",
+    "Medir cuánto vale afinar"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Árboles de decisión",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Leer un árbol",
+    "Controlar max_depth y min_samples_leaf"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Ensambles: bagging, bosques y boosting",
+   "prerrequisitos": [
+    "c9",
+    "c10"
+   ],
+   "objetivos": [
+    "Explicar por qué promediar árboles reduce la varianza",
+    "Comparar modelos con el mismo criterio y elegir uno"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Aprendizaje no supervisado: k-means y PCA",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Agrupar con k-means y juzgar con la silueta",
+    "Resumir columnas con PCA"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Retropropagación",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Derivar con la regla de la cadena un grafo de operaciones",
+    "Construir un motor de gradientes mínimo"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Redes neuronales en PyTorch",
+   "prerrequisitos": [
+    "c5",
+    "c13"
+   ],
+   "objetivos": [
+    "Usar tensores y autograd",
+    "Entrenar un perceptrón multicapa con tus datos"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Redes convolucionales",
+   "prerrequisitos": [
+    "c14"
+   ],
+   "objetivos": [
+    "Explicar convolución y pooling",
+    "Entrenar una CNN sobre imágenes pequeñas"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Equidad e interpretación",
+   "prerrequisitos": [
+    "c7",
+    "c8"
+   ],
+   "objetivos": [
+    "Medir el desempeño por grupos",
+    "Interpretar un odds ratio sin atribuir causa"
+   ]
+  },
+  {
+   "id": "c17",
+   "titulo": "Entrega y límites de un modelo",
+   "prerrequisitos": [
+    "c3",
+    "c11",
+    "c16"
+   ],
+   "objetivos": [
+    "Entregar un repositorio reproducible",
+    "Escribir una ficha del modelo con sus límites"
+   ]
+  },
+  {
+   "id": "c18",
+   "titulo": "Explicabilidad con importancia por permutación y SHAP (opcional)",
+   "prerrequisitos": [
+    "c11",
+    "c16"
+   ],
+   "objetivos": [
+    "Explicar predicciones individuales y globales de un modelo de árboles"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Entorno de trabajo, datos tabulares y exploración con pandas",
+   "paso": 2
+  },
+  {
+   "subtema": "Control de versiones y publicación de un proyecto",
+   "paso": 4
+  },
+  {
+   "subtema": "Flujo supervisado: fit, predict y línea base",
+   "paso": 6
+  },
+  {
+   "subtema": "Preprocesamiento de variables numéricas y categóricas con pipelines",
+   "paso": 7
+  },
+  {
+   "subtema": "Generalización: sobreajuste y validación cruzada",
+   "paso": 8
+  },
+  {
+   "subtema": "Métricas de clasificación y fuga de información",
+   "paso": 9
+  },
+  {
+   "subtema": "Modelos lineales: regresión logística, descenso del gradiente y regularización",
+   "paso": 11
+  },
+  {
+   "subtema": "Ajuste de hiperparámetros",
+   "paso": 12
+  },
+  {
+   "subtema": "Árboles de decisión",
+   "paso": 13
+  },
+  {
+   "subtema": "Ensambles: bosques aleatorios y boosting",
+   "paso": 15
+  },
+  {
+   "subtema": "Aprendizaje no supervisado: agrupamiento y reducción de dimensiones",
+   "paso": 16
+  },
+  {
+   "subtema": "Redes neuronales: retropropagación y perceptrón multicapa en PyTorch",
+   "paso": 19
+  },
+  {
+   "subtema": "Redes convolucionales",
+   "paso": 20
+  },
+  {
+   "subtema": "Equidad, interpretación y límites de un modelo",
+   "paso": 21
+  },
+  {
+   "subtema": "Entrega y puesta en producción de un proyecto",
+   "paso": 22
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Tener instalados Python con pandas, scikit-learn, matplotlib y Jupyter, y ejecutar un cuaderno de principio a fin.",
+   "recursos": [
+    {
+     "url": "https://wesmckinney.com/book/preliminaries.html",
+     "tipo": "libro",
+     "titulo": "Python for Data Analysis, 3.ª ed.: Preliminaries (1.4 Installing Necessary Packages)",
+     "autor": "Wes McKinney",
+     "idioma": "en",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: el comando de instalación con conda (conda install -y pandas jupyter matplotlib) y el orden para Windows, Linux y macOS · Autoridad: libro de O'Reilly, 3.ª ed. (agosto de 2022), edición abierta del propio autor Wes McKinney (visto en https://wesmckinney.com/book); valoración 4.17 de 5 con 186 reseñas y 2,493 calificaciones en Goodreads (visto en https://www.goodreads.com/book/show/62227274-python-for-data-analysis) · Vigencia: 2022",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.17,
+      "resenas": 186,
+      "publicado": "2022-08"
+     },
+     "obtenido_con": "q-029",
+     "tramo": "1.4 Installing Necessary Packages, solo la subsección de tu sistema operativo (≈790 palabras)"
+    },
+    {
+     "url": "https://wesmckinney.com/book/python-basics.html",
+     "tipo": "libro",
+     "titulo": "Python for Data Analysis, 3.ª ed.: Python Language Basics, IPython, and Jupyter Notebooks",
+     "autor": "Wes McKinney",
+     "idioma": "en",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo abrir un cuaderno de Jupyter, ejecutar celdas y usar el completado con Tab, que usarás en todos los pasos · Autoridad: libro de O'Reilly, 3.ª ed. (agosto de 2022), edición abierta del propio autor Wes McKinney (visto en https://wesmckinney.com/book); valoración 4.17 de 5 con 186 reseñas y 2,493 calificaciones en Goodreads (visto en https://www.goodreads.com/book/show/62227274-python-for-data-analysis)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.17,
+      "resenas": 186,
+      "publicado": "2022-08"
+     },
+     "obtenido_con": "q-029",
+     "tramo": "«Running the Jupyter Notebook» y «Tab completion» (≈900 palabras)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1 h): instala lo que enseña la sección 1.4 para tu sistema (agrega scikit-learn a la lista de paquetes del mismo comando conda install -y), abre Jupyter y crea el cuaderno atus.ipynb con tres celdas: (1) imprime las versiones de pandas, scikit-learn y matplotlib; (2) define una función media(valores) que calcule la media de una lista sin usar numpy ni statistics; (3) llama media([2, 4, 9]) y media([1, 1, 1, 1]). Comprueba: la celda 1 muestra pandas 2.0 o superior y scikit-learn 1.4 o superior (la ruta se probó con pandas 2.2.3 y scikit-learn 1.6.1); media([2, 4, 9]) da 5.0 y media([1, 1, 1, 1]) da 1.0; y Kernel → Restart & Run All termina sin ningún error. Si algo falla, no sigas: los pasos 2 a 9 corren en este entorno. Sirve para: es el cuaderno atus.ipynb donde cargas, en el paso 2, los datos del proyecto.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": true,
+    "vio": "",
+    "origen": "calculado con Python 3.12 en la terminal: sum([2,4,9])/3 = 5.0 y sum([1,1,1,1])/4 = 1.0"
+   },
+   "horas": {
+    "estudio": 0.28,
+    "practica": 1.0
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Cargar los datos abiertos de accidentes de INEGI, filtrar tu estado, resumirlos con pandas y hacer la primera gráfica del proyecto.",
+   "recursos": [
+    {
+     "url": "https://wesmckinney.com/book/pandas-basics.html",
+     "tipo": "libro",
+     "titulo": "Python for Data Analysis, 3.ª ed.: Getting Started with pandas",
+     "autor": "Wes McKinney",
+     "idioma": "en",
+     "minutos": 65,
+     "costo_usd": 0,
+     "por_que": "Agrega: DataFrame, filtrado con condiciones booleanas, value_counts y estadísticos descriptivos, lo mínimo para explorar una tabla · Autoridad: libro de O'Reilly, 3.ª ed. (agosto de 2022), edición abierta del propio autor Wes McKinney (visto en https://wesmckinney.com/book); valoración 4.17 de 5 con 186 reseñas y 2,493 calificaciones en Goodreads (visto en https://www.goodreads.com/book/show/62227274-python-for-data-analysis)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.17,
+      "resenas": 186,
+      "publicado": "2022-08"
+     },
+     "obtenido_con": "q-029",
+     "tramo": "5.1 DataFrame; 5.2 Indexing, Selection, and Filtering; 5.3 Summarizing and Computing Descriptive Statistics (≈6,500 palabras)"
+    },
+    {
+     "url": "https://wesmckinney.com/book/plotting-and-visualization.html",
+     "tipo": "libro",
+     "titulo": "Python for Data Analysis, 3.ª ed.: Plotting and Visualization",
+     "autor": "Wes McKinney",
+     "idioma": "en",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: gráficas de barras con pandas, para ver una tasa por categoría · Autoridad: libro de O'Reilly, 3.ª ed. (agosto de 2022), edición abierta del propio autor Wes McKinney (visto en https://wesmckinney.com/book); valoración 4.17 de 5 con 186 reseñas y 2,493 calificaciones en Goodreads (visto en https://www.goodreads.com/book/show/62227274-python-for-data-analysis)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.17,
+      "resenas": 186,
+      "publicado": "2022-08"
+     },
+     "obtenido_con": "q-029",
+     "tramo": "«Bar Plots» de 9.2 Plotting with pandas and seaborn (≈960 palabras)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.2 h): 1) En https://www.inegi.org.mx/programas/accidentes/ abre la pestaña «Datos abiertos» y descarga el conjunto de datos en CSV (un zip de unos 120 MB); descomprímelo en una carpeta data/ junto a atus.ipynb (el archivo es atus_anual_2025.csv). 2) Con esta plantilla carga y prepara los datos: df = pd.read_csv('data/atus_anual_2025.csv'); yuc = df[df.CVE_ENT == 31].copy(); yuc['CON_VICTIMAS'] = (yuc.CLASACC != 'Sólo daños').astype(int). 3) Sin mirar el libro calcula con yuc: el número de filas, el porcentaje con víctimas, el porcentaje de accidentes donde MOTOCICLET es mayor que 0 y la tasa de víctimas con y sin motocicleta, y la tasa de víctimas por TIPACCID ordenada de mayor a menor (con un ciclo for y filtros booleanos; si ya conoces groupby, también sirve). 4) Haz una gráfica de barras horizontal de esa tasa por TIPACCID, con título y etiquetas que se lean. Comprueba: len(df) debe ser 380,391, el total nacional de accidentes de tránsito terrestre 2025 que publica INEGI en https://www.inegi.org.mx/temas/accidentes/ ; para Yucatán (CVE_ENT 31) debes obtener 9,360 filas, 43.2 % con víctimas, 59.5 % con motocicleta, y 57.4 % con víctimas con moto contra 22.3 % sin moto (las mismas cifras que el README de https://github.com/Luisaftr/Real-Data-Case , un repositorio de estudiantes de ciencia de datos); en tu gráfica, «Colisión con peatón (atropellamiento)» tiene tasa 1.00 y «Colisión con vehículo automotor» 0.16 (tasas con más de 100 accidentes: la más alta y la más baja de la tabla). Sirve para: es la sección 1 de tu análisis y la tabla de la que sale todo el modelo.",
+   "chequeo": {
+    "tipo": "dato_conocido",
+    "url": "https://www.inegi.org.mx/temas/accidentes/",
+    "obtenido_con": "q-015",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "Accidentes de tránsito terrestre 380,391",
+    "origen": "cifras de Yucatán copiadas de https://github.com/Luisaftr/Real-Data-Case y recalculadas hoy ejecutando pandas 2.2.3 sobre atus_anual_2025.csv de INEGI; tasas por TIPACCID calculadas con groupby"
+   },
+   "horas": {
+    "estudio": 1.24,
+    "practica": 2.2
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Instalar Git y guardar el cuaderno del proyecto con commits, sin versionar el archivo de datos.",
+   "recursos": [
+    {
+     "url": "https://git-scm.com/book/en/v2/Getting-Started-Installing-Git",
+     "tipo": "libro",
+     "titulo": "Pro Git: 1.5 Getting Started - Installing Git",
+     "autor": "Scott Chacon y Ben Straub",
+     "idioma": "en",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo instalar Git en Windows, macOS o Linux · Autoridad: Pro Git, libro oficial de Git publicado en git-scm.com, dominio del proyecto Git (visto en la propia página)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-030",
+     "tramo": "la sección de tu sistema operativo (≈1,175 palabras)"
+    },
+    {
+     "url": "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Obteniendo-un-repositorio-Git",
+     "tipo": "libro",
+     "titulo": "Pro Git: 2.1 Fundamentos de Git - Obteniendo un repositorio Git",
+     "autor": "Scott Chacon y Ben Straub",
+     "idioma": "es",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega: git init para empezar un repositorio en tu carpeta y git clone para copiar uno público · Autoridad: Pro Git, libro oficial de Git publicado en git-scm.com, dominio del proyecto Git (visto en la propia página) · Vigencia: comandos estables desde Pro Git v2 (2014)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-008",
+     "tramo": "«Inicializando un repositorio en un directorio existente» y «Clonando un repositorio existente» (≈1,150 palabras)",
+     "funcion": "demostracion"
+    },
+    {
+     "url": "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio",
+     "tipo": "libro",
+     "titulo": "Pro Git: 2.2 Fundamentos de Git - Guardando cambios en el Repositorio",
+     "autor": "Scott Chacon y Ben Straub",
+     "idioma": "es",
+     "minutos": 23,
+     "costo_usd": 0,
+     "por_que": "Agrega: el ciclo status → add → commit paso a paso en la terminal y cómo ignorar archivos con .gitignore · Autoridad: Pro Git, libro oficial de Git publicado en git-scm.com, dominio del proyecto Git (visto en la propia página) · Vigencia: Pro Git v2 es de 2014 y el sitio se mantiene con Git 2.x; los comandos del capítulo no han cambiado",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-018",
+     "tramo": "capítulo completo (≈4,500 palabras)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1 h): 1) Instala Git y comprueba git --version. 2) En la carpeta del proyecto ejecuta git init (sección «Inicializando un repositorio...») y crea un archivo .gitignore con dos líneas: data/ y .ipynb_checkpoints/ (la primera evita subir el CSV de 120 MB). 3) git add atus.ipynb .gitignore y git commit -m 'Primer cuaderno: carga y resumen de ATUS 2025'. Si Git responde «*** Please tell me who you are.», ejecuta con tus datos las dos líneas git config --global user.email y git config --global user.name que ese mismo mensaje te muestra, y repite el commit. 4) Cambia el título del cuaderno y haz un segundo commit con el ciclo status → add → commit. Comprueba: git status termina en «nothing to commit, working tree clean»; git log --oneline muestra exactamente 2 líneas; git status --ignored lista data/ bajo «Ignored files»; y git ls-files muestra solo .gitignore y atus.ipynb, ningún .csv. Sirve para: el repositorio local que publicas en el paso 4 y donde guardas cada versión del modelo.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": true,
+    "vio": "",
+    "origen": "calculado ejecutando git 2.45.2 en una carpeta de prueba con la misma secuencia: salida «nothing to commit, working tree clean», 2 líneas en git log, «Ignored files: data/», git ls-files = .gitignore y atus.ipynb"
+   },
+   "horas": {
+    "estudio": 0.58,
+    "practica": 1.0
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Crear una cuenta de GitHub y publicar la primera versión del proyecto en un repositorio público que se abre sin cuenta.",
+   "recursos": [
+    {
+     "url": "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Trabajar-con-Remotos",
+     "tipo": "libro",
+     "titulo": "Pro Git: 2.5 Fundamentos de Git - Trabajar con Remotos",
+     "autor": "Scott Chacon y Ben Straub",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: git remote add y git push para enviar tus commits a un servidor · Autoridad: Pro Git, libro oficial de Git publicado en git-scm.com, dominio del proyecto Git (visto en la propia página) · Vigencia: comandos estables desde Pro Git v2 (2014)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-008",
+     "tramo": "«Agregar repositorios remotos» y «Enviar a tus remotos» (capítulo ≈1,900 palabras)"
+    },
+    {
+     "url": "https://git-scm.com/book/es/v2/GitHub-Creaci%C3%B3n-y-configuraci%C3%B3n-de-la-cuenta",
+     "tipo": "libro",
+     "titulo": "Pro Git: 6.1 GitHub - Creación y configuración de la cuenta",
+     "autor": "Scott Chacon y Ben Straub",
+     "idioma": "es",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo crear la cuenta de GitHub y asegurarla (claves SSH, autenticación en dos pasos) · Autoridad: Pro Git, libro oficial de Git publicado en git-scm.com, dominio del proyecto Git (visto en la propia página) · Vigencia: Pro Git v2 es de 2014; la interfaz de GitHub cambia, por eso la práctica pide guiarse también por lo que muestra la página",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-016",
+     "tramo": "capítulo completo (≈1,470 palabras)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.5 h): 1) Crea tu cuenta gratuita de GitHub como enseña la sección 6.1. 2) Con el inicio de la página https://git-scm.com/book/es/v2/GitHub-Mantenimiento-de-un-proyecto (el párrafo «Vamos a crear un nuevo repositorio...» y el botón «New repository») crea un repositorio público llamado atus-victimas-yucatan, sin README ni .gitignore (ya los tienes en local). 3) Agrega el remoto y haz push de tus 2 commits (la rama puede llamarse master o main; usa el nombre que te muestre git status). 4) Crea README.md con título, una frase de qué predice el proyecto, la fuente (https://www.inegi.org.mx/programas/accidentes/ , pestaña «Datos abiertos») y las instrucciones para descargar el CSV a data/; haz commit y push. Antes de subir, ejecuta todas las celdas de atus.ipynb y guárdalo con sus salidas. Comprueba: abre en una ventana privada, sin iniciar sesión, la dirección github.com/tu-usuario/atus-victimas-yucatan: debe verse el README, el cuaderno atus.ipynb con sus salidas (la celda con 380391 filas y la que muestra 9,360 de Yucatán), y ninguna carpeta data/. Compara con un repositorio de estudiantes ya publicado, https://github.com/Luisaftr/Real-Data-Case , que tiene un README con la cobertura y las cifras del estado. Riesgo: GitHub puede limitar una cuenta recién creada; si no puedes subir hoy, sigue con los pasos 5 a 9, que no dependen de esto, y publica cuando te lo permita. Sirve para: la versión 0 pública del proyecto, que crece en los pasos 7, 9, 15, 21 y 22.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://git-scm.com/book/es/v2/GitHub-Mantenimiento-de-un-proyecto",
+    "obtenido_con": "q-016",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Comienza pulsando el botón \"New repository\" en el lado derecho de tu página principal ... Todo lo que tienes que hacer aquí es darle un nombre al proyecto; el resto de campos es totalmente opcional.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.33,
+    "practica": 1.5
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Ajustar un primer modelo supervisado con scikit-learn (fit, predict, score) sobre los accidentes y entender qué mide la exactitud sobre los mismos datos.",
+   "recursos": [
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_introduction.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): First model with scikit-learn",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 16,
+     "costo_usd": 0,
+     "por_que": "Agrega: la API fit / predict / score con un vecino más cercano, sobre columnas numéricas, que usarás en todos los pasos siguientes · Autoridad: curso de Inria (FUN-MOOC), escrito por desarrolladores principales de scikit-learn, material CC BY 4.0 (visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "tramo": "cuaderno completo (≈1,630 palabras)"
+    },
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_ex_00.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Exercise M1.02",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 3,
+     "costo_usd": 0,
+     "por_que": "Agrega: un ejercicio corto para ajustar KNeighborsClassifier y comparar predicciones con las clases reales, con solución publicada · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "tramo": "enunciado del Ejercicio M1.02",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.9 h): 0) Con git clone (sección «Clonando un repositorio existente», paso 3) copia https://github.com/INRIA/scikit-learn-mooc/ en una carpeta aparte, fuera de la de tu proyecto; su carpeta datasets/ trae los CSV de los ejercicios, así que abre los cuadernos desde su carpeta notebooks/ (o lanza Binder desde el README del repositorio) para que la ruta ../datasets/ de cada ejercicio funcione; en los pasos 6 a 11 se usa igual. 1) Resuelve el Ejercicio M1.02 de https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_ex_00.html sin abrir la solución. 2) Con tu tabla yuc del paso 2, define NUM = [ID_HORA, ID_EDAD, AUTOMOVIL, CAMPASAJ, MICROBUS, PASCAMION, OMNIBUS, TRANVIA, CAMIONETA, CAMION, TRACTOR, FERROCARRI, MOTOCICLET, BICICLETA, OTROVEHIC] (15 columnas numéricas) y la clase y = yuc.CON_VICTIMAS. Ajusta KNeighborsClassifier(n_neighbors=5) con todas las filas, predice las primeras 10 y compáralas con las 10 clases reales; calcula la exactitud sobre esos mismos datos. Repite con n_neighbors=50. 3) Escribe en una celda de texto en una frase por qué una exactitud calculada sobre los datos de ajuste no dice cómo irá con accidentes nuevos. Comprueba: compara tu ejercicio con la solución publicada en https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_sol_00.html (el valor por defecto de n_neighbors es 5 y 9 de 10 predicciones salen bien en su caso); y en ATUS con k=5 las primeras 10 predicciones son [0, 0, 0, 1, 0, 1, 1, 1, 1, 1] frente a las reales [0, 0, 0, 0, 0, 0, 0, 1, 0, 0] y la exactitud sobre los datos de ajuste es 0.736 (±0.01); con k=50 es 0.647 (±0.01). Sirve para: es el primer modelo del proyecto, y el contraste con el paso 6 (separar datos de prueba) lo vuelve una línea base.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_sol_00.html",
+    "obtenido_con": "q-003",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "We can see that the default value for `n_neighbors` is 5. ... 9/10 of predictions are correct",
+    "origen": "cifras de ATUS calculadas ejecutando scikit-learn 1.6.1 (KNeighborsClassifier sobre las 15 columnas NUM de Yucatán, orden original del CSV)"
+   },
+   "horas": {
+    "estudio": 0.32,
+    "practica": 1.9
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Separar datos de entrenamiento y prueba, escalar variables numéricas y medir cualquier modelo contra una línea base que siempre predice la clase más frecuente.",
+   "recursos": [
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_hands_on.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Working with numerical data",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 74,
+     "costo_usd": 0,
+     "por_que": "Agrega: train_test_split, make_pipeline con StandardScaler y cross_validate: separar los datos, escalar y evaluar sin trampa · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "tramo": "02_numerical_pipeline_hands_on, 02_numerical_pipeline_scaling y 02_numerical_pipeline_cross_validation (python_scripts/, ≈7,300 palabras en total)"
+    },
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_ex_01.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Exercise M1.03",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: un ejercicio de línea base: DummyClassifier contra un modelo real, con solución publicada · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "tramo": "enunciado del Ejercicio M1.03",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2 h): 1) Resuelve el Ejercicio M1.03 de https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_ex_01.html sin la solución. 2) Con NUM y CON_VICTIMAS de Yucatán (paso 5) separa con train_test_split(random_state=42), que deja 7,020 filas de entrenamiento y 2,340 de prueba. Calcula la exactitud de prueba de: DummyClassifier(strategy='most_frequent'); KNeighborsClassifier(n_neighbors=5) sin escalar; y el mismo KNN dentro de make_pipeline(StandardScaler(), ...). 3) Escribe en una celda de texto cuáles de los dos KNN le ganan al dummy y por qué escalar cambia el resultado (ID_EDAD llega a 99 mientras MOTOCICLET casi siempre es 0 o 1). Comprueba: compara con la solución publicada en https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_sol_01.html (su modelo que siempre predice la clase más frecuente da 0.766, sin ser un buen modelo); y en ATUS esperas dummy 0.580, KNN sin escalar 0.573 (por debajo del dummy) y KNN escalado 0.615 (cada cifra ±0.01). Sirve para: fija la regla del proyecto: ningún modelo se reporta sin su línea base de 0.58 (con la separación del paso 6).",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_sol_01.html",
+    "obtenido_con": "q-003",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Accuracy of a model predicting only high revenue: 0.234 ... only low revenue: 0.766 ... the most frequent class: 0.766",
+    "origen": "cifras de ATUS calculadas ejecutando scikit-learn 1.6.1 con train_test_split(random_state=42) sobre las 15 columnas NUM de Yucatán"
+   },
+   "horas": {
+    "estudio": 1.33,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 2,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Combinar variables numéricas y categóricas en un solo pipeline y obtener la primera versión del modelo del proyecto, evaluada con validación cruzada.",
+   "recursos": [
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/03_categorical_pipeline.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Working with categorical data",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 71,
+     "costo_usd": 0,
+     "por_que": "Agrega: OrdinalEncoder, OneHotEncoder y ColumnTransformer para meter columnas categóricas y numéricas en el mismo pipeline · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "tramo": "03_categorical_pipeline y 03_categorical_pipeline_column_transformer (python_scripts/, ≈7,150 palabras en total)"
+    },
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/03_categorical_pipeline_ex_02.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Exercise M1.05",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: un ejercicio de pipeline completo: medir tiempo y exactitud de dos codificaciones, con solución publicada · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "tramo": "enunciado del Ejercicio M1.05",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.6 h): 1) Resuelve el Ejercicio M1.05 de https://inria.github.io/scikit-learn-mooc/python_scripts/03_categorical_pipeline_ex_02.html sin la solución (su pipeline de referencia usa HistGradientBoostingClassifier como una caja cerrada; se explica en el paso 15). 2) Versión 1 del modelo del proyecto: con yuc, NUM del paso 5 y CAT = [DIASEMANA, URBANA, SUBURBANA, TIPACCID, CAUSAACCI, CAPAROD, SEXO, ALIENTO, CINTURON] arma un ColumnTransformer (StandardScaler para NUM, OneHotEncoder(handle_unknown='ignore') para CAT) seguido de LogisticRegression(max_iter=1000); el paso 11 explica cómo aprende. Usa solo esas 24 columnas: NO agregues las columnas de muertos y heridos (CONDMUERTO, CONDHERIDO, ..., NEHERIDO) ni CLASACC, que describen el resultado del accidente (el paso 9 lo comprueba). 3) Con train_test_split(random_state=42) saca la exactitud de prueba y de entrenamiento, y con cross_validate(pipeline, X, y) (5 pliegues por defecto) los 5 puntajes. 4) Guarda el cuaderno, haz commit y push a tu repositorio con un mensaje que diga «pipeline v1». Comprueba: compara con la solución publicada en https://inria.github.io/scikit-learn-mooc/python_scripts/03_categorical_pipeline_sol_02.html (su validación cruzada da 0.874 de exactitud media con una variación de 0.003; el tiempo depende de tu máquina); y en ATUS esperas 54 columnas tras el ColumnTransformer, exactitud de prueba 0.690 y de entrenamiento 0.711 (±0.01), y cross_validate con puntajes [0.693, 0.583, 0.671, 0.714, 0.754], media 0.683 y desviación 0.057 (±0.01 cada uno). Sirve para: es el pipeline v1 del proyecto, la sección 2 del análisis; los pasos 8 a 15 lo mejoran sin cambiar sus entradas.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/03_categorical_pipeline_sol_02.html",
+    "obtenido_con": "q-003",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "The mean cross-validation accuracy is: 0.874 ± 0.003 with a fitting time of 2.307 seconds",
+    "origen": "cifras de ATUS calculadas ejecutando scikit-learn 1.6.1 y pandas 2.2.3 (ColumnTransformer + LogisticRegression, train_test_split(random_state=42) y cross_validate cv=5)"
+   },
+   "horas": {
+    "estudio": 1.28,
+    "practica": 2.6
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 2,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Distinguir sobreajuste de subajuste con validación cruzada y curvas de validación, y elegir un hiperparámetro sin mirar el conjunto de prueba.",
+   "recursos": [
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_train_test.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Overfitting and underfitting, cross-validation",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 58,
+     "costo_usd": 0,
+     "por_que": "Agrega: separar bien entrenamiento y prueba, ShuffleSplit, curvas de validación y de aprendizaje: cómo se ve el sobreajuste en los números · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "tramo": "cross_validation_train_test solo las secciones «Training error vs testing error», «Stability of the cross-validation estimates» y «Summary» (se omiten «Contents» y «More detail regarding cross_validate»: el paso 6 ya enseñó cross_validate), más cross_validation_validation_curve y cross_validation_learning_curve (python_scripts/, ≈5,800 palabras en total)"
+    },
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_ex_01.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Exercise M2.01",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: un ejercicio con curva de validación sobre gamma de una SVM, con solución publicada · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "tramo": "enunciado del Ejercicio M2.01",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.5 h): 1) Resuelve el Ejercicio M2.01 de https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_ex_01.html sin la solución. 2) Con el pipeline escalado de KNN de los pasos 5 y 6 sobre las 15 columnas NUM de Yucatán: (a) corre cross_validate con el cv por defecto y n_neighbors=50: el CSV viene ordenado, así que los 5 puntajes van de 0.55 a 0.70 [0.616, 0.553, 0.652, 0.638, 0.699]; (b) repite con cv=ShuffleSplit(n_splits=5, random_state=0) y compara cuánto varían. 3) Con ShuffleSplit y ValidationCurveDisplay (o validation_curve) barre n_neighbors = 1, 5, 20, 50, 100, 200, 500 y anota exactitud de entrenamiento y de prueba de cada uno. 4) En una celda de texto di en qué k el modelo sobreajusta y cuál eliges. Comprueba: compara con la solución publicada en https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_sol_01.html (la curva de gamma muestra sobreajuste con gamma mayor que 1 y el mejor valor está cerca de gamma = 1); y en ATUS la prueba promedio con ShuffleSplit es 0.593 con k=1 (entrenamiento 0.822), 0.638 con k=50 y su máximo 0.647 con k=200 (entrenamiento 0.659); con k=500 baja a 0.638 (cada cifra ±0.015). Sirve para: desde aquí el proyecto reporta siempre un promedio con ShuffleSplit y su dispersión, no un solo número.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_sol_01.html",
+    "obtenido_con": "q-003",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "we can clearly identify the over-fitting regime of the SVC classifier when `gamma > 1`. ... The best setting is around `gamma = 1`",
+    "origen": "cifras de ATUS calculadas ejecutando scikit-learn 1.6.1: KNN escalado sobre NUM con ShuffleSplit(n_splits=5, random_state=0), promedios de 5 cortes"
+   },
+   "horas": {
+    "estudio": 1.03,
+    "practica": 2.5
+   }
+  },
+  {
+   "n": 9,
+   "etapa": 2,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Elegir métricas que digan algo cuando la exactitud no basta, y detectar una fuga de información que vuelve a un modelo trampa.",
+   "recursos": [
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_classification.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Classification metrics and evaluation",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 37,
+     "costo_usd": 0,
+     "por_que": "Agrega: matriz de confusión, precisión, recall y exactitud balanceada, y cómo cambian al mover el umbral de decisión · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "tramo": "cuaderno completo (≈3,700 palabras)"
+    },
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Production ML systems - Monitoring pipelines",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es la fuga de la etiqueta (label leakage) en un caso real de un sistema en producción · Autoridad: curso de Google for Developers en developers.google.com (visto en la propia página) · Vigencia: «Last updated 2025-10-16 UTC» visto en la página",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-10-16"
+     },
+     "obtenido_con": "q-025",
+     "tramo": "página completa (≈2,100 palabras); lee con atención el pasaje sobre fuga de la etiqueta",
+     "funcion": "demostracion"
+    },
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_ex_01.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Exercise M7.02",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: un ejercicio con exactitud, exactitud balanceada y precisión en validación cruzada, con solución publicada · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "tramo": "enunciado del Ejercicio M7.02",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~3 h): 1) Resuelve el Ejercicio M7.02 de https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_ex_01.html sin la solución. 2) Con el pipeline v1 del paso 7 (tabla yuc del paso 2, 24 columnas, train_test_split(random_state=42) del paso 6) calcula la matriz de confusión de prueba, la precisión y el recall de la clase «con víctimas», y la exactitud balanceada; luego con predict_proba(X_prueba)[:, 1] y umbrales 0.3 y 0.7 calcula precisión y recall de cada uno. 3) Fuga: agrega al X las 12 columnas CONDMUERTO, CONDHERIDO, PASAMUERTO, PASAHERIDO, PEATMUERTO, PEATHERIDO, CICLMUERTO, CICLHERIDO, OTROMUERTO, OTROHERIDO, NEMUERTO y NEHERIDO, corre cross_val_score y escribe en una celda de texto por qué ese resultado es una trampa (¿esas columnas se conocen antes de saber si hubo víctimas?). 4) Escribe en el README del proyecto una sección «Qué columnas no usé y por qué» y haz commit. Comprueba: compara con la solución publicada en https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_sol_01.html (su exactitud es 0.622 ± 0.136, la balanceada 0.508 ± 0.109 y la precisión 0.253 ± 0.174, una clase rara que la exactitud esconde); y en ATUS la matriz de prueba es [[1002, 356], [369, 613]] (filas: real sin víctimas / con víctimas), precisión 0.633 y recall 0.624; con umbral 0.3 el recall sube a 0.86 y la precisión baja a 0.55; con 0.7 el recall baja a 0.28 y la precisión sube a 0.78; y con las 12 columnas de fuga la exactitud con validación cruzada es de 0.999 a 1.0 en los 5 pliegues. Sirve para: fija la métrica del proyecto (recall de «con víctimas» y precisión, además de la exactitud) y la lista de columnas prohibidas que el README declara.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_sol_01.html",
+    "obtenido_con": "q-004",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Accuracy score: 0.622 ± 0.136 ... Balanced accuracy score: 0.508 ± 0.109 ... Precision score: 0.253 ± 0.174",
+    "origen": "cifras de ATUS calculadas ejecutando scikit-learn 1.6.1 (LogisticRegression en el pipeline v1, train_test_split(random_state=42); fuga con cross_val_score cv=5 sobre NUM más las 12 columnas de muertos y heridos)"
+   },
+   "horas": {
+    "estudio": 0.93,
+    "practica": 3.0
+   }
+  },
+  {
+   "n": 10,
+   "etapa": 3,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Entender cómo aprende un modelo lineal: una pérdida, un gradiente y una tasa de aprendizaje, escritos a mano.",
+   "recursos": [
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Linear regression - Gradient descent",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 19,
+     "costo_usd": 0,
+     "por_que": "Agrega: el descenso del gradiente paso a paso (pérdida, pendiente, tasa de aprendizaje) · Autoridad: curso de Google for Developers en developers.google.com (visto en la propia página) · Vigencia: «Last updated 2026-02-03 UTC» visto en la página",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-02-03"
+     },
+     "obtenido_con": "q-027",
+     "tramo": "página completa (≈1,880 palabras con fórmulas)"
+    },
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_regression_without_sklearn.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Linear regression without scikit-learn",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: el modelo lineal escrito con NumPy: parámetros, predicción y error medio, antes de usar la clase de scikit-learn · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "tramo": "cuaderno completo (≈1,100 palabras)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.2 h): 1) Sin sklearn, solo con Python y NumPy: puntos (1, 2), (2, 4), (3, 5), (4, 8), modelo y = w·x (sin intercepto) y pérdida igual al error cuadrático medio. Parte de w = 0 con tasa de aprendizaje 0.02 y haz 3 pasos de descenso del gradiente; anota w y la pérdida antes de cada paso. 2) Repite con tasa 0.5 durante 4 pasos y explica en una celda de texto qué pasa y por qué. 3) Corre 200 pasos con tasa 0.02 y compara con la solución cerrada w = suma(x·y) / suma(x²). 4) Al proyecto: con la tabla yuc del paso 2, x = 1 si MOTOCICLET > 0 y 0 si no (la columna que usaste en los pasos 5 y 6), y la clase CON_VICTIMAS, ajusta y = w·x + b con tu propio descenso del gradiente (tasa 0.5, 2000 pasos). Comprueba (autocontenida): en el punto 1 la pérdida inicial es 27.25 con gradiente −28.5, así que w pasa a 0.57 (pérdida 13.44), luego 0.969 (pérdida 6.68) y 1.248 (pérdida 3.36); con tasa 0.5, w salta a 14.25, −78.375, 523.69: diverge; con 200 pasos w llega a 1.900 y la solución cerrada es 57/30 = 1.9; y en el punto 4 debes obtener w = 0.351 y b = 0.223 (±0.005), que son la diferencia de tasas con y sin moto y la tasa sin moto de tu tabla del paso 2 (0.574 − 0.223 y 0.223). Sirve para: es la base del paso 11 (regresión logística y regularización) y del paso 17 (retropropagación), y deja en el proyecto el primer efecto cuantificado de la motocicleta.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": true,
+    "vio": "",
+    "origen": "calculado con NumPy 1.26.4 en la terminal: puntos (1,2),(2,4),(3,5),(4,8), tasa 0.02 y 0.5; ajuste con ATUS Yucatán: w=0.3513, b=0.2227 tras 2000 pasos"
+   },
+   "horas": {
+    "estudio": 0.5,
+    "practica": 2.2
+   }
+  },
+  {
+   "n": 11,
+   "etapa": 3,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Usar regresión logística para clasificar y controlar el sobreajuste con el parámetro C de regularización.",
+   "recursos": [
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/logistic_regression.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Linear models for classification",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 61,
+     "costo_usd": 0,
+     "por_que": "Agrega: la regresión logística como modelo de clasificación y la regularización (Ridge) que frena coeficientes grandes · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "tramo": "logistic_regression y linear_models_regularization (python_scripts/, ≈6,100 palabras en total)"
+    },
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_04.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Exercise M4.04",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: un ejercicio de regresión logística con distintos valores de C y fronteras de decisión, con solución publicada · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "tramo": "enunciado del Ejercicio M4.04, solo la parte de C (sin la parte de Nystroem)",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.4 h): 1) Resuelve el Ejercicio M4.04 de https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_04.html sin la solución, hasta antes de la parte con Nystroem. 2) Con tu pipeline v1 del paso 7 (ColumnTransformer + LogisticRegression, 24 columnas de yuc) y cv=ShuffleSplit(n_splits=5, random_state=0) del paso 8, barre C = 0.0001, 0.001, 0.01, 1 y 100 y anota la exactitud de prueba de cada uno. 3) Ajusta con C=1 y todos los datos, y lista los 5 coeficientes más grandes en valor absoluto con get_feature_names_out. 4) En una celda de texto, explica con tus números por qué C=0.0001 queda cerca de la línea base del paso 6. Comprueba: compara con la solución publicada en https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_sol_04.html (con C cerca de cero el modelo predice la clase mayoritaria en todo el espacio); y en ATUS esperas 0.585 con C=0.0001, 0.669 con 0.001, 0.684 con 0.01 y 0.699 tanto con 1 como con 100 (cada cifra ±0.01); el coeficiente mayor con C=1 es TIPACCID «Colisión con peatón (atropellamiento)» (≈ +3.6) y el segundo en valor absoluto TIPACCID «Colisión con vehículo automotor» (≈ −2.4). Sirve para: queda C=1 como valor de la regresión logística del proyecto, y los signos de los coeficientes alimentan la sección de interpretación del paso 21.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_sol_04.html",
+    "obtenido_con": "q-004",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "when `C` is near zero, the model predicts the majority class (as seen in the training set) everywhere in the feature space.",
+    "origen": "cifras de ATUS calculadas ejecutando scikit-learn 1.6.1: LogisticRegression(max_iter=2000) en el pipeline v1, ShuffleSplit(n_splits=5, random_state=0)"
+   },
+   "horas": {
+    "estudio": 1.12,
+    "practica": 2.4
+   }
+  },
+  {
+   "n": 12,
+   "etapa": 3,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Buscar hiperparámetros con GridSearchCV sin contaminar la evaluación y saber cuánto vale realmente afinar.",
+   "recursos": [
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/parameter_tuning_grid_search.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Hyperparameter tuning by grid-search",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 79,
+     "costo_usd": 0,
+     "por_que": "Agrega: GridSearchCV sobre un pipeline: nombres de parámetros con doble guion bajo, cv_results_ y best_params_ · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "tramo": "cuaderno completo (≈7,900 palabras, con un clasificador HistGradientBoosting como caja cerrada)"
+    }
+   ],
+   "practica": "Haz (~2 h): 1) Arma un pipeline de columnas para árboles: ColumnTransformer con passthrough para NUM y OrdinalEncoder(handle_unknown='use_encoded_value', unknown_value=-1) para CAT, seguido de HistGradientBoostingClassifier(random_state=0). 2) Con GridSearchCV y cv=ShuffleSplit(n_splits=5, random_state=0) busca learning_rate en [0.01, 0.05, 0.1, 0.3] y max_leaf_nodes en [5, 15, 31] (12 combinaciones, X = yuc[NUM+CAT]); 3) Con cv_results_ arma una tabla ordenada y escribe en una celda de texto cuánto separa a la mejor combinación de la peor y si vale la pena afinar contra el trabajo del paso 7; 4) Compara el mejor puntaje con el 0.699 de la regresión logística del paso 11. Comprueba (autocontenida): la mejor combinación es learning_rate = 0.05 con max_leaf_nodes = 31 y puntaje 0.712, la peor da 0.675, y la regresión logística da 0.699 con el mismo cv (cada cifra ±0.01). Si tu mejor combinación es otra pero su puntaje queda en 0.70 a 0.72, está bien: anota las dos. Sirve para: tienes un modelo de árboles potenciados afinado para la tabla de comparación del paso 15.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": true,
+    "vio": "",
+    "origen": "calculado con scikit-learn 1.6.1: GridSearchCV de HistGradientBoostingClassifier(random_state=0) sobre NUM+CAT de Yucatán con ShuffleSplit(n_splits=5, random_state=0); regresión logística 0.699 con el mismo cv"
+   },
+   "horas": {
+    "estudio": 1.32,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 13,
+   "etapa": 3,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Entender cómo un árbol de decisión parte los datos y por qué se sobreajusta, controlándolo con max_depth y min_samples_leaf.",
+   "recursos": [
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/trees_classification.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Decision tree in classification",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 35,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo un árbol elige umbrales y cómo se lee con plot_tree · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "tramo": "cuaderno completo (≈3,460 palabras)"
+    },
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/trees_hyperparameters.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Importance of decision tree hyperparameters on generalization",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 16,
+     "costo_usd": 0,
+     "por_que": "Agrega: el efecto de max_depth y de min_samples_leaf en el sobreajuste, mostrado en el mismo conjunto · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "tramo": "cuaderno completo (≈1,550 palabras)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.2 h): 1) Con el pipeline de columnas ordinales del paso 12 y DecisionTreeClassifier(random_state=0), barre max_depth = 1, 3, 5, 8, 12 y None con ShuffleSplit(n_splits=5, random_state=0) y return_train_score=True; 2) Repite con min_samples_leaf = 1, 5, 20 y 50; 3) Ajusta un árbol de profundidad 2 con todos los datos y dibújalo con plot_tree; 4) Escribe en una celda de texto la primera pregunta del árbol en palabras de accidentes y compárala con la tabla del paso 2. Comprueba (autocontenida): entrenamiento / prueba para max_depth 1: 0.657 / 0.652; 3: 0.688 / 0.682; 5: 0.695 / 0.683; 8: 0.726 / 0.693; 12: 0.783 / 0.672; None: 0.994 / 0.644; y para min_samples_leaf 1: 0.994 / 0.644; 5: 0.829 / 0.667; 20: 0.753 / 0.678; 50: 0.720 / 0.685 (cada cifra ±0.015); la raíz del árbol de profundidad 2 es MOTOCICLET <= 0.5, la misma separación que viste en el paso 2 entre 22.3 % y 57.4 % de accidentes con víctimas. Sirve para: es la sección de «modelos de árboles» del análisis y prepara los bosques del paso 14.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": true,
+    "vio": "",
+    "origen": "calculado con scikit-learn 1.6.1: DecisionTreeClassifier(random_state=0) sobre NUM+CAT de Yucatán con ShuffleSplit(n_splits=5, random_state=0); raíz de un árbol max_depth=2 ajustado con todas las filas"
+   },
+   "horas": {
+    "estudio": 0.85,
+    "practica": 2.2
+   }
+  },
+  {
+   "n": 14,
+   "etapa": 3,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Promediar muchos árboles con bagging y bosques aleatorios para reducir el sobreajuste de un solo árbol.",
+   "recursos": [
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_bagging.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Bagging",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 23,
+     "costo_usd": 0,
+     "por_que": "Agrega: bootstrap y promedio de modelos: por qué muchos árboles distintos varían menos que uno · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "tramo": "cuaderno completo (≈2,300 palabras)"
+    },
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_random_forest.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Random forest",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: bosque aleatorio = bagging más selección aleatoria de columnas en cada corte · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "tramo": "cuaderno completo (≈1,020 palabras)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.8 h): 1) Con el pipeline de columnas ordinales del paso 12, entrena RandomForestClassifier(n_estimators=100, random_state=0) con ShuffleSplit(n_splits=5, random_state=0) y return_train_score=True; 2) Repite con min_samples_leaf=5; 3) Mide con n_estimators = 1, 10 y 100 cuánto cambia la prueba; 4) En una celda de texto compara con el árbol del paso 13 (min_samples_leaf=1 y 50) y con la regresión logística del paso 11 y di qué se ganó y a qué costo en tiempo. Comprueba (autocontenida): con 100 árboles el bosque da entrenamiento 0.994 y prueba 0.694, y con min_samples_leaf=5 baja el entrenamiento a 0.779 y sube la prueba a 0.699 (cada cifra ±0.015); el árbol solo con min_samples_leaf=1 daba prueba 0.644, así que el bosque la mejora unos 5 puntos. Sirve para: es otra fila de la tabla de modelos del paso 15.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": true,
+    "vio": "",
+    "origen": "calculado con scikit-learn 1.6.1: RandomForestClassifier sobre NUM+CAT de Yucatán, ShuffleSplit(n_splits=5, random_state=0), promedio de 5 cortes"
+   },
+   "horas": {
+    "estudio": 0.55,
+    "practica": 1.8
+   }
+  },
+  {
+   "n": 15,
+   "etapa": 3,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Entender el boosting, comparar todos los modelos del proyecto con el mismo criterio y elegir cuál entregar.",
+   "recursos": [
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_gradient_boosting.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Gradient-boosting decision tree (GBDT)",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 21,
+     "costo_usd": 0,
+     "por_que": "Agrega: boosting: árboles pequeños que corrigen en secuencia los errores del anterior · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "tramo": "cuaderno completo (≈2,060 palabras)"
+    },
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_hist_gradient_boosting.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Histogram gradient-boosting decision trees",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 19,
+     "costo_usd": 0,
+     "por_que": "Agrega: la versión por histogramas (HistGradientBoosting), la que usaste como caja cerrada en los pasos 7 y 12 · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "tramo": "cuaderno completo (≈1,940 palabras)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.4 h): 1) Con el pipeline ordinal del paso 12 y ShuffleSplit(n_splits=5, random_state=0) mide GradientBoostingClassifier(random_state=0) y HistGradientBoostingClassifier(random_state=0). 2) Proyecto v2: construye en el cuaderno una tabla con todos los modelos que ya mediste con ese mismo cv: DummyClassifier, regresión logística (pipeline v1, C=1), árbol con min_samples_leaf=50, bosque con min_samples_leaf=5, GradientBoosting e HistGradientBoosting (con los mejores valores del paso 12, si prefieres); columnas: modelo, exactitud de entrenamiento, de prueba, y tiempo. 3) Tu elección: decide qué modelo entregas y escribe en el README en tres líneas el criterio (por ejemplo, el de mejor prueba, o el más simple dentro de 0.01 del mejor); también elige si entregas la versión de Yucatán o cambias CVE_ENT a tu estado, sabiendo que entonces las cifras esperadas de los pasos 2 a 15 cambian y solo comparas con tu propia tabla. 4) Haz commit y push del cuaderno y del README. Comprueba (autocontenida): con Yucatán, la prueba promedio es dummy 0.559, regresión logística 0.699, árbol (min_samples_leaf=50) 0.685, bosque (min_samples_leaf=5) 0.699, GradientBoosting 0.703 (entrenamiento 0.725) e HistGradientBoosting 0.711 (entrenamiento 0.793), cada una ±0.015; el ordenamiento por prueba debe poner a los dos de boosting arriba y a la línea base abajo. Sirve para: es la sección 3 del análisis (comparación de modelos) y fija el modelo que se entrega en el paso 22.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": true,
+    "vio": "",
+    "origen": "calculado con scikit-learn 1.6.1 sobre NUM+CAT de Yucatán, ShuffleSplit(n_splits=5, random_state=0), promedios de 5 cortes; cada modelo con random_state=0"
+   },
+   "horas": {
+    "estudio": 0.67,
+    "practica": 2.4
+   }
+  },
+  {
+   "n": 16,
+   "etapa": 3,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Agrupar sin etiquetas con k-means y reducir dimensiones con PCA, y juzgar si los grupos tienen sentido.",
+   "recursos": [
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/clustering_kmeans.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Clustering with k-means",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 26,
+     "costo_usd": 0,
+     "por_que": "Agrega: KMeans, inercia y silueta: cómo se elige el número de grupos sin una clase que predecir · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-005",
+     "tramo": "cuaderno completo (≈2,600 palabras); el módulo de clustering está marcado como «en desarrollo» en el sitio"
+    },
+    {
+     "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/dimred_intuitions.html",
+     "tipo": "curso",
+     "titulo": "scikit-learn MOOC (Inria): Dimensionality reduction (PCA intuitions)",
+     "autor": "Inria Learning Lab (desarrolladores de scikit-learn)",
+     "idioma": "en",
+     "minutos": 32,
+     "costo_usd": 0,
+     "por_que": "Agrega: PCA: componentes y varianza explicada como forma de resumir columnas correlacionadas · Autoridad: curso base declarado de la ruta (Inria, escrito por desarrolladores principales de scikit-learn, visto en https://learninglab.inria.fr/moocs/pythonsckitlearn/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-005",
+     "tramo": "cuaderno completo (≈3,180 palabras); el módulo está marcado como «en desarrollo» en el sitio",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.2 h): 1) Con la tabla yuc y la clase CON_VICTIMAS del paso 2, arma una tabla por municipio (CVE_MUN) solo con los municipios que tengan 30 accidentes o más (con un ciclo for y filtros booleanos si no usas groupby): porcentaje con víctimas, porcentaje con motocicleta (MOTOCICLET > 0) y porcentaje nocturno (ID_HORA >= 20 o ID_HORA < 6). 2) Escálalas con StandardScaler y corre KMeans(n_clusters=k, n_init=10, random_state=0) para k = 2, 3 y 4; calcula la silueta de cada k con silhouette_score. 3) Ajusta PCA con las 3 columnas y anota la varianza explicada de cada componente. 4) En una celda de texto describe en una frase cada grupo del mejor k con los municipios de la tabla (Mérida es CVE_MUN 50) y di si el agrupamiento sirve o es un artefacto. Comprueba (autocontenida): hay 33 municipios con 30 accidentes o más; la silueta es 0.327 con k=2, 0.374 con k=3 y 0.317 con k=4 (±0.02), así que k=3 es el mejor; sus grupos tienen 17, 14 y 2 municipios (en otro orden); y la varianza explicada por componente es [0.475, 0.406, 0.119] (±0.01). Sirve para: es la sección «municipios» del análisis, el único uso sin etiquetas del proyecto.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": true,
+    "vio": "",
+    "origen": "calculado con scikit-learn 1.6.1 y pandas 2.2.3: 33 municipios de Yucatán con ≥30 accidentes, KMeans(n_init=10, random_state=0) y PCA sobre 3 columnas estandarizadas"
+   },
+   "horas": {
+    "estudio": 0.97,
+    "practica": 2.2
+   }
+  },
+  {
+   "n": 17,
+   "etapa": 4,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Entender la retropropagación construyendo, con el autor, un motor de gradientes desde cero y una neurona que aprende.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=VMj-3S1tku0&pp=0gcJCfwAo7VqN5tD",
+     "tipo": "video",
+     "titulo": "The spelled-out intro to neural networks and backpropagation: building micrograd",
+     "autor": "Andrej Karpathy",
+     "idioma": "en",
+     "minutos": 146,
+     "costo_usd": 0,
+     "por_que": "Agrega: derivadas y regla de la cadena sobre un grafo de operaciones, la clase Value con backward() y una red pequeña entrenada con descenso del gradiente; el paso 10 usó el descenso con una sola variable, aquí se aplica a una red · Autoridad: 4,600,049 vistas en el canal Andrej Karpathy (visto en la página del video) · Vigencia: publicado el 2022-08-16",
+     "senales": {
+      "vistas": 4600049,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-08-16"
+     },
+     "obtenido_con": "q-023",
+     "tramo": "video completo (8,752 s)"
+    }
+   ],
+   "practica": "Haz (~1.5 h): 1) Sin el video, en Python puro con math.tanh, calcula la salida y los gradientes de una neurona: entradas x1 = 1.5 y x2 = −1, pesos w1 = 0.5 y w2 = 2, sesgo b = 0.3, activación tanh, objetivo 1.0 y pérdida (salida − 1)². Deriva a mano con la regla de la cadena y confirma cada gradiente con una diferencia numérica (mueve el parámetro 1e-6 y mide el cambio de la pérdida). 2) Da un paso de descenso con tasa 0.1 sobre w1, w2 y b y calcula la nueva pérdida. 3) Para L = (a·b + c)·f con a = 3, b = −4, c = 5 y f = 2 calcula L y los 4 gradientes. 4) Sin copiar el código del video, escribe tu propia clase Value con suma, producto y tanh y un backward() que reproduzca los gradientes del punto 1. Comprueba (autocontenida): la entrada de la neurona es −0.95, la salida −0.7398 y la pérdida 3.0268; los gradientes son w1 −2.3629, w2 1.5753, b −1.5753 y x1 −0.7876; tras el paso con tasa 0.1: w1 0.7363, w2 1.8425, b 0.4575 y pérdida 1.6215; y en el punto 3, L = −14 con gradientes a −8, b 6, c 2, f −7 (cada cifra ±0.001; la diferencia numérica coincide con el gradiente a 3 decimales). Sirve para: es la base de los pasos 18 y 19, donde PyTorch hace este mismo cálculo y lo usas para entrenar una red con tus datos.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": true,
+    "vio": "",
+    "origen": "calculado con Python 3.12 (float64, math.tanh) en la terminal: neurona con x1=1.5, x2=-1, w1=0.5, w2=2, b=0.3 y objetivo 1.0; expresión (a*b+c)*f con a=3, b=-4, c=5, f=2"
+   },
+   "horas": {
+    "estudio": 3.65,
+    "practica": 1.5
+   }
+  },
+  {
+   "n": 18,
+   "etapa": 4,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Instalar PyTorch y usar tensores y diferenciación automática para entrenar a mano una regresión logística sobre tus datos.",
+   "recursos": [
+    {
+     "url": "https://d2l.ai/chapter_preliminaries/ndarray.html",
+     "tipo": "libro",
+     "titulo": "Dive into Deep Learning: Data Manipulation (ndarray)",
+     "autor": "Aston Zhang, Zachary C. Lipton, Mu Li y Alexander J. Smola",
+     "idioma": "en",
+     "minutos": 39,
+     "costo_usd": 0,
+     "por_que": "Agrega: tensores de PyTorch (creación, formas, operaciones por elemento y con broadcasting) que usarás en lugar de las listas de Python · Autoridad: libro de Zhang, Lipton, Li y Smola, Cambridge University Press 2023, usado por más de 500 universidades (visto en https://d2l.ai/) · Vigencia: edición de 2023",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023"
+     },
+     "obtenido_con": "q-026",
+     "tramo": "«Tensor Creation», «Reshaping and Indexing» y «Elementwise Operations» (≈3,900 palabras)"
+    },
+    {
+     "url": "https://d2l.ai/chapter_preliminaries/autograd.html",
+     "tipo": "libro",
+     "titulo": "Dive into Deep Learning: Automatic Differentiation",
+     "autor": "Aston Zhang, Zachary C. Lipton, Mu Li y Alexander J. Smola",
+     "idioma": "en",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Agrega: requires_grad, backward() y .grad en PyTorch, la versión automática de lo que hiciste a mano en el paso 17 · Autoridad: libro de Zhang, Lipton, Li y Smola, Cambridge University Press 2023, usado por más de 500 universidades (visto en https://d2l.ai/) · Vigencia: edición de 2023",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023"
+     },
+     "obtenido_con": "q-026",
+     "tramo": "«The Forward Pass» y «The Backward Pass» (≈860 palabras)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.1 h): 1) Instala PyTorch (solo torch, sin el paquete d2l) con la sección de instalación del framework de https://d2l.ai/chapter_installation/index.html y comprueba import torch; torch.__version__. 2) Repite en PyTorch la neurona del paso 17 con tensores y backward() y compara los .grad con los que calculaste a mano. 3) Con tus 15 columnas NUM de Yucatán escaladas con StandardScaler, convierte la matriz a un tensor float32 y la clase a un tensor; define w (15 ceros) y b con requires_grad=True. Calcula sin ciclos p = torch.sigmoid(A @ w + b), la entropía cruzada binaria −mean(y·log p + (1−y)·log(1−p)) y su gradiente con backward(). 4) Haz 100 pasos de descenso a mano (w -= 0.5 * w.grad dentro de torch.no_grad(), y pon a cero los gradientes en cada paso) e imprime la pérdida en los pasos 0, 1 y 100. Comprueba (autocontenida): en el punto 2 los gradientes coinciden con los del paso 17 (w1 −2.3629, w2 1.5753, b −1.5753) con tolerancia 0.001; en el punto 3, A.shape es (9360, 15) y la pérdida con w = 0 es 0.6931 (= ln 2, porque todas las probabilidades son 0.5); y en el punto 4 la pérdida baja a 0.673 en el paso 1 y a 0.627 en el paso 100 (±0.003). Sirve para: es el ciclo de entrenamiento que reutilizas en las redes de los pasos 19 y 20.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": true,
+    "vio": "",
+    "origen": "calculado con torch 2.8.0 (CPU), float32, sobre las 15 columnas NUM de Yucatán estandarizadas, tasa 0.5; gradientes de la neurona copiados del cálculo float64 del paso 17"
+   },
+   "horas": {
+    "estudio": 0.8,
+    "practica": 2.1
+   }
+  },
+  {
+   "n": 19,
+   "etapa": 4,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Entrenar una red neuronal de una capa oculta con tus datos y verificar si supera a los modelos anteriores.",
+   "recursos": [
+    {
+     "url": "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+     "tipo": "libro",
+     "titulo": "Dive into Deep Learning: Multilayer Perceptrons",
+     "autor": "Aston Zhang, Zachary C. Lipton, Mu Li y Alexander J. Smola",
+     "idioma": "en",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: por qué un modelo lineal no resuelve XOR y qué hace una función de activación (ReLU, sigmoide, tanh) en una capa oculta · Autoridad: libro de Zhang, Lipton, Li y Smola, Cambridge University Press 2023, usado por más de 500 universidades (visto en https://d2l.ai/) · Vigencia: edición de 2023",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023"
+     },
+     "obtenido_con": "q-026",
+     "tramo": "«Limits of Linear Models: The XOR Problem», «The Role of the Nonlinearity» y «Activation Functions» (≈770 palabras; se omiten «Hidden Layers: The Model» y «Deeper Networks», que el paso 17 ya mostró con micrograd)"
+    },
+    {
+     "url": "https://d2l.ai/chapter_multilayer-perceptrons/mlp-implementation.html",
+     "tipo": "libro",
+     "titulo": "Dive into Deep Learning: Implementation of Multilayer Perceptrons",
+     "autor": "Aston Zhang, Zachary C. Lipton, Mu Li y Alexander J. Smola",
+     "idioma": "en",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: una red de una capa oculta escrita con tensores sin ayuda de capas prefabricadas: parámetros, ReLU y forward · Autoridad: libro de Zhang, Lipton, Li y Smola, Cambridge University Press 2023, usado por más de 500 universidades (visto en https://d2l.ai/) · Vigencia: edición de 2023",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023"
+     },
+     "obtenido_con": "q-026",
+     "tramo": "«The Parameters and Forward Pass», «Checks before Training» y «Training» de Implementation from Scratch (≈1,080 palabras)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.4 h): 1) Con el ColumnTransformer del paso 7 (con OneHotEncoder(handle_unknown='ignore', sparse_output=False)) y train_test_split(random_state=42) obtén matrices de entrenamiento (7,020 × 54) y de prueba (2,340 × 54) y conviértelas a tensores float32. 2) Escribe, con tensores y backward() y sin torch.nn, una red con una capa oculta de 32 neuronas y ReLU: W1 de 54 × 32 y W2 de 32 × 1 con torch.manual_seed(0) y torch.randn(...) * 0.1, sesgos en cero, salida sigmoide, entropía cruzada binaria del paso 18, 300 pasos con todos los datos y tasa 0.5. 3) Reporta la pérdida final y la exactitud de entrenamiento y de prueba, y compárala con la regresión logística del paso 7 (prueba 0.690 en esta misma separación). 4) Repite con 256 neuronas y 3000 pasos y explica en una celda de texto lo que ves en entrenamiento y prueba. Comprueba (autocontenida): con 32 neuronas la pérdida final es 0.515, el entrenamiento 0.725 y la prueba entre 0.688 y 0.692 con semillas 0, 1 y 2 (±0.01); la red no supera a la regresión logística; con 256 neuronas y 3000 pasos la pérdida baja a 0.44, el entrenamiento sube a 0.77 y la prueba cae a 0.66–0.67: la brecha pasa de 0.035 a 0.11. Sirve para: es la sección «redes neuronales» del análisis y deja escrito, con números, que en esta tabla los árboles potenciados del paso 15 rinden igual o mejor.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": true,
+    "vio": "",
+    "origen": "calculado con torch 2.8.0 (CPU) y scikit-learn 1.6.1 sobre 54 columnas de Yucatán, train_test_split(random_state=42), semillas 0 a 2, descenso con todos los datos y tasa 0.5"
+   },
+   "horas": {
+    "estudio": 0.32,
+    "practica": 2.4
+   }
+  },
+  {
+   "n": 20,
+   "etapa": 4,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Entender convolución y pooling y entrenar una red convolucional sobre imágenes, decidiendo tú su arquitectura.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=V8j1oENVz00",
+     "tipo": "video",
+     "titulo": "¡Redes Neuronales CONVOLUCIONALES! ¿Cómo funcionan?",
+     "autor": "Dot CSV",
+     "idioma": "es",
+     "minutos": 13,
+     "costo_usd": 0,
+     "por_que": "Agrega: la intuición de filtros convolucionales, mapas de características y pooling, en español · Autoridad: 313,875 vistas y 20,264 me gusta en el canal Dot CSV (visto en la página del video) · Vigencia: publicado el 2020-11-12, con más de 6 años; la convolución y el pooling no han cambiado y el recurso de código del paso, d2l, es de 2023",
+     "senales": {
+      "vistas": 313875,
+      "likes": 20264,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-11-12"
+     },
+     "obtenido_con": "q-013",
+     "tramo": "video completo (805 s)"
+    },
+    {
+     "url": "https://d2l.ai/chapter_convolutional-neural-networks/lenet.html",
+     "tipo": "libro",
+     "titulo": "Dive into Deep Learning: Convolutional Neural Networks (LeNet)",
+     "autor": "Aston Zhang, Zachary C. Lipton, Mu Li y Alexander J. Smola",
+     "idioma": "en",
+     "minutos": 16,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se arma en código una CNN completa (capas convolucionales, pooling y capas lineales) · Autoridad: libro de Zhang, Lipton, Li y Smola, Cambridge University Press 2023, usado por más de 500 universidades (visto en https://d2l.ai/) · Vigencia: edición de 2023",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023"
+     },
+     "obtenido_con": "q-026",
+     "tramo": "«The LeNet Architecture» y «Layer Shapes» (≈1,560 palabras)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.4 h): sin plantilla de código. 1) Carga las imágenes 8×8 con from sklearn.datasets import load_digits (usa d.images / 16.0 como entrada y d.target como clase) y sepáralas con train_test_split(test_size=0.25, random_state=0, stratify=y). 2) Decide tú la arquitectura de una CNN con al menos dos capas nn.Conv2d y un pooling (nn.MaxPool2d o nn.AvgPool2d) y una capa lineal final de 10 salidas, y escribe qué te llevó a elegir canales y tamaños. 3) Entrénala con tu propio ciclo: minilotes de 64, F.cross_entropy(logits, y) como pérdida y descenso manual sobre model.parameters() como en el paso 18, con la tasa y las épocas que decidas. 4) Cuenta sus parámetros con sum(p.numel() for p in model.parameters()) y compara su exactitud de prueba con LogisticRegression de scikit-learn sobre los 64 píxeles aplanados. Comprueba (autocontenida): tu exactitud de prueba debe ser al menos 0.94, y la regresión logística da 0.969 (±0.005) en esta misma separación; como referencia de otra arquitectura (Conv 1→8 de 3×3 con relleno 1, ReLU, MaxPool 2, Conv 8→16 de 3×3 con relleno 1, ReLU, MaxPool 2, Flatten, Linear 64→10) el conteo es 1,898 parámetros y con tasa 0.1 y 60 épocas la prueba queda entre 0.956 y 0.976 con semillas 0 a 2; si tu red no supera a la regresión logística, es un resultado válido: escribe por qué una imagen de 8×8 deja poco que ganar. Sirve para: cierra la parte de redes neuronales del proyecto y es la tarea que haces sin guía antes de la entrega.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": true,
+    "vio": "",
+    "origen": "calculado con torch 2.8.0 (CPU) y scikit-learn 1.6.1 sobre load_digits (1,797 imágenes), partición estratificada 75/25, semillas 0 a 2, minilotes de 64"
+   },
+   "horas": {
+    "estudio": 0.54,
+    "practica": 2.4
+   }
+  },
+  {
+   "n": 21,
+   "etapa": 5,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Detectar sesgos del modelo y de los datos, interpretar sus resultados sin atribuirles causas y escribir las limitaciones del proyecto.",
+   "recursos": [
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias?hl=es_419",
+     "tipo": "curso",
+     "titulo": "Curso intensivo de aprendizaje automático: Equidad - Tipos de sesgo",
+     "autor": "Google for Developers",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: los tipos de sesgo (de representación, de selección, de confirmación...) y dónde entran al construir un modelo; versión en español de la misma página en inglés · Autoridad: curso de Google for Developers en developers.google.com (visto en la propia página) · Vigencia: «Última actualización: 2024-11-10 (UTC)» visto en la página",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-11-10"
+     },
+     "obtenido_con": "q-028",
+     "tramo": "página completa (≈1,900 palabras)"
+    },
+    {
+     "url": "https://christophm.github.io/interpretable-ml-book/logistic.html",
+     "tipo": "libro",
+     "titulo": "Interpretable Machine Learning: 7 Logistic Regression",
+     "autor": "Christoph Molnar",
+     "idioma": "en",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo leer los coeficientes y el odds ratio de una regresión logística y qué no se puede concluir de ellos · Autoridad: autor con doctorado en aprendizaje automático interpretable, 3.ª edición del libro (visto en https://christophm.github.io/interpretable-ml-book/) · Vigencia: la página no declara fecha; el odds ratio es un concepto estable",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "capítulo completo (≈1,980 palabras con fórmulas)"
+    }
+   ],
+   "practica": "Haz (~3 h): sin plantilla. Escribe la sección «Equidad y limitaciones» del README de tu proyecto con tus propios números: 1) Con la regresión logística del paso 7 y train_test_split(random_state=42), calcula el recall de la clase «con víctimas» en la prueba por SEXO (Hombre, Mujer, Se fugó), por zona (accidentes suburbanos: URBANA igual a «Sin accidente en esta zona»; urbanos: SUBURBANA igual a «Sin accidente en esta zona») y por ALIENTO. 2) A partir de las cuatro cuentas de la tabla del paso 2 (con moto y víctimas, con moto sin víctimas, sin moto con víctimas, sin moto sin víctimas) calcula el odds ratio de la moto y escribe en dos frases qué dice y qué no dice (no es una causa). 3) Nombra con la clasificación de Google al menos dos sesgos que pueden afectar a estos datos (por ejemplo, qué accidentes llegan a un parte de tránsito y quién queda registrado como «Se fugó» con ID_EDAD 0) y decide a quién NO debe aplicarse el modelo y qué advertencia pones. Comprueba (autocontenida): el odds ratio es (3197 × 2946) / (2373 × 844) = 4.70; el recall por sexo es Hombre 0.637 (1,823 filas de prueba), Mujer 0.731 (335) y Se fugó 0.138 (182); por zona, suburbana 0.798 (229) contra urbana 0.600 (2,111); y por aliento No 0.678, Sí 0.721 y Se ignora 0.355 (cada recall ±0.03): las brechas del grupo «Se fugó» y de «Se ignora» deben aparecer en tu texto. Sirve para: es la sección de limitaciones que se entrega con el proyecto en el paso 22.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": true,
+    "vio": "",
+    "origen": "calculado con scikit-learn 1.6.1 (LogisticRegression en el pipeline v1, train_test_split(random_state=42)) y pandas 2.2.3 sobre ATUS 2025 de Yucatán; cuentas 2×2 contadas con filtros"
+   },
+   "horas": {
+    "estudio": 0.5,
+    "practica": 3.0
+   }
+  },
+  {
+   "n": 22,
+   "etapa": 5,
+   "conceptos": [
+    "c17"
+   ],
+   "objetivo": "Entregar el proyecto: un repositorio público que otra persona puede clonar y ejecutar, con README, límites y una reflexión corta.",
+   "recursos": [
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-training",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Production ML systems - Static versus dynamic training",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Agrega: la diferencia entre entrenar una vez (estático) y reentrenar continuamente (dinámico), que define qué se dice en el README sobre cuándo caduca el modelo · Autoridad: curso de Google for Developers en developers.google.com (visto en la propia página) · Vigencia: «Last updated 2025-12-03 UTC» visto en la página",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-12-03"
+     },
+     "obtenido_con": "q-025",
+     "tramo": "página completa (≈900 palabras)"
+    },
+    {
+     "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/questions",
+     "tipo": "curso",
+     "titulo": "Machine Learning Crash Course: Production ML systems - Questions to ask",
+     "autor": "Google for Developers",
+     "idioma": "en",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: las preguntas que conviene hacerse antes de poner un modelo en uso (ciclos de retroalimentación) y un ejercicio con explicaciones · Autoridad: curso de Google for Developers en developers.google.com (visto en la propia página)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-025",
+     "tramo": "página completa (≈1,050 palabras)",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~4.6 h): sin plantilla. 1) Escribe entrenar.py: lee data/atus_anual_2025.csv, filtra tu estado, arma CON_VICTIMAS, usa solo las 24 columnas de los pasos 7 a 15 (sin las 13 de muertos, heridos y CLASACC), entrena el modelo que elegiste en el paso 15 e imprime filas, porcentaje con víctimas, exactitud y recall de prueba (train_test_split(random_state=42)). 2) Reescribe el README como ficha del modelo: qué predice, de dónde salen los datos (https://www.inegi.org.mx/programas/accidentes/ ), cómo reproducirlo en tres comandos, la tabla de comparación del paso 15, la sección de equidad del paso 21, a quién no aplicarlo y cuándo caduca el modelo (según las dos páginas del paso). 3) Haz commit y push; en una ventana privada abre la dirección github.com/tu-usuario/atus-victimas-yucatan y revisa que se vea el README. 4) Pide a una persona que no haya visto el proyecto (compañero, docente o alguien de una comunidad de datos) que clone tu repositorio y siga solo el README, y que conteste por escrito tres preguntas, cuyas respuestas ya están en esta práctica: ¿cuántas filas tiene la tabla de Yucatán? (9,360), ¿qué porcentaje de los accidentes con moto deja víctimas, y qué porcentaje sin moto? (57.4 % y 22.3 %) y ¿qué columnas no se usan y por qué? (las 12 de muertos y heridos y CLASACC: describen el resultado). Si fallaste en alguna, corrige el README y repite. Si elegiste otro estado, escribe tus propias tres preguntas con sus respuestas. 5) Cierra el README con una reflexión de 5 a 8 líneas: qué aprendiste y qué cambiarías. Comprueba (persona): la persona contesta correctamente las 3 preguntas y logra ejecutar entrenar.py sin ayuda tuya; si necesitó preguntarte algo, esa duda va al README. Sirve para: es la entrega del proyecto al destinatario, y deja un repositorio que puedes mostrar.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": true,
+    "vio": "",
+    "origen": "respuestas esperadas copiadas de los pasos 2 y 9 de esta ruta; cifras de Yucatán calculadas con pandas 2.2.3"
+   },
+   "horas": {
+    "estudio": 0.32,
+    "practica": 4.6
+   }
+  },
+  {
+   "n": 23,
+   "etapa": 5,
+   "conceptos": [
+    "c18"
+   ],
+   "opcional": true,
+   "objetivo": "Opcional: obtener la constancia gratuita «Machine Learning Explainability» de Kaggle Learn y aplicar importancia por permutación y SHAP a tu modelo.",
+   "recursos": [
+    {
+     "url": "https://www.kaggle.com/code/dansbecker/shap-values",
+     "tipo": "curso",
+     "titulo": "Kaggle Learn: Machine Learning Explainability - SHAP Values",
+     "autor": "Dan Becker (Kaggle Learn)",
+     "idioma": "en",
+     "minutos": 48,
+     "costo_usd": 0,
+     "por_que": "Agrega: valores SHAP para explicar una predicción individual; es la lección 4 de las 5 que exige la constancia · Autoridad: curso de Kaggle Learn (Kaggle, plataforma de Google), instructor Dan Becker, 4 horas estimadas por el emisor (visto en https://www.kaggle.com/learn/machine-learning-explainability) · Vigencia: curso activo en la página de hoy",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-020",
+     "tramo": "lección «SHAP Values» y su ejercicio (la constancia exige las 5 lecciones del curso; las lecciones 1 a 3 se hacen desde la página del curso)",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.kaggle.com/code/dansbecker/advanced-uses-of-shap-values",
+     "tipo": "curso",
+     "titulo": "Kaggle Learn: Machine Learning Explainability - Advanced Uses of SHAP Values",
+     "autor": "Dan Becker (Kaggle Learn)",
+     "idioma": "en",
+     "minutos": 48,
+     "costo_usd": 0,
+     "por_que": "Agrega: gráficas de resumen y de dependencia con SHAP para ver el efecto de una columna sobre muchas predicciones; es la lección 5 · Autoridad: mismo curso de Kaggle Learn, instructor Dan Becker (visto en https://www.kaggle.com/learn/machine-learning-explainability)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-020",
+     "tramo": "lección «Advanced Uses of SHAP Values» y su ejercicio",
+     "funcion": "ejercicios",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~2.7 h): 1) Crea tu cuenta gratuita de Kaggle si no tienes (la constancia solo se emite con cuenta). 2) En https://www.kaggle.com/learn/machine-learning-explainability completa las 5 lecciones con sus ejercicios, en orden: casos de uso, importancia por permutación, gráficas parciales, y las dos de SHAP. 3) Aplica importancia por permutación o SHAP a tu modelo elegido del paso 15 y agrega al README las 3 columnas más importantes con una frase cada una, comparándolas con la raíz del árbol del paso 13 (MOTOCICLET) y los coeficientes del paso 11. Comprueba: Kaggle emite la constancia al terminar los 5 ejercicios. El resultado se ve dentro de tu cuenta; no pude verificar si tu página pública se crea sola. Una constancia ya emitida a otra persona se abre sin cuenta, por ejemplo https://www.kaggle.com/learn/certification/ambrusattila/machine-learning-explainability , y dice quién completó el curso; la tuya tendrá la forma kaggle.com/learn/certification/tu-usuario/machine-learning-explainability. Sirve para: es una constancia gratuita de curso (sin examen supervisado, según el emisor) que prueba que completaste explicabilidad; no prueba el resto de la ruta.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://www.kaggle.com/learn/certification/ambrusattila/machine-learning-explainability",
+    "obtenido_con": "q-021",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Attila Ambrus completed the Machine Learning Explainability course on Kaggle!",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 1.6,
+    "practica": 2.7
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "Python y pip o conda (nivel pedido)",
+    "comando conda install -y",
+    "Jupyter"
+   ],
+   "visto_en": [
+    "McKinney 1.4 enseña la instalación",
+    "McKinney cap. 2 enseña abrir y ejecutar un cuaderno"
+   ],
+   "pide": "la práctica pide una función de media: Python básico, nivel pedido"
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "pd.read_csv",
+    "filtro booleano, value_counts, medias",
+    "bar plot",
+    "descarga del CSV y descompresión"
+   ],
+   "visto_en": [
+    "pd.read_csv se da como plantilla en la práctica guiada (primer tercio)",
+    "McKinney 5.2 y 5.3",
+    "McKinney Bar Plots",
+    "la descarga se describe en la práctica con la pestaña «Datos abiertos» que se leyó hoy"
+   ],
+   "pide": "la tasa por TIPACCID se calcula con un ciclo for y filtros booleanos (taught), sin groupby"
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "git init",
+    "git config de identidad",
+    "terminal"
+   ],
+   "visto_en": [
+    "Pro Git es 2.1 (git init y git clone), 2.2 y en 1.5",
+    "el mensaje de Git «*** Please tell me who you are.» da las dos líneas de git config (visto hoy al ejecutar git 2.45.2 sin identidad)"
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "cuenta de GitHub",
+    "crear el repositorio",
+    "remote add y push",
+    "README"
+   ],
+   "visto_en": [
+    "Pro Git es 6.1 (cuenta)",
+    "Pro Git es 6.3 «Creando un nuevo repositorio», leído hoy: «Comienza pulsando el botón \"New repository\"»",
+    "Pro Git es 2.5 (remotos)",
+    "paso 3 (commits)"
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "KNeighborsClassifier y fit/predict/score",
+    "git clone del repositorio de Inria",
+    "abrir los cuadernos desde notebooks/ para que ../datasets/ resuelva"
+   ],
+   "visto_en": [
+    "Inria 02 introduction",
+    "git clone: Pro Git es 2.1 del paso 3",
+    "estructura del repositorio leída hoy en https://github.com/INRIA/scikit-learn-mooc/: carpetas datasets, notebooks, python_scripts y .binder; el README ofrece Binder y la instalación local"
+   ],
+   "pide": "Ejercicio M1.02 (leído hoy): carga el censo numérico, comprueba n_neighbors, ajusta con 50 y calcula exactitud de entrenamiento y de prueba"
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "train_test_split",
+    "StandardScaler",
+    "make_pipeline",
+    "DummyClassifier"
+   ],
+   "visto_en": [
+    "Inria hands_on y scaling",
+    "DummyClassifier lo introduce el propio enunciado del Ejercicio M1.03 (leído hoy)"
+   ],
+   "pide": "Ejercicio M1.03: divide, compara contra clasificadores que predicen una sola clase"
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "OneHotEncoder",
+    "ColumnTransformer",
+    "LogisticRegression como caja cerrada",
+    "cross_validate",
+    "HistGradientBoostingClassifier como caja cerrada"
+   ],
+   "visto_en": [
+    "Inria 03 categorical y column_transformer",
+    "cross_validate: paso 6",
+    "LogisticRegression aparece en el cuaderno column_transformer y se explica en el paso 11",
+    "HistGradientBoosting aparece en el enunciado del Ejercicio M1.05 y se explica en el paso 15 (riesgo declarado en notas)"
+   ],
+   "pide": "Ejercicio M1.05 (leído hoy): compara pipelines con make_column_selector, OrdinalEncoder y OneHotEncoder"
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "ShuffleSplit",
+    "ValidationCurveDisplay o validation_curve",
+    "KNN escalado"
+   ],
+   "visto_en": [
+    "Inria cross_validation_train_test (ShuffleSplit)",
+    "validation_curve y learning_curve del tramo",
+    "KNN y escalado: pasos 5 y 6"
+   ],
+   "pide": "Ejercicio M2.01 (leído hoy): SVC con RBF, cross_validate, curva de gamma y curva de aprendizaje; SVC lo nombra el propio enunciado"
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "matriz de confusión",
+    "precision_score y recall_score",
+    "predict_proba y umbral",
+    "cross_val_score"
+   ],
+   "visto_en": [
+    "Inria metrics_classification (secciones de matriz de confusión y de umbral de probabilidad)",
+    "predict_proba de LogisticRegression se muestra en la práctica como línea de plantilla y se retoma en el paso 11"
+   ],
+   "pide": "Ejercicio M7.02 (leído hoy): DecisionTreeClassifier, StratifiedKFold, make_scorer; los nombra el enunciado y la solución"
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "NumPy básico",
+    "bucle for"
+   ],
+   "visto_en": [
+    "nivel pedido (Python)",
+    "Inria linear_regression_without_sklearn define el modelo lineal como función de Python (y la práctica puede usar listas o NumPy)",
+    "tabla yuc del paso 2"
+   ]
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "LogisticRegression con C",
+    "get_feature_names_out",
+    "ShuffleSplit"
+   ],
+   "visto_en": [
+    "Inria logistic_regression y linear_models_regularization (Ridge/alpha; el enunciado del Ejercicio M4.04 dice que C se comporta como inverso de alpha)",
+    "paso 8"
+   ],
+   "pide": "Ejercicio M4.04 (leído hoy): pingüinos Adelie y Chinstrap, LogisticRegression con varios C, DecisionBoundaryDisplay; la parte con Nystroem se omite"
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "GridSearchCV",
+    "OrdinalEncoder con handle_unknown",
+    "HistGradientBoostingClassifier"
+   ],
+   "visto_en": [
+    "Inria parameter_tuning_grid_search (usa GridSearchCV con HGB, learning_rate y max_leaf_nodes, y OrdinalEncoder)",
+    "OrdinalEncoder: paso 7",
+    "ShuffleSplit: paso 8"
+   ]
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "DecisionTreeClassifier",
+    "max_depth y min_samples_leaf",
+    "plot_tree"
+   ],
+   "visto_en": [
+    "Inria trees_classification y trees_hyperparameters"
+   ]
+  },
+  {
+   "paso": 14,
+   "usa": [
+    "RandomForestClassifier",
+    "n_estimators y min_samples_leaf"
+   ],
+   "visto_en": [
+    "Inria ensemble_bagging y ensemble_random_forest",
+    "min_samples_leaf: paso 13"
+   ],
+   "pide": "RandomForestClassifier se nombra en el cuaderno del bosque; ensemble_bagging usa BaggingRegressor y no se pide BaggingClassifier"
+  },
+  {
+   "paso": 15,
+   "usa": [
+    "GradientBoostingClassifier",
+    "HistGradientBoostingClassifier",
+    "tabla de comparación"
+   ],
+   "visto_en": [
+    "Inria ensemble_gradient_boosting y ensemble_hist_gradient_boosting",
+    "modelos y cv: pasos 11 a 14"
+   ]
+  },
+  {
+   "paso": 16,
+   "usa": [
+    "KMeans",
+    "silhouette_score",
+    "PCA",
+    "StandardScaler"
+   ],
+   "visto_en": [
+    "Inria clustering_kmeans (KMeans, inercia, silueta) y dimred_intuitions (PCA y varianza explicada)",
+    "StandardScaler: paso 6"
+   ]
+  },
+  {
+   "paso": 17,
+   "usa": [
+    "derivadas y regla de la cadena",
+    "math.tanh"
+   ],
+   "visto_en": [
+    "video de Karpathy (que explica la regla de la cadena)",
+    "descenso del gradiente: paso 10"
+   ]
+  },
+  {
+   "paso": 18,
+   "usa": [
+    "torch.tensor, requires_grad, backward, torch.no_grad",
+    "instalación de PyTorch"
+   ],
+   "visto_en": [
+    "d2l ndarray y autograd",
+    "instalación: se pide la sección de d2l que se leyó hoy en https://d2l.ai/chapter_installation/index.html",
+    "neurona: paso 17",
+    "StandardScaler y NUM: pasos 5 y 6"
+   ]
+  },
+  {
+   "paso": 19,
+   "usa": [
+    "OneHotEncoder(sparse_output=False)",
+    "red de una capa oculta con tensores",
+    "torch.manual_seed, torch.randn",
+    "entropía cruzada binaria"
+   ],
+   "visto_en": [
+    "ColumnTransformer: paso 7",
+    "d2l mlp y mlp-implementation",
+    "entropía cruzada binaria: paso 18 (se escribe en la práctica)"
+   ]
+  },
+  {
+   "paso": 20,
+   "usa": [
+    "nn.Conv2d, nn.MaxPool2d, nn.Linear, nn.Flatten",
+    "F.cross_entropy",
+    "load_digits",
+    "descenso manual sobre model.parameters()"
+   ],
+   "visto_en": [
+    "video de Dot CSV (filtros y pooling)",
+    "d2l lenet (capas en código)",
+    "descenso manual: paso 18",
+    "F.cross_entropy y load_digits se nombran en la práctica; no los enseña un recurso citado: riesgo declarado en notas"
+   ]
+  },
+  {
+   "paso": 21,
+   "usa": [
+    "recall por grupo",
+    "odds ratio",
+    "tipos de sesgo"
+   ],
+   "visto_en": [
+    "recall: paso 9",
+    "odds ratio: Molnar, capítulo de regresión logística",
+    "tipos de sesgo: MLCC",
+    "cuentas 2×2: paso 2"
+   ]
+  },
+  {
+   "paso": 22,
+   "usa": [
+    "script de Python",
+    "README",
+    "git push",
+    "clonar un repositorio"
+   ],
+   "visto_en": [
+    "pasos 3 y 4",
+    "ficha del modelo: pasos 15 y 21",
+    "MLCC static-vs-dynamic y questions"
+   ]
+  },
+  {
+   "paso": 23,
+   "usa": [
+    "cuenta de Kaggle",
+    "importancia por permutación y SHAP"
+   ],
+   "visto_en": [
+    "se enseñan en las lecciones del propio curso; la ruta no los enseña antes",
+    "modelo del paso 15"
+   ],
+   "pide": "la constancia exige las 5 lecciones; el curso no declara prerrequisitos formales (visto en su página)"
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "McKinney 1.4 instalación",
+   "ideas": [
+    "conda install de pandas, jupyter y matplotlib",
+    "pasos por sistema operativo"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 1,
+   "recurso": "McKinney cap. 2 Jupyter",
+   "ideas": [
+    "abrir Jupyter y ejecutar celdas",
+    "completado con Tab"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 2,
+   "recurso": "McKinney cap. 5 pandas",
+   "ideas": [
+    "DataFrame",
+    "filtrado booleano",
+    "value_counts y estadísticos descriptivos"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a 5.1 a 5.3; se omiten Index objects y reindexado, que el proyecto no usa"
+  },
+  {
+   "paso": 2,
+   "recurso": "McKinney cap. 9 Bar Plots",
+   "ideas": [
+    "gráficas de barras con pandas"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a «Bar Plots»; se omiten matplotlib API y facetas"
+  },
+  {
+   "paso": 3,
+   "recurso": "Pro Git 1.5 instalación",
+   "ideas": [
+    "instalar Git por sistema operativo"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 3,
+   "recurso": "Pro Git es 2.1 obtener un repositorio",
+   "ideas": [
+    "git init",
+    "git clone"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a las dos secciones de init y clone; es un tercer recurso del paso (excepción declarada en notas)"
+  },
+  {
+   "paso": 3,
+   "recurso": "Pro Git es 2.2 guardar cambios",
+   "ideas": [
+    "status, add, commit",
+    ".gitignore",
+    "ver cambios con diff y log"
+   ],
+   "ya_explicadas": [
+    "git init (recurso anterior)"
+   ],
+   "accion": "ninguna: no repite 1.5 ni 2.1"
+  },
+  {
+   "paso": 4,
+   "recurso": "Pro Git es 2.5 remotos",
+   "ideas": [
+    "remote add",
+    "push y fetch"
+   ],
+   "ya_explicadas": [
+    "git add y commit (paso 3)"
+   ],
+   "accion": "tramo recortado a «Agregar repositorios remotos» y «Enviar a tus remotos»"
+  },
+  {
+   "paso": 4,
+   "recurso": "Pro Git es 6.1 cuenta de GitHub",
+   "ideas": [
+    "crear la cuenta",
+    "claves SSH",
+    "autenticación en dos pasos"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 5,
+   "recurso": "Inria 02 introduction",
+   "ideas": [
+    "fit, predict, score con KNN",
+    "columnas numéricas"
+   ],
+   "ya_explicadas": [
+    "ninguna: primera vez que aparece el flujo de scikit-learn"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 5,
+   "recurso": "Inria Exercise M1.02",
+   "ideas": [
+    "aplicar la API del cuaderno anterior"
+   ],
+   "ya_explicadas": [
+    "la misma API (se pide aplicar, no se vuelve a explicar)"
+   ],
+   "accion": "ninguna: función ejercicios"
+  },
+  {
+   "paso": 6,
+   "recurso": "Inria hands_on + scaling + cross_validation (M1)",
+   "ideas": [
+    "train_test_split",
+    "StandardScaler y make_pipeline",
+    "cross_validate como idea (una sola vez en la ruta antes del paso 8)"
+   ],
+   "ya_explicadas": [
+    "fit/predict/score (paso 5), solo como recordatorio de una línea"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 6,
+   "recurso": "Inria Exercise M1.03",
+   "ideas": [
+    "DummyClassifier contra un modelo real"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: función ejercicios"
+  },
+  {
+   "paso": 7,
+   "recurso": "Inria 03 categorical + column_transformer",
+   "ideas": [
+    "OrdinalEncoder",
+    "OneHotEncoder",
+    "ColumnTransformer y make_column_selector"
+   ],
+   "ya_explicadas": [
+    "make_pipeline y cross_validate (pasos 6): solo se usan"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 7,
+   "recurso": "Inria Exercise M1.05",
+   "ideas": [
+    "comparar codificaciones con tiempo y exactitud"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: función ejercicios"
+  },
+  {
+   "paso": 8,
+   "recurso": "Inria cross_validation_train_test (+ validation_curve, learning_curve)",
+   "ideas": [
+    "error de entrenamiento y de prueba",
+    "ShuffleSplit y variabilidad de la estimación",
+    "curvas de validación y de aprendizaje"
+   ],
+   "ya_explicadas": [
+    "cross_validate (paso 6, «The need for cross-validation»)"
+   ],
+   "accion": "tramo recortado: se omiten «Contents» y «More detail regarding cross_validate»"
+  },
+  {
+   "paso": 8,
+   "recurso": "Inria Exercise M2.01",
+   "ideas": [
+    "curva de validación de gamma"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: función ejercicios"
+  },
+  {
+   "paso": 9,
+   "recurso": "Inria metrics_classification",
+   "ideas": [
+    "matriz de confusión",
+    "precisión, recall y exactitud balanceada",
+    "umbral de decisión"
+   ],
+   "ya_explicadas": [
+    "exactitud como medida (pasos 5 y 6)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 9,
+   "recurso": "MLCC Monitoring pipelines",
+   "ideas": [
+    "fuga de la etiqueta",
+    "monitoreo de un sistema en producción"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: la fuga es una idea nueva; el monitoreo vuelve a aparecer solo en el paso 22 para decir cuándo caduca el modelo"
+  },
+  {
+   "paso": 9,
+   "recurso": "Inria Exercise M7.02",
+   "ideas": [
+    "exactitud, exactitud balanceada y precisión por validación cruzada"
+   ],
+   "ya_explicadas": [
+    "las métricas del cuaderno de este paso"
+   ],
+   "accion": "ninguna: función ejercicios"
+  },
+  {
+   "paso": 10,
+   "recurso": "MLCC Gradient descent",
+   "ideas": [
+    "pérdida",
+    "pendiente y paso de descenso",
+    "tasa de aprendizaje"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 10,
+   "recurso": "Inria linear_regression_without_sklearn",
+   "ideas": [
+    "modelo lineal con NumPy: parámetros y error medio"
+   ],
+   "ya_explicadas": [
+    "pérdida cuadrática, vista en la página anterior"
+   ],
+   "accion": "ninguna: no vuelve a explicar el descenso; muestra el modelo en código"
+  },
+  {
+   "paso": 11,
+   "recurso": "Inria logistic_regression + linear_models_regularization",
+   "ideas": [
+    "regresión logística como clasificador",
+    "regularización Ridge y el parámetro alpha, de donde sale C"
+   ],
+   "ya_explicadas": [
+    "descenso del gradiente (paso 10): no se vuelve a ver"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 11,
+   "recurso": "Inria Exercise M4.04",
+   "ideas": [
+    "efecto de C en fronteras de decisión"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a la parte de C, sin Nystroem"
+  },
+  {
+   "paso": 12,
+   "recurso": "Inria parameter_tuning_grid_search",
+   "ideas": [
+    "GridSearchCV",
+    "nombres de parámetros en pipelines",
+    "cv_results_"
+   ],
+   "ya_explicadas": [
+    "validación cruzada (pasos 6 y 8): solo se usa"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 13,
+   "recurso": "Inria trees_classification",
+   "ideas": [
+    "cómo un árbol elige un umbral",
+    "plot_tree"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 13,
+   "recurso": "Inria trees_hyperparameters",
+   "ideas": [
+    "efecto de max_depth y min_samples_leaf en el sobreajuste"
+   ],
+   "ya_explicadas": [
+    "sobreajuste (paso 8): solo se aplica al árbol"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 14,
+   "recurso": "Inria ensemble_bagging",
+   "ideas": [
+    "bootstrap",
+    "promedio de árboles"
+   ],
+   "ya_explicadas": [
+    "árbol de decisión (paso 13)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 14,
+   "recurso": "Inria ensemble_random_forest",
+   "ideas": [
+    "bosque aleatorio = bagging + columnas al azar",
+    "hiperparámetros por defecto"
+   ],
+   "ya_explicadas": [
+    "bagging (página anterior)"
+   ],
+   "accion": "ninguna: su contenido es solo lo que agrega al bagging"
+  },
+  {
+   "paso": 15,
+   "recurso": "Inria ensemble_gradient_boosting",
+   "ideas": [
+    "boosting con árboles pequeños en secuencia",
+    "comparación contra bosques"
+   ],
+   "ya_explicadas": [
+    "bosques (paso 14), solo como contraste"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 15,
+   "recurso": "Inria ensemble_hist_gradient_boosting",
+   "ideas": [
+    "HistGradientBoosting por histogramas"
+   ],
+   "ya_explicadas": [
+    "idea de boosting (página anterior)"
+   ],
+   "accion": "ninguna: se cita solo como el modelo que el estudiante ya usó en los pasos 7 y 12; ver riesgo en notas"
+  },
+  {
+   "paso": 16,
+   "recurso": "Inria clustering_kmeans",
+   "ideas": [
+    "KMeans",
+    "inercia",
+    "silueta"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 16,
+   "recurso": "Inria dimred_intuitions",
+   "ideas": [
+    "PCA",
+    "varianza explicada"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 17,
+   "recurso": "Karpathy micrograd",
+   "ideas": [
+    "derivadas y regla de la cadena",
+    "clase Value y backward",
+    "neurona, capa y red pequeña",
+    "ciclo de entrenamiento"
+   ],
+   "ya_explicadas": [
+    "descenso del gradiente con una variable (paso 10)"
+   ],
+   "accion": "video completo conservado: lo repetido (ciclo de entrenamiento) se ve ahora con una red; no se encontró un video más corto con la clase Value y la retropropagación en el mismo hilo"
+  },
+  {
+   "paso": 18,
+   "recurso": "d2l ndarray",
+   "ideas": [
+    "tensores de PyTorch: creación, formas, operaciones"
+   ],
+   "ya_explicadas": [
+    "arreglos de NumPy en el cuaderno del paso 10 (solo uso)"
+   ],
+   "accion": "tramo recortado: se omiten memoria, conversión y concatenación"
+  },
+  {
+   "paso": 18,
+   "recurso": "d2l autograd",
+   "ideas": [
+    "requires_grad y backward en PyTorch"
+   ],
+   "ya_explicadas": [
+    "retropropagación (paso 17)"
+   ],
+   "accion": "tramo recortado a The Forward Pass y The Backward Pass: se muestra la API, no se vuelve a derivar"
+  },
+  {
+   "paso": 19,
+   "recurso": "d2l mlp",
+   "ideas": [
+    "XOR y límites de un modelo lineal",
+    "papel de la no linealidad",
+    "funciones de activación"
+   ],
+   "ya_explicadas": [
+    "capa oculta y MLP (paso 17)"
+   ],
+   "accion": "tramo recortado a XOR, The Role of the Nonlinearity y Activation Functions; se omiten Hidden Layers y Deeper Networks"
+  },
+  {
+   "paso": 19,
+   "recurso": "d2l mlp-implementation",
+   "ideas": [
+    "red de una capa oculta con tensores: parámetros y forward"
+   ],
+   "ya_explicadas": [
+    "tensores y autograd (paso 18)"
+   ],
+   "accion": "tramo recortado a Implementation from Scratch hasta Training; se omiten Concise Implementation y la comparación con softmax"
+  },
+  {
+   "paso": 20,
+   "recurso": "Dot CSV redes convolucionales",
+   "ideas": [
+    "filtro convolucional",
+    "mapa de características",
+    "pooling"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 20,
+   "recurso": "d2l lenet",
+   "ideas": [
+    "arquitectura LeNet en código",
+    "formas de las capas"
+   ],
+   "ya_explicadas": [
+    "filtro y pooling del video anterior (solo en código)"
+   ],
+   "accion": "tramo recortado a The LeNet Architecture y Layer Shapes"
+  },
+  {
+   "paso": 21,
+   "recurso": "MLCC Types of bias (es)",
+   "ideas": [
+    "tipos de sesgo en los datos y en el modelo"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 21,
+   "recurso": "Molnar Logistic Regression",
+   "ideas": [
+    "interpretación de coeficientes y odds ratio"
+   ],
+   "ya_explicadas": [
+    "regresión logística y su ajuste (paso 11)"
+   ],
+   "accion": "ninguna: se cita solo por la interpretación"
+  },
+  {
+   "paso": 22,
+   "recurso": "MLCC Static vs dynamic training",
+   "ideas": [
+    "entrenamiento estático y dinámico"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 22,
+   "recurso": "MLCC Production: Questions to ask",
+   "ideas": [
+    "ciclos de retroalimentación y preguntas previas al uso"
+   ],
+   "ya_explicadas": [
+    "monitoreo (paso 9)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 23,
+   "recurso": "Kaggle SHAP Values",
+   "ideas": [
+    "valores SHAP de una predicción"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: tema nuevo, que la ruta no enseña en otro paso"
+  },
+  {
+   "paso": 23,
+   "recurso": "Kaggle Advanced uses of SHAP",
+   "ideas": [
+    "gráficas de resumen y dependencia"
+   ],
+   "ya_explicadas": [
+    "SHAP de una predicción (lección anterior)"
+   ],
+   "accion": "ninguna; las lecciones 1 a 3 del curso (casos de uso, permutación, gráficas parciales) se hacen desde su página porque la constancia las exige"
+  }
+ ],
+ "horas_totales": 72.63,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "scikit-learn MOOC Inria predictive modeling pipeline course",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://fun-mooc.fr/en/courses/machine-learning-python-scikit-learn",
+    "https://inria.github.io/scikit-learn-mooc",
+    "https://inria.github.io/scikit-learn-mooc/predictive_modeling_pipeline/predictive_modeling_module_intro.html"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "https://inria.github.io/scikit-learn-mooc",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://github.com/INRIA/scikit-learn-mooc/",
+    "https://www.youtube.com/playlist?list=PL2okA_2qDJ-m44KooOI7x8tu85wr4ez4f",
+    "https://www.fun-mooc.fr/en/courses/machine-learning-python-scikit-learn",
+    "https://inria.github.io/scikit-learn-mooc/ml_concepts/slides.html",
+    "https://inria.github.io/scikit-learn-mooc/predictive_modeling_pipeline/predictive_modeling_module_intro.html",
+    "https://inria.github.io/scikit-learn-mooc/overfit/overfit_module_intro.html",
+    "https://inria.github.io/scikit-learn-mooc/tuning/parameter_tuning_module_intro.html",
+    "https://inria.github.io/scikit-learn-mooc/linear_models/linear_models_module_intro.html",
+    "https://inria.github.io/scikit-learn-mooc/trees/trees_module_intro.html",
+    "https://inria.github.io/scikit-learn-mooc/ensemble/ensemble_module_intro.html",
+    "https://inria.github.io/scikit-learn-mooc/evaluation/evaluation_module_intro.html",
+    "https://inria.github.io/scikit-learn-mooc/dimensionality/dimred_module_intro.html",
+    "https://inria.github.io/scikit-learn-mooc/clustering/clustering_module_intro.html"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "https://inria.github.io/scikit-learn-mooc/predictive_modeling_pipeline/predictive_modeling_module_intro.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/01_tabular_data_exploration.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/01_tabular_data_exploration_ex_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/01_tabular_data_exploration_sol_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_introduction.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_ex_00.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_sol_00.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_hands_on.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_ex_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_sol_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_scaling.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_cross_validation.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/03_categorical_pipeline.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/03_categorical_pipeline_ex_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/03_categorical_pipeline_sol_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/03_categorical_pipeline_column_transformer.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/03_categorical_pipeline_ex_02.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/03_categorical_pipeline_sol_02.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/03_categorical_pipeline_visualization.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_train_test.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_validation_curve.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_learning_curve.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_ex_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_sol_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/parameter_tuning_manual.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/parameter_tuning_ex_02.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/parameter_tuning_sol_02.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/parameter_tuning_grid_search.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/parameter_tuning_randomized_search.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/parameter_tuning_nested.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/parameter_tuning_ex_03.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/parameter_tuning_sol_03.html"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "https://inria.github.io/scikit-learn-mooc/linear_models/linear_models_module_intro.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_regression_without_sklearn.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_sol_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_regression_in_sklearn.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/logistic_regression.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_regression_non_linear_link.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_feature_engineering_classification.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_03.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_sol_03.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_regularization.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_04.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_sol_04.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/trees_classification.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/trees_ex_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/trees_sol_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/trees_regression.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/trees_ex_02.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/trees_sol_02.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/trees_hyperparameters.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_introduction.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_bagging.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_ex_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_sol_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_random_forest.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_ex_02.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_sol_02.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_adaboost.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_gradient_boosting.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_ex_03.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_sol_03.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_hist_gradient_boosting.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_hyperparameters.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_ex_04.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_sol_04.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_baseline.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_ex_02.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_sol_02.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_stratification.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_grouping.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_nested.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_classification.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_ex_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_sol_01.html"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "https://inria.github.io/scikit-learn-mooc/clustering/clustering_module_intro.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/clustering_kmeans.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/clustering_ex_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/clustering_sol_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/clustering_supervised_metrics.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/clustering_ex_02.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/clustering_sol_02.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/clustering_hdbscan.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/clustering_transformer.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/dimred_intuitions.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/dimred_preprocessing.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/dimred_ex_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/dimred_sol_01.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/dimred_components.html",
+    "https://inria.github.io/scikit-learn-mooc/python_scripts/dimred_text.html"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "https://wesmckinney.com/book",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://wesmckinney.com/book/preliminaries.html",
+    "https://wesmckinney.com/book/python-basics.html",
+    "https://wesmckinney.com/book/numpy-basics.html",
+    "https://wesmckinney.com/book/pandas-basics.html",
+    "https://wesmckinney.com/book/data-cleaning.html",
+    "https://wesmckinney.com/book/data-aggregation.html",
+    "https://wesmckinney.com/book/modeling.html"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "Pro Git book Recording Changes to the Repository Working with Remotes GitHub Account Setup and Configuration",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository",
+    "https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes",
+    "https://git-scm.com/book/en/v2/GitHub-Account-Setup-and-Configuration",
+    "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "Pro Git libro en español Fundamentos de Git Obteniendo un repositorio Git Trabajar con remotos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Trabajar-con-Remotos",
+    "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Obteniendo-un-repositorio-Git",
+    "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Resumen",
+    "https://git-scm.com/book/es/v2/GitHub-Participando-en-Proyectos"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "github accidentes de tránsito ATUS INEGI machine learning notebook clasificación gravedad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/Luisaftr/Real-Data-Case",
+    "https://github.com/lumerino/atus-prototipo-analisis-prediccion-severidad-vial",
+    "https://github.com/mdc-feature-engineering/traffic-accidents-mx-mdc"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "INEGI Accidentes de tránsito terrestre en zonas urbanas y suburbanas datos abiertos conjunto de datos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.inegi.org.mx/programas/accidentes/",
+    "https://www.inegi.org.mx/rnm/index.php/catalog/1115"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "Kaggle Learn certificate Intro to Machine Learning free certificate complete all exercises",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.kaggle.com/learn/intro-to-machine-learning",
+    "https://www.kaggle.com/learn/certification/berkkayaalp/intro-to-machine-learning"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "Google Machine Learning Crash Course linear regression logistic regression",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developers.google.com/machine-learning/crash-course/logistic-regression",
+    "https://developers.google.com/machine-learning/crash-course/linear-regression",
+    "https://developers.google.com/machine-learning/crash-course/classification",
+    "https://developers.google.com/machine-learning/crash-course/fairness",
+    "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions",
+    "https://developers.google.com/machine-learning/crash-course/exercises",
+    "https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization",
+    "https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "DotCSV redes neuronales qué es una red neuronal aprendiendo inteligencia artificial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=uwbHOpp9xkc",
+    "https://www.youtube.com/watch?v=eNIqz_noix8",
+    "https://www.youtube.com/watch?v=V8j1oENVz00",
+    "https://www.youtube.com/watch?v=aL-EmKuB078"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "Curso intensivo de aprendizaje automático Google regresión lineal descenso de gradientes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent-exercise",
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/programming-exercise",
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "INEGI comunicado estadística de accidentes de tránsito terrestre zonas urbanas y suburbanas 2025 total de accidentes registrados",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.inegi.org.mx/temas/accidentes/",
+    "https://www.inegi.org.mx/sistemas/olap/proyectos/bd/continuas/transporte/accidentes.asp",
+    "https://www.inegi.org.mx/app/tabulados/interactivos/?pxq=ATUS_ATUS_1_53fef2cc-0d30-497a-b292-f2d32d882113"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "Pro Git GitHub Preparación y configuración de una cuenta; Mantenimiento de un proyecto creando un nuevo repositorio",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://git-scm.com/book/es/v2/GitHub-Creaci%C3%B3n-y-configuraci%C3%B3n-de-la-cuenta",
+    "https://git-scm.com/book/es/v2/GitHub-Mantenimiento-de-un-proyecto",
+    "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Obteniendo-un-repositorio-Git"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "Inria scikit-learn MOOC FUN-MOOC Gaël Varoquaux Inria Learning Lab",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learninglab.inria.fr/moocs/pythonsckitlearn/",
+    "https://www.inria.fr/en/mooc-scikit-learn",
+    "https://www.inria.fr/en/gael-varoquaux"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "Pro Git Fundamentos de Git Guardando cambios en el repositorio",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "Kaggle Learn Machine Learning Explainability permutation importance partial plots SHAP values lessons",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.kaggle.com/learn/machine-learning-explainability"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "dansbecker Kaggle Learn \"SHAP Values\" tutorial Machine Learning Explainability Dan Becker",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.kaggle.com/code/dansbecker/shap-values",
+    "https://www.kaggle.com/code/dansbecker/advanced-uses-of-shap-values",
+    "https://www.kaggle.com/learn/machine-learning-explainability"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "Kaggle certificate Machine Learning Explainability course completed learn/certification",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.kaggle.com/learn/certification/ambrusattila/machine-learning-explainability",
+    "https://www.kaggle.com/learn/certification/lvarohg/machine-learning-explainability"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "Dive into Deep Learning d2l.ai multilayer perceptrons implementation PyTorch",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://d2l.ai/chapter_multilayer-perceptrons/mlp-implementation.html",
+    "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html?highlight=sigmoid"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "Andrej Karpathy spelled-out intro to neural networks and backpropagation building micrograd",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=VMj-3S1tku0&pp=0gcJCfwAo7VqN5tD",
+    "https://youtube.com/watch?amp=&v=VMj-3S1tku0"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "Interpretable Machine Learning Christoph Molnar book decision tree logistic regression interpretation",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://christophm.github.io/interpretable-ml-book/",
+    "https://christophm.github.io/interpretable-ml-book/logistic.html",
+    "https://christophm.github.io/interpretable-ml-book/tree.html",
+    "https://christophm.github.io/interpretable-ml-book/overview.html",
+    "https://christophm.github.io/interpretable-ml-book/data.html"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "Machine Learning Crash Course production ML systems monitoring static dynamic training",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developers.google.com/machine-learning/crash-course/production-ml-systems",
+    "https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-training",
+    "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+    "https://developers.google.com/machine-learning/crash-course/production-ml-systems/questions",
+    "https://developers.google.com/machine-learning/crash-course/production-ml-systems/transforming-data"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "https://d2l.ai/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://d2l.ai/chapter_installation/index.html",
+    "https://d2l.ai/chapter_preliminaries/ndarray.html",
+    "https://d2l.ai/chapter_preliminaries/autograd.html",
+    "https://d2l.ai/chapter_linear-regression/linear-regression.html",
+    "https://d2l.ai/chapter_linear-classification/softmax-regression.html",
+    "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+    "https://d2l.ai/chapter_multilayer-perceptrons/mlp-implementation.html",
+    "https://d2l.ai/chapter_multilayer-perceptrons/backprop.html",
+    "https://d2l.ai/chapter_multilayer-perceptrons/dropout.html",
+    "https://d2l.ai/chapter_convolutional-neural-networks/why-conv.html",
+    "https://d2l.ai/chapter_convolutional-neural-networks/conv-layer.html",
+    "https://d2l.ai/chapter_convolutional-neural-networks/padding-and-strides.html",
+    "https://d2l.ai/chapter_convolutional-neural-networks/channels.html",
+    "https://d2l.ai/chapter_convolutional-neural-networks/pooling.html",
+    "https://d2l.ai/chapter_convolutional-neural-networks/lenet.html"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "Linear regression: Gradient descent Machine Learning Crash Course Google for Developers loss function",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters",
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent-exercise"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "Fairness: Types of bias, Identifying bias, Evaluating for bias Machine Learning Crash Course",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias",
+    "https://developers.google.com/machine-learning/crash-course/fairness/identifying-bias",
+    "https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias?hl=es_419",
+    "https://developers.google.com/machine-learning/crash-course/fairness/evaluating-for-bias"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "https://wesmckinney.com/book/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://wesmckinney.com/book/preface.html",
+    "https://wesmckinney.com/book/preliminaries.html",
+    "https://wesmckinney.com/book/python-basics.html",
+    "https://wesmckinney.com/book/pandas-basics.html",
+    "https://wesmckinney.com/book/accessing-data.html",
+    "https://wesmckinney.com/book/data-cleaning.html",
+    "https://wesmckinney.com/book/plotting-and-visualization.html",
+    "https://wesmckinney.com/book/data-aggregation.html"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "Python for Data Analysis, 3rd Edition Wes McKinney Goodreads ratings reviews",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.goodreads.com/book/show/14744694-python-for-data-analysis",
+    "https://www.goodreads.com/book/show/150558061-python-para-an-lise-de-dados---3-edi-o",
+    "https://www.goodreads.com/book/show/62227274-python-for-data-analysis",
+    "https://www.goodreads.com/book/show/123189644-python-para-an-lisis-de-datos",
+    "https://www.goodreads.com/book/show/18620489-python-for-data-analysis",
+    "https://www.goodreads.com/book/show/17017400",
+    "https://www.goodreads.com/book/show/17063876",
+    "https://www.goodreads.com/book/show/32296100-python-for-data-analysis",
+    "https://www.goodreads.com/book/show/36313494-python-for-data-analysis",
+    "https://www.goodreads.com/work/editions/20393594-python-for-data-analysis"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "Pro Git book Getting Started Installing Git; Inicio Sobre el Control de Versiones Instalación de Git; Configurando Git por primera vez",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://git-scm.com/book/en/v2/Getting-Started-Installing-Git",
+    "https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup",
+    "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository",
+    "https://git-scm.com/install//windows",
+    "https://git-scm.com/install/linux",
+    "https://git-scm.com/install/mac",
+    "https://git-scm.com/install/windows?_fsi=34CP7aBd",
+    "https://git-scm.com/install/windows?pubDate=20260611",
+    "https://git-scm.com/install/windows?id=8"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 29,
+  "usd": null,
+  "segundos": null,
+  "fetches": 76
+ }
+}
