@@ -31,3 +31,9 @@ Cada ruta la califican 2 instancias a ciegas; D7 y D8 los calcula `tools/walk_sc
 - Ruido de una dimensión = promedio, sobre las 13 rutas del benchmark, de la diferencia absoluta entre sus dos
   instancias (se reporta también el máximo).
 - **Validado** si falla menos de 3 expectativas y el ruido de D7 es ≤ 0.5.
+
+## Validación con el juez v2.3
+D7 graduado según lo que el juez pudo ver (`../judge-v2.md` §v2.3). Los criterios de éxito, la muestra (5 de las 13
+rutas, dos jueces cada una) y cómo se leen las expectativas se fijaron antes de calificar y están en la parte 1 de
+`resultados-v2.3.md`; los resultados, en la parte 2. Salidas en `judge-v2/v2.3/`. v2.3 no cumple sus criterios: falla
+las expectativas 2, 9 y 10 porque no pudo ver las comprobaciones de las rutas de referencia.
