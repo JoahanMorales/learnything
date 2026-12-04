@@ -1,0 +1,1294 @@
+{
+ "tema_id": "T06",
+ "generador": "agente-r3 (claude-sonnet-5-5 subagente, playbook v3)",
+ "notas": "Ruta para una persona en México, desde cero, 3 h/sem × 6 semanas (nominal 18 h; G7 admite 13.5–22.5). Sin temario fijado: mapa_temario lista 14 bloques esenciales del tema para el nivel. Horas: 3.73 h de recursos medidos + 11.0 h de práctica = 14.73 h. Quedé por debajo de 18 h a propósito: el piso de contenido (25 % de las horas) exige que los recursos medidos, gratuitos y breves, pesen al menos un cuarto del total; el resto del ritmo sirve de holgura para juntar tus datos reales. Primer resultado visible: paso 1 (tu presupuesto con cifras reales), a unas 1.8 h acumuladas, cerca del 12 % de las horas. Presupuesto: 0 USD; todo es gratuito. Proyecto: el destinatario es una persona que el alumno conoce, por lo que no hay sitio de entrega; ninguna práctica abre cuentas ni mueve dinero real (CETES y AFORE se simulan con calculadoras oficiales). Credencial: curso 'Educación Financiera para Todos' de CONDUSEF, gratuito, constancia de participación al aprobar un examen repetible. La página dice unas 8 horas y no trae enlace de inscripción; el paso opcional 10 reserva solo 1 h de práctica más 10.5 min de repaso, así que si el examen exige completar todos los módulos habrá que sumar horas fuera de las 6 semanas. Descartado: el Diplomado en Educación Financiera de CONDUSEF (150 h, inscripciones del 7 de septiembre al 1 de octubre, ya cerradas). Concentración de autor: CONDUSEF firma 15 de los 24 recursos (más del 40 %). Lo declaro como columna base de la ruta (Educa tu cartera: páginas por tema + cuadernos con ejercicios) porque es el regulador mexicano y publica gratis lo que se necesita; el resto viene de INEGI, CONSAR, cetesdirecto y cinco videos. Formato 'libro': la Guía familiar de educación financiera (72 páginas, PDF con fecha de 2017 en sus metadatos), usada en el paso 4 por una sola URL (G6 impide repartirla en varios pasos). No cité libros comerciales sin índice verificable; el libro de Banxico sobre mercado de valores gubernamentales se descartó por estar por encima del nivel. Las herramientas interactivas (calculadoras, SIPRES) las verifiqué solo como páginas que cargan; no pude ejecutarlas, por eso su tiempo es estimado y sus comprobaciones se apoyan en cifras que la práctica define (por ejemplo la tabla de $5,000 al 7 %) o en comparar la salida de la herramienta con tu cálculo. Las cifras de pago mínimo del cuaderno son de la regla anterior: la comparación admite ±$150. No pude verificar: el contenido minuto a minuto de los videos (solo títulos, descripciones, capítulos y cifras públicas), el país del canal de 'Claves Para el Éxito', cómo se inscribe uno al curso de CONDUSEF y los formularios de las calculadoras. Fuentes que fallaron: un libro de repositorio universitario (404), una guía de una universidad mexicana (conexión rechazada), un libro de una asociación de Afores (404), la página de libros electrónicos de Banxico (404) y el simulador de ahorro de CONDUSEF (tiempo agotado); curl a gob.mx devolvió 000 y usé urllib.",
+ "meta": {
+  "objetivo_final": "Llevar tus finanzas personales con un presupuesto, un fondo de emergencia, un plan para tus deudas y una decisión informada de dónde guardar y dejar crecer tu dinero (CETES y AFORE, simulados), y saber a qué autoridad acudir ante un fraude o un abuso.",
+  "evidencia_final": "Tu plan 'Mi plan financiero a 6 meses' de 2 páginas, leído y cuestionado por una persona de confianza, con la fecha de la revisión a 30 días escrita; opcionalmente la constancia de participación de CONDUSEF."
+ },
+ "proyecto": {
+  "titulo": "Mi plan financiero a 6 meses",
+  "entregable": "Un documento de 2 páginas con 6 secciones (presupuesto, fondo de emergencia, deudas, dónde guardo mi dinero y fraudes, cuánto debe rendir, retiro), una decisión elegida, 3 metas con fecha y monto y una reflexión de 3 líneas",
+  "destinatario": "Una persona de confianza de tu hogar (pareja, madre, padre, hermana o hermano) que lo lee, lo cuestiona con 3 preguntas y lo revisa contigo a los 30 días; los números de tu hogar no se publican",
+  "pasos": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9
+  ],
+  "verificado": "2026-12-03: el destinatario es una persona que el alumno conoce, así que no hay sitio de entrega que verificar ni convocatoria. Lo que sí leí hoy: la página de CONDUSEF Educa tu cartera (presupuesto, ahorro, crédito, inversión, retiro) carga y es de acceso libre sin iniciar sesión; la página del curso de CONDUSEF dice que es gratuito, de unas 8 horas, con examen repetible y constancia de participación; las herramientas de los pasos (calculadora de pago mínimo, SIPRES, calculadora de inflación del INEGI, calculadora de cetesdirecto, calculadoras de CONSAR) cargan con HTTP 200 sin iniciar sesión, pero no pude ejecutar sus formularios. Ninguna práctica abre cuentas ni invierte dinero real.",
+  "eleccion": "Tú eliges (a) una meta de fondo de 3 o de 6 meses (paso 2) y (b) a qué das prioridad en tus primeros 6 meses: terminar el fondo, pagar la deuda más cara o empezar a simular inversión (paso 9)."
+ },
+ "credenciales": [
+  {
+   "url": "https://www.condusef.gob.mx/index.php?p=contenido&idc=2659&idcat=3",
+   "nombre": "Curso Educación Financiera para Todos: constancia de participación",
+   "emisor": "CONDUSEF",
+   "tipo": "constancia",
+   "costo_usd": 0,
+   "idioma": "es",
+   "que_prueba": "constancia de participación que se recibe al aprobar un examen de conocimientos en línea que se puede repetir; según el emisor es un curso 100 % gratuito de unas 8 horas; no es un examen supervisado ni una certificación de competencias, y la página no dice si tiene validez académica u oficial",
+   "revisado": "aprox., revisado 2026-12-03",
+   "obtenido_con": "q-001"
+  }
+ ],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Ordena tu dinero",
+   "pasos": [
+    1,
+    2
+   ],
+   "recurso_columna": "Educa tu cartera (CONDUSEF): una página por tema más su cuaderno de ejercicios (columna base de la ruta)"
+  },
+  {
+   "n": 2,
+   "titulo": "Deudas, protección y fraudes",
+   "pasos": [
+    3,
+    4
+   ],
+   "recurso_columna": "Guía familiar de educación financiera (CONDUSEF), pp. 45–72"
+  },
+  {
+   "n": 3,
+   "titulo": "Que tu dinero no pierda valor y rinda",
+   "pasos": [
+    5,
+    6,
+    7
+   ],
+   "recurso_columna": "Aprende a invertir en cetesdirecto (gob.mx)"
+  },
+  {
+   "n": 4,
+   "titulo": "Tu plan, tu retiro y tu constancia",
+   "pasos": [
+    8,
+    9,
+    10
+   ],
+   "recurso_columna": "Educa tu cartera: Retiro (CONDUSEF) y Guía para jóvenes (CONDUSEF)"
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Ingresos, gastos y presupuesto personal",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Registrar ingresos y gastos del mes",
+    "Agrupar gastos en categorías y calcular el balance",
+    "Identificar gastos hormiga"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Ahorro y fondo de emergencia",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Calcular un fondo de 3 a 6 meses de gastos esenciales",
+    "Convertir el ahorro en una fila fija del presupuesto"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Crédito, CAT y capacidad de pago",
+   "prerrequisitos": [
+    "c1",
+    "c2"
+   ],
+   "objetivos": [
+    "Explicar qué es el CAT",
+    "Decidir con números si un pago a meses cabe en el presupuesto"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Tarjeta de crédito y pago mínimo",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Simular el costo de pagar solo el mínimo",
+    "Comparar pagar el mínimo contra el doble del mínimo"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Sistema financiero mexicano y sus autoridades",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Relacionar cada autoridad con su función",
+    "Comprobar si una institución está registrada en SIPRES"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Seguros básicos",
+   "prerrequisitos": [
+    "c1",
+    "c5"
+   ],
+   "objetivos": [
+    "Distinguir tipos de seguro y cómo elegirlo"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Fraudes financieros y seguridad digital",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Reconocer fraudes comunes",
+    "Escribir reglas personales ante una llamada del 'banco'"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Inflación y poder adquisitivo",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Calcular cuántos pesos de hoy equivalen a pesos de otro año",
+    "Ajustar una meta de ahorro por inflación"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Interés compuesto",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Calcular un crecimiento con y sin reinversión del interés"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Riesgo, rendimiento, liquidez y plazo",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Clasificar opciones de ahorro e inversión por riesgo, liquidez y plazo"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "CETES y cetesdirecto",
+   "prerrequisitos": [
+    "c10",
+    "c5",
+    "c8"
+   ],
+   "objetivos": [
+    "Simular un fondo en CETES a 28 y 91 días",
+    "Calcular la tasa real"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Retiro y AFORE",
+   "prerrequisitos": [
+    "c5",
+    "c9"
+   ],
+   "objetivos": [
+    "Describir la cuenta individual y la Siefore que te toca",
+    "Estimar el efecto de una aportación voluntaria"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Plan financiero personal integrado",
+   "prerrequisitos": [
+    "c2",
+    "c4",
+    "c7",
+    "c11",
+    "c12"
+   ],
+   "objetivos": [
+    "Escribir y presentar un plan de 2 páginas",
+    "Agendar su revisión a 30 días"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Constancia de participación de CONDUSEF",
+   "prerrequisitos": [
+    "c13",
+    "c6"
+   ],
+   "objetivos": [
+    "Aprobar el examen en línea del curso 'Educación Financiera para Todos'"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Ingresos, gastos y presupuesto personal",
+   "paso": 1
+  },
+  {
+   "subtema": "Ahorro y fondo de emergencia",
+   "paso": 2
+  },
+  {
+   "subtema": "Crédito: CAT y capacidad de pago",
+   "paso": 3
+  },
+  {
+   "subtema": "Tarjeta de crédito y pago mínimo",
+   "paso": 3
+  },
+  {
+   "subtema": "Sistema financiero mexicano: autoridades que vigilan a las instituciones",
+   "paso": 4
+  },
+  {
+   "subtema": "Seguros básicos",
+   "paso": 4
+  },
+  {
+   "subtema": "Fraudes financieros y seguridad digital",
+   "paso": 4
+  },
+  {
+   "subtema": "Inflación y poder adquisitivo",
+   "paso": 5
+  },
+  {
+   "subtema": "Interés compuesto",
+   "paso": 6
+  },
+  {
+   "subtema": "Riesgo, rendimiento, liquidez y plazo",
+   "paso": 6
+  },
+  {
+   "subtema": "Inversión de bajo riesgo: CETES y cetesdirecto",
+   "paso": 7
+  },
+  {
+   "subtema": "Retiro: AFORE, Siefores y ahorro voluntario",
+   "paso": 8
+  },
+  {
+   "subtema": "Plan financiero personal integrado",
+   "paso": 9
+  },
+  {
+   "subtema": "Constancia de participación (opcional)",
+   "paso": 10
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Saber cuánto entra y cuánto sale de tu dinero en un mes y tener tu primer presupuesto hecho con tus cifras reales.",
+   "recursos": [
+    {
+     "url": "https://webappsos.condusef.gob.mx/EducaTuCartera/presupuesto.html",
+     "tipo": "articulo",
+     "titulo": "Haz más con tu dinero: Presupuesto (Educa tu cartera)",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 2.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es un presupuesto y cómo armarlo con ingresos, gastos y balance · Autoridad: CONDUSEF, organismo del gobierno de México que protege a los usuarios de servicios financieros; Educa tu cartera es la columna base de esta ruta (por eso CONDUSEF supera el 40 % de los recursos: páginas por tema + cuadernos de ejercicios, todo gratuito).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-002"
+    },
+    {
+     "url": "https://youtube.com/watch?pp=ygUOI2dhc3RvZmFtaWxpYXM%3D&v=AZMBT2w2N8Y",
+     "tipo": "video",
+     "titulo": "Los 10 pasos para HACER un PRESUPUESTO personal o familiar",
+     "autor": "Claves Para el Éxito",
+     "idioma": "es",
+     "minutos": 18.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: se ve el método hecho en una hoja de cálculo, con ingresos y gastos fijos y variables y cómo seguirlo mes a mes · Autoridad: 150,154 vistas observadas; el canal no declara su país (el método no depende de la moneda); publicado en 2022.",
+     "senales": {
+      "vistas": 150154,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-04-28"
+     },
+     "obtenido_con": "q-014",
+     "funcion": "demostracion"
+    },
+    {
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/1081939/PRESUPUESTO_2026_.pdf",
+     "tipo": "articulo",
+     "titulo": "Cuaderno Presupuesto 2026",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 9.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: ejercicios guiados para llenar con tus propias cifras, distintos de la página y del video (que solo explican) · Autoridad: CONDUSEF, edición 2026 (1,977 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.25 h): con los movimientos reales del último mes (app del banco, tickets, efectivo) arma tu presupuesto en una hoja de cálculo o en papel, sin tener abierta la página ni el video mientras capturas: tus ingresos del mes; tus gastos agrupados en al menos 8 categorías (por ejemplo vivienda, alimentación, transporte, servicios, salud, educación, diversión, deudas) más 'ahorro' como categoría fija aunque sea $0; el balance (ingresos − gastos); y tus 3 gastos hormiga del mes con su monto. Si aún no tienes ingresos propios, usa lo que tu familia quiera compartirte de lo que entra y sale del hogar. Comprueba (lista que se observa): (1) hay una cifra de ingresos y una de gastos; (2) la suma de tus categorías es exactamente tu total de gastos; (3) el balance es ingresos menos gastos y coincide con lo que pasó en tu cuenta (saldo final − saldo inicial del mes), con ±5 %; (4) 'ahorro' y 'pago de deudas' aparecen como filas fijas; (5) anotaste 3 gastos hormiga con su monto semanal. Sirve para: es la sección 1 ('de dónde parto') de tu plan financiero; los pasos 2, 3 y 8 usan tus cifras."
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Calcular tu fondo de emergencia y apartar una cantidad fija a la semana para construirlo.",
+   "recursos": [
+    {
+     "url": "https://webappsos.condusef.gob.mx/EducaTuCartera/ahorro.html",
+     "tipo": "articulo",
+     "titulo": "Haz más con tu dinero: Ahorro (Educa tu cartera)",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 3.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es ahorrar, para qué sirve un fondo de emergencia y dónde conviene guardarlo · Autoridad: CONDUSEF (página institucional, 728 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-002"
+    },
+    {
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/1081938/AHORRO_2026.pdf",
+     "tipo": "articulo",
+     "titulo": "Cuaderno Ahorro 2026",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 12.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: ejercicios para fijar tu meta y tu plazo de ahorro, distintos de la página (que solo explica) · Autoridad: CONDUSEF, edición 2026 (2,520 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-005",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1 h): con tu presupuesto del paso 1 suma tus gastos esenciales del mes (vivienda, comida, transporte, servicios, salud y pagos mínimos de deudas) y define tu fondo de emergencia: elige tu meta de 3 o de 6 meses de esos gastos (es tu elección; si tu ingreso cambia mucho de un mes a otro, escribe por qué eliges 6), calcula cuánto debes apartar a la semana para completarla en 12 meses y agrégalo como fila fija de tu presupuesto. Sin mover dinero todavía, escribe 3 criterios para elegir dónde guardarlo. Comprueba: (1) tu meta = 3 (o 6) × tu total de gastos esenciales, y si la recalculas en una calculadora da la misma cifra; (2) aportación semanal × 52 = tu meta (±$50); (3) tu presupuesto del paso 1 ya tiene la fila 'fondo de emergencia' y el balance sigue siendo ≥ $0 (si no, anota qué categoría recortaste); (4) tus 3 criterios incluyen 'institución regulada' y 'disponible cuando lo necesite'. Sirve para: es la sección 2 del plan; el paso 7 usa tu meta para simular dónde guardarla."
+  },
+  {
+   "n": 3,
+   "etapa": 2,
+   "conceptos": [
+    "c3",
+    "c4"
+   ],
+   "objetivo": "Entender cuánto cuesta una tarjeta de crédito si solo pagas el mínimo, qué es el CAT y cuánto puedes pagar de deuda sin romper tu presupuesto.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=-DDzYrzDBbE",
+     "tipo": "video",
+     "titulo": "¿Cómo funciona el pago mínimo de la Tarjeta de Crédito?",
+     "autor": "Angel Segura - Cuida tus intereses",
+     "idioma": "es",
+     "minutos": 5.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: una corrida paso a paso de los intereses al pagar solo el mínimo · Autoridad: 93,233 vistas observadas, publicado en 2021; la regla del pago mínimo cambió en 2026, por eso la comprobación usa la calculadora oficial y no las cifras del video.",
+     "senales": {
+      "vistas": 93233,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-07-02"
+     },
+     "obtenido_con": "q-019"
+    },
+    {
+     "url": "https://phpapps.condusef.gob.mx/condusef_pagomin/datos.php",
+     "tipo": "articulo",
+     "titulo": "Calculadora de pago mínimo de tarjeta de crédito",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: simula con tus propios datos cuánto cuesta pagar el mínimo, algo que el video solo ejemplifica · Autoridad: herramienta oficial de CONDUSEF (carga con HTTP 200 hoy; no pude ejecutar el formulario, el tiempo de uso es estimado).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-006",
+     "funcion": "laboratorio",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/838797/CR_DITO2023.pdf",
+     "tipo": "articulo",
+     "titulo": "Cuaderno Crédito 2023",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 13.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es el CAT y cómo compararlo, y el ejemplo de $2,000 pagando el mínimo contra pagar el doble, con ejercicios para llenar · Autoridad: CONDUSEF (2,770 palabras ÷ 200; edición 2023).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-006",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1 h): (a) con la calculadora de pago mínimo de la CONDUSEF reproduce el ejemplo del cuaderno (compra de $2,000 con tarjeta al 41.01 % anual: pagar solo el mínimo contra pagar el doble del mínimo) y anota costo total y meses de cada caso; (b) cambia el caso: compra de $6,000 con tarjeta al 52 % anual, con los mismos dos escenarios; (c) con tu balance mensual del paso 2 (ingresos − gastos − aportación al fondo) decide con números si podrías pagar esos $6,000 en 12 mensualidades iguales sin que tu balance quede negativo: escribe sí o no y la cuenta. Comprueba: (1) en (a) obtienes lo que muestra el cuaderno ($3,290 en 1 año 6 meses pagando el mínimo y $2,234 en 6 meses pagando el doble), con diferencia de hasta ±$150 porque la calculadora usa la regla vigente; (2) en (b) la calculadora muestra menos meses y menos intereses cuando pagas el doble del mínimo; (3) en (c) tu mensualidad es $500 ($6,000 ÷ 12) y tu respuesta compara esos $500 con tu balance del paso 2. Sirve para: es la sección 3 del plan ('mis deudas y mi capacidad de pago'); el paso 9 la reutiliza."
+  },
+  {
+   "n": 4,
+   "etapa": 2,
+   "conceptos": [
+    "c5",
+    "c6",
+    "c7"
+   ],
+   "objetivo": "Saber qué autoridad vigila cada producto financiero, comprobar si una institución está registrada y reconocer los fraudes más comunes.",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/273036/guia_familiar_de_EF.pdf",
+     "tipo": "libro",
+     "titulo": "Guía familiar de educación financiera",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 34.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: productos y servicios financieros, el Sistema Financiero Mexicano y qué hace cada autoridad, con actividades y la clave de respuestas en la p. 64 · Autoridad: CONDUSEF; guía de 72 páginas (metadatos del PDF: 2017, por eso las tasas se toman de las calculadoras actuales y no de este libro); tramo medido: pp. 45–72, 6,842 palabras ÷ 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "tramo": "pp. 45–72: Productos y servicios financieros; El Sistema Financiero Mexicano; Condu…¿qué?"
+    },
+    {
+     "url": "http://webapps.condusef.gob.mx/SIPRES/jsp/pub/index.jsp",
+     "tipo": "articulo",
+     "titulo": "SIPRES: registro de prestadores de servicios financieros",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: permite comprobar si una institución está registrada, con lo que se practica lo que el libro explica de las autoridades · Autoridad: sistema oficial de CONDUSEF (carga con HTTP 200 hoy; no pude hacer búsquedas dentro, tiempo estimado).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-008",
+     "funcion": "laboratorio",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.condusef.gob.mx/documentos/240481_FRAUDES_FINANCIEROS_web.pdf",
+     "tipo": "articulo",
+     "titulo": "Cuaderno Fraudes financieros",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 13.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: tipos de fraude y qué hacer, con ejercicios; el libro no los cubre · Autoridad: CONDUSEF (2,706 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-016",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1 h): (a) sin mirar el libro, resuelve la actividad de la p. 64 que relaciona cada autoridad financiera con su función (tapa la línea 'Respuestas'); (b) en SIPRES busca la institución donde guardas o guardarás tu dinero y otras dos que conozcas (una fintech o una caja de ahorro) y anota para cada una si aparece registrada y de qué tipo es; (c) escribe tus 3 reglas para una llamada o mensaje que dice ser de tu banco (qué haces, a quién llamas, qué nunca das), tomando solo lo que enseñó el cuaderno de fraudes. Comprueba: (1) compara (a) con la línea 'Respuestas: 7,1,4,5,3,6,5,1,2,3,7,2' de la p. 64: al menos 10 de 12 correctas y repasa las que fallaste; (2) tu tabla de (b) tiene 3 filas con 'aparece / no aparece' y tipo; si alguna no aparece, no le confías tu fondo del paso 2; (3) cada una de tus 3 reglas está en las recomendaciones del cuaderno de fraudes (anota la página). Sirve para: es la sección 4 del plan ('dónde guardo mi dinero con seguridad') y filtra las opciones del paso 7."
+  },
+  {
+   "n": 5,
+   "etapa": 3,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Calcular cuánto poder de compra pierde el dinero con la inflación en México y cuánto debe crecer tu fondo para no perderlo.",
+   "recursos": [
+    {
+     "url": "https://youtube.com/watch?pp=0gcJCfcAhR29_xXO&v=gkDQGribCfc",
+     "tipo": "video",
+     "titulo": "¿Qué es la inflación?",
+     "autor": "Banco de la República (Colombia), programa Banrep Educa",
+     "idioma": "es",
+     "minutos": 6.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es la inflación, cómo afecta a las personas y qué hace un banco central para controlarla · Autoridad: banco central de Colombia (programa educativo Banrep Educa), 1,291,785 vistas observadas; es de 2015 y no es de México: el concepto no cambia y los datos mexicanos se calculan con la herramienta del INEGI del mismo paso.",
+     "senales": {
+      "vistas": 1291785,
+      "likes": 18243,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2015-05-08"
+     },
+     "obtenido_con": "q-013"
+    },
+    {
+     "url": "https://www.inegi.org.mx/app/indicesdeprecios/CalculadoraInflacion.aspx?utm_cmp_rs=Nota+Enlace+Editorial",
+     "tipo": "articulo",
+     "titulo": "Calculadora de inflación del INEGI",
+     "autor": "INEGI",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: da la inflación entre dos fechas con el INPC de México, para medir con datos locales lo visto en el video · Autoridad: INEGI, institución oficial de estadística (el resultado de búsqueda indica rango 1970 a octubre 2026; no pude ejecutar el formulario, tiempo estimado).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "funcion": "laboratorio",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~0.75 h): (a) con la calculadora del INEGI obtén la inflación entre enero de 2020 y el último mes disponible y anota los datos que muestra (inflación acumulada entre las dos fechas y promedio anual); (b) sin la calculadora, con esos datos, calcula cuántos pesos de hoy necesitas para comprar lo que $1,000 compraban en enero de 2020; (c) con la inflación de los últimos 12 meses (de la misma calculadora), calcula cuánto tendría que crecer la meta de tu fondo de emergencia del paso 2 para no perder poder de compra en un año. Comprueba: (1) si elevas (1 + promedio anual) a los años transcurridos obtienes la inflación acumulada que mostró la calculadora (±0.3 puntos); (2) tu cifra de (b) = $1,000 × (1 + acumulada) y es mayor que $1,000; (3) tu meta ajustada de (c) = meta del paso 2 × (1 + inflación de 12 meses), y escribes en una línea qué le pasa a un fondo guardado 12 meses sin rendimiento. Sirve para: es la sección 5 del plan ('mi fondo debe rendir al menos la inflación'); el paso 7 usa tu inflación de 12 meses."
+  },
+  {
+   "n": 6,
+   "etapa": 3,
+   "conceptos": [
+    "c9",
+    "c10"
+   ],
+   "objetivo": "Calcular cómo crece un ahorro con interés compuesto y clasificar opciones de ahorro e inversión por riesgo, liquidez y plazo.",
+   "recursos": [
+    {
+     "url": "https://webappsos.condusef.gob.mx/EducaTuCartera/inversion.html",
+     "tipo": "articulo",
+     "titulo": "Haz más con tu dinero: Inversión (Educa tu cartera)",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 4.0,
+     "costo_usd": 0,
+     "por_que": "Agrega: los términos instrumento, rendimiento, riesgo, liquidez y plazo, y por qué diversificar · Autoridad: CONDUSEF (806 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-002"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=moOcFM071vw",
+     "tipo": "video",
+     "titulo": "¿Qué es el interés compuesto?",
+     "autor": "BBVA México",
+     "idioma": "es",
+     "minutos": 1.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: la idea de ganancias sobre ganancias (interés compuesto), que la página no explica · Autoridad: canal de BBVA México (banco), 7,919 vistas observadas, publicado 2025-11-18; es breve (1.7 min), la tabla de la práctica lo desarrolla.",
+     "senales": {
+      "vistas": 7919,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-11-18"
+     },
+     "obtenido_con": "q-012",
+     "funcion": "demostracion"
+    },
+    {
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/838147/INVERSI_N2023.pdf",
+     "tipo": "articulo",
+     "titulo": "Cuaderno Inversión 2023",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 9.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: ejercicios para comparar opciones por plazo y riesgo · Autoridad: CONDUSEF (1,931 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-007",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1 h): (a) sin ver el video, construye una tabla año por año de $5,000 al 7 % anual durante 10 años con dos columnas: 'solo cobro el interés' (cada año el interés es el 7 % de $5,000) y 'reinvierto el interés' (cada año el interés es el 7 % del saldo del año anterior); (b) clasifica 4 opciones (una cuenta de ahorro en un banco, CETES, acciones de una empresa, guardar efectivo en casa) por riesgo, liquidez y plazo con los términos de la página de inversión. Comprueba: (1) en el año 10 'reinvierto' llega a $9,835.76 y 'solo cobro' a $8,500.00, con $1,335.76 de diferencia (si te da otra cifra, revisa en qué año dejaste de aplicar el 7 % al saldo); (2) en (b) cada opción tiene riesgo, liquidez y plazo escritos con las palabras de la página, y puedes explicar en una línea por qué la de mayor rendimiento esperado es también la de mayor riesgo. Sirve para: es la sección 5 del plan; en el paso 7 compararás 28 y 91 días con tu tabla."
+  },
+  {
+   "n": 7,
+   "etapa": 3,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Simular cuánto rendiría tu fondo de emergencia en CETES a distintos plazos y cuál sería su rendimiento real.",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/755268/Aprende_a_Invertir_cetesdirecto.pdf",
+     "tipo": "articulo",
+     "titulo": "Aprende a invertir en cetesdirecto",
+     "autor": "cetesdirecto (Gobierno de México)",
+     "idioma": "es",
+     "minutos": 20.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué son los CETES y los otros instrumentos de cetesdirecto, plazos, tasa nominal y real · Autoridad: material oficial del programa cetesdirecto publicado en gob.mx (4,128 palabras ÷ 200); trae tasas de 2022, por eso las tasas de hoy se leen en la calculadora.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=EoKcKjcsOtY",
+     "tipo": "video",
+     "titulo": "3 formas de INVERTIR en CETES Directo (cuál es para ti)",
+     "autor": "Digitt",
+     "idioma": "es",
+     "minutos": 4.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: la plataforma vista paso a paso: BONDDIA, CETES, bonos, udibonos, qué hacer si necesitas tu dinero y el ISR de los rendimientos · Autoridad: 49,970 vistas observadas, publicado 2026-03-05; Digitt es una fintech con otros productos, por eso solo se usa el tramo sobre cetesdirecto.",
+     "senales": {
+      "vistas": 49970,
+      "likes": 1708,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-03-05"
+     },
+     "obtenido_con": "q-015",
+     "tramo": "min 3:42–8:36 (BONDDIA, CETES, bonos, udibonos, qué hacer si necesitas tu dinero, ISR)",
+     "funcion": "demostracion"
+    },
+    {
+     "url": "https://www.cetesdirecto.com/calculadoras/cetes.html",
+     "tipo": "articulo",
+     "titulo": "cetesdirecto: calculadora de CETES",
+     "autor": "cetesdirecto (Gobierno de México)",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: simula monto, plazo y reinversión con la última tasa conocida, para comparar con tu cálculo · Autoridad: sitio oficial de cetesdirecto (carga con HTTP 200 hoy; no pude ejecutar el formulario, tiempo estimado).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "funcion": "ejercicios",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~1 h): (a) con la calculadora de cetesdirecto simula la meta de tu fondo (paso 2) en CETES a 28 días con reinversión durante 12 meses y en CETES a 91 días con reinversión, y anota el monto final de cada una; (b) con la inflación de 12 meses del paso 5 calcula la tasa real aproximada de cada una con (1 + tasa nominal) ÷ (1 + inflación) − 1; (c) escribe 3 líneas: qué plazo usarías para el fondo de emergencia y por qué (liquidez, plazo, riesgo) y cuál para dinero que no tocarás en 3 años. No abras cuenta ni inviertas dinero: es una simulación; abrir cuenta es una decisión tuya, aparte. Comprueba: (1) los montos de (a) son mayores que tu meta y la diferencia es el rendimiento que muestra la calculadora; (2) tu tasa real de (b) es positiva si la nominal supera la inflación y negativa si no, y lo escribes; (3) tu decisión de (c) nombra un plazo, una razón de liquidez y una de riesgo, con los términos del paso 6 y solo instituciones que pasaron tu revisión de SIPRES del paso 4. Sirve para: es la sección 5 del plan (dónde guardo mi fondo y cuánto rinde), la que revisará tu persona de confianza en el paso 9."
+  },
+  {
+   "n": 8,
+   "etapa": 4,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Entender cómo funciona tu AFORE y estimar cuánto cambia tu pensión con una aportación voluntaria.",
+   "recursos": [
+    {
+     "url": "https://webappsos.condusef.gob.mx/EducaTuCartera/retiro.html",
+     "tipo": "articulo",
+     "titulo": "Haz más con tu dinero: Retiro (Educa tu cartera)",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 8.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: pensión, Afore, cuenta individual, Siefores por edad y ahorro voluntario · Autoridad: CONDUSEF (1,696 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-002"
+    },
+    {
+     "url": "https://www.gob.mx/consar/acciones-y-programas/calculadoras-de-ahorro-y-retiro?idiom=es",
+     "tipo": "articulo",
+     "titulo": "Calculadoras de ahorro y retiro",
+     "autor": "CONSAR",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: estima la pensión o el ahorro final con tus datos · Autoridad: CONSAR, regulador del sistema de ahorro para el retiro (la página carga hoy; no pude ejecutar la calculadora ni verificar sus campos, tiempo estimado).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009",
+     "funcion": "laboratorio",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/895034/Cuaderno_Retiro_2024.pdf",
+     "tipo": "articulo",
+     "titulo": "Cuaderno Retiro 2024",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 13.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: ejercicios sobre tu Afore, requisitos de pensión y ahorro voluntario · Autoridad: CONDUSEF, edición 2024 (2,615 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~0.75 h): (a) con las calculadoras de CONSAR simula tu pensión o ahorro estimado en dos escenarios con los mismos datos de edad, ingreso y años cotizados: sin ahorro voluntario y con una aportación voluntaria mensual que tu presupuesto del paso 1 pueda pagar; (b) sin abrir la página, escribe cómo se llama cada subcuenta de tu cuenta individual y qué Siefore básica te toca por tu edad. Comprueba: (1) la calculadora da una pensión o ahorro estimado mayor con la aportación voluntaria que sin ella, anotas la diferencia en pesos y por qué esa aportación cabe en tu presupuesto del paso 1; (2) tus respuestas de (b) coinciden con la página 'Retiro' de CONDUSEF (subcuentas y Siefore por rango de edad). Sirve para: es la sección 6 del plan ('mi retiro')."
+  },
+  {
+   "n": 9,
+   "etapa": 4,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Reunir todo en un plan financiero de 2 páginas, presentarlo a una persona de confianza y agendar su revisión a 30 días.",
+   "recursos": [
+    {
+     "url": "https://webappsos.condusef.gob.mx/EducaTuCartera/GuiasEF/guia_jovenes/guia%20Jovenes%2018-23_2024.pdf",
+     "tipo": "articulo",
+     "titulo": "Guía para jóvenes de 18 a 23 años (CONDUSEF, 2024)",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 4.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: fintech, banca digital y consejos de seguridad en línea (pp. 33–38), que alimentan las reglas contra el fraude del plan · Autoridad: CONDUSEF, edición 2024 (919 palabras ÷ 200 en el tramo).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-002",
+     "tramo": "pp. 33–38: fintech, banca digital y móvil, seguridad y seguros"
+    }
+   ],
+   "practica": "Haz (~2.25 h): sin plantilla, escribe 'Mi plan financiero a 6 meses' en 2 páginas, con tus cifras reales de los pasos 1 a 8 y con tus propias palabras: (1) de dónde parto (presupuesto, paso 1); (2) mi fondo de emergencia y su fecha (paso 2); (3) mis deudas y mi capacidad de pago (paso 3); (4) dónde guardo mi dinero y cómo me protejo de fraudes (pasos 4 y 7); (5) cuánto debe rendir mi dinero para no perder valor (pasos 5 a 7); (6) mi retiro (paso 8). Añade 'la decisión que elegí' (tu elección: a qué das prioridad los próximos 6 meses, terminar el fondo, pagar la deuda más cara o empezar a simular inversión, y por qué), 3 metas con fecha y monto y 3 reglas contra el fraude digital tomadas de las pp. 33–38 de la guía de jóvenes. Después léelo con una persona de confianza de tu hogar: ella te hace, sin ayuda tuya, 3 preguntas de tu plan, y juntos agendan la revisión a los 30 días. Al final escribe 3 líneas: qué aprendí y qué cambiaría. Comprueba: (1) el plan tiene 2 páginas, las 6 secciones y la decisión elegida, y cada cifra trae al margen el número del paso de donde sale; (2) la persona, leyendo solo tu plan, responde bien cuánto se aparta cada semana, cuándo se completa el fondo y qué hacer si llaman del 'banco'; si falla una, reescribes esa parte; (3) la fecha de la revisión a 30 días está escrita en el plan; (4) tus 3 reglas contra el fraude se encuentran en la guía de jóvenes. Sirve para: es el entregable final del proyecto, para tu persona de confianza; los números de tu hogar no se publican."
+  },
+  {
+   "n": 10,
+   "etapa": 4,
+   "conceptos": [
+    "c14"
+   ],
+   "opcional": true,
+   "objetivo": "Opcional: obtener la constancia de participación gratuita del curso de CONDUSEF 'Educación Financiera para Todos'.",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/1081937/SEGUROS_2026.pdf",
+     "tipo": "articulo",
+     "titulo": "Cuaderno Seguros 2026",
+     "autor": "CONDUSEF",
+     "idioma": "es",
+     "minutos": 10.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: tipos de seguros y cómo elegirlos, tema que tu plan solo tocó en el paso 4 y sirve de repaso antes del examen · Autoridad: CONDUSEF, edición 2026 (2,095 palabras ÷ 200); el curso de la constancia es del mismo organismo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-008"
+    }
+   ],
+   "practica": "Haz (~1 h) en tres partes: (a) resuelve los ejercicios del cuaderno de seguros sin mirar las respuestas y corrígelos; (b) entra a la página del curso 'Educación Financiera para Todos', inscríbete solo si tú quieres (puede pedir tus datos personales; es opcional) y presenta el examen de conocimientos, que según la página se puede repetir; (c) guarda la constancia junto a tu plan y escribe 2 líneas con lo que más te costó del examen. Comprueba: recibes la 'constancia de participación' al aprobar el examen (resultado emitido por CONDUSEF); si no la recibes, repasa y repite el examen. Sirve para: es la constancia opcional de la ruta; prueba conocimiento básico, no sustituye un examen supervisado."
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "sumar y restar cifras en una hoja de cálculo o papel",
+    "agrupar gastos en categorías",
+    "porcentaje (±5 %)"
+   ],
+   "visto_en": [
+    "paso 1 · página Presupuesto (CONDUSEF), la lista de pasos para armarlo",
+    "paso 1 · video Claves Para el Éxito, la parte donde arma la hoja de cálculo",
+    "paso 1 · cuaderno Presupuesto 2026, los ejercicios de ingresos y gastos"
+   ]
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "gastos esenciales del paso 1",
+    "multiplicar por 3 o 6 y dividir entre 52",
+    "'institución regulada' como criterio"
+   ],
+   "visto_en": [
+    "paso 1 · tu presupuesto (práctica)",
+    "paso 2 · página Ahorro (CONDUSEF), la parte de fondo de emergencia y dónde ahorrar",
+    "paso 2 · cuaderno Ahorro 2026, ejercicios de meta y plazo"
+   ]
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "balance mensual del paso 2",
+    "pago mínimo",
+    "CAT",
+    "dividir $6,000 entre 12"
+   ],
+   "visto_en": [
+    "paso 2 · tu balance (práctica)",
+    "paso 3 · video Angel Segura, la corrida de intereses del pago mínimo",
+    "paso 3 · cuaderno Crédito 2023, el ejemplo de $2,000 y la sección del CAT"
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "autoridades financieras y su función",
+    "registro SIPRES",
+    "fraudes por llamada o mensaje",
+    "presupuesto del paso 1 y fondo del paso 2"
+   ],
+   "visto_en": [
+    "paso 4 · Guía familiar pp. 57–64 (Sistema Financiero Mexicano; actividad de la p. 64)",
+    "paso 4 · Guía familiar pp. 65–72 (Condu…¿qué?, donde se presenta SIPRES)",
+    "paso 4 · cuaderno Fraudes financieros, la parte de tipos de fraude y qué hacer",
+    "paso 2 · tu fondo (práctica)"
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "porcentaje acumulado y promedio anual",
+    "exponentes (1+p)^n",
+    "meta del fondo del paso 2"
+   ],
+   "visto_en": [
+    "paso 5 · calculadora INEGI (los datos que muestra)",
+    "paso 5 · video Banco de la República, la definición de inflación al inicio",
+    "paso 2 · tu meta (práctica)"
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "interés sobre saldo año por año",
+    "términos riesgo, liquidez, plazo",
+    "idea de rendimiento"
+   ],
+   "visto_en": [
+    "paso 6 · video BBVA México, ganancias sobre ganancias",
+    "paso 6 · página Inversión (CONDUSEF), la parte de términos",
+    "paso 5 · tus cálculos de porcentajes (práctica)"
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "meta del fondo del paso 2",
+    "inflación de 12 meses del paso 5",
+    "fórmula de tasa real",
+    "SIPRES del paso 4",
+    "términos del paso 6"
+   ],
+   "visto_en": [
+    "paso 7 · PDF Aprende a invertir en cetesdirecto, la parte de términos y tasa real",
+    "paso 7 · video Digitt min 3:42–8:36",
+    "paso 5 · tu inflación de 12 meses (práctica)",
+    "paso 4 · tu tabla SIPRES (práctica)",
+    "paso 6 · página Inversión (CONDUSEF)"
+   ]
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "presupuesto del paso 1 para la aportación voluntaria",
+    "subcuentas, Siefores y ahorro voluntario"
+   ],
+   "visto_en": [
+    "paso 8 · página Retiro (CONDUSEF), las partes de cuenta individual, Siefores y ahorro voluntario",
+    "paso 8 · calculadoras CONSAR",
+    "paso 1 · tu presupuesto (práctica)"
+   ]
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "cifras y secciones de los pasos 1 a 8",
+    "reglas contra el fraude",
+    "3 metas con fecha y monto"
+   ],
+   "visto_en": [
+    "pasos 1 a 8 · tus prácticas",
+    "paso 9 · Guía para jóvenes pp. 33–38 (seguridad de banca digital)",
+    "paso 4 · cuaderno Fraudes financieros"
+   ]
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "tipos de seguros",
+    "plan del paso 9"
+   ],
+   "visto_en": [
+    "paso 10 · cuaderno Seguros 2026",
+    "paso 4 · Guía familiar pp. 45–56 (productos y servicios financieros)"
+   ]
+  }
+ ],
+ "horas_totales": 14.73,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "libro educación financiera México descarga gratuita libro completo \"capítulo 1\" presupuesto ahorro crédito inversión seguros retiro fundación asociación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://inscripcion-diplomado.condusef.gob.mx/",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/guias.html",
+    "https://www.condusef.gob.mx/?p=contenido&idc=1030&idcat=1",
+    "https://www.condusef.gob.mx/index.php?p=contenido&idc=2659&idcat=3",
+    "https://www.condusef.gob.mx/?p=contenido&idc=228&idcat=4",
+    "https://www.gob.mx/condusef/articulos/educacion-financiera-196110",
+    "https://www.gob.mx/cms/uploads/attachment/file/273036/guia_familiar_de_EF.pdf",
+    "https://diplomadoscondusef.com/",
+    "https://idoc.pub/documents/guia-familiar-de-educacion-financiera-condusef-mexico-5143pdy9e2nj"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "Haz más con tu dinero Educa tu Cartera Condusef ahorro inversión crédito presupuesto seguros (webappsos.condusef.gob.mx)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/presupuesto.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/inversion.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/ahorro.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/index.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/seguros.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/retiro.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/guias.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/GuiasEF/guia_jovenes/guia%20Jovenes%2018-23_2024.pdf",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/cuadernos-videos/cvcapitalemprendedor.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/minerva.html"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "Haz más con tu dinero Crédito Educa tu cartera Condusef crédito CAT tarjeta (webappsos.condusef.gob.mx)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/credito.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/ahorro.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/presupuesto.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/inversion.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/GuiasEF/guia_jovenes/guia%20Jovenes%2018-23_2024.pdf",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/retiro.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/index.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/seguros.html",
+    "https://webappsos.condusef.gob.mx/EducaTuCartera/cuadernos-videos/cvfraudes.html",
+    "https://webappsos.condusef.gob.mx/escuadronbilletegx/servlet/com.escuadronbilletegx.wpmidetupoder"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "https://webappsos.condusef.gob.mx/EducaTuCartera/presupuesto.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/1081939/PRESUPUESTO_2026_.pdf",
+    "https://phpapps.condusef.gob.mx/planifica/index.php",
+    "https://play.google.com/store/apps/details?id=com.artech.calpresufam.usuariosession"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "https://webappsos.condusef.gob.mx/EducaTuCartera/ahorro.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/1081938/AHORRO_2026.pdf",
+    "http://simulador.condusef.gob.mx/condusefahorro/"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "https://webappsos.condusef.gob.mx/EducaTuCartera/credito.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/838797/CR_DITO2023.pdf",
+    "https://phpapps.condusef.gob.mx/condusef_pagomin/datos.php",
+    "http://phpapps.condusef.gob.mx/condusef_personalnomina/"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "https://webappsos.condusef.gob.mx/EducaTuCartera/inversion.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/838147/INVERSI_N2023.pdf",
+    "https://phpapps.condusef.gob.mx/conduseffondos/"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "https://webappsos.condusef.gob.mx/EducaTuCartera/seguros.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/1081937/SEGUROS_2026.pdf",
+    "http://webapps.condusef.gob.mx/SIPRES/jsp/pub/index.jsp",
+    "https://phpapps.condusef.gob.mx/resba/"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "https://webappsos.condusef.gob.mx/EducaTuCartera/retiro.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/895034/Cuaderno_Retiro_2024.pdf",
+    "https://www.gob.mx/consar/acciones-y-programas/calculadoras-de-ahorro-y-retiro?idiom=es",
+    "https://www.e-sar.com.mx/PortalEsar/public/consultaAforeInicio.do"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "calculadora de inflación INEGI cuánto valen tus pesos (inegi.org.mx, banxico.org.mx)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.inegi.org.mx/app/indicesdeprecios/CalculadoraInflacion.aspx?utm_cmp_rs=Nota+Enlace+Editorial",
+    "https://www.inegi.org.mx/app/indicesdepreciosV2/documentos/Calculadora_de_Inflacion.pdf",
+    "https://en.www.inegi.org.mx/app/indicesdeprecios/documentos/Calculadora_de_Inflacion.pdf",
+    "https://www.inegi.org.mx/app/indicesdeprecios/Estructura.aspx?ST=Inflaci%C3%B3n+Mensual&T=%C3%8Dndices+de+Precios+al+Consumidor&idEstructura=112001700020",
+    "https://www.banxico.org.mx/tipcamb/main.do?page=inf&idioma=sp",
+    "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?sector=8&idCuadro=CP151&accion=consultarCuadro&locale=es",
+    "https://www.inegi.org.mx/temas/inpc/",
+    "https://www.inegi.org.mx/app/preciospromedio/?bs=18",
+    "https://www.inegi.org.mx/app/simuladortnrh/",
+    "https://www.inegi.org.mx/programas/inpc/2018/PreguntasF/"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "cetesdirecto simulador de inversión CETES monto mínimo 100 pesos plazos 28 91 182 (cetesdirecto.com, gob.mx)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.cetesdirecto.com/sites/portal/preguntasfrecuentes.cetesdirecto",
+    "https://www.cetesdirecto.com/sites/portal/invertir-en-cetes.ahorro-recurrente",
+    "https://www.gob.mx/cms/uploads/attachment/file/755268/Aprende_a_Invertir_cetesdirecto.pdf",
+    "https://www.cetesdirecto.com/calculadoras/cetes.html",
+    "https://www.cetesdirecto.com/sites/portal/inicio",
+    "https://www.gob.mx/nafin/acciones-y-programas/cetesdirecto-204296",
+    "https://www.cetesdirecto.com/sites/portal/productos.cetesdirecto",
+    "https://www.gob.mx/bancodelbienestar/acciones-y-programas/cetesdirecto",
+    "https://www.cetesdirecto.com/tablas/recursos/Reglas.pdf",
+    "https://revista.condusef.gob.mx/wp-content/uploads/2025/08/cetes_305.pdf"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "interés compuesto explicado ahorro inflación educación financiera México video (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=moOcFM071vw",
+    "https://www.youtube.com/watch?v=Dr7qFO9I-gk",
+    "https://www.youtube.com/watch?v=4W9-uXTBGjM",
+    "https://www.youtube.com/watch?v=k1-3sds5yGo",
+    "https://www.youtube.com/watch?v=UZJ_fYd-8fw",
+    "https://www.youtube.com/watch?v=8B9CX5jZpwg",
+    "https://www.youtube.com/watch?v=G1WeWkHvlNI",
+    "https://www.youtube.com/watch?v=0B2Ztp15TaA",
+    "https://www.youtube.com/watch?v=PcmhBnHgvpo",
+    "https://www.youtube.com/playlist?list=PLlQ8HaUPX-NJk_fmpLx46lxfhiimAjswY"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "Banxico educa qué es la inflación video Banco de México (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=yzff4TKd3fs",
+    "https://www.youtube.com/watch?v=eSKWnS6am5A",
+    "https://www.youtube.com/watch?v=M3vWKozUNQ0",
+    "https://youtube.com/watch?pp=0gcJCfcAhR29_xXO&v=gkDQGribCfc",
+    "https://www.youtube.com/watch?v=3VmTZCaN5KU",
+    "https://www.youtube.com/watch?v=3ri4afE3GGY",
+    "https://www.youtube.com/watch?v=Y9IHogF4P3I",
+    "https://www.youtube.com/watch?v=nermPgovyeU",
+    "https://www.youtube.com/watch?v=p1taRQDId5g",
+    "https://www.youtube.com/playlist?list=PLuhb9sj5W0rcNyLJ6tMEl-YLpDGd_qKXx"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "CONDUSEF cómo hacer un presupuesto personal video educación financiera (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Nbn-pqOYdrE",
+    "https://youtube.com/watch?pp=ygUOI2dhc3RvZmFtaWxpYXM%3D&v=AZMBT2w2N8Y",
+    "https://m.youtube.com/watch?v=UX5tyWJFouU",
+    "https://www.youtube.com/watch?v=ruoZkHTyYw4",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=rZqHMX8faPw",
+    "https://www.youtube.com/watch?v=0VdI12cCVhQ",
+    "https://www.youtube.com/watch?v=TpIJ24goyG0",
+    "https://www.youtube.com/watch?v=VX_CvemBRTo",
+    "https://www.youtube.com/watch?v=TkZDR5emU6c",
+    "https://www.youtube.com/watch?v=wMESvx8HPVc"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "cetesdirecto qué son los CETES cómo invertir video tutorial (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=OCcycWOAOs8",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=0kpSb3NC3rE",
+    "https://www.youtube.com/watch?v=EoKcKjcsOtY",
+    "https://www.youtube.com/watch?v=wVknshzt5WQ",
+    "https://www.youtube.com/playlist?list=PLCNKf-5QOhpXgqc9vaFpZIU1b5PXTGTOW",
+    "https://www.youtube.com/watch?v=uAx-cOtRT1Q",
+    "https://www.youtube.com/watch?v=x7L13KquiIs",
+    "https://www.youtube.com/watch?v=M2fctLnv3fk",
+    "https://www.youtube.com/watch?v=1m5ptWOVhIE&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/playlist?list=PLdQhLuw-kRWi4wt7HTe973TrEgsVATkVN"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "fraudes financieros cómo evitarlos phishing llamadas falsas banca digital Condusef cuaderno guía (gob.mx)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://revista.condusef.gob.mx/wp-content/uploads/2025/10/caigas_307.pdf",
+    "https://www.condusef.gob.mx/Revista/PDF-s/245/fraudes.pdf",
+    "https://phpapps.condusef.gob.mx/fraudes_financieros/informate.php",
+    "https://www.condusef.gob.mx/documentos/240481_FRAUDES_FINANCIEROS_web.pdf",
+    "https://www.condusef.gob.mx/?p=tipos-de-fraude",
+    "https://revista.condusef.gob.mx/wp-content/uploads/2023/03/fraude_276.pdf",
+    "https://www.condusef.gob.mx/documentos/blog/Formas_de_prevenir_los_fraudes_y_medidas_de_seguridad.pdf",
+    "https://revista.condusef.gob.mx/usuario-inteligente/tu-bolsillo/2025/03/pendiente-2/",
+    "https://www.condusef.gob.mx/?p=contenido&idc=554&idcat=1",
+    "https://revista.condusef.gob.mx/usuario-inteligente/tu-bolsillo/2023/03/los-fraudes-ciberneticos-se-actualizan/"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "AFORE qué es y cómo funciona tu ahorro para el retiro explicado México video CONSAR (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/CONSARMexico",
+    "https://www.youtube.com/watch?v=qBvvqQvYDWA",
+    "https://www.youtube.com/watch?v=rLjJPAVCCGM",
+    "https://www.youtube.com/watch?v=y3vlf3EsrTQ",
+    "https://www.youtube.com/@CONSARMexico/streams",
+    "https://www.youtube.com/watch?v=U72vsYa_3lQ",
+    "https://www.youtube.com/shorts/EkHrV7j10NM",
+    "https://www.youtube.com/watch?v=RnYViAjLXqk",
+    "https://www.youtube.com/shorts/U5eV_cSG6w8",
+    "https://www.youtube.com/watch?v=nN7m5r3eUoQ"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "Banxico subasta valores gubernamentales tasa de rendimiento CETES 28 días resultados (banxico.org.mx)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?sector=22&accion=consultarCuadro&idCuadro=CF377&locale=es",
+    "https://www.banxico.org.mx/tipcamb/main.do?page=tas",
+    "https://www.banxico.org.mx/tipcamb/llenarTasasInteresAction.do?idioma=sp",
+    "https://www.banxico.org.mx/elib/mercado-valores-gub-en/OEBPS/Rsc/anexo0201.pdf",
+    "https://www.banxico.org.mx/publications-and-press/banco-de-mexico-working-papers/%7B381D7B78-0F84-FA90-71A0-B382C4CFE219%7D.pdf",
+    "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?accion=consultarCuadro&idCuadro=CF300&sector=18&locale=en",
+    "https://www.banxico.org.mx/tipcamb/llenarTasasInteresAction.do?idioma=en",
+    "https://www.banxico.org.mx/publicaciones-y-prensa/agregados-monetarios-y-actividad-financiera/%7B3E6B41B4-5709-4731-0B02-762D24C2E716%7D.pdf",
+    "https://www.banxico.org.mx/mercados/d/%7B8F6C751B-B96F-9341-8E36-F54E4EC1B5D4%7D.pdf",
+    "https://www.banxico.org.mx/rsscb/rss?BMXC_canal=cetes&BMXC_idioma=es"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "tarjeta de crédito CAT pago mínimo cómo funciona intereses Condusef Banxico video México (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Egmh-R2UykI",
+    "https://www.youtube.com/watch?v=QcthtyvEByE",
+    "https://www.youtube.com/watch?v=gSfvvLf4Tm8",
+    "https://www.youtube.com/watch?v=VEEgV1JabYg",
+    "https://www.youtube.com/watch?v=vFGE1i2xMOk",
+    "https://www.youtube.com/watch?v=5m4dvSCdUVE",
+    "https://www.youtube.com/watch?v=7gdKDYfg_PI",
+    "https://www.youtube.com/watch?v=7NPBJLr2sbI",
+    "https://www.youtube.com/watch?v=51HghFUS0y0",
+    "https://www.youtube.com/watch?v=-DDzYrzDBbE"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 35,
+  "usd": null,
+  "segundos": null,
+  "fetches": 56
+ }
+}
