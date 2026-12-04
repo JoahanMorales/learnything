@@ -210,5 +210,88 @@ class JudgeBriefTests(unittest.TestCase):
             self.assertNotIn(leak, b)
 
 
+
+def row23(n, puedo="sí", produce="sí", comprueba="sí", valor="propósito", apoyo="parcial", usa="—"):
+    return row(n, puedo, produce, comprueba, valor, apoyo, usa)
+
+
+class V23Tests(unittest.TestCase):
+    """judge-v2.md v2.3: graded `comprueba`, graded project, proportional support adjustment."""
+
+    def d7(self, rows, datos):
+        text = table(*rows) + f"Datos: {datos}\n"
+        return walk_score.detail(text, version="2.3")["D7"]
+
+    def test_declared_and_weak_checks_earn_half_and_no_earns_nothing(self):
+        d = self.d7([row23(1), row23(2, comprueba="declarada (no cargó el PDF)"), row23(3, comprueba="débil (solo cuenta partes)"),
+                     row23(4, comprueba="no")], "proyecto=no · proyecto_inicia=— · primer_resultado_pct=5")
+        self.assertAlmostEqual(d["v"], (1 + 0.5 + 0.5 + 0) / 4)
+        self.assertAlmostEqual(d["valor"], 4 * 0.75 * 0.5)
+        self.assertEqual(d["comprueba"]["declarada"], 1)
+        self.assertEqual(d["comprueba"]["débil"], 1)
+
+    def test_unopened_checks_take_the_rate_of_the_attempted_ones(self):
+        rows = [row23(1, comprueba="abierta (clave en la página)"), row23(2, comprueba="abierta"),
+                row23(3, comprueba="declarada (video sin contenido)"), row23(4, comprueba="no (abierta: la página no trae clave)"),
+                row23(5, comprueba="sin abrir"), row23(6, comprueba="sin abrir")]
+        d = self.d7(rows, "proyecto=no · proyecto_inicia=— · primer_resultado_pct=5")
+        self.assertAlmostEqual(d["tasa"], (2 + 0.5) / 4)
+        self.assertAlmostEqual(d["v"], (2 + 0.5 + 0 + 2 * 0.625) / 6)
+        self.assertEqual(d["comprueba"]["no"], 1)
+
+    def test_unopened_checks_earn_half_with_fewer_than_three_attempts(self):
+        d = self.d7([row23(1, comprueba="abierta"), row23(2, comprueba="sin abrir"), row23(3)],
+                    "proyecto=no · proyecto_inicia=— · primer_resultado_pct=5")
+        self.assertAlmostEqual(d["tasa"], 0.5)
+        self.assertAlmostEqual(d["v"], 2.5 / 3)
+
+    def test_named_person_earns_less_than_a_verified_public_destination(self):
+        rows = [row23(n) for n in range(1, 7)]
+        pub = self.d7(rows, "proyecto=público · proyecto_inicia=1 · proyecto_pasos=1, 3–6 · primer_resultado_pct=5")
+        per = self.d7(rows, "proyecto=persona · proyecto_inicia=1 · proyecto_pasos=1, 3–6 · primer_resultado_pct=5")
+        sin = self.d7(rows, "proyecto=sin destinatario · proyecto_inicia=1 · proyecto_pasos=1, 3–6 · primer_resultado_pct=5")
+        self.assertAlmostEqual(pub["p"], 1.0)
+        self.assertAlmostEqual(per["p"], 0.75)
+        self.assertAlmostEqual(sin["p"], 0.5)
+        self.assertAlmostEqual(pub["valor"], 4.0)
+        self.assertAlmostEqual(per["valor"], 3.75)
+        self.assertAlmostEqual(per["verificado"], 3.5)
+
+    def test_project_feasibility_comes_from_puedo_of_the_project_steps(self):
+        rows = [row23(1), row23(2, puedo="atorado"), row23(3, puedo="con ayuda"), row23(4, puedo="atorado"), row23(5), row23(6)]
+        d = self.d7(rows, "proyecto=público · proyecto_inicia=1 · proyecto_pasos=1, 3, 4, 5 · primer_resultado_pct=5")
+        self.assertAlmostEqual(d["f"], 3 / 4)  # con ayuda is feasible, atorado is not
+        self.assertAlmostEqual(d["p"], 0.75)
+
+    def test_project_start_is_graded_between_one_third_and_two_thirds(self):
+        rows = [row23(n) for n in range(1, 8)]
+        datos = "proyecto=público · proyecto_inicia={} · proyecto_pasos={} · primer_resultado_pct=5"
+        self.assertAlmostEqual(self.d7(rows, datos.format(3, 3))["m"], 1.0)      # position 2/6
+        self.assertAlmostEqual(self.d7(rows, datos.format(4, 4))["m"], 0.875)    # position 3/6
+        self.assertAlmostEqual(self.d7(rows, datos.format(5, 5))["m"], 0.75)     # position 4/6
+        self.assertAlmostEqual(self.d7(rows, datos.format(7, 7))["m"], 0.75)
+
+    def test_guided_last_third_is_penalized_in_proportion(self):
+        base = [row23(n) for n in range(1, 7)]
+        two = base + [row23(7, apoyo="guiado"), row23(8, apoyo="guiado"), row23(9)]
+        three = base + [row23(7, apoyo="guiado"), row23(8, apoyo="guiado"), row23(9, apoyo="guiado")]
+        one = base + [row23(7, apoyo="guiado"), row23(8), row23(9)]
+        datos = "proyecto=no · proyecto_inicia=— · primer_resultado_pct=5"
+        self.assertAlmostEqual(self.d7(one, datos)["valor"], 3.0)
+        self.assertAlmostEqual(self.d7(two, datos)["valor"], 3.0 - 1 / 3)
+        self.assertAlmostEqual(self.d7(three, datos)["valor"], 2.0)
+
+    def test_v22_formula_ignores_the_new_grades_and_stays_as_published(self):
+        rows = [row23(1), row23(2, comprueba="declarada"), row23(3), row23(4)]
+        text = table(*rows) + "Datos: proyecto=real · proyecto_inicia=1 · primer_resultado_pct=5\n"
+        self.assertAlmostEqual(walk_score.detail(text)["D7"]["valor"], 4 * (0.75 * 0.75 + 0.25))
+        self.assertEqual(walk_score.parse_datos(text), {"proyecto": "real", "inicia": 1, "primer_pct": 5.0})
+
+    def test_a_v22_table_scored_with_v23_keeps_full_credit_for_si_and_real(self):
+        rows = [row23(n) for n in range(1, 5)]
+        text = table(*rows) + "Datos: proyecto=real · proyecto_inicia=1 · primer_resultado_pct=5\n"
+        self.assertAlmostEqual(walk_score.detail(text, version="2.3")["D7"]["valor"], 4.0)
+
+
 if __name__ == "__main__":
     unittest.main()

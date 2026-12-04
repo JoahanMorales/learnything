@@ -12,11 +12,26 @@ The judge instance writes the table of Phase A and one `Datos:` line; it does no
        -1 if the first visible result comes after 15 % of the hours
        -1 if no step uses a step at least 3 back (routes of more than 6 steps)
   v2.2.1: with fewer than MIN_D7 (3) steps with data, D7 is `sin dato` (valor None), not a number.
+v2.3 (judge-v2.md §v2.3, `--v23` or version="2.3"): credit is graded instead of all-or-nothing.
+  D7 = 4 * (0.75 * v + 0.25 * p) - adjustments, floored at 0
+       v = mean over the steps with data of [produce = sí] * c * [valor != relleno], with c by `comprueba`:
+           sí (self-contained) 1 · abierta (the judge opened what the check depends on) 1 · débil 0.5 ·
+           declarada (tried, could not see it) 0.5 · no 0 · sin abrir (not tried: out of openings) r, the mean credit
+           of this route's attempted external checks (abierta 1, declarada 0.5, `no (abierta…` 0), 0.5 with < 3 attempts
+       p = d * f * m · d by `proyecto`: público 1 · persona 0.75 · sin destinatario 0.5 · no 0 (a v2.2 `real` counts 1)
+           f = share of `proyecto_pasos` (the steps from proyecto_inicia on when the line does not list them) whose
+               puedo is not atorado · m = 1 when the project starts in the first third of the route,
+               0.75 from two thirds on, linear in between
+       -1 if a step of the first third has apoyo = abierto; else -max(0, 2g - 1), g = share of guiado in the last third
+       -1 if more than 2 steps in a row have produce = sigue or consume
+  D7 verificado (reported, not scored): the same formula with only verified credit (débil, declarada and sin abrir
+       count 0; persona counts as sin destinatario).
+  D8 is the same in both versions.
 A cell `sin dato` takes the step out of the count it belongs to (produce, comprueba, valor: v · puedo: a and t) and
 breaks a run of passive steps. Thirds: with N rows, the first third is steps 1..max(1, N // 3) and the last third the
 final max(1, N // 3) rows.
 
-Usage: python -X utf8 -I evals/tools/walk_score.py JUDGE.md [DATOS.json CODE]
+Usage: python -X utf8 -I evals/tools/walk_score.py JUDGE.md [DATOS.json CODE] [--v23]
 """
 import itertools
 import json
@@ -27,17 +42,21 @@ COLS = ("puedo", "produce", "comprueba", "valor", "apoyo")
 VOCAB = {
     "puedo": ("sí", "con ayuda", "atorado"),
     "produce": ("sí", "sigue", "consume"),
-    "comprueba": ("sí", "no"),
+    "comprueba": ("sí", "abierta", "débil", "declarada", "sin abrir", "no"),  # v2.2 writes only sí / no
     "valor": ("real", "propósito", "relleno"),
     "apoyo": ("guiado", "parcial", "abierto"),
 }
-PROYECTO = ("real", "sin destinatario", "no")
+PROYECTO = ("real", "público", "persona", "sin destinatario", "no")  # v2.2: real · v2.3: público, persona
+CREDITO = {"sí": 1.0, "abierta": 1.0, "débil": 0.5, "declarada": 0.5, "no": 0.0}  # v2.3; `sin abrir` takes the rate
+DESTINO = {"real": 1.0, "público": 1.0, "persona": 0.75, "sin destinatario": 0.5, "no": 0.0}
+MIN_TASA = 3  # v2.3: fewer attempted external checks than this and `sin abrir` earns 0.5
 SIN_DATO = "sin dato"
 MIN_D7 = 3  # v2.2.1: fewer steps with data than this and D7 is `sin dato`
 
 
 def _plain(s):
-    s = re.sub(r"[`*]", "", s).strip().lower().replace("proposito", "propósito")
+    s = re.sub(r"[`*]", "", s).strip().lower().replace("proposito", "propósito").replace("debil", "débil")
+    s = s.replace("publico", "público")
     return "sí" + s[2:] if re.match(r"si\b", s) else s
 
 
@@ -48,7 +67,7 @@ def _value(col, cell):
         return None
     for v in sorted(VOCAB[col], key=len, reverse=True):
         if c.startswith(v) and not c[len(v)].isalnum():
-            return v
+            return "no abierta" if col == "comprueba" and re.match(r"no\s*\(\s*abiert", c) else v
     raise ValueError(f"{col}: valor no reconocido «{cell.strip()}»")
 
 
@@ -127,8 +146,14 @@ def parse_datos(text):
     pct = re.match(r"\d+(?:[.,]\d+)?", first)
     if not pct and not first.startswith("nunca"):
         raise ValueError("Datos: falta primer_resultado_pct (número o `nunca`)")
-    return {"proyecto": proyecto, "inicia": int(num.group()) if num else None,
-            "primer_pct": float(pct.group().replace(",", ".")) if pct else 100.0}
+    pasos = set()
+    for a, b in re.findall(r"(\d+)(?:\s*[-–—]\s*(\d+))?", kv.get("proyecto_pasos", "")):
+        pasos.update(range(int(a), int(b or a) + 1))
+    out = {"proyecto": proyecto, "inicia": int(num.group()) if num else None,
+           "primer_pct": float(pct.group().replace(",", ".")) if pct else 100.0}
+    if "proyecto_pasos" in kv:  # v2.3 only: a v2.2 line keeps its three keys
+        out["pasos"] = sorted(pasos)
+    return out
 
 
 def _third(rows):
@@ -146,7 +171,7 @@ def d7(rows, datos):
     good = [r for r in data if r["produce"] == "sí" and r["comprueba"] == "sí" and r["valor"] != "relleno"]
     v = len(good) / len(data) if data else 0.0
     last_start = rows[-k]["n"]
-    if datos["proyecto"] == "real":
+    if datos["proyecto"] in ("real", "público", "persona"):  # v2.2 has no grades: a v2.3 project counts as real
         p = 1.0 if datos["inicia"] is not None and datos["inicia"] < last_start else 0.75
     else:
         p = 0.5 if datos["proyecto"] == "sin destinatario" else 0.0
@@ -167,6 +192,68 @@ def d7(rows, datos):
     return {"valor": valor, "v": v, "p": p, "n": len(data), "ajustes": ajustes}
 
 
+def _factible(rows):
+    """Share of the steps with data that the learner can do (sí or con ayuda); None without data."""
+    data = [r for r in rows if r["puedo"] is not None]
+    return sum(r["puedo"] != "atorado" for r in data) / len(data) if data else None
+
+
+def d7_v23(rows, datos):
+    """v2.3: graded credit per step and per project (module docstring). Also the verified-only D7."""
+    k = _third(rows)
+    data = [r for r in rows if None not in (r["produce"], r["comprueba"], r["valor"])]
+    cuenta = {c: sum(r["comprueba"] == c for r in data) for c in VOCAB["comprueba"] + ("no abierta",)}
+    tried = cuenta["abierta"] + cuenta["declarada"] + cuenta["no abierta"]
+    tasa = (cuenta["abierta"] + 0.5 * cuenta["declarada"]) / tried if tried >= MIN_TASA else 0.5
+    credito = {**CREDITO, "no abierta": 0.0, "sin abrir": tasa}
+    firme = {"sí": 1.0, "abierta": 1.0}
+    cuenta["no"] += cuenta.pop("no abierta")
+
+    def share(table):
+        ok = [table.get(r["comprueba"], 0.0) for r in data if r["produce"] == "sí" and r["valor"] != "relleno"]
+        return sum(ok) / len(data) if data else 0.0
+
+    v, v_firme = share(credito), share(firme)
+    proyecto = datos["proyecto"]
+    d = DESTINO[proyecto]
+    nums = [r["n"] for r in rows]
+    if proyecto == "no":
+        f = m = 0.0
+    else:
+        pasos = [r for r in rows if r["n"] in datos.get("pasos", ())] or (
+            [r for r in rows if datos["inicia"] is not None and r["n"] >= datos["inicia"]])
+        f = _factible(pasos)
+        f = 1.0 if f is None else f
+        if datos["inicia"] in nums and len(rows) > 1:
+            pos = nums.index(datos["inicia"]) / (len(rows) - 1)
+            m = 1.0 - 0.25 * min(1.0, max(0.0, (pos - 1 / 3) * 3))
+        else:
+            m = 1.0 if datos["inicia"] in nums else 0.75
+    p = d * f * m
+    p_firme = (0.5 if proyecto == "persona" else d) * f * m
+    ajustes, total = [], 0.0
+    abiertos = [r["n"] for r in rows[:k] if r["apoyo"] == "abierto"]
+    tail = [r["apoyo"] for r in rows[-k:] if r["apoyo"] is not None]
+    g = sum(a == "guiado" for a in tail) / len(tail) if tail else 0.0
+    if abiertos:
+        ajustes.append(f"-1 práctica abierta en el primer tercio (paso {abiertos[0]})")
+        total += 1
+    elif 2 * g - 1 > 0:
+        ajustes.append(f"-{2 * g - 1:.2f} último tercio guiado en {g * 100:.0f} %")
+        total += 2 * g - 1
+    run = best = 0
+    for r in rows:
+        run = run + 1 if r["produce"] in ("sigue", "consume") else 0
+        best = max(best, run)
+    if best > 2:
+        ajustes.append(f"-1 {best} pasos seguidos sin producir")
+        total += 1
+    enough = len(data) >= MIN_D7
+    return {"valor": max(0.0, 4 * (0.75 * v + 0.25 * p) - total) if enough else None, "v": v, "p": p, "n": len(data),
+            "ajustes": ajustes, "d": d, "f": f, "m": m, "tasa": tasa, "comprueba": cuenta,
+            "verificado": max(0.0, 4 * (0.75 * v_firme + 0.25 * p_firme) - total) if enough else None}
+
+
 def d8(rows, datos):
     data = [r for r in rows if r["puedo"] is not None]
     t = sum(r["puedo"] == "atorado" for r in data)
@@ -179,20 +266,22 @@ def d8(rows, datos):
     return {"valor": max(0.0, 4 * a - 0.5 * t - len(ajustes)), "a": a, "t": t, "n": len(data), "ajustes": ajustes}
 
 
-def detail(text, datos=None):
-    """D7, D8 and their inputs for one judge output; `datos` replaces a missing `Datos:` line."""
+def detail(text, datos=None, version="2.2"):
+    """D7, D8 and their inputs for one judge output; `datos` replaces a missing `Datos:` line.
+    version "2.2" reproduces the published v2.2 tables; "2.3" uses the graded D7."""
     rows = parse_rows(text)
     datos = parse_datos(text) or datos
     if datos is None:
         raise ValueError("sin línea `Datos:` ni datos aparte")
-    return {"D7": d7(rows, datos), "D8": d8(rows, datos), "sin_dato": sin_dato(rows), "pasos": len(rows),
+    return {"D7": (d7_v23 if version == "2.3" else d7)(rows, datos), "D8": d8(rows, datos), "sin_dato": sin_dato(rows), "pasos": len(rows),
             "datos": datos}
 
 
 def main():
-    text = open(sys.argv[1], encoding="utf-8").read()
-    datos = json.load(open(sys.argv[2], encoding="utf-8")).get(sys.argv[3]) if len(sys.argv) > 3 else None
-    print(json.dumps(detail(text, datos), ensure_ascii=False, indent=1))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    text = open(args[0], encoding="utf-8").read()
+    datos = json.load(open(args[1], encoding="utf-8")).get(args[2]) if len(args) > 2 else None
+    print(json.dumps(detail(text, datos, "2.3" if "--v23" in sys.argv[1:] else "2.2"), ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

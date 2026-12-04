@@ -18,6 +18,9 @@ integers; an output without a `Datos:` line takes its project and first-result d
 CODES.json may be a list of codes: one judge output each, averaged per dimension, and a second table reports the gap
 between the two judges (noise). After the tables, one line per judge output with v, p, a, t, adjustments and the
 steps left out as `sin dato`.
+--v23 (judge-v2.md v2.3): the same tables with the graded D7 of walk_score.py (version "2.3"). The detail lines add
+the `comprueba` counts, the project factors d, f and m, and the verified-only D7. On a v2.2 output it gives the v2.3
+formula over v2.2 cells (`sí` and `real` at full credit), which is an upper bound, not a v2.3 judgement.
 v2.2.1: a D7 with fewer than 3 steps with data is `sin dato` (None). The table shows it as such; that route's score
 uses only the dimensions with data (weights renormalized) and carries a `*`; averages and gaps skip it.
 """
@@ -48,12 +51,12 @@ def parse(text):
     raise ValueError("no score line")
 
 
-def judge_scores(text, datos=None, derive=False, info=None):
+def judge_scores(text, datos=None, derive=False, info=None, version="2.2"):
     """Dimensions of one judge output. D7 and D8 come from the per-step table when the line does not have them
     (v2.2) or when `derive` is set; `datos` stands in for a missing `Datos:` line; `info` receives the detail."""
     d = parse(text)
     if derive or "D7" not in d:
-        det = walk_score.detail(text, datos)
+        det = walk_score.detail(text, datos, version)
         d = {**d, "D7": det["D7"]["valor"], "D8": det["D8"]["valor"]}
         if info is not None:
             info.update(det)
@@ -88,7 +91,7 @@ def cell(x, spec=".2f", empty="sin dato"):
     return empty if x is None else format(x, spec)
 
 
-def load(codes, judge_dir, rnd, v22=False, judges=None):
+def load(codes, judge_dir, rnd, v22=False, judges=None, version="2.2"):
     """{tema: dimensions}. With v22, a list of codes is averaged and `judges[tema]` keeps (code, dims, detail) each."""
     out = {}
     side = os.path.join(judge_dir, "datos.json")
@@ -107,7 +110,7 @@ def load(codes, judge_dir, rnd, v22=False, judges=None):
             info = {}
             try:
                 text = open(path, encoding="utf-8").read()
-                each.append((c, judge_scores(text, datos.get(c), True, info) if v22 else parse(text), info))
+                each.append((c, judge_scores(text, datos.get(c), True, info, version) if v22 else parse(text), info))
             except ValueError as e:
                 raise SystemExit(f"{path}: {e}")
         if not each:
@@ -162,7 +165,10 @@ def v22_tables(cur, judges, rnd):
             print(f"- {t} · {code} · D7 {cell(d7['valor'])} (v={d7['v'] * 100:.0f} % de {d7['n']}, p={d7['p']:g}"
                   f"{''.join('; ' + a for a in d7['ajustes'])}) · D8 {d8['valor']:.2f} (a={d8['a'] * 100:.0f} % de "
                   f"{d8['n']}, t={d8['t']}{''.join('; ' + a for a in d8['ajustes'])}) · sin dato: práctica "
-                  f"{sd['practica'] or '—'}, recorrido {sd['recorrido'] or '—'}")
+                  f"{sd['practica'] or '—'}, recorrido {sd['recorrido'] or '—'}"
+                  + (f" · comprueba: {', '.join(f'{k} {n}' for k, n in d7['comprueba'].items() if n)} (tasa "
+                     f"{d7['tasa']:.2f}) · proyecto d={d7['d']:g} f={d7['f']:.2f} m={d7['m']:.2f} · D7 verificado "
+                     f"{cell(d7['verificado'])}" if "verificado" in d7 else ""))
     print(f"\n{len(cur)} rutas de {rnd}")
 
 
@@ -173,9 +179,10 @@ def avg(rows, k):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     bench = "--benchmark" in sys.argv[1:]
-    if "--v22" in sys.argv[1:]:
+    if "--v22" in sys.argv[1:] or "--v23" in sys.argv[1:]:
         judges = {}
-        cur = load(json.load(open(args[0], encoding="utf-8")), args[1], args[2], True, judges)
+        cur = load(json.load(open(args[0], encoding="utf-8")), args[1], args[2], True, judges,
+                   "2.3" if "--v23" in sys.argv[1:] else "2.2")
         if not cur:
             raise SystemExit(f"no judge outputs for {args[2]}")
         if bench:
