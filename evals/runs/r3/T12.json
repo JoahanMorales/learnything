@@ -1,0 +1,1447 @@
+{
+ "tema_id": "T12",
+ "generador": "agente-r3 (claude-sonnet-5-5 subagente, playbook v3)",
+ "notas": "Ruta de cocina básica y nutrición para alguien desde cero, 4 semanas a 3 h/semana (12 h). Diseñada hacia atrás desde una comida para 4 personas que el alumno conoce. Primer resultado visible: paso 1 (pico de gallo), a ~1.2 h de ruta (~12 % de las horas). Horas: Σ minutos de recursos 2.6 h + Σ práctica 8.10 h = 10.7 h; queda margen (~2 h) en las 4 semanas para repetir recetas y para los tiempos pasivos de olla y horno, que no se cuentan. Contenido 25 % de las horas totales. Etapa 1 usa como columna el curso gratuito de Marianela Cooking (lecciones 4 y 6; la 7 en el paso opcional); las lecciones 1 a 3 no se usaron porque sus URL no salieron literales de una búsqueda y la higiene la cubre el boletín de la UNAM. Credencial: Cursa 'Cocina para principiantes', constancia gratis leída hoy en su página; no pude confirmar que Cursa use los mismos videos de Marianela Cooking ni si exige aprobar los ejercicios, y el certificado se obtiene en la app. Otras que aparecieron en los resultados de búsqueda y no entran (no abrí sus páginas): Alison (el resultado dice que el certificado oficial se adquiere), edX (el resultado dice que el certificado verificado es de pago), Le Cordon Bleu Madrid (5.790 EUR según el resultado, fuera de tu presupuesto de 0). Conflictos entre fuentes: la nota de Corriente Alterna UNAM da hasta 1 semana para un guiso refrigerado y un resultado de búsqueda atribuye a la OMS un máximo de 3 días (no pude abrir ese manual); la práctica no usa ninguna de las dos cifras y se queda con la regla de 2 horas, 5 °C y 60 °C del artículo del paso 1. El Plato del Bien Comer es el de 5 grupos de las guías actuales (varios videos y folletos muestran el plato de 3 grupos, que no se usa). No vi los videos completos: tamaños de corte, tiempos de huevo, proporciones del arroz y del frijol y temperaturas de horno los toma el alumno del propio video, y verifiqué de cada uno solo vistas, duración y descripción. Contenido: minutos de artículos contados sobre el texto del cuerpo (palabras ÷ 200). El contenido queda ligeramente bajo el 25 % de las horas porque el tiempo del curso de Cursa del paso 11 (que no es un recurso de la ruta) cuenta como práctica; no recorté práctica para subir el número. Los videos de 2014 y 2017 se mantienen porque la técnica no cambia. La nutrición de Bioprofe Ana es de España y la organización de Guille Rodríguez es de Argentina; el resto es mexicano o neutro.",
+ "meta": {
+  "objetivo_final": "Cocinar de forma segura y sin receta abierta una comida completa para 4 personas (arroz, frijoles, un plato fuerte y salsa), armada con los 5 grupos del Plato del Bien Comer, con su lista de compras y su costo por porción.",
+  "evidencia_final": "Una comida servida a 3 personas, con el menú, la lista de compras, el costo por porción, las tarjetas de opinión llenas y una reflexión de 5 líneas."
+ },
+ "proyecto": {
+  "titulo": "Una comida completa para 4 personas, con menú, costo por porción y opinión de los comensales",
+  "entregable": "Una comida servida (arroz, frijoles, un plato fuerte, pico de gallo) con su menú, su lista de compras, el costo por porción, las tarjetas de opinión de 3 comensales y una reflexión de 5 líneas.",
+  "destinatario": "3 personas que el alumno conoce (familia, vecinos o amigos), que comen la comida y responden la tarjeta.",
+  "pasos": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   9,
+   10
+  ],
+  "verificado": "2026-12-03: el destinatario son personas que el alumno conoce, por eso no hay sitio de publicación ni programa con convocatoria que verificar; no se usan datos personales de terceros (la tarjeta de opinión no lleva nombres).",
+  "eleccion": "El plato fuerte: (a) pollo con verduras al horno o (b) verduras asadas con huevos a la mexicana y frijoles, versión vegetariana (paso 5 y paso 10)."
+ },
+ "credenciales": [
+  {
+   "url": "https://cursa.app/es/curso-gratis/cocina-para-principiantes-cgcf",
+   "nombre": "Cocina para principiantes (certificado digital de finalización)",
+   "emisor": "Cursa (cursa.app)",
+   "tipo": "constancia",
+   "costo_usd": 0,
+   "idioma": "es",
+   "que_prueba": "Constancia de finalización de un curso en video de 1 h 47 min (9 lecciones: utensilios, mise en place, higiene, cortes, sofrito, milanesas, pizza sin levadura); no es un examen supervisado y la página no dice si exige aprobar los ejercicios. Se descarga desde la app. Sin reconocimiento de empleadores verificado.",
+   "revisado": "aprox., revisado 2026-12-03",
+   "obtenido_con": "q-008"
+  }
+ ],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Cocina segura y primeras recetas (semana 1)",
+   "pasos": [
+    1,
+    2
+   ],
+   "recurso_columna": "Curso gratuito 'Aprende a cocinar desde cero' de Marianela Cooking (lecciones 4 y 6 aquí, la 7 en el paso opcional)"
+  },
+  {
+   "n": 2,
+   "titulo": "Los platos base de la comida mexicana (semana 2)",
+   "pasos": [
+    3,
+    4,
+    5
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 3,
+   "titulo": "Comer bien y comprar con cabeza (semana 3)",
+   "pasos": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "recurso_columna": "Guías Alimentarias Saludables y Sostenibles para Población Mexicana (Secretaría de Salud), diapositivas 9 a 16"
+  },
+  {
+   "n": 4,
+   "titulo": "Cocinar y servir la comida (semana 4)",
+   "pasos": [
+    10,
+    11
+   ],
+   "recurso_columna": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Higiene y temperaturas seguras",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Aplicar manos y superficies limpias, dos tablas, 70 °C, 2 horas y menos de 5 °C o más de 60 °C"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Cortes con cuchillo",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Cortar verduras en cubos parejos y picar hierbas"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Sofrito y salteado en sartén",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Sofreír aromáticos en el orden correcto"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Huevos",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Cocinar huevo duro y revuelto en su punto"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Arroz",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Cocinar arroz suelto con proporciones de líquido"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Leguminosas: frijoles de la olla",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Cocer y sazonar frijoles"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Horneado de pollo y verduras",
+   "prerrequisitos": [
+    "c1",
+    "c2"
+   ],
+   "objetivos": [
+    "Hornear pieza por pieza y comprobar que está cocido"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Macronutrientes y micronutrientes",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar la función de cada nutriente"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Plato del Bien Comer",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Armar una comida con los 5 grupos y agua"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Etiquetado frontal y sellos",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Predecir y leer los sellos de un empaque"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Planear menú y compras",
+   "prerrequisitos": [
+    "c9",
+    "c10"
+   ],
+   "objetivos": [
+    "Armar menú, inventario y lista de compras"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Costo por porción",
+   "prerrequisitos": [
+    "c11"
+   ],
+   "objetivos": [
+    "Calcular total ÷ porciones"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Organizar y servir una comida",
+   "prerrequisitos": [
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c12"
+   ],
+   "objetivos": [
+    "Escribir un cronograma, cocinar para 4 y recoger opinión"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Constancia opcional de cocina básica",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Completar el curso gratuito de Cursa"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Higiene e inocuidad al cocinar",
+   "paso": 1
+  },
+  {
+   "subtema": "Conservación y temperaturas seguras de lo cocinado",
+   "paso": 1
+  },
+  {
+   "subtema": "Cortes con cuchillo",
+   "paso": 1
+  },
+  {
+   "subtema": "Sofrito y cocción en sartén",
+   "paso": 2
+  },
+  {
+   "subtema": "Huevos",
+   "paso": 2
+  },
+  {
+   "subtema": "Arroz",
+   "paso": 3
+  },
+  {
+   "subtema": "Leguminosas: frijoles de la olla",
+   "paso": 4
+  },
+  {
+   "subtema": "Horneado de pollo y verduras",
+   "paso": 5
+  },
+  {
+   "subtema": "Macronutrientes y micronutrientes",
+   "paso": 6
+  },
+  {
+   "subtema": "Plato del Bien Comer y guías alimentarias",
+   "paso": 7
+  },
+  {
+   "subtema": "Lectura del etiquetado frontal y sellos",
+   "paso": 8
+  },
+  {
+   "subtema": "Planear menú, compras y costo por porción",
+   "paso": 9
+  },
+  {
+   "subtema": "Organizar y servir una comida completa",
+   "paso": 10
+  },
+  {
+   "subtema": "Guardar lo cocinado y lo comprado en el refrigerador",
+   "paso": 10
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c2"
+   ],
+   "objetivo": "Cocinar con las reglas de higiene y temperaturas seguras y cortar jitomate, cebolla y cilantro en cubos parejos para una salsa que se sirve ese mismo día.",
+   "recursos": [
+    {
+     "url": "https://www.gaceta.unam.mx/manejo-adecuado-de-los-alimentos-reduce-enfermedades/",
+     "tipo": "articulo",
+     "titulo": "Manejo adecuado de los alimentos reduce enfermedades",
+     "autor": "Gaceta UNAM (DGCS, UNAM)",
+     "idioma": "es",
+     "minutos": 3.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: las reglas de higiene con cifras (manos y superficies con agua corriente, dos tablas, 70 °C y jugos claros, 2 horas fuera del refrigerador, menos de 5 °C, más de 60 °C en caliente), que usan los pasos 2 a 10. · Autoridad: boletín de la UNAM que cita las recomendaciones de la OMS y la NOM-251-SSA1-2009.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-06-28"
+     },
+     "obtenido_con": "q-011"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=OhKKr2kgaJk",
+     "tipo": "video",
+     "titulo": "CORTES BÁSICOS EN LOS ALIMENTOS / CUÁNTOS TIPOS DE CORTES HAY Y CUÁLES SON? CLASE #4",
+     "autor": "Marianela Cooking",
+     "idioma": "es",
+     "minutos": 18.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: muestra cómo se hace cada corte (incluidos los cubos), para copiarlo con tu cuchillo; es la lección 4 del curso base 'Aprende a cocinar desde cero', columna de la etapa 1. · Autoridad: 21,704 vistas observadas; curso gratuito de principiantes en 9 clases (2021).",
+     "senales": {
+      "vistas": 21704,
+      "likes": 978,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-05-19"
+     },
+     "obtenido_con": "q-028",
+     "tramo": "clase 4 completa (cortes básicos en alimentos)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~0.75 h): prepara pico de gallo para 4 personas: 2 jitomates, 1/2 cebolla, 1 chile serrano, un puñado de cilantro, el jugo de 1 limón y sal. Antes de empezar lávate las manos y lava tabla y cuchillo con agua corriente y jabón, y trabaja en una tabla solo para verduras. Corta el jitomate y la cebolla en cubos pequeños parejos y el cilantro y el chile finos, sin tener el video abierto. Comprueba: con una regla, 10 cubos de cebolla tomados al azar miden entre 0.4 y 1 cm de lado y ninguno es más del doble de otro; la salsa lleva los 6 ingredientes; la guardas tapada en el refrigerador antes de que pasen 2 horas desde que la preparaste. Sirve para: es el primer componente de tu comida para 4 (paso 10) y los cubos del paso 2 se cortan igual."
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c3",
+    "c4"
+   ],
+   "objetivo": "Sofreír cebolla, jitomate y chile en la sartén y cocinar huevos duros y revueltos en su punto.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=hJGhkXceiXs",
+     "tipo": "video",
+     "titulo": "Te enseño a HACER EL MEJOR SOFRITO paso a paso - CLASE #6",
+     "autor": "Marianela Cooking",
+     "idioma": "es",
+     "minutos": 10.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: el orden en que entra cada ingrediente del sofrito y cuándo, base de los huevos, el arroz y los frijoles de los pasos 2 a 4. · Autoridad: 13,600 vistas observadas; lección 6 del curso base de la etapa 1.",
+     "senales": {
+      "vistas": 13600,
+      "likes": 415,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-06-16"
+     },
+     "obtenido_con": "q-030",
+     "tramo": "clase 6 completa (sofrito)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=8cW_FPUeuwA",
+     "tipo": "video",
+     "titulo": "¿Cocinas mal los huevos? ¡El secreto de chef para que te queden perfectos!",
+     "autor": "Chef Oropeza",
+     "idioma": "es",
+     "minutos": 19.0,
+     "costo_usd": 0,
+     "por_que": "Agrega: ver hechos el huevo pochado, estrellado, cocido, revuelto y omelette con la textura de cada uno; la práctica usa el cocido y el revuelto. · Autoridad: 142,258 vistas observadas (2026), chef con sitio propio (cheforopeza.com.mx).",
+     "senales": {
+      "vistas": 142258,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-05-09"
+     },
+     "obtenido_con": "q-012",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~0.8 h): sin los videos abiertos, cocina huevos a la mexicana para 2: sofríe cebolla, jitomate y chile en cubos (cortados como en el paso 1) y agrega 4 huevos revueltos; aparte cuece 2 huevos duros con el tiempo que dio el video. Comprueba: al partir los 2 huevos duros la clara está firme y la yema ya no escurre; en la sartén no quedan partes transparentes de huevo crudo y en el plato no hay líquido en el fondo; usaste solo tablas y manos limpias (regla del paso 1). Sirve para: es la variante vegetariana del plato fuerte de tu comida para 4 (paso 10) y el sofrito lo repites con el arroz y los frijoles."
+  },
+  {
+   "n": 3,
+   "etapa": 2,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Cocinar arroz rojo suelto, cambiando la cantidad y las verduras de la receta.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=QF15CW4cVxU",
+     "tipo": "video",
+     "titulo": "ARROZ ROJO A LA MEXICANA paso a paso.",
+     "autor": "Fernanda Berlei",
+     "idioma": "es",
+     "minutos": 19.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: el método completo del arroz (enjuagar, freír el grano, caldillo y proporciones de líquido), distinto del sofrito del paso 2 porque explica cuánto líquido y cuánto tiempo. · Autoridad: 513,471 vistas observadas; cocina mexicana tradicional.",
+     "senales": {
+      "vistas": 513471,
+      "likes": 8833,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-05-09"
+     },
+     "obtenido_con": "q-004"
+    }
+   ],
+   "practica": "Haz (~0.75 h): reduce la receta del video a 1 taza de arroz manteniendo sus proporciones de líquido, usa 1 zanahoria en cubos (corte del paso 1) en lugar de los chícharos y sazona probando, sin mirar el video. Comprueba: al destapar no queda líquido en el fondo, los granos se separan al moverlos con un tenedor, 10 granos probados no tienen centro duro y de 1 taza cruda salen cerca de 3 tazas cocidas. Sirve para: es la guarnición de arroz de tu comida para 4 (paso 10)."
+  },
+  {
+   "n": 4,
+   "etapa": 2,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Cocer frijoles de la olla hasta que queden suaves y sazonados.",
+   "recursos": [
+    {
+     "url": "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=53OSouvZmhU",
+     "tipo": "video",
+     "titulo": "Frijoles de la Olla. Frijoles Mexicanos",
+     "autor": "Jauja Cocina Mexicana",
+     "idioma": "es",
+     "minutos": 3.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: la técnica de cocer frijol entero en olla con agua y aromáticos, las leguminosas que las guías mexicanas piden comer a diario. · Autoridad: 2,121,952 vistas observadas; video de 2014, vigente porque la técnica de cocer frijol no cambia.",
+     "senales": {
+      "vistas": 2121952,
+      "likes": 38294,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2014-04-20"
+     },
+     "obtenido_con": "q-005"
+    }
+   ],
+   "practica": "Haz (~0.5 h activas, el frijol hierve sin que lo atiendas): cuece 1 taza de frijol con cebolla y ajo, sofrito como en el paso 2 si quieres refreírlos, y sazona al final probando, sin mirar el video. Comprueba: un frijol se aplasta entre dos dedos sin centro duro y el caldo no deja los frijoles secos; una persona de tu casa los prueba y dice si la sal está 'poca, justa o mucha': el resultado esperado es 'justa'. Sirve para: es el platillo de leguminosas de tu comida para 4 (paso 10); la pregunta de la sal vuelve en la tarjeta de tus comensales (paso 10)."
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Hornear pollo con verduras (o solo verduras asadas) y saber cuándo están cocidos con seguridad.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=MN6W8lYYNkY",
+     "tipo": "video",
+     "titulo": "POLLO AL HORNO CON PAPAS Y VERDURAS❗️Una comida completa con una receta fácil❗️",
+     "autor": "Rocio Recetas (El Sazón De Mi Cocina)",
+     "idioma": "es",
+     "minutos": 6.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: temperatura, charola y orden de entrada de pollo y verduras al horno, que ningún paso anterior enseña. · Autoridad: 170,815 vistas observadas (2022).",
+     "senales": {
+      "vistas": 170815,
+      "likes": 1761,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-04-20"
+     },
+     "obtenido_con": "q-014"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=VZfHlg0RGAk",
+     "tipo": "video",
+     "titulo": "VERDURAS ASADAS AL HORNO TIEMPO Y TEMPERATURA para cocción perfecta",
+     "autor": "Rico Rico Recetas",
+     "idioma": "es",
+     "minutos": 4.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: la versión sin carne (verduras asadas con su tiempo y temperatura) para la rama vegetariana. · Autoridad: 199,193 vistas observadas (2022).",
+     "senales": {
+      "vistas": 199193,
+      "likes": 3090,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-11-30"
+     },
+     "obtenido_con": "q-014",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~0.8 h más el tiempo de horno): elige una versión, (a) pollo con verduras, usando 4 muslos o piezas del mismo tamaño, o (b) solo verduras asadas con huevos a la mexicana del paso 2 y frijoles del paso 4. Corta las verduras en piezas parejas como en el paso 1, ponles la temperatura y el tiempo del video y decide tú cuándo sacar la charola, sin mirar el video. Comprueba: en (a), al cortar la parte más gruesa del pollo los jugos salen claros y no rosados (o 70 °C con termómetro, cifra del artículo del paso 1); en las dos versiones, una pieza de cada verdura se atraviesa con un tenedor sin resistencia y todas las piezas tienen el mismo tamaño. Sirve para: es el plato fuerte de tu comida para 4 (paso 10); tu elección (a) o (b) queda fijada ahí."
+  },
+  {
+   "n": 6,
+   "etapa": 3,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Explicar para qué sirven carbohidratos, grasas, proteínas, sales minerales y vitaminas y reconocerlos en lo que cocinaste.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=oCsk56KWmT4",
+     "tipo": "video",
+     "titulo": "Nutrición | Macronutrientes y Micronutrientes | 3º ESO",
+     "autor": "Bioprofe Ana",
+     "idioma": "es",
+     "minutos": 12.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: la función de cada nutriente con sus minutos (0:53 carbohidratos, 3:45 grasas, 5:21 proteínas, 7:45 sales minerales, 9:13 vitaminas); es la base que los pasos 7 a 9 dan por conocida. · Autoridad: 68,307 vistas observadas; docente de secundaria en España, nutrición básica que no depende del país.",
+     "senales": {
+      "vistas": 68307,
+      "likes": 2171,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-10-13"
+     },
+     "obtenido_con": "q-020"
+    }
+   ],
+   "practica": "Haz (~0.3 h): sin notas, explica en voz alta a una persona de tu casa para qué sirve cada tipo de nutriente y dale un ejemplo de lo que cocinaste en los pasos 2 a 5 para cada uno (huevo, arroz, frijoles, aceite o verduras). Comprueba: la persona repite con sus palabras para qué sirven carbohidratos, grasas y proteínas y tú acertaste con el video (minutos 0:53 a 7:45) en los 3 ejemplos; si falló alguno, repites la explicación. Sirve para: es la base para armar tu plato en el paso 7 y para entender las etiquetas del paso 8."
+  },
+  {
+   "n": 7,
+   "etapa": 3,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Armar una comida con los 5 grupos del Plato del Bien Comer y agua simple.",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/939275/GUI_A_ALIM_MEXICO.pdf",
+     "tipo": "articulo",
+     "titulo": "Guías Alimentarias Saludables y Sostenibles para Población Mexicana (presentación)",
+     "autor": "Secretaría de Salud, Subdirección de Políticas Intersectoriales en Salud",
+     "idioma": "es",
+     "minutos": 2.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: el plato oficial de 5 grupos con agua al centro y las 10 recomendaciones (más verduras, frijoles a diario, menos ultraprocesados); es el criterio para armar tu menú. · Autoridad: documento de la Secretaría de Salud de México.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "tramo": "diapositivas 9 a 14 y 16 (plato de 5 grupos y 10 recomendaciones)"
+    }
+   ],
+   "practica": "Haz (~0.3 h): en una hoja dibuja el plato con sus 5 grupos y agua al centro (diapositiva 9) y escribe dentro lo que cocinarás en el proyecto: arroz del paso 3, frijoles del paso 4, tu plato fuerte del paso 5, el pico de gallo del paso 1 y un aceite o aguacate; junto a cada grupo anota qué nutriente principal aporta (lo visto en el paso 6). Comprueba: los 5 grupos tienen al menos un platillo tuyo, el agua simple está al centro y, si falta un grupo, lo completas con lo que dicen las recomendaciones 2 a 5 de las diapositivas 10 a 12. Sirve para: es el menú que costearás en el paso 9."
+  },
+  {
+   "n": 8,
+   "etapa": 3,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Leer el etiquetado frontal de un producto y elegir con menos sellos.",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/segalmex/articulos/etiquetado-la-importancia-de-lo-que-comemos?idiom=es",
+     "tipo": "articulo",
+     "titulo": "ETIQUETADO: La importancia de lo que comemos",
+     "autor": "Seguridad Alimentaria Mexicana (Segalmex)",
+     "idioma": "es",
+     "minutos": 1.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué son los sellos de advertencia (octágonos negros de energía, azúcares, grasas saturadas y sodio) y las leyendas precautorias, que el plato del paso 7 pide evitar. · Autoridad: página del gobierno de México (gob.mx).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-12-09"
+     },
+     "obtenido_con": "q-006"
+    }
+   ],
+   "practica": "Haz (~0.3 h): toma 5 productos empacados de tu cocina (galletas, cereal, refresco, atún, tortillas, etc.); antes de mirar el frente de cada uno anota si crees que lleva sellos y cuáles, usando lo que leíste y la recomendación 6 de la diapositiva 12 del paso 7. Después compara con el empaque. Comprueba: lo que ves en el frente de cada empaque coincide con al menos 4 de tus 5 predicciones; en los que fallaste escribes por qué; eliges 1 producto con menos sellos para tu lista de compras. Sirve para: es el criterio para comprar tu comida para 4 en el paso 9."
+  },
+  {
+   "n": 9,
+   "etapa": 3,
+   "conceptos": [
+    "c11",
+    "c12"
+   ],
+   "objetivo": "Planear el menú del proyecto, la lista de compras y el costo por porción para 4 personas.",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/profeco/prensa/planear-el-gasto-en-alimentos-evita-el-desperdicio-y-fomenta-el-ahorro-profeco-te-dice-como?idiom=es-MX",
+     "tipo": "articulo",
+     "titulo": "Planear el gasto en alimentos evita el desperdicio y fomenta el ahorro; Profeco te dice cómo",
+     "autor": "Profeco (Procuraduría Federal del Consumidor)",
+     "idioma": "es",
+     "minutos": 1.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: el método de planear (revisar la alacena y las fechas de caducidad, armar el menú por día, comprar solo lo que falta y respetar la lista). · Autoridad: comunicado oficial de Profeco, 5 de marzo de 2025.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-03-05"
+     },
+     "obtenido_con": "q-010"
+    },
+    {
+     "url": "https://www.gob.mx/profeco/documentos/tu-eliges-bien-comer",
+     "tipo": "articulo",
+     "titulo": "Tú eliges bien comer",
+     "autor": "Profeco (Procuraduría Federal del Consumidor)",
+     "idioma": "es",
+     "minutos": 8.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: menús de ejemplo para 4 personas con costo total y costo por persona; sirve de ejemplo resuelto del formato, no de precios porque son de 2012. · Autoridad: micrositio oficial de Profeco (2012).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2012-10-19"
+     },
+     "obtenido_con": "q-010",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~0.6 h): sin copiar el ejemplo, planea la comida del proyecto para 4 personas: el menú con lo que cocinaste en los pasos 3 a 5 y tu plato del paso 7, el inventario de tu alacena, la lista de lo que falta con productos con pocos sellos (paso 8) y el costo por porción con los precios que veas en la tienda donde comprarás, fijando antes de ir un tope por porción. Comprueba: tu hoja tiene las columnas ingrediente, cantidad, precio y costo por persona como el ejemplo de 'Tú eliges bien comer' (ahí el menú de 4 personas suma 72.51 y cuesta 18.13 por persona); la suma de la columna es igual al total y total ÷ 4 es el costo por porción; el costo por porción no pasa del tope que escribiste antes de comprar. Sirve para: es la lista de compras y el costo que presentas a tus comensales en el paso 10."
+  },
+  {
+   "n": 10,
+   "etapa": 4,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Cocinar y servir la comida completa a 4 personas, con seguridad e integrando lo aprendido, y cerrar con una reflexión.",
+   "recursos": [
+    {
+     "url": "https://corrientealterna.unam.mx/nota/protege-tus-alimentos-del-intenso-calor/",
+     "tipo": "articulo",
+     "titulo": "Protege tus alimentos del intenso calor",
+     "autor": "Corriente Alterna (plataforma de divulgación de la UNAM)",
+     "idioma": "es",
+     "minutos": 2.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo guardar lo cocinado y lo comprado (cadena de frío, la carne en la zona más fría del refrigerador, congelar en porciones), que el paso 1 solo cubre con cifras de temperatura. · Autoridad: nota de la UNAM con dos especialistas de la propia universidad (agroindustria y nutriología).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ZBUM9OXYBOU&pp=ygUXI2NvY2luYXNpbXBsZXlzYWx1ZGFibGU%3D",
+     "tipo": "video",
+     "titulo": "Cocina 1 Hora y Come toda la Semana MEAL PREP SALUDABLE ✅ - GUILLE RODRIGUEZ",
+     "autor": "Guille Rodríguez",
+     "idioma": "es",
+     "minutos": 19.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: ver cómo se ordena una sesión de cocina con varias preparaciones a la vez y cómo se guarda lo cocinado; sirve para armar tu cronograma del paso 10. · Autoridad: 972,377 vistas observadas; es de Argentina, la organización del tiempo en la cocina no depende del país.",
+     "senales": {
+      "vistas": 972377,
+      "likes": 40434,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-09-17"
+     },
+     "obtenido_con": "q-031",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.4 h, más tiempos de horno y olla que no se cuentan): el día que fijaste, cocina para 3 comensales y para ti la comida de tu menú del paso 9, escribiendo tú el cronograma (qué empieza primero y qué se sirve caliente), sin plantilla y sin recetas abiertas. Aplica las reglas del paso 1 (manos, tablas, 70 °C, nada cocinado más de 2 horas fuera del refrigerador) y lo que sobre se guarda tapado y a menos de 5 °C, con la carne en la zona más fría, como dice la nota de Corriente Alterna (la nota da plazos que no se usan aquí; el plazo de la ruta es el del paso 1: nada cocinado más de 2 horas fuera del refrigerador). Entrega a cada comensal una tarjeta con 3 preguntas: ¿la sal está poca, justa o mucha?, ¿qué platillo repetirías?, ¿te cayó bien (sin molestias en 24 h)? Después escribe 5 líneas de reflexión: qué aprendí y qué cambiaría. Comprueba: lo que sobró está tapado en el refrigerador antes de 2 horas desde que se sirvió, las 3 tarjetas vuelven llenas, al menos 2 marcan 'justa' y al menos 2 dicen que repetirían, nadie reporta molestias, y tu reflexión nombra 1 cosa que aprendiste y 1 cambio concreto (platillo y paso). Sirve para: es la entrega del proyecto a las personas que lo comieron y cierra la meta de la ruta."
+  },
+  {
+   "n": 11,
+   "etapa": 4,
+   "opcional": true,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Opcional: obtener la constancia gratuita del curso 'Cocina para principiantes' de Cursa.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=ij-sWXqOQHY",
+     "tipo": "video",
+     "titulo": "Cuál es el MEJOR ACEITE para COCINAR / ¿Cuál USAR y cuál EVITAR? #5",
+     "autor": "Marianela Cooking",
+     "idioma": "es",
+     "minutos": 9.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué aceite usar en cada preparación, dato que la ruta no había visto y que la fritura de la clase 7 necesita. · Autoridad: 10,284 vistas observadas; lección 5 del curso base de la etapa 1.",
+     "senales": {
+      "vistas": 10284,
+      "likes": 266,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-06-02"
+     },
+     "obtenido_con": "q-029",
+     "tramo": "clase 5 completa (aceites para cocinar)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=3k2F6GyZtX0",
+     "tipo": "video",
+     "titulo": "CÓMO MARINAR Y EMPANAR POLLO PARA MILANESAS - Clase #7 CURSO DE COCINA PARA PRINCIPIANTES",
+     "autor": "Marianela Cooking",
+     "idioma": "es",
+     "minutos": 15.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: ver cómo se marina y empaniza el pollo, lección que la ruta no usó y que el curso de Cursa incluye (sus temas coinciden con los del curso de Marianela Cooking). · Autoridad: 20,611 vistas observadas; curso base de la etapa 1.",
+     "senales": {
+      "vistas": 20611,
+      "likes": 366,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-01-12"
+     },
+     "obtenido_con": "q-024",
+     "tramo": "clase 7 completa (marinar y empanar)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.6 h): fríe 2 milanesas de pollo marinadas y empanadas, sin mirar la clase 7 y con el aceite que corresponde según la clase 5; después, en la app de Cursa abre 'Cocina para principiantes' y completa las lecciones y los 9 ejercicios que te falten (las clases 1, 2, 3 y 8 suman unos 53 min de video, más los ejercicios; supone que el curso de Cursa usa esas mismas clases, no lo pude confirmar). Comprueba: al partir una milanesa el pollo no tiene rosa y los jugos salen claros (regla del paso 1) y la app de Cursa emite tu certificado digital de finalización con tu nombre. Sirve para: es la constancia gratuita que acompaña tu comida del proyecto; si la página exige aprobar los ejercicios, es el requisito."
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "lavado de manos y superficies con agua y jabón",
+    "tabla separada",
+    "regla de 2 horas",
+    "cubos y picado fino"
+   ],
+   "visto_en": [
+    "paso 1 · Gaceta UNAM, párrafo 'Recomendaciones' (manos y superficies, separar crudos, 2 horas)",
+    "paso 1 · Marianela Cooking clase 4, todo el video (cubos y picado)"
+   ]
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "cubos del paso 1",
+    "sofrito",
+    "huevo duro y revuelto",
+    "higiene del paso 1"
+   ],
+   "visto_en": [
+    "paso 1 · clase 4 (cubos)",
+    "paso 2 · clase 6 de Marianela Cooking (orden del sofrito)",
+    "paso 2 · Chef Oropeza, secciones de huevo cocido y revuelto",
+    "paso 1 · Gaceta UNAM"
+   ]
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "cubos de zanahoria",
+    "freír y sazonar",
+    "proporciones de líquido del video"
+   ],
+   "visto_en": [
+    "paso 1 · clase 4",
+    "paso 2 · clase 6 (sofreír)",
+    "paso 3 · Fernanda Berlei, proporciones y tiempo de cocción del arroz"
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "cebolla y ajo",
+    "sofrito",
+    "olla y cocción lenta",
+    "probar la sal"
+   ],
+   "visto_en": [
+    "paso 2 · clase 6",
+    "paso 4 · Jauja Cocina Mexicana, todo el video (cocer el frijol y sazonar)"
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "cortes parejos",
+    "temperatura y tiempo de horno",
+    "70 °C y jugos claros",
+    "huevos a la mexicana y frijoles de la rama (b)"
+   ],
+   "visto_en": [
+    "paso 1 · clase 4",
+    "paso 5 · Rocio Recetas (pollo) y Rico Rico Recetas (verduras), temperatura y tiempo",
+    "paso 1 · Gaceta UNAM (70 °C, jugos claros)",
+    "paso 2 y paso 4 · recetas ya hechas"
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "huevo, arroz, frijoles, aceite y verduras de los pasos 2 a 5",
+    "explicar con tus palabras"
+   ],
+   "visto_en": [
+    "paso 6 · Bioprofe Ana, 0:53 carbohidratos, 3:45 grasas, 5:21 proteínas, 7:45 sales minerales, 9:13 vitaminas"
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "5 grupos del plato",
+    "agua simple",
+    "nutrientes del paso 6",
+    "platillos de los pasos 1 a 5"
+   ],
+   "visto_en": [
+    "paso 7 · Guías alimentarias, diapositivas 9 a 14 y 16",
+    "paso 6 · Bioprofe Ana"
+   ]
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "sellos de advertencia",
+    "ultraprocesados y recomendación 6 de la diapositiva 12"
+   ],
+   "visto_en": [
+    "paso 8 · Segalmex, artículo completo",
+    "paso 7 · Guías alimentarias, diapositiva 12"
+   ]
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "menú con platillos de los pasos 3 a 5",
+    "plato del paso 7",
+    "sellos del paso 8",
+    "total ÷ 4"
+   ],
+   "visto_en": [
+    "paso 9 · Profeco, artículo completo (inventario, menú, lista)",
+    "paso 9 · 'Tú eliges bien comer', columnas del menú de 4 personas",
+    "paso 7 y paso 8"
+   ]
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "cortes del paso 1",
+    "sofrito del paso 2",
+    "arroz, frijoles y plato fuerte de los pasos 3 a 5",
+    "temperaturas y 2 horas del paso 1",
+    "menú y costo del paso 9",
+    "cronograma"
+   ],
+   "visto_en": [
+    "paso 1 · Gaceta UNAM y clase 4",
+    "paso 2 · clase 6",
+    "pasos 3, 4 y 5 · videos y prácticas",
+    "paso 9 · Profeco y 'Tú eliges bien comer'",
+    "paso 10 · Guille Rodríguez, cómo se ordena una sesión de cocina",
+    "paso 10 · Corriente Alterna UNAM, zonas del refrigerador y cadena de frío"
+   ]
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "marinar y empanar",
+    "aceite para freír",
+    "regla de jugos claros del paso 1",
+    "app de Cursa"
+   ],
+   "visto_en": [
+    "paso 11 · Marianela Cooking clase 7, todo el video",
+    "paso 11 · Marianela Cooking clase 5, todo el video (aceites)",
+    "paso 1 · Gaceta UNAM (70 °C, jugos claros)"
+   ]
+  }
+ ],
+ "horas_totales": 10.7,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "cortes básicos de cocina con cuchillo para principiantes en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=zVZzlsGN0Z8",
+    "https://www.youtube.com/watch?v=Z7SwhTZ5tOM",
+    "https://www.youtube.com/watch?v=g258AYoiTvw",
+    "https://www.youtube.com/watch?v=mZbgSELf-vc",
+    "https://www.youtube.com/watch?v=aasFEkEsb7E",
+    "https://www.youtube.com/watch?v=dART4ZtFTIk",
+    "https://www.youtube.com/watch?v=eHtHq9FL4Rk",
+    "https://www.youtube.com/watch?v=bwUrHLKdOs0",
+    "https://www.youtube.com/watch?v=3_fQrXij6sA",
+    "https://www.youtube.com/watch?v=_t5hEjvJ7D0"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "cinco claves para la inocuidad de los alimentos OMS",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.who.int/es/publications/i/item/9789241594639",
+    "https://iris.who.int/server/api/core/bitstreams/567757ef-976b-4e02-96fc-6d64a7d3c420/content",
+    "https://www3.paho.org/hq/dmdocuments/2010/5_claves_esp.pdf",
+    "https://www.paho.org/en/news/18-12-2020-5-keys-food-safety-holiday-season-during-covid-19-pandemic",
+    "http://ciudadguzman.gob.mx/Documentos/Paginas/1b2811ac-6c94-4066-86b1-9b986e848af4/higiene-y-menejo-de-los-alimentos.pdf",
+    "https://www.paho.org/en/node/75827",
+    "https://www3.paho.org/col/index.php?option=com_content&view=article&id=3206:la-inocuidad-de-los-alimentos-es-responsabilidad-de-todos&Itemid=460",
+    "https://www.paho.org/uru/index.php?option=com_content&view=article&id=1114:5-claves-para-la-inocuidad-de-los-alimentos-en-las-fiestas-de-fin-de-ano&Itemid=451",
+    "http://www.dgis.salud.gob.mx/infografias/09InocuidadAlimentos.pdf",
+    "https://www3.paho.org/gut/index.php?option=com_content&view=article&id=1245:la-inocuidad-de-los-alimentos-es-responsabilidad-de-todos&Itemid=441"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "Guías alimentarias saludables y sostenibles para la población mexicana Plato del Bien Comer",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/939275/GUI_A_ALIM_MEXICO.pdf",
+    "https://www.gob.mx/agricultura|dgsiap/es/articulos/el-plato-del-bien-comer",
+    "https://unisa.cdmx.gob.mx/storage/app/media/Salud%20en%20tu%20Vida/CUADERNILLO%202%2005ABR22%20WEB.pdf",
+    "https://www.gob.mx/salud/en/articulos/secretaria-de-salud-invita-a-emplear-el-plato-del-bien-comer-para-estas-fiestas-decembrinas",
+    "https://redecos.cdmx.gob.mx/wp-content/uploads/2024/05/Cuadernillo-2-30Abr24-v8-Dig.pdf",
+    "https://www.gob.mx/agricultura/articulos/comer-saludable-nunca-fue-tan-facil",
+    "https://diftepotzotlan.gob.mx/uploads/INFORMACI%C3%83%E2%80%9CN%20DE%20INTERES_/NUTRICIONALES/TRIPTICO%20PAQUETE%20ALIMENTARIO%20.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/136415/noticia-2014-04-28-recomendaciones-alimentacion.pdf",
+    "https://www.gob.mx/salud/prensa/autoridades-de-salud-y-agricultura-presentan-nuevas-guias-alimentarias-para-poblacion-mexicana?idiom=es",
+    "https://iebem.morelos.gob.mx/sites/iebem.edu.mx/files/6_folleto_plato_bien_comer_0.pdf"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "cómo cocinar arroz mexicano rojo paso a paso para principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/shorts/rEm9Xl-Zsp4",
+    "https://www.youtube.com/watch?v=xXkAplCixe4",
+    "https://www.youtube.com/watch?v=soGwSpRGm-Q",
+    "https://www.youtube.com/watch?v=rEm9Xl-Zsp4",
+    "https://www.youtube.com/watch?v=-xQj6a4FLYM",
+    "https://www.youtube.com/embed/mXxLX-qDW1w",
+    "https://www.youtube.com/watch?v=QF15CW4cVxU",
+    "https://www.youtube.com/watch?v=3a8Ml_67Y0w",
+    "https://www.youtube.com/watch?v=zokrEQt4txE",
+    "https://www.youtube.com/watch?v=L4_nFl2tNvY"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "frijoles de la olla receta tradicional mexicana cómo cocer frijoles",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=jzq2vlPyjSg",
+    "https://www.youtube.com/watch?v=9ze8zaf8Wf4",
+    "https://www.youtube.com/watch?v=ri0zlJPfZqo&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=LrReb3swBk0",
+    "https://www.youtube.com/watch?v=-Bspoqx53WY",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=53OSouvZmhU",
+    "https://www.youtube.com/watch?v=e4_ggmvBh8o",
+    "https://www.youtube.com/watch?v=6_qorIHQdbA",
+    "https://m.youtube.com/watch?v=4uEl3etzbh0",
+    "https://www.youtube.com/shorts/9ze8zaf8Wf4"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "etiquetado frontal NOM-051 sellos de advertencia cómo leer una etiqueta de alimentos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/654130/MANUAL_DE_LA_MODIFICACION_NOM-051_.pdf",
+    "https://dof.gob.mx/2020/SEECO/NOM_051.pdf",
+    "http://saludnl.gob.mx/regulacion-sanitaria/cursos/wp-content/uploads/2020/10/ETOCT2020_MANETQ_NOM051_v3.2.pdf",
+    "https://www.snice.gob.mx/~oracle/SNICE_DOCS/11102019pdf-noms_20200210-20191011.pdf",
+    "https://www.gob.mx/cofepris/es/articulos/cofepris-publica-manual-sobre-modificacion-a-la-nom-051-y-nuevas-medidas-que-entran-en-vigor-el-1-de-junio?idiom=es",
+    "https://sidof.segob.gob.mx/notas/docFuente/5575205",
+    "https://www.gob.mx/segalmex/articulos/etiquetado-la-importancia-de-lo-que-comemos?idiom=es",
+    "https://cms311.cdmx.gob.mx/wp-content/uploads/2024/11/Lectura-de-etiquetas.pdf",
+    "https://dof.gob.mx/nota_detalle.php?codigo=5575205&fecha=11%2F10%2F2019",
+    "https://dof.gob.mx/2020/SEECO/Respuestas_PROY_NOM_051_SCFI_SSA1_2010.pdf"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "curso gratis nutrición y alimentación saludable constancia en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://alison.com/es/curso/introduccion-a-la-dieta-la-nutricion-y-la-hidratacion",
+    "https://dev8.alison.com/es/curso/introduccion-a-la-dieta-la-nutricion-y-la-hidratacion",
+    "https://hotmart.com/es/marketplace/productos/curso-de-nutricion-y-alimentacion-saludable/R87360718J",
+    "https://alison.com/es/curso/introduccion-a-la-alimentacion-y-la-nutricion",
+    "https://www.edx.org/es/aprende/nutricion",
+    "https://www.mygreatlearning.com/academy/learn-for-free/courses/nutricion-y-dietetica",
+    "https://www.edx.org/aprende/nutricion",
+    "https://alison.com/es/curso/introduccion-al-papel-de-la-nutricion-en-la-salud-humana",
+    "https://www.edx.org/es/aprende/alimentacion-saludable",
+    "https://alison.com/es/curso/diplomatura-en-nutricion-humana",
+    "https://alison.com/es/curso/salud-humana-dieta-y-nutricion",
+    "https://alison.com/es/curso/nutricion-y-alimentacion-saludable-para-personas-mayores",
+    "https://hotmart.com/es/marketplace/productos/nutricion-saludable-alimenta-una-vida-mejor/P89280402M",
+    "https://cursa.app/es/curso-gratis/nutricion-modulo-1-cfeh",
+    "https://hotmart.com/es/marketplace/productos/basicos-de-nutricion-para-una-alimentacion-saludable/X105894712I",
+    "https://hotmart.com/es/marketplace/productos/alimentacion-saludable-para-adultos-y-jovenes-cuida-tu-cuerpo-y-tu-estado-de-animo/L103021296M",
+    "https://alison.com/es/curso/introduccion-a-la-alimentacion-y-nutricion",
+    "https://alison.com/es/curso/coaching-dietetico-y-nutricional",
+    "https://alison.com/es/curso/introduccion-a-la-nutricion-humana",
+    "https://hotmart.com/es/marketplace/productos/curso-completo-nutricion-y-dietetica-alimentacion-sana/Q53782673H"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "curso gratuito cocina básica con constancia o certificado gratis en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://alison.com/es/curso/cocina-basica-higiene-utensilios-esenciales-y-uso-de-condimentos",
+    "https://alison.com/es/curso/habilidades-practicas-para-convertirte-en-chef",
+    "https://alison.com/es/curso/cocina-basica-higiene-de-los-alimentos-utensilios-de-cocina-y-condimentos",
+    "https://alison.com/es/curso/conceptos-basicos-de-cocina-platos-clave-para-principiantes",
+    "https://www.educaweb.com/curso/certificado-basico-cocina-espanola-on-line-375601/",
+    "https://www.edx.org/es/es/aprende/cocinar",
+    "https://hotmart.com/es/marketplace/productos/cocina-basica-el-placer-de-cocinar-desde-cero/F96689421O",
+    "https://alison.com/es/curso/habilidades-practicas-para-convertirse-en-chef",
+    "https://hotmart.com/es/marketplace/productos/curso-de-cocina-basica-para-principiantes-aprende-a-cocinar-desde-cero/F104797698V",
+    "https://cursa.app/es/curso-gratis/introduccion-a-la-gastronomia-cgei",
+    "https://alison.com/es/etiquetar/cocinar",
+    "https://cursa.app/es/cocina",
+    "https://cursa.app/es/libro-electronico-gratis/cocina-base-para-principiantes-tecnicas-esenciales-y-25-recetas-comodin",
+    "https://cursa.app/curso-cocina-online-gratis",
+    "https://alison.com/es/curso/habilidades-y-tecnicas-culinarias",
+    "https://edutin.com/shared_link-4705",
+    "https://cursa.app/es/curso-gratis/cocina-para-principiantes-cgcf"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "macronutrientes carbohidratos proteínas grasas qué son y para qué sirven explicación nutrición",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=TJF0kMSGFkc",
+    "https://www.youtube.com/watch?v=uMtETx3AYaA",
+    "https://www.youtube.com/watch?v=cptGzi0wLiE",
+    "https://www.youtube.com/watch?v=scfid1k6p9s",
+    "https://www.youtube.com/watch?v=8hLSnDu64l4",
+    "https://www.youtube.com/watch?v=AkKq7c_iARk",
+    "https://www.youtube.com/watch?v=3DsXFkTgMqA",
+    "https://www.youtube.com/watch?v=1-HKQaSSOb8",
+    "https://www.youtube.com/watch?v=Xvem-2oPXYA",
+    "https://www.youtube.com/watch?v=eCbzXS1eoMs"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "Profeco cómo planear el menú semanal y ahorrar en la compra de alimentos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/profeco/prensa/planear-el-gasto-en-alimentos-evita-el-desperdicio-y-fomenta-el-ahorro-profeco-te-dice-como?idiom=es-MX",
+    "https://promotores.profeco.gob.mx/pdf/Meducativo/Tus-Derechos-y-Consejos-Profeco-para-la-cuaresma.pdf",
+    "https://promotores.profeco.gob.mx/pdf/2021/09/Ficha_Inocuidad_AlimentariaPD9_21.pdf",
+    "https://promotores.profeco.gob.mx/pdf/Meducativo/Guia_de_educacion_financiera.pdf",
+    "https://www.gob.mx/profeco/documentos/cuanto-gastas-en-comer-sano?state=published",
+    "https://www.gob.mx/profeco/prensa/no-llegas-a-la-quincena-profeco-te-dice-como-evitar-los-gastos-hormiga?idiom=es",
+    "https://revista.condusef.gob.mx/usuario-inteligente/tu-bolsillo/2024/03/comer-saludable/",
+    "https://www.gob.mx/profeco/documentos/tu-eliges-bien-comer",
+    "https://www.gob.mx/profeco/documentos/dia-de-la-familia-cuanto-cuesta-una-comida-familiar?state=published",
+    "https://www.planeacion.sep.gob.mx/VidaSaludable/docs/DVS_Modulo3_Cuaderno.pdf"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "cómo conservar alimentos en el refrigerador y recalentar sobras de forma segura",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://iris.who.int/server/api/core/bitstreams/567757ef-976b-4e02-96fc-6d64a7d3c420/content",
+    "https://www.gob.mx/cms/uploads/attachment/file/7501/manual-de-manejo-higienico-de-alimentos.pdf",
+    "https://portal.zapopan.gob.mx/medioambiente/documentos/guia_evitar_desperdicio_alimentos.pdf",
+    "https://corrientealterna.unam.mx/nota/protege-tus-alimentos-del-intenso-calor/",
+    "https://salud.michoacan.gob.mx/preven-las-enfermedades-transmitidas-por-alimentos/",
+    "https://www.paho.org/sites/default/files/manual-manipuladores-alimentos-2014.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/197511/NMX-F-605-NORMEX-2016__7_de_diciembre_de_2015_firmada__002_.pdf",
+    "https://zacatlan.gob.mx/normativa/nacional/NORMa%20oficial%20NOM-093-SSA%20PRACTICAS%20DE%20HIGINE%20Y%20SANIDAD%20EN%20PREPARACION%20DE%20ALIENTOS.pdf",
+    "https://www.gob.mx/semarnat/articulos/la-inocuidad-de-los-alimentos-es-asunto-de-todos-y-todas",
+    "https://www.gaceta.unam.mx/manejo-adecuado-de-los-alimentos-reduce-enfermedades/"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "cómo hacer huevos revueltos y huevo cocido perfecto técnica paso a paso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=5aQnnhBppZU",
+    "https://www.youtube.com/watch?v=euHlhX9Cfbo",
+    "https://www.youtube.com/watch?v=8cW_FPUeuwA",
+    "https://www.youtube.com/watch?v=rj4iPaqdcdo",
+    "https://www.youtube.com/watch?v=vJlrek8gA-Q",
+    "https://www.youtube.com/watch?v=Y32N2zXANFE",
+    "https://www.youtube.com/shorts/oXNiM0znnr4",
+    "https://www.youtube.com/watch?v=nOIPldjU_Kg&vl=en",
+    "https://www.youtube.com/shorts/KKullJnY1uU",
+    "https://www.youtube.com/watch?v=PC98pMlB7iw"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "cómo sazonar bien la comida sal ácido grasa técnica para principiantes cocina",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=EHWB_bVI1Po",
+    "https://www.youtube.com/watch?v=Gh_GR0YGyio",
+    "https://www.youtube.com/watch?v=RB6PSJOmtKk",
+    "https://www.youtube.com/watch?v=jnctY27iNic",
+    "https://www.youtube.com/watch?v=VBQU-Tn8hOM",
+    "https://www.youtube.com/watch?v=HHks8Yz_K48",
+    "https://www.youtube.com/watch?v=D-YZ0xazY6U",
+    "https://www.youtube.com/watch?v=18jinvuhaX8",
+    "https://www.youtube.com/watch?v=U8uZLYybw6Y",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=qdUXWbN4qAo"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "verduras asadas al horno y pollo al horno receta fácil temperatura tiempo principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=VZfHlg0RGAk",
+    "https://www.youtube.com/watch?v=-nLVIhElPt4",
+    "https://www.youtube.com/watch?v=lFemmRsb2pU",
+    "https://www.youtube.com/watch?v=MN6W8lYYNkY",
+    "https://www.youtube.com/watch?v=nHCS-1apaS8",
+    "https://www.youtube.com/shorts/GVhrlxla9mw",
+    "https://www.youtube.com/watch?v=8XVOpTp14EI",
+    "https://www.youtube.com/watch?v=ELo8DUDA8Zs",
+    "https://www.youtube.com/watch?v=r21TbJCOR5M",
+    "https://www.youtube.com/watch?v=7jo4oE3fpEY"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "cómo sazonar los alimentos sin exceso de sal hierbas especias limón nutrición México",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=d_ptikMnhw0",
+    "https://www.youtube.com/watch?v=QVF7UeaJKWY",
+    "https://www.youtube.com/shorts/120Z7w5QjYw?cbrd=1",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=vKD286Hn8lY",
+    "https://www.youtube.com/watch?v=zJeBQZlAlks",
+    "https://www.youtube.com/watch?v=3cKodgv7r3s",
+    "https://www.youtube.com/watch?v=1l95dEnSEDw",
+    "https://www.youtube.com/watch?v=cJPej5YgRok",
+    "https://www.youtube.com/watch?v=iwkopwlfk3Q",
+    "https://www.youtube.com/watch?v=_WbIvXniDck"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "sazonar sin sal hierbas de olor especias reducir sodio consejos cocinar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/salud/articulos/menos-sal-mas-salud-para-ti",
+    "https://comunicacion.tlaxcala.gob.mx/index.php?catid=2&id=16964%3Aconsumo-excesivo-de-sal-puede-causar-hipertension-arterial-cancer-gastrico-y-descalcificacion-en-la-poblacion&view=article",
+    "https://www.gob.mx/cms/uploads/attachment/file/119146/Estudio_Sal_42-49_Junio_2010.pdf",
+    "https://ss.puebla.gob.mx/prevencion/informate/item/2803-semana-de-sensibilizacion-sobre-el-consumo-de-la-sal",
+    "https://www.gob.mx/csg/articulos/semana-de-concientizacion-sobre-el-consumo-de-sal",
+    "https://www.bcs.gob.mx/sensibilizan-limitar-consumo-de-sodio-y-asi-evitar-enfermedades-cardiovasculares-y-renales/",
+    "https://www.paho.org/en/campaigns/world-salt-awareness-week-2025",
+    "https://ru.dgb.unam.mx/server/api/core/bitstreams/125ab798-def4-46aa-bd3f-4fe4af4dfd95/content",
+    "https://www.gob.mx/salud/prensa/181-consumo-excesivo-de-sal-aumenta-riesgo-de-enfermedades-cardiovasculares?idiom=es-MX",
+    "https://www.planeacion.sep.gob.mx/VidaSaludable/docs/DVS_Modulo3_Cuaderno.pdf"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "curso de cocina básica completo clase para principiantes aprende a cocinar desde cero técnicas fundamentales",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLpLR1kJgt2n6zA1tmg_uXsCfTdEE4K192",
+    "https://www.youtube.com/playlist?list=PL9Q4j89QUgHXKF0uY5YQR-l7BuzMPwoiG",
+    "https://www.youtube.com/playlist?list=PL6CTEgaw3nLfnPnID479oB_AWj4RS1UG2",
+    "https://www.youtube.com/playlist?list=PLaFjCUEt9BWE",
+    "https://m.youtube.com/watch?v=D2193QPuz5Q",
+    "https://m.youtube.com/watch?pp=ygUUI2NsYXNlZGVjb2NpbmFncmF0aXM%3D&v=ieYc4Zb6SyU",
+    "https://www.youtube.com/watch?v=ptQ1deq-s1U",
+    "https://www.youtube.com/watch?v=mWY7jI890OI",
+    "https://www.youtube.com/watch?v=izN242KZYIA",
+    "https://www.youtube.com/watch?v=mDDjxEqlZfo"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "conferencia alimentación saludable plato del bien comer nutriólogo UNAM Facultad de Medicina Instituto Nacional de Nutrición",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=2rZRwxLDBx4",
+    "https://m.youtube.com/watch?pp=0gcJCT8LAYcqIYzv&v=pAPQ6ZasO2g",
+    "https://youtube.com/watch?pp=ygUYI3BsYXRvc2FsdWRhYmxlY2FudGFicmlh&v=6pnOHaDiKBs",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=_EFtzm-zmy8",
+    "https://www.youtube.com/watch?v=s9TJzB3wLbc",
+    "https://www.youtube.com/watch?v=5T9Ecy_RWKc",
+    "https://www.youtube.com/watch?v=oEWGXxh5ycw",
+    "https://www.youtube.com/watch?v=kpPMVGAmjIo",
+    "https://www.youtube.com/watch?v=F0uEAIkn_8c",
+    "https://www.youtube.com/watch?v=T3qxjG69jBM"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "Canal Once cocina mexicana recetas básicas cómo cocinar guisado sopa de verduras caldo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=YplgjmLFp7U&vl=en",
+    "https://www.youtube.com/watch?v=W2obCf1Iit8",
+    "https://www.youtube.com/watch?v=5sihWQ59XLo",
+    "https://m.youtube.com/watch?v=pNMfnNw3Q6A",
+    "https://www.youtube.com/watch?v=c0hPjPuzJrE",
+    "https://www.youtube.com/watch?v=vDK7GerEwqg",
+    "https://www.youtube.com/playlist?list=PL8MeeIg2bBGatKyYiBCjZlSRZCcE-b61s",
+    "https://www.youtube.com/watch?v=D8ByYtKjWi0",
+    "https://www.youtube.com/watch?v=pNMfnNw3Q6A&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=aHQ8-1Corm4"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "Curso de nutrición Capítulo 1 fundamentos de nutrición macronutrientes micronutrientes alimentación y nutrición",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=iBMeB7y6mQI",
+    "https://www.youtube.com/watch?v=_OpmuzjtcLc",
+    "https://www.youtube.com/watch?v=XoFt0730RBo",
+    "https://www.youtube.com/@Instituto_ISAF",
+    "https://www.youtube.com/watch?v=ZXp3hmqgdvM",
+    "https://www.youtube.com/watch?v=teUC_CXDC6c",
+    "https://www.youtube.com/watch?v=oCsk56KWmT4",
+    "https://www.youtube.com/watch?v=5j6UDGuszi8",
+    "https://www.youtube.com/watch?v=Hp8u0gGzcKM",
+    "https://www.youtube.com/watch?v=8p3MPttURLo"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "vitaminas y minerales micronutrientes para qué sirven nutrición explicación clara alimentos fuente",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=nfHFeH8Gezg",
+    "https://www.youtube.com/watch?v=uMtETx3AYaA",
+    "https://www.youtube.com/watch?v=klZ1OVeXRAo",
+    "https://www.youtube.com/watch?v=V4e14ey6ZNU",
+    "https://www.youtube.com/watch?v=TCiwwgCbx2c",
+    "https://www.youtube.com/watch?v=9D5rfGZjnvE",
+    "https://www.youtube.com/watch?v=Bg2YR4MtGYE",
+    "https://www.youtube.com/watch?v=8idZLrKdoJg",
+    "https://www.youtube.com/watch?v=mBW3gHiWCck"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "Marianela Cooking curso de cocina para principiantes clase utensilios de cocina básicos mise en place contaminación cruzada",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PL9Q4j89QUgHXKF0uY5YQR-l7BuzMPwoiG",
+    "https://www.youtube.com/channel/UCuEStIqPbyDmn25NnHSw3rA",
+    "https://www.youtube.com/playlist?list=PLaFjCUEt9BWE",
+    "https://www.youtube.com/c/MarianelaCooking/playlists&gsessionid=TsETGScyqynk6YubydIePNBYZqYElekycrQK2w8VZMU90grkljgzsA",
+    "https://www.youtube.com/watch?v=f-IWU4yAulc",
+    "https://www.youtube.com/playlist?list=PLpLR1kJgt2n6zA1tmg_uXsCfTdEE4K192",
+    "https://www.youtube.com/playlist?list=PLXckHXbyMt6-4KrCiDt_nWeHJm1_l8Of1",
+    "https://www.youtube.com/watch?v=WTJ6ZJiQ1Lk",
+    "https://www.youtube.com/watch?v=WsxhiRNnchs",
+    "https://www.youtube.com/watch?v=_cPOpvrwqe4"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "Marianela Cooking cortes básicos en los alimentos cuántos tipos de cortes hay clase 4 mejor aceite para cocinar sofrito",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Z7SwhTZ5tOM",
+    "https://www.youtube.com/watch?v=NgQMzxXc_lQ",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=g258AYoiTvw",
+    "https://www.youtube.com/watch?v=nqpGvJil6yc",
+    "https://www.youtube.com/watch?v=taxldMmX6A4",
+    "https://www.youtube.com/watch?v=N7U7ehXUQb8",
+    "https://www.youtube.com/watch?v=3_fQrXij6sA",
+    "https://www.youtube.com/watch?v=d-5NYQKg5Qk",
+    "https://www.youtube.com/watch?v=5MvtpLLyEUU",
+    "https://www.youtube.com/watch?v=j1Cq2-3CSbg"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "Marianela Cooking cómo marinar y empanar pollo para milanesas clase 7 pizza casera sin levadura clase 8",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=3k2F6GyZtX0",
+    "https://www.youtube.com/watch?v=XBkzNYjqjco",
+    "https://www.youtube.com/watch?v=RGGJMK0DbxE",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=z0wXgAcsZ7I",
+    "https://m.youtube.com/watch?v=CDGbwZEieVY",
+    "https://www.youtube.com/watch?v=OTo_7rNId4o&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=R0p9wQ77S7M",
+    "https://www.youtube.com/watch?v=eVTpSYGZ75M",
+    "https://www.youtube.com/watch?v=k1Qcfw3KtAc",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=RGGJMK0DbxE"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "UTENSILIOS DE COCINA BÁSICOS - 1# CLASE Marianela Cooking",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PL9Q4j89QUgHXKF0uY5YQR-l7BuzMPwoiG",
+    "https://www.youtube.com/channel/UCuEStIqPbyDmn25NnHSw3rA",
+    "https://www.youtube.com/watch?v=_cPOpvrwqe4",
+    "https://www.youtube.com/watch?v=x8afoQn_PXs&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=KLgZRTWhzNA",
+    "https://www.youtube.com/watch?v=_gm9v1NCspU",
+    "https://www.youtube.com/c/MarianelaCooking/playlists&gsessionid=TsETGScyqynk6YubydIePNBYZqYElekycrQK2w8VZMU90grkljgzsA",
+    "https://www.youtube.com/watch?v=A5TuotjZ2u4&pp=0gcJCf8Ao7VqN5tD",
+    "https://www.youtube.com/watch?v=mQHEGzoRyu4",
+    "https://www.youtube.com/watch?v=BRTx7fvX2DU&xstg=CAMSBhUDzO3xHw%3D%3D"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "Qué es y Cómo se hace un MISE EN PLACE, Para que sirve? - 2# CLASE",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=a4OmHROmYaY",
+    "https://www.youtube.com/watch?v=oxw5baXuFCI",
+    "https://www.youtube.com/watch?v=Hf4okUst6Cw",
+    "https://www.youtube.com/watch?v=FBemiZLzf_o",
+    "https://www.youtube.com/watch?v=lnn8yCwtR80",
+    "https://www.youtube.com/watch?v=6YBmc4A0jok",
+    "https://www.youtube.com/watch?v=j7D6mtY2cp0",
+    "https://www.youtube.com/watch?v=AKiaPBIaTHw",
+    "https://www.youtube.com/watch?v=G5v6kLbJeCk",
+    "https://www.youtube.com/shorts/vzde3n3263I"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "Qué es la CONTAMINACIÓN CRUZADA y cómo se puede evitar? 3# CLASE",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=3pQz-Pb0nuo",
+    "https://www.youtube.com/watch?v=R_SdjA023fc",
+    "https://www.youtube.com/watch?v=7FC1opS1FSs&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=Qg5mi0MQ-ps",
+    "https://www.youtube.com/watch?v=CLGFzUzI72o",
+    "https://www.youtube.com/watch?v=_MswldvQ_1w",
+    "https://www.youtube.com/watch?v=CRmVWPiPCH4",
+    "https://www.youtube.com/watch?v=gocZyx6uzrU",
+    "https://www.youtube.com/watch?v=4xC0YEnyJeg"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "CORTES BÁSICOS EN LOS ALIMENTOS / CUÁNTOS TIPOS DE CORTES HAY Y CUÁLES SON? CLASE #4",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=OhKKr2kgaJk",
+    "https://www.youtube.com/watch?v=g258AYoiTvw",
+    "https://www.youtube.com/watch?v=Z7SwhTZ5tOM",
+    "https://www.youtube.com/watch?v=NgQMzxXc_lQ",
+    "https://www.youtube.com/watch?v=j1Cq2-3CSbg",
+    "https://www.youtube.com/watch?v=3_fQrXij6sA",
+    "https://www.youtube.com/watch?v=N7U7ehXUQb8",
+    "https://www.youtube.com/watch?v=W8WA4eL0WZU",
+    "https://www.youtube.com/watch?v=XpA3cKMLPXY",
+    "https://www.youtube.com/watch?v=taxldMmX6A4"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "Cuál es el MEJOR ACEITE para COCINAR / ¿Cuál USAR y cuál EVITAR? #5",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=PMvRrIi7eEA",
+    "https://www.youtube.com/watch?v=tysdgaVrQHw",
+    "https://www.youtube.com/watch?v=5F4hStKanE4",
+    "https://www.youtube.com/watch?v=ij-sWXqOQHY",
+    "https://www.youtube.com/watch?v=2O0BC-uh48U",
+    "https://www.youtube.com/shorts/O6K91kmM6cM",
+    "https://www.youtube.com/watch?v=CfLvOg9Qybc",
+    "https://www.youtube.com/watch?v=ZWIf96n-9Fc",
+    "https://www.youtube.com/watch?v=62cFpYP6gwY",
+    "https://www.youtube.com/watch?v=686YTmty_TQ&pp=0gcJCfcAhR29_xXO"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "Te enseño a HACER EL MEJOR SOFRITO paso a paso - CLASE #6",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=hJGhkXceiXs",
+    "https://www.youtube.com/watch?v=f1P65WxBw2o",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=TcoYreF7HIg",
+    "https://www.youtube.com/watch?v=CEyXIRuuAFA",
+    "https://www.youtube.com/watch?v=AIZsveGbWOU",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=g6xXVC8eyfQ",
+    "https://www.youtube.com/watch?v=7vVU7lA6bp8",
+    "https://www.youtube.com/watch?v=65Crmgj3EaA",
+    "https://www.youtube.com/watch?v=n4GNGDbgbiw",
+    "https://www.youtube.com/shorts/M2szMnWRbxI?xstg=CAMSBhUDzO3xHw%3D%3D"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "meal prep comida de la semana económico saludable cómo planear y cocinar para toda la semana México",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ZBUM9OXYBOU&pp=ygUXI2NvY2luYXNpbXBsZXlzYWx1ZGFibGU%3D",
+    "https://www.youtube.com/watch?v=Ru1FDJ7wtRM",
+    "https://www.youtube.com/watch?v=2Nw1slSVIP0",
+    "https://www.youtube.com/watch?v=KhwuMrMSrCg",
+    "https://www.youtube.com/watch?v=G6N75PA7E_s",
+    "https://www.youtube.com/watch?v=0KACE9aRINo",
+    "https://www.youtube.com/watch?v=6biflWZKW1E",
+    "https://www.youtube.com/playlist?list=PL5ZsuNAYMmYIAzKTMrCcJaR8MyIxD0O0x",
+    "https://www.youtube.com/watch?v=MtCzLA2j9xo",
+    "https://www.youtube.com/watch?v=9glSgL9ZowI"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "cómo organizar la cocina para preparar una comida completa para invitados varios platillos al mismo tiempo tiempos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=3GkB8xGHj9g",
+    "https://www.youtube.com/watch?v=dTbzUp1Fhss",
+    "https://www.youtube.com/watch?v=CWp5zJnlBNM",
+    "https://www.youtube.com/watch?v=IimrVLFpiMI",
+    "https://www.youtube.com/watch?v=JSl_WoGTiFI",
+    "https://www.youtube.com/watch?v=OaiEmkreJG4",
+    "https://www.youtube.com/watch?v=4kfs4sXO8E4",
+    "https://www.youtube.com/shorts/VcXvOTTCJUo",
+    "https://www.youtube.com/watch?v=AZBBV8oFXTo",
+    "https://www.youtube.com/watch?v=GqXvXHJX3HM"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 32,
+  "usd": null,
+  "segundos": null,
+  "fetches": 133
+ }
+}
