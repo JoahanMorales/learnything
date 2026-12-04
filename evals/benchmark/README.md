@@ -37,3 +37,18 @@ D7 graduado según lo que el juez pudo ver (`../judge-v2.md` §v2.3). Los criter
 rutas, dos jueces cada una) y cómo se leen las expectativas se fijaron antes de calificar y están en la parte 1 de
 `resultados-v2.3.md`; los resultados, en la parte 2. Salidas en `judge-v2/v2.3/`. v2.3 no cumple sus criterios: falla
 las expectativas 2, 9 y 10 porque no pudo ver las comprobaciones de las rutas de referencia.
+
+## Validación con el juez v2.4
+v2.3 falló porque el juez no podía ver las comprobaciones de las rutas de referencia. v2.4 (`../judge-v2.md` §v2.4)
+le da evidencia que sí puede leer:
+- `transcripciones-v2.4/`: las cinco rutas de referencia que nombran las expectativas sobre D7 (CS50x, The Odin
+  Project, Full Stack Open y las dos de Khan Academy), retranscritas con las mismas unidades y un campo `comprobacion`
+  por paso: la URL donde vive la comprobación de la unidad, qué muestra y cómo se encontró. Los JSON de esta carpeta
+  (v2.0) no se tocaron.
+- `../tools/check_evidence.py`: lee una vez, con un Chromium real, cada página de comprobación y guarda su texto para
+  el paquete de todos los jueces de la ruta. El procedimiento está en el encabezado del script.
+- `../tools/judge_pack.py`: arma el paquete de una instancia (ruta a ciegas, evidencia, comprobaciones y prompt).
+- El texto de las páginas no está en el repositorio (es contenido de terceros y pesa): quedan el índice de cada
+  paquete (`<código>.checks.md`: URL, estado y caracteres) y el script para volver a leerlas.
+
+Criterios, muestra y resultados: `resultados-v2.4.md`. Salidas en `judge-v2/v2.4/`.

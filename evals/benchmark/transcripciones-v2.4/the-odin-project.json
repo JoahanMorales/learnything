@@ -1,0 +1,721 @@
+{
+ "tema_id": "B03",
+ "nombre": "The Odin Project: Foundations + Full Stack JavaScript",
+ "tipo_benchmark": "referencia",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "desde cero, sin experiencia en programación",
+  "idiomas": [
+   "en"
+  ],
+  "ritmo": "a tu propio ritmo; el sitio no declara horas",
+  "presupuesto_usd": 0,
+  "meta": "llegar a desarrollador web de pila completa con JavaScript y un portafolio para buscar empleo"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://www.theodinproject.com/paths/foundations/courses/foundations",
+   "https://www.theodinproject.com/paths/full-stack-javascript",
+   "las 7 páginas de curso de la ruta Full Stack JavaScript",
+   "lecciones foundations-git-basics, foundations-intro-to-css; proyectos foundations-recipes, foundations-landing-page, node-path-javascript-library, node-path-nodejs-odin-book"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §4",
+  "fecha_v2_4": "2026-12-04",
+  "paginas_de_comprobacion": [
+   "las 37 lecciones enlazadas desde las páginas de curso",
+   "https://github.com/TheOdinProject/css-exercises/tree/main/foundations/intro-to-css",
+   "https://sqlzoo.net/wiki/SQL_Tutorial",
+   "https://www.theodinproject.com/lessons/node-path-nodejs-deployment"
+  ]
+ },
+ "notas": [
+  "Retranscripción v2.4: mismas unidades y mismo orden que `../the-odin-project.json` (v2.0). Cambia `practica`, reescrita solo con lo que dicen las páginas de comprobación, y se agrega `comprobacion` por paso: la URL donde vive la comprobación de la unidad, qué muestra esa página (`que`) y cómo se encontró la URL (`como_se_encontro`). Las páginas se leyeron el 2026-12-04 con `tools/check_evidence.py` (Chromium sin interfaz, sin iniciar sesión y sin interactuar).",
+  "v2.4: se abrió la lección de cada proyecto (35) y dos lecciones con tarea (Git Basics, Intro to CSS). La sección «Student Solutions» que las lecciones mencionan no aparece en el texto de ninguna lección abierta sin sesión.",
+  "Secciones, número de lecciones y nombres de proyectos leídos en las páginas de curso. Solo se abrieron 2 lecciones y 4 proyectos; los demás proyectos se listan por nombre, sin describir.",
+  "Las tres primeras secciones de Foundations (Introduction, Prerequisites, Git Basics) se juntan en un paso, y CSS Foundations con Flexbox en otro; el resto sigue las unidades del sitio.",
+  "El sitio no declara horas ni minutos: null."
+ ],
+ "meta": {
+  "objetivo_final": "Construir y desplegar aplicaciones web de pila completa con JavaScript y buscar empleo con ellas.",
+  "evidencia_final": "Unos 30 proyectos en GitHub (varios publicados en la web), un sitio personal y un currículum."
+ },
+ "proyecto": {
+  "titulo": "Portafolio de proyectos, con Odin-Book como proyecto final",
+  "entregable": "Proyectos publicados en GitHub y en la web; red social clonada y desplegada; sitio personal",
+  "destinatario": "Reclutadores y empleadores (el curso trata GitHub como portafolio) y la comunidad del curso, que publica sus soluciones.",
+  "pasos": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11
+  ],
+  "destino": [
+   {
+    "url": "https://www.theodinproject.com/lessons/foundations-recipes",
+    "que": "Lección que explica cómo publicar un proyecto con GitHub Pages."
+   },
+   {
+    "url": "https://www.theodinproject.com/lessons/node-path-nodejs-deployment",
+    "que": "Lección «Deployment» del curso de NodeJS: cómo y dónde desplegar una aplicación."
+   },
+   {
+    "url": "https://www.theodinproject.com/lessons/node-path-nodejs-odin-book",
+    "que": "Lección del proyecto final; su último requisito es desplegarlo en un proveedor de hosting a elección."
+   }
+  ]
+ },
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Foundations: Introduction, Prerequisites y Git Basics",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Dejar listo el entorno de trabajo (sistema, editor, terminal) y subir archivos a GitHub con el flujo básico de Git."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Foundations: HTML Foundations",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Escribir páginas HTML con texto, listas, enlaces e imágenes."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Foundations: CSS Foundations y Flexbox",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Dar estilo a páginas con selectores, cascada y modelo de caja, y acomodarlas con Flexbox."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Foundations: JavaScript Basics",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Programar con variables, condicionales, ciclos, funciones, arreglos y objetos, y manipular la página (DOM) con JavaScript."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Curso 1: Intermediate HTML and CSS",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Usar formularios, SVG, tablas, unidades, selectores avanzados, posicionamiento y Grid."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Curso 2: JavaScript",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Organizar código JavaScript (objetos, módulos, clases), usar APIs asíncronas, escribir pruebas y aplicar estructuras de datos y algoritmos básicos."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Curso 3: Advanced HTML and CSS",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Hacer sitios accesibles, animados y adaptables a cualquier pantalla."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Curso 4: React",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir interfaces con React: componentes, estado y efectos, pruebas y el ecosistema (rutas)."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Curso 5: Databases",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Consultar bases de datos relacionales con SQL."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Curso 6: NodeJS",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir el backend de un sitio con Node y Express: base de datos relacional, autenticación, ORM, APIs y pruebas."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Curso 7: Getting Hired",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Preparar la búsqueda de empleo: portafolio, currículum, postulaciones y entrevistas."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Foundations: Introduction, Prerequisites y Git Basics",
+   "objetivo": "Dejar listo el entorno de trabajo (sistema, editor, terminal) y subir archivos a GitHub con el flujo básico de Git.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/foundations/courses/foundations",
+     "tipo": "curso",
+     "titulo": "Foundations: Introduction (5 lecciones), Prerequisites (5), Git Basics (2)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Arranque de la ruta: qué hace un desarrollador web, cómo aprender, instalación y el flujo básico de Git que todos los proyectos posteriores usan.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Las lecciones traen una sección «Assignment». En Git Basics lleva paso a paso, con los comandos y lo que debe verse después de cada uno: crear un repositorio en GitHub, clonarlo, crear archivos, y hacer commits y subirlos (git add, commit, push).",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.theodinproject.com/lessons/foundations-git-basics",
+     "que": "Lección «Git Basics»: sección «Assignment» con 76 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Git Basics» en la lista de lecciones de https://www.theodinproject.com/paths/foundations/courses/foundations"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Foundations: HTML Foundations",
+   "objetivo": "Escribir páginas HTML con texto, listas, enlaces e imágenes.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/foundations/courses/foundations#section-html-foundations",
+     "tipo": "curso",
+     "titulo": "Foundations: HTML Foundations (7 lecciones + proyecto)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Primer contenido web; termina en un proyecto antes de ver CSS.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Proyecto «Recipes»: un sitio de recetas hecho solo con HTML, en un repositorio «odin-recipes» en GitHub. La lección lo pide en 4 iteraciones con requisitos concretos: un index.html con un h1 «Odin Recipes»; una página por receta enlazada desde el índice; en cada receta una imagen, una descripción, una lista sin orden de ingredientes y una lista numerada de pasos; y dos recetas más con el mismo formato. Explica cómo publicarlo con GitHub Pages (queda en usuario.github.io/repositorio) para mostrarlo o para enviar la solución. Cada proyecto va en un repositorio propio en GitHub. La lección del primer proyecto (Recipes) dice que todos los proyectos tienen al final una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos, y pide no mirarlas antes de terminar; no hay autocalificador.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.theodinproject.com/lessons/foundations-recipes",
+     "que": "Lección «Recipes»: sección «Assignment» con 29 líneas de instrucciones y requisitos; dice que todos los proyectos tienen al final una sección «Student Solutions». Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Recipes» en la lista de lecciones de https://www.theodinproject.com/paths/foundations/courses/foundations"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Foundations: CSS Foundations y Flexbox",
+   "objetivo": "Dar estilo a páginas con selectores, cascada y modelo de caja, y acomodarlas con Flexbox.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/foundations/courses/foundations#section-css-foundations",
+     "tipo": "curso",
+     "titulo": "Foundations: CSS Foundations (5 lecciones) y Flexbox (4 lecciones + proyecto)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Sobre el HTML del paso anterior agrega estilo y maquetación.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios del repositorio de ejercicios de CSS, carpeta foundations/intro-to-css (01-css-methods, 02-class-id-selectors, 03-grouping-selectors, 04-chaining-selectors, 05-descendant-combinator): cada uno con su README, y la lección dice que la solución está en la carpeta «solution» de cada ejercicio. Proyecto «Landing Page»: reproducir el diseño de una página completa que el curso entrega como imagen, con fuentes, colores y tamaños dados (por ejemplo, fondo oscuro #1F2937 y texto principal de 48 px); se sube a GitHub y la lección menciona GitHub Pages. Cada proyecto va en un repositorio propio en GitHub. La lección del primer proyecto (Recipes) dice que todos los proyectos tienen al final una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos, y pide no mirarlas antes de terminar; no hay autocalificador.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.theodinproject.com/lessons/foundations-intro-to-css",
+     "que": "Lección «Intro to CSS»: sección «Assignment» con 8 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Intro to CSS» en la lista de lecciones de https://www.theodinproject.com/paths/foundations/courses/foundations"
+    },
+    {
+     "url": "https://github.com/TheOdinProject/css-exercises/tree/main/foundations/intro-to-css",
+     "que": "Carpeta de los ejercicios en el repositorio de GitHub: lista los cinco ejercicios, cada uno con su README y su carpeta de solución.",
+     "como_se_encontro": "enlace «CSS exercises repository’s foundations/intro-to-css directory» en la sección «Assignment» de la lección Intro to CSS"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/foundations-landing-page",
+     "que": "Lección «Landing Page»: sección «Assignment» con 30 líneas de instrucciones y requisitos; enlaza un archivo de diseño que hay que reproducir. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Landing Page» en la lista de lecciones de https://www.theodinproject.com/paths/foundations/courses/foundations"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Foundations: JavaScript Basics",
+   "objetivo": "Programar con variables, condicionales, ciclos, funciones, arreglos y objetos, y manipular la página (DOM) con JavaScript.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/foundations/courses/foundations#section-javascript-basics",
+     "tipo": "curso",
+     "titulo": "Foundations: JavaScript Basics (12 lecciones + 3 proyectos)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cierra Foundations: vuelve interactivas las páginas de los pasos 2 y 3.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Tres proyectos, cada uno con su lista de pasos y requisitos: «Rock Paper Scissors» en consola (funciones getComputerChoice, getHumanChoice y playRound, y una partida de 5 rondas; una lección posterior lo retoma para ponerle interfaz), «Etch-a-Sketch» (una cuadrícula de 16×16 divs creada con JavaScript que cambia al pasar el puntero, y un botón que pide un tamaño nuevo, hasta 100) y «Calculator» (funciones de suma, resta, multiplicación y división, una función operate, botones y pantalla; la lección lista casos que no deben romperla, como dividir entre 0). Cada proyecto va en un repositorio propio en GitHub. La lección del primer proyecto (Recipes) dice que todos los proyectos tienen al final una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos, y pide no mirarlas antes de terminar; no hay autocalificador.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.theodinproject.com/lessons/foundations-rock-paper-scissors",
+     "que": "Lección «Rock Paper Scissors»: sección «Assignment» con 53 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Rock Paper Scissors» en la lista de lecciones de https://www.theodinproject.com/paths/foundations/courses/foundations"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/foundations-etch-a-sketch",
+     "que": "Lección «Etch-a-Sketch»: sección «Assignment» con 29 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Etch-a-Sketch» en la lista de lecciones de https://www.theodinproject.com/paths/foundations/courses/foundations"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/foundations-calculator",
+     "que": "Lección «Calculator»: sección «Assignment» con 36 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Calculator» en la lista de lecciones de https://www.theodinproject.com/paths/foundations/courses/foundations"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Curso 1: Intermediate HTML and CSS",
+   "objetivo": "Usar formularios, SVG, tablas, unidades, selectores avanzados, posicionamiento y Grid.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/intermediate-html-and-css",
+     "tipo": "curso",
+     "titulo": "Intermediate HTML and CSS (20 lecciones, 2 proyectos)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Profundiza el HTML y CSS de Foundations: conceptos intermedios, formularios y Grid.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Proyectos «Sign-up Form» (al terminar Formularios) y «Admin Dashboard» (al terminar Grid). Cada lección da un archivo de diseño a resolución completa que hay que reproducir y los pasos: preparar el repositorio, reunir recursos y maquetar por secciones. Cada proyecto va en un repositorio propio en GitHub. La lección del primer proyecto (Recipes) dice que todos los proyectos tienen al final una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos, y pide no mirarlas antes de terminar; no hay autocalificador.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-sign-up-form",
+     "que": "Lección «Sign-up Form»: sección «Assignment» con 16 líneas de instrucciones y requisitos; enlaza un archivo de diseño que hay que reproducir. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Sign-up Form» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/intermediate-html-and-css"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-admin-dashboard",
+     "que": "Lección «Admin Dashboard»: sección «Assignment» con 25 líneas de instrucciones y requisitos; enlaza un archivo de diseño que hay que reproducir. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Admin Dashboard» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/intermediate-html-and-css"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "titulo": "Curso 2: JavaScript",
+   "objetivo": "Organizar código JavaScript (objetos, módulos, clases), usar APIs asíncronas, escribir pruebas y aplicar estructuras de datos y algoritmos básicos.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript",
+     "tipo": "curso",
+     "titulo": "JavaScript (29 lecciones, 12 proyectos)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso largo sobre el JavaScript de Foundations: organización del código, asincronía y APIs, pruebas, algo de ciencias de la computación y Git intermedio.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Doce proyectos repartidos por sección, cada uno con su lista de requisitos: Library (una biblioteca con botón «New Book» y formulario para agregar libros), Tic Tac Toe, Restaurant Page, Todo List; Weather App (API); Testing Practice (escribir pruebas con Jest para funciones dadas y hacerlas pasar); Recursion, Linked Lists, HashMap, Binary Search Trees y Knights Travails (las lecciones dan llamadas con su salida esperada, por ejemplo fibs(8) devuelve [0, 1, 1, 2, 3, 5, 8, 13] y knightMoves([0,0],[1,2]) devuelve [[0,0],[1,2]]); y Battleship como cierre, también con pruebas de Jest propias. Cada proyecto va en un repositorio propio en GitHub. La lección del primer proyecto (Recipes) dice que todos los proyectos tienen al final una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos, y pide no mirarlas antes de terminar; no hay autocalificador.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-javascript-library",
+     "que": "Lección «Library»: sección «Assignment» con 19 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Library» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-javascript-tic-tac-toe",
+     "que": "Lección «Tic Tac Toe»: sección «Assignment» con 9 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Tic Tac Toe» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-javascript-restaurant-page",
+     "que": "Lección «Restaurant Page»: sección «Assignment» con 25 líneas de instrucciones y requisitos; pide o menciona desplegar el proyecto. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Restaurant Page» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-javascript-todo-list",
+     "que": "Lección «Todo List»: sección «Assignment» con 20 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Todo List» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-javascript-weather-app",
+     "que": "Lección «Weather App»: sección «Assignment» con 10 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Weather App» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-javascript-testing-practice",
+     "que": "Lección «Testing Practice»: sección «Assignment» con 19 líneas de instrucciones y requisitos; pide escribir pruebas con Jest y que pasen. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Testing Practice» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/javascript-recursion",
+     "que": "Lección «Recursion»: sección «Assignment» con 23 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Recursion» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/javascript-linked-lists",
+     "que": "Lección «Linked Lists»: sección «Assignment» con 46 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Linked Lists» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/javascript-hashmap",
+     "que": "Lección «HashMap»: sección «Assignment» con 54 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: HashMap» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/javascript-binary-search-trees",
+     "que": "Lección «Binary Search Trees»: sección «Assignment» con 40 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Binary Search Trees» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/javascript-knights-travails",
+     "que": "Lección «Knights Travails»: sección «Assignment» con 20 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Knights Travails» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-javascript-battleship",
+     "que": "Lección «Battleship»: sección «Assignment» con 32 líneas de instrucciones y requisitos; pide escribir pruebas con Jest y que pasen. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Battleship» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "titulo": "Curso 3: Advanced HTML and CSS",
+   "objetivo": "Hacer sitios accesibles, animados y adaptables a cualquier pantalla.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/advanced-html-and-css",
+     "tipo": "curso",
+     "titulo": "Advanced HTML and CSS (15 lecciones, 1 proyecto)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Tercer nivel de HTML y CSS: animación, accesibilidad y diseño responsivo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Proyecto «Homepage» al terminar Responsive Design: una página personal a partir de tres archivos de diseño (escritorio, tableta y móvil) que la lección entrega. Cada proyecto va en un repositorio propio en GitHub. La lección del primer proyecto (Recipes) dice que todos los proyectos tienen al final una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos, y pide no mirarlas antes de terminar; no hay autocalificador.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-homepage",
+     "que": "Lección «Homepage»: sección «Assignment» con 15 líneas de instrucciones y requisitos; enlaza un archivo de diseño que hay que reproducir. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Homepage» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/advanced-html-and-css"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "titulo": "Curso 4: React",
+   "objetivo": "Construir interfaces con React: componentes, estado y efectos, pruebas y el ecosistema (rutas).",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+     "tipo": "curso",
+     "titulo": "React (22 lecciones, 3 proyectos)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Lleva el JavaScript del curso 2 a una librería de interfaces.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Proyectos «CV Application» y «Memory Card» (estado y efectos) y «Shopping Cart» (ecosistema de React; pide además pruebas). Cada lección lista lo que la aplicación debe incluir; CV Application y Shopping Cart piden desplegarla. Cada proyecto va en un repositorio propio en GitHub. La lección del primer proyecto (Recipes) dice que todos los proyectos tienen al final una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos, y pide no mirarlas antes de terminar; no hay autocalificador.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-react-new-cv-application",
+     "que": "Lección «CV Application»: sección «Assignment» con 30 líneas de instrucciones y requisitos; pide o menciona desplegar el proyecto. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: CV Application» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/react"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-react-new-memory-card",
+     "que": "Lección «Memory Card»: sección «Assignment» con 6 líneas de instrucciones y requisitos; pide o menciona desplegar el proyecto. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Memory Card» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/react"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-react-new-shopping-cart",
+     "que": "Lección «Shopping Cart»: sección «Assignment» con 25 líneas de instrucciones y requisitos; pide o menciona desplegar el proyecto. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Shopping Cart» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/react"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "titulo": "Curso 5: Databases",
+   "objetivo": "Consultar bases de datos relacionales con SQL.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/databases",
+     "tipo": "curso",
+     "titulo": "Databases (2 lecciones, 1 proyecto)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso corto que prepara el backend del curso 6.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Proyecto «SQL Zoo»: hacer en ese sitio externo los tutoriales 0 a 9 de la «Tutorial Section» (el primero es «SELECT basics») y los cuestionarios al final de cada uno. La lección avisa que los resultados largos se cortan y que por eso las «respuestas» pueden no verse 100 % correctas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-databases-sql-zoo",
+     "que": "Lección «SQL Zoo»: sección «Assignment» con 3 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: SQL Zoo» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/databases"
+    },
+    {
+     "url": "https://sqlzoo.net/wiki/SQL_Tutorial",
+     "que": "Página de tutoriales de SQL Zoo que la lección manda hacer.",
+     "como_se_encontro": "enlace «SQL Zoo» en la sección «Assignment» de la lección del proyecto"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "titulo": "Curso 6: NodeJS",
+   "objetivo": "Construir el backend de un sitio con Node y Express: base de datos relacional, autenticación, ORM, APIs y pruebas.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+     "tipo": "curso",
+     "titulo": "NodeJS (21 lecciones, 9 proyectos)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Junta todo: JavaScript (curso 2), React (curso 4) y bases de datos (curso 5) en aplicaciones de pila completa.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Nueve proyectos, cada uno con su lista de requisitos: Basic Informational Site (cuatro páginas servidas según la URL), Mini Message Board, Inventory Application, Members Only (autenticación), File Uploader (ORM), Blog API, Where's Waldo (app de etiquetado de fotos), Messaging App y el proyecto final «Odin-Book»: una red social con inicio de sesión obligatorio, solicitudes para seguir, publicaciones, «likes», comentarios, perfil con foto e índices de publicaciones y de usuarios; su último requisito es desplegarla en un proveedor de hosting a elección del alumno. Una lección del curso («Deployment») explica cómo desplegar. Cada proyecto va en un repositorio propio en GitHub. La lección del primer proyecto (Recipes) dice que todos los proyectos tienen al final una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos, y pide no mirarlas antes de terminar; no hay autocalificador.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.theodinproject.com/lessons/nodejs-basic-informational-site",
+     "que": "Lección «Basic Informational Site»: sección «Assignment» con 10 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Basic Informational Site» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-nodejs-mini-message-board",
+     "que": "Lección «Mini Message Board»: sección «Assignment» con 34 líneas de instrucciones y requisitos; pide o menciona desplegar el proyecto. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Mini Message Board» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-nodejs-inventory-application",
+     "que": "Lección «Inventory Application»: sección «Assignment» con 14 líneas de instrucciones y requisitos; pide o menciona desplegar el proyecto. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Inventory Application» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-nodejs-members-only",
+     "que": "Lección «Members Only»: sección «Assignment» con 10 líneas de instrucciones y requisitos; pide o menciona desplegar el proyecto. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Members Only» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/nodejs-file-uploader",
+     "que": "Lección «File Uploader»: sección «Assignment» con 9 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: File Uploader» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-nodejs-blog-api",
+     "que": "Lección «Blog API»: sección «Assignment» con 24 líneas de instrucciones y requisitos; pide o menciona desplegar el proyecto. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Blog API» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/nodejs-where-s-waldo-a-photo-tagging-app",
+     "que": "Lección «Where's Waldo (A Photo Tagging App)»: sección «Assignment» con 10 líneas de instrucciones y requisitos; pide o menciona desplegar el proyecto. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Where's Waldo (A Photo Tagging App)» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/nodejs-messaging-app",
+     "que": "Lección «Messaging App»: sección «Assignment» con 12 líneas de instrucciones y requisitos; pide o menciona desplegar el proyecto. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Messaging App» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-nodejs-odin-book",
+     "que": "Lección «Odin-Book»: sección «Assignment» con 26 líneas de instrucciones y requisitos; pide o menciona desplegar el proyecto. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Odin-Book» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "titulo": "Curso 7: Getting Hired",
+   "objetivo": "Preparar la búsqueda de empleo: portafolio, currículum, postulaciones y entrevistas.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/getting-hired",
+     "tipo": "curso",
+     "titulo": "Getting Hired (12 lecciones, 2 proyectos)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cierre de la ruta: convierte los proyectos anteriores en un portafolio para buscar trabajo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Proyectos «Building Your Personal Website» y «Building Your Resume». La primera pide leer dos artículos (por qué tener un sitio personal y cómo escribir documentación) y dice que el sitio debe mostrar tu trabajo y que cada proyecto lleve un README útil y al menos una captura; no da una lista de requisitos del sitio. La segunda da criterios para el currículum (una página; educación, experiencia y proyectos relevantes) y enlaza constructores de currículum gratuitos; tampoco trae una lista que se pueda comprobar.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-getting-hired-building-your-personal-website",
+     "que": "Lección «Building Your Personal Website»: sección «Assignment» con 2 líneas de instrucciones y requisitos. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Building Your Personal Website» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/getting-hired"
+    },
+    {
+     "url": "https://www.theodinproject.com/lessons/node-path-getting-hired-building-your-resume",
+     "que": "Lección «Building Your Resume»: sección «Assignment» con 67 líneas de instrucciones y requisitos; pide o menciona desplegar el proyecto. Sin iniciar sesión, el texto de la página no muestra soluciones ni entregas de otros alumnos.",
+     "como_se_encontro": "enlace «Project: Building Your Resume» en la lista de lecciones de https://www.theodinproject.com/paths/full-stack-javascript/courses/getting-hired"
+    }
+   ]
+  }
+ ],
+ "horas_totales": null,
+ "costo_total_usd": 0,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}

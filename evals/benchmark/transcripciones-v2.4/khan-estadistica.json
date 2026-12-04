@@ -1,0 +1,918 @@
+{
+ "tema_id": "B07",
+ "nombre": "Khan Academy: Statistics and probability (Estadística y probabilidad)",
+ "tipo_benchmark": "referencia",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "estudiante de bachillerato o primeros semestres, sin estadística previa",
+  "idiomas": [
+   "en",
+   "es"
+  ],
+  "ritmo": "a tu propio ritmo; el sitio no declara horas",
+  "presupuesto_usd": 0,
+  "meta": "aprender estadística y probabilidad introductorias, hasta inferencia"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://www.khanacademy.org/math/statistics-probability (en el navegador; la descarga simple no trae contenido)"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §15",
+  "fecha_v2_4": "2026-12-04",
+  "paginas_de_comprobacion": [
+   "https://www.khanacademy.org/math/statistics-probability y sus 16 páginas de unidad",
+   "el primer ejercicio y la prueba de cada unidad",
+   "https://www.khanacademy.org/math/statistics-probability/test/x83aef204:course-challenge"
+  ]
+ },
+ "notas": [
+  "Retranscripción v2.4: mismas unidades y mismo orden que `../khan-estadistica.json` (v2.0). Cambia `practica`, reescrita solo con lo que dicen las páginas de comprobación, y se agrega `comprobacion` por paso: la URL donde vive la comprobación de la unidad, qué muestra esa página (`que`) y cómo se encontró la URL (`como_se_encontro`). Las páginas se leyeron el 2026-12-04 con `tools/check_evidence.py` (Chromium sin interfaz, sin iniciar sesión y sin interactuar).",
+  "v2.4: por unidad se abrieron la página de la unidad, su primer ejercicio y su prueba de unidad, sin contestar nada. Qué pasa al contestar (acierto, error, pistas) no se vio.",
+  "16 unidades, 152 habilidades. Nombres de las habilidades, cuestionarios y pruebas de unidad leídos en la tabla de dominio de la página del curso.",
+  "Existe versión oficial en español con las mismas 16 unidades (es.khanacademy.org, según la investigación); aquí se transcribe la página en inglés.",
+  "El sitio no declara horas ni minutos: null. No hay proyectos ni certificado."
+ ],
+ "meta": {
+  "objetivo_final": "Describir datos, calcular probabilidades y hacer inferencia básica.",
+  "evidencia_final": "Nivel de dominio por habilidad en la plataforma; no hay entregable."
+ },
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Unidad 1: Analyzing categorical data",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Leer y construir gráficas de barras y tablas de doble entrada, y describir distribuciones marginales y condicionales."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Unidad 2: Displaying and comparing quantitative data",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir y leer tablas de frecuencia, diagramas de puntos, histogramas y diagramas de tallo y hojas, y comparar distribuciones."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Unidad 3: Summarizing quantitative data",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Calcular media, mediana, rango intercuartil, varianza y desviación estándar, y leer diagramas de caja."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Unidad 4: Modeling data distributions",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Calcular percentiles y puntajes z y usar la distribución normal y la regla empírica."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Unidad 5: Exploring bivariate numerical data",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir diagramas de dispersión, ajustar una recta de mínimos cuadrados e interpretar residuos."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Unidad 6: Study design",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Distinguir población y muestra, métodos de muestreo y tipos de estudios y experimentos."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Unidad 7: Probability",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Calcular probabilidades simples, compuestas y condicionales, y decidir si dos eventos son independientes."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Unidad 8: Counting, permutations, and combinations",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Contar con el principio de conteo, permutaciones y combinaciones."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Unidad 9: Random variables",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir distribuciones de probabilidad, calcular valor esperado y trabajar con variables binomiales y geométricas."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Unidad 10: Sampling distributions",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Describir la distribución muestral de proporciones y medias y usar el teorema del límite central."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Unidad 11: Confidence intervals",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Calcular intervalos de confianza z para una proporción y t para una media."
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Unidad 12: Significance tests (hypothesis testing)",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Plantear hipótesis, calcular el estadístico y el valor P y concluir en pruebas z y t."
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Unidad 13: Two-sample inference for the difference between groups",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comparar dos grupos con intervalos y pruebas."
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Unidad 14: Inference for categorical data (chi-square tests)",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Hacer pruebas ji cuadrada de bondad de ajuste y con tablas de doble entrada."
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Unidad 15: Advanced regression (inference and transforming)",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Hacer inferencia sobre la pendiente de una regresión y transformar datos."
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Unidad 16: Analysis of variance (ANOVA)",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comparar más de dos grupos con ANOVA."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Unidad 1: Analyzing categorical data",
+   "objetivo": "Leer y construir gráficas de barras y tablas de doble entrada, y describir distribuciones marginales y condicionales.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-1",
+     "tipo": "curso",
+     "titulo": "Unit 1: Analyzing categorical data",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Inicio del curso: datos categóricos, individuos y variables.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. crear gráficas de barras, crear y analizar tablas de frecuencias de doble entrada, distribuciones marginales y condicionales), 3 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 13 ejercicios; cada uno pide acertar 3 de 4 o 5 de 7 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 13 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/analyzing-categorical-data",
+     "que": "Página de la unidad: lista 13 ejercicios (cada uno con «Get 3 of 4 o 5 of 7 questions to level up!»), 3 cuestionarios y la prueba de unidad (hasta 1,300 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 1» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/analyzing-categorical-data/one-categorical-variable/e/individuals-variables-categorical-quantitative-data",
+     "que": "Ejercicio «Individuals, variables, and categorical & quantitative data»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (13 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/analyzing-categorical-data/test/analyzing-categorical-data-unit-test",
+     "que": "Prueba de unidad: 13 preguntas, 13-26 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Unidad 2: Displaying and comparing quantitative data",
+   "objetivo": "Construir y leer tablas de frecuencia, diagramas de puntos, histogramas y diagramas de tallo y hojas, y comparar distribuciones.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-2",
+     "tipo": "curso",
+     "titulo": "Unit 2: Displaying and comparing quantitative data",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Pasa de datos categóricos (unidad 1) a cuantitativos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. crear histogramas, forma de las distribuciones, comparar centro y dispersión), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 12 ejercicios; cada uno pide acertar 3 de 4 o 5 de 7 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 12 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/displaying-describing-data",
+     "que": "Página de la unidad: lista 12 ejercicios (cada uno con «Get 3 of 4 o 5 of 7 questions to level up!»), 2 cuestionarios y la prueba de unidad (hasta 1,200 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 2» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/displaying-describing-data/quantitative-data-graphs/e/creating-frequency-tables",
+     "que": "Ejercicio «Creating frequency tables»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (12 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/displaying-describing-data/test/displaying-describing-data-unit-test",
+     "que": "Prueba de unidad: 12 preguntas, 12-24 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Unidad 3: Summarizing quantitative data",
+   "objetivo": "Calcular media, mediana, rango intercuartil, varianza y desviación estándar, y leer diagramas de caja.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-3",
+     "tipo": "curso",
+     "titulo": "Unit 3: Summarizing quantitative data",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Resume con números las distribuciones que la unidad 2 mostró en gráficas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. calcular media y mediana, efecto de quitar un dato, desviación estándar, crear diagramas de caja, identificar atípicos), 4 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 17 ejercicios; cada uno pide acertar 3 de 4 o 5 de 7 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 12 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data",
+     "que": "Página de la unidad: lista 17 ejercicios (cada uno con «Get 3 of 4 o 5 of 7 questions to level up!»), 4 cuestionarios y la prueba de unidad (hasta 1,700 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 3» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data/mean-median-basics/e/mean_median_and_mode",
+     "que": "Ejercicio «Mean, median, and mode»: muestra un problema, «Do 7 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (17 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data/test/summarizing-quantitative-data-unit-test",
+     "que": "Prueba de unidad: 12 preguntas, 12-24 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Unidad 4: Modeling data distributions",
+   "objetivo": "Calcular percentiles y puntajes z y usar la distribución normal y la regla empírica.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-4",
+     "tipo": "curso",
+     "titulo": "Unit 4: Modeling data distributions",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Usa media y desviación estándar (unidad 3) para modelar distribuciones.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. calcular puntajes z, área bajo curvas de densidad, regla empírica, cálculos con la normal), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 9 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/modeling-distributions-of-data",
+     "que": "Página de la unidad: lista 9 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 2 cuestionarios y la prueba de unidad (hasta 900 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 4» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/modeling-distributions-of-data/percentiles/e/calculating-percentiles",
+     "que": "Ejercicio «Calculate percentiles»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (9 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/modeling-distributions-of-data/test/modeling-distributions-of-data-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Unidad 5: Exploring bivariate numerical data",
+   "objetivo": "Construir diagramas de dispersión, ajustar una recta de mínimos cuadrados e interpretar residuos.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-5",
+     "tipo": "curso",
+     "titulo": "Unit 5: Exploring bivariate numerical data",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Dos variables cuantitativas a la vez.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. construir diagramas de dispersión, estimar la recta de mejor ajuste, calcular e interpretar residuos, puntos influyentes), 4 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 13 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 12 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/describing-relationships-quantitative-data",
+     "que": "Página de la unidad: lista 13 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 4 cuestionarios y la prueba de unidad (hasta 1,300 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 5» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/describing-relationships-quantitative-data/introduction-to-scatterplots/e/constructing-scatter-plots",
+     "que": "Ejercicio «Constructing scatter plots»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (13 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/describing-relationships-quantitative-data/test/describing-relationships-quantitative-data-unit-test",
+     "que": "Prueba de unidad: 12 preguntas, 12-24 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "titulo": "Unidad 6: Study design",
+   "objetivo": "Distinguir población y muestra, métodos de muestreo y tipos de estudios y experimentos.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-6",
+     "tipo": "curso",
+     "titulo": "Unit 6: Study design",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cómo se obtienen los datos que las unidades 1–5 describieron.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. identificar población y muestra, métodos de muestreo, tipos de estudios, diseños de experimentos), 3 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 9 ejercicios; cada uno pide acertar 3 de 4 o 5 de 7 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/designing-studies",
+     "que": "Página de la unidad: lista 9 ejercicios (cada uno con «Get 3 of 4 o 5 of 7 questions to level up!»), 3 cuestionarios y la prueba de unidad (hasta 900 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 6» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/designing-studies/statistics-overview/e/statistical-questions",
+     "que": "Ejercicio «Statistical questions»: muestra un problema, «Do 7 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (9 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/designing-studies/test/designing-studies-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "titulo": "Unidad 7: Probability",
+   "objetivo": "Calcular probabilidades simples, compuestas y condicionales, y decidir si dos eventos son independientes.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-7",
+     "tipo": "curso",
+     "titulo": "Unit 7: Probability",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Empieza la probabilidad, base de la inferencia de las unidades 10–14.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. probabilidad simple, sumar probabilidades, eventos compuestos, probabilidad condicional), 3 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 16 ejercicios; cada uno pide acertar 3 de 4 o 5 de 7 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 15 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/probability-library",
+     "que": "Página de la unidad: lista 16 ejercicios (cada uno con «Get 3 of 4 o 5 of 7 questions to level up!»), 3 cuestionarios y la prueba de unidad (hasta 1,600 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 7» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/probability-library/basic-theoretical-probability/e/probability_1",
+     "que": "Ejercicio «Simple probability»: muestra un problema, «Do 7 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (16 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/probability-library/test/probability-library-unit-test",
+     "que": "Prueba de unidad: 15 preguntas, 15-30 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "titulo": "Unidad 8: Counting, permutations, and combinations",
+   "objetivo": "Contar con el principio de conteo, permutaciones y combinaciones.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-8",
+     "tipo": "curso",
+     "titulo": "Unit 8: Counting, permutations, and combinations",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Herramientas de conteo para las probabilidades de la unidad 7.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (principio de conteo, permutaciones, combinaciones, probabilidad con ambas) y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 5 ejercicios; cada uno pide acertar 3 de 4 o 5 de 7 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/counting-permutations-and-combinations",
+     "que": "Página de la unidad: lista 5 ejercicios (cada uno con «Get 3 of 4 o 5 of 7 questions to level up!»), 0 cuestionarios y la prueba de unidad (hasta 500 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 8» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/counting-permutations-and-combinations/counting-principle-factorial/e/fundamental-counting-principle",
+     "que": "Ejercicio «The counting principle»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (5 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/counting-permutations-and-combinations/test/counting-permutations-and-combinations-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "titulo": "Unidad 9: Random variables",
+   "objetivo": "Construir distribuciones de probabilidad, calcular valor esperado y trabajar con variables binomiales y geométricas.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-9",
+     "tipo": "curso",
+     "titulo": "Unit 9: Random variables",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Lleva la probabilidad (unidades 7–8) a variables aleatorias.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. valor esperado, combinar variables aleatorias, probabilidad binomial y geométrica, decisiones con valor esperado) y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 21 ejercicios; cada uno pide acertar 3 de 4 o 5 de 7 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 21 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/random-variables-stats-library",
+     "que": "Página de la unidad: lista 21 ejercicios (cada uno con «Get 3 of 4 o 5 of 7 questions to level up!»), 0 cuestionarios y la prueba de unidad (hasta 2,100 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 9» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/random-variables-stats-library/random-variables-discrete/e/constructing-probability-distributions",
+     "que": "Ejercicio «Constructing probability distributions»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (21 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/random-variables-stats-library/test/random-variables-stats-library-unit-test",
+     "que": "Prueba de unidad: 21 preguntas, 21-42 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "titulo": "Unidad 10: Sampling distributions",
+   "objetivo": "Describir la distribución muestral de proporciones y medias y usar el teorema del límite central.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-10",
+     "tipo": "curso",
+     "titulo": "Unit 10: Sampling distributions",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Une variables aleatorias (unidad 9) con muestreo (unidad 6).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. media y desviación estándar de proporciones muestrales, medias muestrales y teorema del límite central) y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 7 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/sampling-distributions-library",
+     "que": "Página de la unidad: lista 7 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 0 cuestionarios y la prueba de unidad (hasta 700 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 10» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/sampling-distributions-library/what-is-a-sampling-distribution/e/biased-unbiased-estimators",
+     "que": "Ejercicio «Biased and unbiased estimators»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (7 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/sampling-distributions-library/test/sampling-distributions-library-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "titulo": "Unidad 11: Confidence intervals",
+   "objetivo": "Calcular intervalos de confianza z para una proporción y t para una media.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-11",
+     "tipo": "curso",
+     "titulo": "Unit 11: Confidence intervals",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Primera inferencia, sobre las distribuciones muestrales de la unidad 10.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. condiciones, valor crítico, calcular el intervalo, tamaño de muestra y margen de error) y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 8 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/confidence-intervals-one-sample",
+     "que": "Página de la unidad: lista 8 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 0 cuestionarios y la prueba de unidad (hasta 800 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 11» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/confidence-intervals-one-sample/estimating-population-proportion/e/conditions-one-sample-z-interval-proportion",
+     "que": "Ejercicio «Conditions for a z interval for a proportion»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (8 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/confidence-intervals-one-sample/test/confidence-intervals-one-sample-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c12"
+   ],
+   "titulo": "Unidad 12: Significance tests (hypothesis testing)",
+   "objetivo": "Plantear hipótesis, calcular el estadístico y el valor P y concluir en pruebas z y t.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-12",
+     "tipo": "curso",
+     "titulo": "Unit 12: Significance tests (hypothesis testing)",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Segunda forma de inferencia, con la misma base que la unidad 11.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. escribir hipótesis, errores tipo I y II, estadístico y valor P en pruebas z y t, conclusiones) y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 15 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 15 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/significance-tests-one-sample",
+     "que": "Página de la unidad: lista 15 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 0 cuestionarios y la prueba de unidad (hasta 1,500 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 12» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/significance-tests-one-sample/idea-of-significance-tests/e/hypothesis-testing-with-simulations",
+     "que": "Ejercicio «Simple hypothesis testing»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (15 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/significance-tests-one-sample/test/significance-tests-one-sample-unit-test",
+     "que": "Prueba de unidad: 15 preguntas, 22-28 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c13"
+   ],
+   "titulo": "Unidad 13: Two-sample inference for the difference between groups",
+   "objetivo": "Comparar dos grupos con intervalos y pruebas.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-13",
+     "tipo": "curso",
+     "titulo": "Unit 13: Two-sample inference for the difference between groups",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Extiende las unidades 11–12 a dos muestras.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página dice que los ejercicios de esta unidad no cuentan para el dominio del curso; no lista habilidades ni prueba de unidad. Con navegador, la página de la unidad sí lista 1 ejercicio (se abrió el primero y trae el botón «Check») y ninguna prueba de unidad.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/significance-tests-confidence-intervals-two-samples",
+     "que": "Página de la unidad: lista 1 ejercicio, 0 cuestionarios y ninguna prueba de unidad.",
+     "como_se_encontro": "enlace «Unit 13» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/significance-tests-confidence-intervals-two-samples/comparing-two-means/e/hypothesis-testing-in-experiments",
+     "que": "Ejercicio «Hypothesis testing in experiments»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (1 en total)"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c14"
+   ],
+   "titulo": "Unidad 14: Inference for categorical data (chi-square tests)",
+   "objetivo": "Hacer pruebas ji cuadrada de bondad de ajuste y con tablas de doble entrada.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-14",
+     "tipo": "curso",
+     "titulo": "Unit 14: Inference for categorical data (chi-square tests)",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Inferencia para los datos categóricos de la unidad 1.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (conteos esperados, condiciones, estadístico y valor P, conclusiones, en bondad de ajuste y en tablas de doble entrada) y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 7 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/inference-categorical-data-chi-square-tests",
+     "que": "Página de la unidad: lista 7 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 0 cuestionarios y la prueba de unidad (hasta 700 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 14» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/inference-categorical-data-chi-square-tests/chi-square-goodness-of-fit-tests/e/expected-counts-chi-square-goodness-of-fit-test",
+     "que": "Ejercicio «Expected counts in a goodness-of-fit test»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (7 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/inference-categorical-data-chi-square-tests/test/inference-categorical-data-chi-square-tests-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c15"
+   ],
+   "titulo": "Unidad 15: Advanced regression (inference and transforming)",
+   "objetivo": "Hacer inferencia sobre la pendiente de una regresión y transformar datos.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-15",
+     "tipo": "curso",
+     "titulo": "Unit 15: Advanced regression (inference and transforming)",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Inferencia sobre la regresión de la unidad 5.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página dice que los ejercicios de esta unidad no cuentan para el dominio del curso; no lista habilidades ni prueba de unidad. Con navegador, la página de la unidad sí lista 4 ejercicios (se abrió el primero y trae el botón «Check») y ninguna prueba de unidad.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/advanced-regression-inference-transforming",
+     "que": "Página de la unidad: lista 4 ejercicios, 0 cuestionarios y ninguna prueba de unidad.",
+     "como_se_encontro": "enlace «Unit 15» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/advanced-regression-inference-transforming/inference-on-slope/e/confidence-interval-slope",
+     "que": "Ejercicio «Confidence interval for slope»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (4 en total)"
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "conceptos": [
+    "c16"
+   ],
+   "titulo": "Unidad 16: Analysis of variance (ANOVA)",
+   "objetivo": "Comparar más de dos grupos con ANOVA.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-16",
+     "tipo": "curso",
+     "titulo": "Unit 16: Analysis of variance (ANOVA)",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Última unidad.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página dice que esta unidad no incluye ejercicios. Después de ella está el «Course challenge», una prueba de todas las habilidades del curso.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/analysis-of-variance-anova-library",
+     "que": "Página de la unidad: lista 0 ejercicios, 0 cuestionarios y ninguna prueba de unidad.",
+     "como_se_encontro": "enlace «Unit 16» en la página del curso https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability/test/x83aef204:course-challenge",
+     "que": "Course challenge: 30 preguntas, 30-45 minutos. No se contestó.",
+     "como_se_encontro": "enlace «Start Course challenge» en la página de la unidad"
+    }
+   ]
+  }
+ ],
+ "horas_totales": null,
+ "costo_total_usd": 0,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}
