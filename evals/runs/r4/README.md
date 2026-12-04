@@ -43,7 +43,7 @@ hechos contados por script y lo que cada generador reportó; nada es una calific
 | **Total** | **244 → 180** | **436 → 334** | | | | |
 
 - **Pasos:** 244 → 180 (−26 %). Ninguna ruta pasa de 23 pasos (r3: 34, 30 y 28). **Recursos:** 436 → 334 (−23 %).
-- **Horas declaradas:** las 12 rutas de duración fija quedan entre 92 y 99 % de lo pedido (r3: entre 80 y 101 %, 7
+- **Horas declaradas:** las 12 rutas de duración fija quedan entre 92 y 99 % de lo pedido (r3: entre 80 y 101 %, 8
   de ellas debajo de 90 %). Las horas de r4 se midieron con la tabla de la regla 50 (video × 1.25 o × 1.5, texto
   técnico a 100 palabras por minuto, tiempos por ejercicio, instalación, cuenta y persona); las de r3 eran minutos
   crudos más la práctica declarada. **No son la misma medida:** que r4 declare más horas que r3 con menos pasos y
@@ -145,7 +145,7 @@ WebFetch no cuenta las lecturas con curl ni con el navegador. `costo_generacion`
 escribió el generador y es aproximado.
 
 ## Lo que no se pudo verificar (según cada generador)
-- **Contenido de los videos: ningún generador vio un video** (13 de las 14 rutas usan video). Ninguna comprobación
+- **Contenido de los videos: ningún generador vio un video.** Ninguna comprobación
   depende de un minuto, pero los tramos y lo que el video «enseña» salen de títulos, descripciones y capítulos. En T04
   un posible traslape (regla de los tercios) quedó sin resolver por eso; en T08 no se confirmaron los acordes de
   tres lecciones.
