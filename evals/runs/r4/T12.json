@@ -1,0 +1,1355 @@
+{
+ "tema_id": "T12",
+ "generador": "agente-r4 (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Cocina básica y nutrición, 12 h pedidas (3 h/sem × 4 semanas), sin temario fijado: 12 bloques esenciales en mapa_temario. horas_totales 11.47 = 95.6 % de 12 h, medidas con la tabla del brief (videos × 1.25 porque la práctica se hace con el video cerrado). Estudio 12 % de las horas, por debajo del piso de 25 %: declarado, no se bajó el total. Lo que hice: amplié el tramo de la nota de la OMS (de carbohidratos a alimentos) y cité tramos completos de cada texto. Lo que descarté: el video de 42 min de Paulina Abascal (menú para invitados con costilla y patrocinio de Thermomix, fuera del presupuesto y de un nivel desde cero, sin capítulos), el manual de higiene de gob.mx (autor individual, hecho para restaurantes, usa 74 °C y 4 °C que chocan con el póster de la OMS) y dos listas de «curso básico de cocina» de YouTube de las que solo vi el conteo (58 videos y 946,129 vistas; 10 videos y 632 vistas) y no pude leer su contenido. No encontré un curso o libro en español, gratuito y para quien parte de cero, con lecciones abiertas que pudiera citar por tramos. Primer resultado visible: paso 1, a 1.4 h (12 % de las horas), la ensalada con cortes medibles; la receta 1 queda publicada en el paso 2 (primer cuarto de los pasos). Comprobaciones: 1 publicacion, 1 respuestas, 1 dato_conocido, 4 autocontenidas (pasos 1, 5, 6 y 7), 1 persona (8 pasos); ninguna depende del minuto de un video. Páginas de comprobación que abrí hoy y cité: FAQ de Cookpad (paso 2), página de la SEP con los ejemplos por grupo (paso 3) y la Tabla 6 del DOF leída como PDF (paso 4); los resultados esperados de los pasos 4 y 7 se calcularon con Python. Comprobaciones autocontenidas porque la página no se puede leer como texto: pasos 1, 5 y 6 (los videos no se leen; los criterios son observables: medidas con regla, sin líquido, huevo sin partes líquidas); paso 7 (precios de ejemplo escritos en la práctica); paso 8 (persona). No se pudo leer: el manual de las cinco claves de la OMS y el artículo de la OPS Panaftosa (403); la guía «Lectura de etiquetas» de la CDMX (redirige a un 404); el video de arroz de Jauja (oEmbed no autorizado: no se puede incrustar, por eso uso el de Vilucy); la página recetas/nuevo de Cookpad solo muestra el registro, por eso la comprobación del paso 2 es una ventana privada sobre la receta propia. Cifras sin verificar: el margen de 10 % entre la energía calculada y la de la etiqueta, las medidas de los cortes de la ensalada y los kilos y precios de la práctica del paso 7 las fija la práctica; la tolerancia de las etiquetas reales no la leí. La Revista del Consumidor de 2009 se usa solo para leer la tabla; la NOM-051 posterior cambió qué productos la llevan. Las Guías Alimentarias 2025-2030 se presentaron el 16 de octubre de 2025 (nota de la OPS) pero no encontré su texto legible; se usa la infografía de 2023. La Tabla 6 se aplica íntegra desde el 1 de octubre de 2025 (DOF, p. 37). Credenciales: ninguna. Busqué constancias gratuitas de alimentación o higiene: la página de AGEPSA (CDMX) que abrí no dice cuántas horas dura su curso de higiene de alimentos y pide registro, correo y 100 % en el examen; un curso de Nuevo León aparece en los resultados con constancia de 16 h (página no abierta); edX, Alison, Edutin y CLIMSS aparecen solo en resultados de búsqueda y no los abrí. Con 12 h y presupuesto 0, ninguna que pueda leer prueba cocina y nutrición. Fuente local: salvo el video de sartén (Evacuinera, España) y la lección de costos (BCcampus, Canadá, con ejemplo en dólares que la práctica pasa a pesos), todo es mexicano. Elección real: el platillo fuerte propio (sofrito o salteado con huevo, queso o frijoles) y los precios de tu tienda. Tarea sin plantilla: el platillo y el menú de los pasos 7 y 8. Momento social: 3 invitados y los lectores de Cookpad. Riesgo sin resolver: no pude comprobar que una cuenta nueva de Cookpad publique de inmediato.",
+ "meta": {
+  "objetivo_final": "Preparar, de forma segura, una comida completa y barata (arroz, frijoles, un platillo de huevo o calabacitas y una ensalada) para 3 personas más tú, con los tres grupos del Plato del Bien Comer, sin ingredientes envasados con sellos y con su costo por porción calculado.",
+  "evidencia_final": "Dos recetas propias publicadas en Cookpad que abren sin iniciar sesión (la ensalada del paso 2 y la comida completa del paso 8, con su costo por porción), 3 personas que respondieron correctamente sobre los grupos y los sellos, y cinco líneas de reflexión."
+ },
+ "proyecto": {
+  "titulo": "Mi recetario de comida completa y barata",
+  "entregable": "Dos recetas publicadas en Cookpad (ensalada y comida completa para 4, con costo por porción) y la comida servida a 3 personas",
+  "destinatario": "Los lectores de Cookpad México que repitan la receta y las 3 personas que comen tu menú",
+  "pasos": [
+   2,
+   3,
+   7,
+   8
+  ],
+  "sitio_url": "https://cookpad.com/mx/recetas/nuevo",
+  "obtenido_con": "q-003",
+  "verificado": "2026-12-04: la página recetas/nuevo sin sesión muestra «Regístrate o inicia sesión para comenzar a compartir tus recetas» y las opciones Google, Apple, Facebook y correo; las normas de Cookpad piden que la foto principal sea original y que los platos puedan prepararse y comerse en casa; no dicen que haya convocatoria ni requisito de nivel. Tres recetas publicadas por cocineros caseros (684115, 16194129 y 14827371) cargan sin iniciar sesión. No pude comprobar que una cuenta nueva pueda publicar de inmediato: se dice como riesgo en el paso 2.",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://cookpad.com/mx/recetas/nuevo",
+   "url_ejemplo": "https://cookpad.com/mx/recetas/14827371",
+   "vio": "recetas/nuevo: «Regístrate o inicia sesión para comenzar a compartir tus recetas.» El ejemplo (Fideos chinos con tofu, brócoli y champiñones, 6 de abril de 2021, de una cocinera casera en cookpad.com/mx) carga sin sesión con foto principal, 10 ingredientes para 3 porciones y 7 pasos.",
+   "por_que_no": null
+  },
+  "eleccion": "El platillo fuerte del menú (huevos a la mexicana o calabacitas salteadas con queso) y qué producto, precio y porciones usas al calcular el costo."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Base: cocina segura, cortes, primera receta publicada y grupos de alimentos",
+   "pasos": [
+    1,
+    2,
+    3
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 2,
+   "titulo": "Leer lo que comes y cocinar en agua y en sartén",
+   "pasos": [
+    4,
+    5,
+    6
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 3,
+   "titulo": "Planear, costear, cocinar para otros y publicar",
+   "pasos": [
+    7,
+    8
+   ],
+   "recurso_columna": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Inocuidad: las cinco claves",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Aplicar limpieza, separación de crudos y cocinados, cocción completa y los límites de 2 horas, 5 °C y 60 °C"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Cortes con cuchillo",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Cortar en bastones, juliana y cubos de un tamaño medible"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Plato del Bien Comer y grupos de alimentos",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Clasificar alimentos en los tres grupos y ver qué grupo falta en una comida"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Publicar una receta en línea",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Crear la cuenta y publicar una receta que abre sin iniciar sesión"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Tabla nutrimental y energía",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Leer la porción y calcular la energía con 4, 4 y 9 kcal/g"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Etiquetado frontal de advertencia",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Decidir los sellos de un producto con la Tabla 6 de la NOM-051"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Cocción en agua: arroz y frijoles",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Cocer arroz y leguminosas hasta el punto correcto"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Saltear y sofreír",
+   "prerrequisitos": [
+    "c2",
+    "c7"
+   ],
+   "objetivos": [
+    "Distinguir y aplicar saltear y sofreír en sartén"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Cocción completa, temperaturas y sobras",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Cocer huevos completamente, servir caliente y guardar sobras en menos de 2 horas"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Guías alimentarias mexicanas",
+   "prerrequisitos": [
+    "c3",
+    "c6"
+   ],
+   "objetivos": [
+    "Elegir alimentos con las recomendaciones actuales (leguminosas, verduras, sin sellos, agua)"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Menú equilibrado",
+   "prerrequisitos": [
+    "c3",
+    "c10"
+   ],
+   "objetivos": [
+    "Armar una comida con los tres grupos y sin ingredientes con sellos"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Costo por porción",
+   "prerrequisitos": [
+    "c11"
+   ],
+   "objetivos": [
+    "Calcular el costo total y por porción de un menú"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Escribir una receta que otros puedan seguir",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Redactar cantidades, pasos con punto de cocción, tiempo, porciones y título claro"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Servir a otros y recoger respuestas",
+   "prerrequisitos": [
+    "c9",
+    "c11"
+   ],
+   "objetivos": [
+    "Servir un menú a 3 personas y comprobar con preguntas que identifican los grupos"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Inocuidad e higiene: las cinco claves de la OMS",
+   "paso": 1
+  },
+  {
+   "subtema": "Seguridad y técnica con el cuchillo: cortes básicos",
+   "paso": 1
+  },
+  {
+   "subtema": "Publicar y escribir una receta que otros puedan seguir",
+   "paso": 2
+  },
+  {
+   "subtema": "Plato del Bien Comer: grupos de alimentos",
+   "paso": 3
+  },
+  {
+   "subtema": "Energía y nutrimentos: leer la tabla nutrimental",
+   "paso": 4
+  },
+  {
+   "subtema": "Etiquetado frontal de advertencia (NOM-051)",
+   "paso": 4
+  },
+  {
+   "subtema": "Cocción en agua: arroz y frijoles",
+   "paso": 5
+  },
+  {
+   "subtema": "Saltear y sofreír; huevo cocido completamente",
+   "paso": 6
+  },
+  {
+   "subtema": "Guías alimentarias mexicanas y menú equilibrado",
+   "paso": 7
+  },
+  {
+   "subtema": "Costo por porción y compra",
+   "paso": 7
+  },
+  {
+   "subtema": "Temperaturas seguras y sobras al servir",
+   "paso": 8
+  },
+  {
+   "subtema": "Cocinar y servir a otras personas",
+   "paso": 8
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c2"
+   ],
+   "objetivo": "Preparar tu zona de trabajo de forma segura y hacer cuatro cortes de verdura con medidas que puedes comprobar con una regla.",
+   "recursos": [
+    {
+     "url": "https://cdn.who.int/media/docs/default-source/food-safety/five-keys-to-safer-food-poster/5kys-spanish.pdf",
+     "tipo": "articulo",
+     "titulo": "Cinco claves para la inocuidad de los alimentos (póster)",
+     "autor": "Organización Mundial de la Salud",
+     "idioma": "es",
+     "minutos": 3,
+     "costo_usd": 0,
+     "por_que": "Agrega: las cinco claves (limpieza, separar crudos de cocinados, cocción completa a 70 °C, 5 °C y 60 °C, 2 horas, agua y materias primas seguras) que usan todas las prácticas siguientes · Autoridad: póster de la Organización Mundial de la Salud alojado en cdn.who.int, con el título «CINCO CLAVES PARA LA INOCUIDAD DE LOS ALIMENTOS» (visto en la misma página, leída hoy).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=g258AYoiTvw",
+     "tipo": "video",
+     "titulo": "Tipos de cortes básicos en la cocina",
+     "autor": "Cocina fácil con Er Carvi",
+     "idioma": "es",
+     "minutos": 14.65,
+     "costo_usd": 0,
+     "funcion": "demostracion",
+     "por_que": "Agrega: ver con el cuchillo en la mano los cortes batonnet, juliana, brunoise, cubos y paysanne, que el póster no trata; los cortes se hacen igual en México · Autoridad: 1,679,587 vistas observadas hoy en la página del video; su descripción enumera esos cortes (visto en la misma página).",
+     "senales": {
+      "vistas": 1679587,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2014-11-09"
+     },
+     "obtenido_con": "q-012"
+    }
+   ],
+   "practica": "Haz (~1 h): lávate las manos y lava y desinfecta la tabla y el cuchillo como pide el póster de la OMS; usa esa tabla solo para verduras. Mira primero la demostración de cortes y, con el video cerrado, corta 2 zanahorias medianas (1 en bastones de unos 5 cm de largo y medio centímetro de grosor, 1 en juliana, más delgada que el bastón) y media cebolla en cubos de unos 5 mm. Mezcla todo con el jugo de 1 limón y una pizca de sal y guárdala tapada en el refrigerador. Comprueba: con una regla, toma 10 bastones al azar: al menos 8 miden entre 4.5 y 5.5 cm de largo; toma 10 cubos de cebolla al azar: al menos 8 miden entre 4 y 6 mm de lado; una tira de juliana mide la mitad de grosor o menos que un bastón. Si no llegas, corta otra zanahoria y repite solo ese corte. La ensalada no pasa más de 2 horas fuera del refrigerador (el límite que el póster da a los alimentos cocidos, aplicado aquí por prudencia). Sirve para: es lo primero que cocinas y será la receta 1 de tu recetario, que publicas en el paso 2.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "medidas fijadas por esta práctica con una regla; no copiadas de una página"
+   },
+   "horas": {
+    "estudio": 0.35,
+    "practica": 1.0
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Crear tu cuenta y publicar la receta 1 en su destino público, que se abre sin iniciar sesión.",
+   "recursos": [
+    {
+     "url": "https://blog.cookpad.com/uy/las-claves-de-una-receta-facil-de-seguir/",
+     "tipo": "articulo",
+     "titulo": "Las claves de una receta fácil de seguir",
+     "autor": "Cookpad (blog de Cookpad Uruguay)",
+     "idioma": "es",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo escribir ingredientes con cantidades, pasos con el punto de cocción, tiempo y porciones, historia, título claro y la foto del plato terminado, para que otra persona repita tu receta · Autoridad: blog oficial de Cookpad, la empresa dueña de la plataforma donde se publica (visto en la misma página, dominio blog.cookpad.com; 801 palabras contadas hoy).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-006"
+    }
+   ],
+   "practica": "Haz (~1 h): (a) abre https://cookpad.com/mx/recetas/nuevo , que sin sesión muestra «Regístrate o inicia sesión para comenzar a compartir tus recetas» con cuatro opciones, y crea una cuenta gratuita con correo (10-15 min). (b) Escribe la receta 1, «Ensalada de zanahoria y cebolla»: título, ingredientes con cantidad, al menos 4 pasos numerados con el tamaño de cada corte, tiempo y porciones, y como foto principal una foto tuya, original, de tu ensalada terminada, sin personas ni datos personales, siguiendo las claves del artículo. Publícala (20-30 min la primera vez). Comprueba: copia la dirección de tu receta con «Compartir» y «Copiar enlace» y ábrela en una ventana privada del navegador, sin tu sesión: debe cargar con título, ingredientes, pasos y la foto, como lo hace la receta ya publicada https://cookpad.com/mx/recetas/16194129 ; la ayuda oficial https://cookpad.com/mx/faq dice dónde se pulsa «+ Añadir receta» para empezar una receta nueva en tu colección. Riesgo: Cookpad puede poner en privado un contenido sin avisar y una cuenta nueva puede tener límites; si tu receta no aparece, anótalo y sigue: en el paso 8 la publicas de nuevo. Sirve para: es el primer producto del proyecto «recetario»: queda ya donde va a estar y las demás recetas se suman allí.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://cookpad.com/mx/faq",
+    "obtenido_con": "q-006",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Para escribir tus propias recetas, abre la pestaña «Mi Colección» o pulsa sobre el logo para abrir el menú lateral y pulsa sobre «+ Añadir receta» para empezar.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.07,
+    "practica": 1.0
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Clasificar alimentos en los tres grupos del Plato del Bien Comer y detectar qué grupo le falta a una comida.",
+   "recursos": [
+    {
+     "url": "https://aprendeencasa.sep.gob.mx/primaria/el-plato-del-bien-comer-y-de-la-jarra-del-bien-beber/",
+     "tipo": "articulo",
+     "titulo": "El plato del bien comer y de la jarra del bien beber",
+     "autor": "Secretaría de Educación Pública (Aprende en casa)",
+     "idioma": "es",
+     "minutos": 4.5,
+     "costo_usd": 0,
+     "tramo": "desde «¿Qué hacemos?» hasta antes de «Para complementar» (unas 890 palabras)",
+     "por_que": "Agrega: los tres grupos del Plato del Bien Comer, ejemplos de alimentos de cada uno y la regla de comer por lo menos un alimento de cada grupo en cada comida · Autoridad: página de la SEP (visto en el dominio aprendeencasa.sep.gob.mx); está escrita para primaria, adecuada para quien parte desde cero.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-009"
+    }
+   ],
+   "practica": "Haz (~1 h): (a) sin abrir la página, clasifica estos 10 alimentos en los tres grupos (verduras y frutas; cereales y tubérculos; leguminosas y alimentos de origen animal): nopal, plátano, tortilla, papa, avena, frijoles, lentejas, huevo, queso, calabaza. (b) Anota lo que comiste ayer en desayuno, comida y cena y marca en cada comida qué grupo faltó. (c) Edita tu receta 1 de Cookpad y escribe en su descripción a qué grupo pertenece la ensalada y qué dos grupos le faltan para ser una comida completa. Comprueba: compara (a) con https://aprendeencasa.sep.gob.mx/primaria/el-plato-del-bien-comer-y-de-la-jarra-del-bien-beber/ : verduras y frutas = nopal, plátano, calabaza; cereales y tubérculos = tortilla, papa, avena; leguminosas y alimentos de origen animal = frijoles, lentejas, huevo, queso. Debes acertar 9 de 10; si aciertas menos, relee el apartado de ese grupo y repite solo los que fallaste. Sirve para: la descripción de tu receta 1 ya dice qué le falta a la comida; en el paso 7 armas con eso el menú completo.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://aprendeencasa.sep.gob.mx/primaria/el-plato-del-bien-comer-y-de-la-jarra-del-bien-beber/",
+    "obtenido_con": "q-009",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "El primer grupo es el de las verduras y frutas, algunos ejemplos de verduras son: acelgas, jitomate, lechuga, nopal, calabaza, pepino, chile y zanahoria. … semillas de plantas leguminosas como cacahuate, garbanzo, frijoles, habas o lentejas.",
+    "origen": "copiado de https://aprendeencasa.sep.gob.mx/primaria/el-plato-del-bien-comer-y-de-la-jarra-del-bien-beber/"
+   },
+   "horas": {
+    "estudio": 0.07,
+    "practica": 1.0
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 2,
+   "conceptos": [
+    "c5",
+    "c6"
+   ],
+   "objetivo": "Calcular la energía de un producto a partir de su tabla nutrimental y decidir qué sellos de advertencia le corresponden.",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/114127/estudios_de_calidad_etiquetas_baja.pdf",
+     "tipo": "articulo",
+     "titulo": "Aprende a leer las etiquetas de los alimentos (Revista del Consumidor)",
+     "autor": "Procuraduría Federal del Consumidor (Profeco)",
+     "idioma": "es",
+     "minutos": 6.6,
+     "costo_usd": 0,
+     "tramo": "páginas 4 y 5 del PDF, «La tabla» y «¿Qué debo buscar en la tabla nutrimental?» (unas 1,300 palabras)",
+     "por_que": "Agrega: qué es el tamaño de la porción, qué significa el contenido energético y por qué la grasa pesa más en las calorías · Autoridad: Revista del Consumidor, publicación de la Profeco (visto en la misma página: «revistadelconsumidor.gob.mx», octubre 2009; se cita solo la parte que explica la tabla, no sus afirmaciones sobre qué productos deben llevarla, que cambiaron con la NOM-051 de 2020).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2009-10"
+     },
+     "obtenido_con": "q-021"
+    },
+    {
+     "url": "https://dof.gob.mx/2020/SEECO/NOM_051.pdf",
+     "tipo": "articulo",
+     "titulo": "Modificación a la NOM-051-SCFI/SSA1-2010 (Diario Oficial, 27 de marzo de 2020)",
+     "autor": "Secretaría de Economía y Secretaría de Salud (Diario Oficial de la Federación)",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "funcion": "ejercicios",
+     "tramo": "numeral 4.5.3 y Tabla 6 (p. 18 del PDF) y factores de conversión de energía (p. 20 del PDF), unas 450 palabras",
+     "por_que": "Agrega: la tabla oficial de umbrales de los sellos y los factores de 4, 4 y 9 kcal/g con los que se resuelven los ejercicios de la práctica; no repite cómo leer la tabla de la etiqueta · Autoridad: Diario Oficial de la Federación (visto en la misma página: «Viernes 27 de marzo de 2020»); la Tabla 6 rige desde el 1 de octubre de 2025 (visto en la p. 37: «aplicando íntegramente las disposiciones contenidas en los incisos 4.5.3, así como la Tabla 6»).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-03-27"
+     },
+     "obtenido_con": "q-019"
+    }
+   ],
+   "practica": "Haz (~1.1 h): (a) sin ayuda, calcula la energía por 100 g con 4 kcal/g para carbohidratos disponibles y proteínas y 9 kcal/g para grasas, y decide qué sellos le tocan según la Tabla 6 de https://dof.gob.mx/2020/SEECO/NOM_051.pdf (p. 18 del PDF; los factores están en la p. 20), a tres productos ficticios sólidos, por 100 g (A y C llevan azúcares, grasas y sodio añadidos; B solo grasa y sodio añadidos). A: 70 g de carbohidratos disponibles (25 g de ellos azúcares libres), 6 g de proteína, 18 g de grasa (8 g saturada, 0 g trans), 350 mg de sodio. B: 45 g de carbohidratos (0 g azúcares libres), 6 g de proteína, 2.5 g de grasa (0.4 g saturada), 10 mg de sodio. C: 80 g de carbohidratos (30 g azúcares libres), 7 g de proteína, 3 g de grasa (0.8 g saturada), 280 mg de sodio. (b) Toma 3 productos envasados de tu cocina y repite el cálculo con su columna «por 100 g». Comprueba: (a) A = 466 kcal y 4 sellos (calorías, azúcares con 21.5 % de la energía, grasas saturadas con 15.5 % y sodio, porque 350 mg superan 300 mg); B = 226.5 kcal y ningún sello; C = 375 kcal y 2 sellos (calorías y azúcares con 32 %; sus 280 mg de sodio no llegan a 300 mg ni a 1 mg por kcal). (b) la energía que calculas difiere menos de 10 % de la declarada en cada etiqueta (margen que fija esta práctica porque la etiqueta redondea) y los sellos que calculas son los que trae impresos; si no coinciden, escribe por qué (la Tabla 6 solo se aplica a productos con azúcares libres, grasas o sodio añadidos). Sirve para: en el paso 7 revisas con este método que ningún ingrediente envasado de tu menú lleve sellos.",
+   "chequeo": {
+    "tipo": "dato_conocido",
+    "url": "https://dof.gob.mx/2020/SEECO/NOM_051.pdf",
+    "obtenido_con": "q-019",
+    "abierta_con": "pdf",
+    "sin_cuenta": true,
+    "vio": "Sólidos en 100 g de producto ≥ 275 kcal totales ≥ 10 % del total de energía proveniente de azúcares libres ≥ 10 % del total de energía proveniente de grasas saturadas ≥ 1 % del total de energía proveniente de grasas trans ≥ 1 mg de sodio por kcal o ≥ 300 mg",
+    "origen": "copiado de https://dof.gob.mx/2020/SEECO/NOM_051.pdf (Tabla 6, p. 18 del PDF); energía y sellos esperados calculados con Python (script ejecutado hoy) con los factores 4/4/9 de la p. 20"
+   },
+   "horas": {
+    "estudio": 0.18,
+    "practica": 1.1
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c7",
+    "c9"
+   ],
+   "objetivo": "Cocer en agua arroz y frijoles hasta el punto correcto, con la higiene del paso 1.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=smwalseT2R8",
+     "tipo": "video",
+     "titulo": "Como hacer arroz blanco perfecto (fácil y rápido)",
+     "autor": "Cocinando con Vilucy",
+     "idioma": "es",
+     "minutos": 4.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: la cocción del arroz por absorción de agua (1 taza de arroz con 2 tazas de agua según la descripción del video) con sofrito de ajo y cebolla · Autoridad: 3,438,944 vistas observadas hoy en la página del video; receta de arroz blanco mexicano (visto en la misma página).",
+     "senales": {
+      "vistas": 3438944,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-06-27"
+     },
+     "obtenido_con": "q-013"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=53OSouvZmhU",
+     "tipo": "video",
+     "titulo": "Frijoles de la Olla. Frijoles Mexicanos",
+     "autor": "Jauja Cocina Mexicana",
+     "idioma": "es",
+     "minutos": 3.6,
+     "costo_usd": 0,
+     "funcion": "demostracion",
+     "por_que": "Agrega: ver cocer frijoles de la olla, otra cocción en agua, larga y sin absorción total, que el video del arroz no muestra · Autoridad: 2,122,560 vistas observadas hoy en la página del video; canal de cocina mexicana (visto en la misma página).",
+     "senales": {
+      "vistas": 2122560,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2014-04-20"
+     },
+     "obtenido_con": "q-015"
+    }
+   ],
+   "practica": "Haz (~1.5 h): cocina 1 taza de arroz blanco y 1 taza de frijoles crudos de la olla, para 4 porciones; empieza por los frijoles, que tardan más (la cocción lenta es espera y no cuenta como horas: aprovéchala para el arroz), y repite la higiene del paso 1 antes de empezar. Con los videos cerrados mientras cocinas. Comprueba: arroz, después de reposar tapado: al inclinar la olla no escurre líquido; 5 granos aplastados entre los dedos no tienen centro duro ni blanco; una cucharada volteada sobre un plato se desmorona en granos sueltos, sin masa pegada. Frijoles: de 10 frijoles tomados al azar, los 10 se aplastan con un tenedor sin resistencia y el caldo los cubre. Si algo falla, anota en una línea qué cambiarías (más agua, más tiempo) y repítelo la próxima vez. Sirve para: son dos de los platillos de tu menú del paso 8; te quedan sobras para el paso 7.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "criterios observables fijados por esta práctica; no se copia ningún tiempo ni medida de los videos, que no se pueden leer como texto"
+   },
+   "horas": {
+    "estudio": 0.17,
+    "practica": 1.5
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c8",
+    "c9"
+   ],
+   "objetivo": "Sofreír y saltear en sartén y cuajar huevos hasta que queden completamente cocidos.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=BFCXpkCbfJI",
+     "tipo": "video",
+     "titulo": "Diferencias entre SALTEAR, SOFREÍR y REHOGAR",
+     "autor": "Evacuinera - canal oficial",
+     "idioma": "es",
+     "minutos": 6.6,
+     "costo_usd": 0,
+     "tramo": "00:56-05:52 (saltear y sofreír) y 08:21-10:00 (conclusiones); se salta rehogar y las tomas falsas",
+     "por_que": "Agrega: cuándo saltear y cuándo sofreír en una sartén (fuego, tiempo, grasa) · Autoridad: 21,636 vistas observadas hoy; los capítulos 00:56 Saltear, 03:32 Sofreír, 05:52 Rehogar están en su descripción (visto en la misma página). Es un canal de España: la técnica de sartén es la misma en México.",
+     "senales": {
+      "vistas": 21636,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-09-18"
+     },
+     "obtenido_con": "q-014"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=uOep7PLaDp0",
+     "tipo": "video",
+     "titulo": "Huevos a la Mexicana | Receta de Cuarentena",
+     "autor": "Fuego en La Cocina",
+     "idioma": "es",
+     "minutos": 3.5,
+     "costo_usd": 0,
+     "funcion": "demostracion",
+     "por_que": "Agrega: ver un sofrito de cebolla, chile y jitomate hacerse platillo con huevo, aplicando lo del otro video; no repite la diferencia entre saltear y sofreír · Autoridad: 25,424 vistas observadas hoy en la página del video; receta mexicana (visto en la misma página).",
+     "senales": {
+      "vistas": 25424,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-04-03"
+     },
+     "obtenido_con": "q-016"
+    }
+   ],
+   "practica": "Haz (~1.4 h): (a) sofríe 1/4 de cebolla, 1 jitomate y 1 chile serrano picados, cortados como en el paso 1, y cuaja 4 huevos con ese sofrito (huevos a la mexicana). (b) Sala y saltea 2 calabacitas en cubos de 1 cm. Haz ambos con los videos cerrados. Comprueba: antes de agregar el huevo, al inclinar la sartén ya no corre jugo de jitomate; el huevo cuajado no tiene partes líquidas ni transparentes al partirlo con la cuchara (el póster de la OMS pide cocinar completamente los huevos); al menos la mitad de los cubos de calabacita tienen bordes dorados y conservan su forma, sin deshacerse. Si el huevo queda líquido, devuélvelo al fuego y anota cuánto tardó en cuajar. Sirve para: el huevo a la mexicana es el platillo fuerte de tu menú del paso 8, y las calabacitas son su variante opcional.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "criterios observables fijados por esta práctica; no se copia ningún tiempo de los videos"
+   },
+   "horas": {
+    "estudio": 0.21,
+    "practica": 1.4
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 3,
+   "conceptos": [
+    "c10",
+    "c11",
+    "c12"
+   ],
+   "objetivo": "Armar un menú equilibrado para 4 personas y calcular su costo por porción.",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/863929/Infografi_a_Gui_as_Alimentarias_Poblacio_n_16Oct23.pdf",
+     "tipo": "articulo",
+     "titulo": "Guías Alimentarias Saludables y Sostenibles para la Población Mexicana (infografía)",
+     "autor": "Secretaría de Salud, INSP y UNICEF",
+     "idioma": "es",
+     "minutos": 3.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: las recomendaciones actuales para elegir qué cocinar (más verduras y frutas, leguminosas diarias, cereales de grano entero, agua natural, alimentos sin sellos) que el Plato del paso 3 no incluye · Autoridad: infografía alojada en gob.mx; dice que fue desarrollada «con la contribución técnica y financiera de UNICEF» (visto en la misma página, 16 de octubre de 2023).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-10-16"
+     },
+     "obtenido_con": "q-017"
+    },
+    {
+     "url": "https://espanol.libretexts.org/Bookshelves/Vocacional/Produccion_de_alimentos_servicio_y_artes_culinarias/Introducci%C3%B3n_a_la_Producci%C3%B3n_y_Servicio_de_Alimentos_(Egan)/02%3A_Men%C3%BAs_y_Recetas/2.04%3A_Costo_de_recetas_y_men%C3%BAs",
+     "tipo": "articulo",
+     "titulo": "Lección 2.4: Costo de recetas y menús",
+     "autor": "BCcampus (Gestión Básica de Cocina y Servicio de Alimentos), traducido en LibreTexts Español",
+     "idioma": "es",
+     "minutos": 5.7,
+     "costo_usd": 0,
+     "funcion": "ejercicios",
+     "tramo": "«Costos de Porción Estándar» y «Costo de Artículos Individuales en un Plato» (unas 1,150 palabras); se salta rendimiento y desperdicio",
+     "por_que": "Agrega: la fórmula costo de porción = costo unitario ÷ porciones en la unidad, con el ejemplo resuelto de la docena de huevos; usa dólares y es de cocina profesional, la práctica lo adapta a pesos y a una cocina casera · Autoridad: libro abierto de BCcampus (Comité de Articulación BC Cook), traducido en LibreTexts Español (visto en la misma página: «remezclado de Gestión Básica de Cocina y Servicio de Alimentos por el Comité de Articulación BC Cook»).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-10-31"
+     },
+     "obtenido_con": "q-024"
+    }
+   ],
+   "practica": "Haz (~1.3 h): (a) sin ayuda, calcula con precios de ejemplo (no son precios reales): huevo $62 la docena, porción de 2 huevos; y el costo de un menú para 4 con arroz 200 g a $30/kg, frijol 250 g a $42/kg, 8 huevos, jitomate 400 g a $28/kg, cebolla 100 g a $24/kg, chile serrano 40 g a $50/kg, aceite 40 mL a $60/L, zanahoria 300 g a $18/kg y 3 limones a $4 cada uno. (b) Sin plantilla, arma tu menú de la comida del paso 8 para 4 porciones: arroz, frijoles, la ensalada del paso 1 y un platillo fuerte propio que escribes antes de cocinar (ingredientes, técnica y por qué cumple el Plato): sofreír o saltear verduras con huevo, queso o frijoles, distinto de los dos del paso 6; usa los precios y las cantidades de tu tienda (el peso viene en el empaque o el ticket) y calcula su costo total y por porción. Comprueba: (a) una porción de 2 huevos cuesta $62 ÷ 6 = $10.33; arroz $6.00, frijol $10.50, huevos $41.33, jitomate $11.20, cebolla $2.40, chile $2.00, aceite $2.40, zanahoria $5.40, limones $12.00; total $93.23 y $23.31 por porción. (b) tu menú cumple si tiene los tres grupos del paso 3, frijoles, agua natural como bebida, un platillo fuerte que usa una técnica del paso 6 y ningún ingrediente envasado con sello según el método del paso 4 (las Guías piden elegir alimentos sin sellos o con el menor número). Sirve para: es el menú y el costo por porción que sirves y publicas en el paso 8.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python (script de cálculo ejecutado hoy) con los precios de ejemplo de la práctica; fórmula de https://espanol.libretexts.org/Bookshelves/Vocacional/Produccion_de_alimentos_servicio_y_artes_culinarias/Introducci%C3%B3n_a_la_Producci%C3%B3n_y_Servicio_de_Alimentos_(Egan)/02%3A_Men%C3%BAs_y_Recetas/2.04%3A_Costo_de_recetas_y_men%C3%BAs"
+   },
+   "horas": {
+    "estudio": 0.15,
+    "practica": 1.3
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 3,
+   "conceptos": [
+    "c13",
+    "c14",
+    "c9"
+   ],
+   "objetivo": "Cocinar tu menú con un platillo propio para 3 personas, medir si su verdura alcanza lo que recomienda la OMS, publicar la receta del menú completo y reflexionar sobre lo aprendido.",
+   "recursos": [
+    {
+     "url": "https://www.who.int/es/news-room/fact-sheets/detail/healthy-diet",
+     "tipo": "articulo",
+     "titulo": "Alimentación saludable (nota descriptiva de la OMS)",
+     "autor": "Organización Mundial de la Salud",
+     "idioma": "es",
+     "minutos": 10.2,
+     "costo_usd": 0,
+     "tramo": "«Directrices de la OMS para una alimentación saludable»: de «Carbohidratos» a «Alimentos» (unas 2,040 palabras); se omiten lactantes y niños pequeños",
+     "por_que": "Agrega: las cantidades diarias que da la OMS para azúcares libres (menos de 10 % de la energía), grasas saturadas, sal (menos de 5 g) y frutas y verduras (al menos 400 g), con las que se mide si tu menú alcanza para una persona; las Guías del paso 7 dan la dirección, no las cantidades · Autoridad: nota descriptiva de la Organización Mundial de la Salud (visto en la misma página, dominio who.int).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028"
+    }
+   ],
+   "practica": "Haz (~1.8 h): cocina el menú del paso 7 (arroz, frijoles, ensalada y tu platillo fuerte propio) para ti y 3 personas; anota la hora a la que terminas de cocinar y la hora a la que guardas las sobras. Suma los gramos de verdura que compraste para el menú (los del empaque o el ticket). Después de comer, pregunta a cada invitado, sin ayudarle: (1) ¿qué grupos del Plato del Bien Comer hay en tu plato?; (2) ¿algún alimento del plato lleva sello de advertencia? Publica en Cookpad la receta 2, «Comida completa de arroz, frijoles y tu platillo, para 4», con ingredientes con cantidades, pasos que dicen cómo se ve cada cosa cuando está lista, tiempo, porciones, el costo por porción del paso 7 en la historia y una foto tuya, original, del plato sin personas. Escribe 5 líneas: qué aprendí y qué cambiaría. Comprueba: la verdura comprada para el menú suma al menos 520 g (130 g por persona, un tercio de los 400 g de frutas y verduras al día que recomienda la OMS en https://www.who.int/es/news-room/fact-sheets/detail/healthy-diet ); cada invitado responde (1) los tres grupos: verduras y frutas (ensalada, jitomate), cereales (arroz) y leguminosas y alimentos de origen animal (frijoles y el huevo, queso o frijol de tu platillo), y (2) ninguno; si alguien se equivoca, corrige tu receta para que lo diga; la comida se sirvió caliente y comida y sobras quedaron a menos de 2 horas fuera del refrigerador, límite del póster de la OMS; y la dirección de la receta 2 abre en una ventana privada, sin sesión, con foto, como https://cookpad.com/mx/recetas/16194129 . Riesgo: que Cookpad la ponga en privado o la retrase no depende de ti; guarda la captura y repórtalo. Sirve para: cierra el proyecto: dos recetas publicadas, una comida servida a 3 personas y tu reflexión por escrito.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "respuestas esperadas escritas en la práctica a partir de los grupos de https://aprendeencasa.sep.gob.mx/primaria/el-plato-del-bien-comer-y-de-la-jarra-del-bien-beber/ ; 520 g = 130 × 4, con 130 g = 400 ÷ 3 = 133.3 redondeado hacia abajo (cálculo ejecutado hoy con Python)"
+   },
+   "horas": {
+    "estudio": 0.17,
+    "practica": 1.8
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "lavado de manos, superficies y tabla separada",
+    "límite de 2 horas",
+    "cortes bastón, juliana y cubos",
+    "regla para medir"
+   ],
+   "visto_en": [
+    "paso 1 · póster de la OMS (claves «Mantenga la limpieza», «Separe alimentos crudos y cocinados», «No deje alimentos cocidos a temperatura ambiente por más de 2 horas»)",
+    "paso 1 · video de cortes (batonnet, juliana, brunoise, cubos, descripción del video)"
+   ],
+   "pide": "El póster se lee entero en una página; la regla es una herramienta cotidiana que no necesita recurso. El tamaño de cortes lo fija la práctica."
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "crear cuenta",
+    "escribir una receta con cantidades y pasos",
+    "foto principal original",
+    "dónde pulsar «+ Añadir receta»",
+    "copiar el enlace de una receta"
+   ],
+   "visto_en": [
+    "paso 2 · página recetas/nuevo: «Regístrate o inicia sesión para comenzar a compartir tus recetas», con Google, Apple, Facebook o correo",
+    "paso 2 · FAQ de Cookpad (página de comprobación, no recurso), pregunta 5: «Para escribir tus propias recetas, abre la pestaña «Mi Colección» o pulsa sobre el logo para abrir el menú lateral y pulsa sobre «+ Añadir receta» para empezar.»",
+    "paso 2 · artículo de las claves de una receta (ingredientes con cantidades, pasos, tiempo y porciones, foto del plato terminado)",
+    "paso 1 · los cortes de la receta 1"
+   ],
+   "pide": "La práctica pide una receta publicada y una ventana privada; la página de ejemplo (receta 16194129) carga sin sesión y trae «Compartir» y «Copiar enlace» en su texto. La foto principal propia sigue el artículo de las claves; la ausencia de personas y de datos personales es una instrucción de la práctica."
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "tres grupos del Plato",
+    "editar una receta ya publicada"
+   ],
+   "visto_en": [
+    "paso 3 · página SEP (ejemplos por grupo y regla de un alimento de cada grupo)",
+    "paso 2 · la receta 1 publicada (la página de una receta propia trae «Editar receta»)"
+   ],
+   "pide": "Los 10 alimentos de la práctica (nopal, plátano, tortilla, papa, avena, frijoles, lentejas, huevo, queso, calabaza) aparecen en los ejemplos de esa página."
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "tamaño de porción y columna por 100 g",
+    "factores 4/4/9 kcal/g",
+    "umbrales de la Tabla 6",
+    "sellos"
+   ],
+   "visto_en": [
+    "paso 4 · Revista del Consumidor p. 4-5 (tamaño por porción, contenido energético)",
+    "paso 4 · DOF p. 20 (factores de conversión) y p. 18 (Tabla 6)",
+    "paso 3 · grupos de alimentos"
+   ],
+   "pide": "La Tabla 6 pide para sólidos por 100 g: energía ≥ 275 kcal; azúcares ≥ 10 % de la energía; grasas saturadas ≥ 10 %; trans ≥ 1 %; sodio ≥ 1 mg por kcal o ≥ 300 mg. El numeral 4.5.3 la aplica a productos con azúcares libres, grasas o sodio añadidos."
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "cocer arroz por absorción",
+    "cocer frijoles",
+    "higiene previa",
+    "cocinar completamente"
+   ],
+   "visto_en": [
+    "paso 5 · video del arroz (descripción: 1 taza de arroz, 2 tazas de agua)",
+    "paso 5 · video de frijoles de la olla",
+    "paso 1 · póster de la OMS"
+   ],
+   "pide": "Los videos no se pueden leer como texto: la práctica usa solo criterios observables (sin líquido, sin centro duro, frijoles que se aplastan) y no cita tiempos ni cantidades de ellos."
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "sofreír",
+    "saltear",
+    "picar cebolla, jitomate y chile en cubos",
+    "huevo completamente cocido"
+   ],
+   "visto_en": [
+    "paso 6 · video Evacuinera, capítulos 00:56 Saltear y 03:32 Sofreír",
+    "paso 6 · video de huevos a la mexicana (descripción: huevos, cebolla, jitomate, chile, sal)",
+    "paso 1 · cortes en cubos",
+    "paso 1 · póster, clave «Cocine completamente»"
+   ],
+   "pide": "Usa solo sartén, aceite, sal, huevos, cebolla, jitomate, chile serrano y calabacitas; ninguna herramienta nueva."
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "costo de porción = costo unitario ÷ porciones",
+    "precio por kg o por litro",
+    "tres grupos",
+    "sellos",
+    "recomendaciones de las Guías"
+   ],
+   "visto_en": [
+    "paso 7 · lección 2.4, ejemplo de la docena de huevos: 12 ÷ 2 = 6 porciones y $2.00 ÷ 6",
+    "paso 3 · página SEP",
+    "paso 4 · Tabla 6 del DOF",
+    "paso 7 · Guías: «Elijamos los alimentos sin sellos o con el menor número de sellos»"
+   ],
+   "pide": "La práctica convierte gramos a kilogramos y mililitros a litros: es la división por 1,000 que muestra el ejemplo de costo por unidad; el ejemplo resuelto está en pesos ficticios."
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "cocinar los platillos de los pasos 5 y 6 y tu platillo propio",
+    "temperaturas y 2 horas",
+    "costo por porción",
+    "publicar una receta",
+    "400 g de frutas y verduras al día",
+    "grupos del Plato"
+   ],
+   "visto_en": [
+    "pasos 5 y 6 · videos y práctica",
+    "paso 1 · póster de la OMS",
+    "paso 7 · costo por porción",
+    "paso 2 · publicación en Cookpad y página de ejemplo",
+    "paso 8 · nota de la OMS: «deberían procurar consumir al menos 400 g de frutas y verduras al día»",
+    "paso 3 · página SEP",
+    "paso 7 · pesos de los ingredientes leídos en el empaque o el ticket (no se pide báscula)"
+   ],
+   "pide": "El menú usa arroz, frijoles, ensalada y un platillo propio que solo puede sofreír o saltear (técnicas del paso 6); no aparece una técnica nueva ni equipo nuevo."
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "Póster de la OMS",
+   "ideas": [
+    "cinco claves",
+    "2 horas, 5 °C y 60 °C",
+    "70 °C para cocinar completamente"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 1,
+   "recurso": "Video de cortes (Er Carvi)",
+   "ideas": [
+    "batonnet",
+    "juliana",
+    "brunoise",
+    "cubos",
+    "paysanne",
+    "tornear una papa (descripción del video)"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna; la práctica pide solo bastones, juliana y cubos"
+  },
+  {
+   "paso": 2,
+   "recurso": "Claves de una receta fácil de seguir",
+   "ideas": [
+    "ingredientes con cantidades",
+    "paso a paso con punto de cocción",
+    "tiempo y comensales",
+    "imagen del plato terminado",
+    "historia",
+    "título claro"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna; la FAQ de Cookpad queda solo como página de comprobación"
+  },
+  {
+   "paso": 3,
+   "recurso": "Página SEP del plato",
+   "ideas": [
+    "tres grupos y ejemplos",
+    "un alimento de cada grupo por comida",
+    "jarra del bien beber"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a «¿Qué hacemos?» hasta «Para complementar»; se omite el resto de actividades de primaria"
+  },
+  {
+   "paso": 4,
+   "recurso": "Revista del Consumidor",
+   "ideas": [
+    "porción",
+    "contenido energético",
+    "grasa, sodio, carbohidratos en la tabla"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo de las páginas 4-5; se salta la parte de reglas generales de etiqueta"
+  },
+  {
+   "paso": 4,
+   "recurso": "DOF, NOM-051",
+   "ideas": [
+    "Tabla 6 de umbrales",
+    "factores 4/4/9"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna; es una tabla de referencia, no repite la explicación de la revista"
+  },
+  {
+   "paso": 5,
+   "recurso": "Video del arroz",
+   "ideas": [
+    "cocción por absorción",
+    "sofrito de ajo y cebolla (descripción)"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 5,
+   "recurso": "Video de frijoles de la olla",
+   "ideas": [
+    "frijoles de la olla"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna; otra técnica distinta del arroz"
+  },
+  {
+   "paso": 6,
+   "recurso": "Video Evacuinera",
+   "ideas": [
+    "saltear",
+    "sofreír",
+    "rehogar",
+    "diferencias"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado: se salta rehogar"
+  },
+  {
+   "paso": 6,
+   "recurso": "Video de huevos a la mexicana",
+   "ideas": [
+    "huevo con sofrito de cebolla, chile y jitomate"
+   ],
+   "ya_explicadas": [
+    "sofreír, explicado en el video anterior"
+   ],
+   "accion": "queda como demostración de un platillo que aplica la técnica; no se pide aprender sofreír de él"
+  },
+  {
+   "paso": 7,
+   "recurso": "Infografía de las Guías 2023",
+   "ideas": [
+    "más verduras y frutas",
+    "frijoles, lentejas o habas a diario",
+    "cereales de grano entero",
+    "menos carne roja y ultraprocesados",
+    "agua natural",
+    "alimentos sin sellos"
+   ],
+   "ya_explicadas": [
+    "grupos de alimentos (paso 3) en una frase; sellos (paso 4) en una frase"
+   ],
+   "accion": "ninguna: no desarrolla los grupos ni los sellos, solo los usa como criterio de elección"
+  },
+  {
+   "paso": 7,
+   "recurso": "Lección 2.4 de costos",
+   "ideas": [
+    "costo de porción estándar",
+    "ejemplo de la docena de huevos",
+    "rendimiento y desperdicio (no usado)"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado: se omiten rendimiento y desperdicio"
+  },
+  {
+   "paso": 8,
+   "recurso": "Nota descriptiva de la OMS sobre alimentación saludable",
+   "ideas": [
+    "carbohidratos y fibra",
+    "azúcares libres menos de 10 % de la energía",
+    "grasas saturadas",
+    "sal menos de 5 g",
+    "potasio",
+    "frutas y verduras al menos 400 g"
+   ],
+   "ya_explicadas": [
+    "verduras y frutas en cada comida (Guías, paso 7), sin cantidades",
+    "sodio y azúcares como sellos (paso 4), sin cantidades diarias"
+   ],
+   "accion": "tramo de carbohidratos a alimentos; se omite lactantes y niños pequeños; la práctica solo usa la cifra de frutas y verduras"
+  }
+ ],
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "Cookpad México cómo publicar una receta ayuda",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://cookpad.com/mx/comunidad",
+    "https://cookpad.com/cr/faq",
+    "https://cookpad.com/mx/buscar/bar",
+    "https://cookpad.com/hn/faq",
+    "https://cookpad.com/pa/faq",
+    "https://cookpad.com/ni/faq",
+    "https://apps.apple.com/MX/app/id585332633",
+    "https://cookpad.com/mx/buscar/sal",
+    "https://cookpad.com/mx/buscar/congelades",
+    "https://cookpad.com/mx/recetas/684115",
+    "https://cookpad.com/mx/buscar/Thanksgiving",
+    "https://cookpad.com/sv/comunidad",
+    "https://cookpad.com/cl/comunidad",
+    "https://cookpad.com/mx/buscar/queso%20blanco",
+    "https://cookpad.com/mx/perfil/12778027",
+    "https://cookpad.com/mx/recetas/16194129"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "https://cookpad.com/mx/comunidad",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-003",
+   "consulta": "https://cookpad.com/mx/recetas/684115",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://cookpad.com/mx/recetas/nuevo",
+    "https://cookpad.com/mx/perfil/4717261"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "https://cookpad.com/mx/recetas/nuevo",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-005",
+   "consulta": "https://cookpad.com/mx/recetas/16194129",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-006",
+   "consulta": "Cookpad México preguntas frecuentes cómo escribo una receta nueva",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://cookpad.com/mx/faq",
+    "https://blog.cookpad.com/es/crea-tu-recetario-en-cookpad/",
+    "https://blog.cookpad.com/uy/las-claves-de-una-receta-facil-de-seguir/",
+    "https://blog.cookpad.com/us/turn-handwritten-recipes-digital/",
+    "https://blog.cookpad.com/mx/como-guardar-recetas-de-instagram-en-tu-celular",
+    "https://cookpad.com/mx/recetas/14827371",
+    "https://cookpad.com/eeuu/recetas/13500818",
+    "https://cookpad.com/eng/recipes/100917",
+    "https://cookpad.com/eng/recipes/100888",
+    "https://blog.cookpad.com/uy/lo-nuevo-en-cookpad"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "https://cookpad.com/mx/faq",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-008",
+   "consulta": "https://blog.cookpad.com/uy/las-claves-de-una-receta-facil-de-seguir/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-009",
+   "consulta": "Plato del Bien Comer grupos de alimentos verduras y frutas cereales leguminosas alimentos de origen animal",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/agricultura|dgsiap/es/articulos/el-plato-del-bien-comer",
+    "https://www.gob.mx/agricultura/articulos/conoce-el-plato-del-bien-comer?idiom=es",
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/el-plato-del-bien-comer-y-de-la-jarra-del-bien-beber/",
+    "https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/los-tres-grupos-de-alimentos/",
+    "https://iebem.morelos.gob.mx/sites/iebem.edu.mx/files/alimentacion_correcta.pdf",
+    "https://www.gob.mx/salud/articulos/plato-del-bien-comer-el-mejor-amigo-de-la-salud-29966",
+    "https://iebem.morelos.gob.mx/sites/iebem.edu.mx/files/6_folleto_plato_bien_comer_0.pdf",
+    "https://aprendeencasa.sep.gob.mx/primaria/el-plato-del-bien-comer-y-de-la-jarra-del-bien-beber/",
+    "https://www.sev.gob.mx/clasesdesdecasa/documentos/df7381426bef3b03e3bb47ebdc7dbaa5FT-Biolog%C3%ADa_1.pdf",
+    "https://aprendeencasa.sep.gob.mx/primaria/alimentos-de-origen-animal-y-las-leguminosas/"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "Cinco claves para la inocuidad de los alimentos OMS español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.who.int/es/publications/i/item/9789241594639",
+    "https://iris.who.int/server/api/core/bitstreams/567757ef-976b-4e02-96fc-6d64a7d3c420/content",
+    "https://www3.paho.org/hq/dmdocuments/2010/5_claves_esp.pdf",
+    "https://www.paho.org/panaftosa/index.php?option=com_content&view=article&id=761:cinco-claves-para-preparar-comidas-fiestas-forma-segura-inocua-y-saludable&Itemid=504",
+    "https://www.paho.org/en/node/75827",
+    "https://www3.paho.org/col/index.php?option=com_content&view=article&id=3206:la-inocuidad-de-los-alimentos-es-responsabilidad-de-todos&Itemid=460",
+    "https://iris.who.int/server/api/core/bitstreams/5c9fd734-cc5d-474b-b678-3b6c4e20aad3/content",
+    "https://www3.paho.org/per/index.php?option=com_content&view=article&id=4316:la-inocuidad-de-los-alimentos-es-responsabilidad-de-todos&Itemid=0",
+    "https://www3.paho.org/gut/index.php?option=com_content&view=article&id=1245:la-inocuidad-de-los-alimentos-es-responsabilidad-de-todos&Itemid=441",
+    "https://cdn.who.int/media/docs/default-source/food-safety/five-keys-to-safer-food-poster/5kys-spanish.pdf"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "https://cdn.who.int/media/docs/default-source/food-safety/five-keys-to-safer-food-poster/5kys-spanish.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-012",
+   "consulta": "cortes básicos de cocina cómo cortar cebolla juliana brunoise cubos para principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?pp=ygUPI2NvcnRhcmNlYm9sbGFz&v=LnNFzmokq7g",
+    "https://www.youtube.com/watch?v=LnNFzmokq7g&pp=ygUPI2NvcnRhcmNlYm9sbGFz",
+    "https://www.youtube.com/watch?v=g258AYoiTvw",
+    "https://www.youtube.com/watch?v=jCHHM_XWI8A",
+    "https://www.youtube.com/watch?v=dART4ZtFTIk",
+    "https://youtube.com/watch?pp=ygURI2NvbW9waWNhcmFjZWJvbGE%3D&v=TEWEM2M7TrY",
+    "https://www.youtube.com/watch?v=NgQMzxXc_lQ",
+    "https://www.youtube.com/watch?v=hUNz2haQ6Nc",
+    "https://www.youtube.com/watch?v=LNdplQXgLtw",
+    "https://www.youtube.com/watch?v=qYuKpK4XqbI"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "cómo cocer arroz blanco paso a paso técnica básica para principiantes receta mexicana",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=sgZa7fI7OpA",
+    "https://www.youtube.com/watch?v=COshygku2SQ",
+    "https://www.youtube.com/watch?v=CfQSs_Jg_K0",
+    "https://www.youtube.com/shorts/DuXLlNT-OB8",
+    "https://m.youtube.com/watch?v=JpPsXE6A3Gk",
+    "https://www.youtube.com/watch?v=smwalseT2R8",
+    "https://www.youtube.com/shorts/nXlUiq4Qa4E",
+    "https://www.youtube.com/watch?v=iw5paiQGQzs",
+    "https://www.youtube.com/watch?v=t_pJ3bzGU1A",
+    "https://www.youtube.com/watch?v=C5rbZnW0R1g"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "técnicas básicas de cocción saltear sofreír hervir hornear cocina para principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=BFCXpkCbfJI",
+    "https://www.youtube.com/playlist?list=PLaFjCUEt9BWE",
+    "https://www.youtube.com/watch?v=vaLINsA6dRQ",
+    "https://www.youtube.com/watch?v=CqmMVVsFHzk",
+    "https://www.youtube.com/watch?v=PFdA9cMzsDU",
+    "https://www.youtube.com/watch?v=2SkNukQoS4Q",
+    "https://www.youtube.com/playlist?list=PLpLR1kJgt2n6zA1tmg_uXsCfTdEE4K192",
+    "https://www.youtube.com/watch?v=N8rzjmgFQRo",
+    "https://www.youtube.com/watch?v=MwoMFJMDZOI",
+    "https://www.youtube.com/playlist?list=PL6CTEgaw3nLfnPnID479oB_AWj4RS1UG2"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "frijoles de la olla receta tradicional cómo cocer frijoles paso a paso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=sELl6CI3ZLw",
+    "https://www.youtube.com/watch?v=e4_ggmvBh8o",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=sELl6CI3ZLw",
+    "https://www.youtube.com/watch?v=jzq2vlPyjSg",
+    "https://www.youtube.com/watch?v=E2HrzVCwUeI",
+    "https://www.youtube.com/watch?v=53OSouvZmhU&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=ZUw0ejbiR1E",
+    "https://www.youtube.com/watch?v=lq3Gi5vWm34",
+    "https://www.youtube.com/watch?v=rX_dW1u206M",
+    "https://www.youtube.com/watch?v=1inQ5EijWp4"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "huevos a la mexicana receta paso a paso jitomate cebolla chile sofreír",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ZyhBER7u1SA",
+    "https://www.youtube.com/watch?v=uOep7PLaDp0&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=3FNwwNznWws",
+    "https://www.youtube.com/watch?v=bodphJ92OKU",
+    "https://www.youtube.com/watch?v=PZSZhQHA2e0",
+    "https://www.youtube.com/watch?v=oGFbs8Bc2LM",
+    "https://www.youtube.com/watch?v=kLekN5090oM",
+    "https://www.youtube.com/watch?v=GSITZ1R981E",
+    "https://www.youtube.com/watch?v=FAAGhBdyzgU",
+    "https://www.youtube.com/watch?v=DsMrSWYnAbI&pp=0gcJCdgAo7VqN5tD"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "Guías alimentarias saludables y sostenibles para la población mexicana Secretaría de Salud 2023",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/863927/Infografi_a_de_Policy_Brief_y_Recomendaciones_generales_16Oct23OK.pdf",
+    "https://climss.imss.gob.mx/cursos/obesidad/m1/Guías_Alimentarias2023_6Junio23.pdf",
+    "https://sidof.segob.gob.mx/notas/docFuente/5777764",
+    "https://movendi.ngo/wp-content/uploads/2023/05/Gui_as_Alimentarias_2023_para_la_poblacio_n_mexicana.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/863929/Infografi_a_Gui_as_Alimentarias_Poblacio_n_16Oct23.pdf",
+    "https://www.paho.org/es/noticias/16-10-2025-nuevas-guias-alimentarias-ops-celebra-hito-salud-publica-para-mexico",
+    "https://www.fao.org/mexico/noticias/detail-events/en/c/1752075",
+    "https://medigraphic.com/pdfs/revsalpubnut/spn-2024/spn244d.pdf"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "https://www.gob.mx/cms/uploads/attachment/file/863929/Infografi_a_Gui_as_Alimentarias_Poblacio_n_16Oct23.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-019",
+   "consulta": "etiquetado frontal NOM-051 sellos de advertencia exceso calorías azúcares sodio cómo leer",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/653733/MANUAL_NOM051_v16.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/654130/MANUAL_DE_LA_MODIFICACION_NOM-051_.pdf",
+    "https://dof.gob.mx/2020/SEECO/NOM_051.pdf",
+    "http://saludnl.gob.mx/regulacion-sanitaria/cursos/wp-content/uploads/2020/10/ETOCT2020_MANETQ_NOM051_v3.2.pdf",
+    "https://www.gob.mx/cofepris/es/articulos/cofepris-publica-manual-sobre-modificacion-a-la-nom-051-y-nuevas-medidas-que-entran-en-vigor-el-1-de-junio?idiom=es",
+    "https://www.snice.gob.mx/~oracle/SNICE_DOCS/11102019pdf-noms_20200210-20191011.pdf",
+    "https://sidof.segob.gob.mx/notas/docFuente/5575205",
+    "https://dof.gob.mx/nota_detalle.php?codigo=5575205&fecha=11%2F10%2F2019",
+    "https://www.gob.mx/segalmex/articulos/etiquetado-la-importancia-de-lo-que-comemos?idiom=es",
+    "https://cms311.cdmx.gob.mx/wp-content/uploads/2024/11/Lectura-de-etiquetas.pdf"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "https://dof.gob.mx/2020/SEECO/NOM_051.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-021",
+   "consulta": "cómo leer la tabla nutrimental de un producto porción contenido energético kcal por 100 g guía",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/cms/uploads/attachment/file/114127/estudios_de_calidad_etiquetas_baja.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/55012/ManualEtiquetado_VF.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/127922/Manual_de_Etiquetado_Frontal_Nutrimental_2016_6Junio_VF.pdf",
+    "https://iebem.morelos.gob.mx/sites/iebem.edu.mx/files/etiquetado_de_alimentos.pdf",
+    "https://dof.gob.mx/normasOficiales/4010/seeco11_C/seeco11_C.htm",
+    "https://dof.gob.mx/normasOficiales/3770/SALUD2a/SALUD2a.htm",
+    "https://tesiunamdocumentos.dgb.unam.mx/ptd2014/enero/0707747/0707747.pdf",
+    "http://www.economia-noms.gob.mx/normas/noms/2010/051scfissa1mod.pdf",
+    "https://www.insp.mx/images/stories/Centros/cinys/Docs/120821_revisionEtiquetadoFrontal.pdf",
+    "https://dof.gob.mx/2020/SEECO/NOM_051.pdf"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "https://www.gob.mx/cms/uploads/attachment/file/114127/estudios_de_calidad_etiquetas_baja.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-023",
+   "consulta": "https://aprendeencasa.sep.gob.mx/primaria/el-plato-del-bien-comer-y-de-la-jarra-del-bien-beber/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-024",
+   "consulta": "cómo calcular el costo por porción de una receta ingredientes precio por gramo ejemplo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://hacecuentas.com/calculadora-costo-receta-precio-por-porcion",
+    "https://espanol.libretexts.org/Bookshelves/Vocacional/Produccion_de_alimentos_servicio_y_artes_culinarias/Introducci%C3%B3n_a_la_Producci%C3%B3n_y_Servicio_de_Alimentos_(Egan)/02%3A_Men%C3%BAs_y_Recetas/2.04%3A_Costo_de_recetas_y_men%C3%BAs",
+    "https://visu.network/es/herramientas/calculadora-de-costos-de-recetas/",
+    "https://espanol.libretexts.org/Bookshelves/Vocacional/Produccion_de_alimentos_servicio_y_artes_culinarias/Gesti%C3%B3n_B%C3%A1sica_de_Cocina_y_Servicio_de_Alimentos_(Campus_BC)/03%3A_Costos_de_alimentos/3.01%3A_Controlar_los_costos_de_los_alimentos",
+    "https://budgetbytes.com/how-to-calculate-recipe-costs",
+    "https://estudyando.com/como-calcular-el-costo-de-los-alimentos-para-una-receta/",
+    "https://espanol.libretexts.org/Bookshelves/Vocacional/Produccion_de_alimentos_servicio_y_artes_culinarias/Introducci%C3%B3n_a_la_Producci%C3%B3n_y_Servicio_de_Alimentos_(Egan)/02%3A_Men%C3%BAs_y_Recetas/2.05%3A_Precios_de_Men%C3%BA_y_Receta"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "curso gratuito con constancia alimentación saludable nutrición básica Capacítate para el empleo o Saberes MX o Aprende.org",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.edx.org/es/aprende/alimentacion-saludable",
+    "https://cursa.app/es/curso-gratis/basico-de-nutricion-y-alimentacion-saludable-debd",
+    "https://edx.org/es/learn/nutrition/universidades-anahuac-preparacion-de-alimentos-saludables",
+    "https://www.uv.mx/formacionacademica/files/2024/03/VF_Alimentacion-Sostenible-2024.pdf",
+    "https://alison.com/es/curso/introduccion-a-la-alimentacion-y-la-nutricion",
+    "https://www.edutin.com/curso-de-alimentacion-saludable",
+    "https://planoinformativo.com/1176848/imss-ofrece-cursos-gratuitos-de-salud-y-entrega-constancias-no-necesitas-estar-asegurado"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "curso gratis manejo higiénico de alimentos constancia en línea México duración horas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://agepsa.cdmx.gob.mx/cursos-de-capacitacion",
+    "https://saludnl.gob.mx/regulacion-sanitaria/cursos/curso/bph/",
+    "https://saludnl.gob.mx/regulacion-sanitaria/cursos/wp-content/uploads/2020/04/Bienvenida.pdf",
+    "https://cvc.conocer.gob.mx/moodle/course/info.php?id=4",
+    "https://capacitateparaelempleo.org/cursos/view/26",
+    "https://www.aps.cdmx.gob.mx/convocatorias/cursos/5",
+    "https://riesgossanitariosqro.gob.mx/fomento/"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "https://agepsa.cdmx.gob.mx/cursos-de-capacitacion",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-028",
+   "consulta": "OMS alimentación sana datos y cifras frutas y verduras 400 g sal 5 g azúcares libres",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.who.int/es/news-room/fact-sheets/detail/healthy-diet",
+    "https://www.who.int/es/health-topics/healthy-diet",
+    "https://iris.who.int/server/api/core/bitstreams/affe6970-1aea-4474-81f9-e72cf2d0093d/content",
+    "https://www.who.int/europe/news-room/photo-stories/item/data-and-statistics",
+    "https://extranet.who.int/ncdccs/Data/COL_B18_S23_estrategia-promocion-alimentacion-saludable.pdf",
+    "https://www.who.int/docs/default-source/healthy-diet/healthy-diet-fact-sheet-394.pdf",
+    "https://www.who.int/docs/default-source/healthy-diet/healthy-diet-fact-sheet-394.pdf?sfvrsn=69f1f9a1_2",
+    "https://cdn.who.int/media/docs/default-source/healthy-diet/healthy-diet-fact-sheet-394.pdf?sfvrsn=69f1f9a1_2&download=true",
+    "https://www.who.int/es/health-topics/nutrition",
+    "https://www.who.int/es/news-room/fact-sheets/detail/sodium-reduction"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "https://www.who.int/es/news-room/fact-sheets/detail/healthy-diet",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-030",
+   "consulta": "https://cookpad.com/mx/recetas/14827371",
+   "herramienta": "web_fetch",
+   "resultados": []
+  }
+ ],
+ "horas_totales": 11.47,
+ "costo_total_usd": 0,
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 23,
+  "usd": null,
+  "segundos": null,
+  "fetches": 78
+ }
+}
