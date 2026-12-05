@@ -1,5 +1,8 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796425591	hook-digest	-	0	-	3284	-	claude-code
 1796426077	hook-digest	-	0	-	2909	-	claude-code
 1796433962	hook-digest	-	0	-	3778	-	claude-code
+1796441396	hook-digest	-	0	-	3255	-	claude-code
+1796441501	checkpoint	EVAL-003	2	no-identity	1017	-	claude-code
