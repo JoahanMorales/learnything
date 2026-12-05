@@ -1,0 +1,22 @@
+{
+ "bench/cs50x": [
+  "J848",
+  "J888"
+ ],
+ "bench/the-odin-project": [
+  "J602",
+  "J276"
+ ],
+ "bench/full-stack-open": [
+  "J461",
+  "J202"
+ ],
+ "bench/khan-estadistica": [
+  "J184",
+  "J640"
+ ],
+ "bench/khan-educacion-financiera": [
+  "J309",
+  "J953"
+ ]
+}

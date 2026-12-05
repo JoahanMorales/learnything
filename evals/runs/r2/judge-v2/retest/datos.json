@@ -1,0 +1,15 @@
+{
+ "_nota": "Igual que ../datos.json, para la segunda calificación v2.1 de T09 y T11.",
+ "J625": {
+  "proyecto": "sin destinatario",
+  "inicia": 16,
+  "primer_pct": 2,
+  "fuente": "T11 (2.ª) · «el 16(b) … pide una \"página de conclusiones\", pero no nombra destinatario ni sitio de publicación» · «~2 % de las horas»"
+ },
+ "J934": {
+  "proyecto": "real",
+  "inicia": 1,
+  "primer_pct": 17,
+  "fuente": "T09 (2.ª) · «Hay proyecto real (usuarios y problema reales de personas cercanas, de paso 1 a 13)» · «~17 % de mis 69 h»"
+ }
+}

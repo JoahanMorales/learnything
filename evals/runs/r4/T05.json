@@ -1,0 +1,2156 @@
+{
+ "tema_id": "T05",
+ "generador": "agente-r4 (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Tema sin temario fijado: se usaron 14 bloques esenciales (mapa_temario). Supuestos: la persona ya programa (el tema es inglés para entrevistas técnicas) y tiene micrófono y celular. Primer resultado visible: paso 2, a 4.25 h de 46.45 (9 %): presentación escrita, revisada en Write & Improve y grabada, y repositorio público desde el paso 1 (2 h, 4 %). Horas: 46.45 h = 96.8 % de las 48 pedidas (4 h por semana × 12 semanas); estudio 12.6 h = 27 %. El paso 4 usa el curso de freeCodeCamp: 9 h de estudio son una estimación (6 módulos × 90 min; cada módulo de ese curso tiene del orden de 150 tareas, 151 en el primero que conté; no hay duración publicada). Pasos cuya comprobación quedó autocontenida o con persona por no poder abrir una página que lo muestre: 3 (dictado: la herramienta es del sistema operativo), 5, 7, 8, 9, 10 y 12. Comprobaciones abiertas hoy y citadas: paso 1 (documentación de GitHub, leída en el navegador), 2, 4 y 11 (Write & Improve: probado hoy, sin cuenta, con una tarea y 105 palabras; la gráfica de progreso aparece tras pulsar Check), 6 (diccionario de Cambridge, leído en el navegador porque WebFetch recibió 403), 13 (repositorio de ejemplo, leído en el navegador) y 14 (página de EF SET). Lo que no pude abrir o verificar: (a) las direcciones de módulos y tareas del curso de freeCodeCamp salieron solo del navegador, no de WebSearch ni WebFetch, así que el curso se cita por su dirección general y por tramo de módulos (las tareas sí califican con «Check your answer», visto en una tarea de escucha); (b) la lista de resultados de Write & Improve en el panel de comentarios y la clasificación exacta de errores no se vieron completos: la comprobación usa la gráfica de nivel, que sí se vio; (c) el contenido de los videos no se vio (solo título, vistas, duración y fecha; las cifras de vistas se leyeron con curl de la página de cada video el 2026-12-04); (d) la prueba de EF SET de 90 min: la página no dice si pide registro, si hay supervisión ni si el certificado abre sin cuenta; la prueba de 50 min dice en su página de inicio que solo se puede tomar una vez; (e) que el dictado del sistema distinga los pares de vocales (paso 9) no está verificado: es un indicador, no una prueba; (f) la página de Apple sobre dictado en Mac devolvió 404 al revisor G2 (WebFetch sí la leyó), por eso no se cita y la práctica solo nombra el menú; Cambridge Dictionary (leído en el navegador, WebFetch dio 403), test-english.com y el PDF del MIT de apuntes para hispanohablantes dieron 403 o pidieron sesión a WebFetch o a la búsqueda y no se usan como recurso. Fuentes descartadas por autoridad: videos de «tell me about yourself» con menos de 5,000 vistas; DevSpeak (herramienta para hispanohablantes, 0 estrellas); VOA y BBC no dieron un recurso de entrevista usable. Credencial: EF SET de 4 habilidades, gratis según su página; sin reconocimiento de empleadores. No se agregó ninguna de pago. Hay mezcla de idiomas: los recursos son casi todos en inglés (la persona quiere hablar inglés); un video en español (paso 9) y todo el texto de la ruta en español. Autoridad: el auto-chequeo marca 13 de 21 recursos (62 %) como sin señal observada porque son páginas de texto de editoriales sin vistas ni reseñas y de dominios que el script no reconoce (GitHub Docs 3, Microsoft Support 1, freeCodeCamp 1, EF 1 y Tech Interview Handbook 7, del autor de Blind 75, que es la base declarada de la preparación; 33 % de los recursos, bajo el tope de 40 %); no logré reemplazarlas por fuentes con señal observable sin perder la cobertura de la entrevista técnica.",
+ "meta": {
+  "objetivo_final": "Responder en inglés, con nivel B2 en escritura y habla comprensible, una presentación, historias STAR, preguntas de aclaración y una explicación en voz alta de un problema de código, en una entrevista técnica simulada con otra persona.",
+  "evidencia_final": "Un repositorio público de GitHub (README con intro, historias, glosario con transcripción, preguntas y registro) y un simulacro de 40 minutos puntuado con una hoja de 8 puntos (al menos 6); opcionalmente un certificado gratuito EF SET de 4 habilidades."
+ },
+ "proyecto": {
+  "titulo": "Mi kit público de entrevista técnica en inglés",
+  "entregable": "Repositorio público de GitHub tech-interview-english con un README (Intro de 60 a 75 s, tres historias STAR anonimizadas, glosario de 15 términos con transcripción fonética, preguntas al entrevistador, plantilla «Think aloud» y un «Log» con los niveles de Write & Improve), más un simulacro puntuado con una persona.",
+  "destinatario": "La persona que te hace el simulacro y quien abra el repositorio (otras personas hispanohablantes que preparan entrevistas en inglés y, si quieres, un reclutador real).",
+  "pasos": [
+   1,
+   2,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "sitio_url": "https://github.com/signup",
+  "obtenido_con": "q-035",
+  "verificado": "2026-12-04: la guía «Creating a repository for your project on GitHub» dice en Prerequisites «An account on GitHub. To sign up, go to https://github.com/signup»; el repositorio de ejemplo Interview-Science/interview-english abre sin cuenta, muestra 1.0k estrellas y un README con tablas de términos y transcripciones (sin convocatoria, no aplica).",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+   "url_ejemplo": "https://github.com/Interview-Science/interview-english",
+   "vio": "Guía: «Toggle Add README to On. Click Create repository.»; ejemplo (abierto sin sesión): README con tabla «period / full stop /ˈpɪr.i.əd/», «1.0k stars», «23 Commits». Es un artefacto parecido, no uno demostrado como hecho por una persona B1",
+   "por_que_no": null
+  },
+  "eleccion": "El alumno elige: (a) los 15 términos y las 3 historias según su especialidad (backend, frontend, datos o infraestructura); (b) el sistema de dictado (Windows o Mac); (c) quién hace de entrevistador (amigo, compañero o la plataforma Pramp si le sirve, cuya página de preguntas frecuentes habla en pasado y pide cuenta, por eso no se usa como paso obligatorio); (d) si hace el paso opcional del certificado."
+ },
+ "credenciales": [
+  {
+   "url": "https://efset.org/4-skill",
+   "nombre": "EF SET English Certificate (prueba de 4 habilidades, 90 min)",
+   "emisor": "EF SET (EF Education First)",
+   "tipo": "examen",
+   "costo_usd": 0,
+   "idioma": "en",
+   "que_prueba": "Certificado en línea de nivel CEFR según el emisor, con lectura, escucha, escritura y habla; la página no dice si hay supervisión, así que no se presenta como examen supervisado; sin reconocimiento de empleadores comprobado.",
+   "revisado": "aprox., revisado 2026-12-04",
+   "obtenido_con": "q-005"
+  }
+ ],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Línea base, repositorio público y tu presentación",
+   "pasos": [
+    1,
+    2,
+    3
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 2,
+   "titulo": "Contar tu experiencia: pasado, historias STAR y glosario",
+   "pasos": [
+    4,
+    5,
+    6
+   ],
+   "recurso_columna": "B1 English for Developers (freeCodeCamp), por tramos"
+  },
+  {
+   "n": 3,
+   "titulo": "Pensar en voz alta y explicar decisiones técnicas",
+   "pasos": [
+    7,
+    8
+   ],
+   "recurso_columna": "Coding interview cheatsheet (Tech Interview Handbook), por tramos"
+  },
+  {
+   "n": 4,
+   "titulo": "Sonar claro: pronunciación, ritmo y escritura profesional",
+   "pasos": [
+    9,
+    10,
+    11
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 5,
+   "titulo": "Simulacro, entrega y evaluación",
+   "pasos": [
+    12,
+    13,
+    14
+   ],
+   "recurso_columna": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Nivel B1 y B2 y línea base de escritura",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Medir tu escritura con la gráfica CEFR de Write & Improve",
+    "Comparar tu nivel inicial con el final"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Publicar en GitHub con Markdown",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Crear cuenta y repositorio público con README",
+    "Dar formato con encabezados, listas y tablas"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Presentación personal («Tell me about yourself»)",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Decir en 60 a 75 segundos quién eres, un proyecto con cifra y por qué ese puesto"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Dictado como espejo de pronunciación",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Usar el dictado del sistema para detectar palabras poco claras"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Narrar experiencias en pasado y presente perfecto",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Contar un proyecto pasado con pasado simple y presente perfecto"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Aclarar, opinar y condicionales de decisión",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Hacer preguntas de aclaración",
+    "Justificar decisiones con «if… would…»"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Historias STAR con cifra",
+   "prerrequisitos": [
+    "c3",
+    "c5"
+   ],
+   "objetivos": [
+    "Contar una historia con situación, tarea, acción y resultado en 130 a 160 palabras"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Glosario técnico con transcripción y acento de palabra",
+   "prerrequisitos": [
+    "c2",
+    "c4"
+   ],
+   "objetivos": [
+    "Publicar 15 términos con transcripción fonética y sílaba acentuada"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Aclarar el problema antes de programar",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Hacer 2 o 3 preguntas de aclaración y repetir el problema"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Explicar enfoque, complejidad y trade-offs en voz alta",
+   "prerrequisitos": [
+    "c9",
+    "c6"
+   ],
+   "objetivos": [
+    "Explicar fuerza bruta, complejidad y mejora con condicionales"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Vocales y sonidos que confunde un hispanohablante",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Distinguir pares como ship y sheep"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Ritmo, acento de frase y entonación",
+   "prerrequisitos": [
+    "c11"
+   ],
+   "objetivos": [
+    "Acentuar las palabras clave y usar la entonación de pregunta"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Preguntas al entrevistador y correo de seguimiento",
+   "prerrequisitos": [
+    "c3",
+    "c5"
+   ],
+   "objetivos": [
+    "Preparar 6 preguntas finales",
+    "Escribir un correo de seguimiento de nivel B2"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Simulacro completo de entrevista",
+   "prerrequisitos": [
+    "c7",
+    "c10",
+    "c12",
+    "c13"
+   ],
+   "objetivos": [
+    "Hacer un simulacro de 40 minutos y puntuarlo con una hoja de 8 puntos"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Evaluación externa del nivel",
+   "prerrequisitos": [
+    "c14"
+   ],
+   "objetivos": [
+    "Obtener un certificado gratuito de nivel en cuatro habilidades"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Diagnóstico del nivel B1 y meta B2",
+   "paso": 1
+  },
+  {
+   "subtema": "Presentación personal (tell me about yourself)",
+   "paso": 2
+  },
+  {
+   "subtema": "Dictado y pronunciación inteligible",
+   "paso": 3
+  },
+  {
+   "subtema": "Narrar experiencia en pasado y presente perfecto",
+   "paso": 4
+  },
+  {
+   "subtema": "Pedir aclaraciones, opinar y condicionales",
+   "paso": 4
+  },
+  {
+   "subtema": "Historias STAR y preguntas conductuales",
+   "paso": 5
+  },
+  {
+   "subtema": "Vocabulario técnico y su transcripción fonética",
+   "paso": 6
+  },
+  {
+   "subtema": "Aclarar el problema antes de programar",
+   "paso": 7
+  },
+  {
+   "subtema": "Explicar enfoque, complejidad y trade-offs en voz alta",
+   "paso": 8
+  },
+  {
+   "subtema": "Vocales y sonidos difíciles para hispanohablantes",
+   "paso": 9
+  },
+  {
+   "subtema": "Acento de frase, ritmo y entonación",
+   "paso": 10
+  },
+  {
+   "subtema": "Preguntas al entrevistador y correo de seguimiento",
+   "paso": 11
+  },
+  {
+   "subtema": "Simulacro completo con una persona",
+   "paso": 12
+  },
+  {
+   "subtema": "Evaluación del nivel B2 con una prueba externa",
+   "paso": 14
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c2"
+   ],
+   "objetivo": "Tener una cuenta de GitHub y un repositorio público con tu primera presentación en inglés y tu nivel de escritura de partida.",
+   "recursos": [
+    {
+     "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+     "tipo": "articulo",
+     "titulo": "Quickstart for repositories",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: los pasos exactos para crear un repositorio público con README y hacer el primer commit desde el navegador (secciones «Create a repository» y «Commit your first change») · Autoridad: es la documentación oficial de GitHub (visto en la misma página: «GitHub Docs»)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "tramo": "Create a repository y Commit your first change (727 palabras en total, ÷ 200)"
+    },
+    {
+     "url": "https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github",
+     "tipo": "articulo",
+     "titulo": "Creating an account on GitHub",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 2,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo registrarse (correo, verificación) antes de poder crear repositorios; la guía anterior da por hecha la cuenta · Autoridad: documentación oficial de GitHub (visto en la misma página: «GitHub Docs»). Es un recurso de acceso, no una segunda explicación del repositorio",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028",
+     "tramo": "Los pasos de registro (430 palabras, ÷ 200)"
+    }
+   ],
+   "practica": "Haz (~1.9 h): (1) Crea tu cuenta gratuita de GitHub siguiendo https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github y verifica tu correo (~0.25 h; mientras el correo no esté verificado GitHub no deja crear repositorios, así que si el correo tarda, sigue con el punto 3 y vuelve). (2) Crea un repositorio público llamado tech-interview-english con README y haz tu primer commit, como en https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories (~0.5 h, primera publicación). (3) Sin traductor y sin plantilla, escribe en inglés de 100 a 120 palabras: quién eres, qué programas y qué puesto buscas (~0.4 h). (4) Pega el texto en https://writeandimprove.com/workbooks : elige «W&I Business», abre una tarea de correo, pega tu texto en la caja y pulsa Check (no pide cuenta; el aviso de mínimo de palabras no impide pulsar Check) y anota el nivel que marca la gráfica «Your progress» (~0.5 h). (5) Pega el texto y la línea «Baseline: <nivel>» en el README con un commit (~0.25 h). Comprueba: abre la dirección de tu repositorio (github.com/<tu usuario>/tech-interview-english) en una ventana privada, sin sesión: se ve tu README con el texto y la línea «Baseline». La guía de GitHub que seguiste termina así: «Toggle Add README to On. Click Create repository.» (en https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories ). Riesgo: si tu cuenta es nueva, GitHub puede pedirte verificar el correo o una captcha antes de dejarte crear el repositorio; eso depende de GitHub. Sirve para: es la primera versión del proyecto, ya publicada donde va a quedar, y tu línea base para compararte en el paso 13.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "obtenido_con": "q-011",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "Toggle Add README to On. Click Create repository. Congratulations! You've successfully created your first repository, and initialized it with a README file.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.1,
+    "practica": 1.9
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Escribir y grabar una presentación de 60 a 75 segundos («Tell me about yourself») que tu texto en Write & Improve marque en B2.",
+   "recursos": [
+    {
+     "url": "https://www.techinterviewhandbook.org/self-introduction/",
+     "tipo": "articulo",
+     "titulo": "Software Engineer interviews: Crafting the perfect self introduction",
+     "autor": "Tech Interview Handbook (Yangshun Tay)",
+     "idioma": "en",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega: la estructura de la presentación (antecedentes, un proyecto con cifras, por qué esa empresa, brevedad) con dos ejemplos y su desglose · Autoridad: la portada del sitio dice «Brought to you by the author of Blind 75» (visto en https://www.techinterviewhandbook.org/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "Artículo completo, unas 1,150 palabras (÷ 200)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=aJdA4eD7rkA",
+     "tipo": "video",
+     "titulo": "How To Introduce Yourself as a Software Engineer: Tell Me About Yourself!",
+     "autor": "Leonard Thiele",
+     "idioma": "en",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo suena una presentación dicha en voz alta (ritmo, tono), que el artículo no da; se usa como demostración, no como segunda explicación de la estructura · Autoridad: 93,816 vistas observadas el 2026-12-04, publicado 2023-05-18 (visto en la página del video)",
+     "senales": {
+      "vistas": 93816,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-05-18"
+     },
+     "obtenido_con": "q-007",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.0 h): (1) Sin mirar el artículo ni el video, escribe tu presentación en inglés de 110 a 130 palabras con cuatro partes en este orden: quién eres y qué haces; un proyecto con una cifra (por ejemplo «cut load time from 4 s to 1.5 s»); por qué quieres este tipo de puesto; una frase de cierre (~0.8 h). (2) Pégala en https://writeandimprove.com/workbooks (W&I Business, una tarea de correo), pulsa Check, corrige lo que subraya y vuelve a pulsar Check, hasta tres veces (~0.4 h). (3) Grábate con el celular tres veces leyendo la versión final; elige la toma de 60 a 75 segundos medidos con cronómetro y guárdala (~0.5 h). (4) Sube el texto final al README, sección «Intro», con un commit (~0.3 h). Comprueba: en https://writeandimprove.com/workbooks la última comprobación de la versión final marca B2 en la gráfica de progreso; si marca B1, corrige y repite (máximo 3 veces) y anota el nivel que quedó. La toma elegida dura entre 60 y 75 s. Sirve para: es la sección «Intro» de tu repositorio y la respuesta que repetirás en el simulacro del paso 12; su primera toma es lo que compararás en el paso 10.",
+   "chequeo": {
+    "tipo": "autocalificador",
+    "url": "https://writeandimprove.com/workbooks",
+    "obtenido_con": "q-029",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "Task help: «Your automatic feedback will appear here after we finish checking your work.» · Your progress: «This graph shows the CEFR level for your last 10 checks in Write & Improve.»",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.22,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Usar el dictado de tu sistema como espejo de tu pronunciación y obtener tu primera lista de palabras que no se entienden.",
+   "recursos": [
+    {
+     "url": "https://support.microsoft.com/en-us/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc",
+     "tipo": "articulo",
+     "titulo": "Use voice typing to talk instead of type on your PC (Windows)",
+     "autor": "Microsoft Support",
+     "idioma": "en",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo activar el dictado con la tecla de Windows + H, el micrófono y el idioma de dictado en inglés (Windows) · Autoridad: página de soporte de Microsoft, sitio de la empresa dueña de Windows (visto en la misma página: «Microsoft Support»).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-012",
+     "tramo": "«How to start voice typing» y «How can I install a voice typing language?» (unas 400 palabras de instrucciones, ÷ 100)",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~1.75 h): (1) Activa el dictado en inglés en tu sistema (Windows: tecla Windows + H, como enseña la página de Microsoft; si usas Mac, el menú Edit > Start Dictation de tu sistema, de cuya página de ayuda no doy enlace; si usas Android o iPhone, el micrófono del teclado) y haz una prueba corta (~0.25 h). (2) Lee en voz alta, a ritmo normal y sin repetir, este guion de 53 palabras y deja que el dictado lo escriba: «Hello, my name is Ana and I build web applications. Last year I moved our API to a new database, and response time dropped from eight hundred to three hundred milliseconds. I usually work with Python, SQL and Docker. I would like to join a team that values clean code and clear communication.» Hazlo 3 veces (~0.5 h). (3) Dicta tu presentación del paso 2 dos veces y marca en rojo cada palabra que el dictado escribió mal; junta esas palabras en una lista «palabras que fallan» en tu README (~0.5 h cada vez, con revisión). Comprueba: en el guion de 53 palabras, la transcripción difiere en 5 palabras o menos del texto de arriba y «API», «database», «milliseconds», «Python» y «Docker» salen bien escritas; si no, acerca el micrófono, habla más despacio y repite; si tras tres intentos sigues con más de 5 palabras distintas, esas palabras son tu primera lista de pronunciación. Sirve para: el dictado es tu verificador de pronunciación de los pasos 6, 9 y 12, y tu lista de palabras que fallan alimenta el glosario del paso 6.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python: el guion tiene 53 palabras (len(guion.split()) = 53)"
+   },
+   "horas": {
+    "estudio": 0.1,
+    "practica": 1.75
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 2,
+   "conceptos": [
+    "c5",
+    "c6"
+   ],
+   "objetivo": "Contar experiencias en pasado, pedir aclaraciones y expresar decisiones condicionales con las formas de nivel B1 que sostienen el B2.",
+   "recursos": [
+    {
+     "url": "https://www.freecodecamp.org/learn/b1-english-for-developers/",
+     "tipo": "curso",
+     "titulo": "B1 English for Developers Certification (Beta)",
+     "autor": "freeCodeCamp",
+     "idioma": "en",
+     "minutos": 540,
+     "costo_usd": 0,
+     "por_que": "Agrega: diálogos grabados por hablantes nativos con tareas de escucha y gramática que se califican al pulsar «Check your answer», sobre vocabulario de desarrolladores; es la columna de la etapa 2 · Autoridad: curso de freeCodeCamp en su propio dominio; su artículo de lanzamiento dice «73 diálogos» grabados por hablantes nativos (visto en https://www.freecodecamp.org/news/freecodecamps-b1-english-for-developers-certification-is-now-live/). Se puede hacer sin cuenta: la página dice «Sign in to save your progress (it's free)»",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "tramo": "Seis módulos con su quiz: «Learn How to Talk About Past Experiences», «Learn How to Talk About Past Activities», «Learn How to Clarify Misunderstandings», «Learn How to Use Conditionals», «Learn How to Share Your Opinion» y «Learn How to Express Concerns». Se saltan «Describe Places and Events» y el resto",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~1.5 h): (1) Sin abrir el curso, escribe en inglés una historia de 150 palabras sobre un proyecto pasado tuyo con al menos 3 verbos en pasado simple, 2 en presente perfecto («I have worked…») y una frase condicional («If we had more time, we would…») (~0.5 h). (2) Pégala en https://writeandimprove.com/workbooks , corrige lo que subraya y vuelve a comprobar (~0.5 h). (3) Inventa una petición ambigua («Build me a report») y, sin leer, grábate haciendo 5 preguntas de aclaración con las frases del módulo «Clarify Misunderstandings»; dicta la grabación con el dictado del paso 3 (~0.5 h). Comprueba: en https://writeandimprove.com/workbooks la gráfica marca B2 y el panel de comentarios no te marca más de 3 errores en tu historia (si no, corrige y repite); y el dictado escribe tus 5 preguntas completas y con signo de interrogación. Sirve para: es el borrador de la primera historia de tu paso 5 y el material con el que pedirás aclaraciones en el paso 7.",
+   "chequeo": {
+    "tipo": "autocalificador",
+    "url": "https://writeandimprove.com/workbooks",
+    "obtenido_con": "q-029",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "«This graph shows the CEFR level for your last 10 checks in Write & Improve.» (Your progress); «Your automatic feedback will appear here after we finish checking your work.»",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 9.0,
+    "practica": 1.5
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Contar tres historias reales con el formato STAR, con una cifra y tu acción, y comprobar que otra persona las entiende.",
+   "recursos": [
+    {
+     "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
+     "tipo": "articulo",
+     "titulo": "Behavioral interviews for Software Engineers: How to prepare",
+     "autor": "Tech Interview Handbook (Yangshun Tay)",
+     "idioma": "en",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: el formato STAR(R) con un ejemplo completo, cómo organizar historias y las tres preguntas que casi siempre aparecen · Autoridad: la portada del sitio dice «Brought to you by the author of Blind 75» (visto en https://www.techinterviewhandbook.org/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-021",
+     "tramo": "«Learn the STAR answer format», «Organize your key stories» y «Prepare answers to the Big Three Questions» (unas 900 palabras, ÷ 200)"
+    },
+    {
+     "url": "https://www.techinterviewhandbook.org/behavioral-questions/",
+     "tipo": "articulo",
+     "titulo": "The 30 most common Software Engineer behavioral interview questions",
+     "autor": "Tech Interview Handbook (Yangshun Tay)",
+     "idioma": "en",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: las preguntas reales sobre las que escribirás tus historias (conflicto, plazo, problema técnico difícil) · Autoridad: la portada del sitio dice «Brought to you by the author of Blind 75» (visto en https://www.techinterviewhandbook.org/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-002",
+     "tramo": "Lista completa (unas 1,400 palabras, ÷ 200)",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~3.0 h): (1) De la lista de https://www.techinterviewhandbook.org/behavioral-questions/ elige estas tres preguntas: «Tell me about a time when you had a conflict with a co-worker.», «Tell me about a time you met a tight deadline.» y «What is the hardest technical problem you have run into?». Para cada una escribe en inglés una historia STAR de 130 a 160 palabras con verbos de acción en «I» y una cifra; cambia los nombres de personas y empresa por «a teammate» o «my previous company» (no publiques datos de otras personas) (~1.5 h; parte puede salir de tu borrador del paso 4). (2) Para cada historia escribe en una tarjeta 3 preguntas con su respuesta correcta: qué problema había, qué hiciste tú, qué cifra cambió (~0.3 h). (3) Léele cada historia en voz alta a una persona que no la haya visto y pídele que conteste las 3 preguntas sin mirar el texto (~0.75 h en total para conseguir a la persona y hacer la sesión). (4) Corrige la parte que no entendió y sube las tres historias a un archivo stories.md del repositorio (~0.45 h). Comprueba: la persona contesta bien las 3 preguntas de al menos 2 de las 3 historias, comparando con tus tarjetas; en cada historia que falle, reescribe esa parte y vuelve a leérsela. Sirve para: es la sección «Stories» de tu repositorio y lo que contestarás en el simulacro del paso 12.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.19,
+    "practica": 3.0
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c8",
+    "c2"
+   ],
+   "objetivo": "Ordenar el repositorio con Markdown y publicar un glosario de 15 términos técnicos con su transcripción fonética y su sílaba acentuada.",
+   "recursos": [
+    {
+     "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github",
+     "tipo": "articulo",
+     "titulo": "Quickstart for writing on GitHub",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega: sintaxis de Markdown para encabezados, listas y tablas, que usarás para el README y el glosario · Autoridad: documentación oficial de GitHub (visto en la misma página: «GitHub Docs»)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "tramo": "Encabezados, listas, tablas y «Saving your work» (unas 600 palabras con código, ÷ 100)",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~2.4 h): (1) Reordena el README con encabezados «Intro», «Stories», «Glossary», «Questions to ask» y «Log» y enlaza stories.md (~0.4 h). (2) Haz un glosario de 15 términos de tu trabajo (por ejemplo algorithm, database, queue, deploy, repository) en una tabla con tres columnas: término, transcripción fonética en inglés americano y sílaba con el acento principal. Para cada término abre su entrada en el sitio de diccionario de Cambridge (dictionary.cambridge.org/dictionary/english/ seguido de la palabra) y copia la transcripción (~1.25 h, 5 min por término). (3) Dicta los 15 términos uno por uno con el dictado del paso 3 y marca los que salen mal (~0.4 h). (4) Haz commit y revisa que la tabla se vea bien en el repositorio (~0.35 h). Comprueba: tu fila de «algorithm» coincide con la que publica https://dictionary.cambridge.org/dictionary/english/algorithm : /ˈæl.ɡər.ɪ.ðəm/, con el acento en la primera sílaba; revisa las otras 14 contra sus entradas; y al menos 12 de los 15 términos salen bien escritos en el dictado. Sirve para: es la sección «Glossary» de tu repositorio y la lista que practicarás en el paso 9.",
+   "chequeo": {
+    "tipo": "dato_conocido",
+    "url": "https://dictionary.cambridge.org/dictionary/english/algorithm",
+    "obtenido_con": "q-022",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "algorithm: /ˈæl.ɡər.ɪ.ðəm/ (Reino Unido y EE. UU.); «a set of mathematical instructions or rules that, especially if given to a computer, will help to calculate an answer to a problem»",
+    "origen": "copiado de https://dictionary.cambridge.org/dictionary/english/algorithm"
+   },
+   "horas": {
+    "estudio": 0.1,
+    "practica": 2.4
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 3,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Hacer dos o tres preguntas de aclaración en inglés antes de programar y repetir el problema con tus palabras, con una persona que juega de entrevistador.",
+   "recursos": [
+    {
+     "url": "https://www.techinterviewhandbook.org/coding-interview-cheatsheet/",
+     "tipo": "articulo",
+     "titulo": "Coding interview cheatsheet: Best practices before, during and after",
+     "autor": "Tech Interview Handbook (Yangshun Tay)",
+     "idioma": "en",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué preguntas de aclaración hacer, cómo repetir el problema y cómo hablar mientras escribes código · Autoridad: la portada del sitio dice «Brought to you by the author of Blind 75» (visto en https://www.techinterviewhandbook.org/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "tramo": "«What to do during your coding interview», puntos 2 a 6 (se salta el punto 1, la presentación del paso 2): unas 1,440 palabras, ÷ 200"
+    },
+    {
+     "url": "https://m.youtube.com/watch?pp=ygUNI2dvb2dsZWNvZGluZw%3D%3D&v=21pmwl0hrME",
+     "tipo": "video",
+     "titulo": "Google India Engineers in a Mock Coding Interview",
+     "autor": "Life at Google",
+     "idioma": "en",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega: un ejemplo oído de la secuencia aclarar, explicar y programar con subtítulos; se usa como demostración, sin exigir entenderlo todo (está por encima de B1, por eso se ve con subtítulos) · Autoridad: 264,566 vistas observadas el 2026-12-04, publicado 2023-06-21 (visto en la página del video)",
+     "senales": {
+      "vistas": 264566,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-06-21"
+     },
+     "obtenido_con": "q-006",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.5 h): (1) Escribe una tarjeta con 5 frases de aclaración propias en inglés, por ejemplo «Is the input sorted?» o «Can the input be empty?», y la frase para repetir el problema («So you want me to…, is that right?») (~0.5 h). (2) Prepara una hoja de respuestas para tu compañero con el problema «palindrome checker» y esta regla: «ignora mayúsculas, espacios y signos de puntuación» (~0.25 h). (3) Haz una sesión de 30 a 45 minutos con una persona que lea el problema, conteste solo lo que le preguntes y te dicte las 6 entradas de la tabla de abajo (~0.75 h, incluye conseguir a la persona). (4) Programa tu solución en tu lenguaje y pruébala con las 6 entradas (~0.5 h). (5) Revisa la grabación de la sesión y commit de tu tarjeta al repositorio (~0.5 h). Tabla esperada (calculada con Python): «KAYAK» → true; «MOUSE» → false; «Racecar» → true; «A man, a plan, a canal: Panama» → true; «» (vacío) → true; «ab» → false. Comprueba: tu compañero marca en la hoja que hiciste al menos 2 preguntas de aclaración antes de escribir código, que repetiste el problema con tus palabras, y que dijiste en voz alta las 6 salidas de la tabla sin equivocarte; si falla algo, repite la sesión con otra entrada. Sirve para: es la tarjeta «Think aloud» del repositorio y la habilidad que se evalúa en el simulacro del paso 12.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python: es_palindromo(texto) ignorando mayúsculas y signos; «KAYAK» y «MOUSE» también están en https://www.techinterviewhandbook.org/coding-interview-cheatsheet/"
+   },
+   "horas": {
+    "estudio": 0.44,
+    "practica": 2.5
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 3,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Explicar en voz alta un enfoque de fuerza bruta, su complejidad y una mejora, usando condicionales para justificar decisiones.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=V8DGdPkBBxg",
+     "tipo": "video",
+     "titulo": "A Jane Street Software Engineering Mock Interview with Grace and Nolen",
+     "autor": "Jane Street",
+     "idioma": "en",
+     "minutos": 37,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo dos ingenieros razonan en voz alta, comparan enfoques y prueban casos, para que copies la forma, no el contenido (está por encima de B1; se ve con subtítulos y a pausas) · Autoridad: 680,307 vistas observadas el 2026-12-04, publicado 2023-02-27 (visto en la página del video)",
+     "senales": {
+      "vistas": 680307,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-02-27"
+     },
+     "obtenido_con": "q-006"
+    }
+   ],
+   "practica": "Haz (~2.5 h): (1) Programa «Two Sum» en tu lenguaje de dos formas: fuerza bruta con dos ciclos y con un diccionario o mapa hash, y agrega un contador de comparaciones o búsquedas a cada una (~0.6 h). (2) Grábate 4 o 5 minutos explicando en inglés, sin mirar tu código: repites el problema, das la fuerza bruta con su complejidad, propones la mejora, usas al menos dos condicionales («If the array were sorted, I would use two pointers», «If memory were limited, I would…») y pruebas un caso (~0.6 h, 3 tomas). (3) Dicta la grabación con el dictado del paso 3 y marca en la transcripción dónde dices cada una de estas partes: repetir, fuerza bruta, complejidad, mejora, condicional, caso de prueba (~0.9 h). (4) Sube la plantilla «Think aloud» con tus frases al README (~0.4 h). Comprueba (resultados calculados con Python): con [2, 7, 11, 15] y objetivo 9 ambas dan [0, 1] (fuerza bruta: 1 comparación; mapa: 2 búsquedas); con [3, 2, 4] y 6 dan [1, 2] (3 y 3); con [3, 3] y 6 dan [0, 1] (1 y 2); con [1, 2, 3] y 7 no hay solución (3 y 3); y con los números 0 a 999 y objetivo −1 (sin solución) la fuerza bruta hace 499,500 comparaciones y el mapa 1,000 búsquedas. Tus contadores deben dar esos números, y en la transcripción deben aparecer las 6 partes. Sirve para: es la parte de explicación técnica del repositorio y del simulacro del paso 12.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python: dos_sumas_fuerza_bruta y dos_sumas_mapa con contadores sobre los 5 casos"
+   },
+   "horas": {
+    "estudio": 0.78,
+    "practica": 2.5
+   }
+  },
+  {
+   "n": 9,
+   "etapa": 4,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Distinguir y producir los pares de vocales que más confunde un hispanohablante y acentuar bien tus 15 términos técnicos.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=O57QgP_o7QA",
+     "tipo": "video",
+     "titulo": "Word Stress: Sentence Position -- American English Pronunciation",
+     "autor": "Rachel's English",
+     "idioma": "en",
+     "minutos": 3,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué palabra de una frase lleva el acento principal y cómo se oye · Autoridad: 99,334 vistas observadas el 2026-12-04 (visto en la página del video). Publicado en 2010: la pronunciación y el acento no envejecen, por eso se conserva",
+     "senales": {
+      "vistas": 99334,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2010-11-30"
+     },
+     "obtenido_con": "q-017"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Yb9B4ksNru8",
+     "tipo": "video",
+     "titulo": "Vocales largas y cortas en INGLÉS / Fonética",
+     "autor": "Alejo Lopera Inglés",
+     "idioma": "es",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: explicado en español, la diferencia entre vocales largas y cortas que el español no tiene (ship / sheep) · Autoridad: 134,313 vistas observadas el 2026-12-04 (visto en la página del video). Publicado en 2018; la fonética no envejece",
+     "senales": {
+      "vistas": 134313,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018-05-01"
+     },
+     "obtenido_con": "q-025",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.9 h): (1) Lee en voz alta, con el dictado del paso 3, estas 6 frases: «I saw a sheep on the ship.» «Please leave the file where it should live.» «A fool filled the queue until it was full.» «We beat the deadline by one bit.» «Please sit in this seat.» «Turn off the heat, I hit the wrong button.» (~0.7 h). (2) Para cada palabra que el dictado cambió, haz 10 repeticiones lentas del par mínimo y vuelve a leer la frase (~0.8 h). (3) En tu glosario del paso 6, escribe en mayúsculas la sílaba acentuada de cada término y léelos en voz alta con el dictado (~0.5 h). (4) Escribe 5 frases de entrevista con 5 de tus términos y dicta cada una dos veces (~0.5 h). (5) Commit del glosario corregido (~0.4 h). Comprueba: en las 6 frases hay 12 palabras clave (sheep, ship, leave, live, fool, full, beat, bit, sit, seat, heat, hit); el dictado debe escribir bien al menos 9 de las 12 en una lectura seguida, y las 5 frases de entrevista deben salir completas; si no, repite el punto 2 con las que fallan. Sirve para: es la mejora de tu glosario y de la inteligibilidad que se evalúa en el simulacro del paso 12.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python: las 6 frases contienen las 12 palabras clave listadas (conteo hecho con un script)"
+   },
+   "horas": {
+    "estudio": 0.17,
+    "practica": 2.9
+   }
+  },
+  {
+   "n": 10,
+   "etapa": 4,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Poner el acento en las palabras clave de una frase y usar la entonación de pregunta y de afirmación, y comprobar con oyentes que se nota.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=dUWCvEpS0KY",
+     "tipo": "video",
+     "titulo": "Questions vs. Statements: American English Pronunciation",
+     "autor": "Rachel's English",
+     "idioma": "en",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: la entonación que sube o baja en preguntas y afirmaciones, que el paso 9 no cubre · Autoridad: 133,466 vistas observadas el 2026-12-04 (visto en la página del video). Publicado en 2010: la entonación no envejece",
+     "senales": {
+      "vistas": 133466,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2010-06-08"
+     },
+     "obtenido_con": "q-017"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=EdeZp0n0JHw",
+     "tipo": "video",
+     "titulo": "B2 First Speaking test - Victoria and Edward | Cambridge English",
+     "autor": "English with Cambridge",
+     "idioma": "en",
+     "minutos": 14,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo suena una conversación de nivel B2, para que tengas una referencia de ritmo y de turnos (el formato exacto puede haber cambiado desde 2014) · Autoridad: 4,634,695 vistas observadas el 2026-12-04, publicado 2014-07-21 (visto en la página del video)",
+     "senales": {
+      "vistas": 4634695,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2014-07-21"
+     },
+     "obtenido_con": "q-009",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.5 h): (1) Escribe estas 6 frases y subraya antes de grabar las 2 palabras que vas a acentuar en cada una: «I reduced the load time by sixty percent.» (reduced, sixty); «We chose a queue, not a cron job.» (queue, cron); «My team deployed the fix on Friday.» (deployed, fix); «I would ask about the input size first.» (ask, input); «The result was a thirty percent drop in errors.» (thirty, errors); «Can you repeat the second requirement?» (repeat, second) (~0.4 h). (2) Grábate leyéndolas, y di la última una vez como pregunta (entonación que sube) y otra como afirmación (que baja) (~0.4 h). (3) Con una persona que no vea tus subrayados, pídele que anote cuáles 2 palabras de cada frase oyó más fuertes y cuál versión de la última sonó a pregunta (~0.75 h, incluye conseguirla). (4) Vuelve a grabar tu presentación del paso 2 aplicando acento y entonación, y dale a la misma persona o a otra las dos tomas, la del paso 2 y la nueva, sin decir cuál es cuál, para que elija la más clara (~0.5 h). (5) Anota resultados y commit al «Log» (~0.45 h). Comprueba: la persona acierta al menos 8 de las 12 palabras acentuadas, identifica bien la versión de pregunta y de afirmación, y elige la toma nueva como la más clara; si elige la vieja, repite el punto 4 más despacio. Sirve para: es la mejora de tu presentación y el criterio de claridad del simulacro del paso 12; vuelve a poner a prueba lo que grabaste en el paso 2.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.39,
+    "practica": 2.5
+   }
+  },
+  {
+   "n": 11,
+   "etapa": 4,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Preparar preguntas para el entrevistador y escribir un correo de seguimiento de nivel B2.",
+   "recursos": [
+    {
+     "url": "https://www.techinterviewhandbook.org/final-questions/",
+     "tipo": "articulo",
+     "titulo": "Software Engineer interviews: Best end of interview questions to ask",
+     "autor": "Tech Interview Handbook (Yangshun Tay)",
+     "idioma": "en",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: preguntas para el final de la entrevista agrupadas por tema (trabajo técnico, puesto, cultura, equipo, rumbo) · Autoridad: la portada del sitio dice «Brought to you by the author of Blind 75» (visto en https://www.techinterviewhandbook.org/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-034",
+     "tramo": "Artículo completo, unas 1,050 palabras (÷ 200)"
+    }
+   ],
+   "practica": "Haz (~2.3 h): (1) De las listas de https://www.techinterviewhandbook.org/final-questions/ elige 5 preguntas, reescribe 2 con tus palabras y agrega 1 propia sobre el producto de la empresa a la que aspiras (~0.5 h). (2) Sin plantilla, escribe un correo de seguimiento de 120 a 150 palabras para después de una entrevista: agradeces, mencionas un tema concreto de la conversación y preguntas por los siguientes pasos; no pongas nombres reales (~0.6 h). (3) Pégalo en https://writeandimprove.com/workbooks , corrige lo que subraya y repite hasta dos veces (~0.7 h). (4) Sube a «Questions to ask» tus 6 preguntas y a «Log» el correo ya corregido, con un commit (~0.5 h). Comprueba: en https://writeandimprove.com/workbooks la última comprobación del correo marca B2 en la gráfica; si marca B1, corrige y repite una vez más. Sirve para: es la sección «Questions to ask» del repositorio y los dos últimos minutos del simulacro del paso 12.",
+   "chequeo": {
+    "tipo": "autocalificador",
+    "url": "https://writeandimprove.com/workbooks",
+    "obtenido_con": "q-029",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "«This graph shows the CEFR level for your last 10 checks in Write & Improve.»; «Create a profile to keep your awards safe.» (la herramienta funciona sin perfil)",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.09,
+    "practica": 2.3
+   }
+  },
+  {
+   "n": 12,
+   "etapa": 5,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Hacer un simulacro completo de unos 40 minutos con una persona y conseguir una puntuación de 6 de 8 con su hoja.",
+   "recursos": [
+    {
+     "url": "https://www.techinterviewhandbook.org/behavioral-interview-rubrics/",
+     "tipo": "articulo",
+     "titulo": "How candidates are evaluated in behavioral interviews at top tech companies",
+     "autor": "Tech Interview Handbook (Yangshun Tay)",
+     "idioma": "en",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: las áreas que puntúa un entrevistador (motivación, iniciativa, perseverancia, comunicación) para armar la hoja de puntuación · Autoridad: la portada del sitio dice «Brought to you by the author of Blind 75» (visto en https://www.techinterviewhandbook.org/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-021",
+     "tramo": "Artículo completo, unas 1,300 palabras (÷ 200)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=svghH8P1uG4",
+     "tipo": "video",
+     "titulo": "Mock Coding interview with a Google Software Engineer",
+     "autor": "PKodes",
+     "idioma": "en",
+     "minutos": 37,
+     "costo_usd": 0,
+     "por_que": "Agrega: una entrevista completa con ingeniero de software como modelo de la secuencia entera; se usa como demostración, sin exigir entenderla toda · Autoridad: 10,292 vistas observadas el 2026-12-04, publicado 2025-11-02 (visto en la página del video)",
+     "senales": {
+      "vistas": 10292,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-11-02"
+     },
+     "obtenido_con": "q-006",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~4.3 h): (1) Prepara una hoja de 8 puntos para tu compañero (abajo) y un problema nuevo que no hayas practicado, «valid anagram» (~0.6 h). (2) Practica el problema nuevo y la pregunta nueva «Tell me about a time you disagreed with a decision» (no preparada antes) por tu cuenta (~1.2 h). (3) Haz un simulacro de unos 40 minutos con una persona: tu presentación del paso 2, dos preguntas conductuales (una de tus historias del paso 5 y la nueva), el problema nuevo con aclaraciones y complejidad (pasos 7 y 8) y tus 2 preguntas finales del paso 11; grábalo con el consentimiento de la persona (~0.9 h, incluye conseguirla). (4) Califícate con la hoja y compara con la de tu compañero (~0.6 h). (5) Repite grabando la respuesta más débil (~0.6 h). (6) Sube la hoja y el resultado al «Log» con un commit (~0.4 h). Hoja de 8 puntos (1 punto cada uno): presentación de 90 s o menos; 2 o más preguntas de aclaración antes de programar; repites el problema; das la fuerza bruta con su complejidad; das la complejidad final; una historia con una cifra y una acción tuya; haces 2 preguntas al final; tu compañero resume en una frase tu respuesta nueva y coincide con la intención que escribiste antes. Datos para «valid anagram» (calculados con Python): «listen» y «silent» → true; «rat» y «car» → false. Comprueba: tu compañero suma al menos 6 de los 8 puntos; los que no sumes son tu lista de arreglos para el paso 13. Sirve para: es el ensayo real de todo el proyecto y vuelve a poner a prueba tu presentación del paso 2 y tus historias del paso 5 (3 pasos atrás o más).",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python: es_anagrama('listen','silent') = True; es_anagrama('rat','car') = False"
+   },
+   "horas": {
+    "estudio": 0.89,
+    "practica": 4.3
+   }
+  },
+  {
+   "n": 13,
+   "etapa": 5,
+   "conceptos": [
+    "c14",
+    "c1"
+   ],
+   "objetivo": "Cerrar el repositorio público, compararlo con tu línea base y entregarlo a dos personas con una reflexión corta.",
+   "recursos": [
+    {
+     "url": "https://www.techinterviewhandbook.org/coding-interview-rubrics/",
+     "tipo": "articulo",
+     "titulo": "How candidates are evaluated in coding interviews at top tech companies",
+     "autor": "Tech Interview Handbook (Yangshun Tay)",
+     "idioma": "en",
+     "minutos": 3,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se decide la nota final y los niveles de «Communication» (de «Strong hire» a «Strong no hire»), para autoevaluarte contra criterios externos; no repite las listas de hacer y no hacer del paso 7 · Autoridad: la portada del sitio dice «Brought to you by the author of Blind 75» (visto en https://www.techinterviewhandbook.org/)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "tramo": "«Candidate scoring methodology», «How does your score impact the result?» y el criterio «Communication» (unas 500 palabras, ÷ 200)",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~2.1 h): (1) Sin plantilla, escribe en inglés una respuesta de 150 palabras a una pregunta nueva, «Tell me about a time you learned something quickly», con formato STAR, y pásala por https://writeandimprove.com/workbooks (~0.6 h). (2) Ordena el repositorio: «Intro», «Stories», «Glossary» (con columna de transcripción), «Questions to ask», «Think aloud» y «Log» con tu línea base del paso 1 y el nivel final (~0.5 h). (3) Escribe en el README una reflexión de 5 líneas: qué aprendí, qué cambiaría, qué falló en el simulacro (~0.3 h). (4) Envía la dirección del repositorio a 2 personas y pídeles que la abran en una ventana privada y te dejen un comentario sobre qué se entiende y qué no (~0.4 h). (5) Corrige según sus comentarios (~0.3 h). Comprueba: abres tu repositorio en una ventana privada y el README tiene las 6 secciones, una tabla de glosario con columna de transcripción como la que muestra el repositorio de ejemplo https://github.com/Interview-Science/interview-english , y la gráfica de Write & Improve muestra B2 en al menos 2 de tus últimas 3 comprobaciones (si usas otro navegador la gráfica empieza de cero: dilo en el «Log»). Sirve para: es la entrega final del proyecto y la comparación con tu línea base del paso 1.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://github.com/Interview-Science/interview-english",
+    "obtenido_con": "q-016",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "README: «.\tperiod / full stop\t/ˈpɪr.i.əd/», «,\tcomma\t/ˈkɑː.mə/» (tabla de términos con pronunciación); «1.0k stars»; «23 Commits»",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.05,
+    "practica": 2.1
+   }
+  },
+  {
+   "n": 14,
+   "etapa": 5,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Opcional: sacar un certificado gratuito de nivel de inglés en cuatro habilidades y compararlo con tu línea base.",
+   "opcional": true,
+   "recursos": [
+    {
+     "url": "https://www.efset.org/cefr/intermediate-english/",
+     "tipo": "articulo",
+     "titulo": "Upper intermediate and intermediate level English study tips",
+     "autor": "EF SET (EF Education First)",
+     "idioma": "en",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué cubre el nivel B1/B2 en la escala de EF y consejos para llegar al examen (leer, escuchar, ensayar entrevistas) sin repetir lo que enseña la ruta · Autoridad: página del emisor de la prueba (visto en la misma página: «EF SET»); el resultado de cualquier prueba es «según el emisor»",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-031",
+     "tramo": "Sección «Practicing Intermediate English» (unas 900 palabras de la página, ÷ 200)",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~2.2 h): (1) Haz la prueba de práctica de 15 minutos en https://www.efset.org/quick-check/ (se puede repetir; da una estimación de principiante, intermedio o avanzado) (~0.25 h). (2) Prepara un lugar silencioso, el micrófono y la cámara si los pide, y entra a https://efset.org/4-skill : son 90 minutos gratis con lectura, escucha, escritura y habla (~0.25 h de preparación y ~1.5 h de prueba; si la plataforma te pide registrarte, créalo con tu correo, ~0.15 h). (3) Copia la dirección de tu certificado al «Log» del repositorio, junto con tu nivel (~0.05 h). Comprueba: obtienes un certificado con el nivel por habilidad y una dirección propia; la página de la prueba no dice si esa dirección abre sin cuenta ni si la prueba tiene supervisión, y el resultado puede verse solo dentro de tu cuenta: dilo en el «Log» según lo que veas. Sirve para: es una medida externa de tu nivel de lectura, escucha, escritura y habla frente a la línea base de escritura del paso 1.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://efset.org/4-skill",
+    "obtenido_con": "q-005",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "«Certify all your English skills at once: speaking, writing, listening and reading.»; «Like all our tests, this one is 100% free»; «Instantly get a personalized EF SET Certificate that proves your level»",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.08,
+    "practica": 2.2
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "cuenta de GitHub",
+    "crear repositorio con README",
+    "commit en el navegador",
+    "Write & Improve con Check",
+    "escribir 100 a 120 palabras en inglés"
+   ],
+   "visto_en": [
+    "paso 1 · «Creating an account on GitHub», pasos de registro",
+    "paso 1 · «Quickstart for repositories», «Create a repository» y «Commit your first change»",
+    "paso 1 · la práctica enseña a usar Write & Improve (elegir tarea, pegar, Check), probado hoy sin cuenta"
+   ],
+   "pide": "La guía «Creating a repository for your project on GitHub» confirma que hace falta cuenta («Prerequisites: An account on GitHub»); el aviso de 180 a 300 palabras de la tarea no impide pulsar Check (probado hoy con 105 palabras)."
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "estructura de la presentación",
+    "Write & Improve",
+    "grabar con el celular",
+    "commit al README"
+   ],
+   "visto_en": [
+    "paso 2 · TIH «Crafting the perfect self introduction», «Make an elevator pitch»",
+    "paso 1 · uso de Write & Improve",
+    "paso 1 · commit"
+   ],
+   "pide": "Ningún ejercicio citado por número."
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "dictado del sistema (Windows+H o Edit > Start Dictation)",
+    "guion de 53 palabras",
+    "lista de palabras que fallan"
+   ],
+   "visto_en": [
+    "paso 3 · Microsoft «How to start voice typing»: «Press Windows key+H on a hardware keyboard»",
+    "paso 3 · en Mac, Edit > Start Dictation (página de Apple leída con WebFetch, no citada porque devolvió 404 al revisor G2)"
+   ],
+   "pide": "Micrófono e internet; Microsoft dice «you'll need to be connected to the internet, have a working microphone, and have your cursor in a text box»."
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "pasado simple y presente perfecto",
+    "frases de aclaración",
+    "condicionales",
+    "dictado",
+    "Write & Improve"
+   ],
+   "visto_en": [
+    "paso 4 · fCC módulos «Talk About Past Experiences» y «Past Activities»",
+    "paso 4 · fCC «Clarify Misunderstandings»",
+    "paso 4 · fCC «Use Conditionals»",
+    "paso 3 · dictado",
+    "paso 1 · Write & Improve"
+   ],
+   "pide": "Las tareas de fCC se califican con «Check your answer» (abierto hoy: tarea de escucha con 4 opciones y «Explanation»); funciona sin cuenta, el progreso solo se guarda con cuenta."
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "formato STAR",
+    "preguntas conductuales",
+    "pasado simple",
+    "una persona que escuche",
+    "archivo stories.md"
+   ],
+   "visto_en": [
+    "paso 5 · TIH «Learn the STAR answer format»",
+    "paso 5 · TIH lista de 30 preguntas",
+    "paso 4 · pasado y presente perfecto",
+    "paso 1 y 6 · commit y Markdown (el archivo es texto plano)"
+   ],
+   "pide": "Las 3 preguntas están en la lista de TIH (abierta hoy)."
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "tablas en Markdown",
+    "transcripción fonética (IPA)",
+    "acento de palabra",
+    "dictado"
+   ],
+   "visto_en": [
+    "paso 6 · «Quickstart for writing on GitHub», «Adding a table»",
+    "paso 6 · entradas del diccionario de Cambridge (muestran la transcripción)",
+    "paso 9 · el acento se profundiza después con Rachel's English"
+   ],
+   "pide": "Leer los símbolos fonéticos: el propio diccionario los muestra con audio; la práctica solo pide copiarlos y marcar la sílaba acentuada, que el diccionario indica con ˈ."
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "frases de aclaración",
+    "problema palindrome checker",
+    "tabla de 6 entradas",
+    "tu lenguaje de programación"
+   ],
+   "visto_en": [
+    "paso 7 · TIH cheatsheet punto 2 «Upon receiving the question, make clarifications»",
+    "paso 4 · frases de aclaración del módulo de fCC"
+   ],
+   "pide": "Programar un verificador de palíndromos es previo al tema (se asume programación; la ruta es de inglés para entrevistas)."
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "Two Sum",
+    "contadores",
+    "condicionales",
+    "dictado",
+    "plantilla Think aloud"
+   ],
+   "visto_en": [
+    "paso 7 · TIH cheatsheet punto 3 «Work out and optimize your approach»",
+    "paso 4 · fCC «Use Conditionals»",
+    "paso 3 · dictado"
+   ],
+   "pide": "Programar Two Sum con ciclos y con mapa; se asume que el alumno programa."
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "pares mínimos",
+    "acento de palabra",
+    "dictado",
+    "glosario"
+   ],
+   "visto_en": [
+    "paso 9 · Alejo Lopera «Vocales largas y cortas»",
+    "paso 9 · Rachel's English «Word Stress: Sentence Position»",
+    "paso 3 · dictado",
+    "paso 6 · glosario"
+   ],
+   "pide": "Nada fuera de la ruta."
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "acento de frase",
+    "entonación de pregunta",
+    "una persona que escuche",
+    "grabación del paso 2"
+   ],
+   "visto_en": [
+    "paso 10 · Rachel's English «Questions vs. Statements»",
+    "paso 9 · acento de palabra",
+    "paso 2 · toma de la presentación"
+   ],
+   "pide": "Las 6 frases y sus palabras acentuadas están escritas en la práctica."
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "preguntas finales",
+    "correo formal",
+    "Write & Improve"
+   ],
+   "visto_en": [
+    "paso 11 · TIH «Best end of interview questions to ask»",
+    "paso 1 · Write & Improve"
+   ],
+   "pide": "Nada fuera de la ruta."
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "hoja de 8 puntos",
+    "problema valid anagram",
+    "presentación",
+    "historias",
+    "aclaración",
+    "complejidad",
+    "preguntas finales"
+   ],
+   "visto_en": [
+    "paso 12 · TIH «How candidates are evaluated in behavioral interviews»",
+    "paso 2 · presentación",
+    "paso 5 · historias",
+    "paso 7 y 8 · aclarar y complejidad",
+    "paso 11 · preguntas finales"
+   ],
+   "pide": "El problema «valid anagram» es nuevo pero usa solo lo de los pasos 7 y 8 (conteo de letras con un mapa)."
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "STAR sin plantilla",
+    "README completo",
+    "Write & Improve",
+    "ejemplo de repositorio"
+   ],
+   "visto_en": [
+    "paso 5 · STAR",
+    "paso 6 · Markdown",
+    "paso 13 · TIH «Candidate scoring methodology» y criterio «Communication»"
+   ],
+   "pide": "El repositorio de ejemplo se abrió hoy: README con tabla de términos y transcripciones."
+  },
+  {
+   "paso": 14,
+   "usa": [
+    "prueba de EF SET de 4 habilidades",
+    "micrófono",
+    "registro posible"
+   ],
+   "visto_en": [
+    "paso 14 · EF «Practicing Intermediate English»",
+    "paso 3 · micrófono"
+   ],
+   "pide": "La página de la prueba dice 90 minutos, gratis, 4 habilidades; no dice si exige registro (declarado en la práctica)."
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "Quickstart for repositories",
+   "ideas": [
+    "crear repositorio con README",
+    "primer commit"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 1,
+   "recurso": "Creating an account on GitHub",
+   "ideas": [
+    "registro y verificación de correo"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna (acceso, no repite el repositorio)"
+  },
+  {
+   "paso": 2,
+   "recurso": "TIH Self introduction",
+   "ideas": [
+    "estructura de la presentación",
+    "ejemplos con desglose"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 2,
+   "recurso": "Video Leonard Thiele (5:56)",
+   "ideas": [
+    "presentación hablada (según su título)"
+   ],
+   "ya_explicadas": [
+    "estructura de la presentación (si el video la repite)"
+   ],
+   "accion": "se deja como demostración oída (funcion demostracion); no se pide estudiar la estructura de nuevo. No pude ver su contenido, solo título y vistas"
+  },
+  {
+   "paso": 3,
+   "recurso": "Microsoft voice typing",
+   "ideas": [
+    "activar el dictado en Windows"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 4,
+   "recurso": "fCC B1 (seis módulos)",
+   "ideas": [
+    "pasado y presente perfecto",
+    "aclaraciones",
+    "condicionales",
+    "opinar y expresar preocupaciones"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a seis módulos; se saltan «Describe Places and Events» y el resto del curso, que no sirven al proyecto"
+  },
+  {
+   "paso": 5,
+   "recurso": "TIH Behavioral interviews",
+   "ideas": [
+    "formato STAR(R)",
+    "organizar historias",
+    "las tres preguntas"
+   ],
+   "ya_explicadas": [
+    "«tell me about yourself» (paso 2)"
+   ],
+   "accion": "tramo recortado: se salta lo que habla de autopresentación; se citan solo STAR, historias y Big Three"
+  },
+  {
+   "paso": 5,
+   "recurso": "TIH 30 preguntas conductuales",
+   "ideas": [
+    "lista de preguntas por empresa"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna (funcion ejercicios: son las preguntas a contestar)"
+  },
+  {
+   "paso": 6,
+   "recurso": "Quickstart for writing on GitHub",
+   "ideas": [
+    "Markdown: encabezados, listas, tablas"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a encabezados, listas y tablas; se salta README de perfil, imágenes y secciones plegables"
+  },
+  {
+   "paso": 7,
+   "recurso": "TIH Coding interview cheatsheet",
+   "ideas": [
+    "aclarar",
+    "enfoque",
+    "programar hablando",
+    "casos de prueba",
+    "cierre"
+   ],
+   "ya_explicadas": [
+    "presentación (punto 1, paso 2)"
+   ],
+   "accion": "tramo recortado: puntos 2 a 6, se salta el punto 1"
+  },
+  {
+   "paso": 7,
+   "recurso": "Google India mock coding interview",
+   "ideas": [
+    "aclarar, explicar, programar (según su descripción)"
+   ],
+   "ya_explicadas": [
+    "aclarar y explicar (cheatsheet)"
+   ],
+   "accion": "demostración oída, no explicación; sin obligación de entenderlo todo"
+  },
+  {
+   "paso": 8,
+   "recurso": "Jane Street mock interview",
+   "ideas": [
+    "razonar en voz alta",
+    "comparar enfoques",
+    "probar casos"
+   ],
+   "ya_explicadas": [
+    "aclarar y explicar (pasos 7)"
+   ],
+   "accion": "uso como modelo único del paso; no hay otro recurso que explique lo mismo en el paso"
+  },
+  {
+   "paso": 9,
+   "recurso": "Rachel's English Word Stress",
+   "ideas": [
+    "acento de palabra en la frase"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 9,
+   "recurso": "Alejo Lopera vocales",
+   "ideas": [
+    "vocales largas y cortas en español"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 10,
+   "recurso": "Rachel's English Questions vs. Statements",
+   "ideas": [
+    "entonación"
+   ],
+   "ya_explicadas": [
+    "acento de frase (paso 9)"
+   ],
+   "accion": "se cita solo este video, que trata entonación, y no el de acento"
+  },
+  {
+   "paso": 10,
+   "recurso": "Cambridge B2 First Speaking (14 min)",
+   "ideas": [
+    "ejemplo de habla B2"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 11,
+   "recurso": "TIH Final questions",
+   "ideas": [
+    "preguntas finales"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 12,
+   "recurso": "TIH Behavioral interview rubrics",
+   "ideas": [
+    "áreas que puntúa un entrevistador"
+   ],
+   "ya_explicadas": [
+    "STAR (paso 5)"
+   ],
+   "accion": "ninguna: no repite el formato STAR, trata la evaluación"
+  },
+  {
+   "paso": 12,
+   "recurso": "PKodes mock coding interview",
+   "ideas": [
+    "entrevista completa (según su descripción)"
+   ],
+   "ya_explicadas": [
+    "aclarar/explicar (pasos 7 y 8)"
+   ],
+   "accion": "demostración de la secuencia completa; no se pide estudiar de nuevo lo anterior"
+  },
+  {
+   "paso": 13,
+   "recurso": "TIH Coding interview rubrics",
+   "ideas": [
+    "metodología de puntuación",
+    "criterio Communication"
+   ],
+   "ya_explicadas": [
+    "clarificar y hablar mientras se programa (paso 7)"
+   ],
+   "accion": "tramo recortado a la metodología y la escala de «Communication»; se salta el resto de criterios"
+  },
+  {
+   "paso": 14,
+   "recurso": "EF SET Intermediate English tips",
+   "ideas": [
+    "descripción de B1/B2 en EF",
+    "consejos de práctica"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a «Practicing Intermediate English»; es el recurso de preparación, no repite la ruta"
+  }
+ ],
+ "horas_totales": 46.45,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "freeCodeCamp English for Developers B1 curriculum certification",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.freecodecamp.org/news/freecodecamps-b1-english-for-developers-certification-is-now-live/",
+    "https://www.freecodecamp.org/news/freecodecamps-a2-english-for-developers-certification-is-now-live/",
+    "https://www.freecodecamp.org/news/tag/english/rss/",
+    "https://www.freecodecamp.org/news/christmas-2025-freecodecamp-curriculum-updates/",
+    "https://www.freecodecamp.org/news/a-very-freecodecamp-christmas/",
+    "https://www.freecodecamp.org/news/learn-english-for-developers-a2/",
+    "https://forum.freecodecamp.org/t/b1-english-certification/771118",
+    "https://learn.freecodecamp.org",
+    "https://www.freecodecamp.org/news/christmas-gifts-freecodecamp-community-2025/",
+    "https://forum.freecodecamp.org/t/christmas-gifts-for-you-from-the-freecodecamp-community-learn-python-sql-spanish-and-more/771234",
+    "https://forum.freecodecamp.org/t/a-very-freecodecamp-christmas-announcing-python-javascript-upgrades-our-english-curriculum-and-the-odin-project-on-fcc/656917",
+    "https://www.freecodecamp.org/espanol/news/navidad-2025-freecodecamp-curriculo-actualizaciones/",
+    "https://forum.freecodecamp.org/t/a2-english-certification/770024.md",
+    "https://www.freecodecamp.org/espanol/news/aprender-ingles-para-desarrolladores-a2/",
+    "https://forum.freecodecamp.org/t/no-certification/662545.md",
+    "https://www.freecodecamp.org/news/tag/languages/rss/",
+    "https://app.daily.dev/posts/major-freecodecamp-curriculum-updates-going-live-in-time-for-christmas-cbra80udb",
+    "https://hashnode.com/@nielda"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "tech interview handbook behavioral interview questions self introduction software engineer",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.educative.io/blog/behavioral-interviews-how-to-prepare-and-ace-interview-questions?eid=5082902844932096",
+    "https://www.oreilly.com/library/view/cracking-the-tech/9781118968086/c10.xhtml",
+    "https://github.com/ashishps1/awesome-behavioral-interviews",
+    "https://www.airswift.com/blog/behavioral-interview-questions?hs_amp=true",
+    "https://techinterviewhandbook.org/behavioral-questions/",
+    "https://levelup.gitconnected.com/a-complete-student-guide-to-software-engineering-behavioral-interviews-6ebb2264f5f6",
+    "https://datahub.io/lodely-tech/Lodely-Articles/behavioral-interview-guide-for-software-engineers",
+    "https://coda.io/@arlan-n/get-best-paying-software-engineering-jobs-ultimate-guide/behavioral-interview-guide-for-software-engineers-3",
+    "https://airswift.com/blog/behavioral-interview-questions",
+    "https://dev.to/educative/behavioral-interviews-how-to-prepare-and-ace-interview-questions-55md",
+    "https://www.tryexponent.com/blog/complete-guide-for-software-engineering-interview-questions",
+    "https://newsletter.pragmaticengineer.com/p/learnings-from-conducting-1000-interviews",
+    "https://www.educative.io/blog/behavioral-interviews-how-to-prepare-and-ace-interview-questions",
+    "https://igotanoffer.com/blogs/tech/software-engineer-behavioral-interview-questions",
+    "https://mentorcruise.com/blog/behavioral-interview-for-software-engineers-the-prep-guide-that-actually-fits-yo/",
+    "https://greatfrontend.com/behavioral-interview-guidebook",
+    "https://daily.dev/blog/behavioral-questions-software-engineer-interviews-answers/"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "https://www.freecodecamp.org/news/freecodecamps-b1-english-for-developers-certification-is-now-live/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.freecodecamp.org/learn/b1-english-for-developers/",
+    "https://www.freecodecamp.org/learn/a2-english-for-developers/",
+    "https://github.com/freeCodeCamp/exam-env"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "Cambridge Write & Improve free writing feedback CEFR level no sign in",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.ecml.at/en/Resources/ICT-tools/InventoryID/289",
+    "https://www.cambridgeenglish.org/learning-english/free-resources/write-and-improve/",
+    "https://ecml.at/de/Resources/ICT/InventoryID/289",
+    "https://www.ecml.at/de/Resources/ICT-tools/InventoryID/289",
+    "https://www.ki-syndikat.de/tools/write-and-improve/",
+    "https://swiss-exams.ch/news-blog/enhance-english-writing-with-cambridge-s-free-tool-en",
+    "https://www.ecml.at/en/Resources/ICT/InventoryID/289",
+    "https://writeandimprove.com/",
+    "https://writeandimprove.com/free",
+    "https://www.ecml.at/fr/Resources/ICT/InventoryID/289",
+    "https://bestpractices.teslontario.org/en/all-resources/write-improve-with-cambridge/",
+    "https://writeandimprove.com/teachers",
+    "https://www.cambridgeenglish.org/jp/learning-english/write-and-improve/",
+    "https://researchdatasets.cambridge.org/datasets/write-and-improve-corpus-2024",
+    "https://old.callej.org/journal/24-1/Nguyen-Tran2023.pdf",
+    "https://www.cl.cam.ac.uk/~hy260/WI-cefr.pdf",
+    "https://www.cambridgeenglish.org/gr/learning-english/free-resources/write-and-improve/index.aspx",
+    "https://dspace.ut.ee/bitstreams/3c04a663-13c9-4c56-b930-83abbbcbc13c/download",
+    "https://thepienews.com/news/cambridge-english-offers-free-writing-feedback-online/"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "EF SET free English test certificate CEFR level",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://wikipedia.com/wiki/EF_test",
+    "https://www.efset.org/cefr/",
+    "https://www.ef.edu/english-tests/efset/english-certificate/",
+    "https://www.ef.com/ca/english-tests/efset/english-certificate/",
+    "https://www.ef.com/wwru/english-tests/efset/english-certificate-plus/",
+    "https://www.ef.co.uk/english-tests/efset/english-certificate/",
+    "https://efset.org/",
+    "https://www.ef.com/wwen/english-tests/efset/english-certificate/",
+    "https://www.ef.edu/english-tests/efset/",
+    "https://ef.com/wwru/english-tests/efset/",
+    "https://efset.org/4-skill",
+    "https://efset.org/faq",
+    "https://www.ef.com/kz/english-tests/efset/english-certificate/",
+    "https://efset.org/en/efset",
+    "https://www.ef.edu/blog/faq/whats-level-english/",
+    "https://efset.org:443/cefr",
+    "https://efset.org:443/english-score",
+    "https://cert.efset.org/8CKkoQ",
+    "https://www.ef.com/ca/english-tests/efset/score/",
+    "https://www.ef.co.uk/english-tests/efset/score/",
+    "https://open-exam-prep.com/study-guides/ef-set-50/exam-architecture-and-scoring/cefr-mapping-and-score-interpretation"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "mock software engineer interview thinking out loud explain your approach English",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=V8DGdPkBBxg",
+    "https://m.youtube.com/watch?pp=ygUNI2dvb2dsZWNvZGluZw%3D%3D&v=21pmwl0hrME",
+    "https://www.youtube.com/watch?v=svghH8P1uG4",
+    "https://www.youtube.com/watch?v=_F-Z9gJhKbY",
+    "https://www.youtube.com/watch?v=c1gjL47uH3w",
+    "https://www.youtube.com/watch?v=AK0JgiFJmSY",
+    "https://www.youtube.com/watch?v=IWvbPIYQPFM",
+    "https://www.youtube.com/watch?v=LGiH7eERETs",
+    "https://www.youtube.com/watch?v=38cHdJgy4TE",
+    "https://www.youtube.com/watch?v=n94JtRXXqec"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "tell me about yourself software engineer interview answer example",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=0PN_W-7fBRo",
+    "https://www.youtube.com/watch?v=Mp_8tPwCr94",
+    "https://www.youtube.com/watch?v=aJdA4eD7rkA",
+    "https://www.youtube.com/watch?v=ZcNT-FoLJ3o",
+    "https://www.youtube.com/watch?v=OPZuKCh2FRw&vl=en",
+    "https://www.youtube.com/watch?v=MOX7T8h9xHA",
+    "https://www.youtube.com/watch?v=H1yjAiWOUqc",
+    "https://www.youtube.com/watch?v=5gxNDGPE3Vg",
+    "https://www.youtube.com/watch?v=UcehLfzgwas",
+    "https://www.youtube.com/watch?v=nfh-xoT58r8"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "dictation.io free speech to text online no sign up",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.dawn.com/news/amp/1893459",
+    "https://www.dawn.com/news/1893459",
+    "https://smallbiztrends.com/?p=449302",
+    "https://smallbiztrends.com/2017/06/free-dictation-software-dictation-io.html",
+    "https://superwhisper.com/voice-to-text-online",
+    "https://www.sourceforge.net/software/product/Dictation.io",
+    "https://www.laxis.com/tools/voice-to-text/",
+    "https://superwhisper.com/speech-to-text-free",
+    "https://notevibes.com/speech-to-text",
+    "https://aidictation.com/tools/speech-to-text",
+    "https://labnol.org/internet/speech-recognition/30967",
+    "https://tactiq.io/learn/free-dictation-app",
+    "https://clickup.com/blog/?p=468722",
+    "https://superwhisper.com/transcribe",
+    "https://clickup.com/blog/dictation-io-alternatives/",
+    "https://www.notta.ai/en/tools/speech-to-text",
+    "https://speechify.com/blog/free-voice-typing-and-dictation-software/",
+    "https://outilstice.com/en/dictation-necrivez-plus-vos-textes-dictez-les/"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "Cambridge English B2 First speaking test video candidates example",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=EdeZp0n0JHw",
+    "https://www.youtube.com/watch?v=MZjUuRCSHek",
+    "https://m.youtube.com/watch?pp=ygUHI2ZjZTRhZg%3D%3D&v=MZjUuRCSHek",
+    "https://www.youtube.com/watch?v=J2zDT5JmObM",
+    "https://www.youtube.com/watch?v=D2KfJogVRqY",
+    "https://www.youtube.com/watch?v=nTFgUmHtRzE",
+    "https://www.youtube.com/watch?v=t7qXWF1sXDI",
+    "https://www.youtube.com/watch?v=2NEhEyusaEs&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=zrddngsML-o",
+    "https://www.youtube.com/playlist?list=PL6e-7-KQEXLU_ex5RKZosblLz66l7QGEU"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "Tech Interview Handbook coding interview communicate clarify problem think aloud",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.techinterviewhandbook.org/during-coding-interview",
+    "https://www.techinterviewhandbook.org/coding-interview-rubrics/",
+    "https://www.techinterviewhandbook.org/coding-interview-cheatsheet/",
+    "https://www.techinterviewhandbook.org/coding-interview-prep/",
+    "https://www.techinterviewhandbook.org/coding-interview-techniques/",
+    "https://www.techinterviewhandbook.org/blog/take-control-over-your-coding-interview/",
+    "https://www.techinterviewhandbook.org/algorithms/study-cheatsheet/",
+    "https://www.techinterviewhandbook.org/interviewer-cheatsheet/",
+    "https://www.techinterviewhandbook.org/behavioral-interview-questions/",
+    "https://www.techinterviewhandbook.org/blog/a-glimpse-into-front-end-interviews/"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "GitHub Docs quickstart create a repository README public",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "https://docs.github.com/en/get-started/using-github/hello-world",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github",
+    "https://docs.github.com/en/get-started/start-your-journey/creating-a-repository-for-your-project-on-github",
+    "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+    "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme",
+    "https://docs.github.com/en/pages/quickstart",
+    "https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "use voice typing to talk instead of type on your PC Windows Win+H",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://support.microsoft.com/en-us/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc",
+    "https://support.microsoft.com/en-us/windows/privacy/speech-voice-activation-inking-typing-and-privacy",
+    "https://support.microsoft.com/en-us/accessibility/windows/voice-access/voice-access-frequently-asked-questions-faqs",
+    "https://support.microsoft.com/en-us/windows/hardware/input-devices/open-the-dictation-toolbar",
+    "https://support.microsoft.com/en-us/accessibility/windows/windows-keyboard-shortcuts-for-accessibility",
+    "https://support.microsoft.com/en-us/windows/dictate-text-using-speech-recognition-854ef1de-7041-9482-d755-8fdf2126ef27",
+    "https://support.microsoft.com/en-us/servicing/os/windows-11/2025/05/may-28-2025-kb5058499-os-build-26100-4202-preview",
+    "https://support.microsoft.com/en-us/servicing/os/windows-server/2025/09/september-9-2025-kb5065426-os-build-26100-6584",
+    "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+    "https://support.microsoft.com/ru-ru/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "how to pronounce programming and tech words correctly cache SQL GUI daemon pronunciation",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ogIi0y7hddo",
+    "https://www.youtube.com/watch?v=iDezd6aA-4s",
+    "https://www.youtube.com/watch?v=b6VRDVezAUw",
+    "https://www.youtube.com/watch?v=DZLzDzO4CBY",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=UKDF8W1lcAQ",
+    "https://www.youtube.com/watch?v=9LD50VCCCiw&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=soQNKFQTwU4",
+    "https://www.youtube.com/watch?v=9hqeo-Y59LI",
+    "https://www.youtube.com/watch?v=uHSpG6hPIEg",
+    "https://www.youtube.com/watch?v=t2Hry6QbnOw"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "pronunciation problems Spanish speakers English vowels word stress final consonants",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://core.ac.uk/download/266996553.pdf",
+    "https://wikis.mit.edu/confluence/download/attachments/139960949/ESOL_Tips_Spanish.pdf?api=v2",
+    "https://vtechworks.lib.vt.edu/server/api/core/bitstreams/8a24097a-96a8-415b-bf81-66d24f3bed52/content",
+    "https://ri.conicet.gov.ar/handle/11336/44674",
+    "https://dspace.cuni.cz/bitstream/20.500.11956/74232/1/BPTX_2014_1_11410_0_383851_0_162751.pdf",
+    "https://ri.conicet.gov.ar/handle/11336/44674?show=full",
+    "https://dspace.cuni.cz/bitstream/20.500.11956/66206/1/BPTX_2012_2_11210_0_344221_0_138311.pdf",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2736743/table/t3",
+    "https://repositorioslatinoamericanos.uchile.cl/handle/2250/1855666",
+    "https://ri.conicet.gov.ar/bitstream/handle/11336/102027/Stress-inducedacousticvariationinL2andL1Spanishvowels-revisedversion.pdf?sequence=5",
+    "https://repositorioslatinoamericanos.uchile.cl/handle/2250/1855666?show=full",
+    "https://www.open.edu/openlearn/ocw/mod/oucontent/view.php?id=105252&section=3",
+    "https://autoconfig.mail.muni.cz/th/pr5xp/HudobaThesisFinalVersion.pdf",
+    "https://repositoriosdigitales.mincyt.gob.ar/vufind/Record/CONICETDig_58cbef7c12c0f4f30bb696a6ff89241c",
+    "https://core.ac.uk/download/212908576.pdf",
+    "https://uvadoc.uva.es/bitstream/handle/10324/1576/TFM-F%2024.pdf?sequence=1",
+    "https://unpaywall.org/10.1159%2F000484611",
+    "https://de.slideshare.net/lalohr/conceps-about-vocabulary-and-pronunciation"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "English language B2 grammar exercises with answers present perfect past simple narrative tenses university",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.open.edu/openlearncreate/course/view.php?id=21189",
+    "https://issuu.com/dzszaloznistvo/docs/grammar_and_vocabulary_booster_b2",
+    "https://assets.cambridge.org/97805215/68449/excerpt/9780521568449_excerpt.pdf",
+    "https://issuu.com/elipublishing/docs/grammar_plus_b2-sample",
+    "https://issuu.com/elipublishing/docs/grammar_plus_b2/12",
+    "https://www.scribd.com/document/944825201/Unit-2-Homework-Key",
+    "https://test-english.com/grammar-points/b2/narrative-tenses-used-to-would/2/",
+    "https://docenti.unimc.it/rebecca.odoherty/news/PresentPerfectOrPastSimpleSV.pdf",
+    "https://web.unica.it/unica/protected/217813/0/def/ref/MAT213173/",
+    "https://cours.univ-paris1.fr/pluginfile.php/2473739/mod_resource/content/2/08%20past%20tenses.pdf",
+    "https://grandavehousing.calpoly.edu/blog/mastering-present-perfect-vs-past-simple-b2-exercises-1764798822",
+    "https://test-english.com/grammar-points/b2/narrative-tenses-used-to-would/",
+    "https://de.slideshare.net/evelinpj1/tenses-review-14556075",
+    "https://www.slideshare.net/slideshow/tenses-booklet-25692143/25692143",
+    "https://www.mondadorieducation.it/content/uploads/2021/09/Present-Perfect-and-Present-Perfect-vs-Past-simple_esercizi.pdf?x28651",
+    "https://www.scribd.com/document/518748596/I101",
+    "https://ecampusontario.pressbooks.pub/verbtenses/chapter/review-of-past-tenses/",
+    "https://english-at-home.com/tenses-exercises/"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "github repository english interview phrases software developers non-native speakers",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/nyukhalov/english-for-developers",
+    "https://github.com/developer-kirill-nefodov/interview-english",
+    "https://github.com/alafranga/ingilizce",
+    "https://github.com/yexia553/developer-english-phrases",
+    "https://github.com/Interview-Science/interview-english",
+    "https://github.com/nguyenan97/software-engineering-interview",
+    "https://github.com/VpDev22/devspeak",
+    "https://github.com/elaninhust/english-for-software-engineer",
+    "https://github.com/theluckystrike/bln-non-native-speakers-improve-english-xmsw",
+    "https://github.com/codingmonster-tv/english-for-coding-interview"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "Rachel's English word stress thought groups intonation American English pronunciation lesson",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/channel/UCvn_XCl_mgQmt3sD753zdJA",
+    "https://www.youtube.com/@rachelsenglish",
+    "https://www.youtube.com/watch?v=O57QgP_o7QA",
+    "https://www.youtube.com/watch?v=dUWCvEpS0KY",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=2mS7w_np2Nw",
+    "https://www.youtube.com/watch?v=u_hABxBE4KY",
+    "https://www.youtube.com/playlist?list=PL81YJkck6j1vHrMoHzzgti7vMwqzjwWwZ",
+    "https://www.youtube.com/playlist?list=PLE426E4F7EEBDDCD0",
+    "https://www.youtube.com/watch?v=f7a3OK6-Wr4",
+    "https://m.youtube.com/user/rachelsenglish"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "Amazon jobs interviewing STAR method behavioral questions how to prepare",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.aboutamazon.com/news/workplace/amazon-interview-guide",
+    "https://www.aboutamazon.com/news/workplace/amazon-interview-best-tips",
+    "https://www.aboutamazon.com/news/workplace/recruiters-offer-their-best-tips-for-interviewing-at-amazon",
+    "https://amazon.jobs/content/en/how-we-hire/sde-ii-interview-prep",
+    "https://amazon.jobs/content/en/how-we-hire/pm-t-interview-prep",
+    "https://www.aboutamazon.com/news/workplace/amazon-job-interview-questions-tips-preparation",
+    "https://amazon.jobs/content/en/how-we-hire/applied-scientist-interview-prep",
+    "https://amazon.jobs/content/en/how-we-hire/program-manager-interview-prep",
+    "https://amazon.jobs/content/en/how-we-hire/security-engineer-interview-prep",
+    "https://amazon.jobs/content/en/how-we-hire/legal-roles-interview-prep"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "freecodecamp learn b1-english-for-developers \"Learn How to Use Conditionals\" dialogue",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.freecodecamp.org/learn/b1-english-for-developers/",
+    "https://www.freecodecamp.org/news/freecodecamps-b1-english-for-developers-certification-is-now-live/",
+    "https://www.freecodecamp.org/news/free-certificates/",
+    "https://www.freecodecamp.org/learn/relational-databases-v9/",
+    "https://www.freecodecamp.org/news/a-very-freecodecamp-christmas/",
+    "https://www.freecodecamp.org/news/learn-english-for-developers-a2/",
+    "https://www.freecodecamp.org/",
+    "https://www.freecodecamp.org/news/christmas-2025-freecodecamp-curriculum-updates/",
+    "https://www.freecodecamp.org/news/tag/english/",
+    "https://forum.freecodecamp.org/t/christmas-gifts-for-you-from-the-freecodecamp-community-learn-python-sql-spanish-and-more/771234"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "support.apple.com dictate messages and documents on Mac",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://support.apple.com/guide/mac-help/use-dictation-mh40584/mac",
+    "https://support.apple.com/en-gb/guide/mac-help/mh40584/mac",
+    "https://support.apple.com/en-ca/guide/mac-help/mh40584/mac",
+    "https://support.apple.com/guide/mac-help/use-dictation-mh40584/14.0/mac/14.0",
+    "https://support.apple.com/guide/mac-help/use-dictation-mh40584/11.0/mac/11.0",
+    "https://support.apple.com/en-gb/guide/mac-help/mh40584/10.14/mac/10.14",
+    "https://support.apple.com/en-ie/guide/mac-help/mh40584/mac",
+    "https://support.apple.com/guide/mac-help/use-dictation-mh40584/10.15/mac/10.15",
+    "https://support.apple.com/en-gb/guide/mac-help/mh40584/13.0/mac/13.0",
+    "https://support.apple.com/en-am/guide/mac-help/mh40584/mac"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "Tech Interview Handbook behavioral interviews STAR format self-introduction questions to ask interviewer",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.techinterviewhandbook.org/behavioral-interview/",
+    "https://www.techinterviewhandbook.org/star-format",
+    "https://www.techinterviewhandbook.org/software-engineering-interview-guide/",
+    "https://www.techinterviewhandbook.org/behavioral-interview-senior-candidates/",
+    "https://www.techinterviewhandbook.org/behavioral-questions/",
+    "https://www.techinterviewhandbook.org/behavioral-interview-rubrics/",
+    "https://www.techinterviewhandbook.org/behavioral-interview-questions/",
+    "https://www.techinterviewhandbook.org/interview-formats-top-companies/",
+    "https://www.techinterviewhandbook.org/blog/getting-a-tech-job-as-an-undergraduate/",
+    "https://www.techinterviewhandbook.org/blog/facebook-career-questions-and-answers/"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "Cambridge Dictionary algorithm pronunciation UK US",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dictionary.cambridge.org/pronunciation/english/algorithm",
+    "https://dictionary.cambridge.org/pronunciation/english/algorithmic",
+    "https://dictionary.cambridge.org/dictionary/english/algorithm",
+    "https://dictionary.cambridge.org/us/pronunciation/english/algorism",
+    "https://dictionary.cambridge.org/us/dictionary/english/algo",
+    "https://dictionary.cambridge.org/us/pronunciation/english/search-algorithm",
+    "https://dictionary.cambridge.org/us/dictionary/english-chinese-traditional/algorithm",
+    "https://dictionary.cambridge.org/us/pronunciation/english/us",
+    "https://dictionary.cambridge.org/us/dictionary/english-portuguese/algorithm",
+    "https://dictionary.cambridge.org/us/dictionary/chinese-traditional-english/%E6%BC%94%E7%AE%97%E6%B3%95"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "Couchbase how to pronounce NoSQL and other tech terms JSON",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ogIi0y7hddo",
+    "https://www.youtube.com/watch?v=2nGPOSIJeNg",
+    "https://www.youtube.com/watch?v=t907lFCSzXM",
+    "https://www.youtube.com/watch?v=tZUyiJHxVYs",
+    "https://www.youtube.com/watch?v=Z2WGwevHdi0",
+    "https://www.youtube.com/watch?v=KR9tpYze_Zs",
+    "https://www.youtube.com/watch?v=i3ZJ6F8ru4g",
+    "https://www.youtube.com/watch?v=Mj4PKKidREU",
+    "https://www.youtube.com/watch?v=7OKSgtDt1lo",
+    "https://www.youtube.com/watch?v=7NRLghv-MVw"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "Tech Interview Handbook preparing a self introduction software engineer interview",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.techinterviewhandbook.org/self-introduction/",
+    "https://www.techinterviewhandbook.org/",
+    "https://www.techinterviewhandbook.org/coding-interview-cheatsheet/",
+    "https://www.techinterviewhandbook.org/coding-interview-prep/",
+    "https://www.techinterviewhandbook.org/coding-interview-study-plan/",
+    "https://www.techinterviewhandbook.org/behavioral-interview/",
+    "https://techinterviewhandbook.org/introduction/",
+    "https://www.techinterviewhandbook.org/interviewer-cheatsheet/",
+    "https://www.techinterviewhandbook.org/behavioral-interview-questions/",
+    "https://techinterviewhandbook.org/algorithms/algorithms-introduction"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "pronunciación del inglés para hispanohablantes sonidos difíciles vocales cortas y largas final de palabra",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ssO66IGes6A",
+    "https://www.youtube.com/watch?v=Yb9B4ksNru8",
+    "https://www.youtube.com/watch?v=CE7rKaRRMw4",
+    "https://www.youtube.com/watch?v=jZP2ywuVAJs",
+    "https://www.youtube.com/watch?v=0GRxdRZUChc",
+    "https://www.youtube.com/watch?v=pJkpOhbuIHY",
+    "https://www.youtube.com/watch?v=1pRj3H2U0dE",
+    "https://www.youtube.com/watch?v=MC-0JHljLq8",
+    "https://www.youtube.com/watch?v=l59pxMUJuIM",
+    "https://www.youtube.com/playlist?list=PLW4GqDDR_0mT84XJ5Ix6N3dyKueGraW_j"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "Pramp free peer mock interviews practice technical interview with another person",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.baeldung.com/pramp",
+    "https://www.producthunt.com/products/pramp/launches",
+    "https://www.producthunt.com/posts/pramp-3",
+    "https://www.sitepoint.com/community/t/pramp-practice-live-technical-interviews-for-free/195603",
+    "https://dev.to/alex_hunter_44f4c9ed6671e/is-pramp-worth-it-in-2026-my-review-after-23-sessions-19dj",
+    "https://medium.com/javarevisited/review-is-pramp-by-exponent-good-for-system-design-and-algorithms-mock-interviews-83d62862cced",
+    "https://www.producthunt.com/products/pramp/awards",
+    "https://www.pramp.com/faq",
+    "https://www.producthunt.com/products/pramp/reviews",
+    "https://medium.com/option-zero/an-experience-with-pramp-c1011530c776",
+    "https://pramp.com/",
+    "https://rehmanh.github.io/2024/01/19/Winning-Tech-Interviews",
+    "https://sharemeow.producthunt.com/p/pramp-2-0/pramp-2-0",
+    "https://igotanoffer.com/en/advice/pramp-alternatives",
+    "https://ship.producthunt.com/posts/pramp-for-product-managers",
+    "https://scale.jobs/blog/best-mock-interview-platforms-tech-jobs"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "freeCodeCamp forum category English learners practice writing speaking feedback",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://forum.freecodecamp.org/t/english-is-hard-for-me-how-to-improve-it/817?page=2",
+    "https://forum.freecodecamp.org/t/english-is-hard-for-me-how-to-improve-it/817",
+    "https://forum.freecodecamp.org/t/the-best-english-practice-app-to-enhance-english-speaking-skills/244489",
+    "https://forum.freecodecamp.org/t/english-is-hard-for-me-how-to-improve-it/817/12",
+    "https://forum.freecodecamp.org/t/bad-english-skills/440885",
+    "https://forum.freecodecamp.org/t/how-to-improve-my-english-for-a-job-level-is-a2/190966",
+    "https://forum.freecodecamp.org/t/im-looking-for-the-english-speaker-to-help-me-improve-my-english/664468",
+    "https://forum.freecodecamp.org/t/english-is-hard-for-me-how-to-improve-it/817/20",
+    "https://forum.freecodecamp.org/t/learn-how-to-talk-about-a-typical-workday-and-tasks-task-114/753250",
+    "https://forum.freecodecamp.org/t/english-language-resources/26122"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "GitHub Docs creating an account on GitHub sign up free personal account",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github",
+    "https://docs.github.com/en/get-started/onboarding/getting-started-with-your-github-account",
+    "https://docs.github.com/api/article/body?pathname=%2Fen%2Fget-started%2Fstart-your-journey%2Fcreating-an-account-on-github",
+    "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts",
+    "https://docs.github.com/en/enterprise-server@3.20/account-and-profile/how-tos/account-management/creating-an-account-on-github",
+    "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-your-personal-account",
+    "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+    "https://docs.github.com/en/education/quickstart",
+    "https://docs.github.com/en/billing/how-tos/manage-for-client/create-client-org",
+    "https://docs.github.com/en/nonprofit/quickstart"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "writeandimprove.com workbooks W&I Intermediate Business tasks",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://writeandimprove.com/workbooks",
+    "https://help.writeandimprove.com/en/articles/3295299-how-many-tasks-are-available-in-write-improve",
+    "https://dev.writeandimprove.com/workbooks",
+    "https://writeandimprove.com/free",
+    "https://help.writeandimprove.com/en/articles/3293753-creating-workbooks-and-tasks",
+    "https://help.writeandimprove.com/en/articles/1372429-how-can-i-copy-tasks-from-the-w-i-workbooks-into-my-own-workbooks",
+    "https://help.writeandimprove.com/en/articles/3295934-how-many-tasks-are-available-in-write-improve-test-zone",
+    "https://help.writeandimprove.com/en/articles/1101627-i-would-like-to-see-model-answers-for-the-tasks-in-write-improve-workbooks",
+    "https://help.writeandimprove.com/en/articles/885280-where-are-the-essays-for-elementary-pre-intermediate-and-upper-intermediate-learners"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "freeCodeCamp B1 English for Developers \"Learn How to Clarify Misunderstandings\" task",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.freecodecamp.org/learn/b1-english-for-developers/",
+    "https://forum.freecodecamp.org/t/mistakes-on-b1-english-certification/727527",
+    "https://forum.freecodecamp.org/t/learn-how-to-clarify-misunderstandings-task-29/746726",
+    "https://www.freecodecamp.org/news/freecodecamps-b1-english-for-developers-certification-is-now-live/",
+    "https://forum.freecodecamp.org/t/problem-with-b1-english-for-developers-certification-beta-attempt-pending-profile-mismatch-incognito-vs-normal/777550",
+    "https://www.freecodecamp.org/learn/a2-english-for-developers/",
+    "https://www.freecodecamp.org/learn/data-analysis-with-python/",
+    "https://www.freecodecamp.org/news/react-js-for-beginners-props-state-explained/",
+    "https://www.freecodecamp.org/news/learn-english-for-developers-a2/"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "EF SET practice test 20 questions take the practice test",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.efset.org/quick-check/",
+    "https://www.efset.org/ef-set-50/",
+    "https://www.efset.org/",
+    "https://www.efset.org/cefr/",
+    "https://marketing.englishlive.ef.com/en/campaigns/efset/",
+    "https://www.efset.org/cefr/basic-english/",
+    "https://www.efset.org/faq/",
+    "https://www.efset.org/cefr/a1/",
+    "https://www.efset.org/cefr/intermediate-english/"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "VOA Learning English @Work job interview video lesson",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learningenglish.voanews.com/a/lets-teach-english-unit-9-vocational/4093981.html",
+    "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-2/3960471.html",
+    "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-2/4016475.html",
+    "https://learningenglish.voanews.com/a/let-s-learn-english---level-2---lesson-2-the-interview/5782508.html",
+    "https://learningenglish.voanews.com/podcasts",
+    "https://learningenglish.voanews.com/a/lets-teach-english-introduction/3966541.html",
+    "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson1/3960391.html",
+    "https://learningenglish.voanews.com/a/7580595.html",
+    "https://learningenglish.voanews.com/a/lets-learn-english-lesson-20-what-can-you-do/3384429.html",
+    "https://learningenglish.voanews.com/a/6654462.html"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "MIT OpenCourseWare English for non-native speakers speaking pronunciation oral communication technical presentations course",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ocw.mit.edu/courses/21g-223-listening-speaking-and-pronunciation-fall-2004/",
+    "https://ocw.mit.edu/courses/res-tll-005-how-to-speak-january-iap-2018/download/",
+    "https://ocw.mit.edu/courses/21g-223-listening-speaking-and-pronunciation-fall-2004/download/",
+    "https://ocw.mit.edu/courses/21g-232-advanced-speaking-and-critical-listening-skills-els-spring-2007/pages/syllabus/",
+    "https://ocw.mit.edu/courses/21g-223-listening-speaking-and-pronunciation-fall-2004/pages/syllabus/",
+    "https://ocw.mit.edu/courses/21g-223-listening-speaking-and-pronunciation-fall-2004/pages/study-materials/",
+    "https://ocw.mit.edu/courses/earth-atmospheric-and-planetary-sciences/12-445-oral-communication-in-the-earth-atmospheric-and-planetary-sciences-fall-2010",
+    "https://ocw.mit.edu/courses/21g-232-advanced-speaking-and-critical-listening-skills-els-spring-2007/",
+    "https://ocw.mit.edu/courses/21g-034-media-education-and-the-marketplace-fall-2005/pages/esl-training/",
+    "https://ocw.mit.edu/courses/15-289-communication-skills-for-academics-spring-2002/resources/289presentation/"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "Tech Interview Handbook questions to ask your interviewer at the end software engineer final questions",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.techinterviewhandbook.org/questions-to-ask",
+    "https://www.techinterviewhandbook.org/final-questions/",
+    "https://www.techinterviewhandbook.org/behavioral-questions/",
+    "https://www.techinterviewhandbook.org/behavioral-interview-questions/",
+    "https://www.techinterviewhandbook.org/best-practice-questions/",
+    "https://www.techinterviewhandbook.org/behavioral-interview-rubrics/",
+    "https://www.techinterviewhandbook.org/behavioral-interview/",
+    "https://www.techinterviewhandbook.org/blog/a-glimpse-into-front-end-interviews/",
+    "https://www.techinterviewhandbook.org/software-engineering-interview-guide/",
+    "https://www.techinterviewhandbook.org/algorithms/array/"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://github.com/signup"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 35,
+  "usd": null,
+  "segundos": null,
+  "fetches": 75
+ }
+}

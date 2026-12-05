@@ -1,0 +1,54 @@
+{
+ "bench/andrew-ng-ml": [
+  "J737",
+  "J587"
+ ],
+ "bench/cs50x": [
+  "J806",
+  "J697"
+ ],
+ "bench/freecodecamp-certificaciones": [
+  "J355",
+  "J755"
+ ],
+ "bench/full-stack-open": [
+  "J891",
+  "J292"
+ ],
+ "bench/google-ux-design": [
+  "J679",
+  "J925"
+ ],
+ "bench/justinguitar-beginner": [
+  "J270",
+  "J964"
+ ],
+ "bench/khan-educacion-financiera": [
+  "J726",
+  "J416"
+ ],
+ "bench/khan-estadistica": [
+  "J218",
+  "J830"
+ ],
+ "bench/mit-ocw-18-01sc": [
+  "J443",
+  "J515"
+ ],
+ "bench/ossu-computer-science": [
+  "J265",
+  "J195"
+ ],
+ "bench/platzi-english-a1-c1": [
+  "J452",
+  "J357"
+ ],
+ "bench/roadmap-sh-backend": [
+  "J728",
+  "J549"
+ ],
+ "bench/the-odin-project": [
+  "J305",
+  "J868"
+ ]
+}

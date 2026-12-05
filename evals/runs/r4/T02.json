@@ -1,0 +1,2939 @@
+{
+ "tema_id": "T02",
+ "generador": "agente-r4 (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Primer resultado visible: paso 1, a unas 5.4 h de 47.x (11 %): MySQL instalado y 4 consultas con resultados escritos. Horas medidas con la tabla del brief (video x1.25, x1.5 si se hace a la vez; diapositivas 1.5 min; prosa palabras/200; texto con esquemas palabras/100); estudio 30 % del total. Credenciales: busqué «constancia gratuita bases de datos SQL curso en español certificado gratis» (q-038); Alison, edX, Edutin y Coursera ofrecen certificados de pago o sin precio visible en la página, así que ninguna entra (credenciales: []); no hay paso opcional. Documentación de GitHub: la guía de repositorios y la de agregar archivos son las versiones en español de Enterprise Server 3.20 y Enterprise Cloud (las versiones de github.com solo aparecieron en inglés en mis búsquedas); los pasos del navegador coinciden pero los menús pueden variar. Una URL (PDF o video) solo puede aparecer en un paso (compuerta G6): por eso cada libro o deck se cita en un único tramo y UNAM sirve el paso 2, no el de dependencias. HUECOS DE COBERTURA (dichos sin adornos): 2.3.2 Composición y 2.3.3 Unión del ER extendido no tienen recurso legible en español (la UV cubre especialización, generalización y agregación; mis búsquedas q-043 a q-045 y el PDF de la UNAB q-046 no sirvieron), están mapeados al paso 5 solo en parte; la transformación de una especialización a tablas (3.2 «extendido») no la enseña ningún recurso (UAzuay 2.8 cubre entidades y vínculos); 3.4.1 Inferencia de dependencias funcionales no tiene recurso (ninguna fuente citada trae los axiomas ni el cierre: el texto de la UNAM sí, pero esa URL ya es del paso 2); 4.4 agregación en álgebra: la notación γ va como patrón en la práctica del paso 11; 5.4.1 Propiedades y 5.4.2 Estados de las transacciones: el video solo enseña COMMIT/ROLLBACK y el aislamiento se observa en la práctica, sin nombrar ACID ni los estados; 5.2.1 Operaciones de conjuntos: solo UNION/UNION ALL (no INTERSECT ni EXCEPT). Comprobaciones: 1 de publicación (inicio rápido de GitHub, abierto con WebFetch), 2 de respuestas (guía de normalización de la Universidad de Chile y respuestas de la Clase9 de la UV, ambas descargadas y convertidas a texto), 1 de persona (paso 17) y 13 autocontenidas con valores que calculé en MySQL 8.0.35 local, Python 3.12 o RelaX leído hoy. Donde la página no mostró lo que buscaba: la guía de normalización trae soluciones numeradas 2.7 y 2.8 que no coinciden con los problemas 8 y 9, así que solo uso 2.2, 2.3 y 2.5 (verificadas con un script de cierre de atributos); el esquema de EMPLEADOS de la Clase9 es una imagen, lo dedujo de las respuestas 57 a 60 y va escrito en la práctica; las soluciones de diagramas ER del libro de la Universidad del Azuay son imágenes y no se citan; las soluciones de gibBD (Universidad de Alicante) no traen los enunciados y se descartaron; el CSV del INAH en datos.gob.mx dio 403/bloqueo a descargas y lo cambié por el conjunto de datos.cdmx.gob.mx; el diccionario de datos de ese portal describe otro conjunto (mercados sobre ruedas), así que las columnas salen del CSV. Sin verificar: no vi el contenido de los videos (capítulos y duración vienen de la descripción y de la página), por eso ninguna comprobación cita un minuto; el repositorio hello-sql lo leí en su README, no corrí sus scripts; los PDF de la UV y de la UCM no traen fecha de publicación visible salvo el año de su carpeta; MySQL del alumno puede mostrar mensajes con otro texto exacto. Recursos bajo el umbral de 5,000 vistas: el del cálculo relacional (4,308) y el de subconsultas (1,912), por falta de otro en español. Pruebas hechas en un MySQL 8.0.35 local propio que levanté en el puerto 33077 y apagué al terminar.",
+ "temario_fuente": "https://www.escom.ipn.mx/docs/oferta/uaISC2020/basesDatos_ISC2020.pdf",
+ "meta": {
+  "objetivo_final": "Diseñar, normalizar, consultar y administrar una base de datos relacional en MySQL a partir de un diseño propio (ER, relacional, álgebra, SQL con subconsultas, transacciones, vistas, disparadores, procedimientos y permisos), y poder explicar cada decisión.",
+  "evidencia_final": "Un repositorio público de GitHub con el diagrama ER, el esquema, el script de carga de los 329 mercados públicos de la CDMX, las consultas y el README, que otra persona reprodujo y cuyos conteos (329 mercados, 16 alcaldías, 4 tipos) coincidieron."
+ },
+ "proyecto": {
+  "titulo": "Mercados públicos de la CDMX en una base de datos MySQL normalizada y publicada",
+  "entregable": "Repositorio público de GitHub «mercados-cdmx-bd» con README, diagrama ER en texto, esquema SQL de 3 tablas (alcaldia, tipo_mercado, mercado), programa que carga los 329 mercados del conjunto abierto «Mercados públicos» de la CDMX, consultas (reunión, agrupación, subconsultas), una vista, un usuario de solo lectura, una bitácora con disparador y un procedimiento almacenado.",
+  "destinatario": "Cualquier persona que quiera consultar con SQL los mercados públicos de la CDMX (una compañera de la materia, un periodista de datos, una persona que prepara un trabajo de alcaldías); la primera es la persona que reproduce tu README en el paso 17.",
+  "pasos": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "sitio_url": "https://docs.github.com/es/enterprise-server@3.20/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+  "obtenido_con": "q-029",
+  "verificado": "2026-12-04: leí el inicio rápido de repositorios (docs.github.com, en español, versión Enterprise Server 3.20) y la página de creación de cuenta; abrí el repositorio de ejemplo de una persona que está aprendiendo MySQL y carga sin iniciar sesión; el conjunto «Mercados públicos» de datos.cdmx.gob.mx (SEDECO, licencia CC-BY-4.0-ESP, actualizado el 2026-09-01 según su página) tiene un CSV de 65,585 bytes y 329 filas que descargué sin cuenta. No hay convocatoria: GitHub acepta repositorios públicos de cualquier persona. Riesgo: GitHub puede tardar en verificar el correo de una cuenta nueva.",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://docs.github.com/es/enterprise-server@3.20/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+   "url_ejemplo": "https://github.com/oscasori06/MySQL_course",
+   "vio": "Ejemplo: repositorio público «MySQL_course» de una persona principiante, con 21 confirmaciones (commits) y un README en español («Repositorio de apuntes, scripts y ejercicios prácticos…»), que abrí hoy sin sesión y marca «En proceso». Guía: «Obtenga información sobre cómo crear un nuevo repositorio y confirmar el primer cambio en 5 minutos.» y «Elige la visibilidad del repositorio.»",
+   "por_que_no": null
+  },
+  "eleccion": "La pregunta central que responderá tu base (paso 4): A) comparar alcaldías por mercados y locales, B) mercados protegidos y su antigüedad, o C) mercados especializados por alcaldía; y en el paso 5 decides si el tipo de mercado queda como catálogo o como especialización solapada y total."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Pon a andar MySQL y publica un primer resultado",
+   "pasos": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "recurso_columna": "Curso de SQL y bases de datos de MoureDev (un tramo)"
+  },
+  {
+   "n": 2,
+   "titulo": "Diseña: del modelo ER al esquema normalizado",
+   "pasos": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "recurso_columna": "Clases de bases de datos de la Universidad Veracruzana (diapositivas)"
+  },
+  {
+   "n": 3,
+   "titulo": "Consulta: álgebra, cálculo y SQL",
+   "pasos": [
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "recurso_columna": "Clases de bases de datos de la Universidad Veracruzana (diapositivas)"
+  },
+  {
+   "n": 4,
+   "titulo": "Administra y entrega: transacciones, vistas, disparadores y publicación",
+   "pasos": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "recurso_columna": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "SGBD, arquitectura de tres niveles y modelos de datos",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Distinguir archivos de bases de datos, usuarios, ciclo de vida, módulos del SGBD, lenguajes y arquitecturas.",
+    "Nombrar los tres niveles y la independencia de datos."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "SQL: consultas simples y agregación",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Escribir SELECT con WHERE, DISTINCT, ORDER BY, funciones agregadas y GROUP BY/HAVING."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "SQL: definición y manipulación de datos",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Crear bases y tablas con restricciones y usar INSERT, UPDATE, DELETE y ALTER."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Modelo entidad-relación",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Identificar entidades, atributos, vínculos y cardinalidades en un caso real y trazar el diagrama."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Modelo entidad-relación extendido",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Decidir si una especialización es disyunta o solapada, total o parcial."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Modelo relacional y restricciones",
+   "prerrequisitos": [
+    "c3",
+    "c4"
+   ],
+   "objetivos": [
+    "Escribir un esquema relacional con claves primarias, foráneas y restricciones de integridad."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Transformación del ER al modelo relacional",
+   "prerrequisitos": [
+    "c5",
+    "c6"
+   ],
+   "objetivos": [
+    "Convertir entidades y vínculos 1:N y N:M en tablas con claves."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Dependencias funcionales",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Probar si una dependencia X→Y se cumple en los datos y distinguirla de una restricción del esquema."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Normalización: 1FN a FNBC",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Llevar un esquema a 3FN/FNBC y justificarlo con sus dependencias."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Álgebra relacional: selección, proyección y conjuntos",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Escribir selección, proyección, unión y diferencia y reconocer cuándo dos relaciones son compatibles."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Álgebra relacional: reunión y división",
+   "prerrequisitos": [
+    "c10"
+   ],
+   "objetivos": [
+    "Expresar consultas con reunión natural y con división."
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Agregación y cálculo relacional",
+   "prerrequisitos": [
+    "c11",
+    "c2"
+   ],
+   "objetivos": [
+    "Escribir una agrupación en álgebra y una consulta en cálculo relacional de tuplas."
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "SQL: reunión y operaciones de conjuntos",
+   "prerrequisitos": [
+    "c11",
+    "c3"
+   ],
+   "objetivos": [
+    "Escribir JOIN y UNION y obtener los mismos resultados que en álgebra."
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "SQL: agrupación y subconsultas",
+   "prerrequisitos": [
+    "c13"
+   ],
+   "objetivos": [
+    "Escribir subconsultas anidadas y correlacionadas con IN y con promedios por grupo."
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Transacciones",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Usar START TRANSACTION, COMMIT y ROLLBACK y observar el aislamiento entre dos sesiones."
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Vistas y permisos",
+   "prerrequisitos": [
+    "c14"
+   ],
+   "objetivos": [
+    "Crear una vista y un usuario que solo puede leerla."
+   ]
+  },
+  {
+   "id": "c17",
+   "titulo": "Disparadores y procedimientos almacenados",
+   "prerrequisitos": [
+    "c14",
+    "c3"
+   ],
+   "objetivos": [
+    "Escribir un disparador de bitácora y un procedimiento con parámetro."
+   ]
+  },
+  {
+   "id": "c18",
+   "titulo": "Publicar y documentar un proyecto de datos",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Publicar un repositorio público con README y verificar que otra persona lo reproduce."
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "1.1 Aspectos básicos de las bases de datos",
+   "paso": 2
+  },
+  {
+   "subtema": "1.1.1. Características",
+   "paso": 2
+  },
+  {
+   "subtema": "1.1.2. Archivos vs bases de datos",
+   "paso": 2
+  },
+  {
+   "subtema": "1.1.3. Usuarios",
+   "paso": 2
+  },
+  {
+   "subtema": "1.1.4. Ciclo de vida",
+   "paso": 2
+  },
+  {
+   "subtema": "1.2 Sistema gestor de base de datos",
+   "paso": 2
+  },
+  {
+   "subtema": "1.2.1. Módulos componentes",
+   "paso": 2
+  },
+  {
+   "subtema": "1.2.2. Lenguajes",
+   "paso": 2
+  },
+  {
+   "subtema": "1.2.3. Clasificación",
+   "paso": 2
+  },
+  {
+   "subtema": "1.3 Sistema de base de datos",
+   "paso": 2
+  },
+  {
+   "subtema": "1.3.1. Arquitectura de tres niveles",
+   "paso": 2
+  },
+  {
+   "subtema": "1.3.2. Independencia de datos",
+   "paso": 2
+  },
+  {
+   "subtema": "1.3.3. Arquitectura cliente – servidor y centralizada",
+   "paso": 2
+  },
+  {
+   "subtema": "1.4 Modelos de datos",
+   "paso": 2
+  },
+  {
+   "subtema": "1.4.1 Importancia",
+   "paso": 2
+  },
+  {
+   "subtema": "1.4.2 Clasificación",
+   "paso": 2
+  },
+  {
+   "subtema": "2.1 Aspectos teóricos del modelo entidad - relación",
+   "paso": 3
+  },
+  {
+   "subtema": "2.1.1. Entidades",
+   "paso": 3
+  },
+  {
+   "subtema": "2.1.2. Atributos",
+   "paso": 3
+  },
+  {
+   "subtema": "2.1.3. Vínculos",
+   "paso": 3
+  },
+  {
+   "subtema": "2.2 Trazado de diagramas entidad – relación",
+   "paso": 3
+  },
+  {
+   "subtema": "2.3 Modelo entidad – relación extendido",
+   "paso": 5
+  },
+  {
+   "subtema": "2.3.1. Especialización y generalización",
+   "paso": 5
+  },
+  {
+   "subtema": "2.3.2. Composición",
+   "paso": 5
+  },
+  {
+   "subtema": "2.3.3. Unión",
+   "paso": 5
+  },
+  {
+   "subtema": "3.1 Aspectos básicos del modelo relacional",
+   "paso": 6
+  },
+  {
+   "subtema": "3.1.1. Esquema de base de datos relacional",
+   "paso": 6
+  },
+  {
+   "subtema": "3.1.2 Restricciones",
+   "paso": 6
+  },
+  {
+   "subtema": "3.2 Transformación del modelo entidad – relación (extendido) al modelo relacional",
+   "paso": 6
+  },
+  {
+   "subtema": "3.3 Introducción a SQL",
+   "paso": 1
+  },
+  {
+   "subtema": "3.3.1. Lenguaje de definición de datos",
+   "paso": 1
+  },
+  {
+   "subtema": "3.3.2. Lenguaje de manipulación de datos",
+   "paso": 1
+  },
+  {
+   "subtema": "3.4 Dependencias funcionales",
+   "paso": 7
+  },
+  {
+   "subtema": "3.4.1. Inferencia de dependencias funcionales",
+   "paso": 7
+  },
+  {
+   "subtema": "3.5 Normalización",
+   "paso": 8
+  },
+  {
+   "subtema": "3.5.1. Formas normales",
+   "paso": 8
+  },
+  {
+   "subtema": "4.1 Operaciones básicas de base de datos relacionales",
+   "paso": 9
+  },
+  {
+   "subtema": "4.1.1 Selección",
+   "paso": 9
+  },
+  {
+   "subtema": "4.1.2. Proyección",
+   "paso": 9
+  },
+  {
+   "subtema": "4.2 Operaciones de la teoría de conjuntos",
+   "paso": 9
+  },
+  {
+   "subtema": "4.2.1. Compatibilidady de unión",
+   "paso": 9
+  },
+  {
+   "subtema": "4.2.2. Operaciones de conjuntos",
+   "paso": 9
+  },
+  {
+   "subtema": "4.3 Operaciones de reunión",
+   "paso": 10
+  },
+  {
+   "subtema": "4.4 Funciones agregadas y agrupación",
+   "paso": 11
+  },
+  {
+   "subtema": "4.4.1. Funciones agregadas",
+   "paso": 11
+  },
+  {
+   "subtema": "4.4.2. Agrupación",
+   "paso": 11
+  },
+  {
+   "subtema": "4.5 División",
+   "paso": 10
+  },
+  {
+   "subtema": "4.6 Cálculo relacional",
+   "paso": 11
+  },
+  {
+   "subtema": "5.1 Consultas simples",
+   "paso": 1
+  },
+  {
+   "subtema": "5.1.1. Eliminación de duplicados",
+   "paso": 1
+  },
+  {
+   "subtema": "5.1.2. Ordenamiento",
+   "paso": 1
+  },
+  {
+   "subtema": "5.1.3. Funciones agregadas y agrupación",
+   "paso": 1
+  },
+  {
+   "subtema": "5.2 Consultas con más de una relación",
+   "paso": 12
+  },
+  {
+   "subtema": "5.2.1. Operaciones de conjuntos",
+   "paso": 12
+  },
+  {
+   "subtema": "5.2.2. Reunión",
+   "paso": 12
+  },
+  {
+   "subtema": "5.3 Subconsultas",
+   "paso": 13
+  },
+  {
+   "subtema": "5.3.1. Consultas anidadas",
+   "paso": 13
+  },
+  {
+   "subtema": "5.3.2. Consultas anidadas correlacionadas",
+   "paso": 13
+  },
+  {
+   "subtema": "5.4 Transacciones",
+   "paso": 14
+  },
+  {
+   "subtema": "5.4.1. Propiedades",
+   "paso": 14
+  },
+  {
+   "subtema": "5.4.2. Estados",
+   "paso": 14
+  },
+  {
+   "subtema": "5.5 Manejo de vistas",
+   "paso": 15
+  },
+  {
+   "subtema": "5.6 Disparadores y procedimientos almacenados",
+   "paso": 16
+  },
+  {
+   "subtema": "5.7 Asignación de permisos",
+   "paso": 15
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c2",
+    "c3"
+   ],
+   "objetivo": "Tener MySQL 8 instalado y usar SQL para crear una tabla, insertar, filtrar, agrupar, actualizar y borrar datos reales de mercados.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=OuJerKzV5T0",
+     "tipo": "video",
+     "titulo": "Curso COMPLETO de SQL y BASES DE DATOS Desde Cero para PRINCIPIANTES",
+     "autor": "MoureDev by Brais Moure",
+     "idioma": "es",
+     "minutos": 167,
+     "costo_usd": 0,
+     "por_que": "Agrega: instalación de MySQL y de un cliente, conexión, SELECT con DISTINCT, WHERE, ORDER BY, funciones agregadas, GROUP BY y HAVING, INSERT/UPDATE/DELETE y CREATE/ALTER TABLE con restricciones, todo en español y con MySQL; es el curso base de las etapas 1 y de las consultas posteriores. Autoridad: 2,216,847 vistas y 85,758 me gusta (vistos en la página del video hoy). Tramo 0:45:52 a 3:33:00 (capítulos 4 a 13 de su descripción): se omiten los capítulos 1 a 3 porque el paso 2 explica bases de datos y SGBD con un texto universitario; los capítulos de relaciones, JOIN y avanzados quedan fuera porque esta ruta los enseña con diapositivas universitarias y videos cortos. Vigencia: publicado 2024-01-12, MySQL 8.",
+     "senales": {
+      "vistas": 2216847,
+      "likes": 85758,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-01-12"
+     },
+     "tramo": "0:45:52–3:33:00 (capítulos 4 a 13: instalación, SELECT, modificadores, escritura de datos, administración de bases y tablas)",
+     "obtenido_con": "q-002"
+    },
+    {
+     "url": "https://github.com/mouredev/hello-sql/blob/main/README.md",
+     "tipo": "ejercicio",
+     "titulo": "hello-sql: código del curso de SQL de MoureDev (README)",
+     "autor": "MoureDev (Brais Moure)",
+     "idioma": "es",
+     "minutos": 3,
+     "costo_usd": 0,
+     "por_que": "Agrega: los scripts SQL del curso (datos de práctica del capítulo de inicialización) para correr tú mismo cada ejemplo del video. Autoridad: es el repositorio oficial que enlaza la descripción del video «Código del curso» en mouredev.link/sql (visto en la descripción del video hoy); el README pide MySQL 8.0+ (visto en la página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "tramo": "README y carpeta de scripts de lectura",
+     "funcion": "laboratorio",
+     "minutos_estimado": true,
+     "obtenido_con": "q-020"
+    }
+   ],
+   "practica": "Haz (~1.2 h): Sin mirar el video, en tu MySQL crea la base `demo_mercados` y la tabla `mercado_demo` (nombre VARCHAR(100) NOT NULL, alcaldia VARCHAR(40), tipo VARCHAR(40), locales INT) e inserta estas 8 filas (nombre, alcaldía, tipo, locales) copiadas del conjunto «Mercados públicos» de la CDMX: ('AZCAPOTZALCO','AZCAPOTZALCO','TRADICIONAL',546), ('COYOACAN','COYOACAN','TRADICIONAL',464), ('CUAJIMALPA','CUAJIMALPA DE MORELOS','TRADICIONAL',128), ('VILLA ZONA','GUSTAVO A. MADERO','TRADICIONAL',938), ('IZTACALCO','IZTACALCO','TRADICIONAL',102), ('CLAVERIA','AZCAPOTZALCO','TRADICIONAL',98), ('ARENAL','AZCAPOTZALCO','TRADICIONAL',198), ('PRADO CHURUBUSCO','COYOACAN','TRADICIONAL',117). Escribe tú las consultas: (a) mercados con más de 300 locales, del mayor al menor; (b) por alcaldía, cuántos mercados y cuántos locales suman, ordenado por alcaldía; (c) con UPDATE cambia a 120 los locales de CLAVERIA, con DELETE borra IZTACALCO y cuenta las filas y suma los locales; (d) con ALTER TABLE agrega la columna protegido CHAR(2) DEFAULT 'NO' y lista sus valores distintos. Comprueba: (a) 3 filas: VILLA ZONA 938, AZCAPOTZALCO 546, COYOACAN 464. (b) 5 filas: AZCAPOTZALCO 3 y 842, COYOACAN 2 y 581, CUAJIMALPA DE MORELOS 1 y 128, GUSTAVO A. MADERO 1 y 938, IZTACALCO 1 y 102. (c) 7 filas y suma 2511. (d) una sola fila con el valor NO. Si un número no coincide, revisa el WHERE o el GROUP BY antes de seguir. Sirve para: es tu primer resultado visible (a unas 5.4 h de la ruta) y los mismos comandos cargarán los 329 mercados reales en el paso 6; esta tabla de práctica se borra después.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado ejecutando las 8 inserciones y las 4 consultas en MySQL 8.0.35 local, y la suma 546+464+128+938+120+198+117=2511 con Python"
+   },
+   "horas": {
+    "estudio": 4.23,
+    "practica": 1.2
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Distinguir una base de datos de un archivo, nombrar los tres niveles, el ciclo de vida y la arquitectura cliente-servidor, y reconocerlos en tu propia instalación de MySQL.",
+   "recursos": [
+    {
+     "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000836890/3/0836890.pdf",
+     "tipo": "libro",
+     "titulo": "Notas de clase: Fundamentos de Bases de Datos",
+     "autor": "Alejandro Piña Vargas (Facultad de Ciencias, UNAM)",
+     "idioma": "es",
+     "minutos": 42,
+     "costo_usd": 0,
+     "por_que": "Agrega: archivos frente a bases de datos, usuarios, ciclo de vida de una aplicación de base de datos, módulos y lenguajes del SGBD, arquitectura de tres niveles, independencia de datos, arquitecturas centralizada y cliente-servidor, y clasificación de los modelos de datos, en preguntas y respuestas cortas, que es lo que el temario pide en la unidad I y que MoureDev solo toca de pasada. Autoridad: notas de clase de la Facultad de Ciencias de la UNAM, en el repositorio de tesis digitales de la Dirección General de Bibliotecas de la UNAM (visto en la portada del PDF hoy). Vigencia: 2017, con más de 6 años; se queda porque la unidad I del temario ESCOM (arquitectura, ciclo de vida) no cambió y es el único texto en español que encontré hoy con «ciclo de vida» y «cliente-servidor». Es una tesis digital: se cita solo el tramo de la unidad I.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017"
+     },
+     "tramo": "páginas 14 a 46 del PDF: «1. Introducción» y «2. Modelos de datos»",
+     "obtenido_con": "q-001"
+    }
+   ],
+   "practica": "Haz (~1 h): Descarga el CSV de mercados públicos de la CDMX de https://datos.cdmx.gob.mx/dataset/6e008c6b-197c-49f2-899f-47b9a406596c/resource/c27dbd03-6083-40d5-a5cc-9e8c429779bc/download/c27dbd03-6083-40d5-a5cc-9e8c429779bc.csv y, sin abrir el PDF, escribe un programa corto (en el lenguaje que domines, sin librerías de bases de datos) que lea el CSV y calcule: número de filas, valores distintos de la columna `mercado`, valores distintos de `numero`, valores distintos de `colonia_mercado`, la alcaldía con más mercados y la suma de `locales`. Después, en tu MySQL del paso 1, escribe en un archivo notas-paso2.md una tabla de 4 renglones: la ruta de datos del servidor (SHOW VARIABLES LIKE 'datadir'), el esquema de mercado_demo (DESCRIBE mercado_demo), el nombre del proceso servidor y el del cliente que usaste (míralos en el administrador de tareas), y la prueba de independencia de datos: la consulta (a) del paso 1 sigue dando el mismo resultado aunque agregaste una columna. Comprueba: tu programa imprime 329 filas, 325 nombres de mercado distintos, 327 números distintos, 278 colonias distintas, GUSTAVO A. MADERO con 50 mercados y 72293 locales en total; la ruta de datadir existe en tu disco y contiene una carpeta demo_mercados; el proceso servidor sigue vivo si cierras el cliente; y la consulta (a) del paso 1 devuelve otra vez 3 filas tras el ALTER TABLE de ese paso. Los 329 mercados con solo 325 nombres distintos son tu primer ejemplo de por qué un archivo plano no impide duplicados. Sirve para: los números de esta práctica son el punto de partida del diagrama ER del paso 3 y de los conteos que tu README prometerá en el paso 4.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python 3.12 (módulo csv) sobre el CSV descargado hoy: 329 filas, 325, 327, 278, GUSTAVO A. MADERO 50, 72293; la independencia de datos se comprobó ejecutando la consulta (a) del paso 1 antes y después de ALTER TABLE en MySQL 8.0.35"
+   },
+   "horas": {
+    "estudio": 0.7,
+    "practica": 1.0
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Trazar el diagrama entidad-relación de los mercados públicos de la CDMX con entidades, atributos, identificadores y cardinalidades justificadas con datos.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=J-zum0Z96g4&vl=es",
+     "tipo": "video",
+     "titulo": "Curso modelo entidad relacion (MER): Aprende a Diseñar tus Bases de Datos",
+     "autor": "DiscoDurodeRoer",
+     "idioma": "es",
+     "minutos": 23.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: entidades, atributos, claves, relaciones y cardinalidades 1:1, 1:N y N:M con el trazado del diagrama paso a paso; el paso 2 solo dio el contexto. Autoridad: 101,474 vistas y 2,786 me gusta (vistos en la página del video hoy). Vigencia: publicado 2024-12-21.",
+     "senales": {
+      "vistas": 101474,
+      "likes": 2786,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-12-21"
+     },
+     "obtenido_con": "q-002"
+    }
+   ],
+   "practica": "Haz (~1.5 h): Con las columnas del CSV del paso 2 (mercado, numero, locales, direccion, colonia_mercado, alcaldia_mercado, tipo, superficie_m2, anio_inauguracion, giro, detalle, forma, niveles, tamaño, protegido, longitud, latitud), dibuja a mano o con la herramienta que prefieras un diagrama ER con tres entidades (MERCADO, ALCALDIA, TIPO_MERCADO), sus atributos, el identificador de cada una y la cardinalidad de cada vínculo. Antes de elegir el identificador de MERCADO, calcula con tu programa del paso 2 si `numero` o el par (`mercado`, `alcaldia_mercado`) sirven de identificador. Comprueba: tu diagrama pone MERCADO N:1 ALCALDIA y MERCADO N:1 TIPO_MERCADO (hay 16 alcaldías y 4 tipos de mercado en 329 filas). `numero` no sirve de identificador: tiene 327 valores distintos en 329 filas (se repiten el 171 y el 85), y el par (mercado, alcaldía) tampoco: 328 pares distintos en 329 filas. Por eso MERCADO lleva un identificador artificial (id_mercado). Si tu diagrama usa `numero` o el nombre como identificador, está mal. Sirve para: es la sección «Modelo» de tu repositorio (paso 4) y el insumo de la transformación a tablas del paso 6; empieza el proyecto.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python 3.12 (módulo csv) sobre el CSV descargado hoy: 327 números distintos, pares (mercado, alcaldía) 328 de 329, duplicados 171 (CHURUBUSCO y TRES ESTRELLAS) y 85 (DIECIOCHO DE MARZO y PUEBLA)"
+   },
+   "horas": {
+    "estudio": 0.49,
+    "practica": 1.5
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 1,
+   "conceptos": [
+    "c18"
+   ],
+   "objetivo": "Crear tu cuenta de GitHub y publicar la versión 0 de tu proyecto: un repositorio público con README, tu modelo ER y tu primera consulta.",
+   "recursos": [
+    {
+     "url": "https://docs.github.com/es/enterprise-server@3.20/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+     "tipo": "ejercicio",
+     "titulo": "Inicio rápido para repositorios",
+     "autor": "GitHub Docs (documentación oficial, versión Enterprise Server 3.20 en español)",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: crear un repositorio público con README, escribir y confirmar un cambio desde el navegador. Se cita la versión de Enterprise Server porque es la única página en español de este tutorial que apareció hoy; los pasos del navegador son los de github.com (visto en la página: «Elige la visibilidad del repositorio.» y «Cambie Agregar README a Activado.»). Autoridad: es la documentación oficial de GitHub (visto en el dominio docs.github.com).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "minutos_estimado": true,
+     "obtenido_con": "q-029"
+    },
+    {
+     "url": "https://docs.github.com/es/account-and-profile/how-tos/account-management/creating-an-account-on-github?apiVersion=2022-11-28",
+     "tipo": "ejercicio",
+     "titulo": "Creación de una cuenta en GitHub",
+     "autor": "GitHub Docs (documentación oficial en español)",
+     "idioma": "es",
+     "minutos": 3,
+     "costo_usd": 0,
+     "por_que": "Agrega: los pasos para registrarse y verificar el correo; sin cuenta no se puede crear el repositorio. Autoridad: documentación oficial de GitHub (docs.github.com, leída hoy: «Sigue las indicaciones para crear tu cuenta personal.»).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "demostracion",
+     "minutos_estimado": true,
+     "obtenido_con": "q-057"
+    }
+   ],
+   "practica": "Haz (~1.2 h): Crea tu cuenta gratuita de GitHub (verifica tu correo), crea un repositorio público llamado mercados-cdmx-bd con README y edítalo desde el navegador para que contenga: (1) un título y una línea sobre para quién es (alguien que quiera consultar con SQL los mercados públicos de la CDMX), (2) la lista de tus entidades del paso 3 con sus cardinalidades y tu identificador artificial, y (3) la salida de tu consulta (b) del paso 1 escrita como tabla. Elige además la pregunta central de tu base (tu elección): A) comparar alcaldías por mercados y locales, B) encontrar mercados protegidos y su antigüedad, o C) encontrar mercados especializados por alcaldía; escríbela en el README. Comprueba: sigue en https://docs.github.com/es/enterprise-server@3.20/repositories/creating-and-managing-repositories/quickstart-for-repositories la parte «Elige la visibilidad del repositorio» y «Cambie Agregar README a Activado»; luego abre https://github.com/oscasori06/MySQL_course y tu repositorio en una ventana privada, sin sesión: ambos cargan. En el tuyo se ven el título, las 3 entidades con sus cardinalidades y una tabla con 5 filas (AZCAPOTZALCO 3 y 842, COYOACAN 2 y 581, CUAJIMALPA DE MORELOS 1 y 128, GUSTAVO A. MADERO 1 y 938, IZTACALCO 1 y 102). Si GitHub tarda en verificar tu correo o no te deja crear el repositorio el mismo día, es una espera de la plataforma: sigue con el paso 5 y publica cuando lo permita; no cuenta como error tuyo. Sirve para: es la versión 0 de tu proyecto publicada donde va a quedar; las secciones siguientes de la ruta le agregan esquema, carga, consultas y entrega.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://docs.github.com/es/enterprise-server@3.20/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "obtenido_con": "q-029",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Obtenga información sobre cómo crear un nuevo repositorio y confirmar el primer cambio en 5 minutos. … Elige la visibilidad del repositorio. … Cambie Agregar README a Activado.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.18,
+    "practica": 1.2
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Decidir con datos si una especialización es disyunta o solapada y total o parcial, y reconocer la generalización y la agregación.",
+   "recursos": [
+    {
+     "url": "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase5-ModelosDeDatos_parteII_ER-Extendido-1.pdf",
+     "tipo": "libro",
+     "titulo": "Modelos de datos parte II: modelo E-R extendido",
+     "autor": "Facultad de Estadística e Informática, Universidad Veracruzana",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Agrega: especialización, generalización, herencia, restricciones disyunta/solapada y total/parcial, y agregación, con ejemplos resueltos; es lo que sigue al ER básico del paso 3. Autoridad: Facultad de Estadística e Informática de la Universidad Veracruzana (México), el nombre sale en el pie de cada diapositiva y el PDF está en uv.mx/personal/ermeneses. Vigencia: 2020 (archivo en la carpeta 2020/09). No cubre composición ni unión (categorías): ver notas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020"
+     },
+     "tramo": "diapositivas 8 a 47: especialización y generalización (9–36) y agregación (37–47)",
+     "obtenido_con": "q-043"
+    }
+   ],
+   "practica": "Haz (~1.4 h): Con los valores de la columna `tipo` de tu CSV (calcúlalos con tu programa del paso 2: {TRADICIONAL, ESPECIALIZADO, TURISTICO Y ESPECIALIZADO, TRADICIONAL Y TURISTICO}), decide si TIPO_MERCADO debe seguir como atributo/catálogo o como una especialización de MERCADO en tres subclases (tradicional, especializado, turístico). Dibuja tu decisión sobre el diagrama del paso 3 y declara las dos restricciones de la especialización: disyunta o solapada, total o parcial. Actualiza el README con una línea que justifique tu decisión. Comprueba: con los datos: 9 mercados tienen dos tipos a la vez (7 «TURISTICO Y ESPECIALIZADO» y 2 «TRADICIONAL Y TURISTICO») y 0 no tienen tipo. Por eso, si eliges la especialización, debe ser solapada (no disyunta) y total (no parcial). Si declaraste disyunta, o parcial, no cabe con esos datos. Sirve para: cierra el diseño conceptual: la decisión de este paso (catálogo o especialización) es la que el paso 6 convierte en tablas.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python 3.12 (módulo csv) sobre el CSV descargado hoy: TRADICIONAL 276, ESPECIALIZADO 44, TURISTICO Y ESPECIALIZADO 7, TRADICIONAL Y TURISTICO 2; 0 sin tipo"
+   },
+   "horas": {
+    "estudio": 1.0,
+    "practica": 1.4
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c6",
+    "c7"
+   ],
+   "objetivo": "Convertir tu ER en tablas con claves primarias y foráneas en MySQL y cargar los 329 mercados con un script tuyo.",
+   "recursos": [
+    {
+     "url": "https://publicaciones.uazuay.edu.ec/index.php/ceuazuay/catalog/download/5/5/1146",
+     "tipo": "libro",
+     "titulo": "Diseño de bases de datos",
+     "autor": "Oswaldo Merchán Manzano (Universidad del Azuay)",
+     "idioma": "es",
+     "minutos": 71,
+     "costo_usd": 0,
+     "por_que": "Agrega: la transformación de un esquema entidad-relación a relacional (sección 2.8) y el modelo relacional con claves, nulos, integridad de entidad y referencial (capítulo 3). Autoridad: libro de la editorial universitaria de la Universidad del Azuay, Ecuador, 2016, ISBN 978-9978-325-94-0, 325 páginas (visto en la portada del PDF hoy). Vigencia: 2016, con más de 6 años; el modelo relacional y la transformación ER→relacional no cambiaron. No cubre la transformación de la especialización: ver notas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016"
+     },
+     "tramo": "páginas 69–88 (sección 2.8 Transformación de un esquema entidad-relación) y 103–120 (capítulo 3 Modelo relacional, secciones 3.1 a 3.6)",
+     "obtenido_con": "q-003"
+    }
+   ],
+   "practica": "Haz (~3.4 h): (1) En MySQL crea la base `mercados_cdmx` con tres tablas: alcaldia(id_alcaldia INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(60) NOT NULL UNIQUE), tipo_mercado(id_tipo, nombre VARCHAR(40) NOT NULL UNIQUE) y mercado(id_mercado, numero VARCHAR(10) NOT NULL, nombre VARCHAR(100) NOT NULL, locales INT NOT NULL, colonia VARCHAR(100), id_alcaldia INT NOT NULL, id_tipo INT NOT NULL, superficie_m2 INT, anio_inauguracion DATE NULL, protegido CHAR(2)); las llaves foráneas se escriben con el patrón FOREIGN KEY (id_alcaldia) REFERENCES alcaldia(id_alcaldia). (2) Escribe un programa que lea el CSV y genere un archivo carga.sql con los INSERT: primero las 16 alcaldías y los 4 tipos con los id que tú asignas, luego los 329 mercados con su id_alcaldia e id_tipo; el año 'NA' va como NULL y `numero` va como texto. (3) Ejecuta carga.sql con el cliente mysql (como hiciste con los scripts del curso en el paso 1). Si decidiste especialización en el paso 5, déjala como catálogo en estas tablas y dilo en el README. Comprueba: SELECT COUNT(*) devuelve 329 en mercado, 16 en alcaldia y 4 en tipo_mercado; SELECT SUM(locales) FROM mercado devuelve 72293; SELECT COUNT(*) FROM mercado WHERE anio_inauguracion IS NULL devuelve 5; el id_alcaldia con más mercados (GROUP BY id_alcaldia ORDER BY COUNT(*) DESC LIMIT 1) tiene 50, el que tu script le asignó a GUSTAVO A. MADERO. Y este intento debe fallar: INSERT INTO mercado (numero,nombre,locales,id_alcaldia,id_tipo) VALUES ('1','X',1,99,1); con un error que empieza «ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails». Si lo acepta, te falta la llave foránea. Sirve para: es la sección «Esquema y carga» de tu repositorio (el script de carga y el DDL se suben en el paso 17) y la base sobre la que corren todas las consultas posteriores.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado ejecutando en MySQL 8.0.35 local el mismo DDL y un carga.sql generado con Python 3.12 desde el CSV descargado hoy: 329, 16, 4, 72293, 5, 50; el mensaje de error 1452 es la salida real de ese INSERT"
+   },
+   "horas": {
+    "estudio": 1.18,
+    "practica": 3.4
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 2,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Probar con datos si una dependencia funcional se cumple, distinguirla de una restricción del esquema y detectar una violación de la primera forma normal.",
+   "recursos": [
+    {
+     "url": "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase7-Normalizacion_parteIFinal.pdf",
+     "tipo": "libro",
+     "titulo": "Normalización parte I: dependencias funcionales y primera forma normal",
+     "autor": "Facultad de Estadística e Informática, Universidad Veracruzana",
+     "idioma": "es",
+     "minutos": 66,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es una dependencia funcional X→Y, ejemplos y actividades con la base ClinicaVeterinaria, y la primera forma normal con ejemplos de grupos repetidos. Autoridad: Facultad de Estadística e Informática de la Universidad Veracruzana (México), el nombre sale en el pie de cada diapositiva y el PDF está en uv.mx/personal/ermeneses. Vigencia: 2020. No incluye el algoritmo de cierre ni los axiomas de inferencia: ver notas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020"
+     },
+     "tramo": "diapositivas 18 a 61: dependencia funcional (18–36) y primera forma normal (37–61)",
+     "obtenido_con": "q-012"
+    }
+   ],
+   "practica": "Haz (~1.6 h): Escribe una función que, dadas dos columnas X e Y del CSV, diga si X→Y se cumple en los datos (cada valor de X aparece con un solo valor de Y) y cuántos valores de X la violan. Pruébala con estos pares y anota tu predicción antes de correrla: colonia_mercado→alcaldia_mercado, mercado→alcaldia_mercado, numero→mercado, direccion→alcaldia_mercado, numero→alcaldia_mercado y tamaño→tipo. Después revisa la columna `giro` y di si viola la 1FN, con un ejemplo de fila. Por último, escribe en el README qué dependencias declaras para tu tabla mercado (las del significado: id_mercado determina todo) y por qué NO declaras las que se cumplen solo por casualidad en estos datos. Comprueba: resultados esperados: colonia_mercado→alcaldia_mercado NO se cumple (2 colonias violan: SAN ANTONIO (BARR) y MORELOS II aparecen en dos alcaldías); mercado→alcaldia_mercado NO (3 nombres: PROVIDENCIA, EMILIANO ZAPATA, MIGUEL HIDALGO); numero→mercado NO (2 números: 171 y 85); direccion→alcaldia_mercado SÍ y numero→alcaldia_mercado SÍ (se cumplen en los 329 datos, pero no son reglas del dominio: no las declares); tamaño→tipo NO. `giro` viola la 1FN en 16 filas que guardan listas de varios giros en una celda (por ejemplo «MUEBLES, FERRETERÍA, JACIERÍA, MIMBRE, CESTERÍA, HERRAMIENTAS, ARTÍCULOS PARA COCINA, ARTÍCULOS ESOTÉRICOS»); `giro` queda fuera de tu modelo de 3 tablas y lo dices en el README. Sirve para: es la justificación de normalización de tu README y deja listo el paso 8, donde llevas el esquema a 3FN/FNBC.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python 3.12 (módulo csv) sobre el CSV descargado hoy: violaciones 2, 3, 2, 0, 0, 3 en el orden de los seis pares; 16 filas de giro con 3 o más comas"
+   },
+   "horas": {
+    "estudio": 1.1,
+    "practica": 1.6
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 2,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Llevar relaciones a 2FN, 3FN y FNBC y comprobar tu resultado contra soluciones publicadas.",
+   "recursos": [
+    {
+     "url": "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase8-Normalizacion_parteIIFinal.pdf",
+     "tipo": "libro",
+     "titulo": "Normalización parte II: segunda y tercera forma normal",
+     "autor": "Facultad de Estadística e Informática, Universidad Veracruzana",
+     "idioma": "es",
+     "minutos": 47,
+     "costo_usd": 0,
+     "por_que": "Agrega: dependencia parcial y segunda forma normal, dependencia transitiva y tercera forma normal con ejemplos y actividad; sigue de la 1FN del paso 7. Autoridad: Facultad de Estadística e Informática de la Universidad Veracruzana (México), el nombre sale en el pie de cada diapositiva y el PDF está en uv.mx/personal/ermeneses. Vigencia: 2020.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020"
+     },
+     "tramo": "diapositivas 3 a 33: segunda forma normal (3–17) y tercera forma normal (18–33)",
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://users.dcc.uchile.cl/~mnmonsal/BD/maestra/guiaNormalizacion.pdf",
+     "tipo": "ejercicio",
+     "titulo": "Guía de Normalización en 3FN y FNBC",
+     "autor": "Claudio Gutiérrez y Mauricio Monsalve (Departamento de Ciencias de la Computación, Universidad de Chile)",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: problemas de normalización a 3FN y FNBC con soluciones al final («Soluciones selectas»), y la definición de FNBC que las diapositivas del paso 7 y 8 no dan. Autoridad: guía del Departamento de Ciencias de la Computación de la Universidad de Chile, en su sitio users.dcc.uchile.cl (visto en el PDF hoy). Vigencia: 2007 (más de 6 años); la normalización a FNBC no cambió y las soluciones publicadas son su valor. Verifiqué con un script de cierre de atributos que las soluciones de los problemas 2, 3 y 5 son descomposiciones en FNBC.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2007"
+     },
+     "tramo": "problemas 2, 3 y 5 de la sección 2 «Normalizaciones» y sus soluciones 2.2, 2.3 y 2.5 de la sección 4",
+     "funcion": "ejercicios",
+     "obtenido_con": "q-012"
+    }
+   ],
+   "practica": "Haz (~2.4 h): (1) Resuelve a mano, sin abrir las soluciones, los problemas 2, 3 y 5 de la sección «Normalizaciones» de https://users.dcc.uchile.cl/~mnmonsal/BD/maestra/guiaNormalizacion.pdf (problema 2: R(A,B,C,D,E) con F={A→BC, C→D, B→E}, a FNBC; problema 3: R(A,B,C,D,E) con F={A→B, A→C, C→D, B→E}, a 3FN; problema 5: R(A,B,C,D,E) con F={A→B, A→D, C→E}, a 3FN y FNBC). Para cada uno escribe primero la llave candidata y la dependencia que viola la forma normal. (2) Aplica lo mismo a tu esquema del paso 6: escribe las dependencias de cada una de las 3 tablas, di en qué forma normal está cada una y por qué, y comprueba con SQL que `colonia` no puede moverse a la tabla alcaldia: SELECT colonia, COUNT(DISTINCT id_alcaldia) FROM mercado GROUP BY colonia HAVING COUNT(DISTINCT id_alcaldia) > 1; Comprueba: abre https://users.dcc.uchile.cl/~mnmonsal/BD/maestra/guiaNormalizacion.pdf y compara con la sección 4: la solución 2.2 es R1(A,B,C), R2(B,E), R3(C,D); la 2.3 es R1(A,B), R2(A,C), R3(C,D), R4(B,E); la 2.5 es R1(A,B,D), R2(C,E), R3(A,C). Las llaves candidatas que debiste escribir son A, A y AC. En tu proyecto: la consulta devuelve 2 filas, MORELOS II y SAN ANTONIO (BARR), con 2 alcaldías cada una, lo que prueba que colonia→alcaldía no es una dependencia y que tus tres tablas ya están en 3FN/FNBC sin cambios. Si no coincide la solución de algún problema, rehace el problema una vez antes de cambiar nada. Sirve para: cierra el diseño de la base: el README explica por qué tus 3 tablas están normalizadas, y el paso 9 empieza a consultar lo que diseñaste.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://users.dcc.uchile.cl/~mnmonsal/BD/maestra/guiaNormalizacion.pdf",
+    "obtenido_con": "q-012",
+    "abierta_con": "pdf",
+    "sin_cuenta": true,
+    "vio": "2.2 R no está en FNBC: normalizamos. R1(A, B, C), R2(B, E) y R3(C, D). 2.3 R no está en 3FN: normalizamos. R1(A, B), R2(A, C), R3(C, D), R4(B, E). 2.5 R1(A, B, D), R2(C, E), R3(A, C) para 3FN y FNBC.",
+    "origen": "las llaves A, A y AC y que cada descomposición está en FNBC se calcularon con un script Python de cierre de atributos; la consulta de colonias se ejecutó en MySQL 8.0.35 local"
+   },
+   "horas": {
+    "estudio": 0.78,
+    "practica": 2.4
+   }
+  },
+  {
+   "n": 9,
+   "etapa": 3,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Escribir selección, proyección, unión y diferencia en álgebra relacional, ejecutarlas en una calculadora y saber cuándo dos relaciones son compatibles para la unión.",
+   "recursos": [
+    {
+     "url": "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase9-OperacionesBDRelacionales-I-1.pdf",
+     "tipo": "libro",
+     "titulo": "Álgebra relacional I: operaciones sobre bases de datos relacionales",
+     "autor": "Facultad de Estadística e Informática, Universidad Veracruzana",
+     "idioma": "es",
+     "minutos": 59,
+     "costo_usd": 0,
+     "por_que": "Agrega: selección, proyección, renombramiento, unión, diferencia y producto cartesiano con ejemplos de la base BANCO, ejercicios y respuestas. Autoridad: Facultad de Estadística e Informática de la Universidad Veracruzana (México), el nombre sale en el pie de cada diapositiva y el PDF está en uv.mx/personal/ermeneses. Vigencia: 2020.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020"
+     },
+     "tramo": "diapositivas 4 a 18 y 26 a 49 (unarias, unión, diferencia y producto cartesiano); los ejercicios con respuesta son las diapositivas 56 a 60",
+     "obtenido_con": "q-011"
+    },
+    {
+     "url": "https://dbis-uibk.github.io/relax/",
+     "tipo": "ejercicio",
+     "titulo": "RelaX - relational algebra calculator",
+     "autor": "Universidad de Innsbruck (grupo DBIS)",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: una calculadora que ejecuta lo que escribes en álgebra relacional y muestra el resultado, con una base de práctica (R, S, T) y la interfaz en español; sirve para comprobar sin esperar al maestro. Autoridad: sitio de la Universidad de Innsbruck (dbis-uibk.github.io, el pie de la landing nombra «Universität Innsbruck»), y es el recurso digital que cita el programa de la ESCOM para este tema. Vigencia: activa hoy (probé 12 consultas el 2026-12-04).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "funcion": "laboratorio",
+     "minutos_estimado": true,
+     "obtenido_con": "q-019"
+    }
+   ],
+   "practica": "Haz (~2 h): (1) Abre https://dbis-uibk.github.io/relax/ y pulsa «Calculator» (la base de práctica «UIBK - R, S, T» ya viene elegida) y ejecuta R, S y T para ver sus filas (R tiene 5 filas; S, 5; T, 4). (2) Ejecuta: sigma a>=4 (R); pi b (R); S union T; S - T; y R union S. (3) Sin abrir las respuestas, escribe en papel las expresiones de los ejercicios 1 a 3 de la diapositiva 56 de https://www.uv.mx/personal/ermeneses/files/2020/09/Clase9-OperacionesBDRelacionales-I-1.pdf con el esquema empleado(nombre_empleado, calle, ciudad), trabaja(nombre_empleado, nombre_empresa, sueldo) (el que usan las respuestas): empleados que trabajan en BANAMEX, empleados que ganan más de 10000, y los que cumplen ambas cosas. (4) Con la base `mercados_cdmx` del paso 6, escribe en tu README la expresión de «mercados con más de 1000 locales» como σ locales>1000 (mercado) y ejecuta su equivalente SQL de los pasos 1 y 6. Comprueba: (2) sigma a>=4 (R) da 3 filas (a=4, 5 y 6); pi b (R) da 4 filas (a, c, d, e) porque quita el duplicado de 'd'; S union T da 7 filas; S - T da 3 filas (b 300, c 400, e 150); R union S da el error «esquemas no son unificables: los tipos son diferentes ó los tamaño son diferentes», porque R tiene 3 columnas y S 2. (3) Compara con las diapositivas 57 a 59 de https://www.uv.mx/personal/ermeneses/files/2020/09/Clase9-OperacionesBDRelacionales-I-1.pdf y verifica que cada respuesta es un producto empleado × trabaja, una selección que iguala nombre_empleado y filtra por empresa o sueldo, y una proyección; la tuya puede ser equivalente con otro orden, pero debe tener esas tres partes. (4) SELECT COUNT(*) FROM mercado WHERE locales > 1000; devuelve 4 (MERCED NAVE MAYOR, JAMAICA NUEVO, TACUBA y LAGUNILLA ROPA Y TELAS). Sirve para: es el primer uso del álgebra sobre tu proyecto (sección «Preguntas» del README) y la base para reunión y división del paso 10.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase9-OperacionesBDRelacionales-I-1.pdf",
+    "obtenido_con": "q-011",
+    "abierta_con": "pdf",
+    "sin_cuenta": true,
+    "vio": "Respuestas Base de datos EMPLEADOS Determinar el nombre y ciudad de residencia de todos los empleados que trabajan en el Banco BANAMEX. Π Ϭ empleado.nombre_empleado, ciudad( Ϭ empleado.nombre_empleado=trabaja.nombre_empleado( nombre_e mpresa=\"Banamex\" ( empleado X trabaja)))",
+    "origen": "las filas de RelaX se leyeron hoy ejecutando cada consulta en la base «UIBK - R, S, T»; el 4 se calculó en MySQL 8.0.35 local sobre la base cargada"
+   },
+   "horas": {
+    "estudio": 0.97,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 10,
+   "etapa": 3,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Expresar consultas con reunión natural y con división y ejecutarlas en RelaX.",
+   "recursos": [
+    {
+     "url": "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase10-OperacionesBDRelacionales-II-1.pdf",
+     "tipo": "libro",
+     "titulo": "Álgebra relacional II: reunión natural y división",
+     "autor": "Facultad de Estadística e Informática, Universidad Veracruzana",
+     "idioma": "es",
+     "minutos": 47,
+     "costo_usd": 0,
+     "por_que": "Agrega: reunión natural con ejemplos de la base BANCO y la operación división con ejemplos de clientes y sucursales; sigue del producto cartesiano del paso 9. Autoridad: Facultad de Estadística e Informática de la Universidad Veracruzana (México), el nombre sale en el pie de cada diapositiva y el PDF está en uv.mx/personal/ermeneses. Vigencia: 2020.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020"
+     },
+     "tramo": "diapositivas 4 a 23 (reunión natural) y 31 a 41 (división)",
+     "obtenido_con": "q-011"
+    }
+   ],
+   "practica": "Haz (~1.8 h): En RelaX, con la base «UIBK - R, S, T» del paso 9: (1) ejecuta R join S y anota las columnas del resultado; (2) ejecuta pi a,b (R) / pi b (sigma a=4 (R)) (la barra es la división) y luego el mismo con sigma a>=4; (3) sin plantilla, escribe y ejecuta la expresión de «las filas de R cuyo b también aparece en T» y di qué operación usaste y por qué; (4) con lo del paso 9, escribe la operación que tendrías que usar para que un producto cartesiano de R y S se comporte como R join S. Comprueba: (1) R join S da 5 filas con las columnas a, b, c, d: (1 'a' 'd' 100), (3 'c' 'c' 400), (4 'd' 'f' 200), (5 'd' 'b' 200), (6 'e' 'f' 150). (2) con sigma a=4 el resultado es la columna a con 4 y 5 (2 filas); con sigma a>=4 el divisor es {d, e} y el resultado tiene 0 filas, porque ningún valor de a aparece con 'd' y con 'e' a la vez. (3) R join T da 3 filas: (1 'a' 'd' 100), (4 'd' 'f' 200), (5 'd' 'b' 200). (4) un producto R × S seguido de una selección que iguala R.b = S.b y una proyección que quita la columna repetida. Sirve para: la reunión es la base del JOIN de SQL del paso 12 y la división explica las preguntas «todos los…» que podrás hacer sobre tu base.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "copiado de la salida de RelaX leída hoy (calculadora en dbis-uibk.github.io, base «UIBK - R, S, T»): R join S 5 filas, división 2 y 0 filas, R join T 3 filas"
+   },
+   "horas": {
+    "estudio": 0.78,
+    "practica": 1.8
+   }
+  },
+  {
+   "n": 11,
+   "etapa": 3,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Expresar una agregación con agrupación y una consulta en cálculo relacional de tuplas, y compararlas con el SQL que ya escribes.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=9cfPeVf2NPg",
+     "tipo": "video",
+     "titulo": "Consulta en SQL, Cálculo relacional orientado a tuplas y Álgebra relacional (Más Reciente)",
+     "autor": "Juan Carlos Gonzalez Quesada",
+     "idioma": "es",
+     "minutos": 8.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: el cálculo relacional de tuplas { t | R(t) ∧ condición } comparado con la misma consulta en SQL y en álgebra; ningún otro recurso de esta ruta lo enseña. Autoridad: 4,308 vistas y 24 me gusta (vistos en la página del video hoy), por debajo del umbral de 5,000 vistas; se queda porque fue el único video en español que encontré hoy que compara cálculo, álgebra y SQL. Vigencia: 2019, con más de 6 años; el cálculo relacional de tuplas es teoría estable.",
+     "senales": {
+      "vistas": 4308,
+      "likes": 24,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-07-10"
+     },
+     "obtenido_con": "q-055"
+    }
+   ],
+   "practica": "Haz (~1.8 h): En RelaX (el de https://dbis-uibk.github.io/relax/ con la base «UIBK - R, S, T»): (1) en la pestaña de álgebra ejecuta gamma b; count(a)->n (R) (el patrón es γ <atributos de grupo>; <función>(<atributo>)->nombre (relación)); (2) sin plantilla, escribe la suma de la columna d de S union T sin agrupar; (3) en la pestaña TRC ejecuta { r | R(r) and (r.b = 'd' or r.a = 1) } y luego escribe tú el cálculo de «las tuplas de S con d mayor o igual que 300»; (4) con la base del paso 6, escribe en el README la agrupación «mercados y locales por alcaldía» como γ y en SQL, y ejecuta el SQL (la consulta (b) del paso 1, ahora sobre tus tablas). Comprueba: (1) 4 filas: 'a' 1, 'c' 1, 'd' 2, 'e' 1. (2) 1 fila: total = 1670. (3) el primer cálculo da 3 filas (4 'd' 'f'; 5 'd' 'b'; 1 'a' 'd'); el tuyo, { s | S(s) and s.d >= 300 }, da 2 filas: ('b', 300) y ('c', 400). (4) tu consulta SQL sobre mercado agrupado por id_alcaldia devuelve 16 filas; la fila de GUSTAVO A. MADERO tiene 50 mercados y 10016 locales. Sirve para: cierra la parte teórica de consultas: tu README ya tiene una pregunta escrita en álgebra, en cálculo y en SQL, que el paso 12 amplía con reuniones.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "copiado de la salida de RelaX leída hoy (γ 4 filas, suma 1670, TRC 3 y 2 filas); el 16, 50 y 10016 se calcularon en MySQL 8.0.35 local sobre la base cargada"
+   },
+   "horas": {
+    "estudio": 0.18,
+    "practica": 1.8
+   }
+  },
+  {
+   "n": 12,
+   "etapa": 3,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Escribir en SQL consultas con reunión y con UNION sobre tu base y obtener los mismos resultados que en álgebra.",
+   "recursos": [
+    {
+     "url": "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase12-LenguajeSQL-II-1.pdf",
+     "tipo": "libro",
+     "titulo": "Lenguaje de consultas SQL II: reunión de relaciones",
+     "autor": "Facultad de Estadística e Informática, Universidad Veracruzana",
+     "idioma": "es",
+     "minutos": 29,
+     "costo_usd": 0,
+     "por_que": "Agrega: reunión de relaciones, INNER JOIN y NATURAL JOIN con ejemplos y ejercicios; en MoureDev solo estaba el SQL de una tabla. Autoridad: Facultad de Estadística e Informática de la Universidad Veracruzana (México), el nombre sale en el pie de cada diapositiva y el PDF está en uv.mx/personal/ermeneses. Vigencia: 2020.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020"
+     },
+     "tramo": "diapositivas 3 a 21 (reunión de relaciones y reunión natural)",
+     "obtenido_con": "q-047"
+    },
+    {
+     "url": "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase11-LenguajeSQL-I-1.pdf",
+     "tipo": "libro",
+     "titulo": "Lenguaje de consultas SQL I",
+     "autor": "Facultad de Estadística e Informática, Universidad Veracruzana",
+     "idioma": "es",
+     "minutos": 2,
+     "costo_usd": 0,
+     "por_que": "Agrega: el operador UNION con un ejemplo y los ejercicios de repaso de la base EMPLEADOS que usan reunión. Autoridad: Facultad de Estadística e Informática de la Universidad Veracruzana (México), el nombre sale en el pie de cada diapositiva y el PDF está en uv.mx/personal/ermeneses. Vigencia: 2020.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020"
+     },
+     "tramo": "diapositiva 48 (unión) y diapositivas 65 a 77 como ejercicios",
+     "funcion": "ejercicios",
+     "obtenido_con": "q-047"
+    }
+   ],
+   "practica": "Haz (~2.6 h): Con tu base `mercados_cdmx` del paso 6 escribe en `queries.sql` y ejecuta: (a) las alcaldías con más de 20 mercados, con su número de mercados y la suma de locales, con INNER JOIN entre mercado y alcaldia, de mayor a menor número; (b) la unión de los nombres de los mercados con protegido = 'SI' y los de tipo ESPECIALIZADO (usa JOIN con tipo_mercado), con UNION y luego con UNION ALL; (c) para tu pregunta A, B o C elegida en el paso 4, una consulta con JOIN que la responda; (d) prueba SELECT COUNT(*) FROM mercado, alcaldia y SELECT COUNT(*) FROM mercado NATURAL JOIN alcaldia y explica por qué no valen 329. Resuelve además 3 ejercicios de las diapositivas 65 a 77 de https://www.uv.mx/personal/ermeneses/files/2020/09/Clase11-LenguajeSQL-I-1.pdf escribiendo antes la consulta y comparándola con la expresión de álgebra que habrías escrito en el paso 9. Comprueba: (a) 4 filas: GUSTAVO A. MADERO 50 y 10016, VENUSTIANO CARRANZA 43 y 15903, CUAUHTEMOC 39 y 14345, COYOACAN 24 y 3687. (b) UNION devuelve 70 filas y UNION ALL 86 (UNION quita las 16 repetidas). (d) el producto cartesiano devuelve 5264 filas (329 × 16) y el NATURAL JOIN solo 5, porque las dos tablas comparten id_alcaldia y también la columna nombre, y solo 5 mercados se llaman igual que su alcaldía. (c) la tuya: compárala con la de otra persona o con el resultado de tu pregunta; si no coincide en número de filas con una variante hecha con otro JOIN, hay un error de condición. Sirve para: son las consultas centrales de tu README (sección «Preguntas y consultas») y el paso 13 las vuelve más finas con subconsultas.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado ejecutando cada consulta en MySQL 8.0.35 local sobre la base cargada con el CSV descargado hoy: 4 filas, 70, 86, 5264 y 5"
+   },
+   "horas": {
+    "estudio": 0.5,
+    "practica": 2.6
+   }
+  },
+  {
+   "n": 13,
+   "etapa": 3,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Escribir subconsultas anidadas y correlacionadas y decidir cuándo usar una reunión y cuándo una subconsulta.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=tx2VCG65NAQ",
+     "tipo": "video",
+     "titulo": "Curso MySQL 13: Cómo Usar Subconsultas en SQL",
+     "autor": "Códigos de Programación - MR",
+     "idioma": "es",
+     "minutos": 14.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: subconsultas con IN y como valor, con ejemplos en MySQL. Autoridad: 1,912 vistas y 63 me gusta (vistos en la página hoy), por debajo del umbral de 5,000 vistas; se queda porque es el único video en español, de 2025 y con MySQL, que encontré hoy que explica subconsultas sobre una base completa; las diapositivas de la UCM que siguen traen la semántica que él no da. Vigencia: publicado 2025-04-29.",
+     "senales": {
+      "vistas": 1912,
+      "likes": 63,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-04-29"
+     },
+     "obtenido_con": "q-059"
+    },
+    {
+     "url": "https://www.fdi.ucm.es/profesor/albertoe/BBDD/temario/05_SQL_AE.pdf",
+     "tipo": "libro",
+     "titulo": "Bases de datos: LMD: Consultas en SQL (agrupamientos, agregación y subconsultas)",
+     "autor": "Facultad de Informática, Universidad Complutense de Madrid",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: el orden de ejecución de un SELECT con agrupamientos y funciones de agregación, y la semántica de una subconsulta correlacionada. Autoridad: diapositivas del dominio fdi.ucm.es, de la Facultad de Informática de la Universidad Complutense de Madrid (visto en el PDF hoy). Vigencia: sin fecha en las diapositivas; la semántica del SELECT no cambia.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "tramo": "diapositivas 7 a 11 (agrupamientos, funciones de agregación y subconsultas)",
+     "funcion": "demostracion",
+     "minutos_estimado": true,
+     "obtenido_con": "q-010"
+    }
+   ],
+   "practica": "Haz (~2.8 h): Con tu base `mercados_cdmx` escribe en `queries.sql`: (a) el promedio de locales de todos los mercados; (b) los mercados con más locales que ese promedio, con una subconsulta (cuenta cuántos son); (c) los mercados que tienen más locales que el promedio de SU alcaldía, con una subconsulta correlacionada (cuenta cuántos son); (d) las alcaldías que no tienen ningún mercado protegido, con NOT IN. Sin plantilla: para tu pregunta A, B o C del paso 4, escribe una consulta con subconsulta y otra equivalente con JOIN, y verifica que dan el mismo número de filas. Anota en el README cuál te parece más clara y por qué. Comprueba: (a) 219.74 (redondeado a dos decimales con ROUND). (b) 94 mercados. (c) 122 mercados. (d) 5 alcaldías: IZTACALCO, IZTAPALAPA, MILPA ALTA, TLAHUAC y XOCHIMILCO. La pareja subconsulta/JOIN de tu pregunta debe dar el mismo número de filas; si no, la condición de una de las dos está mal. Sirve para: completa la sección «Preguntas y consultas» de tu README con consultas finas y entrena la comparación JOIN/subconsulta que usarás al revisar el proyecto de otra persona en el paso 17.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado ejecutando las 4 consultas en MySQL 8.0.35 local sobre la base cargada con el CSV descargado hoy: 219.74, 94, 122 y 5 nombres"
+   },
+   "horas": {
+    "estudio": 0.5,
+    "practica": 2.8
+   }
+  },
+  {
+   "n": 14,
+   "etapa": 4,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Agrupar cambios en una transacción, deshacerlos o confirmarlos y observar qué ve otra sesión mientras tanto.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=JjuSKLcO-1M",
+     "tipo": "video",
+     "titulo": "MySQL Workbench 2020 EJEMPLOS Rollback y Commit",
+     "autor": "NICOLAS BARRETO BERMUDEZ",
+     "idioma": "es",
+     "minutos": 8.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: START TRANSACTION, COMMIT y ROLLBACK con ejemplos en MySQL. Autoridad: 5,700 vistas y 74 me gusta (vistos en la página hoy, por encima del umbral de 5,000). Vigencia: 2020, con más de 6 años; la sintaxis de transacciones de MySQL no cambió. No explica las propiedades ni los estados de una transacción: ver notas.",
+     "senales": {
+      "vistas": 5700,
+      "likes": 74,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-11-22"
+     },
+     "obtenido_con": "q-033"
+    }
+   ],
+   "practica": "Haz (~1.2 h): Con tu base `mercados_cdmx` y dos ventanas del cliente (sesión A y sesión B): (1) en A, START TRANSACTION, borra los mercados de MILPA ALTA (DELETE ... WHERE id_alcaldia igual al de MILPA ALTA), cuenta los mercados y ejecuta ROLLBACK; cuenta otra vez. (2) en A, START TRANSACTION y súmale 100 a `locales` de cada mercado de MILPA ALTA; en B, calcula la suma de locales de MILPA ALTA antes y después de que A haga COMMIT. (3) Devuelve la base a su estado original restando los 100. Anota en el README qué ve B antes del COMMIT y qué ve después. Comprueba: (1) dentro de la transacción COUNT(*) da 320 y tras el ROLLBACK da 329. (2) la suma de locales de MILPA ALTA es 717 al principio; en A, tras el UPDATE, 1617; B ve 717 mientras A no confirma y 1617 después del COMMIT. (3) al restar 100 la suma vuelve a 717. Si B ve 1617 antes del COMMIT, B tiene otro nivel de aislamiento (el predeterminado de InnoDB, REPEATABLE READ, no lo permite). Sirve para: la sección «Transacciones» de tu README y la garantía de que las pruebas de los pasos 15 y 16 no estropean tus 329 mercados.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado en MySQL 8.0.35 local con dos clientes mysql simultáneos (aislamiento REPEATABLE-READ): 320, 329, 717, 1617, 717; B vio 717 antes del COMMIT y 1617 después"
+   },
+   "horas": {
+    "estudio": 0.21,
+    "practica": 1.2
+   }
+  },
+  {
+   "n": 15,
+   "etapa": 4,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Crear una vista que resume tu base y un usuario que solo puede leerla, y comprobar lo que puede y no puede hacer.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=gY84AgIt6vE",
+     "tipo": "video",
+     "titulo": "Crear vistas en MySQL Workbench (Curso de MySQL desde cero [19])",
+     "autor": "Programador Novato",
+     "idioma": "es",
+     "minutos": 18.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es una vista, CREATE VIEW y consultar una vista como una tabla. Autoridad: 31,188 vistas y 770 me gusta (vistos en la página hoy). Vigencia: 2020, con más de 6 años; CREATE VIEW no cambió en MySQL 8.",
+     "senales": {
+      "vistas": 31188,
+      "likes": 770,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-11-23"
+     },
+     "obtenido_con": "q-036"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=8cbSZ7i7w7Q",
+     "tipo": "video",
+     "titulo": "Usuarios y permisos en Mysql",
+     "autor": "Programando con Dan Cruise",
+     "idioma": "es",
+     "minutos": 15.0,
+     "costo_usd": 0,
+     "por_que": "Agrega: CREATE USER, GRANT y REVOKE y probar el acceso de un usuario con permisos limitados. Autoridad: 13,154 vistas y 255 me gusta (vistos en la página hoy). Vigencia: publicado 2023-05-20.",
+     "senales": {
+      "vistas": 13154,
+      "likes": 255,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-05-20"
+     },
+     "funcion": "demostracion",
+     "obtenido_con": "q-032"
+    }
+   ],
+   "practica": "Haz (~2.4 h): Con tu base `mercados_cdmx`: (1) crea la vista v_resumen_alcaldia con el nombre de la alcaldía, cuántos mercados tiene y la suma de sus locales (la consulta de los pasos 11 y 12); (2) crea el usuario 'lector'@'localhost' con una contraseña de prueba local que tú elijas y dale SELECT solo sobre la vista; (3) abre una sesión como lector y prueba: leer la vista, leer la tabla mercado y borrar de la vista; (4) en tu sesión de administrador revisa con SHOW GRANTS cuáles permisos tiene lector. Escribe en el README por qué darle SELECT a la vista y no a la tabla protege el detalle de los mercados. Comprueba: (1) SELECT COUNT(*) FROM v_resumen_alcaldia da 16, y las dos alcaldías con menos mercados son CUAJIMALPA DE MORELOS (5 mercados y 405 locales) y LA MAGDALENA CONTRERAS (5 mercados y 354 locales). (3) como lector, la vista responde con 16 filas; SELECT sobre mercado falla con «ERROR 1142 (42000)» y un mensaje que dice «SELECT command denied to user 'lector'@'localhost' for table 'mercado'»; DELETE sobre la vista también falla con 1142. (4) SHOW GRANTS muestra GRANT USAGE ON *.* y GRANT SELECT sobre la vista. Si lector puede leer mercado, le diste más permisos de los pedidos. Sirve para: la sección «Vistas y permisos» de tu README: lo que cualquier persona puede consultar de tu base sin ver el detalle.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado ejecutando en MySQL 8.0.35 local la vista, el usuario y las 3 pruebas desde una sesión real de 'lector': 16 filas, los dos valores más bajos, y los errores 1142 copiados de la salida"
+   },
+   "horas": {
+    "estudio": 0.83,
+    "practica": 2.4
+   }
+  },
+  {
+   "n": 16,
+   "etapa": 4,
+   "conceptos": [
+    "c17"
+   ],
+   "objetivo": "Programar un disparador que registra cambios en una bitácora y un procedimiento almacenado con parámetro, y comprobar su efecto.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=C2s-qbcyIS8",
+     "tipo": "video",
+     "titulo": "Como crear un TRIGGER (disparador) en MySQL Workbench Ejemplo paso a paso",
+     "autor": "EdTics Academy",
+     "idioma": "es",
+     "minutos": 14.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es un disparador, BEFORE/AFTER, NEW y OLD, y un ejemplo de bitácora en MySQL. Autoridad: 8,725 vistas y 168 me gusta (vistos en la página hoy). Vigencia: publicado 2024-04-25.",
+     "senales": {
+      "vistas": 8725,
+      "likes": 168,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-04-25"
+     },
+     "obtenido_con": "q-009"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=LRtgL-DcOb0",
+     "tipo": "video",
+     "titulo": "Como crear PROCEDIMIENTOS ALMACENADOS en MySQL Paso a Paso Fácil",
+     "autor": "EdTics Academy",
+     "idioma": "es",
+     "minutos": 10.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: CREATE PROCEDURE, parámetros IN y CALL. Autoridad: 5,702 vistas y 103 me gusta (vistos en la página hoy, por encima del umbral de 5,000). Vigencia: publicado 2024-04-17. Mismo autor que el video del disparador, pero explica otra idea.",
+     "senales": {
+      "vistas": 5702,
+      "likes": 103,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-04-17"
+     },
+     "funcion": "demostracion",
+     "obtenido_con": "q-037"
+    }
+   ],
+   "practica": "Haz (~2.4 h): Con tu base `mercados_cdmx`: (1) crea la tabla bitacora_mercado(id AUTO_INCREMENT PK, nombre_mercado, accion) y un disparador AFTER INSERT en mercado que anote el nombre y la acción 'INSERT'; (2) sin plantilla, escribe tú el disparador AFTER DELETE que anota 'DELETE' con el nombre del mercado borrado; (3) crea el procedimiento sp_mercados_de(IN p_alcaldia VARCHAR(60)) que devuelve cuántos mercados y cuántos locales tiene esa alcaldía, con el JOIN del paso 12; (4) inserta un mercado 'MERCADO DE PRUEBA' (numero '999', 10 locales, alcaldía COYOACAN, tipo TRADICIONAL), llama al procedimiento con COYOACAN, borra el de prueba por su numero y revisa la bitácora y los conteos. Comprueba: después del INSERT, mercado tiene 330 filas y sp_mercados_de('COYOACAN') devuelve 25 mercados y 3697 locales (eran 24 y 3687, más el de prueba con 10). Después del DELETE, mercado vuelve a 329 y bitacora_mercado tiene 2 filas: «MERCADO DE PRUEBA, INSERT» y «MERCADO DE PRUEBA, DELETE». sp_mercados_de('MILPA ALTA') devuelve 9 mercados y 717 locales. Si la bitácora tiene 1 sola fila, tu disparador de DELETE no se disparó. Sirve para: la sección «Disparadores y procedimientos» de tu README y el último componente técnico del proyecto antes de la entrega.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado ejecutando en MySQL 8.0.35 local los dos disparadores, el procedimiento, el INSERT y el DELETE de prueba: 330, 25 y 3697, 329, 2 filas de bitácora, 9 y 717"
+   },
+   "horas": {
+    "estudio": 0.61,
+    "practica": 2.4
+   }
+  },
+  {
+   "n": 17,
+   "etapa": 4,
+   "conceptos": [
+    "c18"
+   ],
+   "objetivo": "Entregar el proyecto: subir al repositorio el esquema, la carga y las consultas, hacer que otra persona lo reproduzca y escribir qué aprendiste.",
+   "recursos": [
+    {
+     "url": "https://docs.github.com/es/enterprise-cloud@latest/repositories/working-with-files/managing-files/adding-a-file-to-a-repository?platform=mac",
+     "tipo": "ejercicio",
+     "titulo": "Agregar un archivo a un repositorio",
+     "autor": "GitHub Docs (documentación oficial en español, versión Enterprise Cloud)",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: subir archivos al repositorio desde el navegador (arrastrar o «Agregar archivos»), con su límite de tamaño; el paso 4 solo enseñó a editar el README. Autoridad: documentación oficial de GitHub (docs.github.com, leída hoy: «Los archivos que agregue a un repositorio a través de un explorador se limitan a 25 MiB por archivo.»).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "minutos_estimado": true,
+     "obtenido_con": "q-027"
+    }
+   ],
+   "practica": "Haz (~2.4 h): (1) Sube a tu repositorio mercados-cdmx-bd los archivos schema.sql (el DDL del paso 6), carga.py (tu programa) con su carga.sql, queries.sql (pasos 11 a 13) y vistas_triggers.sql (pasos 15 y 16), y completa el README con: cómo instalar MySQL, qué comandos correr en orden, los conteos esperados y tu pregunta central con su respuesta. (2) Pide a una persona que tenga o pueda instalar MySQL (un compañero, alguien de tu grupo de clase) que siga SOLO tu README en una base nueva, sin tu ayuda, y que te diga los números que obtiene. (3) Escribe en el README una sección «Qué aprendí y qué cambiaría» de 5 a 8 líneas. Anota los pasos del README donde esa persona se atoró y corrígelos. Comprueba: la persona debe obtener: 329 mercados, 16 alcaldías, 4 tipos, 72293 locales en total, GUSTAVO A. MADERO con 50 mercados y 16 filas en v_resumen_alcaldia. Si algún número no coincide o la persona necesita preguntarte algo para avanzar, el README falló: corrígelo y repite con la misma persona. Después abre https://github.com/oscasori06/MySQL_course y tu repositorio en una ventana privada: ambos cargan sin sesión y el tuyo muestra los archivos subidos. Sirve para: es la entrega al destinatario (quien quiera consultar los mercados públicos de la CDMX con SQL) y la evidencia final de la ruta.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "no aplica: la comprobación es lo que obtiene otra persona al seguir el README",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.07,
+    "practica": 2.4
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "MySQL Server y un cliente SQL instalados",
+    "ejecutar un script SQL",
+    "CREATE TABLE con NOT NULL",
+    "INSERT",
+    "WHERE y ORDER BY",
+    "COUNT, SUM y GROUP BY",
+    "UPDATE y DELETE",
+    "ALTER TABLE ... ADD con DEFAULT"
+   ],
+   "visto_en": [
+    "paso 1 · MoureDev capítulo 4 Configuración e instalación (0:45:52), 5 Primeros pasos, 6 Conexión y cliente SQL, 7 Inicialización de datos",
+    "capítulo 8 SELECT, 9 Modificadores parte 1, 10 Modificadores parte 2 (COUNT, SUM, GROUP BY, HAVING)",
+    "capítulo 11 Escritura de datos, 12 y 13 Administración de bases y tablas (CREATE, NOT NULL, DEFAULT, ALTER ... ADD)"
+   ],
+   "pide": "la práctica solo usa lo enseñado en esos capítulos; los datos de las 8 filas están escritos en la práctica, no hace falta descargar nada"
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "cliente y servidor de MySQL instalados",
+    "tabla mercado_demo del paso 1",
+    "leer un archivo en el lenguaje que domines"
+   ],
+   "visto_en": [
+    "paso 1 · MoureDev capítulos 4 a 6 (instalación, conexión y cliente)",
+    "paso 1 · práctica, tabla mercado_demo"
+   ],
+   "pide": "la práctica usa los conceptos de las páginas 14–46 (archivos, tres niveles, independencia, cliente-servidor) y comandos del paso 1; el programa solo necesita leer un CSV"
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "columnas del CSV de mercados",
+    "programa de lectura del CSV del paso 2",
+    "idea de entidad, atributo y vínculo"
+   ],
+   "visto_en": [
+    "paso 2 · práctica (CSV descargado y leído)",
+    "paso 2 · UNAM páginas 14–46 (modelos de datos)"
+   ],
+   "pide": "la práctica solo pide un diagrama y dos cálculos sobre el CSV; los conceptos de entidad, atributo, clave y cardinalidad los da el video de este paso"
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "una cuenta de GitHub",
+    "crear un repositorio público",
+    "editar el README en el navegador",
+    "tu ER del paso 3",
+    "la salida de la consulta (b) del paso 1"
+   ],
+   "visto_en": [
+    "paso 4 · «Creación de una cuenta en GitHub» (registro y verificación de correo)",
+    "paso 4 · «Inicio rápido para repositorios» (crear repositorio, README, confirmar cambio)",
+    "paso 3 · práctica (diagrama)",
+    "paso 1 · práctica (consulta b)"
+   ],
+   "pide": "la práctica solo usa lo que enseñan las dos páginas de este paso y los resultados de los pasos 1 y 3; en el navegador el README se edita con el lápiz del repositorio, como indica el inicio rápido"
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "entidades y vínculos del ER",
+    "columna tipo del CSV y su recuento",
+    "diagrama del paso 3"
+   ],
+   "visto_en": [
+    "paso 3 · DiscoDurodeRoer MER",
+    "paso 2 · programa de lectura del CSV",
+    "paso 5 · Clase5 diapositivas 9–36 (restricciones de la especialización)"
+   ],
+   "pide": "la práctica pide decidir disyunta/solapada y total/parcial; las diapositivas 9–36 explican esas restricciones; no se pide mapear la especialización a tablas porque la fuente de este paso no lo enseña"
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "CREATE TABLE con PRIMARY KEY, NOT NULL, UNIQUE, AUTO_INCREMENT",
+    "INSERT",
+    "FOREIGN KEY ... REFERENCES (patrón dado en la práctica)",
+    "ejecutar un script con el cliente",
+    "ER del paso 3 y decisión del paso 5",
+    "programa de lectura del CSV"
+   ],
+   "visto_en": [
+    "paso 1 · MoureDev capítulo 13 Administración de tablas (CREATE TABLE, NOT NULL, UNIQUE, PRIMARY KEY, AUTO INCREMENT) y capítulo 7 (correr un script)",
+    "paso 6 · UAzuay sección 2.8 (entidades y vínculos 1:N a tablas) y capítulo 3.5 (integridad referencial)",
+    "paso 2 y 3 · lectura del CSV y ER"
+   ],
+   "pide": "la sintaxis exacta de FOREIGN KEY no la enseñan los recursos citados, por eso va como patrón dentro de la práctica; todo lo demás sale de los capítulos indicados"
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "dependencia funcional X→Y",
+    "primera forma normal (atributos atómicos)",
+    "programa de lectura del CSV del paso 2",
+    "tabla mercado del paso 6"
+   ],
+   "visto_en": [
+    "paso 7 · Clase7 diapositivas 18–31 (dependencia funcional) y 37–61 (1FN)",
+    "paso 2 · lectura del CSV",
+    "paso 6 · tabla mercado"
+   ],
+   "pide": "la práctica solo pide probar dependencias contra los datos y señalar una violación de 1FN, lo que enseñan las diapositivas 18–61; no usa cierre de atributos"
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "dependencia funcional y llave candidata",
+    "1FN",
+    "2FN y 3FN",
+    "FNBC (definición en la guía)",
+    "GROUP BY/HAVING con COUNT(DISTINCT ...)",
+    "tablas del paso 6"
+   ],
+   "visto_en": [
+    "paso 7 · Clase7 diapositivas 18–61",
+    "paso 8 · Clase8 diapositivas 3–33 (2FN y 3FN)",
+    "paso 8 · guía UChile, sección 1.5 y 1.6 de las soluciones (definiciones de 3FN y FNBC)",
+    "paso 1 · MoureDev 10.12 HAVING y 9.1 DISTINCT"
+   ],
+   "pide": "la guía pide en los problemas 2, 3 y 5 normalizar dado F; el problema 2 pide FNBC, el 3 pide 3FN y el 5 pide 3FN y FNBC (leídos hoy); no piden calcular cierres con algoritmo, solo reconocer llaves y dependencias que violan la forma normal"
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "selección, proyección, unión, diferencia",
+    "compatibilidad de unión",
+    "producto cartesiano",
+    "RelaX (calculadora)",
+    "WHERE de SQL y COUNT",
+    "tabla mercado del paso 6"
+   ],
+   "visto_en": [
+    "paso 9 · Clase9 diapositivas 6–11 (selección), 12–16 (proyección), 27–33 (unión y diferencia), 35–49 (producto cartesiano)",
+    "paso 9 · RelaX: se abre y se usa en la práctica (la interfaz está en español)",
+    "paso 1 · MoureDev capítulo 9 WHERE y capítulo 10 COUNT",
+    "paso 6 · tabla mercado"
+   ],
+   "pide": "los ejercicios 1 a 3 de la diapositiva 56 piden usar el producto, la selección y la proyección sobre empleado y trabaja (leídos hoy); su esquema no está en el texto de la diapositiva, se deduce de las respuestas 57 a 59 y se da en la práctica"
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "reunión natural",
+    "división",
+    "producto cartesiano, selección y proyección",
+    "RelaX"
+   ],
+   "visto_en": [
+    "paso 10 · Clase10 diapositivas 4–23 (reunión natural) y 31–41 (división)",
+    "paso 9 · Clase9 diapositivas 35–49 y RelaX"
+   ],
+   "pide": "la práctica usa solo reunión, división y las operaciones del paso 9; el pedido (3) no tiene plantilla, se resuelve con la reunión de las diapositivas 4–23"
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "agrupación y funciones agregadas (SQL)",
+    "unión del paso 9",
+    "RelaX",
+    "cálculo relacional de tuplas",
+    "tablas del paso 6"
+   ],
+   "visto_en": [
+    "paso 1 · MoureDev capítulo 10 (COUNT, SUM, GROUP BY)",
+    "paso 9 · S union T",
+    "paso 11 · video del cálculo relacional (variable de tupla, condición)",
+    "paso 6 · tablas"
+   ],
+   "pide": "la notación γ de RelaX no la enseña ningún recurso citado: va como patrón dentro de la práctica; el cálculo de tuplas sí lo enseña el video"
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "INNER JOIN y NATURAL JOIN",
+    "UNION y UNION ALL",
+    "GROUP BY, HAVING, ORDER BY",
+    "tablas mercado, alcaldia y tipo_mercado",
+    "reunión y producto del álgebra",
+    "la pregunta elegida en el paso 4"
+   ],
+   "visto_en": [
+    "paso 12 · Clase12 diapositivas 3–21 (reunión y reunión natural)",
+    "paso 12 · Clase11 diapositiva 48 (unión)",
+    "paso 1 · MoureDev 10.11 y 10.12 (GROUP BY y HAVING)",
+    "paso 10 · Clase10 diapositivas 4–23 (reunión natural)",
+    "paso 6 · tablas"
+   ],
+   "pide": "los ejercicios 65 a 77 de la Clase11 usan las bases EMPLEADOS y BANCO con reunión por producto y condición (leídos hoy); se piden 3, a elegir"
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "subconsulta con IN y NOT IN",
+    "subconsulta correlacionada",
+    "AVG y ROUND",
+    "JOIN",
+    "tablas del paso 6 y consultas del paso 12"
+   ],
+   "visto_en": [
+    "paso 13 · video (subconsultas con IN y como valor)",
+    "paso 13 · UCM diapositiva 11 (subconsulta correlacionada)",
+    "paso 12 · Clase12 (JOIN)",
+    "paso 1 · MoureDev 10.6 AVG"
+   ],
+   "pide": "la parte sin plantilla pide una subconsulta y su JOIN equivalente; ambos se vieron en los pasos 12 y 13"
+  },
+  {
+   "paso": 14,
+   "usa": [
+    "START TRANSACTION, COMMIT, ROLLBACK",
+    "UPDATE y DELETE",
+    "subconsulta para obtener el id de MILPA ALTA",
+    "dos sesiones del cliente"
+   ],
+   "visto_en": [
+    "paso 14 · video de transacciones",
+    "paso 1 · MoureDev capítulo 11 (UPDATE, DELETE)",
+    "paso 13 · subconsulta con valor",
+    "paso 1 · MoureDev capítulo 6 (conexión y cliente)"
+   ],
+   "pide": "la práctica pide dos sesiones abiertas a la vez; abrir dos clientes se ve en el paso 1 (capítulo 6)"
+  },
+  {
+   "paso": 15,
+   "usa": [
+    "CREATE VIEW",
+    "CREATE USER y GRANT",
+    "iniciar sesión con otro usuario",
+    "SHOW GRANTS",
+    "consulta agrupada del paso 12"
+   ],
+   "visto_en": [
+    "paso 15 · video de vistas",
+    "paso 15 · video de usuarios y permisos",
+    "paso 12 · INNER JOIN y GROUP BY",
+    "paso 1 · MoureDev capítulo 6 (conexión)"
+   ],
+   "pide": "la práctica usa solo lo que enseñan los dos videos y la consulta agrupada del paso 12"
+  },
+  {
+   "paso": 16,
+   "usa": [
+    "CREATE TRIGGER AFTER INSERT/DELETE con NEW y OLD",
+    "DELIMITER",
+    "CREATE PROCEDURE con parámetro IN y CALL",
+    "JOIN",
+    "INSERT con subconsultas"
+   ],
+   "visto_en": [
+    "paso 16 · video del disparador",
+    "paso 16 · video del procedimiento",
+    "paso 12 · INNER JOIN",
+    "paso 13 · subconsulta con valor (para los id)"
+   ],
+   "pide": "la práctica usa el disparador y el procedimiento enseñados y el JOIN del paso 12; el disparador de DELETE no tiene plantilla y usa OLD, que enseña el video del disparador"
+  },
+  {
+   "paso": 17,
+   "usa": [
+    "subir archivos a GitHub desde el navegador",
+    "tus scripts de los pasos 6, 11 a 13, 15 y 16",
+    "README del paso 4",
+    "una persona con MySQL"
+   ],
+   "visto_en": [
+    "paso 17 · «Agregar un archivo a un repositorio»",
+    "paso 4 · crear repositorio y editar README",
+    "pasos 6, 11–13, 15 y 16 · scripts propios",
+    "paso 1 · MoureDev capítulo 4 (instalar MySQL) para escribir la sección de instalación"
+   ],
+   "pide": "la persona sigue el README: los comandos son los mismos que corriste en tus pasos; no se pide nada que la ruta no haya enseñado"
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "MoureDev tramo 4–13",
+   "ideas": [
+    "instalar MySQL y un cliente",
+    "SELECT y modificadores",
+    "agregación y GROUP BY/HAVING",
+    "INSERT/UPDATE/DELETE",
+    "CREATE/ALTER TABLE y restricciones"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a los capítulos 4–13: se saltan los capítulos 1–3 (bases de datos y SGBD) porque los cubre el paso 2, y los capítulos 14–19 porque los cubren pasos posteriores con otros recursos"
+  },
+  {
+   "paso": 1,
+   "recurso": "hello-sql README",
+   "ideas": [
+    "cómo correr los scripts del curso"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: es el código, no vuelve a explicar"
+  },
+  {
+   "paso": 2,
+   "recurso": "UNAM Fundamentos de BD, páginas 14–46",
+   "ideas": [
+    "archivos frente a bases de datos",
+    "usuarios y DBA",
+    "ciclo de vida de la aplicación",
+    "SGBD: módulos y lenguajes",
+    "tres niveles e independencia",
+    "arquitecturas centralizada y cliente-servidor",
+    "modelos de datos y su clasificación"
+   ],
+   "ya_explicadas": [
+    "qué es un SGBD y qué es SQL se tocó en los capítulos 1-3 de MoureDev, que el paso 1 recortó"
+   ],
+   "accion": "tramo recortado a las páginas 14–46; se saltan los capítulos de modelo ER, relacional y álgebra del mismo PDF porque los enseñan los pasos 3, 6, 9 con otros recursos"
+  },
+  {
+   "paso": 3,
+   "recurso": "DiscoDurodeRoer MER",
+   "ideas": [
+    "entidades y atributos",
+    "claves",
+    "relaciones y cardinalidades",
+    "trazado del diagrama"
+   ],
+   "ya_explicadas": [
+    "modelos de datos en general (paso 2) se mencionan sin repetirse"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 4,
+   "recurso": "Inicio rápido para repositorios",
+   "ideas": [
+    "crear repositorio",
+    "README",
+    "confirmar cambio"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 4,
+   "recurso": "Creación de una cuenta en GitHub",
+   "ideas": [
+    "registro",
+    "verificación de correo"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: es lo único que enseña a crear la cuenta"
+  },
+  {
+   "paso": 5,
+   "recurso": "UV Clase5 ER extendido",
+   "ideas": [
+    "especialización",
+    "generalización",
+    "herencia",
+    "disyunta/solapada",
+    "total/parcial",
+    "agregación"
+   ],
+   "ya_explicadas": [
+    "entidad, atributo y vínculo (paso 3)"
+   ],
+   "accion": "tramo recortado a las diapositivas 8–47: se saltan portada, bibliografía y agenda (1–7) y la repetición del modelo básico"
+  },
+  {
+   "paso": 6,
+   "recurso": "UAzuay Diseño de bases de datos pp. 69–88 y 103–120",
+   "ideas": [
+    "transformar entidades y vínculos 1:N y N:M en tablas",
+    "relación, tupla, dominio, clave candidata y primaria",
+    "nulos, integridad de entidad y referencial"
+   ],
+   "ya_explicadas": [
+    "claves e identificadores a nivel de ER (paso 3) se retoman ya en términos de tablas"
+   ],
+   "accion": "tramo recortado: se saltan los ejercicios de la sección 2.10 (pp. 91–102) y la historia del modelo relacional; se omite el capítulo de ER (pp. 41–68) que el paso 3 ya cubrió con video"
+  },
+  {
+   "paso": 7,
+   "recurso": "UV Clase7 Normalización I",
+   "ideas": [
+    "dependencia funcional",
+    "primera forma normal"
+   ],
+   "ya_explicadas": [
+    "claves del modelo relacional (paso 6) se usan sin repetirse"
+   ],
+   "accion": "tramo recortado a las diapositivas 18–61: se saltan las diapositivas 3–17 (historia y anomalías) que repiten la motivación de las anomalías que ya vio el paso 6"
+  },
+  {
+   "paso": 8,
+   "recurso": "UV Clase8 Normalización II",
+   "ideas": [
+    "2FN",
+    "3FN",
+    "dependencia transitiva"
+   ],
+   "ya_explicadas": [
+    "dependencia funcional y 1FN (paso 7)"
+   ],
+   "accion": "tramo recortado a las diapositivas 3–33: se saltan las diapositivas 34–35 (bibliografía) y la desnormalización (32–33 se conservan porque cierran 3FN)"
+  },
+  {
+   "paso": 8,
+   "recurso": "UChile guía de normalización",
+   "ideas": [
+    "definición de 3FN y FNBC",
+    "problemas de descomposición con soluciones"
+   ],
+   "ya_explicadas": [
+    "3FN ya se explicó en Clase8"
+   ],
+   "accion": "tramo recortado a los problemas 2, 3 y 5 y sus soluciones; se quita la sección de preguntas conceptuales y las propiedades"
+  },
+  {
+   "paso": 9,
+   "recurso": "UV Clase9 Álgebra I",
+   "ideas": [
+    "selección",
+    "proyección",
+    "renombramiento",
+    "unión",
+    "diferencia",
+    "producto cartesiano"
+   ],
+   "ya_explicadas": [
+    "WHERE y SELECT en SQL (paso 1) se relacionan sin repetirse"
+   ],
+   "accion": "tramo recortado a las diapositivas 4–18 y 26–49 (se saltan los ejercicios bancarios 19–25 y 50–55 y la bibliografía)"
+  },
+  {
+   "paso": 9,
+   "recurso": "RelaX",
+   "ideas": [
+    "ejecutar álgebra relacional"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: es una herramienta, no una explicación"
+  },
+  {
+   "paso": 10,
+   "recurso": "UV Clase10 Álgebra II",
+   "ideas": [
+    "reunión natural",
+    "reunión con condición",
+    "división"
+   ],
+   "ya_explicadas": [
+    "producto cartesiano y selección (paso 9)"
+   ],
+   "accion": "tramo recortado a las diapositivas 4–23 y 31–41: se saltan los ejercicios 24–29 y 30 porque la práctica usa RelaX con datos propios"
+  },
+  {
+   "paso": 11,
+   "recurso": "Video cálculo relacional de tuplas",
+   "ideas": [
+    "variable de tupla",
+    "fórmula con condición",
+    "comparación con SQL y álgebra"
+   ],
+   "ya_explicadas": [
+    "selección y proyección (paso 9)"
+   ],
+   "accion": "ninguna: el video cubre el cálculo, no repite la selección más que como comparación"
+  },
+  {
+   "paso": 12,
+   "recurso": "UV Clase12 SQL II",
+   "ideas": [
+    "reunión de relaciones",
+    "NATURAL JOIN"
+   ],
+   "ya_explicadas": [
+    "reunión natural en álgebra (paso 10) se vuelve a ver ahora como SQL, con el mismo concepto"
+   ],
+   "accion": "tramo recortado a las diapositivas 3–21"
+  },
+  {
+   "paso": 12,
+   "recurso": "UV Clase11 SQL I",
+   "ideas": [
+    "unión",
+    "ejercicios de repaso"
+   ],
+   "ya_explicadas": [
+    "SELECT, FROM, WHERE y CREATE TABLE (paso 1) quedan fuera"
+   ],
+   "accion": "tramo recortado a la diapositiva 48 y 65–77: se saltan las diapositivas 3–47 (historia, tipos y consultas simples) que repiten el paso 1"
+  },
+  {
+   "paso": 13,
+   "recurso": "Video subconsultas MySQL",
+   "ideas": [
+    "subconsulta con IN",
+    "subconsulta como valor"
+   ],
+   "ya_explicadas": [
+    "JOIN (paso 12) se vuelve a mencionar"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 13,
+   "recurso": "UCM LMD diapositivas 7–11",
+   "ideas": [
+    "orden de ejecución",
+    "agrupamientos",
+    "subconsulta correlacionada"
+   ],
+   "ya_explicadas": [
+    "GROUP BY (paso 1) y funciones agregadas"
+   ],
+   "accion": "tramo recortado a las diapositivas 7–11: se saltan las diapositivas 1–6 (SELECT y JOIN, ya vistos) y 12–17 (vistas, UPDATE, DELETE, INSERT, ya vistos o vistos más adelante)"
+  },
+  {
+   "paso": 14,
+   "recurso": "Video transacciones MySQL",
+   "ideas": [
+    "START TRANSACTION",
+    "COMMIT",
+    "ROLLBACK"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 15,
+   "recurso": "Vistas MySQL Workbench",
+   "ideas": [
+    "qué es una vista",
+    "CREATE VIEW",
+    "consultar una vista"
+   ],
+   "ya_explicadas": [
+    "SELECT y consultas agrupadas (pasos 1 y 12)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 15,
+   "recurso": "Usuarios y permisos MySQL",
+   "ideas": [
+    "crear usuarios",
+    "GRANT y REVOKE",
+    "probar permisos"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: el tema es distinto al del video de vistas"
+  },
+  {
+   "paso": 16,
+   "recurso": "Video TRIGGER",
+   "ideas": [
+    "disparadores",
+    "NEW/OLD",
+    "bitácora"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 16,
+   "recurso": "Video PROCEDIMIENTOS",
+   "ideas": [
+    "procedimientos almacenados",
+    "parámetros IN",
+    "CALL"
+   ],
+   "ya_explicadas": [
+    "DELIMITER ya aparece en el video del disparador"
+   ],
+   "accion": "ninguna: se queda solo el procedimiento"
+  },
+  {
+   "paso": 17,
+   "recurso": "Agregar un archivo a un repositorio",
+   "ideas": [
+    "subir archivos desde el navegador",
+    "límite de tamaño"
+   ],
+   "ya_explicadas": [
+    "crear repositorio y editar README (paso 4)"
+   ],
+   "accion": "ninguna: el paso 4 no cubrió subir archivos"
+  }
+ ],
+ "horas_totales": 47.41,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "curso bases de datos modelo entidad relación diseño ejercicios resueltos universidad pdf",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.scribd.com/document/36516820/PP06",
+    "https://sarreplec.caib.es/pluginfile.php/9827/mod_resource/content/2/EjerciciosMERyModeloRelacionalConSolucionesUPV.pdf",
+    "https://www.famaf.unc.edu.ar/~gonzalez/bd2009/practico1",
+    "https://es.slideshare.net/slideshow/bbdd/31866441",
+    "https://www.medellin.unal.edu.co/~fjmoreno/bd1/ModeloERRochav8.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/problemas/BD_problemas_2.pdf",
+    "https://www.fdi.ucm.es/profesor/albertoe/BBDD/temario/02_Modelo E-R_AE.pdf",
+    "https://etsiinf.upm.es/docs/estudios/grado/1499_Guia_bases_de_datos_2012-2013_a.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000650031/3/0650031_A1.pdf",
+    "https://users.dcc.uchile.cl/~mnmonsal/BD/guias/g-modeloER.pdf",
+    "https://repositoriodigital.ipn.mx/bitstream/123456789/6323/1/Administraciondebd.pdf",
+    "https://personales.unican.es/corcuerp/BDT/Slides/BD_ModeloRelacional.pdf",
+    "https://es.scribd.com/document/861627827/Base-de-Datos",
+    "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_61CI_615000300_1S_2022-23.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000836890/3/0836890.pdf",
+    "https://ocw.uc3m.es/pluginfile.php/371/mod_page/content/13/tema2_solucion_casos_practicos.pdf",
+    "https://prelibros.catedu.es/books/bases-de-datos-relacionales-y-lenguaje-sql/export/pdf",
+    "https://repositorio.continental.edu.pe/bitstream/20.500.12394/5414/22/HC_ASUC00051_Base_de_Datos_2025.pdf",
+    "https://es.scribd.com/document/394984326/g1"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "curso completo bases de datos relacionales introducción sistema gestor arquitectura tres niveles",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=OuJerKzV5T0",
+    "https://www.youtube.com/watch?v=5upgSf113Jk&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=PpFi3sOkZzk",
+    "https://www.youtube.com/watch?v=J-zum0Z96g4&vl=es",
+    "https://www.youtube.com/watch?v=dEwmY5ggaBs",
+    "https://www.youtube.com/watch?v=26ls5lNiijk",
+    "https://www.youtube.com/watch?v=9ojOVsFu7sI",
+    "https://www.youtube.com/watch?v=OuJerKzV5T0&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=Kpde5OX3kus",
+    "https://www.youtube.com/watch?v=pPqazMTzNOM"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "libro abierto bases de datos relacional SQL normalización álgebra relacional apuntes universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://publicaciones.uazuay.edu.ec/index.php/ceuazuay/catalog/download/5/5/1146",
+    "https://es.scribd.com/document/761585681/CursoIniciacionSQL",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000836890/3/0836890.pdf",
+    "https://www.uv.es/recursos/fatwirepub/guias/33846-CAS-2025-26.pdf",
+    "https://riull.ull.es/xmlui/handle/915/22045?show=full",
+    "https://libros.uleam.edu.ec/wp-content/uploads/2022/07/Ana%CC%81lisis-y-disen%CC%83o-de-base-de-datos.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/MTIG_/Tema%202%20Dise%C3%B1o.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/BD/BD01%20Introducci%C3%B3n.pdf",
+    "https://www.uv.es/recursos/fatwirepub/guias/33846-CAS-2026-27.pdf",
+    "https://plataformaeducativauds.com.mx/assets/docs/libro/ISC/488ca0c35b6ff9775d175f46666860d2-LC-ISC703%20BASE%20DE%20DATOS%20I.pdf"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000836890/3/0836890.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-005",
+   "consulta": "https://publicaciones.uazuay.edu.ec/index.php/ceuazuay/catalog/download/5/5/1146",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-006",
+   "consulta": "álgebra relacional selección proyección unión reunión división explicación ejemplos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=YbkzfKW8FhI",
+    "https://www.youtube.com/watch?v=Yo6LEKqkdz0",
+    "https://www.youtube.com/watch?v=0uKz5KJ9J4Y",
+    "https://www.youtube.com/watch?v=9Y7DGS9KJ-o",
+    "https://www.youtube.com/watch?v=XN1zZNQaRO8",
+    "https://www.youtube.com/watch?v=9mpZau1YhhE",
+    "https://www.youtube.com/watch?v=xX3GiXEcNwM",
+    "https://www.youtube.com/watch?v=vk9JDwymAfs",
+    "https://www.youtube.com/watch?v=P5rmlSPXJM0",
+    "https://www.youtube.com/playlist?list=PLdoTFRH60cIDTo_-mZvnuwg_uJeMbu6ZP"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "modelo entidad relación extendido especialización generalización herencia clases disjunta solapada",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=GMFrikeK80I",
+    "https://www.youtube.com/watch?v=zf-jq-b0zWs",
+    "https://www.youtube.com/watch?v=a-iRaissAWk&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=nsX7wVnwmtM",
+    "https://www.youtube.com/watch?v=gnpG82dW4Go",
+    "https://www.youtube.com/watch?v=e_Yai_06jvk",
+    "https://www.youtube.com/watch?v=5ta5PFXDRkw",
+    "https://www.youtube.com/watch?v=0EqmT9Drhac",
+    "https://www.youtube.com/watch?v=Ph7W0vYwWTY",
+    "https://www.youtube.com/watch?v=deSWzfqc1d4"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "dependencias funcionales normalización 1FN 2FN 3FN FNBC explicación ejemplo paso a paso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Nlp1UGsbgR0",
+    "https://www.youtube.com/watch?v=pLnZa45ChTo",
+    "https://www.youtube.com/watch?v=P9O1RicLy9I",
+    "https://www.youtube.com/watch?v=m7kpSO6kqY8",
+    "https://www.youtube.com/watch?v=ig_CUc_5wuM",
+    "https://www.youtube.com/watch?v=SiZ3xbsT6bU",
+    "https://www.youtube.com/watch?v=TOFZQ5wm1UI",
+    "https://www.youtube.com/watch?v=vUOEtza09IY&vl=es",
+    "https://www.youtube.com/watch?v=dhWBHBru6rU",
+    "https://www.youtube.com/shorts/J8dviCaEa0M"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "triggers y procedimientos almacenados MySQL curso desde cero disparadores",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=oVwcZZJAAXU",
+    "https://www.youtube.com/watch?v=J6SifVJTgd0",
+    "https://www.youtube.com/watch?v=peFOijUfGO4",
+    "https://www.youtube.com/watch?v=deazXG-Wc2U",
+    "https://www.youtube.com/watch?v=YjIqwm1mUIU",
+    "https://www.youtube.com/watch?v=JMJqfPgOzTo",
+    "https://www.youtube.com/watch?v=BGj1IeT_v9M",
+    "https://www.youtube.com/watch?v=Oypx4AytQHM",
+    "https://www.youtube.com/watch?v=ISb3RGKLOGU&vl=es",
+    "https://www.youtube.com/watch?v=C2s-qbcyIS8"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "ejercicios de SQL con soluciones consultas SELECT JOIN GROUP BY subconsultas práctica en línea corrección automática español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://campus.datacamp.com/es/courses/data-driven-decision-making-in-sql/data-driven-decision-making-with-olap-sql-queries?ex=5",
+    "https://sarreplec.caib.es/pluginfile.php/9845/mod_resource/content/2/EjerciciosResueltosdeSQLBorjaS.pdf",
+    "https://cursa.app/es/ejercicios/banco-de-datos/simulacion-de-conocimientos-en-consultas-sql-avanzadas",
+    "https://campus.datacamp.com/es/courses/introduction-to-sql-server/youve-got-the-power?ex=1",
+    "https://docta.ucm.es/bitstreams/b5fe668c-09dc-479e-9820-1e40354c8b05/download",
+    "https://es.scribd.com/document/1063305739/Practica-2MySQL",
+    "https://bbdd.dlsi.ua.es/recursos/gibbd/gibBD - Ejercicios solucionados.pdf",
+    "https://www.fdi.ucm.es/profesor/albertoe/BBDD/temario/05_SQL_AE.pdf",
+    "https://www.freecodecamp.org/espanol/news/funciones-de-agregado-en-sql-como-usar-sum-avg-max-min-y-mas/",
+    "https://campus.datacamp.com/es/courses/joining-data-in-sql/subqueries-4?ex=13",
+    "https://es.scribd.com/document/670187197/Cap09a10",
+    "https://es.scribd.com/document/930026746/SQL-Practica",
+    "https://cursa.app/es/ejercicios/banco-de-datos",
+    "https://labex.io/cheatsheets/es/database",
+    "https://redopositor.com/blog/es-sql-tai-ejercicios-joins-null-group-by/",
+    "https://www.datacamp.com/es/tutorial/set-operators-sql-introduction",
+    "https://uy.linkedin.com/in/luc%C3%ADa-senar",
+    "https://es.scribd.com/document/1035452091/Practica-SQL"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "ejercicios resueltos álgebra relacional división reunión natural soluciones pdf universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase10-OperacionesBDRelacionales-II-1.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/BD/Pr%C3%A1ctica%20ARE.pdf",
+    "https://www.fdi.ucm.es/profesor/albertoe/BBDD/temario/04_AlgebraRelacional_AE.pdf",
+    "https://ccia.ugr.es/~cdemesa/bd/docs/tema6BBDD.pdf",
+    "https://campus.mdp.utn.edu.ar/mod/resource/view.php?id=66983",
+    "https://www.fdi.ucm.es/profesor/fernan/BD/Tema%202%20Modelo%20relacional.pdf",
+    "https://users.dcc.uchile.cl/~mnmonsal/BD/maestra/guiaAlgebra.pdf",
+    "https://archivos.csif.es/archivos/andalucia/ensenanza/revistas/csicsif/revista/pdf/Numero_24/ANGEL_COBO_1.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-4.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase9-OperacionesBDRelacionales-I-1.pdf",
+    "https://es.scribd.com/document/428503493/edr",
+    "https://mintlify.wiki/tutosrive/db-relacionales-2026-1/talleres/algebra-relacional-lectores",
+    "https://ocw.uc3m.es/pluginfile.php/732/mod_page/content/22/modelo_dinamica1.pdf",
+    "https://www.fing.edu.uy/tecnoinf/maldonado/cursos/bd2/materiales/teo/bd2-teorico01.pdf",
+    "https://openaccess.uoc.edu/bitstream/10609/69205/4/Bases%20de%20datos_M%c3%b3dulo%202_El%20modelo%20relacional%20y%20el%20%c3%a1lgebra%20relacional.pdf",
+    "https://publicaciones.uazuay.edu.ec/index.php/ceuazuay/catalog/download/5/5/1146"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "ejercicios normalización dependencias funcionales cierre clave candidata formas normales resueltos universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ocw.uc3m.es/pluginfile.php/356/mod_page/content/11/Tema4_Ejercicios_propuestos.pdf",
+    "https://informatica.uv.es/docencia/biblioguia/BD/ficheros/tema6.pdf",
+    "https://ccia.ugr.es/~cdemesa/pbd/docs/ejercicio_normalizacion_propuesto.pdf",
+    "https://www.fing.edu.uy/tecnoinf/paysandu/cursos/2do/bd1/material/bd1-7.pdf",
+    "https://www.evelia.unrc.edu.ar/evelia/archivos/idAula5086375488/materiales/2013/practicos/Prac4-5-Compl13.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-6.pdf",
+    "https://users.dcc.uchile.cl/~mnmonsal/BD/maestra/guiaNormalizacion.pdf",
+    "https://www.cs.us.es/cursos/bd-2023/temas/BD-Tema-6.pdf",
+    "https://ccia.ugr.es/~cdemesa/pbd/docs/ejercicio_3.3.pdf",
+    "https://ocw.uc3m.es/pluginfile.php/371/mod_page/content/13/dimension_fisico.pdf",
+    "https://cs.uns.edu.ar/~drg/bd/downloads/Clases Practicas/Ejemplo-Formas-Normales-BD2019.pdf",
+    "https://ccia.ugr.es/~cdemesa/pbd/docs/NormalizacionII.pdf",
+    "https://www.evelia.unrc.edu.ar/evelia/archivos/idAula5086375488/materiales/2012/practicos/Prac4-5-Compl12.pdf",
+    "https://es.scribd.com/document/517182521/Asignacion-de-normalizacion",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase8-Normalizacion_parteIIFinal.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/problemas/BD_problemas_6.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase7-Normalizacion_parteIFinal.pdf"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "relax relational algebra calculator dbis uibk github.io",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dbis-informatik.uibk.ac.at/relax",
+    "https://dbis-web1.uibk.ac.at/relax",
+    "https://relax.mad.uom.gr/",
+    "https://av.tib.eu/media/64131",
+    "https://awesome.ecosyste.ms/projects/dbis-uibk.github.io%2Frelax%2F",
+    "https://dbis-informatik.uibk.ac.at/sites/default/files/2019-03/2019-BTW-Relax.pdf",
+    "https://nireas.iee.ihu.gr/relax/index.htm",
+    "https://db.cit.tum.de/teaching/ws2122/grundlagen/Blatt03.pdf",
+    "https://dspace.cvut.cz/bitstream/handle/10467/101022/F3-BP-2022-Hauser-Tomas-bc_thesis_hauseto2.pdf",
+    "https://kandi.openweaver.com/typescript/dbis-uibk/relax"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "gibBD Universidad de Alicante soluciones P04 Uso de varias tablas ejercicios SQL",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://bbdd.dlsi.ua.es/recursos/gibbd/gibBD - Ejercicios solucionados.pdf",
+    "https://bbdd.dlsi.ua.es/gibBDeval/SQLf/dar.php?sesion=P03",
+    "https://um.es/geograf/sigmur/sigpdf/postgresql.pdf",
+    "https://rua.ua.es/dspace/bitstream/10045/23899/14/SBxx%20soluciones.pdf",
+    "https://es.slideshare.net/slideshow/bbdd/31866441",
+    "https://docta.ucm.es/bitstreams/b5fe668c-09dc-479e-9820-1e40354c8b05/download",
+    "https://www.cs.us.es/cursos/bd-2025/temas/BD-Tema-5.pdf",
+    "https://rua.ua.es/dspace/bitstream/10045/28357/6/T05_reunion-join.pdf",
+    "https://sarreplec.caib.es/pluginfile.php/9845/mod_resource/content/2/EjerciciosResueltosdeSQLBorjaS.pdf",
+    "https://zenodo.org/records/5893372/files/ADBD.pdf",
+    "https://www.cs.us.es/cursos/bd-2023/temas/BD-Tema-5.pdf",
+    "https://www.uv.es/~diazf/Nau/Ejercicios2016.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/MTIG_/Tema%203%20Lenguajes.pdf",
+    "https://core.ac.uk/download/61449984.pdf",
+    "https://ccia.ugr.es/~cdemesa/bd/docs/tema7BBDD.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/MTIG_/Pr%C3%A1ct.%203.%20SQL.pdf",
+    "https://rua.ua.es/dspace/bitstream/10045/19531/1/TI1112_actividadesAccess.pdf",
+    "https://repositorioinstitucional.ceu.es/jspui/bitstream/10637/10242/1/Creacion_DavidGonzalez_2019.pdf"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "https://relax.mad.uom.gr/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-016",
+   "consulta": "https://bbdd.dlsi.ua.es/gibBDeval/SQLf/dar.php?sesion=P03",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-017",
+   "consulta": "https://bbdd.dlsi.ua.es/gibBDeval/SQLf/dar.php?sesion=P04",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-018",
+   "consulta": "https://bbdd.dlsi.ua.es/recursos/gibbd/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-019",
+   "consulta": "RelaX relational algebra calculator dbis-uibk.github.io/relax/landing",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dbis-uibk.github.io/relax/",
+    "https://dbis-uibk.github.io/recursion/help.html",
+    "https://dbis-uibk.github.io/recursion/"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "mouredev Curso SQL desde cero github repositorio MySQL instalación Docker Workbench lecciones",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/mouredev/hello-sql",
+    "https://github.com/mouredev/hello-sql/blob/main/README.md",
+    "https://github.com/mouredev/hello-sql/tree/main/01_Reading",
+    "https://github.com/Metreburns666/Curso_SQL_desde_cero",
+    "https://github.com/mouredev",
+    "https://github.com/mahdi7800/hello-sql",
+    "https://github.com/mouredev/hello-sql/blob/main/01_Reading/06_and_or_not.sql",
+    "https://github.com/mariajaramillo7/hello-sql",
+    "https://github.com/mouredev?tab=repositories",
+    "https://github.com/oscasori06/MySQL_course"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "https://github.com/mouredev/hello-sql/blob/main/README.md",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-022",
+   "consulta": "https://github.com/oscasori06/MySQL_course",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-023",
+   "consulta": "datos.gob.mx conjunto de datos directorio de bibliotecas públicas Red Nacional de Bibliotecas csv",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://datos.inah.gob.mx/print/pdf/node/5",
+    "https://www.datos.gob.mx/dataset/bibliotecas_abiertas_publico",
+    "https://sic.cultura.gob.mx/lista.php?table=otra_bib",
+    "https://www.diputados.gob.mx/sedia/biblio/dsai/a-la-letra-db-01062021.pdf",
+    "https://sic.cultura.gob.mx/index.php?table=rnbp",
+    "https://sic.cultura.gob.mx/?table=rnbp",
+    "https://datos.cali.gov.co/lt/dataset/directorio-de-la-red-de-bibliotecas-publicas-de-cali/resource/aff50049-d72f-4c0c-b129-209b943e651f",
+    "https://datos.cali.gov.co/lt/dataset/directorio-de-la-red-de-bibliotecas-publicas-de-cali/resource/8f0ce4f9-4c7e-44ad-9fde-76ff6dc01bc1",
+    "https://datos.cali.gov.co/hu/dataset/directorio-de-la-red-de-bibliotecas-publicas-de-cali/resource/aff50049-d72f-4c0c-b129-209b943e651f",
+    "https://datos.cali.gov.co/ne/dataset/directorio-de-la-red-de-bibliotecas-publicas-de-cali/resource/8f0ce4f9-4c7e-44ad-9fde-76ff6dc01bc1",
+    "https://datos.cali.gov.co/fr/dataset/directorio-de-la-red-de-bibliotecas-publicas-de-cali/resource/aff50049-d72f-4c0c-b129-209b943e651f",
+    "https://testdatos.cali.gov.co/tl/dataset/directorio-de-la-red-de-bibliotecas-publicas-de-cali/resource/aff50049-d72f-4c0c-b129-209b943e651f",
+    "https://datos.cali.gov.co/vi/dataset/directorio-de-la-red-de-bibliotecas-publicas-de-cali/resource/aff50049-d72f-4c0c-b129-209b943e651f",
+    "https://testdatos.cali.gov.co/dataset/directorio-de-la-red-de-bibliotecas-publicas-de-cali/resource/aff50049-d72f-4c0c-b129-209b943e651f",
+    "https://datos.cali.gov.co/sv/dataset/directorio-de-la-red-de-bibliotecas-publicas-de-cali/resource/aff50049-d72f-4c0c-b129-209b943e651f",
+    "https://datos.cali.gov.co/pt_PT/dataset/directorio-de-la-red-de-bibliotecas-publicas-de-cali/resource/aff50049-d72f-4c0c-b129-209b943e651f"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "datos.gob.mx conjunto de datos CSV Ciudad de México estaciones Ecobici cicloestaciones catálogo datos abiertos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://sieg.cdmx.gob.mx/layers/geonode%3Acicloestaciones_ecobici/pdf_metadata_layer",
+    "https://sieg.cdmx.gob.mx/layers/geonode%3Acicloestaciones_ecobici",
+    "https://ecobici.cdmx.gob.mx/wp-content/uploads/2024/10/Datos-del-desempeno-de-ECOBICI-2019-2024.pdf",
+    "https://www.semovi.cdmx.gob.mx/storage/app/media/PPT/2023/ECOBICI%202.0_Compilado.pdf",
+    "https://www.semovi.cdmx.gob.mx/storage/app/media/PPT_Ecobici.pdf",
+    "https://data.metabolismofcities.org/hub/processing/gis/46166/",
+    "https://mexicocity.cdmx.gob.mx/e/getting-around/ecobici/?lang=es",
+    "https://www.semovi.cdmx.gob.mx/storage/app/media/a3metodologiadeevaluacionvf18102021pdf.pdf",
+    "https://mexicocity.cdmx.gob.mx/e/getting-around/ecobici/",
+    "https://www.bib.ibero.mx/tesis/pdf/017782/017782.pdf",
+    "https://www.semovi.cdmx.gob.mx/storage/app/media/PPT/2024/Infraestructura%20vial%20ciclista%202018-2024%20.pptx.pdf",
+    "https://terradigitalis.igg.unam.mx/html/ojs3/index.php/terra_digitalis/article/download/61/134/",
+    "https://github.com/ropensci/bikedata/issues/55",
+    "https://mexicocity.cdmx.gob.mx/?p=44",
+    "https://ecobici.cdmx.gob.mx/wp-content/uploads/2024/10/Encuesta-ECOBICI-2023.pdf",
+    "https://repositorio.colmex.mx/downloads/2b88qf264?locale=es",
+    "https://apify.com/jungle_synthesizer/ecobici-cdmx-trip-data-scraper/output-schema"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "https://www.datos.gob.mx/dataset/bibliotecas_abiertas_publico",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-026",
+   "consulta": "docs.github.com es inicio rápido para repositorios crear un repositorio nuevo público README",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "https://docs.github.com/en/get-started/start-your-journey/creating-a-repository-for-your-project-on-github",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github",
+    "https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme",
+    "https://docs.github.com/en/pages/quickstart",
+    "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site",
+    "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+    "https://docs.github.com/en/get-started/using-github/hello-world",
+    "https://docs.github.com/en/get-started/onboarding/getting-started-with-your-github-account"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "docs.github.com es agregar un archivo a un repositorio subir archivos interfaz web arrastrar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/es/enterprise-cloud@latest/repositories/working-with-files/managing-files/adding-a-file-to-a-repository?platform=mac",
+    "https://docs.github.com/en/enterprise-server@3.20/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/en/enterprise-cloud@latest/repositories/working-with-files/managing-files/adding-a-file-to-a-repository?platform=linux",
+    "https://docs.github.com/es/enterprise-server@3.19/repositories/working-with-files/managing-files/adding-a-file-to-a-repository?platform=windows",
+    "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files",
+    "https://docs.github.com/en/get-started/start-your-journey/creating-a-repository-for-your-project-on-github",
+    "https://docs.github.com/en/desktop/adding-and-cloning-repositories/adding-a-repository-from-your-local-computer-to-github-desktop",
+    "https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "https://docs.github.com/es/enterprise-cloud@latest/repositories/working-with-files/managing-files/adding-a-file-to-a-repository?platform=mac",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-029",
+   "consulta": "\"Crear un repositorio\" GitHub documentación es \"Inicio rápido para repositorios\" visibilidad pública inicializar con README",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/es/enterprise-server@3.20/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "https://docs.github.com/es/enterprise-server@3.16/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "https://docs.github.com/es/enterprise-server@3.22/repositories",
+    "https://docs.github.com/es/enterprise-server@3.20/repositories/creating-and-managing-repositories",
+    "https://docs.github.com/es/enterprise-server@3.19/repositories/creating-and-managing-repositories?tool=webui",
+    "https://docs.github.com/es/enterprise-server@3.0/github/getting-started-with-github/quickstart/create-a-repo",
+    "https://docs.github.com/es/pages/quickstart?from=20421",
+    "https://docs.github.com/es/enterprise-server@3.20/get-started/using-github/hello-world",
+    "https://docs.github.com/es/enterprise-server@3.20/get-started/start-your-journey/hello-world",
+    "https://docs.github.com/es/enterprise-server@3.17/repositories/creating-and-managing-repositories?tool=cli",
+    "https://docs.github.com/es/enterprise-server@3.0/get-started/quickstart/hello-world",
+    "https://docs.github.com/es/enterprise-server@3.1/github/getting-started-with-github/quickstart/create-a-repo",
+    "https://docs.github.com/es/enterprise-server@2.19/articles/create-a-repo",
+    "https://docs.github.com/es/enterprise/2.16/user/github/getting-started-with-github/create-a-repo",
+    "https://docs.github.com/es/enterprise-server@3.21/repositories/creating-and-managing-repositories/creating-a-new-repository"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "https://docs.github.com/es/enterprise-server@3.20/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-031",
+   "consulta": "Curso de MySQL desde cero Programador Novato instalar MySQL Workbench crear base de datos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=nXnm6NdQPdw",
+    "https://www.youtube.com/playlist?list=PL2xycGX1pDXPiW_lm8Qq0o9ykyHA8c0p0",
+    "https://www.youtube.com/watch?v=k0xhsViCAxg",
+    "https://www.youtube.com/watch?v=-czDrLx3TBo",
+    "https://youtube.com/playlist?cbrd=1&list=PL1vDASG8ZwjBZMurvLLVjowpw2FyWFQNt",
+    "https://www.youtube.com/watch?v=QQV7SFmqoH8",
+    "https://www.youtube.com/watch?v=gGUW3Vt9FCY",
+    "https://www.youtube.com/watch?v=y8yQXDoQYYE",
+    "https://www.youtube.com/watch?v=sF4bMeBXsA8",
+    "https://www.youtube.com/watch?v=1DOd9kkhUjI"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "MySQL crear usuarios y asignar permisos GRANT REVOKE privilegios tutorial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=nF8-H51ihbA",
+    "https://www.youtube.com/watch?v=gXH1rrbPVjE",
+    "https://www.youtube.com/watch?v=8cbSZ7i7w7Q",
+    "https://www.youtube.com/watch?v=HXVEiFpYL2Q",
+    "https://www.youtube.com/watch?v=_lx8Q0VbRoM",
+    "https://www.youtube.com/watch?v=vT4NInI2NO0",
+    "https://www.youtube.com/watch?v=FwrTPDNbXcQ",
+    "https://www.youtube.com/watch?v=bxaxHsKK24g",
+    "https://www.youtube.com/watch?v=rhBi2T9c_5U",
+    "https://www.youtube.com/watch?v=B7RVdd0y1kA"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "MySQL transacciones START TRANSACTION COMMIT ROLLBACK ACID explicación ejemplo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=mzAs7YQYNog",
+    "https://www.youtube.com/shorts/7_DSLw1YDQ4",
+    "https://www.youtube.com/watch?v=JjuSKLcO-1M",
+    "https://www.youtube.com/watch?v=dakQdTXJEKo",
+    "https://www.youtube.com/watch?v=GOQVlrQohtM&pp=ygULI2NvbW1pdHJvbGw%3D",
+    "https://www.youtube.com/watch?v=x_UHUCXPJLQ",
+    "https://www.youtube.com/watch?v=HLRLXAw9JX0",
+    "https://www.youtube.com/watch?v=la7WS90Mbi0",
+    "https://m.youtube.com/watch?v=X6BiTCQTFDk",
+    "https://www.youtube.com/watch?v=_9SLY3dly6E"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "MySQL procedimientos almacenados CREATE PROCEDURE parámetros IN OUT ejemplo curso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=2eHUZBK75YU",
+    "https://m.youtube.com/watch?pp=ygUII215c3Fsc3A%3D&v=9gueIEwUHnA",
+    "https://www.youtube.com/watch?v=Q57ljBbx50I",
+    "https://www.youtube.com/watch?v=SqFSG24ffyI",
+    "https://www.youtube.com/watch?v=fmHhtfKNPJ4",
+    "https://www.youtube.com/watch?v=4N3coPS6hT8",
+    "https://www.youtube.com/watch?v=vrXbvc8pmY0",
+    "https://www.youtube.com/watch?v=Cbsa4Yacfuo",
+    "https://www.youtube.com/watch?v=ClSzYyqECQY",
+    "https://www.youtube.com/watch?v=2r73wo3KBf4"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "instalar MySQL Server 8 y MySQL Workbench en Windows paso a paso en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=0UhhoW-CbL4",
+    "https://www.youtube.com/watch?v=hiS_mWZmmI0",
+    "https://www.youtube.com/watch?v=AP-LloZZhTM",
+    "https://www.youtube.com/watch?v=dknV1VDMUGI",
+    "https://www.youtube.com/watch?v=FqsC2rxnbGU",
+    "https://www.youtube.com/watch?v=3oOJ_A7oTs0",
+    "https://www.youtube.com/watch?v=Xp8ARGH7tc4",
+    "https://www.youtube.com/watch?v=f46RQ_Y6TQc&vl=en",
+    "https://www.youtube.com/watch?v=lI2LXlJQGmc",
+    "https://www.youtube.com/watch?v=cYJvLag_iiI"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "vistas en MySQL CREATE VIEW qué son y para qué sirven ejemplo en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=gY84AgIt6vE",
+    "https://www.youtube.com/watch?v=Y2HO5DXILUU",
+    "https://www.youtube.com/watch?v=QdXcE0QxChY",
+    "https://www.youtube.com/watch?v=0SN2_hIe7mE",
+    "https://www.youtube.com/watch?v=M2-mNHF-rjM",
+    "https://www.youtube.com/watch?v=-6FmTV6Jx6U",
+    "https://www.youtube.com/watch?v=R6wmO_5E8ck",
+    "https://youtube.com/watch?pp=ygUGI3Zpd2Vq&v=wciubfRhvtM",
+    "https://www.youtube.com/watch?v=fsJDbjHv8uY",
+    "https://www.youtube.com/watch?v=b2W4rmd6Djo"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "procedimientos almacenados MySQL Workbench tutorial en español DELIMITER CALL ejemplo paso a paso 2023",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=LRtgL-DcOb0",
+    "https://www.youtube.com/watch?v=_3xpoo7Mnbs",
+    "https://www.youtube.com/watch?v=Y7SyH4bfMtg",
+    "https://www.youtube.com/watch?v=Ls6Ow3Ale1Q",
+    "https://www.youtube.com/watch?v=KGqEq4ETNLc",
+    "https://www.youtube.com/watch?v=WdievoP6570",
+    "https://www.youtube.com/watch?v=kYmuQlOoqk8",
+    "https://www.youtube.com/watch?v=zgUjXWIto8Y?cc_load_policy%3D1",
+    "https://www.youtube.com/watch?v=SElFWWb-Noo",
+    "https://youtube.com/watch?pp=ygUQI3RpbWlsX3NwX29mZmljZQ%3D%3D&v=oagHZwY9JJY"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "constancia gratuita bases de datos SQL curso en español certificado gratis",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://alison.com/es/curso/sql-para-principiantes",
+    "https://www.edx.org/es/es/aprende/programacion-sql",
+    "https://hotmart.com/es/marketplace/productos/curso-de-sql-desde-cero/F88774567E",
+    "https://edutin.com/sh-15142",
+    "https://www.guru99.com/es/best-sql-certification-courses.html",
+    "https://hotmart.com/es/marketplace/productos/curso-de-introduccion-a-sql/L89487613M",
+    "https://alison.com/es/curso/bases-de-datos-sentencias-dml-y-administracion-de-sql-server",
+    "https://alison.com/es/curso/diplomatura-en-bases-de-datos-y-t-sql",
+    "https://www.freecodecamp.org/espanol/news/aprende-sql-curso-desde-cero-en-espanol/",
+    "https://www.edx.org/es/es/aprende/lenguaje-sql",
+    "https://hotmart.com/es/marketplace/productos/fundamentos-de-sql/Q84937574D",
+    "https://www.edx.org/aprende/programacion-sql",
+    "https://edx.org/es/learn/sql/ibm-sql-aplicado-en-la-ciencia-de-datos",
+    "https://edutin.com/sh-8849",
+    "https://edutin.com/curso-de-base-de-datos-4292",
+    "https://ar.linkedin.com/in/jonathan-nacif-334a11399"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "datos abiertos CDMX mercados públicos dataset csv descargar datos.cdmx.gob.mx",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://sieg.cdmx.gob.mx/layers/geonode%3Amercados_publicos_zmcm/pdf_metadata_layer",
+    "https://mexicocity.tumidata.org/dataset/public_markets_mexicocity",
+    "https://mexicocity.tumidata.org/pt_BR/dataset/public_markets_mexicocity/resource/18706391-6252-1552-6c8e-3a87e7985232",
+    "https://portal.infocdmx.org.mx/sites/default/files/2025-08/2024.05.29_Diagnostico_DatosAbiertos-2024.pdf",
+    "https://mexicocity.tumidata.org/fr/dataset/public_markets_mexicocity",
+    "https://mexicocity.tumidata.org/fr/dataset/public_markets_mexicocity/resource/107ad4ca-f29f-3545-18cd-a59c4036292d",
+    "https://mexicocity.tumidata.org/dataset/public_markets_mexicocity/resource/18706391-6252-1552-6c8e-3a87e7985232",
+    "https://mexicocity.cdmx.gob.mx/category/markets/page/2/?lang=es",
+    "https://mexicocity.tumidata.org/dataset/public_markets_mexicocity/resource/dd9f27f0-7fef-76bd-d7e6-9cee3440a51d",
+    "https://mexicocity.tumidata.org/fr/dataset/public_markets_mexicocity/resource/dd9f27f0-7fef-76bd-d7e6-9cee3440a51d",
+    "https://dataton2021.tudinero.cdmx.gob.mx/docs/Catalogo%20de%20bases%20de%20datos.pdf",
+    "https://mexicocity.cdmx.gob.mx/category/markets/?lang=es",
+    "https://portal.infocdmx.org.mx/sites/default/files/2025-08/2023.10.02_Diagnostico_DatosAbiertos-2023-VF.pdf",
+    "https://mexicocity.cdmx.gob.mx/category/markets/page/12/?lang=es",
+    "https://mexicocity.cdmx.gob.mx/category/markets/page/8/?lang=es",
+    "https://datos.madrid.es/dataset/200967-0-mercados/resource/200967-4-mercados-csv?view=table",
+    "https://mexicocity.cdmx.gob.mx/category/markets/page/14/?lang=es"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "datos.gob.mx dataset CSV directorio centros de salud hospitales CLUES catálogo descargar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dof.gob.mx/nota_detalle_popup.php?codigo=5283475",
+    "https://www.imss.gob.mx/directorio?page=52",
+    "https://sidof.segob.gob.mx/notas/docFuente/5761090",
+    "https://www.nl.gob.mx/es/publicaciones/directorio-de-centros-de-salud",
+    "https://www.nl.gob.mx/publicaciones/directorio-de-centros-de-salud",
+    "https://www.imss.gob.mx/directorio?page=84",
+    "https://www.imss.gob.mx/directorio?page=68",
+    "https://www.imss.gob.mx/directorio?page=553",
+    "https://www.gob.mx/cms/uploads/attachment/file/892466/PUE.pdf",
+    "https://sieg.cdmx.gob.mx/layers/geonode%3Ahospitales/pdf_metadata_layer",
+    "https://www.ssm.gob.mx/portal/descargables/ACUERDO por el que se emiten los Lineamientos para la asignación, actualización, difusión y uso de la Clave Única de Establecimientos de Salud. (1).pdf",
+    "https://www.ssm.gob.mx/portal/descargables/planeacion_y_desarrollo/4.- AYALA.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/892492/JAL.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/892481/CDMX.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/845800/Anexo-8_CENSIDA2023.pdf",
+    "https://www.ssm.gob.mx/portal/descargables/planeacion_y_desarrollo/7.- CUERNAVACA.pdf",
+    "https://www.datos.gob.mx/dataset/red_atencion",
+    "https://www.ssm.gob.mx/portal/descargables/planeacion_y_desarrollo/5.- COATLÁN DEL RÍO.pdf"
+   ]
+  },
+  {
+   "id": "q-041",
+   "consulta": "https://datos.cdmx.gob.mx/dataset/mercados-publicos",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://datos.cdmx.gob.mx/dataset/6e008c6b-197c-49f2-899f-47b9a406596c/resource/36260bd8-ecdb-4f58-a85d-1ff15108dd4b/download/36260bd8-ecdb-4f58-a85d-1ff15108dd4b.zip",
+    "https://datos.cdmx.gob.mx/dataset/6e008c6b-197c-49f2-899f-47b9a406596c/resource/39a74f11-55c5-4abf-aaf2-3558a9a281f7/download/39a74f11-55c5-4abf-aaf2-3558a9a281f7.json",
+    "https://datos.cdmx.gob.mx/dataset/6e008c6b-197c-49f2-899f-47b9a406596c/resource/c27dbd03-6083-40d5-a5cc-9e8c429779bc/download/c27dbd03-6083-40d5-a5cc-9e8c429779bc.csv",
+    "https://datos.cdmx.gob.mx/dataset/6e008c6b-197c-49f2-899f-47b9a406596c/resource/e41ba5fd-faa6-4f32-8354-90d8a709cb24/download/e41ba5fd-faa6-4f32-8354-90d8a709cb24.csv"
+   ]
+  },
+  {
+   "id": "q-042",
+   "consulta": "https://www.escom.ipn.mx/docs/oferta/uaISC2020/basesDatos_ISC2020.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-043",
+   "consulta": "modelo entidad relación extendido categoría unión subclase de varias superclases agregación composición apuntes universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://uddo.unab.cl/archivos/None/ATDF103/recursos/atdf103_s4_elmasiri4.pdf",
+    "https://lucid.co/es/diagrama/diagrama-entidad-relacion/tutorial-diagrama-entidad-relacion-extendido",
+    "https://www.uv.mx/personal/lizhernandez/files/2013/03/ModeloE-R_LAHG_parte2.pdf",
+    "https://Www.wikipedia.org/wiki/Enhanced_entity%E2%80%93relationship_model",
+    "https://www.uazuay.edu.ec:443/sites/default/files/public/analisis/Modelado%20de%20bases%20de%20datos.pdf",
+    "https://people.eecs.ku.edu/~saiedian/Pub/Journal/1997-Saiedian-IST-ER-spanish.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase5-ModelosDeDatos_parteII_ER-Extendido-1.pdf",
+    "https://www.medellin.unal.edu.co/~fjmoreno/bd1/ModeloERRochav8.pdf",
+    "https://www.uazuay.edu.ec/sites/default/files/public/analisis/Modelo%20E-R.pdf",
+    "https://repositorioinstitucional.ceu.es/jspui/bitstream/10637/9337/3/Tratamiento_TISD-03-UML_RGarciaCarmona_2016.pdf"
+   ]
+  },
+  {
+   "id": "q-044",
+   "consulta": "categorías o tipos unión modelo entidad relación extendido subclase con varias superclases explicación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=0ijPcqh1kPg",
+    "https://www.youtube.com/watch?v=B1XmtozbUM4",
+    "https://www.youtube.com/watch?v=Ph7W0vYwWTY",
+    "https://www.youtube.com/watch?v=gnpG82dW4Go",
+    "https://www.youtube.com/watch?v=zf-jq-b0zWs",
+    "https://www.youtube.com/watch?v=zf0_jg1rXrs",
+    "https://www.youtube.com/watch?v=ocQUtXPumdQ",
+    "https://www.youtube.com/watch?v=UCvAa5wh5lg",
+    "https://www.youtube.com/watch?v=El15NEr33FA",
+    "https://www.youtube.com/watch?v=ERXHRprmdU8"
+   ]
+  },
+  {
+   "id": "q-045",
+   "consulta": "\"categoría\" \"tipo unión\" subclase propietario vehículo persona empresa modelo EER Elmasri Navathe apuntes pdf",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://uddo.unab.cl/archivos/None/ATDF103/recursos/atdf103_s4_elmasiri4.pdf",
+    "https://www.uazuay.edu.ec:443/sites/default/files/public/analisis/Modelado%20de%20bases%20de%20datos.pdf",
+    "https://dspmuranchi.ac.in/pdf/Blog/EER book reference.pdf",
+    "https://www.library.uc.edu.kh/userfiles/pdf/7.Fundamentals%20of%20Database%20Systems.pdf",
+    "https://www.slideshare.net/slideshow/fundamentalsofdatabasesystems6theditionpdf/251989092",
+    "https://es.slideshare.net/slideshow/eerdatabaseppt/252322330",
+    "https://www.uazuay.edu.ec/sites/default/files/public/analisis/Modelo%20E-R.pdf",
+    "https://eva.fing.edu.uy/mod/resource/view.php?id=176082",
+    "https://acs.uwinnipeg.ca/ychen2/databaseNotes/ch4.pdf",
+    "https://cs.nyu.edu/~jcf/classes/CSCI-GA.2433-001_fa11/slides/session3/EnterpriseDataModelingUsingTheEntity-RelationshipModel.pdf"
+   ]
+  },
+  {
+   "id": "q-046",
+   "consulta": "https://uddo.unab.cl/archivos/None/ATDF103/recursos/atdf103_s4_elmasiri4.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-047",
+   "consulta": "uv.mx ermeneses Facultad de Estadística e Informática Bases de Datos SQL consultas Select From Where Clase",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase11-LenguajeSQL-I-1.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase-OperacionesBDRelacionales-II.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase11-LenguajeSQL-Iv4.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase-OperacionesBDRelacionales-IIIv3.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase10-Lenguaje-SQL-III.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase12-LenguajeSQL-II-1.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2017/03/BDARepasoSegundoParcial.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase8-Lenguaje-SQL-I.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2017/03/Clase6-1.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2017/08/ProyectoFinalParte1.pdf"
+   ]
+  },
+  {
+   "id": "q-048",
+   "consulta": "Modelo relacional claves integridad referencial restricciones esquema relacional apuntes Bases de Datos universidad pdf diapositivas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ocw.uc3m.es/pluginfile.php/2818/mod_page/content/16/tema5.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/MTIG_/Tema%202%20Dise%C3%B1o.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase5-BasesDeDatosEstructuradas-DisenoLogico.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase6-ModeloDeDatos_parteIII_ModeloRelacional.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase5-Restricc_integridad-SQL.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/DBD/examenseptiembre03.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/MTIG_/Pr%C3%A1ct.%202.%20Dise%C3%B1o.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/dbd/examenjunio06.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/DBD/examenfebrero05.pdf",
+    "https://ocw.uc3m.es/pluginfile.php/2160/mod_page/content/29/tema_5.pdf"
+   ]
+  },
+  {
+   "id": "q-049",
+   "consulta": "uv.mx ermeneses Facultad de Estadística e Informática Bases de Datos SQL consultas Select From Where Clase",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase11-LenguajeSQL-I-1.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase-OperacionesBDRelacionales-II.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase11-LenguajeSQL-Iv4.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase-OperacionesBDRelacionales-IIIv3.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase10-Lenguaje-SQL-III.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase12-LenguajeSQL-II-1.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2017/03/BDARepasoSegundoParcial.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase8-Lenguaje-SQL-I.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2017/03/Clase6-1.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2017/08/ProyectoFinalParte1.pdf"
+   ]
+  },
+  {
+   "id": "q-050",
+   "consulta": "Modelo relacional claves integridad referencial restricciones esquema relacional apuntes Bases de Datos universidad pdf diapositivas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ocw.uc3m.es/pluginfile.php/2818/mod_page/content/16/tema5.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/MTIG_/Tema%202%20Dise%C3%B1o.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase5-BasesDeDatosEstructuradas-DisenoLogico.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2020/09/Clase6-ModeloDeDatos_parteIII_ModeloRelacional.pdf",
+    "https://www.uv.mx/personal/ermeneses/files/2019/02/Clase5-Restricc_integridad-SQL.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/DBD/examenseptiembre03.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/MTIG_/Pr%C3%A1ct.%202.%20Dise%C3%B1o.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/dbd/examenjunio06.pdf",
+    "https://www.fdi.ucm.es/profesor/fernan/DBD/examenfebrero05.pdf",
+    "https://ocw.uc3m.es/pluginfile.php/2160/mod_page/content/29/tema_5.pdf"
+   ]
+  },
+  {
+   "id": "q-051",
+   "consulta": "arquitectura cliente servidor y centralizada sistemas de bases de datos explicación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=zmCGyEEb8yc",
+    "https://www.youtube.com/watch?v=lvfka4WYGbw",
+    "https://www.youtube.com/watch?v=dftMGbbULhE",
+    "https://www.youtube.com/watch?v=yDKgYguiAXk",
+    "https://www.youtube.com/watch?v=hwCd3E7wAh0",
+    "https://www.youtube.com/watch?v=KA7Ngcgth0Q",
+    "https://www.youtube.com/watch?v=cAp35h23MT8",
+    "https://www.youtube.com/watch?v=h2w9xx5FF9Q",
+    "https://www.youtube.com/watch?v=Q5Q6GImE7tg",
+    "https://www.youtube.com/watch?v=CjbB53L1eeA"
+   ]
+  },
+  {
+   "id": "q-052",
+   "consulta": "ciclo de vida de una base de datos fases análisis diseño conceptual lógico físico implementación mantenimiento",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=SqJP1Y8Aqtc",
+    "https://www.youtube.com/watch?v=Kyj3eedBdxw",
+    "https://youtube.com/watch?pp=0gcJCf8Ao7VqN5tD&v=A1Wepi9sUe8",
+    "https://www.youtube.com/watch?v=Nww3Nh2JsFY",
+    "https://www.youtube.com/watch?v=G-XOc8LVZIo",
+    "https://www.youtube.com/watch?v=X55TB5odwHc",
+    "https://www.youtube.com/watch?v=nElkiQI01vM",
+    "https://www.youtube.com/watch?v=Itp2TRTGcSg",
+    "https://www.youtube.com/watch?v=hW2NYSgK0zE",
+    "https://www.youtube.com/watch?v=nxCYhLGSlMY"
+   ]
+  },
+  {
+   "id": "q-053",
+   "consulta": "clausura de atributos axiomas de Armstrong dependencias funcionales llave candidata ejemplo resuelto",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=HE_1BDeGpSA",
+    "https://www.youtube.com/watch?v=TCf50PMYOxg",
+    "https://www.youtube.com/watch?v=d_O9qadzPKE",
+    "https://www.youtube.com/watch?v=ffVzJiUm0VY",
+    "https://www.youtube.com/watch?v=A1Ap14TqioE",
+    "https://www.youtube.com/watch?v=VQagBQz-gS8",
+    "https://www.youtube.com/watch?v=CedBXHI3KnI",
+    "https://www.youtube.com/watch?v=_CJnlOv2PLo",
+    "https://www.youtube.com/watch?v=9JvnySSM_Rs",
+    "https://www.youtube.com/watch?v=VQrHLz8Stec"
+   ]
+  },
+  {
+   "id": "q-054",
+   "consulta": "algoritmo cierre de un conjunto de atributos X+ dependencias funcionales axiomas de Armstrong clave candidata apuntes pdf",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ccia.ugr.es/~cdemesa/pbd/docs/ejercicio_3.3.pdf",
+    "https://users.dcc.uchile.cl/~mnmonsal/BD/maestra/guiaDependencias.pdf",
+    "https://www.cs.us.es/cursos/bd-2025/problemas/BD_problemas_6.pdf",
+    "https://arxiv.org/pdf/cs/0701114",
+    "https://ccia.ugr.es/~cdemesa/pbd/docs/BPROG_BDParte2_11_12.pdf",
+    "https://arxiv.org/pdf/2505.11057",
+    "https://arxiv.org/pdf/1507.05964",
+    "https://www.guru99.com/es/dbms-functional-dependency.html",
+    "https://core.ac.uk/download/15779338.pdf",
+    "https://en.wikipedia.org/wiki/Armstrong%27s_axioms"
+   ]
+  },
+  {
+   "id": "q-055",
+   "consulta": "cálculo relacional de tuplas explicación ejemplos consultas fórmula {t | R(t)}",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=9cfPeVf2NPg",
+    "https://www.youtube.com/watch?v=-LeRzWBWlmk",
+    "https://www.youtube.com/watch?v=2u6U89TMSCU",
+    "https://www.youtube.com/watch?v=l0nlU_JQOgg",
+    "https://www.youtube.com/watch?v=KTD6nU0s3Ak",
+    "https://www.youtube.com/watch?v=Zjk__4DNO2s",
+    "https://www.youtube.com/watch?v=5MoodW79Cl4",
+    "https://www.youtube.com/watch?v=_xsbtqTMeX8",
+    "https://www.youtube.com/watch?v=nzqmPV-XJh8&vl=en-US",
+    "https://www.youtube.com/watch?v=KA6dHVzyiaY"
+   ]
+  },
+  {
+   "id": "q-056",
+   "consulta": "paso del modelo entidad relación al modelo relacional reglas de transformación relaciones 1:N N:M especialización ejemplo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=2zpyUgD-Dcg",
+    "https://www.youtube.com/watch?v=uibk7H0gbmg",
+    "https://www.youtube.com/watch?v=ePOE6TtbFOc",
+    "https://www.youtube.com/watch?v=zEYpOxysbfE",
+    "https://www.youtube.com/watch?v=UY5b7rsbCFA",
+    "https://www.youtube.com/watch?v=AOh59KtqrtM",
+    "https://www.youtube.com/watch?v=hRLVqibEqY8",
+    "https://www.youtube.com/watch?v=xi5R1hKHTa4",
+    "https://www.youtube.com/watch?v=QPfsZrrchJw",
+    "https://www.youtube.com/watch?v=rkU0Hqax2eM"
+   ]
+  },
+  {
+   "id": "q-057",
+   "consulta": "crear una cuenta personal en GitHub registrarse paso a paso documentación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github",
+    "https://docs.github.com/en/get-started/onboarding/getting-started-with-your-github-account",
+    "https://docs.github.com/es/account-and-profile/how-tos/account-management/creating-an-account-on-github?apiVersion=2022-11-28",
+    "https://docs.github.com/en/enterprise-server@3.21/account-and-profile/how-tos/account-management/creating-an-account-on-github",
+    "https://docs.github.com/en/billing/how-tos/manage-for-client/create-client-enterprise",
+    "https://docs.github.com/en/enterprise-server@3.19/get-started/onboarding/getting-started-with-your-github-account",
+    "https://docs.github.com/en/billing/how-tos/manage-for-client/create-client-org",
+    "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-your-enterprise-account/creating-an-enterprise-account",
+    "https://docs.github.com/en/nonprofit/quickstart",
+    "https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app"
+   ]
+  },
+  {
+   "id": "q-058",
+   "consulta": "https://docs.github.com/es/account-and-profile/how-tos/account-management/creating-an-account-on-github?apiVersion=2022-11-28",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://github.com/signup"
+   ]
+  },
+  {
+   "id": "q-059",
+   "consulta": "Programador Novato Curso de MySQL desde cero subconsultas IN EXISTS subquery",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=LtGeaHlk11k",
+    "https://www.youtube.com/watch?v=HgqjhAJS8Vg",
+    "https://www.youtube.com/watch?v=v8l79CnJmYU",
+    "https://www.youtube.com/watch?v=b52K1O8eNSs",
+    "https://www.youtube.com/watch?v=-7IPWCRR-xg",
+    "https://www.youtube.com/watch?v=JO7j8NqAKis",
+    "https://www.youtube.com/watch?v=tx2VCG65NAQ",
+    "https://www.youtube.com/watch?v=UomKG9U59sk",
+    "https://www.youtube.com/watch?v=sP6MCZ9patk",
+    "https://www.youtube.com/watch?v=kNGeWMYrlFQ"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 44,
+  "usd": null,
+  "segundos": null,
+  "fetches": 40
+ }
+}

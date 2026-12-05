@@ -1,0 +1,322 @@
+{
+ "tema_id": "C03",
+ "nombre": "freeCodeCamp, solo como lista de certificaciones (Full-Stack Developer Curriculum)",
+ "tipo_benchmark": "control",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "desde cero, sin experiencia en programación",
+  "idiomas": [
+   "en"
+  ],
+  "ritmo": "a tu propio ritmo; unas 300 h por certificación, 1,800 h en total",
+  "presupuesto_usd": 0,
+  "meta": "llegar a desarrollador full-stack certificado"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://raw.githubusercontent.com/freeCodeCamp/freeCodeCamp/main/README.md"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §5 (lista de /learn leída en navegador y horas del anuncio de septiembre de 2025)"
+ },
+ "notas": [
+  "Control deliberado: la ruta es solo la lista de certificaciones, como la muestran la página /learn y el README. No se transcribe el contenido interno de cada certificación.",
+  "La página /learn no cargó contenido con una descarga simple en esta sesión; la lista y la frase sobre proyectos y examen vienen del README oficial, y las horas, de la investigación §5.",
+  "minutos = 300 h × 60 por certificación (cifra aproximada del anuncio)."
+ ],
+ "meta": {
+  "objetivo_final": "Certificación Full-Stack Developer.",
+  "evidencia_final": "Seis certificaciones y un examen final aprobado."
+ },
+ "credenciales": [
+  {
+   "url": "https://www.freecodecamp.org/learn/full-stack-developer-v9/",
+   "nombre": "Certified Full-Stack Developer",
+   "emisor": "freeCodeCamp.org",
+   "tipo": "examen",
+   "costo_usd": 0,
+   "idioma": "en",
+   "que_prueba": "Obtuvo las seis certificaciones (5 proyectos obligatorios y examen cada una) y aprobó el examen final.",
+   "obtenido_con": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Certificación 1: Responsive Web Design",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir páginas web adaptables con HTML y CSS."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Certificación 2: JavaScript",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Programar en JavaScript."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Certificación 3: Front-End Development Libraries",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Usar librerías de front-end."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Certificación 4: Python",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Programar en Python."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Certificación 5: Relational Databases",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Usar bases de datos relacionales."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Certificación 6: Back-End Development and APIs",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Desarrollar back-end y APIs."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Certified Full-Stack Developer (examen final)",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Obtener la certificación de desarrollador full-stack."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Certificación 1: Responsive Web Design",
+   "objetivo": "Construir páginas web adaptables con HTML y CSS.",
+   "recursos": [
+    {
+     "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/",
+     "tipo": "curso",
+     "titulo": "Responsive Web Design Certification",
+     "autor": "freeCodeCamp.org",
+     "idioma": "en",
+     "minutos": 18000,
+     "costo_usd": 0,
+     "por_que": "Certificación 1 de 6 en el orden de la lista. La lista no explica qué agrega sobre la anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La lista no dice qué se hace en esta certificación en particular. El README dice lo mismo para todas: lecciones interactivas, workshops, labs, repasos y cuestionarios, y 5 proyectos obligatorios (sin nombrar) para tener derecho al examen; al aprobar el examen se obtiene la certificación.",
+   "horas_declaradas": "≈ 300 h (anuncio de freeCodeCamp de septiembre de 2025)"
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Certificación 2: JavaScript",
+   "objetivo": "Programar en JavaScript.",
+   "recursos": [
+    {
+     "url": "https://www.freecodecamp.org/learn/javascript-v9/",
+     "tipo": "curso",
+     "titulo": "JavaScript Certification",
+     "autor": "freeCodeCamp.org",
+     "idioma": "en",
+     "minutos": 18000,
+     "costo_usd": 0,
+     "por_que": "Certificación 2 de 6 en el orden de la lista. La lista no explica qué agrega sobre la anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La lista no dice qué se hace en esta certificación en particular. El README dice lo mismo para todas: lecciones interactivas, workshops, labs, repasos y cuestionarios, y 5 proyectos obligatorios (sin nombrar) para tener derecho al examen; al aprobar el examen se obtiene la certificación.",
+   "horas_declaradas": "≈ 300 h (anuncio de freeCodeCamp de septiembre de 2025)"
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Certificación 3: Front-End Development Libraries",
+   "objetivo": "Usar librerías de front-end.",
+   "recursos": [
+    {
+     "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/",
+     "tipo": "curso",
+     "titulo": "Front-End Development Libraries Certification",
+     "autor": "freeCodeCamp.org",
+     "idioma": "en",
+     "minutos": 18000,
+     "costo_usd": 0,
+     "por_que": "Certificación 3 de 6 en el orden de la lista. La lista no explica qué agrega sobre la anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La lista no dice qué se hace en esta certificación en particular. El README dice lo mismo para todas: lecciones interactivas, workshops, labs, repasos y cuestionarios, y 5 proyectos obligatorios (sin nombrar) para tener derecho al examen; al aprobar el examen se obtiene la certificación.",
+   "horas_declaradas": "≈ 300 h (anuncio de freeCodeCamp de septiembre de 2025)"
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Certificación 4: Python",
+   "objetivo": "Programar en Python.",
+   "recursos": [
+    {
+     "url": "https://www.freecodecamp.org/learn/python-v9/",
+     "tipo": "curso",
+     "titulo": "Python Certification",
+     "autor": "freeCodeCamp.org",
+     "idioma": "en",
+     "minutos": 18000,
+     "costo_usd": 0,
+     "por_que": "Certificación 4 de 6 en el orden de la lista. La lista no explica qué agrega sobre la anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La lista no dice qué se hace en esta certificación en particular. El README dice lo mismo para todas: lecciones interactivas, workshops, labs, repasos y cuestionarios, y 5 proyectos obligatorios (sin nombrar) para tener derecho al examen; al aprobar el examen se obtiene la certificación.",
+   "horas_declaradas": "≈ 300 h (anuncio de freeCodeCamp de septiembre de 2025)"
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Certificación 5: Relational Databases",
+   "objetivo": "Usar bases de datos relacionales.",
+   "recursos": [
+    {
+     "url": "https://www.freecodecamp.org/learn/relational-databases-v9/",
+     "tipo": "curso",
+     "titulo": "Relational Databases Certification",
+     "autor": "freeCodeCamp.org",
+     "idioma": "en",
+     "minutos": 18000,
+     "costo_usd": 0,
+     "por_que": "Certificación 5 de 6 en el orden de la lista. La lista no explica qué agrega sobre la anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La lista no dice qué se hace en esta certificación en particular. El README dice lo mismo para todas: lecciones interactivas, workshops, labs, repasos y cuestionarios, y 5 proyectos obligatorios (sin nombrar) para tener derecho al examen; al aprobar el examen se obtiene la certificación.",
+   "horas_declaradas": "≈ 300 h (anuncio de freeCodeCamp de septiembre de 2025)"
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "titulo": "Certificación 6: Back-End Development and APIs",
+   "objetivo": "Desarrollar back-end y APIs.",
+   "recursos": [
+    {
+     "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/",
+     "tipo": "curso",
+     "titulo": "Back-End Development and APIs Certification",
+     "autor": "freeCodeCamp.org",
+     "idioma": "en",
+     "minutos": 18000,
+     "costo_usd": 0,
+     "por_que": "Certificación 6 de 6 en el orden de la lista. La lista no explica qué agrega sobre la anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La lista no dice qué se hace en esta certificación en particular. El README dice lo mismo para todas: lecciones interactivas, workshops, labs, repasos y cuestionarios, y 5 proyectos obligatorios (sin nombrar) para tener derecho al examen; al aprobar el examen se obtiene la certificación.",
+   "horas_declaradas": "≈ 300 h (anuncio de freeCodeCamp de septiembre de 2025)"
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "titulo": "Certified Full-Stack Developer (examen final)",
+   "objetivo": "Obtener la certificación de desarrollador full-stack.",
+   "recursos": [
+    {
+     "url": "https://www.freecodecamp.org/learn/full-stack-developer-v9/",
+     "tipo": "curso",
+     "titulo": "Certified Full-Stack Developer Curriculum",
+     "autor": "freeCodeCamp.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cierre de la lista: exige las seis certificaciones anteriores y un examen.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Obtener las seis certificaciones anteriores y aprobar el examen final.",
+   "horas_declaradas": "≈ 1,800 h de trabajo en total según el anuncio"
+  }
+ ],
+ "horas_totales": 1800,
+ "costo_total_usd": 0,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}

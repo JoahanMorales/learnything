@@ -31,6 +31,7 @@ import urllib.request
 TIPOS = {"video", "articulo", "libro", "curso", "ejercicio"}
 SENALES_KEYS = ("vistas", "likes", "rating", "resenas", "publicado")
 COSTO_GEN_KEYS = ("tokens", "busquedas", "usd", "segundos")
+CRED_TIPOS = {"constancia", "insignia", "examen"}
 HOURS_TOLERANCE = 0.25
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -251,6 +252,48 @@ def iter_resources(route):
                     yield paso.get("n"), r
 
 
+def iter_credentials(route):
+    """Optional `credenciales` (RUBRIC §4): their URLs go through G2 and G3 and their cost counts in G5."""
+    creds = route.get("credenciales")
+    for c in creds if isinstance(creds, list) else []:
+        if isinstance(c, dict):
+            yield c
+
+
+def iter_links(route):
+    """(where, item) for everything that carries a `url` and an `obtenido_con`: resources and credentials."""
+    for n, r in iter_resources(route):
+        yield f"paso {n}", r
+    for c in iter_credentials(route):
+        yield "credencial", c
+
+
+def gate_g1_optional(route, res):
+    """`meta`, `proyecto` and `credenciales` may be absent; when present they must have the shape of RUBRIC §4."""
+    if "meta" in route and _req(route, "meta", "dict", "ruta", res):
+        for k in ("objetivo_final", "evidencia_final"):
+            _req(route["meta"], k, "str", "meta", res)
+    if "proyecto" in route and _req(route, "proyecto", "dict", "ruta", res):
+        for k in ("titulo", "entregable", "destinatario"):
+            _req(route["proyecto"], k, "str", "proyecto", res)
+        if _req(route["proyecto"], "pasos", "list", "proyecto", res):
+            ns = {p.get("n") for p in route.get("pasos") or [] if isinstance(p, dict)}
+            for n in route["proyecto"]["pasos"]:
+                if n not in ns:
+                    res.fail("G1", f"proyecto: paso inexistente {n}")
+    if "credenciales" in route and _req(route, "credenciales", "list", "ruta", res):
+        for i, c in enumerate(route["credenciales"]):
+            w = f"credenciales[{i}]"
+            if _req(c, "url", "str", w, res) and not re.match(r"^https?://", c["url"]):
+                res.fail("G1", f"{w}: url no es http(s)")
+            if _req(c, "tipo", "str", w, res) and c["tipo"] not in CRED_TIPOS:
+                res.fail("G1", f"{w}: tipo inválido '{c['tipo']}'")
+            for k in ("nombre", "emisor", "idioma", "que_prueba", "obtenido_con"):
+                _req(c, k, "str", w, res)
+            if _req(c, "costo_usd", "num", w, res) and c["costo_usd"] < 0:
+                res.fail("G1", f"{w}: costo_usd negativo")
+
+
 def gate_g1(route, requests, res):
     if not isinstance(route, dict):
         res.fail("G1", "la ruta no es un objeto JSON")
@@ -319,10 +362,11 @@ def gate_g1(route, requests, res):
                     for k in SENALES_KEYS:
                         if k not in r["senales"]:
                             res.fail("G1", f"{rw}: senales.{k} falta (usa null si no se observó)")
+    gate_g1_optional(route, res)
 
 
 def gate_g2(route, fetcher, res, workers=12):
-    urls = sorted({r["url"] for _, r in iter_resources(route) if isinstance(r.get("url"), str)})
+    urls = sorted({r["url"] for _, r in iter_links(route) if isinstance(r.get("url"), str)})
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
         for url, (ok, detail) in zip(urls, ex.map(fetcher.check, urls)):
             if not ok:
@@ -334,14 +378,14 @@ def gate_g3(route, res):
     for q in route.get("log_busquedas") or []:
         if isinstance(q, dict) and isinstance(q.get("resultados"), list):
             by_id[q.get("id")] = {normalize_url(u) for u in q["resultados"] if isinstance(u, str)}
-    for n, r in iter_resources(route):
+    for where, r in iter_links(route):
         url, qid = r.get("url"), r.get("obtenido_con")
         if not isinstance(url, str):
             continue
         if qid not in by_id:
-            res.fail("G3", f"paso {n}: obtenido_con '{qid}' no existe en log_busquedas ({url})")
+            res.fail("G3", f"{where}: obtenido_con '{qid}' no existe en log_busquedas ({url})")
         elif normalize_url(url) not in by_id[qid]:
-            res.fail("G3", f"paso {n}: la url no aparece en los resultados de {qid}: {url}")
+            res.fail("G3", f"{where}: la url no aparece en los resultados de {qid}: {url}")
 
 
 def gate_g4(route, request, res):
@@ -358,10 +402,14 @@ def gate_g5(route, request, res):
             total += cost
             if cost > 0 and r.get("tipo") not in request["formatos"]:
                 res.fail("G5", f"paso {n}: recurso de pago con formato no aceptado '{r.get('tipo')}': {r.get('url')}")
+    for c in iter_credentials(route):
+        if _is_num(c.get("costo_usd")):
+            total += c["costo_usd"]
     declared = route.get("costo_total_usd")
     if _is_num(declared):
         if abs(declared - total) > 0.01:
-            res.fail("G5", f"costo_total_usd={declared} no cuadra con la suma de costo_usd={round(total, 2)}")
+            res.fail("G5", f"costo_total_usd={declared} no cuadra con la suma de costo_usd={round(total, 2)} "
+                           "(recursos + credenciales)")
         if max(declared, total) > request["presupuesto_usd"] + 1e-9:
             res.fail("G5", f"costo {max(declared, total)} > presupuesto {request['presupuesto_usd']}")
     for n, r in iter_resources(route):

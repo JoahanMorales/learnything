@@ -1,0 +1,2691 @@
+{
+ "tema_id": "T03",
+ "generador": "agente-r3 (claude-sonnet-5-5 subagente, playbook v3)",
+ "notas": "Ruta extensa: 28 pasos y 5 etapas, unas 96 horas (24.4 h de recursos medidos y 72 h de práctica), es decir 12 semanas a 8 h/semana; G7 no aplica a «extensa». Se eligió ese total para cubrir a fondo contenedores, nube, IaC, CI/CD, Kubernetes y observabilidad sin que el 25 % del contenido quede sin respaldo.\nPrimer resultado visible: paso 1, a unas 4 h (3.4 % de las horas): repositorio público en GitHub con la portada y una PR fusionada; el paso 2 (script que funciona) a las 8 h y el primer contenedor sirviendo la portada en el paso 5 a las ~19 h.\nSupuestos del alumno: tiene una máquina o VM Linux alcanzable por red (VirtualBox o similar) y una laptop con Docker; en los pasos 11 a 16 usa una cuenta gratuita de Azure (la página oficial pide tarjeta de crédito o débito no prepago, 200 USD por 30 días). Costo de nube: presupuesto con alertas en el paso 11, grupo `rg-estado-manual` eliminado en el paso 12 y `terraform destroy` al terminar el paso 27, para que el uso de la nube no consuma los 100 USD (costo_total_usd = 59, solo la credencial).\nCredencial: AZ-900, 59 USD leídos hoy en la página es-mx con país México (la página en español de España muestra otro precio; el precio depende del país donde se presenta). Va en el paso 28, opcional. Las credenciales gratuitas revisadas (Oracle Foundations, freeCodeCamp) no prueban lo que enseña la ruta (Azure, contenedores, Terraform) y no se incluyeron; no se encontró credencial gratuita de CI/CD o Kubernetes dentro de 100 USD (KCNA cuesta más según investigación previa, no verificado hoy).\nIdioma: 31 de 61 recursos en español (30 en inglés); Kubernetes, Terraform (parte), Docker Docs, GitHub y SRE solo existen en inglés con calidad (la documentación de Kubernetes en español está en su mayor parte sin traducir, según el resultado de búsqueda de kubernetes.io/es).\nLog: `log_busquedas` lista las URL usadas de cada consulta más algunas candidatas, no todas las URL devueltas. Los videos de YouTube, algunos con URL m.youtube.com o con parámetros como `&vl=es`, se copiaron literales de los resultados.\nMinutos: videos con duración publicada; artículos con palabras ÷ 200 (DigitalOcean con el navegador, porque el HTML se genera con JavaScript); estimados y marcados: el registro de Terraform (JavaScript) y la evaluación de práctica de Microsoft (45 min por intento).\nPasos apoyo: guiados en 1 a 12, parciales en 13 a 22, sin plantilla en 23 y 27. Elección real: variante A o B del proyecto y presentar o no el AZ-900. Momento social: PR revisada por una persona (paso 26), sesión de 20 minutos con quien usa el servicio y una segunda persona que reproduce el compose (paso 27).\nAutoridad: el script del juez cuenta 9 de 61 recursos (15 %) sin señal y sin dominio institucional que reconoce (DigitalOcean x2, GitHub Docs, kind x2, Uptime Kuma, Prometheus, Google SRE x2); son documentación del dueño de la herramienta o de un autor con cargo. Sin verificar: que `docker scout` exista y funcione en la instalación de Docker del alumno (no lo ejecuté; la documentación dice que analiza imágenes locales por defecto); que la configuración de nginx con `upstream portada:8080` reparta entre réplicas de Compose tal como se describe (se basa en el DNS de Docker); que el servidor de métricas funcione en kind con `--kubelet-insecure-tls` (lo indica la práctica, no la guía del HPA); Uptime Kuma 2 y sus claves de API en la versión actual; el reconocimiento por empleadores del AZ-900; precios de Azure que no sean los de la credencial. No se pudo abrir devopswithdocker.com (el curso de Helsinki redirige a una página que no se renderiza sin JavaScript), por eso no se usa.",
+ "meta": {
+  "objetivo_final": "Poder desplegar y operar un servicio web pequeño en la nube: contenedores con Docker, infraestructura creada con Terraform, pipeline de CI/CD con GitHub Actions, el mismo servicio en un clúster de Kubernetes local con balanceo y autoescalado, y un tablero con métricas y alertas, y entregárselo a quien lo usa.",
+  "evidencia_final": "Un repositorio público de GitHub (estado-ORG) con el Dockerfile, compose.yaml, infra/ de Terraform, workflows de CI y CD, manifiestos de k8s/, RUNBOOK.md y docs/reflexion.md, y una página de estado de Uptime Kuma en una IP pública de Azure que una persona distinta del alumno abre en su teléfono y entiende; el examen AZ-900 aprobado es opcional."
+ },
+ "proyecto": {
+  "titulo": "Página de estado y portada de una organización pequeña, operadas con infraestructura como código",
+  "entregable": "Un repositorio con una portada estática (nginx, 2 a 3 réplicas detrás de un balanceador) y un servicio de estado (Uptime Kuma con volumen persistente) que vigila las URL de la organización y publica una página de estado pública con alertas; se despliega en una VM de Azure creada con Terraform por un pipeline de GitHub Actions y también corre en un clúster de Kubernetes local con Ingress y autoescalado, con tablero de Prometheus y Grafana, RUNBOOK y simulacro de incidente.",
+  "destinatario": "Variante A: la organización pequeña que el alumno conoce (grupo estudiantil, asociación o negocio familiar), cuyas personas abren la página de estado y reciben la alerta; variante B si no tiene una: cualquier persona que consulte los portales públicos de datos abiertos de México, con la página de estado de datos.gob.mx.",
+  "pasos": [
+   1,
+   2,
+   5,
+   8,
+   14,
+   15,
+   16,
+   23,
+   24,
+   25,
+   27
+  ],
+  "sitio_url": "https://www.datos.gob.mx/",
+  "obtenido_con": "q-049",
+  "verificado": "2026-12-03: https://www.datos.gob.mx/ cargó en el navegador integrado y muestra 10,047 bases de datos, 208 instituciones y 28 categorías, con «Últimas bases de datos actualizadas»; es un portal público sin inicio de sesión (sitio de la variante B, no tiene convocatoria). La variante A tiene destinatario personal (una organización que el alumno conoce), así que no hay sitio que verificar y se dice aquí. La herramienta del servicio, Uptime Kuma, está activa: la API de GitHub mostró hoy el último push del 2026-12-03, la versión 2.5.13 publicada el 2026-12-01 y licencia MIT; la página azure.microsoft.com/es-es/free/ dice 200 USD de crédito por 30 días, tarjeta de crédito o débito no prepago y que no cobra mientras no se pase a pago por uso. Vigilar portales de terceros con intervalo de 5 minutos o más.",
+  "eleccion": "Variante A (servicios de una organización que conoces, con su permiso) o variante B (portales públicos de datos abiertos); además, en el paso 28 el alumno elige si presenta el examen AZ-900."
+ },
+ "credenciales": [
+  {
+   "url": "https://learn.microsoft.com/es-mx/certifications/exams/az-900",
+   "nombre": "Microsoft Certified: Azure Fundamentals (examen AZ-900)",
+   "emisor": "Microsoft",
+   "tipo": "examen",
+   "costo_usd": 59,
+   "idioma": "es",
+   "que_prueba": "examen supervisado (Pearson VUE) de fundamentos de nube y de Azure: conceptos de la nube, arquitectura y servicios de Azure, administración y gobernanza; no prueba Terraform, Docker, Kubernetes ni CI/CD. Reconocimiento de empleadores: no verificado, según el emisor.",
+   "revisado": "aprox., revisado 2026-12-03",
+   "obtenido_con": "q-043"
+  }
+ ],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Operar Linux y versionar tu trabajo",
+   "pasos": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "recurso_columna": "Curso de Git y GitHub y Curso de Bash y Terminal de MoureDev (por tramos)"
+  },
+  {
+   "n": 2,
+   "titulo": "Contenedores",
+   "pasos": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "recurso_columna": "Curso Docker de Pabpereza (episodios 3, 4, 7, 10, 11 y 12 más un video de multi-stage)"
+  },
+  {
+   "n": 3,
+   "titulo": "Nube, infraestructura como código y CI/CD",
+   "pasos": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "recurso_columna": "Serie «Introducción a la infraestructura en la nube» de Microsoft Learn (rutas 1 a 3)"
+  },
+  {
+   "n": 4,
+   "titulo": "Kubernetes",
+   "pasos": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "recurso_columna": "Curso de Kubernetes de Pabpereza y la documentación oficial de Kubernetes"
+  },
+  {
+   "n": 5,
+   "titulo": "Operación, seguridad y entrega",
+   "pasos": [
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
+   "recurso_columna": "Libro de Google SRE (capítulo 6) y guía de gestión de incidentes"
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Control de versiones con Git y GitHub",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Crear commits, ramas y Pull Requests",
+    "Publicar un repositorio en GitHub por SSH"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Bash y operación de Linux",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Escribir scripts con argumentos, condicionales y códigos de salida",
+    "Administrar procesos, permisos y tareas programadas"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Redes: DNS, TCP, HTTP, puertos y firewall",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Explicar el recorrido de una petición web",
+    "Abrir solo los puertos necesarios con un firewall"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Acceso remoto y servicios del sistema (SSH, systemd)",
+   "prerrequisitos": [
+    "c2",
+    "c3"
+   ],
+   "objetivos": [
+    "Entrar por llave SSH y deshabilitar la contraseña",
+    "Mantener un servicio activo con systemd"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Contenedores: imágenes, ejecución y puertos",
+   "prerrequisitos": [
+    "c2",
+    "c3"
+   ],
+   "objetivos": [
+    "Distinguir imagen y contenedor",
+    "Ejecutar, inspeccionar y detener contenedores"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Dockerfile, caché y multi-stage",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Construir una imagen propia",
+    "Reducir tamaño con multi-stage y aprovechar la caché"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Volúmenes y redes de contenedores",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Persistir datos con volúmenes",
+    "Conectar contenedores por nombre"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Compose y balanceo con nginx",
+   "prerrequisitos": [
+    "c6",
+    "c7",
+    "c3"
+   ],
+   "objetivos": [
+    "Describir una pila de servicios en compose.yaml",
+    "Repartir tráfico entre réplicas y tolerar la caída de una"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Seguridad de imágenes y despliegues",
+   "prerrequisitos": [
+    "c6",
+    "c8"
+   ],
+   "objetivos": [
+    "Escanear vulnerabilidades",
+    "Aplicar usuario sin privilegios, secretos fuera de git y etiquetas por SHA"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Fundamentos de la nube",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar IaaS, PaaS, SaaS y responsabilidad compartida",
+    "Entender el modelo de consumo"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Identidad, acceso y costos en la nube",
+   "prerrequisitos": [
+    "c10"
+   ],
+   "objetivos": [
+    "Activar MFA y roles",
+    "Crear presupuestos con alertas y etiquetas"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Cómputo, red y almacenamiento en la nube",
+   "prerrequisitos": [
+    "c10",
+    "c3"
+   ],
+   "objetivos": [
+    "Elegir y crear una VM con red y grupo de seguridad",
+    "Distinguir balanceadores de capa 4 y capa 7"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Infraestructura como código con Terraform",
+   "prerrequisitos": [
+    "c12",
+    "c1"
+   ],
+   "objetivos": [
+    "Escribir recursos, variables y salidas",
+    "Crear y destruir una VM con plan y apply"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Integración continua con GitHub Actions",
+   "prerrequisitos": [
+    "c1",
+    "c6"
+   ],
+   "objetivos": [
+    "Construir y publicar una imagen en cada push",
+    "Fallar el pipeline con una puerta de calidad"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Entrega continua y estrategias de despliegue",
+   "prerrequisitos": [
+    "c14",
+    "c13",
+    "c4"
+   ],
+   "objetivos": [
+    "Desplegar con aprobación y secretos de environment",
+    "Aplicar despliegue azul/verde y rolling update"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Kubernetes: clúster, Pods y Deployments",
+   "prerrequisitos": [
+    "c8",
+    "c5"
+   ],
+   "objetivos": [
+    "Levantar un clúster local",
+    "Mantener réplicas y hacer rollback"
+   ]
+  },
+  {
+   "id": "c17",
+   "titulo": "Kubernetes: Services, Ingress, configuración y almacenamiento",
+   "prerrequisitos": [
+    "c16",
+    "c3"
+   ],
+   "objetivos": [
+    "Exponer y balancear con Services e Ingress",
+    "Usar ConfigMaps y volúmenes persistentes"
+   ]
+  },
+  {
+   "id": "c18",
+   "titulo": "Autoescalado en Kubernetes",
+   "prerrequisitos": [
+    "c16",
+    "c17"
+   ],
+   "objetivos": [
+    "Configurar un HPA y verificar su comportamiento"
+   ]
+  },
+  {
+   "id": "c19",
+   "titulo": "Observabilidad: métricas y tableros",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Recolectar métricas con Prometheus",
+    "Armar un tablero en Grafana"
+   ]
+  },
+  {
+   "id": "c20",
+   "titulo": "Alertas, SLO y respuesta a incidentes",
+   "prerrequisitos": [
+    "c19"
+   ],
+   "objetivos": [
+    "Definir SLI, SLO y presupuesto de errores",
+    "Responder a un incidente con un RUNBOOK"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Linux y bash para operación (permisos, procesos, scripts, cron)",
+   "paso": 2
+  },
+  {
+   "subtema": "Redes: DNS, TCP, HTTP, puertos y firewall",
+   "paso": 3
+  },
+  {
+   "subtema": "Git y control de versiones",
+   "paso": 1
+  },
+  {
+   "subtema": "Acceso remoto seguro y servicios con systemd",
+   "paso": 4
+  },
+  {
+   "subtema": "Contenedores: imágenes, Dockerfile, volúmenes y redes",
+   "paso": 6
+  },
+  {
+   "subtema": "Compose y balanceo de carga entre réplicas",
+   "paso": 8
+  },
+  {
+   "subtema": "Fundamentos de la nube: modelos, responsabilidad compartida, costos, identidad y gobierno",
+   "paso": 11
+  },
+  {
+   "subtema": "Cómputo, red y almacenamiento en la nube",
+   "paso": 12
+  },
+  {
+   "subtema": "Infraestructura como código con Terraform",
+   "paso": 14
+  },
+  {
+   "subtema": "Integración continua y entrega continua (rolling, azul/verde)",
+   "paso": 16
+  },
+  {
+   "subtema": "Kubernetes: clúster, Pods, Deployments, Services, Ingress, configuración y almacenamiento",
+   "paso": 23
+  },
+  {
+   "subtema": "Autoescalado (HPA)",
+   "paso": 22
+  },
+  {
+   "subtema": "Observabilidad: métricas y tableros",
+   "paso": 24
+  },
+  {
+   "subtema": "Alertas, SLO y respuesta a incidentes",
+   "paso": 25
+  },
+  {
+   "subtema": "Seguridad de imágenes y despliegues",
+   "paso": 26
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Versionar el proyecto con Git y publicarlo en GitHub: repositorio, ramas, commits y una Pull Request fusionada.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=3GymExBkKjE",
+     "tipo": "video",
+     "titulo": "Curso COMPLETO de GIT y GITHUB desde CERO para PRINCIPIANTES",
+     "autor": "MoureDev by Brais Moure",
+     "idioma": "es",
+     "minutos": 203,
+     "costo_usd": 0,
+     "por_que": "Agrega: el flujo completo local y remoto (commit, ramas, merge, conflictos, SSH con GitHub, push, fork y Pull Request) en español y en orden; es la columna de Git de la ruta · Autoridad: 1,392,296 vistas y 40,421 likes observados hoy; autor con obra (libro «Git & GitHub desde cero»), publicado 2023.",
+     "senales": {
+      "vistas": 1392296,
+      "likes": 40421,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-02-16"
+     },
+     "obtenido_con": "q-001",
+     "tramo": "00:30:13–03:53:31 (configuración, init, add/commit, log, .gitignore, diff, ramas, merge, conflictos, stash, GitHub, SSH, remote, push, fork, Pull Request y conflictos en PR); se omiten introducción, historia, instalación y reset/tag"
+    },
+    {
+     "url": "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Deshacer-Cosas",
+     "tipo": "articulo",
+     "titulo": "Deshacer Cosas (Pro Git)",
+     "autor": "Scott Chacon y Ben Straub (Pro Git, git-scm.com)",
+     "idioma": "es",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: corregir el último commit con --amend, sacar un archivo del área de preparación y descartar cambios, justo lo que el tramo del video deja fuera (reset) o toca poco · Autoridad: Pro Git, el libro publicado en git-scm.com, el sitio del proyecto Git; vigencia: los comandos de Git que describe no han cambiado; medido: 1,307 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-054"
+    },
+    {
+     "url": "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Reorganizar-el-Trabajo-Realizado",
+     "tipo": "articulo",
+     "titulo": "Reorganizar el Trabajo Realizado (Pro Git)",
+     "autor": "Scott Chacon y Ben Straub (Pro Git, git-scm.com)",
+     "idioma": "es",
+     "minutos": 13,
+     "costo_usd": 0,
+     "por_que": "Agrega: rebase frente a merge y cuándo conviene cada uno, para dejar la rama en línea recta antes de fusionar tu Pull Request; el video solo fusiona · Autoridad: Pro Git en git-scm.com, el sitio del proyecto Git; vigencia: rebase y merge funcionan igual hoy; medido: 2,684 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-055"
+    },
+    {
+     "url": "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Ramas-Remotas",
+     "tipo": "articulo",
+     "titulo": "Ramas Remotas (Pro Git)",
+     "autor": "Scott Chacon y Ben Straub (Pro Git, git-scm.com)",
+     "idioma": "es",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué son origin/rama, las ramas de seguimiento, fetch contra pull y cómo borrar una rama remota, que explican lo que el video ejecuta con push y clone · Autoridad: Pro Git en git-scm.com, el sitio del proyecto Git; vigencia: las ramas remotas funcionan igual hoy; medido: 2,491 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-055"
+    }
+   ],
+   "practica": "Haz (~2 h): después de ver el video y leer los tres capítulos de Pro Git, crea el repositorio público «estado-ORG» en GitHub (cambia ORG por el nombre de la organización que vas a atender: tu grupo estudiantil, una asociación o un negocio familiar; si no tienes una, usa «datos-abiertos-mx»). Clónalo por SSH, crea la rama «portada», agrega web/index.html con esta página mínima: <!doctype html><html lang=\"es\"><meta charset=\"utf-8\"><title>Estado de ORG</title><h1>Estado de ORG</h1><p>Servicios vigilados: (escribe aquí las URL)</p></html>. Haz 3 commits con mensajes distintos (la página, un README de 3 líneas que diga quién usará el servicio, un .gitignore); en el último escribe a propósito «ERROR» en el mensaje y corrígelo con `git commit --amend`. Sube la rama, abre una Pull Request hacia main y fusiónala tú mismo. Comprueba: en GitHub la pestaña Pull requests muestra tu PR como «Merged», main contiene web/index.html y README.md, y en tu terminal `git log --oneline --graph --all` muestra al menos 3 commits y el merge, y `git log --oneline | grep -c ERROR` imprime 0. Sirve para: es el repositorio del proyecto (la portada y la página de estado que entregarás en el paso 27) y la PR es el flujo que automatiza el pipeline del paso 15."
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Escribir scripts de bash con argumentos, condicionales, códigos de salida y tareas programadas para operar servicios.",
+   "recursos": [
+    {
+     "url": "https://m.youtube.com/watch?v=ABgLEKFhlZE",
+     "tipo": "video",
+     "titulo": "Curso de BASH y Terminal desde CERO en Español",
+     "autor": "MoureDev by Brais Moure",
+     "idioma": "es",
+     "minutos": 137,
+     "costo_usd": 0,
+     "por_que": "Agrega: permisos, procesos, jobs, scripting, condicionales, bucles, funciones, manejo de errores y cron, con sus videos de ejercicios resueltos; refuerza tu Linux básico con lo que se usa al operar servidores · Autoridad: 172,373 vistas y 5,993 likes observados hoy, publicado 2025-11-20; autor con obra (MoureDev).",
+     "senales": {
+      "vistas": 172373,
+      "likes": 5993,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-11-20"
+     },
+     "obtenido_con": "q-013",
+     "tramo": "03:01:25–05:19:03 (permisos y usuarios, procesos, trabajos, historial, alias, scripting, lectura de datos, argumentos, condicionales, bucles, funciones, manejo de errores y cron jobs)"
+    }
+   ],
+   "practica": "Haz (~2 h): escribe scripts/chequeo.sh, un script de bash que reciba una o más URL como argumentos. Para cada una debe obtener el código HTTP con `curl -s -o /dev/null -w '%{http_code}' --max-time 10 \"$url\"`, imprimir `OK <url> <código>` si el código está entre 200 y 399 y `FALLA <url> <código>` si no, y terminar con código de salida 1 si alguna falló. Sin argumentos imprime `Uso: chequeo.sh URL...` y sale con 2. Comprueba: `./chequeo.sh https://github.com/TU-USUARIO/estado-ORG https://github.com/TU-USUARIO/estado-ORG/no-existe` imprime una línea OK con 200 y una FALLA con 404, y `echo $?` imprime 1; `./chequeo.sh` imprime el uso y `echo $?` imprime 2. Sirve para: es la primera herramienta del repositorio del paso 1 (scripts/chequeo.sh) y la usas en el paso 16 para comprobar cada despliegue y en el 27 en el simulacro."
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Explicar qué pasa entre el navegador y un servidor (DNS, TCP, HTTP, puertos) y cerrar un servidor con un firewall que solo abre lo necesario.",
+   "recursos": [
+    {
+     "url": "https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+     "tipo": "articulo",
+     "titulo": "Cómo funciona la web",
+     "autor": "MDN Web Docs (Mozilla)",
+     "idioma": "es",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: el recorrido completo de una petición (DNS, conexión TCP/IP, petición y respuesta HTTP) con vocabulario que usarás en todo el resto de la ruta · Autoridad: documentación de Mozilla (MDN), referencia institucional de la web; medido: 2,238 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-021"
+    },
+    {
+     "url": "https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-20-04-es",
+     "tipo": "articulo",
+     "titulo": "Cómo configurar un firewall con UFW en Ubuntu 20.04",
+     "autor": "DigitalOcean",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega: política por defecto, reglas por puerto y protocolo, y la regla de SSH antes de activar el firewall, con los comandos exactos · Autoridad: DigitalOcean Community (publicado el 2020-05-28; vigencia: los comandos ufw allow, status y enable son los mismos en Ubuntu actual); medido con el navegador: 2,971 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-022",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2 h): en tu máquina Linux (una VM o un servidor que puedas alcanzar por red) ejecuta `curl -v https://github.com/TU-USUARIO/estado-ORG 2>&1 | head -40` y `getent hosts github.com`, e identifica la IP a la que se resolvió el nombre, el puerto (443) y la línea de estado HTTP; escribe en docs/redes.md cada dato con una frase que diga a qué paso del recorrido de MDN corresponde (DNS, TCP, HTTP). Después instala nginx con `sudo apt install nginx`, configura UFW como en el tutorial para permitir solo 22/tcp y 80/tcp, actívalo y abre desde otro equipo `http://IP-DE-LA-VM`. Comprueba: la IP de docs/redes.md coincide con la que imprime `getent hosts github.com`; `sudo ufw status` lista exactamente 22/tcp y 80/tcp en ALLOW; `curl -I http://IP-DE-LA-VM` desde otro equipo devuelve `HTTP/1.1 200 OK`; `curl --max-time 5 http://IP-DE-LA-VM:8081` termina por tiempo agotado. Sirve para: fija los puertos (22 y 80) que abrirás en la red de Azure en los pasos 12 y 14 y el vocabulario de la portada pública."
+  },
+  {
+   "n": 4,
+   "etapa": 1,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Acceder a un servidor solo con llaves SSH y mantener un servicio corriendo con systemd.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/es-es/azure/virtual-machines/linux/create-ssh-keys-detailed",
+     "tipo": "articulo",
+     "titulo": "Pasos detallados para crear un par de claves de SSH - Azure Virtual Machines",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega: generar el par con ssh-keygen (RSA o Ed25519), proteger la clave privada con frase, usar ssh-agent y copiar la clave pública con ssh-copy-id a una VM existente; es el mismo tipo de clave que Azure aceptará en el paso 14 · Autoridad: Microsoft Learn, documentación oficial de Azure; medido: 2,947 palabras / 200. No cubre desactivar la contraseña en sshd_config: esa línea la da la práctica.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-057"
+    },
+    {
+     "url": "https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units-es",
+     "tipo": "articulo",
+     "titulo": "Cómo usar Systemctl para gestionar servicios y unidades de Systemd",
+     "autor": "DigitalOcean",
+     "idioma": "es",
+     "minutos": 22,
+     "costo_usd": 0,
+     "por_que": "Agrega: start, stop, enable, status y archivos de unidad, que es el modelo de «servicio que se reinicia solo» que Docker y Kubernetes automatizan después · Autoridad: DigitalOcean Community (publicado el 2020-12-02; los comandos de systemctl siguen iguales en Ubuntu actual); medido con el navegador: 4,330 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-033"
+    }
+   ],
+   "practica": "Haz (~2.5 h): en la misma máquina del paso 3 genera una llave con `ssh-keygen -t ed25519`, instálala con `ssh-copy-id`, pon `PasswordAuthentication no` en /etc/ssh/sshd_config (la línea que el artículo no cubre) y reinicia el servicio con `sudo systemctl restart ssh`, con una segunda sesión abierta para no quedarte fuera. Crea el servicio /etc/systemd/system/portada.service con `ExecStart=/usr/bin/python3 -m http.server 8080 --directory /home/USUARIO/estado-ORG/web`, `Restart=always` y `User=USUARIO`, abre 8080/tcp en UFW (paso 3) y habilítalo con `systemctl enable --now portada`. Comprueba: `ssh -o PasswordAuthentication=no USUARIO@IP true` termina con código 0 y `ssh -o PubkeyAuthentication=no USUARIO@IP` responde «Permission denied»; `systemctl is-active portada` imprime active; tras `sudo pkill -9 -f http.server` y 10 segundos `systemctl is-active portada` vuelve a imprimir active; tras `sudo reboot`, `curl -s http://IP:8080 | grep \"Estado de\"` muestra el título de tu portada del paso 1. Sirve para: el acceso por llave es el que usará el pipeline de despliegue (paso 16) y reiniciar solo un servicio caído es lo que Docker y Kubernetes automatizan en las etapas 2 y 4."
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Ejecutar contenedores: imagen contra contenedor, run, ps, logs, publicar puertos y detener.",
+   "recursos": [
+    {
+     "url": "https://m.youtube.com/watch?v=cWm3_PZR7Os",
+     "tipo": "video",
+     "titulo": "Conceptos básicos, contenedor, imagen, dockerfile, dockerhub - Curso Docker 3",
+     "autor": "Pabpereza",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: la diferencia entre imagen, contenedor, Dockerfile y registro, base de todo lo siguiente · Autoridad: 43,928 vistas y 2,529 likes observados hoy, publicado 2024-05-16; es el episodio 3 del curso Docker de Pabpereza, columna declarada de la etapa 2.",
+     "senales": {
+      "vistas": 43928,
+      "likes": 2529,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-05-16"
+     },
+     "obtenido_con": "q-019"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ImLoqbY9DNA",
+     "tipo": "video",
+     "titulo": "Ejecución de contenedores, run, logs, puertos, procesos y más - Curso Docker 4",
+     "autor": "Pabpereza",
+     "idioma": "es",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: los comandos run, ps, logs, exec y -p con ejemplos, que el episodio 3 solo menciona · Autoridad: 40,359 vistas y 1,344 likes observados hoy, publicado 2024-05-23; episodio 4 de la misma serie.",
+     "senales": {
+      "vistas": 40359,
+      "likes": 1344,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-05-23"
+     },
+     "obtenido_con": "q-029"
+    }
+   ],
+   "practica": "Haz (~2 h): instala Docker (`sudo apt install docker.io` y `sudo usermod -aG docker $USER`, vuelve a iniciar sesión). Sin copiar el ejemplo del video, ejecuta tu portada del paso 1 en un contenedor: `docker run -d --name portada -p 8081:80 -v \"$PWD/web\":/usr/share/nginx/html:ro nginx:alpine` (la opción -v la explica el paso 7; aquí solo copia esa línea). Comprueba: `curl -s localhost:8081 | grep \"Estado de\"` imprime el título de tu portada; `docker ps` lista «portada» con estado Up; después del curl, `docker logs portada | tail -1` contiene `\"GET / HTTP/1.1\" 200`; tras `docker rm -f portada` el mismo curl falla con «Connection refused». Sirve para: es la versión mínima de la portada en un contenedor; en el paso 6 la conviertes en una imagen propia."
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Construir una imagen propia con Dockerfile, entender la caché de capas y usar multi-stage.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=A8oXDTDhZWU&vl=es",
+     "tipo": "video",
+     "titulo": "Dockerfile y Docker build, construir imágenes, optimizar cache - Curso Docker 7",
+     "autor": "Pabpereza",
+     "idioma": "es",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: instrucciones del Dockerfile, orden de capas y caché de build · Autoridad: 22,751 vistas y 1,020 likes observados hoy, publicado 2024-06-13; episodio 7 de la serie Docker de Pabpereza.",
+     "senales": {
+      "vistas": 22751,
+      "likes": 1020,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-06-13"
+     },
+     "obtenido_con": "q-017"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=6p-z8ozXlqM",
+     "tipo": "video",
+     "titulo": "Docker Multi-Stage y Distroless: de 1GB a 2MB paso a paso",
+     "autor": "Pabpereza",
+     "idioma": "es",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: separar la etapa de construcción de la imagen final para reducir tamaño; el episodio 7 no trata multi-stage · Autoridad: 17,614 vistas observadas hoy, publicado 2026-05-07; mismo autor y serie.",
+     "senales": {
+      "vistas": 17614,
+      "likes": 107,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-05-07"
+     },
+     "obtenido_con": "q-020"
+    }
+   ],
+   "practica": "Haz (~2 h): en web/index.html agrega la línea `<p>Construido el __FECHA__</p>`. Escribe un Dockerfile de dos etapas: una etapa «constructor» con `alpine` que copia web/ y reemplaza __FECHA__ por la fecha de hoy con `sed -i \"s/__FECHA__/$(date +%F)/\"`, y una etapa final con `nginx:alpine` que copia el resultado a /usr/share/nginx/html. Construye `estado-portada:0.1`, cambia solo el título de la página y vuelve a construir. Comprueba: `docker run -d -p 8082:80 estado-portada:0.1` y `curl -s localhost:8082` muestra «Construido el» con la fecha de hoy en formato AAAA-MM-DD; `docker images estado-portada` muestra un tamaño menor a 100 MB; al reconstruir sin cambiar nada, la salida de `docker build` marca CACHED en las capas de la etapa final. Sirve para: es la imagen que el pipeline publicará en el paso 15 y desplegarás en los pasos 16 y 18."
+  },
+  {
+   "n": 7,
+   "etapa": 2,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Persistir datos con volúmenes y conectar contenedores por nombre en una red propia.",
+   "recursos": [
+    {
+     "url": "https://m.youtube.com/watch?v=APgKgrcibvs",
+     "tipo": "video",
+     "titulo": "Volúmenes, montaje de archivos y backups en Docker - Curso Docker 10",
+     "autor": "Pabpereza",
+     "idioma": "es",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: volúmenes nombrados, bind mounts y respaldo de datos; es lo que mantiene el historial de Uptime Kuma · Autoridad: 14,165 vistas y 578 likes observados hoy, publicado 2024-08-01; episodio 10 de la serie.",
+     "senales": {
+      "vistas": 14165,
+      "likes": 578,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-08-01"
+     },
+     "obtenido_con": "q-009"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=lQoh9gaEvvc&vl=es",
+     "tipo": "video",
+     "titulo": "Redes, principales tipos, segregación de red en Docker network - Curso Docker 11",
+     "autor": "Pabpereza",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: redes definidas por el usuario y resolución por nombre entre contenedores; los episodios previos solo publican puertos · Autoridad: 11,575 vistas y 548 likes observados hoy, publicado 2024-08-15; episodio 11 de la serie.",
+     "senales": {
+      "vistas": 11575,
+      "likes": 548,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-08-15"
+     },
+     "obtenido_con": "q-018"
+    }
+   ],
+   "practica": "Haz (~2 h): crea la red `estado-net` y ejecuta en ella dos contenedores: tu `estado-portada:0.1` del paso 6 con nombre `portada` y Uptime Kuma (`docker run -d --restart=always -p 3001:3001 -v kuma-datos:/app/data --network estado-net --name uptime-kuma louislam/uptime-kuma:2`; es una herramienta de código abierto que vigila URL y publica una página de estado). Abre http://localhost:3001, crea el usuario administrador y agrega dos monitores HTTP: `http://portada:80` y la URL pública de tu repositorio del paso 1. Borra el contenedor de Uptime Kuma con `docker rm -f uptime-kuma` y créalo otra vez con el mismo volumen. Comprueba: tras recrearlo, el panel pide tu usuario ya creado (no vuelve el asistente de instalación) y los dos monitores conservan su historial; `docker network inspect estado-net` lista los dos contenedores; el monitor «portada» está en verde (Up). Sirve para: Uptime Kuma es el servicio con estado del proyecto, y el volumen es lo que Kubernetes llama PersistentVolume en el paso 23."
+  },
+  {
+   "n": 8,
+   "etapa": 2,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Orquestar varios contenedores con Compose y repartir la carga entre réplicas con nginx.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=oR0nBx5C9DM",
+     "tipo": "video",
+     "titulo": "Docker Compose, orquestar múltiples contenedores y despliegue de servicios - Curso Docker 12",
+     "autor": "Pabpereza",
+     "idioma": "es",
+     "minutos": 16,
+     "costo_usd": 0,
+     "por_que": "Agrega: compose.yaml con servicios, volúmenes, redes y escalado de réplicas · Autoridad: 28,751 vistas y 980 likes observados hoy, publicado 2024-08-29; episodio 12 de la serie.",
+     "senales": {
+      "vistas": 28751,
+      "likes": 980,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-08-29"
+     },
+     "obtenido_con": "q-018"
+    },
+    {
+     "url": "https://docs.docker.com/compose/how-tos/networking/",
+     "tipo": "articulo",
+     "titulo": "Networking in Compose",
+     "autor": "Docker Docs",
+     "idioma": "en",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: la red por defecto del proyecto y el DNS por nombre de servicio, que es lo que permite al balanceador alcanzar con `portada:80` a cada réplica · Autoridad: documentación oficial de Docker en docs.docker.com; medido: 2,151 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-062"
+    },
+    {
+     "url": "https://docs.docker.com/reference/compose-file/deploy/",
+     "tipo": "articulo",
+     "titulo": "Compose Deploy Specification",
+     "autor": "Docker Docs",
+     "idioma": "en",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: replicas, límites de recursos y política de reinicio, para fijar en compose.yaml cuántas réplicas corren y que se reinicien solas · Autoridad: documentación oficial de Docker en docs.docker.com; medido: 1,534 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-062"
+    }
+   ],
+   "practica": "Haz (~3 h): escribe compose.yaml con tres servicios: `portada` (build desde tu Dockerfile; agrega a tu imagen un default.conf con `server { listen 80; location / { root /usr/share/nginx/html; add_header X-Servidor $hostname always; } }`), `balanceador` (nginx:alpine con un nginx.conf que define `upstream portada_pool { server portada:80; }`, `proxy_pass http://portada_pool;` y `proxy_connect_timeout 2s;`, publicado en el puerto 8080) y `kuma` (Uptime Kuma con su volumen del paso 7). Comprueba: `docker compose up -d --build --scale portada=2` termina sin errores; `for i in $(seq 10); do curl -sI localhost:8080 | grep X-Servidor; done` muestra dos nombres distintos que se alternan; tras `docker stop` de una de las dos réplicas, 10 solicitudes con `curl -s -o /dev/null -w '%{http_code}\\n' localhost:8080` devuelven todas 200. Sirve para: es el compose.yaml del proyecto; combina la imagen (paso 6), el volumen (7) y los puertos (3); el reparto con X-Servidor lo vuelves a probar con Services de Kubernetes (paso 20)."
+  },
+  {
+   "n": 9,
+   "etapa": 2,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Escanear imágenes en busca de vulnerabilidades y reducir riesgos: usuario sin privilegios, base actualizada.",
+   "recursos": [
+    {
+     "url": "https://docs.docker.com/scout/quickstart/",
+     "tipo": "articulo",
+     "titulo": "Docker Scout quickstart",
+     "autor": "Docker Docs",
+     "idioma": "en",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: analizar una imagen local con `docker scout quickview` y `docker scout cves` y distinguir qué vulnerabilidades vienen de la imagen base · Autoridad: documentación oficial de Docker en docs.docker.com; medido: 1,424 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-058"
+    },
+    {
+     "url": "https://docs.docker.com/scout/explore/analysis/",
+     "tipo": "articulo",
+     "titulo": "Docker Scout image analysis",
+     "autor": "Docker Docs",
+     "idioma": "en",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se calculan los resultados (inventario de paquetes y avisos de seguridad) y qué límites tiene un escaneo · Autoridad: documentación oficial de Docker en docs.docker.com; medido: 1,386 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-058"
+    }
+   ],
+   "practica": "Haz (~2 h): ejecuta `docker scout quickview` y `docker scout cves --only-severity critical,high` sobre `estado-portada:0.1` y sobre `louislam/uptime-kuma:2` (si tu instalación de Docker no trae el comando `docker scout`, instala su complemento según la documentación de Docker; `--only-severity` filtra por gravedad y `--exit-code` hace que el comando termine con código 2 si encuentra algo); anota en docs/seguridad.md cuántas vulnerabilidades CRITICAL y HIGH reporta cada una. Crea `estado-portada:0.2` cambiando la imagen final a `nginxinc/nginx-unprivileged:alpine` (escucha en el 8080: ajusta `listen 8080;` en default.conf y `server portada:8080;` en el balanceador) y vuelve a escanear. Comprueba: `docker run --rm estado-portada:0.2 id -u` imprime un número distinto de 0; `docker scout cves --only-severity critical --exit-code estado-portada:0.2` termina con código 0 (si falla, usa la etiqueta más reciente de la base y repite); con la 0.2 en compose, 10 solicitudes a localhost:8080 devuelven 200. Sirve para: la 0.2 es la imagen que publicará el pipeline del paso 15, y docs/seguridad.md pasa al RUNBOOK del paso 27."
+  },
+  {
+   "n": 10,
+   "etapa": 3,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Explicar los modelos de nube (pública, privada, híbrida; IaaS, PaaS, SaaS), la responsabilidad compartida y el modelo de consumo.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/es-es/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/",
+     "tipo": "curso",
+     "titulo": "Introducción a la infraestructura en la nube: Descripción de los conceptos de la nube",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 56,
+     "costo_usd": 0,
+     "por_que": "Agrega: modelos de implementación y de servicio, responsabilidad compartida y ventajas, con pruebas de conocimientos al final de cada módulo; primera de las 4 rutas que son la columna de la etapa 3 · Autoridad: Microsoft Learn (fabricante de Azure), nivel principiante; duración publicada en el catálogo de Microsoft Learn: 24 + 19 + 13 = 56 min.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "tramo": "los 3 módulos de la ruta"
+    }
+   ],
+   "practica": "Haz (~1.5 h): escribe docs/nube.md con una tabla de 6 filas: GitHub, una máquina virtual en la nube, un servicio de base de datos administrado, Gmail o Microsoft 365, un Uptime Kuma instalado por ti en una VM, y una plataforma que ejecuta tu código sin que administres el sistema operativo. Para cada fila anota el modelo (IaaS, PaaS o SaaS), quién administra el sistema operativo y quién es responsable de los datos. Comprueba: compara tu tabla con la matriz de responsabilidad compartida del primer módulo y con las respuestas de las pruebas de conocimientos de los tres módulos (reintentos permitidos); tus 6 filas deben coincidir en modelo y en responsable del sistema operativo. Sirve para: escribe en docs/arquitectura.md, en tres líneas, por qué la portada del proyecto va en una VM (IaaS) antes de pasar a Kubernetes; el paso 12 la construye."
+  },
+  {
+   "n": 11,
+   "etapa": 3,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Controlar identidad, acceso y gasto en una cuenta de nube: MFA, roles, presupuestos, etiquetas.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/es-es/training/modules/describe-azure-identity-access-security/",
+     "tipo": "curso",
+     "titulo": "Descripción de la identidad, el acceso y la seguridad de Azure",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 47,
+     "costo_usd": 0,
+     "por_que": "Agrega: autenticación (MFA, sin contraseña), control de acceso por roles y confianza cero; no se repite el modelo de nube del paso 10 · Autoridad: Microsoft Learn, nivel principiante; duración publicada: 47 min.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-027"
+    },
+    {
+     "url": "https://learn.microsoft.com/es-mx/training/paths/az-900-describe-core-solutions-management-tools-azure",
+     "tipo": "curso",
+     "titulo": "Introducción a la infraestructura en la nube: Descripción de la administración y la gobernanza de Azure",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 81,
+     "costo_usd": 0,
+     "por_que": "Agrega: costos, etiquetas, gobernanza y supervisión, que son lo que te evita un cobro inesperado; tercera ruta de la serie · Autoridad: Microsoft Learn (versión es-mx); duración publicada: 27 + 19 + 22 + 13 = 81 min.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "tramo": "los 4 módulos de la ruta"
+    }
+   ],
+   "practica": "Haz (~2.5 h): crea tu cuenta gratuita de Azure (la página de Azure pide teléfono y tarjeta de crédito o débito no prepago, ofrece 200 USD de crédito por 30 días y dice que no cobra salvo que cambies a pago por uso: no cambies). Activa la verificación en dos pasos en tu cuenta Microsoft, crea un presupuesto mensual `presupuesto-estado` de 10 USD con alertas al 50 % y al 90 % a tu correo, y crea el grupo de recursos `rg-estado` con las etiquetas proyecto=estado y dueno=TU-NOMBRE. Comprueba: en Cost Management > Presupuestos aparece `presupuesto-estado` con 10 USD y exactamente 2 alertas (50 % y 90 %); en Control de acceso (IAM) de la suscripción solo aparece tu cuenta con rol de propietario; `rg-estado` muestra las 2 etiquetas. Sirve para: todas las prácticas con la nube (pasos 12 a 16) usan esta cuenta y este tope de gasto; sin el presupuesto no empieces el paso 12."
+  },
+  {
+   "n": 12,
+   "etapa": 3,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Elegir y crear cómputo, red y almacenamiento en la nube y exponer una aplicación con un balanceador o una IP pública.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/es-es/training/paths/azure-fundamentals-describe-azure-architecture-services/",
+     "tipo": "curso",
+     "titulo": "Introducción a la infraestructura en la nube: Descripción de la arquitectura y los servicios de Azure",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 121,
+     "costo_usd": 0,
+     "por_que": "Agrega: regiones, cómputo, redes virtuales y almacenamiento de Azure, la parte que Terraform describirá en los pasos 13 y 14 · Autoridad: Microsoft Learn; duración publicada de los módulos citados: 28 + 33 + 24 + 36 = 121 min (el quinto módulo, identidad, ya se vio en el paso 11).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "tramo": "módulos 1 a 4 (componentes arquitectónicos, servicios de proceso, servicios de red y almacenamiento); se omite el 5 (identidad)"
+    },
+    {
+     "url": "https://learn.microsoft.com/es-es/azure/virtual-network/network-security-group-how-it-works",
+     "tipo": "articulo",
+     "titulo": "Cómo los grupos de seguridad de red filtran el tráfico de red en Azure",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se evalúan las reglas de un grupo de seguridad de red, que la regla DenyAllInbound bloquea todo lo que no permites y por qué abres 22 solo para tu IP y 80 para todos · Autoridad: Microsoft Learn, documentación oficial de Azure; medido: 1,495 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-064"
+    },
+    {
+     "url": "https://learn.microsoft.com/es-es/azure/architecture/guide/technology-choices/load-balancing-overview",
+     "tipo": "articulo",
+     "titulo": "Opciones de equilibrio de carga - Azure Architecture Center",
+     "autor": "Microsoft (Azure Architecture Center)",
+     "idioma": "es",
+     "minutos": 16,
+     "costo_usd": 0,
+     "por_que": "Agrega: cuándo usar Load Balancer (capa 4) y Application Gateway (capa 7), lo que el módulo de red solo nombra; es la contraparte en la nube del nginx del paso 8 · Autoridad: Azure Architecture Center de Microsoft; medido: 3,230 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028"
+    }
+   ],
+   "practica": "Haz (~3 h): en el portal de Azure crea un grupo `rg-estado-manual` con las mismas etiquetas y dentro una VM Ubuntu Server del tamaño más barato que permita tu cuenta, con la llave pública de tu paso 4, IP pública y un grupo de seguridad de red que permita 22/tcp solo desde tu IP y 80/tcp desde cualquiera. Entra por SSH, instala Docker (`sudo apt install docker.io docker-compose-v2 git`), clona tu repositorio y levanta tu compose.yaml del paso 8 con el balanceador publicado en el puerto 80. Comprueba: desde tu teléfono con datos móviles abres `http://IP-PUBLICA` y ves tu portada; `curl --max-time 5 http://IP-PUBLICA:3001` desde tu laptop agota el tiempo (el panel de Uptime Kuma no queda expuesto); Cost Management muestra menos de 1 USD acumulado. Al terminar, elimina `rg-estado-manual` y confirma que el portal ya no lista la VM. Sirve para: es el despliegue manual que Terraform repite como código en los pasos 13 y 14; ya sabes qué piezas debe describir (red, IP, grupo de seguridad, VM)."
+  },
+  {
+   "n": 13,
+   "etapa": 3,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Describir infraestructura con Terraform: recursos, variables, salidas, módulos, plan, apply y destroy.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=_84CxYRv9Ik",
+     "tipo": "video",
+     "titulo": "CURSO COMPLETO TERRAFORM",
+     "autor": "Ariel DevOps (Caos Binario)",
+     "idioma": "es",
+     "minutos": 104,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es Terraform, comandos, variables, salidas, separar archivos, módulos, importar recursos y buenas prácticas, en español · Autoridad: 38,225 vistas y 1,413 likes observados hoy, publicado 2024-03-01; los ejemplos de instancia usan AWS, por lo que la práctica los traslada a Azure con el laboratorio de HashiCorp.",
+     "senales": {
+      "vistas": 38225,
+      "likes": 1413,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-03-01"
+     },
+     "obtenido_con": "q-006",
+     "tramo": "completo, 00:00–1:44:11"
+    },
+    {
+     "url": "https://developer.hashicorp.com/terraform/tutorials/azure-get-started/azure-build",
+     "tipo": "articulo",
+     "titulo": "Build infrastructure (Terraform en Azure)",
+     "autor": "HashiCorp Developer",
+     "idioma": "en",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Agrega: autenticación con Azure y el primer recurso real (un grupo de recursos) con plan y apply; el video usa AWS · Autoridad: tutorial oficial de HashiCorp, fabricante de Terraform (2023, vigente para el proveedor azurerm); medido: 1,827 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~3 h): en infra/ escribe main.tf, variables.tf y outputs.tf que creen el grupo `rg-estado-tf` con las etiquetas del paso 11, con variables `nombre` y `ubicacion` y una salida `nombre_grupo` (autentícate como indica el tutorial de HashiCorp). Comprueba: `terraform fmt -check` y `terraform validate` terminan sin errores; `terraform plan` dice «1 to add»; después de `terraform apply`, `terraform output nombre_grupo` imprime `rg-estado-tf` y el portal lo lista; `terraform destroy` termina con «1 destroyed» y el portal ya no lo lista. Sirve para: es la base de infra/ del proyecto; el paso 14 le agrega la VM y repite lo que hiciste a mano en el paso 12."
+  },
+  {
+   "n": 14,
+   "etapa": 3,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Crear con Terraform una VM con red, IP pública y arranque automático que levante el compose del proyecto.",
+   "recursos": [
+    {
+     "url": "https://registry.terraform.io/providers/hashicorp/azurerm/3.86.0/docs/resources/linux_virtual_machine",
+     "tipo": "articulo",
+     "titulo": "azurerm_linux_virtual_machine (documentación del proveedor)",
+     "autor": "HashiCorp (Terraform Registry)",
+     "idioma": "en",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: argumentos de la VM (admin_ssh_key, custom_data, tamaño) que el curso de Terraform no cubre · Autoridad: documentación oficial del proveedor azurerm de HashiCorp; página de la versión 3.86.0 (2023); minutos estimados porque la página se genera con JavaScript.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-050",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://developer.hashicorp.com/terraform/tutorials/azure-get-started/azure-variables?in=terraform%2Fazure-get-started",
+     "tipo": "articulo",
+     "titulo": "Define input variables (Terraform en Azure)",
+     "autor": "HashiCorp Developer",
+     "idioma": "en",
+     "minutos": 3,
+     "costo_usd": 0,
+     "por_que": "Agrega: variables de entrada con tipo y valor por defecto para no escribir tu IP ni tu llave en el código · Autoridad: tutorial oficial de HashiCorp; medido: 638 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~3 h): amplía infra/ para crear `rg-estado-tf`, una red virtual con subred, IP pública estática, grupo de seguridad (22/tcp solo desde tu IP, 80/tcp abierto), interfaz de red y una VM Linux con `admin_ssh_key` (tu llave del paso 4) y `custom_data` con un cloud-init (`packages: [docker.io, docker-compose-v2, git]` y en `runcmd` el `git clone` de tu repositorio y `docker compose up -d`). Usa variables para el tamaño de la VM y la ruta de tu llave, y una salida `ip_publica`. Comprueba: `terraform apply` termina sin errores; tras esperar 5 minutos, `curl -I http://$(terraform output -raw ip_publica)` devuelve 200; un segundo `terraform plan` dice «No changes»; `ssh` al puerto 22 desde la red de datos de tu teléfono agota el tiempo. Sirve para: es la infraestructura reproducible del proyecto; déjala encendida porque el pipeline del paso 16 despliega en ella (el presupuesto del paso 11 te avisa del gasto)."
+  },
+  {
+   "n": 15,
+   "etapa": 3,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Automatizar con GitHub Actions: construir la imagen en cada push y publicarla en un registro, con una puerta que falle el pipeline.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=sIhm4YOMK6Q",
+     "tipo": "video",
+     "titulo": "GitHub Actions TUTORIAL Desde Cero - Integración continua (CI/CD) gratis y fácil",
+     "autor": "midudev",
+     "idioma": "es",
+     "minutos": 38,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es un workflow, cómo se crea un pipeline de despliegue, secretos, integración con Pull Requests y cancelar ejecuciones redundantes · Autoridad: 132,759 vistas y 5,237 likes observados hoy, publicado 2022-04-25 (dentro de 6 años); el video usa una app de JavaScript, por eso se citan solo los tramos de concepto.",
+     "senales": {
+      "vistas": 132759,
+      "likes": 5237,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-04-25"
+     },
+     "obtenido_con": "q-007",
+     "tramo": "00:00–26:15 (qué son las Actions, crear una acción y un pipeline de despliegue) y 58:32–1:23:15 (secretos, Pull Requests, builds redundantes)"
+    },
+    {
+     "url": "https://docs.docker.com/build/ci/github-actions/",
+     "tipo": "articulo",
+     "titulo": "Docker Build GitHub Actions",
+     "autor": "Docker Docs",
+     "idioma": "en",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: el workflow que construye y publica una imagen con login-action, buildx y build-push-action, que el video (una app de JavaScript) no cubre · Autoridad: documentación oficial de Docker en docs.docker.com; medido: 918 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-056"
+    },
+    {
+     "url": "https://docs.docker.com/build/ci/github-actions/push-multi-registries/",
+     "tipo": "articulo",
+     "titulo": "Push to multiple registries with GitHub Actions",
+     "autor": "Docker Docs",
+     "idioma": "en",
+     "minutos": 2,
+     "costo_usd": 0,
+     "por_que": "Agrega: el inicio de sesión en ghcr.io con el GITHUB_TOKEN y el nombre ghcr.io/dueño/imagen, que es el registro que usa tu práctica · Autoridad: documentación oficial de Docker en docs.docker.com; medido: 314 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-063"
+    },
+    {
+     "url": "https://docs.docker.com/build/ci/github-actions/manage-tags-labels/",
+     "tipo": "articulo",
+     "titulo": "Manage tags and labels with GitHub Actions",
+     "autor": "Docker Docs",
+     "idioma": "en",
+     "minutos": 2,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo generar etiquetas y metadatos de la imagen en el workflow y el permiso `packages: write` que pide publicar en GitHub · Autoridad: documentación oficial de Docker en docs.docker.com; medido: 478 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-063"
+    }
+   ],
+   "practica": "Haz (~3.5 h): crea .github/workflows/ci.yml que, en cada push a main y en cada Pull Request, haga checkout, falle si web/index.html no contiene la etiqueta `<title>` (un paso con `grep`) y construya tu imagen. Solo en main inicia sesión en ghcr.io con GITHUB_TOKEN y publica `ghcr.io/TU-USUARIO/estado-portada:SHA` (el SHA del commit). Haz público el paquete. Comprueba: una Pull Request en que borras el `<title>` aparece con ✗ rojo y no publica nada; después de corregirla y fusionarla, el workflow en main sale ✓ verde y en Packages aparece la imagen con la etiqueta del SHA; `docker pull ghcr.io/TU-USUARIO/estado-portada:SHA` funciona desde otra máquina sin iniciar sesión. Sirve para: es la integración continua del proyecto; usa la rama y la PR del paso 1, el Dockerfile de los pasos 6 y 9, y el paso 16 despliega la imagen que publica."
+  },
+  {
+   "n": 16,
+   "etapa": 3,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Desplegar automáticamente con aprobación y sin interrupciones: environments, secretos y despliegue azul/verde.",
+   "recursos": [
+    {
+     "url": "https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/introduction.html",
+     "tipo": "articulo",
+     "titulo": "Introduction - Blue/Green Deployments on AWS",
+     "autor": "AWS Whitepapers (Amazon Web Services)",
+     "idioma": "en",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué problema resuelve el despliegue azul/verde, su costo (dos entornos a la vez) y los riesgos que hay que vigilar antes de cambiar el tráfico; la idea es independiente de la nube y tu ruta usa Azure · Autoridad: whitepaper oficial de AWS en docs.aws.amazon.com; vigencia: es un concepto de arquitectura, no una versión de herramienta; medido: 1,040 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-059"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/whitepapers/latest/practicing-continuous-integration-continuous-delivery/immutable-and-bluegreen-deployment.html",
+     "tipo": "articulo",
+     "titulo": "Immutable and Blue/Green Deployment",
+     "autor": "AWS Whitepapers (Amazon Web Services)",
+     "idioma": "en",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: despliegue inmutable frente a azul/verde y la reversa inmediata al volver el tráfico al entorno anterior, que usas en tu cd.yml · Autoridad: whitepaper oficial de AWS en docs.aws.amazon.com; vigencia: concepto estable; medido: 858 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-059"
+    },
+    {
+     "url": "https://docs.github.com/actions/deployment/targeting-different-environments/using-environments-for-deployment",
+     "tipo": "articulo",
+     "titulo": "Managing environments for deployment",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: environments con secretos propios y revisores obligatorios para proteger el despliegue a producción · Autoridad: documentación oficial de GitHub; medido: 1,438 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-047"
+    }
+   ],
+   "practica": "Haz (~4 h): cambia el compose.yaml para que use `image: ghcr.io/TU-USUARIO/estado-portada:${TAG}` en lugar de `build`. En la VM del paso 14 deja dos proyectos de compose, `azul` y `verde` (puertos internos 8081 y 8082) y un nginx balanceador que apunta a uno. Escribe .github/workflows/cd.yml que, tras el CI de main, espere tu aprobación en un environment `produccion` (tú eres el revisor, con la llave SSH como secreto del environment), entre por SSH a la VM, levante con el SHA nuevo el color inactivo, compruebe con tu scripts/chequeo.sh (paso 2) que responde 200 y recargue nginx hacia ese color. Comprueba: cambias el `<title>` y fusionas la PR; mientras apruebas el despliegue ejecutas `for i in $(seq 100); do curl -s -o /dev/null -w '%{http_code}\\n' http://IP; sleep 0.2; done | sort | uniq -c` y el resultado es solo «100 200»; en menos de 5 minutos `http://IP` muestra el título nuevo. Sirve para: es la entrega continua del proyecto; encadena el pipeline (15), la VM de Terraform (14), el acceso por llave (4) y el script (2)."
+  },
+  {
+   "n": 17,
+   "etapa": 4,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Explicar por qué se usa Kubernetes y levantar un clúster local de 3 nodos para practicar.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=eqxQGmem_bc&vl=es",
+     "tipo": "video",
+     "titulo": "¿Qué es Kubernetes y por qué usarlo? (Ventajas) | Curso Kubernetes #1",
+     "autor": "Pabpereza",
+     "idioma": "es",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: el problema que resuelve Kubernetes frente a Compose y a los scripts, base de la etapa 4 · Autoridad: 34,339 vistas y 1,482 likes observados hoy, publicado 2025-01-08; episodio 1 del curso de Kubernetes de Pabpereza, columna declarada de la etapa 4.",
+     "senales": {
+      "vistas": 34339,
+      "likes": 1482,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-01-08"
+     },
+     "obtenido_con": "q-005"
+    },
+    {
+     "url": "https://kind.sigs.k8s.io/docs/user/quick-start/",
+     "tipo": "articulo",
+     "titulo": "Quick Start - kind",
+     "autor": "Kubernetes SIGs (kind)",
+     "idioma": "en",
+     "minutos": 14,
+     "costo_usd": 0,
+     "por_que": "Agrega: crear, usar y borrar un clúster local en contenedores con kind, incluida la configuración multinodo · Autoridad: documentación oficial del proyecto kind del Kubernetes SIG; medido: 2,731 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-039",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2 h): instala kubectl y kind (con tu Docker de los pasos 5 a 9), escribe kind-estado.yaml con 1 nodo control-plane y 2 workers según la sección de configuración de la guía y crea el clúster `estado`. Comprueba: `kubectl get nodes` lista 3 nodos con STATUS Ready; `kubectl get pods -n kube-system` muestra kube-apiserver, etcd y coredns en Running; `kind get clusters` imprime `estado`. Sirve para: es el clúster local donde corren los pasos 18 a 26; guarda kind-estado.yaml en el repositorio del paso 1 para recrearlo cuando haga falta."
+  },
+  {
+   "n": 18,
+   "etapa": 4,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Leer la arquitectura de un clúster y ejecutar tu imagen como Pod desde un manifiesto YAML.",
+   "recursos": [
+    {
+     "url": "https://m.youtube.com/watch?v=8q5txsy3PAE",
+     "tipo": "video",
+     "titulo": "Entiende la Arquitectura de Kubernetes (Control Plane, Nodos, etcd) | Curso Kubernetes #02",
+     "autor": "Pabpereza",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: control plane, nodos, etcd y kubelet, para entender qué ves en kube-system del paso 17 · Autoridad: 12,979 vistas y 879 likes observados hoy, publicado 2025-01-14; episodio 2 de la serie.",
+     "senales": {
+      "vistas": 12979,
+      "likes": 879,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-01-14"
+     },
+     "obtenido_con": "q-009"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=cOFcLadQa70&vl=es",
+     "tipo": "video",
+     "titulo": "Conceptos, recursos básicos, kubectl y tu primer pod - Curso Kubernetes #04",
+     "autor": "Pabpereza",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: kubectl, manifiestos YAML y el primer Pod, que el episodio 2 no ejecuta · Autoridad: 9,083 vistas y 331 likes observados hoy, publicado 2025-03-06; episodio 4 de la serie.",
+     "senales": {
+      "vistas": 9083,
+      "likes": 331,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-03-06"
+     },
+     "obtenido_con": "q-030"
+    }
+   ],
+   "practica": "Haz (~2 h): escribe k8s/portada-pod.yaml con un Pod `portada` que ejecute `ghcr.io/TU-USUARIO/estado-portada:SHA` (tu imagen del paso 15, pública) en el puerto 8080 y aplícalo. Sin mirar el video, accede con `kubectl port-forward pod/portada 9090:8080`. Comprueba: `kubectl get pod portada` muestra 1/1 Running; `curl -s localhost:9090 | grep \"Estado de\"` imprime tu título; `kubectl logs portada` contiene `\"GET / HTTP/1.1\" 200`; después de `kubectl delete pod portada` el Pod ya no aparece y nadie lo recrea (el paso 19 lo resuelve). Sirve para: es el primer manifiesto de k8s/ y reutiliza la imagen sin privilegios del paso 9 que publicó el pipeline del paso 15."
+  },
+  {
+   "n": 19,
+   "etapa": 4,
+   "conceptos": [
+    "c16",
+    "c15"
+   ],
+   "objetivo": "Mantener N réplicas con un Deployment, actualizar sin cortes con rolling update y volver atrás.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=JDVnWohX530&vl=es",
+     "tipo": "video",
+     "titulo": "Deployments en Kubernetes: Escalar, Rolling Updates y Rollbacks | Curso Kubernetes #07",
+     "autor": "Pabpereza",
+     "idioma": "es",
+     "minutos": 13,
+     "costo_usd": 0,
+     "por_que": "Agrega: escalar, actualizar con rolling update y hacer rollback con kubectl · Autoridad: 7,971 vistas y 142 likes observados hoy, publicado 2025-04-15; episodio 7 de la serie.",
+     "senales": {
+      "vistas": 7971,
+      "likes": 142,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-04-15"
+     },
+     "obtenido_con": "q-030"
+    },
+    {
+     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+     "tipo": "articulo",
+     "titulo": "Deployments",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 38,
+     "costo_usd": 0,
+     "por_que": "Agrega: la estrategia RollingUpdate con maxSurge y maxUnavailable, el historial de revisiones y las condiciones de progreso; el video no las detalla · Autoridad: documentación oficial de Kubernetes; medido: 7,530 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-037"
+    }
+   ],
+   "practica": "Haz (~2.5 h): reemplaza el Pod por k8s/portada-deployment.yaml con 3 réplicas de tu imagen. Publica una versión nueva (cambia el `<title>`, fusiona la PR y deja que el CI del paso 15 genere otra etiqueta) y actualiza con `kubectl set image`; luego ejecuta `kubectl rollout undo`. Comprueba: `kubectl rollout status deployment/portada` imprime «successfully rolled out»; durante el cambio `kubectl get rs` muestra el ReplicaSet nuevo con 3 y el anterior con 0; tras el undo `kubectl get deployment portada -o jsonpath='{.spec.template.spec.containers[0].image}'` imprime la etiqueta anterior; si borras un Pod vuelve a haber 3 en menos de 30 segundos. Sirve para: es la estrategia rolling del proyecto en Kubernetes; compárala con el azul/verde que armaste en el paso 16 y anota en docs/despliegue.md cuándo usarías cada una."
+  },
+  {
+   "n": 20,
+   "etapa": 4,
+   "conceptos": [
+    "c17"
+   ],
+   "objetivo": "Exponer y balancear Pods con Services (ClusterIP y NodePort) y verificar el reparto.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+     "tipo": "articulo",
+     "titulo": "Service",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 32,
+     "costo_usd": 0,
+     "por_que": "Agrega: tipos de Service (ClusterIP, NodePort, LoadBalancer), selectores y endpoints, base del balanceo interno · Autoridad: documentación oficial de Kubernetes; medido: 6,457 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-038"
+    },
+    {
+     "url": "https://kubernetes.io/docs/tutorials/services/connect-applications-service/",
+     "tipo": "curso",
+     "titulo": "Connecting Applications with Services",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 13,
+     "costo_usd": 0,
+     "por_que": "Agrega: un tutorial paso a paso que crea un Service y lo prueba desde otro Pod; hace de laboratorio del artículo anterior · Autoridad: tutorial oficial de Kubernetes; medido: 2,631 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-038",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2.5 h): crea k8s/portada-service.yaml con un Service ClusterIP que seleccione tus 3 Pods (asegúrate de que tu default.conf conserve `X-Servidor`, paso 8). Desde dentro del clúster ejecuta `kubectl run probe --rm -it --image=curlimages/curl --restart=Never -- sh -c 'for i in $(seq 12); do curl -sI http://portada | grep X-Servidor; done'`. Comprueba: la salida muestra los 3 nombres de Pod rotando; tras borrar uno de los Pods y repetir, las 12 solicitudes siguen respondiendo y `kubectl get pods` vuelve a mostrar 3. Sirve para: el Service reemplaza al balanceador nginx del paso 8 y es el destino del Ingress del paso 21."
+  },
+  {
+   "n": 21,
+   "etapa": 4,
+   "conceptos": [
+    "c17"
+   ],
+   "objetivo": "Publicar el servicio con un Ingress por nombre de host y entender su estado actual frente a Gateway API.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+     "tipo": "articulo",
+     "titulo": "Ingress",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 19,
+     "costo_usd": 0,
+     "por_que": "Agrega: reglas por host y ruta, necesidad de un controlador y la nota de que el proyecto recomienda Gateway, para que sepas qué estás usando · Autoridad: documentación oficial de Kubernetes; medido: 3,760 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-038"
+    },
+    {
+     "url": "https://kind.sigs.k8s.io/docs/user/ingress/",
+     "tipo": "articulo",
+     "titulo": "Ingress (guía de kind)",
+     "autor": "Kubernetes SIGs (kind)",
+     "idioma": "en",
+     "minutos": 2,
+     "costo_usd": 0,
+     "por_que": "Agrega: el pedazo específico de kind (extraPortMappings y controlador de ingress-nginx) que el artículo conceptual no trae · Autoridad: documentación oficial de kind; medido: 494 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-039",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2.5 h): recrea el clúster con los extraPortMappings 80 y 443 que pide la guía de kind (`kind delete cluster --name estado` y créalo de nuevo con tu kind-estado.yaml actualizado), instala el controlador como indica la guía, vuelve a aplicar tus manifiestos de k8s/ y escribe k8s/ingress.yaml con host `estado.local` hacia tu Service; agrega `127.0.0.1 estado.local` a /etc/hosts. Comprueba: `curl -s http://estado.local | grep \"Estado de\"` imprime tu título; 10 llamadas a `curl -sI http://estado.local | grep X-Servidor` muestran al menos 2 nombres de Pod distintos; `curl -sI -H 'Host: otro.local' http://127.0.0.1` no devuelve tu portada. Sirve para: es la URL por nombre del proyecto en Kubernetes, equivalente al puerto 80 de tu VM (paso 14); se apoya en el Service (20) y el encabezado HTTP Host (3)."
+  },
+  {
+   "n": 22,
+   "etapa": 4,
+   "conceptos": [
+    "c18"
+   ],
+   "objetivo": "Escalar automáticamente con un HorizontalPodAutoscaler y verificar que sube con carga y baja sin ella.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/",
+     "tipo": "articulo",
+     "titulo": "HorizontalPodAutoscaler Walkthrough",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 14,
+     "costo_usd": 0,
+     "por_que": "Agrega: crear el HPA, generar carga y ver subir y bajar las réplicas, con el servidor de métricas como requisito · Autoridad: documentación oficial de Kubernetes; medido: 2,860 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-037",
+     "funcion": "laboratorio"
+    },
+    {
+     "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+     "tipo": "articulo",
+     "titulo": "Horizontal Pod Autoscaling",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 24,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo calcula el HPA las réplicas (porcentaje de uso sobre lo solicitado) y su ventana de estabilización, que el tutorial no explica · Autoridad: documentación oficial de Kubernetes; medido: 4,879 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-037"
+    }
+   ],
+   "practica": "Haz (~2.5 h): agrega a tu Deployment `resources.requests.cpu: 20m` y límites; instala el servidor de métricas (el tutorial lo indica como requisito; en kind agrégale `--kubelet-insecure-tls`); crea un HPA con mínimo 2, máximo 6 y objetivo de 50 % de CPU; genera carga con varios Pods `busybox` en bucle como en el tutorial, pero apuntando a tu Service. Comprueba: `kubectl get hpa portada` muestra un porcentaje en TARGETS (no `<unknown>`); durante la carga REPLICAS sube de 2 a 4 o más; al detener la carga vuelve a 2 en menos de 10 minutos. Sirve para: es el autoescalado del proyecto; usa el Deployment (19), el Service (20) y la carga se manda por el mismo Ingress del paso 21 si quieres probar de punta a punta."
+  },
+  {
+   "n": 23,
+   "etapa": 4,
+   "conceptos": [
+    "c17",
+    "c16"
+   ],
+   "objetivo": "Integrar todo el proyecto en Kubernetes: portada con Ingress y HPA más Uptime Kuma con volumen persistente.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+     "tipo": "articulo",
+     "titulo": "ConfigMaps",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: separar configuración de la imagen (variables y archivos montados), útil para el nginx de la portada · Autoridad: documentación oficial de Kubernetes; medido: 2,112 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-051"
+    },
+    {
+     "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+     "tipo": "articulo",
+     "titulo": "Persistent Volumes",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 34,
+     "costo_usd": 0,
+     "por_que": "Agrega: PersistentVolume, PersistentVolumeClaim y StorageClass, la forma de Kubernetes de lo que hiciste con el volumen en el paso 7 · Autoridad: documentación oficial de Kubernetes; medido: 6,779 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-052"
+    }
+   ],
+   "practica": "Haz (~4 h): sin plantilla, escribe tú los manifiestos de Uptime Kuma en k8s/: Deployment de 1 réplica con estrategia que no abra dos Pods a la vez sobre el mismo volumen, un PersistentVolumeClaim de 1 Gi, un Service y una regla de Ingress con host `status.estado.local`; mueve el contenido de default.conf de la portada a un ConfigMap. Tú decides la organización de archivos y los nombres. Comprueba: `kubectl get pods` lista 3 Pods de portada y 1 de uptime-kuma en Running y `kubectl get pvc` muestra Bound; en `http://status.estado.local` creas un monitor y, después de `kubectl delete pod -l app=uptime-kuma`, el monitor sigue ahí; con `kind delete cluster --name estado`, recrearlo y `kubectl apply -f k8s/` todo vuelve a quedar igual en menos de 10 minutos. Sirve para: es el entregable de Kubernetes del proyecto y lo que reproducirá un compañero en el paso 27; junta los pasos 7, 17, 19, 20 y 21."
+  },
+  {
+   "n": 24,
+   "etapa": 5,
+   "conceptos": [
+    "c19"
+   ],
+   "objetivo": "Recolectar métricas con Prometheus y mostrarlas en un tablero de Grafana, incluidas las del servicio de estado.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=PCJwJpbln6Q&pp=ygUPI2V4cG9ydGVyc2FsZXJ0",
+     "tipo": "video",
+     "titulo": "STACK MONITOREO con GRAFANA Y PROMETHEUS (y más)",
+     "autor": "Ariel DevOps (Caos Binario)",
+     "idioma": "es",
+     "minutos": 40,
+     "costo_usd": 0,
+     "por_que": "Agrega: levantar Prometheus y Grafana con Docker, conectarlos y armar paneles, en español · Autoridad: 49,196 vistas y 1,398 likes observados hoy; publicado 2021-09-15 (dentro de 6 años, con Docker Compose que sigue siendo el mismo).",
+     "senales": {
+      "vistas": 49196,
+      "likes": 1398,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-09-15"
+     },
+     "obtenido_con": "q-008"
+    },
+    {
+     "url": "https://github.com/louislam/uptime-kuma/wiki/Prometheus-Integration",
+     "tipo": "articulo",
+     "titulo": "Prometheus Integration (wiki de Uptime Kuma)",
+     "autor": "Uptime Kuma (repositorio oficial)",
+     "idioma": "en",
+     "minutos": 2,
+     "costo_usd": 0,
+     "por_que": "Agrega: el endpoint /metrics de Uptime Kuma, sus métricas monitor_status y monitor_response_time y el job de prometheus.yml que lo lee · Autoridad: wiki del repositorio oficial de Uptime Kuma (95,172 estrellas leídas hoy en la API de GitHub); medido: 328 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-045",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~3 h): en tu compose.yaml del paso 8 agrega `prometheus` (prom/prometheus) y `grafana` (grafana/grafana). Crea una llave de API en Uptime Kuma como indica su wiki, configura en prometheus.yml un job `uptime` con scrape cada 30 s hacia `kuma:3001/metrics`, y en Grafana arma un tablero con un panel de `monitor_status` y otro de `monitor_response_time` por monitor. Comprueba: en `http://localhost:9090/targets` el job `uptime` aparece UP; el panel de estado marca 1 para el monitor «portada»; al detener el contenedor `portada` el valor pasa a 0 en menos de 2 minutos y vuelve a 1 al reiniciarlo. Sirve para: es el tablero del proyecto sobre el servicio de los pasos 7 y 8; el paso 25 define el SLO usando estas métricas. Si vigilas portales de terceros (variante B), usa intervalos de 5 minutos o más."
+  },
+  {
+   "n": 25,
+   "etapa": 5,
+   "conceptos": [
+    "c20"
+   ],
+   "objetivo": "Elegir qué medir y cuándo avisar: señales doradas, SLI, SLO, presupuesto de errores y alertas útiles.",
+   "recursos": [
+    {
+     "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+     "tipo": "articulo",
+     "titulo": "Chapter 6 - Monitoring Distributed Systems",
+     "autor": "Google SRE (Site Reliability Engineering)",
+     "idioma": "en",
+     "minutos": 24,
+     "costo_usd": 0,
+     "por_que": "Agrega: las cuatro señales doradas y el criterio de cuándo avisar a una persona y cuándo no · Autoridad: libro de Google SRE publicado por O'Reilly y abierto en sre.google; medido: 4,768 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-036"
+    },
+    {
+     "url": "https://prometheus.io/docs/prometheus/latest/getting_started/",
+     "tipo": "articulo",
+     "titulo": "Getting started (Prometheus)",
+     "autor": "Prometheus (documentación oficial)",
+     "idioma": "en",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: expresiones de consulta y reglas de la herramienta de tu tablero, para escribir tu SLI como consulta · Autoridad: documentación oficial de Prometheus; medido: 1,438 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-035"
+    }
+   ],
+   "practica": "Haz (~2 h): escribe docs/slo.md con un SLI (porcentaje de verificaciones de «portada» con estado 1), un SLO de 99 % en 7 días y cuántos minutos de caída por semana permite, y asigna cada una de tus 3 métricas a una señal dorada. Configura en Uptime Kuma una notificación (correo o un bot de Telegram propio) para el monitor «portada». Comprueba: el botón de prueba de la notificación llega a tu canal; al apagar `portada` la alerta llega en 5 minutos o menos con el nombre del monitor; docs/slo.md calcula 100.8 minutos permitidos por semana (7 × 24 × 60 × 1 %). Sirve para: es la sección «alertas» del RUNBOOK; usa el tablero del paso 24 y los monitores del paso 7."
+  },
+  {
+   "n": 26,
+   "etapa": 5,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Revisar la seguridad de todo el despliegue: secretos fuera de git, Pods sin privilegios, imágenes por SHA y escaneo sin críticos.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/concepts/security/security-checklist/",
+     "tipo": "articulo",
+     "titulo": "Security Checklist",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 13,
+     "costo_usd": 0,
+     "por_que": "Agrega: lista oficial de controles para Pods, secretos y red, para auditar tus manifiestos del paso 23 · Autoridad: documentación oficial de Kubernetes; medido: 2,694 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-038"
+    },
+    {
+     "url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/",
+     "tipo": "articulo",
+     "titulo": "Good practices for Kubernetes Secrets",
+     "autor": "Kubernetes (documentación oficial)",
+     "idioma": "en",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: base64 no es cifrado, no subir manifiestos de Secret con valores reales a git y limitar quién puede leer Secrets · Autoridad: documentación oficial de Kubernetes; medido: 920 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-061"
+    },
+    {
+     "url": "https://docs.docker.com/build/ci/github-actions/secrets/",
+     "tipo": "articulo",
+     "titulo": "Using secrets with GitHub Actions",
+     "autor": "Docker Docs",
+     "idioma": "en",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: pasar un secreto a una construcción sin dejarlo en las capas de la imagen ni en los logs, para revisar tu workflow del paso 15 · Autoridad: documentación oficial de Docker en docs.docker.com; medido: 1,637 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-063"
+    }
+   ],
+   "practica": "Haz (~2 h): audita tu repositorio con esta lista y corrige lo que falle: (1) `git log -p | grep -iE 'password|secret|token'` no muestra valores reales; (2) el Deployment portada tiene `runAsNonRoot: true`, `allowPrivilegeEscalation: false` y límites de CPU y memoria; (3) la llave SSH existe solo como secreto del environment `produccion`; (4) los manifiestos usan etiquetas por SHA, nunca `latest`; (5) `docker scout cves --only-severity critical` sin resultados en `estado-portada` y revisada la imagen de Uptime Kuma (paso 9). Escribe docs/seguridad.md con las 5 filas y su resultado, y pide a una persona que conozca Git que revise la tabla en una Pull Request. Comprueba: `kubectl get deploy portada -o jsonpath='{.spec.template.spec.containers[0].securityContext}'` muestra `runAsNonRoot` y `allowPrivilegeEscalation:false`; `docker scout cves --only-severity critical --exit-code estado-portada:0.2` termina con código 0; la PR de esa persona está aprobada con un comentario por cada fila. Sirve para: es la sección de seguridad del RUNBOOK del paso 27."
+  },
+  {
+   "n": 27,
+   "etapa": 5,
+   "conceptos": [
+    "c20",
+    "c1"
+   ],
+   "objetivo": "Entregar el servicio a quien lo usa, probar un incidente y documentar cómo operarlo y qué se aprendió.",
+   "recursos": [
+    {
+     "url": "https://sre.google/resources/practices-and-processes/incident-management-guide/",
+     "tipo": "articulo",
+     "titulo": "Incident Management Guide",
+     "autor": "Google SRE",
+     "idioma": "en",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega: roles y pasos básicos para responder a un incidente y la idea de escribir lo aprendido sin culpar a nadie · Autoridad: guía publicada por Google SRE en sre.google; medido: 1,193 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-046"
+    }
+   ],
+   "practica": "Haz (~4 h): sin plantilla, escribe RUNBOOK.md con lo que decidas que hace falta para que otra persona opere el servicio (cómo desplegar, cómo volver atrás, qué hacer si la portada cae, a quién avisar). Publica en Uptime Kuma la página de estado con tus monitores (abre 3001/tcp en tu Terraform solo para ella) y elige tu variante: A) los servicios web de la organización que atiendes, con su permiso, o B) los portales públicos datos.gob.mx y su catálogo, con intervalo de 5 minutos o más. Haz un simulacro: apaga la portada en la VM y mide con reloj minutos hasta la alerta y hasta recuperar con el RUNBOOK. Agenda 20 minutos con quien usará el servicio (la persona o grupo de la organización, o un compañero si elegiste B), muéstrale la página de estado y la alerta; pide a una segunda persona que levante tu compose.yaml con solo el README y el RUNBOOK. Escribe docs/reflexion.md (150 palabras o más: qué aprendí y qué cambiaría). Comprueba: quien recibe el servicio abre la página de estado desde su teléfono y te explica con sus palabras qué significan el verde y el rojo; la segunda persona ve la portada en `localhost:8080` en 30 minutos o menos sin preguntarte; el simulacro registra detección en 5 minutos o menos y recuperación en 15 minutos o menos (si no, ajusta alertas o RUNBOOK y repite). Sirve para: es la entrega del proyecto (la página de estado en uso) y reúne los pasos 2, 14, 16, 24, 25 y 26."
+  },
+  {
+   "n": 28,
+   "etapa": 5,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Opcional: validar los fundamentos de nube con el examen AZ-900 (Azure Fundamentals) en español.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/az-900",
+     "tipo": "articulo",
+     "titulo": "Guía de estudio del examen AZ-900: Aspectos básicos de Microsoft Azure",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: los temas medidos y su peso, para repasar lo que falte de los pasos 10 a 12 · Autoridad: Microsoft, emisor del examen; medido: 1,649 palabras / 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-043"
+    },
+    {
+     "url": "https://learn.microsoft.com/es-es/credentials/certifications/practice-assessments-for-microsoft-certifications",
+     "tipo": "articulo",
+     "titulo": "Evaluaciones prácticas para Certificaciones de Microsoft",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Agrega: la evaluación de práctica gratuita que simula el estilo del examen, con reporte por pregunta; son 45 minutos por intento, según la página de la certificación · Autoridad: Microsoft, emisor del examen.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-043",
+     "funcion": "ejercicios",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~3 h): compara la guía de estudio con tus notas de los pasos 10, 11 y 12 y repasa las áreas donde falles; presenta la evaluación de práctica gratuita dos veces y revisa cada respuesta incorrecta con su explicación. Cuando saques 80 % o más dos veces seguidas, reserva el examen AZ-900 en español con Pearson VUE (la página en español de México mostraba 59 USD con asterisco «precio según el país donde se presenta el examen»; confirma el precio al pagar) y preséntalo. Comprueba: las dos evaluaciones de práctica dan 80 % o más; Pearson VUE muestra «Pass» y la insignia aparece en tu perfil de Microsoft Learn. Sirve para: es la credencial del emisor del curso base de la etapa 3; prueba fundamentos de nube y de Azure, no Terraform, Docker ni Kubernetes. Si no apruebas, el examen se puede repetir tras 24 horas según la página oficial, con otro pago.",
+   "opcional": true
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "Terminal de Linux y SSH hacia GitHub"
+   ],
+   "visto_en": [
+    "Conocimiento previo declarado (Linux básico); SSH con GitHub: MoureDev Git 02:47:32 (autenticación SSH en GitHub)"
+   ]
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "curl, variables, argumentos y códigos de salida"
+   ],
+   "visto_en": [
+    "paso 1 (URL del repositorio); MoureDev Bash 04:14:04 (argumentos), 04:54:22 (manejo de errores); curl se da en la práctica"
+   ]
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "curl, apt, terminal",
+    "URL del repositorio"
+   ],
+   "visto_en": [
+    "pasos 1 y 2 (curl en chequeo.sh); MDN Cómo funciona la web (DNS, TCP, HTTP); tutorial UFW (reglas allow, status)"
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "ssh, ufw, systemctl, python3 -m http.server"
+   ],
+   "visto_en": [
+    "paso 3 (UFW); guía de Microsoft Learn sobre claves SSH (ssh-keygen, ssh-copy-id; sshd_config lo da la práctica); tutorial de systemctl (enable --now, archivos de unidad); web/index.html del paso 1"
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "apt, grupo docker, docker run -p",
+    "bind mount -v (se copia la línea)"
+   ],
+   "visto_en": [
+    "paso 3 (puertos); Pabpereza Docker 4 (run, ps, logs, -p); -v se explica en el paso 7 y aquí se da la línea completa"
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "Dockerfile, sed, date, docker build"
+   ],
+   "visto_en": [
+    "paso 5 (contenedores); Pabpereza Docker 7 (instrucciones y caché); video multi-stage; sed y date: Bash del paso 2"
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "red de Docker, volumen nombrado, Uptime Kuma"
+   ],
+   "visto_en": [
+    "pasos 5 y 6; Pabpereza Docker 10 (volúmenes) y 11 (redes)"
+   ]
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "compose.yaml, scale, nginx upstream, curl, encabezado HTTP"
+   ],
+   "visto_en": [
+    "paso 7 (volumen y red); Pabpereza Docker 12 (Compose); Docker Docs Networking in Compose (DNS por nombre de servicio); el bloque upstream lo da la práctica; paso 3 (encabezados HTTP)"
+   ]
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "docker run, docker scout, USER sin privilegios"
+   ],
+   "visto_en": [
+    "pasos 6 y 8; Docker Scout quickstart y análisis (docker scout cves; los indicadores --only-severity y --exit-code los da la práctica)"
+   ]
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "Conceptos de TI básicos"
+   ],
+   "visto_en": [
+    "Microsoft Learn ruta 1 declara solo conocimientos básicos de TI; paso 9 para la VM como ejemplo"
+   ]
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "MFA, IAM, presupuestos y etiquetas"
+   ],
+   "visto_en": [
+    "paso 10; módulo de identidad (MFA, RBAC); ruta de gobernanza módulos 1 (costos) y 3 (herramientas y etiquetas)"
+   ]
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "VM, red virtual, grupo de seguridad, Docker en la VM"
+   ],
+   "visto_en": [
+    "paso 11 (cuenta, presupuesto); paso 3 (puertos); paso 4 (llave SSH); paso 8 (compose); ruta de arquitectura módulos 2 y 3; artículo de equilibrio de carga"
+   ]
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "Terraform, az login, etiquetas"
+   ],
+   "visto_en": [
+    "paso 11 (etiquetas, cuenta); Ariel DevOps Terraform 00:00–18:59 y 39:28–1:07:10; tutorial azure-build (autenticación)"
+   ]
+  },
+  {
+   "paso": 14,
+   "usa": [
+    "recursos de red de Azure, custom_data, cloud-init, ssh"
+   ],
+   "visto_en": [
+    "paso 12 (qué piezas forman la VM); paso 13; paso 4 (llave); registro del proveedor azurerm (admin_ssh_key, custom_data); cloud-init se entrega en la práctica con packages y runcmd"
+   ]
+  },
+  {
+   "paso": 15,
+   "usa": [
+    "GitHub Actions, GITHUB_TOKEN, ghcr.io, grep"
+   ],
+   "visto_en": [
+    "pasos 1 (PR), 6 y 9 (Dockerfile); midudev Actions 00:00–26:15 y 58:32–1:23:15; docs de GitHub Publishing Docker images"
+   ]
+  },
+  {
+   "paso": 16,
+   "usa": [
+    "SSH desde Actions, environments, nginx upstream, chequeo.sh"
+   ],
+   "visto_en": [
+    "pasos 2, 4, 8, 14, 15; docs de GitHub sobre environments; whitepapers de AWS sobre despliegue azul/verde; el comando ssh del workflow se basa en el paso 4"
+   ]
+  },
+  {
+   "paso": 17,
+   "usa": [
+    "kubectl, kind, Docker"
+   ],
+   "visto_en": [
+    "pasos 5 a 9 (Docker); Pabpereza K8s 1; guía Quick Start de kind (configuración multinodo); kubectl se instala con las instrucciones de la propia guía de kind"
+   ]
+  },
+  {
+   "paso": 18,
+   "usa": [
+    "Pod, manifiesto YAML, port-forward, imagen de GHCR"
+   ],
+   "visto_en": [
+    "paso 17 (clúster); paso 15 (imagen); Pabpereza K8s 2 y 4 (arquitectura, kubectl, Pod, manifiestos)"
+   ]
+  },
+  {
+   "paso": 19,
+   "usa": [
+    "Deployment, rollout, set image, undo"
+   ],
+   "visto_en": [
+    "paso 18; Pabpereza K8s 7 (escalar, rolling update, rollback); documentación Deployments; paso 16 para la comparación"
+   ]
+  },
+  {
+   "paso": 20,
+   "usa": [
+    "Service ClusterIP, selector, kubectl run, encabezado X-Servidor"
+   ],
+   "visto_en": [
+    "paso 19; documentación Service y tutorial Connecting Applications with Services; paso 8 (X-Servidor)"
+   ]
+  },
+  {
+   "paso": 21,
+   "usa": [
+    "Ingress, kind extraPortMappings, /etc/hosts, encabezado Host"
+   ],
+   "visto_en": [
+    "paso 20; documentación Ingress; guía de Ingress de kind; paso 3 (Host)"
+   ]
+  },
+  {
+   "paso": 22,
+   "usa": [
+    "requests/limits de CPU, metrics-server, HPA"
+   ],
+   "visto_en": [
+    "paso 19 (Deployment); paso 20 (Service); documentación HPA y tutorial (requisito de metrics-server); paso 21"
+   ]
+  },
+  {
+   "paso": 23,
+   "usa": [
+    "PVC, ConfigMap, Ingress, Deployment"
+   ],
+   "visto_en": [
+    "pasos 7 (volumen), 19 a 21; documentación ConfigMaps y Persistent Volumes"
+   ]
+  },
+  {
+   "paso": 24,
+   "usa": [
+    "prometheus.yml, API key de Uptime Kuma, PromQL básico, Compose"
+   ],
+   "visto_en": [
+    "pasos 7 y 8; Ariel DevOps stack Grafana y Prometheus; wiki Prometheus Integration de Uptime Kuma"
+   ]
+  },
+  {
+   "paso": 25,
+   "usa": [
+    "señales doradas, SLI/SLO, consultas, notificaciones"
+   ],
+   "visto_en": [
+    "paso 24; SRE capítulo 6; Prometheus Getting started; monitores del paso 7"
+   ]
+  },
+  {
+   "paso": 26,
+   "usa": [
+    "securityContext, secretos de environment, docker scout, git log"
+   ],
+   "visto_en": [
+    "pasos 9, 16, 23; Kubernetes Security Checklist; Docker Docs sobre secretos en GitHub Actions y buenas prácticas de Secrets de Kubernetes"
+   ]
+  },
+  {
+   "paso": 27,
+   "usa": [
+    "RUNBOOK, simulacro, Uptime Kuma status page, Terraform"
+   ],
+   "visto_en": [
+    "pasos 2, 14, 16, 23 a 26; Incident Management Guide de Google SRE; la página de estado es una función de Uptime Kuma descrita en su README del paso 7"
+   ]
+  },
+  {
+   "paso": 28,
+   "usa": [
+    "Evaluación de práctica, examen en español"
+   ],
+   "visto_en": [
+    "pasos 10 a 12 (Microsoft Learn); guía de estudio AZ-900"
+   ]
+  }
+ ],
+ "horas_totales": 96.4,
+ "costo_total_usd": 59,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "curso Git y GitHub desde cero español (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=3GymExBkKjE"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "curso Docker desde cero Dockerfile Docker Compose español (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=wZnddhLrmiM"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "Microsoft Learn Conceptos de la nube Azure Fundamentals AZ-900 ruta de aprendizaje es-mx (allowed learn.microsoft.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/",
+    "https://learn.microsoft.com/es-mx/training/paths/az-900-describe-core-solutions-management-tools-azure",
+    "https://learn.microsoft.com/es-es/training/paths/azure-fundamentals-describe-azure-architecture-services/",
+    "https://learn.microsoft.com/es-es/credentials/certifications/azure-fundamentals/",
+    "https://learn.microsoft.com/es-mx/training/courses/az-900t00"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "Kubernetes tutorial básicos crear un clúster desplegar aplicación español (allowed kubernetes.io)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+    "https://kubernetes.io/es/docs/tutorials/kubernetes-basics/create-cluster/cluster-interactive/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/",
+    "https://kubernetes.io/docs/tutorials/hello-minikube/"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "curso Kubernetes desde cero español pods deployments services ingress (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=U87QO6VxReA",
+    "https://www.youtube.com/watch?v=eqxQGmem_bc&vl=es",
+    "https://www.youtube.com/watch?v=D1YjrFoqg4Q",
+    "https://www.youtube.com/watch?v=LIramFKvf3E&vl=es",
+    "https://www.youtube.com/watch?v=xoTnQvKYQKg",
+    "https://www.youtube.com/watch?v=ZgLwBupMrco"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "curso Terraform desde cero español infraestructura como código Azure (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=_84CxYRv9Ik",
+    "https://www.youtube.com/watch?v=EN1CnJIK-n4"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "GitHub Actions curso CI/CD español workflows pipeline tutorial (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=sIhm4YOMK6Q",
+    "https://www.youtube.com/watch?v=MNBf-ylhtK0"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "Prometheus y Grafana tutorial monitoreo español métricas alertas (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=PCJwJpbln6Q&pp=ygUPI2V4cG9ydGVyc2FsZXJ0",
+    "https://www.youtube.com/watch?v=kdTK4zFpf1s"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "curso Kubernetes Pabpereza lista de reproducción (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=8q5txsy3PAE",
+    "https://m.youtube.com/watch?v=ZS0isVTIVyI",
+    "https://m.youtube.com/watch?v=APgKgrcibvs"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "curso bash scripting Linux automatización scripts español desde cero (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=m8A13VSAYmc",
+    "https://www.youtube.com/watch?v=qRodaUVPv4s"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "redes para DevOps DNS HTTP puertos firewall TCP/IP explicado español curso (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=U1VIJ9s1ia8"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "devopswithdocker.com Helsinki University DevOps with Docker course",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://classcentral.com/course/helsinki-devops-with-docker-98598"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "mouredev curso Bash y Terminal scripting gratis (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=ABgLEKFhlZE",
+    "https://www.youtube.com/watch?v=nAdh2KTFuPE&vl=es"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "qué es DNS cómo funciona Cloudflare Learning Center (allowed cloudflare.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.cloudflare.com/learning/dns/what-is-dns/"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "cómo configurar SSH en servidor Ubuntu claves seguridad tutorial español (allowed digitalocean.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-20-04-es"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "Docker get started guide containerize an application multi-stage builds Compose (allowed docs.docker.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.docker.com/get-started/02_our_app/",
+    "https://docs.docker.com/get-started/docker-concepts/building-images/multi-stage-builds/"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "Pabpereza Curso Docker Dockerfile y Docker build optimizar cache Curso Docker 7 (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=A8oXDTDhZWU&vl=es"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "Pabpereza Docker Compose orquestar múltiples contenedores Curso Docker 12 y Redes Docker network Curso Docker 11 (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=oR0nBx5C9DM",
+    "https://www.youtube.com/watch?v=lQoh9gaEvvc&vl=es",
+    "https://m.youtube.com/watch?v=hXh_ej-hsMg",
+    "https://m.youtube.com/watch?v=uWngx9hg_uk",
+    "https://www.youtube.com/playlist?list=PLQhxXeq1oc2n7YnjRhq7qVMzZWtDY7Zz0"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "Pabpereza Curso Docker 3 conceptos básicos contenedor imagen dockerfile dockerhub; Curso Docker 4 ejecución de contenedores run logs puertos (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=cWm3_PZR7Os",
+    "https://m.youtube.com/watch?v=Q0AIECxW8Fo"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "Pabpereza Curso docker 15 puesta en producción seguridad buenas prácticas; Docker Multi-Stage y Distroless de 1GB a 2MB (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=6p-z8ozXlqM"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "MDN Información general de HTTP cómo funciona la web cliente servidor DNS (allowed developer.mozilla.org)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+    "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Overview"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "cómo configurar un firewall con UFW en Ubuntu puertos tutorial (allowed digitalocean.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-20-04-es"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "GitHub Actions publicar imágenes Docker en GitHub Container Registry workflow docs (allowed docs.github.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/actions/guides/publishing-docker-images"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "Terraform Azure get started build infrastructure tutorial azurerm resource group virtual machine (allowed developer.hashicorp.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developer.hashicorp.com/terraform/tutorials/azure-get-started/azure-build",
+    "https://developer.hashicorp.com/terraform/tutorials/azure-get-started",
+    "https://developer.hashicorp.com/terraform/tutorials/azure-get-started/azure-variables?in=terraform%2Fazure-get-started",
+    "https://developer.hashicorp.com/terraform/tutorials/azure-get-started/azure-change",
+    "https://developer.hashicorp.com/terraform/tutorials/azure-get-started/azure-remote?in=terraform%2Fazure-get-started"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "Descripción de la informática en la nube módulo Microsoft Learn responsabilidad compartida modelos de implementación (allowed learn.microsoft.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/",
+    "https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "Descripción de los servicios de proceso de Azure módulo máquinas virtuales contenedores Microsoft Learn (allowed learn.microsoft.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/modules/describe-azure-compute-networking-services/",
+    "https://learn.microsoft.com/es-mx/training/modules/describe-azure-compute-networking-services/"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "Descripción de la identidad, el acceso y la seguridad de Azure módulo Microsoft Learn (allowed learn.microsoft.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/modules/describe-azure-identity-access-security/"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "Descripción de los servicios de red de Azure módulo equilibrador de carga Application Gateway redes virtuales Microsoft Learn (allowed learn.microsoft.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/azure/architecture/guide/technology-choices/load-balancing-overview",
+    "https://learn.microsoft.com/es-es/azure/networking/networking-overview"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "Ejecución de contenedores, run, logs, puertos, procesos y más - Curso Docker 4 Pabpereza (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ImLoqbY9DNA"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "Tu Primer POD y Manifiestos YAML con Kubectl Curso Kubernetes #04; Deployments en Kubernetes Escalar Rolling Updates y Rollbacks Curso Kubernetes #07 (allowed youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=JDVnWohX530&vl=es",
+    "https://www.youtube.com/watch?v=cOFcLadQa70&vl=es"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "nginx using nginx as HTTP load balancer round robin upstream (allowed nginx.org)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://nginx.org/en/docs/http/load_balancing.html"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "Trivy scan container image vulnerabilities getting started docs (allowed trivy.dev, aquasecurity.github.io)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://trivy.dev/docs/latest/getting-started/",
+    "https://trivy.dev/docs/latest/guide/target/container_image/"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "Conceptos básicos de systemd servicios unidades journalctl cómo administrar servicios (allowed digitalocean.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units-es"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "Uptime Kuma GitHub self-hosted monitoring tool status page Docker Prometheus metrics",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://raw.githubusercontent.com/louislam/uptime-kuma/master/README.md"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "Prometheus getting started first steps configuring Prometheus scrape targets (allowed prometheus.io)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://prometheus.io/docs/prometheus/latest/getting_started/",
+    "https://prometheus.io/docs/introduction/first_steps/"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "Google SRE book Monitoring Distributed Systems four golden signals alerting (allowed sre.google)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "https://sre.google/workbook/alerting-on-slos/"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "Horizontal Pod Autoscaler walkthrough kubectl autoscale CPU load generator (allowed kubernetes.io)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/",
+    "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "kubernetes ConfigMaps Secrets Services Ingress concepts documentation (allowed kubernetes.io)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+    "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "https://kubernetes.io/docs/concepts/configuration/",
+    "https://kubernetes.io/docs/tutorials/services/connect-applications-service/",
+    "https://kubernetes.io/docs/concepts/security/security-checklist/"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "kind quick start create cluster local Kubernetes in Docker (allowed kind.sigs.k8s.io)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kind.sigs.k8s.io/docs/user/quick-start/",
+    "https://kind.sigs.k8s.io/docs/user/ingress/"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "Aspectos básicos de Azure AZ-900 examen precio idiomas español guía de estudio (allowed learn.microsoft.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/credentials/certifications/azure-fundamentals/",
+    "https://learn.microsoft.com/es-es/training/courses/az-900t00",
+    "https://learn.microsoft.com/es-mx/training/paths/az-900-describe-cloud-concepts"
+   ]
+  },
+  {
+   "id": "q-041",
+   "consulta": "Microsoft Certified: Aspectos básicos de Azure es-mx precio México examen AZ-900 Pearson VUE (allowed learn.microsoft.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-900/",
+    "https://learn.microsoft.com/es-es/credentials/certifications/azure-fundamentals/"
+   ]
+  },
+  {
+   "id": "q-042",
+   "consulta": "cuenta gratuita de Azure 200 USD crédito 30 días servicios gratuitos (allowed azure.microsoft.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://azure.microsoft.com/es-es/free/"
+   ]
+  },
+  {
+   "id": "q-043",
+   "consulta": "AZ-900 guía de estudio español evaluación de práctica gratuita Microsoft Learn (allowed learn.microsoft.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/az-900",
+    "https://learn.microsoft.com/es-mx/certifications/exams/az-900",
+    "https://learn.microsoft.com/es-es/credentials/certifications/practice-assessments-for-microsoft-certifications"
+   ]
+  },
+  {
+   "id": "q-044",
+   "consulta": "blue green deployment canary rolling deployment strategies explained (allowed martinfowler.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://martinfowler.com/bliki/BlueGreenDeployment.html",
+    "https://martinfowler.com/bliki/CanaryRelease.html"
+   ]
+  },
+  {
+   "id": "q-045",
+   "consulta": "Uptime Kuma wiki Prometheus Integration metrics endpoint (allowed github.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/louislam/uptime-kuma/wiki/Prometheus-Integration",
+    "https://github.com/louislam/uptime-kuma/wiki/Prometheus-API-Keys"
+   ]
+  },
+  {
+   "id": "q-046",
+   "consulta": "Google SRE book Postmortem Culture Learning from Failure blameless (allowed sre.google)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://sre.google/resources/practices-and-processes/incident-management-guide/"
+   ]
+  },
+  {
+   "id": "q-047",
+   "consulta": "Using secrets in GitHub Actions encrypted secrets repository environment (allowed docs.github.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/actions/security-guides/encrypted-secrets",
+    "https://docs.github.com/en/actions/concepts/security/secrets",
+    "https://docs.github.com/actions/deployment/targeting-different-environments/using-environments-for-deployment"
+   ]
+  },
+  {
+   "id": "q-048",
+   "consulta": "Grafana fundamentals tutorial build first dashboard Prometheus data source (allowed grafana.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://grafana.com/tutorials/grafana-fundamentals/",
+    "https://grafana.com/docs/grafana/latest/fundamentals/getting-started/first-dashboards/"
+   ]
+  },
+  {
+   "id": "q-049",
+   "consulta": "datos.gob.mx portal de datos abiertos de México bases de datos instituciones (allowed datos.gob.mx)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.datos.gob.mx/"
+   ]
+  },
+  {
+   "id": "q-050",
+   "consulta": "azurerm_linux_virtual_machine Terraform registry resource arguments custom_data admin_ssh_key (allowed registry.terraform.io)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://registry.terraform.io/providers/hashicorp/azurerm/3.86.0/docs/resources/linux_virtual_machine"
+   ]
+  },
+  {
+   "id": "q-051",
+   "consulta": "Kubernetes ConfigMaps concept configure a pod to use a ConfigMap (allowed kubernetes.io)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/concepts/configuration/configmap/",
+    "https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/"
+   ]
+  },
+  {
+   "id": "q-052",
+   "consulta": "Kubernetes Persistent Volumes PersistentVolumeClaim concept storage (allowed kubernetes.io)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+   ]
+  },
+  {
+   "id": "q-053",
+   "consulta": "GitHub Skills Introduction to GitHub course create a branch open a pull request merge (allowed github.com, skills.github.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/skills/introduction-to-github"
+   ]
+  },
+  {
+   "id": "q-054",
+   "consulta": "Pro Git libro Fundamentos de Git guardando cambios en el repositorio git-scm.com (allowed git-scm.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio",
+    "https://git-scm.com/book/es/v2/Fundamentos-de-Git-Deshacer-Cosas"
+   ]
+  },
+  {
+   "id": "q-055",
+   "consulta": "Pro Git Ramificaciones en Git Procedimientos Básicos para Ramificar y Fusionar (allowed git-scm.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Procedimientos-B%C3%A1sicos-para-Ramificar-y-Fusionar",
+    "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Reorganizar-el-Trabajo-Realizado",
+    "https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Ramas-Remotas"
+   ]
+  },
+  {
+   "id": "q-056",
+   "consulta": "docs.docker.com Introduction to GitHub Actions build and push Docker image (allowed docs.docker.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.docker.com/build/ci/github-actions/"
+   ]
+  },
+  {
+   "id": "q-057",
+   "consulta": "Crear y administrar claves SSH para autenticación en una VM Linux en Azure (allowed learn.microsoft.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/azure/virtual-machines/linux/create-ssh-keys-detailed",
+    "https://learn.microsoft.com/es-es/azure/virtual-machines/linux/mac-create-ssh-keys"
+   ]
+  },
+  {
+   "id": "q-058",
+   "consulta": "Docker Scout quickstart analyze image vulnerabilities (allowed docs.docker.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.docker.com/scout/quickstart/",
+    "https://docs.docker.com/scout/explore/analysis/",
+    "https://docs.docker.com/reference/cli/docker/scout/cves/"
+   ]
+  },
+  {
+   "id": "q-059",
+   "consulta": "blue-green deployment pattern explained deployment strategy rollback (allowed learn.microsoft.com, docs.aws.amazon.com, cloud.google.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/introduction.html",
+    "https://docs.aws.amazon.com/whitepapers/latest/practicing-continuous-integration-continuous-delivery/immutable-and-bluegreen-deployment.html"
+   ]
+  },
+  {
+   "id": "q-060",
+   "consulta": "GitHub Actions environments secrets deploy to Azure Linux virtual machine (allowed learn.microsoft.com, docs.docker.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/en-us/azure/developer/github/build-vm-image"
+   ]
+  },
+  {
+   "id": "q-061",
+   "consulta": "Kubernetes Secrets good practices (allowed kubernetes.io)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+   ]
+  },
+  {
+   "id": "q-062",
+   "consulta": "Docker Compose services replicas scale deploy replicas networking service discovery (allowed docs.docker.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.docker.com/compose/how-tos/networking/",
+    "https://docs.docker.com/reference/compose-file/deploy/"
+   ]
+  },
+  {
+   "id": "q-063",
+   "consulta": "Docker GitHub Actions push to GitHub Container Registry ghcr.io GITHUB_TOKEN login-action (allowed docs.docker.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.docker.com/build/ci/github-actions/push-multi-registries/",
+    "https://docs.docker.com/build/ci/github-actions/manage-tags-labels/",
+    "https://docs.docker.com/build/ci/github-actions/secrets/"
+   ]
+  },
+  {
+   "id": "q-064",
+   "consulta": "Grupos de seguridad de red Azure filtrar tráfico de red reglas de seguridad (allowed learn.microsoft.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/azure/virtual-network/network-security-group-how-it-works",
+    "https://learn.microsoft.com/es-es/azure/virtual-network/tutorial-filter-network-traffic"
+   ]
+  },
+  {
+   "id": "q-065",
+   "consulta": "Inicio rápido: Uso de Terraform para crear una máquina virtual Linux en Azure (allowed learn.microsoft.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/azure/virtual-machines/linux/quick-cluster-create-terraform",
+    "https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-terraform?tabs=azure-cli"
+   ]
+  },
+  {
+   "id": "q-066",
+   "consulta": "Pro Git Git en un servidor Generando tu clave pública SSH (allowed git-scm.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://git-scm.com/book/es/v2/Git-en-el-Servidor-Generando-tu-clave-p%C3%BAblica-SSH"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 66,
+  "usd": null,
+  "segundos": null,
+  "fetches": 216
+ }
+}

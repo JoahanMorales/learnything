@@ -1,0 +1,912 @@
+{
+ "tema_id": "B10",
+ "nombre": "Khan Academy: Financial Literacy (Educación financiera)",
+ "tipo_benchmark": "referencia",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "joven o adulto sin conocimientos de finanzas personales; contenido centrado en Estados Unidos",
+  "idiomas": [
+   "en"
+  ],
+  "ritmo": "a tu propio ritmo; el sitio no declara horas",
+  "presupuesto_usd": 0,
+  "meta": "manejar sus finanzas personales: presupuesto, crédito, deudas, seguros, inversión, impuestos"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://www.khanacademy.org/college-careers-more/financial-literacy (en el navegador)"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §17",
+  "fecha_v2_4": "2026-12-04",
+  "paginas_de_comprobacion": [
+   "https://www.khanacademy.org/college-careers-more/financial-literacy y sus 16 páginas de unidad",
+   "el primer ejercicio y la prueba de cada unidad",
+   "https://www.khanacademy.org/college-careers-more/financial-literacy/test/xa6995ea67a8e9fdd:course-challenge"
+  ]
+ },
+ "notas": [
+  "Retranscripción v2.4: mismas unidades y mismo orden que `../khan-educacion-financiera.json` (v2.0). Cambia `practica`, reescrita solo con lo que dicen las páginas de comprobación, y se agrega `comprobacion` por paso: la URL donde vive la comprobación de la unidad, qué muestra esa página (`que`) y cómo se encontró la URL (`como_se_encontro`). Las páginas se leyeron el 2026-12-04 con `tools/check_evidence.py` (Chromium sin interfaz, sin iniciar sesión y sin interactuar).",
+  "v2.4: por unidad se abrieron la página de la unidad, su primer ejercicio y su prueba de unidad, sin contestar nada. Qué pasa al contestar (acierto, error, pistas) no se vio.",
+  "16 unidades, 122 habilidades. Nombres de habilidades, cuestionarios y pruebas de unidad leídos en la tabla de dominio de la página del curso.",
+  "Contenido de EE. UU. (reportes de crédito, IRA, formularios W-2). La versión en español es parcial (investigación §17).",
+  "El sitio no declara horas ni minutos: null. No hay proyectos ni certificado."
+ ],
+ "meta": {
+  "objetivo_final": "Tomar decisiones informadas de presupuesto, crédito, seguros, inversión e impuestos.",
+  "evidencia_final": "Nivel de dominio por habilidad en la plataforma; no hay entregable."
+ },
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Unidad 1: Welcome to Financial Literacy",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Conocer el curso."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Unidad 2: Budgeting and saving",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Armar y equilibrar un presupuesto, comparar precios por unidad y planear un fondo de emergencia."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Unidad 3: Consumer credit",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entender el puntaje y el reporte de crédito, las tarjetas de crédito y otros medios de pago."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Unidad 4: Financial goals",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Fijar metas financieras SMART y calcular el patrimonio neto."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Unidad 5: Loans and debt",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comparar fuentes y tipos de crédito, entender la APR y planear el pago de deudas."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Unidad 6: Insurance",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entender y comparar seguros de salud, vida, propiedad y auto, y nociones de planeación patrimonial."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Unidad 7: Investments and retirement",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entender inversiones, compra de acciones y cuentas de retiro."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Unidad 8: Scams & fraud",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Reconocer robo de identidad y estafas y saber qué hacer después."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Unidad 9: Careers and education",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comparar el costo y el retorno de opciones educativas y cómo pagarlas."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Unidad 10: Taxes and tax forms",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entender impuestos personales, formularios (W-2, 1098, 1099) y cómo presentar una declaración."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Unidad 11: Employment",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Calcular pago y compensación total y entender deducciones de nómina y desempleo."
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Unidad 12: Banking",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Abrir y manejar cuentas bancarias y entender interés compuesto e inflación."
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Unidad 13: Car buying",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comparar comprar, financiar o arrendar un auto y sus costos."
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Unidad 14: Housing",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comparar rentar y comprar vivienda, leer un contrato de renta y calcular una hipoteca."
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Unidad 15: Teacher resources",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Recursos para docentes."
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Unidad 16: Additional resources",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Recursos adicionales."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Unidad 1: Welcome to Financial Literacy",
+   "objetivo": "Conocer el curso.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-1",
+     "tipo": "curso",
+     "titulo": "Unit 1: Welcome to Financial Literacy",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Bienvenida.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página dice que esta unidad no incluye ejercicios.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:welcome-to-financial-literacy",
+     "que": "Página de la unidad: lista 0 ejercicios, 0 cuestionarios y ninguna prueba de unidad.",
+     "como_se_encontro": "enlace «Unit 1» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Unidad 2: Budgeting and saving",
+   "objetivo": "Armar y equilibrar un presupuesto, comparar precios por unidad y planear un fondo de emergencia.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-2",
+     "tipo": "curso",
+     "titulo": "Unit 2: Budgeting and saving",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Primer tema: presupuesto y ahorro.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (armar un presupuesto, equilibrarlo, precio por unidad, gastos planeados, fondo de emergencia, pagarte primero), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 6 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:budgeting-and-saving",
+     "que": "Página de la unidad: lista 6 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 2 cuestionarios y la prueba de unidad (hasta 600 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 2» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:budgeting-and-saving/xa6995ea67a8e9fdd:budgeting/e/building-a-budget-exercise",
+     "que": "Ejercicio «Building a budget»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (6 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:budgeting-and-saving/test/xa6995ea67a8e9fdd:budgeting-and-saving-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Unidad 3: Consumer credit",
+   "objetivo": "Entender el puntaje y el reporte de crédito, las tarjetas de crédito y otros medios de pago.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-3",
+     "tipo": "curso",
+     "titulo": "Unit 3: Consumer credit",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Crédito al consumo, después del presupuesto.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. puntaje de crédito, analizar tu reporte de crédito, estados de cuenta de tarjeta, medios de pago, llenar y endosar cheques), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 10 ejercicios; cada uno pide acertar 3 de 4 o 5 de 7 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:consumer-credit",
+     "que": "Página de la unidad: lista 10 ejercicios (cada uno con «Get 3 of 4 o 5 of 7 questions to level up!»), 2 cuestionarios y la prueba de unidad (hasta 1,000 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 3» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:consumer-credit/xa6995ea67a8e9fdd:credit-score/e/understanding-credit-score",
+     "que": "Ejercicio «Understanding credit score»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (10 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:consumer-credit/test/xa6995ea67a8e9fdd:consumer-credit-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Unidad 4: Financial goals",
+   "objetivo": "Fijar metas financieras SMART y calcular el patrimonio neto.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-4",
+     "tipo": "curso",
+     "titulo": "Unit 4: Financial goals",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Metas personales.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (personalidad financiera, donaciones, metas SMART, metas de corto, mediano y largo plazo, patrimonio neto), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 6 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:financial-goals",
+     "que": "Página de la unidad: lista 6 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 2 cuestionarios y la prueba de unidad (hasta 600 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 4» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:financial-goals/xa6995ea67a8e9fdd:money-personality/e/money-personality",
+     "que": "Ejercicio «Money personality»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (6 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:financial-goals/test/xa6995ea67a8e9fdd:financial-goals-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Unidad 5: Loans and debt",
+   "objetivo": "Comparar fuentes y tipos de crédito, entender la APR y planear el pago de deudas.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-5",
+     "tipo": "curso",
+     "titulo": "Unit 5: Loans and debt",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Profundiza el crédito de la unidad 3.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. requisitos de préstamos, préstamos abusivos, APR, tipos de tasa, pago y consolidación de deudas, bancarrota), 4 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 16 ejercicios; cada uno pide acertar 3 de 4 o 5 de 7 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 16 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:loans-and-debt",
+     "que": "Página de la unidad: lista 16 ejercicios (cada uno con «Get 3 of 4 o 5 of 7 questions to level up!»), 4 cuestionarios y la prueba de unidad (hasta 1,600 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 5» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:loans-and-debt/xa6995ea67a8e9fdd:borrowing-money/e/credit-and-its-sources",
+     "que": "Ejercicio «Credit and its sources»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (16 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:loans-and-debt/test/xa6995ea67a8e9fdd:loans-and-debt-unit-test",
+     "que": "Prueba de unidad: 16 preguntas, 16-32 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "titulo": "Unidad 6: Insurance",
+   "objetivo": "Entender y comparar seguros de salud, vida, propiedad y auto, y nociones de planeación patrimonial.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-6",
+     "tipo": "curso",
+     "titulo": "Unit 6: Insurance",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Riesgo y seguros.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. contratos de seguro, planes de salud (HMO, PPO, EPO, HSA), comparar costos, seguros de vida y de auto, testamento vital), 5 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 20 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 20 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:insurance",
+     "que": "Página de la unidad: lista 20 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 5 cuestionarios y la prueba de unidad (hasta 2,000 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 6» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:insurance/xa6995ea67a8e9fdd:what-is-risk-and-how-to-manage-it/e/risk",
+     "que": "Ejercicio «Risk»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (20 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:insurance/test/xa6995ea67a8e9fdd:insurance-unit-test",
+     "que": "Prueba de unidad: 20 preguntas, 20-40 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "titulo": "Unidad 7: Investments and retirement",
+   "objetivo": "Entender inversiones, compra de acciones y cuentas de retiro.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-7",
+     "tipo": "curso",
+     "titulo": "Unit 7: Investments and retirement",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Inversión y retiro.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. mercados e instituciones financieras, comprar acciones, Social Security, IRA, planes de retiro del empleador, anualidades), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 11 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 11 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:investments-retirement",
+     "que": "Página de la unidad: lista 11 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 2 cuestionarios y la prueba de unidad (hasta 1,100 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 7» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:investments-retirement/xa6995ea67a8e9fdd:saving-and-investing/e/financial-institutions-and-markets-their-roles-and-services",
+     "que": "Ejercicio «Financial institutions and markets, their roles and services»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (11 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:investments-retirement/test/xa6995ea67a8e9fdd:investments-retirement-unit-test",
+     "que": "Prueba de unidad: 11 preguntas, 11-22 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "titulo": "Unidad 8: Scams & fraud",
+   "objetivo": "Reconocer robo de identidad y estafas y saber qué hacer después.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-8",
+     "tipo": "curso",
+     "titulo": "Unit 8: Scams & fraud",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Protección del consumidor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (robo de identidad, señales de estafa, qué hacer después, contratos, agencias de protección al consumidor), 3 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 7 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:scams-fraud",
+     "que": "Página de la unidad: lista 7 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 3 cuestionarios y la prueba de unidad (hasta 700 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 8» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:scams-fraud/xa6995ea67a8e9fdd:protect-your-personal-information/e/identity-theft",
+     "que": "Ejercicio «Identity theft»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (7 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:scams-fraud/test/xa6995ea67a8e9fdd:scams-fraud-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "titulo": "Unidad 9: Careers and education",
+   "objetivo": "Comparar el costo y el retorno de opciones educativas y cómo pagarlas.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-9",
+     "tipo": "curso",
+     "titulo": "Unit 9: Careers and education",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Educación como inversión.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (inversión educativa, costo de la educación, comparar opciones, pagar la educación), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 5 ejercicios; cada uno pide acertar 3 de 4 o 5 de 7 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:careers-and-education",
+     "que": "Página de la unidad: lista 5 ejercicios (cada uno con «Get 3 of 4 o 5 of 7 questions to level up!»), 2 cuestionarios y la prueba de unidad (hasta 500 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 9» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:careers-and-education/xa6995ea67a8e9fdd:education-and-earnings/e/educational-investment",
+     "que": "Ejercicio «Educational investment»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (5 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:careers-and-education/test/xa6995ea67a8e9fdd:careers-and-education-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "titulo": "Unidad 10: Taxes and tax forms",
+   "objetivo": "Entender impuestos personales, formularios (W-2, 1098, 1099) y cómo presentar una declaración.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-10",
+     "tipo": "curso",
+     "titulo": "Unit 10: Taxes and tax forms",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Impuestos (sistema de EE. UU.).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. formularios W-2, 1098 y 1099, tramos de impuestos, deducciones y créditos, presentar la declaración), 4 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 10 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:taxes-and-tax-forms",
+     "que": "Página de la unidad: lista 10 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 4 cuestionarios y la prueba de unidad (hasta 1,000 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 10» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:taxes-and-tax-forms/xa6995ea67a8e9fdd:what-are-taxes/e/taxes",
+     "que": "Ejercicio «Taxes»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (10 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:taxes-and-tax-forms/test/xa6995ea67a8e9fdd:taxes-and-tax-forms-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "titulo": "Unidad 11: Employment",
+   "objetivo": "Calcular pago y compensación total y entender deducciones de nómina y desempleo.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-11",
+     "tipo": "curso",
+     "titulo": "Unit 11: Employment",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Empleo e ingresos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. pago por hora, semana, mes y año, prestaciones, compensación total, formularios de contratación, deducciones), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 9 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:employment",
+     "que": "Página de la unidad: lista 9 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 2 cuestionarios y la prueba de unidad (hasta 900 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 11» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:employment/xa6995ea67a8e9fdd:understanding-your-pay/e/hourly-weekly-monthly-and-yearly-pay",
+     "que": "Ejercicio «Hourly, weekly, monthly, and yearly pay»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (9 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:employment/test/xa6995ea67a8e9fdd:employment-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c12"
+   ],
+   "titulo": "Unidad 12: Banking",
+   "objetivo": "Abrir y manejar cuentas bancarias y entender interés compuesto e inflación.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-12",
+     "tipo": "curso",
+     "titulo": "Unit 12: Banking",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Bancos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. instituciones bancarias, abrir y manejar cuentas, crecimiento compuesto, efectos de tasas e inflación), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 8 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:banking",
+     "que": "Página de la unidad: lista 8 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 2 cuestionarios y la prueba de unidad (hasta 800 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 12» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:banking/xa6995ea67a8e9fdd:banking-and-financial-institutions/e/banking-institutions",
+     "que": "Ejercicio «Banking institutions»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (8 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:banking/test/xa6995ea67a8e9fdd:banking-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c13"
+   ],
+   "titulo": "Unidad 13: Car buying",
+   "objetivo": "Comparar comprar, financiar o arrendar un auto y sus costos.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-13",
+     "tipo": "curso",
+     "titulo": "Unit 13: Car buying",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Decisión de compra grande.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (comprar y financiar un auto, arrendar o comprar, costos adicionales, garantías, estrategias de los vendedores), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 6 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:car-buying",
+     "que": "Página de la unidad: lista 6 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 2 cuestionarios y la prueba de unidad (hasta 600 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 13» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:car-buying/xa6995ea67a8e9fdd:car-buying-experience/e/car-buying",
+     "que": "Ejercicio «Car buying»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (6 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:car-buying/test/xa6995ea67a8e9fdd:car-buying-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c14"
+   ],
+   "titulo": "Unidad 14: Housing",
+   "objetivo": "Comparar rentar y comprar vivienda, leer un contrato de renta y calcular una hipoteca.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-14",
+     "tipo": "curso",
+     "titulo": "Unit 14: Housing",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Vivienda.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. comparar costos de vivienda, analizar un anuncio de casa, leer un contrato de arrendamiento, calcular pagos de hipoteca), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered). La página de la unidad lista 8 ejercicios; cada uno pide acertar 3 de 4 preguntas para subir de nivel («level up»). Al abrir un ejercicio sin iniciar sesión aparece un problema con el botón «Check». La prueba de unidad tiene 10 preguntas.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:housing24",
+     "que": "Página de la unidad: lista 8 ejercicios (cada uno con «Get 3 of 4 questions to level up!»), 2 cuestionarios y la prueba de unidad (hasta 800 «Mastery points»).",
+     "como_se_encontro": "enlace «Unit 14» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:housing24/xa6995ea67a8e9fdd:renting-vs-homeownership/e/owning-vs-renting",
+     "que": "Ejercicio «Owning vs renting»: muestra un problema, «Do 4 problems» y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (8 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:housing24/test/xa6995ea67a8e9fdd:housing24-unit-test",
+     "que": "Prueba de unidad: 10 preguntas, 10-20 minutos, con el botón para empezar. No se contestó.",
+     "como_se_encontro": "enlace «Unit test» al final de la página de la unidad"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c15"
+   ],
+   "titulo": "Unidad 15: Teacher resources",
+   "objetivo": "Recursos para docentes.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-15",
+     "tipo": "curso",
+     "titulo": "Unit 15: Teacher resources",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Material para maestros, no para el alumno.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página dice que esta unidad no incluye ejercicios.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:teacher-resources",
+     "que": "Página de la unidad: lista 0 ejercicios, 0 cuestionarios y ninguna prueba de unidad.",
+     "como_se_encontro": "enlace «Unit 15» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "conceptos": [
+    "c16"
+   ],
+   "titulo": "Unidad 16: Additional resources",
+   "objetivo": "Recursos adicionales.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-16",
+     "tipo": "curso",
+     "titulo": "Unit 16: Additional resources",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Material extra.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página dice que los ejercicios de esta unidad no cuentan para el dominio del curso. Después está el «Course challenge», una prueba de todas las habilidades del curso. Con navegador, la página de la unidad sí lista 1 ejercicio (se abrió el primero y trae el botón «Check») y ninguna prueba de unidad. El «Course challenge» está enlazado desde la página.",
+   "horas_declaradas": null,
+   "comprobacion": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:additional-resources",
+     "que": "Página de la unidad: lista 1 ejercicio, 0 cuestionarios y ninguna prueba de unidad.",
+     "como_se_encontro": "enlace «Unit 16» en la página del curso https://www.khanacademy.org/college-careers-more/financial-literacy"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:additional-resources/xa6995ea67a8e9fdd:car-buying-leasing/e/financial-calculators",
+     "que": "Ejercicio «Financial calculators»: muestra un problema y el botón «Check». No se contestó: se guardó lo que muestra al cargar.",
+     "como_se_encontro": "primer ejercicio de la lista de la página de la unidad (1 en total)"
+    },
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy/test/xa6995ea67a8e9fdd:course-challenge",
+     "que": "Course challenge: 30 preguntas, 30-45 minutos. No se contestó.",
+     "como_se_encontro": "enlace «Start Course challenge» en la página de la unidad"
+    }
+   ]
+  }
+ ],
+ "horas_totales": null,
+ "costo_total_usd": 0,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}

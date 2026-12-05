@@ -1,0 +1,1627 @@
+{
+ "tema_id": "B08",
+ "nombre": "Platzi English Academy: rutas de inglés A1 a C1",
+ "tipo_benchmark": "referencia",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "hispanohablante que empieza inglés desde cero (A1)",
+  "idiomas": [
+   "es",
+   "en"
+  ],
+  "ritmo": "a tu propio ritmo; 110 h de contenido en total",
+  "presupuesto_usd": "suscripción anual de Platzi (precio mostrado sin moneda en la página)",
+  "meta": "llegar a un nivel C1 de inglés"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://platzi.com/ruta/beginner-core/",
+   "https://platzi.com/ruta/beginner-core2/",
+   "https://platzi.com/ruta/intermediate-core/",
+   "https://platzi.com/ruta/intermediate-core2/",
+   "https://platzi.com/ruta/advanced-core/",
+   "platzi.com/cursos/<curso>/ de los 16 cursos de A1 y 14 de A2 (navegador, 2026-12-03)"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §16"
+ },
+ "notas": [
+  "Cada paso es una ruta de nivel (A1, A2, B1, B2, C1) y sus recursos son los cursos de esa ruta, en el orden y con las horas que da la página.",
+  "El curso gratuito «Estrategias para Aprender Inglés en Línea» aparece en las cinco rutas; se deja repetido, como en la fuente.",
+  "costo_usd = null: suscripción.",
+  "Páginas de curso: se leyeron las públicas de los niveles A1 (16 de 16) y A2 (14 de 16) con navegador el 2026-12-03 (número de clases, «horas de práctica», títulos de las clases de práctica y de proyecto, botón «Tomar examen»). Después el sitio respondió 429 (límite de peticiones) y no se insistió: los niveles B1, B2 y C1 quedan solo con la lista de cursos de la página de ruta. El contenido de las clases, de las prácticas y del examen es de pago y no se leyó. Las páginas de ruta no mencionan examen de ubicación, proyecto ni certificado por nivel."
+ ],
+ "meta": {
+  "objetivo_final": "Comunicarse en inglés a nivel C1.",
+  "evidencia_final": "No declarada en las páginas leídas."
+ },
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Ruta Inglés Básico A1",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Aprende a comunicarte en situaciones cotidianas y adquiere vocabulario básico para dar información personal y hacer preguntas cortas en inglés."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Ruta Inglés Básico A2",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Desarrolla competencias gramaticales básicas para entablar tus primeras conversaciones en inglés y comprende el uso de frases y expresiones comunes."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Ruta Inglés Intermedio B1",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Prepárate para desenvolverte en conversaciones habituales en inglés dando opiniones, describiendo situaciones cotidianas y hablando de hechos pasados y futuros."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Ruta Inglés Intermedio Alto B2",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Adquiere la capacidad de comunicarte de manera natural, autónoma y fluida en inglés, participando de conversaciones complejas y espontáneas."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Ruta Inglés Avanzado C1",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Participa activamente en conversaciones sociales, académicas y profesionales con fluidez, haciendo uso de lenguaje diverso, natural y dinámico en inglés."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Ruta Inglés Básico A1",
+   "objetivo": "Aprende a comunicarte en situaciones cotidianas y adquiere vocabulario básico para dar información personal y hacer preguntas cortas en inglés.",
+   "recursos": [
+    {
+     "url": "https://platzi.com/cursos/estrategias-ingles/",
+     "tipo": "curso",
+     "titulo": "Curso Gratis de Estrategias para Aprender Inglés en Línea",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 1 de 16 de la ruta A1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/ingles-a1-principiantes/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A1 para Principiantes",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 2 de 16 de la ruta A1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/verbo-tobe/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A1: Verbo To Be",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 3 de 16 de la ruta A1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/presente-simple-vocabulario-comun/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A1: Presente Simple",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 4 de 16 de la ruta A1, en el orden de la página; nivel «Básico», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/verbos-comunes/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A1: Verbos Comunes",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 5 de 16 de la ruta A1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/english-a1-dates-time-descriptions/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A1: Fechas, Horas y Descripciones",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 6 de 16 de la ruta A1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/basic-english-a1-preferences-skills/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A1: Preferencias y Habilidades",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 7 de 16 de la ruta A1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/fechas-horas-expresiones-simples/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A1: Fechas, Horas y Expresiones Simples",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 8 de 16 de la ruta A1, en el orden de la página; nivel «Básico», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/basico-vocabulario-expresiones/",
+     "tipo": "curso",
+     "titulo": "Curso Básico de Vocabulario y Expresiones en Inglés",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 9 de 16 de la ruta A1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/basico-pronunciacion/",
+     "tipo": "curso",
+     "titulo": "Curso Básico de Pronunciación en Inglés",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 10 de 16 de la ruta A1, en el orden de la página; nivel «Básico», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/ingles-basico-escritura/",
+     "tipo": "curso",
+     "titulo": "Curso Básico de Escritura en Inglés",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 11 de 16 de la ruta A1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/parts-speech/",
+     "tipo": "curso",
+     "titulo": "Curso de Construcción de Oraciones en Inglés",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 12 de 16 de la ruta A1, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/descripcion-familia/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Práctico sobre los Miembros de la Familia",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 13 de 16 de la ruta A1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/taller-elementos-trabajo/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Práctico sobre Elementos de Trabajo",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 14 de 16 de la ruta A1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/uso-preposiciones/",
+     "tipo": "curso",
+     "titulo": "Audio Curso de Inglés para el Uso de Preposiciones",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 15 de 16 de la ruta A1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/ingles-viajes/",
+     "tipo": "curso",
+     "titulo": "Audio Curso de Inglés para Viajes",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 16 de 16 de la ruta A1, en el orden de la página; nivel «Avanzado», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Según la página pública de cada curso (leídas las 16): cada curso trae su lista de clases (292 en total), «horas de práctica» declaradas (176 h en total, aparte de las 20 h de contenido) y un botón «Tomar examen» al final. En 14 de los 16 una de las clases es una práctica, con títulos como «Práctica de conversación en inglés (contexto cotidiano)», «Práctica de pronunciación y fluidez en inglés» o «Práctica de escritura funcional en inglés». El curso «Inglés Básico A1 para Principiantes» cierra con la clase «Proyecto Final: Presentación Personal en Inglés A1». Lo que no se ve sin suscripción: qué pide cada práctica, cómo se califica el examen y si alguien corrige al alumno. La página de la ruta no menciona examen de ubicación, proyecto de nivel ni certificado por nivel.",
+   "horas_declaradas": "20 h de contenido (suma de los cursos; es tiempo de video, no de estudio)"
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Ruta Inglés Básico A2",
+   "objetivo": "Desarrolla competencias gramaticales básicas para entablar tus primeras conversaciones en inglés y comprende el uso de frases y expresiones comunes.",
+   "recursos": [
+    {
+     "url": "https://platzi.com/cursos/basico-preguntas-respuestas/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A2: Preguntas y Respuestas Comunes",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 1 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/estrategias-ingles/",
+     "tipo": "curso",
+     "titulo": "Curso Gratis de Estrategias para Aprender Inglés en Línea",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 2 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/english-a2-basics-adverbs-time-expressions/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A2: Adverbios y Expresiones de Tiempo",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 3 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/english-a2-basics-proposals-permissions/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A2: Propuestas y Permisos",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 4 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/adverbios/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A2: Sustantivos e Intenciones Futuras",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 5 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/cantidad-gerundios/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A2: Cuantificadores y Superlativos",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 6 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/conjunciones-superlativos/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A2: Conjunciones y Verbos",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 7 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/infinitivos/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A2: Infinitivos y Presente Continuo",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 8 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/experiencias-pasadas/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A2:  Experiencias Pasadas y Planes",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 9 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/ingles-basico-descripciones-comparativos/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Básico A2: Descripciones y Comparaciones",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 10 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/english-shopping/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Práctico para Compras",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 11 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/taller-practica-cocina/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Práctico sobre Vocabulario de Cocina",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 12 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/viajes-turismo/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Práctico para Viajes de Turismo",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 13 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/taller-partes-cuerpo/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Práctico sobre las Partes del Cuerpo",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 14 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/ingles-uso-cotidiano/",
+     "tipo": "curso",
+     "titulo": "Audio Historia en Inglés: Una Aventura en la Ciudad",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 15 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/practica-ingles-ia/",
+     "tipo": "curso",
+     "titulo": "Curso de Práctica en Inglés con IA",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 16 de 16 de la ruta A2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Según la página pública de cada curso (leídas 14 de las 16; «Inglés de uso cotidiano» y «Práctica con IA» respondieron 429, límite de peticiones): cada curso leído trae su lista de clases (235 en total), «horas de práctica» declaradas (160 h en total) y un botón «Tomar examen» al final. En 13 de los 14 una de las clases es una práctica de conversación («Práctica de conversación en inglés (contexto cotidiano)», «… (contexto profesional)», «Práctica de inglés conversacional para compras»). Lo que no se ve sin suscripción: qué pide cada práctica, cómo se califica el examen y si alguien corrige al alumno. La página de la ruta no menciona examen de ubicación, proyecto de nivel ni certificado por nivel.",
+   "horas_declaradas": "20 h de contenido (suma de los cursos; es tiempo de video, no de estudio)"
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Ruta Inglés Intermedio B1",
+   "objetivo": "Prepárate para desenvolverte en conversaciones habituales en inglés dando opiniones, describiendo situaciones cotidianas y hablando de hechos pasados y futuros.",
+   "recursos": [
+    {
+     "url": "https://platzi.com/cursos/estrategias-ingles/",
+     "tipo": "curso",
+     "titulo": "Curso Gratis de Estrategias para Aprender Inglés en Línea",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 1 de 20 de la ruta B1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/expresiones-tiempo-cantidad/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio B1: Expresiones de Tiempo y Cantidad",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 2 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/conectores-preferencias/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio B1: Descripción de Eventos y Preferencias",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 3 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/primer-condicional-pasado-continuo/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio B1: Primer Condicional y Pasado Continuo",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 4 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/presente-perfecto/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio B1: Presente Perfecto y Preposiciones",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 5 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/pronombres-clausulas/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio B1: Pronombres y Cláusulas Relativas",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 6 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/adjectives/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio B1: Adjetivos y Preguntas Indirectas",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 7 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/prefijos-adjetivos/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio B1: Preguntas de Confirmación y Posibilidades",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 8 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/solicitudes/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio B1: Solicitudes y Pronombres Reflexivos",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 9 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/palabras-interrogativas-propositos/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio B1: Palabras Interrogativas y Propósitos",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 10 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/comparativos-paralelos/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio B1: Comparativos y Planes Futuros",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 11 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/voz-pasiva/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio B1: Voz Pasiva y Consejos",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 12 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/estructuras-paralelas/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio B1: Preguntas Negativas y Recomendaciones",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 13 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/viajes-negocios/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Práctico para Viajes de Negocios",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 14 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/ingles-musica/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Práctico sobre Vocabulario de Música y Arte",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 15 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/taller-ingles-visita-doctor/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Práctico para Consultas Médicas",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 16 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/fitness-vocabulary/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Práctico sobre Nutrición y Fitness",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 17 de 20 de la ruta B1, en el orden de la página; nivel «Intermedio», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/misterio/",
+     "tipo": "curso",
+     "titulo": "Audio Historia en Inglés: Misterios sin Resolver",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 18 de 20 de la ruta B1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/practica-ingles-ia/",
+     "tipo": "curso",
+     "titulo": "Curso de Práctica en Inglés con IA",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 19 de 20 de la ruta B1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/entrevistas-ingles-ia/",
+     "tipo": "curso",
+     "titulo": "Curso de Entrevistas en Inglés con IA",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 20 de 20 de la ruta B1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página de la ruta no indica práctica, evaluación ni proyecto: solo lista los cursos en orden con sus horas de contenido. Incluye cuatro cursos «prácticos», un audiocurso y los cursos «Práctica con IA» y «Entrevistas con IA». Las páginas de curso de este nivel no se pudieron leer al completar la transcripción (el sitio respondió 429, límite de peticiones, y no se insistió): aquí no consta qué práctica ni qué examen trae cada curso.",
+   "horas_declaradas": "30 h de contenido (suma de los cursos; es tiempo de video, no de estudio)"
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Ruta Inglés Intermedio Alto B2",
+   "objetivo": "Adquiere la capacidad de comunicarte de manera natural, autónoma y fluida en inglés, participando de conversaciones complejas y espontáneas.",
+   "recursos": [
+    {
+     "url": "https://platzi.com/cursos/estrategias-ingles/",
+     "tipo": "curso",
+     "titulo": "Curso Gratis de Estrategias para Aprender Inglés en Línea",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 1 de 17 de la ruta B2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/ingles-conversacional/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Práctico y Conversacional",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 2 de 17 de la ruta B2, en el orden de la página; nivel «Intermedio», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/taller-conversaciones-trabajo/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Práctico para Conversaciones de Trabajo",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 3 de 17 de la ruta B2, en el orden de la página; nivel «Intermedio», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/frases-expresiones-comunes/",
+     "tipo": "curso",
+     "titulo": "Curso de Phrasal Verbs Comunes en Inglés",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 4 de 17 de la ruta B2, en el orden de la página; nivel «Avanzado», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/origen-ingles/",
+     "tipo": "curso",
+     "titulo": "Audio Historia en Inglés: Origen del idioma",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 5 de 17 de la ruta B2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/interactivo-atrapados-tecnologia/",
+     "tipo": "curso",
+     "titulo": "Audio Historia en Inglés: Atrapados en la Tecnología",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 6 de 17 de la ruta B2, en el orden de la página; nivel «Básico», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/oraciones-relativas/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio Alto B2: Suposiciones e Instrucciones",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 7 de 17 de la ruta B2, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/intenciones-comparaciones/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio Alto B2: Comentarios y Opiniones",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 8 de 17 de la ruta B2, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/pasado-perfecto-frases-adverbiales/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio Alto B2: Pasado Perfecto y Frases Adverbiales",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 9 de 17 de la ruta B2, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/condicionales-situaciones-hipoteticas/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio Alto B2: Discurso Indirecto y Condicionales",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 10 de 17 de la ruta B2, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/ingleshabitos/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Intermedio Alto B2: Hábitos y Aproximaciones",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 11 de 17 de la ruta B2, en el orden de la página; nivel «Intermedio», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/intermedio-vocabulario-expresiones/",
+     "tipo": "curso",
+     "titulo": "Curso Intermedio de Vocabulario y Expresiones en Inglés",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 12 de 17 de la ruta B2, en el orden de la página; nivel «Intermedio», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/ingles-intermedio-pronunciacion/",
+     "tipo": "curso",
+     "titulo": "Curso Intermedio de Pronunciación en Inglés",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 13 de 17 de la ruta B2, en el orden de la página; nivel «Intermedio», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/intermedio-escritura/",
+     "tipo": "curso",
+     "titulo": "Curso Intermedio de Escritura en Inglés",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 14 de 17 de la ruta B2, en el orden de la página; nivel «Intermedio», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/ortografia-puntuacion-ingles/",
+     "tipo": "curso",
+     "titulo": "Curso de Ortografía y Puntuación en Inglés",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 15 de 17 de la ruta B2, en el orden de la página; nivel «Intermedio», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/practica-ingles-ia/",
+     "tipo": "curso",
+     "titulo": "Curso de Práctica en Inglés con IA",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 16 de 17 de la ruta B2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/entrevistas-ingles-ia/",
+     "tipo": "curso",
+     "titulo": "Curso de Entrevistas en Inglés con IA",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 17 de 17 de la ruta B2, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página de la ruta no indica práctica, evaluación ni proyecto: solo lista los cursos en orden con sus horas de contenido. Incluye dos cursos de conversación práctica, dos audiocursos y los cursos «Práctica con IA» y «Entrevistas con IA». Las páginas de curso de este nivel no se pudieron leer al completar la transcripción (el sitio respondió 429, límite de peticiones, y no se insistió): aquí no consta qué práctica ni qué examen trae cada curso.",
+   "horas_declaradas": "23 h de contenido (suma de los cursos; es tiempo de video, no de estudio)"
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Ruta Inglés Avanzado C1",
+   "objetivo": "Participa activamente en conversaciones sociales, académicas y profesionales con fluidez, haciendo uso de lenguaje diverso, natural y dinámico en inglés.",
+   "recursos": [
+    {
+     "url": "https://platzi.com/cursos/ingles-avanzado-argumentacion/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Avanzado C1: Argumentos y Discusiones",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 1 de 13 de la ruta C1, en el orden de la página; nivel «Avanzado», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/estrategias-ingles/",
+     "tipo": "curso",
+     "titulo": "Curso Gratis de Estrategias para Aprender Inglés en Línea",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 2 de 13 de la ruta C1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/recursos-linguisticos/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Avanzado C1: Recursos Conversacionales y Lingüísticos",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 3 de 13 de la ruta C1, en el orden de la página; nivel «Avanzado», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/comunicacion-persuasiva/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Avanzado C1: Comunicación Persuasiva  y Efectiva",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 4 de 13 de la ruta C1, en el orden de la página; nivel «Avanzado», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/expresiones-idiomaticas/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Avanzado C1: Presentaciones y Expresión Oral",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 5 de 13 de la ruta C1, en el orden de la página; nivel «Avanzado», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/ingles-lenguaje-coloquial/",
+     "tipo": "curso",
+     "titulo": "Curso de Inglés Avanzado C1: Lenguaje Coloquial y Habitual",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 6 de 13 de la ruta C1, en el orden de la página; nivel «Avanzado», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/avanzado-vocabulario-expresiones/",
+     "tipo": "curso",
+     "titulo": "Curso Avanzado de Vocabulario y Expresiones en Inglés",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 7 de 13 de la ruta C1, en el orden de la página; nivel «Avanzado», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/ingles-avanzado-pronunciacion/",
+     "tipo": "curso",
+     "titulo": "Curso Avanzado de Pronunciación en Inglés",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 8 de 13 de la ruta C1, en el orden de la página; nivel «Avanzado», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/ingles-avanzado-escritura/",
+     "tipo": "curso",
+     "titulo": "Curso Avanzado de Escritura en Inglés",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Curso 9 de 13 de la ruta C1, en el orden de la página; nivel «Avanzado», 2 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/reducciones-conectores/",
+     "tipo": "curso",
+     "titulo": "Curso de Conectores y Contracciones Informales en Inglés",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 10 de 13 de la ruta C1, en el orden de la página; nivel «Avanzado», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/frases-expresiones-negocios/",
+     "tipo": "curso",
+     "titulo": "Curso de Expresiones Idiomáticas de Negocios en Inglés",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 11 de 13 de la ruta C1, en el orden de la página; nivel «Avanzado», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/practica-ingles-ia/",
+     "tipo": "curso",
+     "titulo": "Curso de Práctica en Inglés con IA",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 12 de 13 de la ruta C1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://platzi.com/cursos/entrevistas-ingles-ia/",
+     "tipo": "curso",
+     "titulo": "Curso de Entrevistas en Inglés con IA",
+     "autor": "Platzi English Academy",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": null,
+     "por_que": "Curso 13 de 13 de la ruta C1, en el orden de la página; nivel «Básico», 1 h de contenido. La página no dice por qué va en ese lugar.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página de la ruta no indica práctica, evaluación ni proyecto: solo lista los cursos en orden con sus horas de contenido. Incluye los cursos «Práctica con IA» y «Entrevistas con IA». Las páginas de curso de este nivel no se pudieron leer al completar la transcripción (el sitio respondió 429, límite de peticiones, y no se insistió): aquí no consta qué práctica ni qué examen trae cada curso.",
+   "horas_declaradas": "17 h de contenido (suma de los cursos; es tiempo de video, no de estudio)"
+  }
+ ],
+ "horas_totales": 110,
+ "costo_total_usd": null,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}

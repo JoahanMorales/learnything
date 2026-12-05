@@ -1,0 +1,2863 @@
+{
+ "tema_id": "T01",
+ "generador": "agente-r3 (claude-sonnet-5-5 subagente, playbook v3)",
+ "notas": "Ruta de cálculo diferencial (UNAM FI clave 1108, 6 unidades) para una persona con bachillerato terminado, 6 h/sem × 8 sem, español, videos y artículos, presupuesto 0. Columna: OpenStax Cálculo vol. 1 y 2 en español (editorial universitaria abierta; libro base declarado en cada por_que, por eso pasa del 40 % de un autor) y la guía de la Facultad de Ingeniería de la UNAM para el mismo programa, con soluciones impresas; 5 videos cubren lo que el libro no trata (historia, inyectiva/suprayectiva, ángulo entre curvas, sucesiones, demostración de optimización). Regla 18: cada paso tiene un solo recurso que explica; el 2.º y 3.er recurso de un paso son clave de respuestas o guía con funcion ejercicios (pasos 3, 11, 14, 23) o la demostración en video (paso 26); por eso son 34 pasos de ≈ 1.3 h. Horas: contenido 11.0 h + práctica 32.5 h = 43.5 h (G7: 36–60 h, −9 % frente a 48 h). Bajé de 48 a ese total para que el contenido sea ≥ 25 % de las horas (regla 28): cada recurso que sumaba con función ya estaba usado; con 6 h/sem el alumno tiene margen (≈ 5.4 h/sem en 8 semanas). Minutos de artículos = palabras de la página ÷ 200, medidas con un script (incluyen las listas de ejercicios de cada página); los tramos de 4.6, 7.1, 7.2, 5.3, 5.4, 5.6 y 6.3 se midieron por encabezados. La guía (65 min) se cita una sola vez en el paso 3 por tener una sola URL y se usa por tema en los pasos 3 a 34. Primer resultado visible: paso 2, a ≈ 2.2 h (≈ 5 % de las horas): tres cajas armadas con volumen medido. Apoyo que se retira: pasos 1 a 11 con fórmula, cifras y solución dadas; pasos 12 a 25 con pedido claro sin ejemplo igual; paso 26 (variante B con otra hoja, sin plantilla) y paso 34 (examen de 90 min sin plantilla) en el tercio final. Proyecto: la caja de mayor volumen para una persona conocida (destinatario personal, sin sitio web ni convocatoria); variantes A, B (otra hoja) o C (lata cilíndrica); momento social en los pasos 21 y 26 (explicar a un familiar y a un compañero) y entrega con reflexión de 5 líneas en el paso 26. Credenciales: [] (ninguna entra). Busqué constancia o examen gratuito de cálculo diferencial en español: el MOOC del TecNM (mooc.tecnm.mx) lista ‘Cálculo diferencial (CD01-002)’ edición 2026-1 pero la página no muestra fechas, costo ni condiciones de constancia, y un aviso del TecNM Campeche lo da terminado el 12-jun-2026; Saberes MX no lista un curso de cálculo (solo álgebra y aritmética en los resultados); edX (GalileoX) y Coursera (Tec de Monterrey) ofrecen cursos de cálculo diferencial con certificado de pago o sujeto a ayuda financiera, fuera del presupuesto (no leí su precio, por eso no entran a credenciales). No pude verificar: (1) que cada página de la clave de OpenStax traiga respuesta a todos los impares citados (el umbral 10 de 12, 7 de 8, 5 de 6 es una tolerancia, no ejercicios concretos); (2) la numeración exacta de los ejercicios de OpenStax (las prácticas piden ‘impares de la sección X’); (3) que el video de historia explique el origen de la palabra ‘cálculo’ (subtema 1.1; no vi transcripción, el paso 1 lo trata como duda); (4) el contenido interno de los videos más allá del título, canal y duración observados. Huecos de cobertura declarados: derivadas laterales solo con el ejemplo resuelto de la guía (3.5); ‘continuidad por incrementos’ (paso 11), ‘diferenciales de orden superior’ y ‘permanencia de la forma de la diferencial’ (paso 22) no los desarrolla ningún recurso: la práctica da la definición; la recta normal solo con el ejemplo resuelto 3.9 de la guía y geometría de bachillerato; la derivada de eˣ queda fuera (aparece en ejemplos de 6.3). Todos los valores numéricos de las prácticas (volúmenes, derivadas, ángulos, puntos críticos, series) los calculé con Python para la hoja de 27.9 × 21.6 cm y 21.6 × 35.6 cm; con otra hoja cambian. Fuentes que fallaron: datos.gob.mx (403 a WebFetch; se descartó la variante con datos abiertos), el PDF ‘Cálculo diferencial libro interactivo’ de prometeo.matem.unam.mx (texto no extraíble, descartado) y videos con menos de 5,000 vistas (descartados). costo_generacion: busquedas = WebSearch registradas en log_busquedas; fetches = solo las llamadas WebFetch; además hice ≈ 160 peticiones urllib/curl (metadatos de videos y conteo de palabras de páginas), cifra aproximada que no cuento en fetches.",
+ "temario_fuente": "https://dgire.unam.mx/images/planes/lic/16/1108.pdf",
+ "meta": {
+  "objetivo_final": "Resolver por tu cuenta problemas de cálculo diferencial de una variable (funciones, límites, derivadas, variación y series, a nivel de primer semestre de ingeniería, programa 1108 de la UNAM) y usarlos para decidir un diseño real: la caja de mayor volumen que una persona va a usar.",
+  "evidencia_final": "Un cuaderno de 4 secciones (datos medidos, modelo V(x), derivada y análisis, construcción), una caja de cartón armada con la medida óptima y usada por tu destinatario, un examen sin plantilla de 5 ejercicios calificado con las soluciones publicadas (≥ 4 de 5) y la explicación oral de un compañero sobre por qué el máximo está donde V′ = 0."
+ },
+ "proyecto": {
+  "titulo": "La caja de mayor capacidad para alguien que la necesita",
+  "entregable": "Cuaderno con 4 secciones (1 mediciones, 2 modelo V(x) con dominio y gráfica, 3 derivada, tolerancia y razones de cambio, 4 optimización y construcción), una caja de cartulina armada con el corte óptimo y una hoja de una página con el dibujo y las medidas, más 5 líneas de reflexión.",
+  "destinatario": "Una persona que el alumno conoce y que va a usar la caja (quien vende postres, empaca regalos o guarda herramientas); además un compañero de clase que recibe el cuaderno y lo explica con sus palabras.",
+  "pasos": [
+   2,
+   3,
+   7,
+   12,
+   22,
+   23,
+   25,
+   26
+  ],
+  "verificado": "2026-12-03: el destinatario es una persona que el alumno conoce, por eso no hay sitio web, programa ni convocatoria que verificar (no se dejó sitio_url). Para una variante con datos abiertos intenté abrir datos.gob.mx y WebFetch devolvió HTTP 403, así que no la incluí. Lo que sí abrí hoy: las páginas de OpenStax, la guía de la Facultad de Ingeniería y los videos citados.",
+  "eleccion": "Variante A (caja de hoja carta, guiada), B (la misma caja con otra hoja o cartulina que el alumno mide, sin plantilla en el paso 26) o C (lata cilíndrica de 355 mL con la menor área de lámina); y a quién se la entrega."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Funciones y el modelo de la caja",
+   "pasos": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "recurso_columna": "OpenStax Cálculo vol. 1, cap. 1 (1.1, 1.2, 1.4), 2.1 y la guía de la Facultad de Ingeniería UNAM (Tema 1)"
+  },
+  {
+   "n": 2,
+   "titulo": "Límites y continuidad",
+   "pasos": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "recurso_columna": "OpenStax Cálculo vol. 1, cap. 2 (2.2 a 2.4) más 4.6 por tramo"
+  },
+  {
+   "n": 3,
+   "titulo": "La derivada y sus aplicaciones",
+   "pasos": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "recurso_columna": "OpenStax Cálculo vol. 1, cap. 3 (3.1 a 3.8) y 4.1, con 7.1 y 7.2 de vol. 2 por tramo"
+  },
+  {
+   "n": 4,
+   "titulo": "Variación de funciones y optimización",
+   "pasos": [
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "recurso_columna": "OpenStax Cálculo vol. 1, cap. 4 (4.2 a 4.7)"
+  },
+  {
+   "n": 5,
+   "titulo": "Sucesiones y series",
+   "pasos": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "recurso_columna": "OpenStax Cálculo vol. 2, caps. 5 y 6 (por secciones y tramos) y Tema 5 de la guía de la Facultad de Ingeniería UNAM"
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Historia y significado del cálculo",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Contar de dónde viene el cálculo y quiénes lo construyeron, y decidir qué significa la palabra ‘cálculo’ para ti."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Problemas que motivan el cálculo y sus aplicaciones",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Reconocer los problemas que motivan el cálculo (tangente, velocidad, área) y arrancar tu proyecto: tres cajas armadas con volúmenes medidos."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Función real de variable real: dominio, gráfica, paridad, operaciones y composición",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Definir una función real, hallar su dominio y su gráfica, reconocer funciones pares e impares y operar y componer funciones; y evaluar el volumen de tu caja como función de x."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Funciones inyectivas, suprayectivas y biyectivas",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Distinguir funciones inyectivas, suprayectivas y biyectivas."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Función inversa",
+   "prerrequisitos": [
+    "c3",
+    "c4"
+   ],
+   "objetivos": [
+    "Decidir cuándo una función tiene inversa, calcularla y entender por qué el volumen de tu caja no la tiene en todo su dominio."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Clases de funciones según su expresión (explícitas, implícitas, por tramos, algebraicas y trigonométricas)",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Clasificar funciones por su expresión (explícitas, implícitas, por tramos; algebraicas y trigonométricas) y formular modelos de problemas físicos y geométricos."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Funciones paramétricas y modelos matemáticos",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Pasar una función paramétrica a su forma explícita y formular el modelo de tu caja: elegir la variante del proyecto y escribir su función."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Límite de una función en un punto y límites laterales",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Entender el límite de una función en un punto con tablas y gráficas, con límites laterales, y ver el límite como la pendiente de tu caja."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Leyes de los límites, formas indeterminadas y límites trigonométricos",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Calcular límites con las leyes, la factorización y los límites trigonométricos, y reconocer formas indeterminadas."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Límites al infinito y límites infinitos",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Calcular límites al infinito de funciones racionales y reconocer asíntotas."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Continuidad y teorema del valor intermedio",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Decidir si una función es continua en un punto o en un intervalo y usar el teorema del valor intermedio."
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "La derivada como límite del cociente incremental",
+   "prerrequisitos": [
+    "c9",
+    "c11"
+   ],
+   "objetivos": [
+    "Definir la derivada como límite del cociente de incrementos, interpretarla (pendiente y razón de cambio) y calcularla desde la definición."
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Función derivada, derivabilidad y derivadas de orden superior",
+   "prerrequisitos": [
+    "c12"
+   ],
+   "objetivos": [
+    "Calcular la función derivada, decidir si una función es derivable, relacionar derivabilidad y continuidad y calcular derivadas de orden superior."
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Reglas de derivación: suma, producto, cociente y potencia",
+   "prerrequisitos": [
+    "c13"
+   ],
+   "objetivos": [
+    "Derivar sumas, productos, cocientes y potencias con las reglas de derivación."
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Regla de la cadena",
+   "prerrequisitos": [
+    "c14"
+   ],
+   "objetivos": [
+    "Derivar funciones compuestas con la regla de la cadena, incluidas las potencias racionales de funciones."
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Derivadas de funciones trigonométricas",
+   "prerrequisitos": [
+    "c15",
+    "c9"
+   ],
+   "objetivos": [
+    "Derivar las funciones trigonométricas directas."
+   ]
+  },
+  {
+   "id": "c17",
+   "titulo": "Derivada de la función inversa y de las trigonométricas inversas",
+   "prerrequisitos": [
+    "c16",
+    "c5"
+   ],
+   "objetivos": [
+    "Derivar la función inversa y las funciones trigonométricas inversas."
+   ]
+  },
+  {
+   "id": "c18",
+   "titulo": "Derivación implícita",
+   "prerrequisitos": [
+    "c15"
+   ],
+   "objetivos": [
+    "Derivar una función dada en forma implícita, incluida la segunda derivada."
+   ]
+  },
+  {
+   "id": "c19",
+   "titulo": "Derivación de funciones paramétricas",
+   "prerrequisitos": [
+    "c18",
+    "c7"
+   ],
+   "objetivos": [
+    "Derivar funciones dadas en forma paramétrica, incluida la segunda derivada."
+   ]
+  },
+  {
+   "id": "c20",
+   "titulo": "Tangente, normal y ángulo entre curvas",
+   "prerrequisitos": [
+    "c13",
+    "c17"
+   ],
+   "objetivos": [
+    "Hallar la tangente y la normal a una curva y el ángulo de intersección entre dos curvas."
+   ]
+  },
+  {
+   "id": "c21",
+   "titulo": "Razones de cambio de variables relacionadas",
+   "prerrequisitos": [
+    "c18",
+    "c20"
+   ],
+   "objetivos": [
+    "Resolver problemas de razones de cambio de variables relacionadas y ver cómo cambia el volumen de tu caja."
+   ]
+  },
+  {
+   "id": "c22",
+   "titulo": "Diferencial y aproximación lineal",
+   "prerrequisitos": [
+    "c15",
+    "c13"
+   ],
+   "objetivos": [
+    "Aproximar cambios con la diferencial y estimar el error de una aproximación lineal."
+   ]
+  },
+  {
+   "id": "c23",
+   "titulo": "Extremos absolutos: teoremas de Weierstrass y de Bolzano",
+   "prerrequisitos": [
+    "c13",
+    "c11"
+   ],
+   "objetivos": [
+    "Enunciar el teorema de Weierstrass y el de Bolzano y localizar los extremos de una función en un intervalo cerrado."
+   ]
+  },
+  {
+   "id": "c24",
+   "titulo": "Teoremas de Rolle y del Valor Medio",
+   "prerrequisitos": [
+    "c23",
+    "c13"
+   ],
+   "objetivos": [
+    "Aplicar los teoremas de Rolle y del Valor Medio y relacionar el signo de la derivada con el crecimiento."
+   ]
+  },
+  {
+   "id": "c25",
+   "titulo": "Crecimiento, concavidad, extremos relativos e inflexión",
+   "prerrequisitos": [
+    "c24",
+    "c22"
+   ],
+   "objetivos": [
+    "Usar el signo de la primera y segunda derivada para decidir crecimiento, concavidad, extremos relativos y puntos de inflexión."
+   ]
+  },
+  {
+   "id": "c26",
+   "titulo": "Optimización y análisis de la variación de una función",
+   "prerrequisitos": [
+    "c25",
+    "c23"
+   ],
+   "objetivos": [
+    "Resolver un problema de optimización completo, de la fórmula a la construcción y entrega, y analizar la variación de una función."
+   ]
+  },
+  {
+   "id": "c27",
+   "titulo": "Sucesiones: límite, convergencia, monotonía y cota",
+   "prerrequisitos": [
+    "c10"
+   ],
+   "objetivos": [
+    "Decidir si una sucesión converge y si es monótona o acotada."
+   ]
+  },
+  {
+   "id": "c28",
+   "titulo": "Series: sumas parciales, serie geométrica y propiedades",
+   "prerrequisitos": [
+    "c27"
+   ],
+   "objetivos": [
+    "Definir una serie como límite de sumas parciales y sumar series geométricas y de sumas parciales conocidas."
+   ]
+  },
+  {
+   "id": "c29",
+   "titulo": "Prueba de divergencia y serie p",
+   "prerrequisitos": [
+    "c28"
+   ],
+   "objetivos": [
+    "Usar la prueba de divergencia y reconocer cuándo converge una serie p."
+   ]
+  },
+  {
+   "id": "c30",
+   "titulo": "Criterios de comparación",
+   "prerrequisitos": [
+    "c29"
+   ],
+   "objetivos": [
+    "Aplicar los criterios de comparación directa y por límite a series de términos positivos."
+   ]
+  },
+  {
+   "id": "c31",
+   "titulo": "Criterio del cociente de D’Alembert",
+   "prerrequisitos": [
+    "c30"
+   ],
+   "objetivos": [
+    "Aplicar el criterio del cociente de D’Alembert."
+   ]
+  },
+  {
+   "id": "c32",
+   "titulo": "Series alternadas, criterio de Leibniz y convergencia absoluta",
+   "prerrequisitos": [
+    "c31"
+   ],
+   "objetivos": [
+    "Aplicar el criterio de Leibniz a series de signos alternados y distinguir convergencia absoluta de condicional."
+   ]
+  },
+  {
+   "id": "c33",
+   "titulo": "Series de potencias, radio e intervalo de convergencia",
+   "prerrequisitos": [
+    "c31",
+    "c32"
+   ],
+   "objetivos": [
+    "Hallar el radio y el intervalo de convergencia de una serie de potencias."
+   ]
+  },
+  {
+   "id": "c34",
+   "titulo": "Series de Taylor y Maclaurin",
+   "prerrequisitos": [
+    "c33",
+    "c16",
+    "c13"
+   ],
+   "objetivos": [
+    "Desarrollar funciones como serie de Maclaurin y de Taylor y comprobar todo el curso con un examen sin plantilla."
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "1.1 Significado de la palabra “Cálculo”.",
+   "paso": 1
+  },
+  {
+   "subtema": "1.2 Reseña histórica del Cálculo.",
+   "paso": 1
+  },
+  {
+   "subtema": "1.3 Importancia del Cálculo y sus principales aplicaciones.",
+   "paso": 2
+  },
+  {
+   "subtema": "2.1 Definición de función real de variable real y su representación gráfica. Definiciones de dominio, de codominio y de recorrido. Notación funcional. Funciones: constante, identidad, valor absoluto.",
+   "paso": 3
+  },
+  {
+   "subtema": "2.2 Funciones inyectivas, suprayectivas y biyectivas.",
+   "paso": 4
+  },
+  {
+   "subtema": "2.3 Igualdad de funciones. Operaciones con funciones. Función composición. Función inversa.",
+   "paso": 5
+  },
+  {
+   "subtema": "2.4 Clasificación de funciones según su expresión: explícitas, implícitas, paramétricas y dadas por más de una regla de correspondencia.",
+   "paso": 6
+  },
+  {
+   "subtema": "2.5 Funciones algebraicas: polinomiales, racionales e irracionales. Funciones pares e impares. Funciones trigonométricas directas e inversas y su representación gráfica.",
+   "paso": 6
+  },
+  {
+   "subtema": "2.6 Formulación de funciones como modelos matemáticos de problemas físicos y geométricos.",
+   "paso": 7
+  },
+  {
+   "subtema": "3.1 Concepto de límite de una función en un punto. Interpretación geométrica.",
+   "paso": 8
+  },
+  {
+   "subtema": "3.2 Existencia de límite de una función. Límites de las funciones constante e identidad y demostración de su existencia. Enunciados de teoremas sobre límites. Formas determinadas e indeterminadas. Cálculo de límites.",
+   "paso": 9
+  },
+  {
+   "subtema": "3.3 Definición del límite de una función cuando la variable independiente tiende al infinito. Cálculo de límites de funciones racionales cuando la variable tiende al infinito. Límites infinitos.",
+   "paso": 10
+  },
+  {
+   "subtema": "3.4 Obtención del límite de sen x, cos x y (sen x) / x cuando x tiende a cero. Cálculo de límites de funciones trigonométricas.",
+   "paso": 9
+  },
+  {
+   "subtema": "3.5 Concepto de continuidad. Límites laterales. Definición y determinación de la continuidad de una función en un punto y en un intervalo. Enunciado de los teoremas sobre continuidad. Continuidad a través de los incrementos de las variables dependiente e independiente.",
+   "paso": 11
+  },
+  {
+   "subtema": "4.1 Definición de la derivada de una función en un punto. Interpretaciones física y geométrica. Notaciones y cálculo a partir de la definición. Función derivada.",
+   "paso": 12
+  },
+  {
+   "subtema": "4.2 Derivación de la suma, producto y cociente de funciones. Derivación de una función elevada a un exponente racional.",
+   "paso": 14
+  },
+  {
+   "subtema": "4.3 Derivación de la función compuesta. Regla de la Cadena. Derivación de la función inversa.",
+   "paso": 15
+  },
+  {
+   "subtema": "4.4 Derivación de las funciones trigonométricas directas e inversas.",
+   "paso": 16
+  },
+  {
+   "subtema": "4.5 Definición de derivadas laterales. Relación entre derivabilidad y continuidad.",
+   "paso": 13
+  },
+  {
+   "subtema": "4.6 Derivación de funciones expresadas en las formas implícita y paramétrica.",
+   "paso": 18
+  },
+  {
+   "subtema": "4.7 Definición y cálculo de derivadas de orden superior.",
+   "paso": 13
+  },
+  {
+   "subtema": "4.8 Aplicaciones geométricas de la derivada: dirección de una curva, ecuaciones de la recta tangente y la recta normal, ángulo de intersección entre curvas.",
+   "paso": 20
+  },
+  {
+   "subtema": "4.9 Aplicación física de la derivada como razón de cambio de variables relacionadas.",
+   "paso": 21
+  },
+  {
+   "subtema": "4.10 Conceptos de función diferenciable y de diferencial, e interpretación geométrica. La derivada como cociente de diferenciales. Permanencia de la forma de la diferencial para una función de función. Problemas de aplicación. Diferenciales de orden superior.",
+   "paso": 22
+  },
+  {
+   "subtema": "5.1 Enunciado e interpretación geométrica de los teoremas de Weierstrass y de Bolzano. Enunciado, demostración e interpretación geométrica del teorema de Rolle y del teorema del Valor Medio del Cálculo Diferencial.",
+   "paso": 24
+  },
+  {
+   "subtema": "5.2 Funciones crecientes y decrecientes y su relación con el signo de la derivada.",
+   "paso": 24
+  },
+  {
+   "subtema": "5.3 Máximos y mínimos relativos. Criterio de la primera derivada. Concavidad y puntos de inflexión. Criterio de la segunda derivada. Problemas de aplicación.",
+   "paso": 25
+  },
+  {
+   "subtema": "5.4 Análisis de la variación de una función.",
+   "paso": 26
+  },
+  {
+   "subtema": "6.1 Definición de sucesión. Límite y convergencia de una sucesión. Sucesiones monótonas y acotadas.",
+   "paso": 27
+  },
+  {
+   "subtema": "6.2 Definición de serie. Convergencia de una serie. Propiedades y condiciones para la convergencia. Definición y propiedades de las operaciones con series: adición y multiplicación por un escalar.",
+   "paso": 28
+  },
+  {
+   "subtema": "6.3 Serie geométrica y serie p.",
+   "paso": 29
+  },
+  {
+   "subtema": "6.4 Series de términos positivos. Criterios de comparación y del cociente o de D’Alembert.",
+   "paso": 30
+  },
+  {
+   "subtema": "6.5 Series de signos alternados. Criterio de Leibniz.",
+   "paso": 32
+  },
+  {
+   "subtema": "6.6 Series de potencias de “x” y de “x-a”. Radio e intervalo de convergencia.",
+   "paso": 33
+  },
+  {
+   "subtema": "6.7 Desarrollo de funciones en series de potencias. Serie de McLaurin, de Taylor y desarrollo de funciones trigonométricas.",
+   "paso": 34
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Contar de dónde viene el cálculo y quiénes lo construyeron, y decidir qué significa la palabra ‘cálculo’ para ti.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=8peKjQdVMOM",
+     "tipo": "video",
+     "titulo": "Los orígenes del CÁLCULO infinitesimal",
+     "autor": "El Axioma del Infinito",
+     "idioma": "es",
+     "minutos": 23,
+     "costo_usd": 0,
+     "por_que": "Agrega: la reseña histórica del cálculo (de los griegos a Newton y Leibniz) con la que abre el programa (subtemas 1.1 y 1.2) · Autoridad: 27,995 vistas y 1,178 likes observados en la página del video (2026-12-03), publicado 2022-01-25; vigencia: tema matemático estable, no depende de una versión.",
+     "senales": {
+      "vistas": 27995,
+      "likes": 1178,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-01-25"
+     },
+     "obtenido_con": "q-005",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~0.5 h): Después de ver el video, escribe una línea de tiempo de 6 hitos (quién, siglo y qué problema atacó) y una frase con lo que crees que significa la palabra ‘cálculo’; si el video no lo dice, anótalo como duda. Comprueba: tu línea de tiempo tiene al menos 6 hitos en orden cronológico e incluye a los griegos, a Newton y a Leibniz con su problema; Newton y Leibniz aparecen en el siglo XVII. Sirve para: los subtemas 1.1 y 1.2 del programa y para entender por qué la derivada nace del problema de la tangente (paso 12)."
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Reconocer los problemas que motivan el cálculo (tangente, velocidad, área) y arrancar tu proyecto: tres cajas armadas con volúmenes medidos.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-1-un-repaso-previo-del-calculo",
+     "tipo": "articulo",
+     "titulo": "2.1 Un repaso previo del cálculo",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 16,
+     "costo_usd": 0,
+     "por_que": "Agrega: los problemas que motivan el cálculo (tangente, velocidad, área) y por qué importa en las aplicaciones (1.3) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~1.0 h): (a) Con lo que leíste en 2.1, escribe un problema de tu vida de cada tipo (tangente, velocidad, área). (b) Decide hoy quién recibirá tu caja (alguien que conozcas y que la use: quien vende postres, guarda herramientas, empaca regalos…) y pregúntale para qué la necesita. (c) Con una hoja tamaño carta (mídela; ≈ 21.6 × 27.9 cm) arma tres cajas abiertas recortando en cada esquina un cuadrado de lado x = 2, 4 y 6 cm y doblando los bordes; antes de medir, escribe cuál crees que guardará más; llénalas con arroz hasta el borde, vacíalas en una taza medidora y anota el volumen en mL en una tabla x | volumen. Comprueba: (a) tienes 3 problemas, uno de cada tipo; (b) tienes escrito el nombre y la necesidad de tu destinatario; (c) tienes 3 cajas armadas y una tabla de 3 filas: con hoja carta los volúmenes salen cerca de 840 mL (x = 2), 1,080 mL (x = 4) y 915 mL (x = 6), cada uno con ±10 %, y la de x = 4 es la mayor; si tu hoja es distinta, el del medio debe ser mayor que los dos extremos. Sirve para: es la versión mínima del proyecto (sección 1 de tu cuaderno): la pregunta ‘¿qué x da la caja más grande para mi destinatario?’ se contesta con cálculo en los pasos 22 a 26. Primer resultado visible: tres cajas reales a ≈ 2.2 h (≈ 5 % de la ruta)."
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Definir una función real, hallar su dominio y su gráfica, reconocer funciones pares e impares y operar y componer funciones; y evaluar el volumen de tu caja como función de x.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/1-1-repaso-de-las-funciones",
+     "tipo": "articulo",
+     "titulo": "1.1 Repaso de las funciones",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 32,
+     "costo_usd": 0,
+     "por_que": "Agrega: definición de función, dominio y recorrido, gráfica, valor absoluto, funciones pares e impares, operaciones con funciones y composición (2.1 y la parte de operaciones y composición de 2.3) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-008",
+     "minutos_estimado": false
+    },
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/capitulo-1",
+     "tipo": "articulo",
+     "titulo": "Clave de respuestas Capítulo 1",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: las respuestas de los ejercicios impares de 1.1 para comparar tu trabajo · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-008",
+     "minutos_estimado": false,
+     "funcion": "ejercicios"
+    },
+    {
+     "url": "https://dcb.ingenieria.unam.mx/wp-content/themes/tempera-child/RegularizacionAcademica/Documentos/32_CD.pdf",
+     "tipo": "articulo",
+     "titulo": "Guía de estudios para preparar examen extraordinario de Cálculo Diferencial",
+     "autor": "Ing. Érik Castañeda de Isla Puga (Facultad de Ingeniería, UNAM)",
+     "idioma": "es",
+     "minutos": 65,
+     "costo_usd": 0,
+     "funcion": "ejercicios",
+     "tramo": "Temas 1–5 (ejercicios 1.1 a 5.13, cada uno con su SOLUCIÓN impresa; 12,914 palabras ÷ 200 ≈ 65 min). Misma URL: se cita solo aquí, y las prácticas de los pasos 3–7, 8–11, 12–21, 22–26 y 27–34 usan su Tema 1, 2, 3, 4 y 5.",
+     "por_que": "Agrega: ejercicios de examen resueltos paso a paso que cubren todos los subtemas del programa 1108 (funciones, límites, derivada, variación, series) y es el único material de la ruta con derivadas laterales y ejemplos resueltos de Bolzano, Rolle y Weierstrass · Autoridad: Facultad de Ingeniería de la UNAM, la institución cuyo programa fija el temario de la ruta (fuente universitaria, regla 30).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-004",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~2 h): (a) Resuelve 12 ejercicios impares de la sección 1.1 (4 de dominio y recorrido, 4 de composición y 4 de paridad) sin abrir la clave. (b) Con la fórmula V(x) = x(27.9 − 2x)(21.6 − 2x) (volumen en cm³ de tu caja cortando x cm; si tu hoja mide otra cosa, cambia 27.9 y 21.6) calcula V para x = 0.5, 1, 2, 3, 4, 5, 6 y 8, dibújala en papel milimétrico y escribe para qué valores de x la caja existe y por qué. (c) Resuelve los ejercicios 1.1 y 1.2 de la guía de la Facultad de Ingeniería (Tema 1) sin ver su solución. Comprueba: (a) compara con la clave del capítulo 1: al menos 10 de 12 iguales; (b) con hoja carta tus valores son 277.1, 507.6, 841.3, 1,024.9, 1,082.6, 1,038.2, 915.8 y 533.1 (±0.1), tu curva sube y luego baja, tus puntos x = 2, 4 y 6 coinciden con las mediciones del paso 2 (±10 %) y el dominio que escribes es 0 < x < 10.8; (c) tus respuestas coinciden con la SOLUCIÓN impresa de 1.1 y 1.2. Sirve para: sección 2 de tu cuaderno (la función V(x), su tabla y su gráfica)."
+  },
+  {
+   "n": 4,
+   "etapa": 1,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Distinguir funciones inyectivas, suprayectivas y biyectivas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=xhBWUbY1VrM&pp=0gcJCfwAo7VqN5tD",
+     "tipo": "video",
+     "titulo": "Función inyectiva, sobreyectiva y biyectiva | Tipos de funciones",
+     "autor": "Matemáticas profe Alex",
+     "idioma": "es",
+     "minutos": 21,
+     "costo_usd": 0,
+     "por_que": "Agrega: las definiciones y ejemplos de función inyectiva, suprayectiva (sobreyectiva) y biyectiva con diagramas y gráficas (2.2), que el libro base no trata · Autoridad: 1,392,767 vistas y 34,524 likes observados en la página del video (2026-12-03), publicado 2023-12-07; vigencia: tema matemático estable, no depende de una versión.",
+     "senales": {
+      "vistas": 1392767,
+      "likes": 34524,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-12-07"
+     },
+     "obtenido_con": "q-024",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~0.5 h): (a) Resuelve el ejercicio 1.4 de la guía (¿es biyectiva?, Tema 1) sin ver la solución. (b) Clasifica y = x², y = x³ y y = sen x, de ℝ en ℝ, como inyectiva, suprayectiva o biyectiva, con una frase cada una. Comprueba: (a) igual a la SOLUCIÓN de la guía; (b) x² no es inyectiva ni suprayectiva, x³ es biyectiva y sen x no es inyectiva ni suprayectiva (su recorrido es [−1, 1]). Sirve para: en el paso 5 muestras con V(x) que tu volumen no es inyectivo."
+  },
+  {
+   "n": 5,
+   "etapa": 1,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Decidir cuándo una función tiene inversa, calcularla y entender por qué el volumen de tu caja no la tiene en todo su dominio.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/1-4-funciones-inversas",
+     "tipo": "articulo",
+     "titulo": "1.4 Funciones inversas",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Agrega: función inversa: condición de uno a uno, prueba de la recta horizontal, dominio restringido, gráfica reflejada y funciones trigonométricas inversas (2.3 y 2.5) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-012",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~0.75 h): Sin ver las soluciones resuelve los ejercicios 1.6 (composición) y 1.7 (función inversa) de la guía (Tema 1). Después, con la fórmula V(x) del paso 3, encuentra dos valores distintos de x, uno antes y otro después del máximo, que den el mismo volumen (por ejemplo 1,000 mL) y escríbelos. Comprueba: tus respuestas a 1.6 y 1.7 coinciden con la SOLUCIÓN de la guía; tus dos valores de x cumplen |V(x₁) − V(x₂)| ≤ 10 mL al calcularlos con la fórmula (con hoja carta salen cerca de x ≈ 2.81 y x ≈ 5.38), lo que muestra que V no es inyectiva en (0, 10.8). Sirve para: sección 2 de tu cuaderno: explica por qué V sube y baja y por qué su derivada tendrá un cero (paso 23)."
+  },
+  {
+   "n": 6,
+   "etapa": 1,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Clasificar funciones por su expresión (explícitas, implícitas, por tramos; algebraicas y trigonométricas) y formular modelos de problemas físicos y geométricos.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/1-2-clases-basicas-de-funciones",
+     "tipo": "articulo",
+     "titulo": "1.2 Clases básicas de funciones",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 33,
+     "costo_usd": 0,
+     "por_que": "Agrega: las clases de funciones (polinomiales, racionales, algebraicas, trigonométricas) y las funciones definidas por tramos (2.4 y 2.5) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-008",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~1.0 h): (a) Clasifica 6 funciones de los ejercicios impares de 1.2 (polinomial, racional, con raíz, trigonométrica, por tramos) y escribe una frase de por qué (por ejemplo ‘racional: cociente de polinomios’). (b) Resuelve los ejercicios 1.11 (rectángulo inscrito en una parábola) y 1.12 (poste y sombra) de la guía (Tema 1) sin ver la solución. Comprueba: (a) cada una de las 6 tiene una etiqueta y una frase que se apoya en la definición de 1.2; (b) tus modelos coinciden con la SOLUCIÓN de la guía. Sirve para: practicas formular una función como modelo de un problema geométrico antes de modelar tu caja en el paso 7."
+  },
+  {
+   "n": 7,
+   "etapa": 1,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Pasar una función paramétrica a su forma explícita y formular el modelo de tu caja: elegir la variante del proyecto y escribir su función.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/7-1-ecuaciones-parametricas",
+     "tipo": "articulo",
+     "titulo": "7.1 Ecuaciones paramétricas",
+     "autor": "OpenStax (Rice University)",
+     "idioma": "es",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Agrega: curvas dadas por x(t), y(t) y cómo eliminar el parámetro (2.4) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 2), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-036",
+     "minutos_estimado": false,
+     "tramo": "Objetivos de aprendizaje, ‘Ecuaciones paramétricas y sus gráficos’, ‘Eliminar el parámetro’ y ‘Parametrizar una curva’ (≈ 1,717 palabras); sin cicloides, proyectos de estudiante ni ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.5 h): (a) Elimina el parámetro de x = 2t + 1, y = t² − 3 y de x = 3 cos t, y = 3 sen t. (b) Elige tu variante del proyecto: A) caja abierta de hoja carta; B) la misma caja con otra hoja o cartulina que midas tú; C) lata cilíndrica de 355 mL con la menor área de lámina. Escribe el modelo de tu variante (V(x) con su dominio, o A(r) = 2πr² + 710/r con r > 0) y dibuja la caja con sus medidas. Comprueba: (a) obtienes y = ((x − 1)/2)² − 3 y x² + y² = 9; (b) tu modelo evaluado en x = 4 (variantes A y B) coincide con el volumen medido de una caja de tu hoja (±10 %); con carta V(4) = 1,082.6. Sirve para: sección 2 de tu cuaderno (el modelo de la variante que elegiste); es la elección real del proyecto."
+  },
+  {
+   "n": 8,
+   "etapa": 2,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Entender el límite de una función en un punto con tablas y gráficas, con límites laterales, y ver el límite como la pendiente de tu caja.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-2-el-limite-de-una-funcion",
+     "tipo": "articulo",
+     "titulo": "2.2 El límite de una función",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 27,
+     "costo_usd": 0,
+     "por_que": "Agrega: concepto de límite, interpretación geométrica, límites laterales, existencia del límite y límites infinitos (3.1 y 3.2) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-013",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~1.0 h): (a) Con calculadora evalúa (V(4 + h) − V(4))/h para h = 0.01, 0.001 y 0.0001 con tu V(x) de la variante A (con otra hoja usa tu fórmula) y conjetura el límite cuando h → 0. (b) Resuelve el ejercicio 2.1 de la guía (Tema 2) sin ver la solución. (c) Escribe un ejemplo de función cuyo límite en un punto no exista porque los laterales difieren y calcula sus dos laterales. Comprueba: (a) con hoja carta obtienes 2.13, 2.589 y 2.635 (±0.005) y conjeturas 2.64; (b) igual a la SOLUCIÓN de la guía; (c) tus dos laterales son números distintos que verificaste evaluando por cada lado. Sirve para: el cociente de (a) es la pendiente de V en x = 4: en el paso 12 lo conviertes en la derivada de tu proyecto."
+  },
+  {
+   "n": 9,
+   "etapa": 2,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Calcular límites con las leyes, la factorización y los límites trigonométricos, y reconocer formas indeterminadas.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-3-las-leyes-de-los-limites",
+     "tipo": "articulo",
+     "titulo": "2.3 Las leyes de los límites",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Agrega: teoremas sobre límites, formas indeterminadas 0/0, estrategia de cálculo, el teorema del emparedado y los límites de sen x, cos x y sen x / x en 0 (3.2 y 3.4) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~1.0 h): (a) Calcula sin ver las soluciones los límites de los ejercicios 2.2 y 2.3 de la guía (Tema 2, sin regla de L’Hôpital). (b) Calcula lím sen 3x / x y lím (1 − cos x)/x² cuando x → 0, usando lím sen x / x = 1. Comprueba: (a) tus dos resultados coinciden con la SOLUCIÓN de la guía; (b) 3 y 1/2. Sirve para: las técnicas de factorización y de límites trigonométricos son las que usas en la derivada por definición (paso 12) y en la derivada del seno (paso 16)."
+  },
+  {
+   "n": 10,
+   "etapa": 2,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Calcular límites al infinito de funciones racionales y reconocer asíntotas.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-6-limites-al-infinito-y-asintotas",
+     "tipo": "articulo",
+     "titulo": "4.6 Límites al infinito y asíntotas",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: límites cuando x → ±∞ de funciones racionales y algebraicas, límites infinitos y asíntotas horizontales (3.3) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "minutos_estimado": false,
+     "tramo": "Objetivos de aprendizaje hasta ‘Determinación del comportamiento final de una función que incluye un radical’ (≈ 2,455 palabras); sin funciones trascendentes ni el trazado de gráficos con derivadas, que se ven en los pasos 25 y 26"
+    }
+   ],
+   "practica": "Haz (~1.0 h): (a) Calcula, sin calculadora, lím (3x² + 1)/(x² + 5), lím (2x + 1)/(x − 3), lím (x³ + x)/(2x³ − 1), lím (x + 1)/(x² + 1) y lím (5 − x²)/(x + 4) cuando x → ∞. (b) Calcula lím x/√(x² + 1) cuando x → ∞ y cuando x → −∞. (c) Resuelve el ejercicio 2.8 de la guía (Tema 2) sin ver la solución. Comprueba: (a) 3, 2, 1/2, 0 y −∞; (b) 1 y −1; (c) igual a la SOLUCIÓN de la guía. Sirve para: es el límite que usas para decidir la convergencia de sucesiones y series en los pasos 27 a 30."
+  },
+  {
+   "n": 11,
+   "etapa": 2,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Decidir si una función es continua en un punto o en un intervalo y usar el teorema del valor intermedio.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-4-continuidad",
+     "tipo": "articulo",
+     "titulo": "2.4 Continuidad",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: definición de continuidad en un punto y en un intervalo, continuidad lateral, teoremas sobre continuidad y teorema del valor intermedio (3.5 y el teorema de Bolzano de 5.1) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "minutos_estimado": false
+    },
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/capitulo-2",
+     "tipo": "articulo",
+     "titulo": "Clave de respuestas Capítulo 2",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega: las respuestas de los ejercicios impares de las secciones 2.2 a 2.4 para comparar tu trabajo · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-022",
+     "minutos_estimado": false,
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.0 h): (a) Decide la continuidad en un punto de 6 ejercicios impares de 2.4 sin ver la clave. (b) Decide si la función definida por tramos del ejercicio 2.4 de la guía es continua en el punto de unión, sin ver la solución. (c) Para f(x) = x² en a = 3 muestra que la continuidad equivale a que Δy = f(3 + Δx) − f(3) → 0 cuando Δx → 0 (esta forma por incrementos es el último subtema de 3.5; ningún recurso la desarrolla, la práctica la da como definición). (d) Con el teorema del valor intermedio demuestra que V(x) = 800 mL tiene solución entre x = 0.5 y x = 2 y encuéntrala por bisección con 4 pasos. Comprueba: (a) 5 de 6 coinciden con la clave del capítulo 2; (b) coincide con la SOLUCIÓN de 2.4; (c) obtienes Δy = 6Δx + Δx², que tiende a 0; (d) tu x queda entre 1.8 y 1.9 y V(x) calculada da 800 ± 5 (con carta x ≈ 1.845). Sirve para: sección 2 del cuaderno (V es continua, por eso existe el máximo del paso 23) y base de la derivada (paso 12)."
+  },
+  {
+   "n": 12,
+   "etapa": 3,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Definir la derivada como límite del cociente de incrementos, interpretarla (pendiente y razón de cambio) y calcularla desde la definición.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-1-definir-la-derivada",
+     "tipo": "articulo",
+     "titulo": "3.1 Definir la derivada",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Agrega: derivada en un punto como límite, pendiente de la tangente y razón de cambio instantánea, notaciones (4.1) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~1.0 h): (a) Calcula por definición (límite del cociente) la derivada de f(x) = 3x² − 2x y de g(x) = 1/x. (b) Desarrolla V(x) = x(27.9 − 2x)(21.6 − 2x) como polinomio y calcula V′(x) por definición. Comprueba: (a) f′(x) = 6x − 2 y g′(x) = −1/x²; (b) con hoja carta V′(x) = 12x² − 198x + 602.64 y V′(4) = 2.64, el mismo número que conjeturaste en el paso 8. Sirve para: sección 3 de tu cuaderno (la derivada de tu modelo, que se iguala a cero en el paso 23)."
+  },
+  {
+   "n": 13,
+   "etapa": 3,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Calcular la función derivada, decidir si una función es derivable, relacionar derivabilidad y continuidad y calcular derivadas de orden superior.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-2-la-derivada-como-funcion",
+     "tipo": "articulo",
+     "titulo": "3.2 La derivada como función",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: la función derivada f′, relación entre derivabilidad y continuidad, dónde falla la derivada y derivadas de orden superior (4.1, 4.5 y 4.7) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~1.0 h): (a) Calcula por definición V″ a partir de V′. (b) Calcula f′, f″ y f‴ de f(x) = x⁴. (c) Derivadas laterales: lee primero la solución del ejercicio 3.5 de la guía (Tema 3, derivadas laterales y derivabilidad) y después decide si f(x) = |x − 2| es derivable en x = 2 calculando f′₋(2) y f′₊(2). Comprueba: (a) V″(x) = 24x − 198; (b) f′ = 4x³, f″ = 12x² y f‴ = 24x; (c) f′₋(2) = −1 y f′₊(2) = 1, así que no es derivable en 2. Sirve para: V″ es la que decide en el paso 25 si x ≈ 4.03 es máximo."
+  },
+  {
+   "n": 14,
+   "etapa": 3,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Derivar sumas, productos, cocientes y potencias con las reglas de derivación.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-3-reglas-de-diferenciacion",
+     "tipo": "articulo",
+     "titulo": "3.3 Reglas de diferenciación",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Agrega: reglas de la constante, potencia, suma, múltiplo constante, producto y cociente (4.2) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "minutos_estimado": false
+    },
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/capitulo-3",
+     "tipo": "articulo",
+     "titulo": "Clave de respuestas Capítulo 3",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: las respuestas de los ejercicios impares de 3.1 a 3.6 para comparar tu trabajo · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-022",
+     "minutos_estimado": false,
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~0.75 h): (a) Deriva 8 ejercicios impares de 3.3 (4 de producto o cociente y 4 con potencias) sin ver la clave. (b) Vuelve a derivar V(x) = x(27.9 − 2x)(21.6 − 2x) con la regla del producto, sin desarrollar, y compara con tu resultado del paso 12. Comprueba: (a) al menos 7 de 8 iguales a la clave del capítulo 3; (b) los coeficientes de tu derivada coinciden con 12x² − 198x + 602.64 del paso 12 (con carta). Sirve para: confirma la derivada de tu proyecto con otro método y es la herramienta de los pasos 15 a 26."
+  },
+  {
+   "n": 15,
+   "etapa": 3,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Derivar funciones compuestas con la regla de la cadena, incluidas las potencias racionales de funciones.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-6-la-regla-de-la-cadena",
+     "tipo": "articulo",
+     "titulo": "3.6 La regla de la cadena",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 13,
+     "costo_usd": 0,
+     "por_que": "Agrega: derivada de una función compuesta y de potencias racionales de funciones (4.2 exponente racional y 4.3) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~0.75 h): (a) Deriva 8 ejercicios impares de 3.6 (4 con raíces o potencias racionales y 4 con regla de la cadena) sin ver la clave del capítulo 3 (paso 14). (b) Resuelve el ejercicio 3.3 de la guía (Tema 3, función compuesta) sin ver la solución. Comprueba: (a) al menos 7 de 8 iguales a la clave; (b) igual a la SOLUCIÓN de 3.3. Sirve para: la cadena es la herramienta de los pasos 16 a 21 (trigonométricas, implícita y razones de cambio)."
+  },
+  {
+   "n": 16,
+   "etapa": 3,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Derivar las funciones trigonométricas directas.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-5-derivadas-de-funciones-trigonometricas",
+     "tipo": "articulo",
+     "titulo": "3.5 Derivadas de funciones trigonométricas",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Agrega: derivadas de seno y coseno a partir de los límites del paso 5 y de las demás funciones trigonométricas con la regla del cociente (4.4) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-016",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~0.5 h): Deriva sen(3x²), tan(5x), sec(x²) y cos³x. Comprueba: para cada una, el cociente (f(0.5 + 0.0001) − f(0.5))/0.0001 con calculadora coincide con tu fórmula evaluada en x = 0.5 a 3 decimales. Sirve para: sec y cos aparecen en el ejercicio paramétrico del paso 19, y sen y cos son la base de la serie del paso 34."
+  },
+  {
+   "n": 17,
+   "etapa": 3,
+   "conceptos": [
+    "c17"
+   ],
+   "objetivo": "Derivar la función inversa y las funciones trigonométricas inversas.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-7-derivadas-de-funciones-inversas",
+     "tipo": "articulo",
+     "titulo": "3.7 Derivadas de funciones inversas",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: teorema de la función inversa y las derivadas de las funciones trigonométricas inversas (4.3 función inversa y 4.4) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-014",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~0.75 h): (a) Deriva arcsen 2x, arctan(x²), arccos(x/3) y x·arctan x. (b) Resuelve sin ver la solución los ejercicios 3.4 (derivada de la función inversa) y 3.7 (trigonométricas directas e inversas) de la guía (Tema 3). Comprueba: (a) el cociente (f(0.5 + 0.0001) − f(0.5))/0.0001 con calculadora coincide con tu fórmula evaluada en x = 0.5 a 3 decimales; (b) las respuestas coinciden con la SOLUCIÓN de la guía. Sirve para: completa las derivadas elementales que usas en las tangentes del paso 20 y en la serie del paso 34."
+  },
+  {
+   "n": 18,
+   "etapa": 3,
+   "conceptos": [
+    "c18"
+   ],
+   "objetivo": "Derivar una función dada en forma implícita, incluida la segunda derivada.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-8-diferenciacion-implicita",
+     "tipo": "articulo",
+     "titulo": "3.8 Diferenciación implícita",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: derivar ecuaciones donde y no está despejada, hallar pendientes de tangentes y la segunda derivada implícita (4.6 implícita y 4.7) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-017",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~0.75 h): (a) Para la curva x² + y² = 169 calcula dy/dx y d²y/dx² en el punto (5, 12). (b) Resuelve sin ver la solución el ejercicio 3.11 (derivada implícita) de la guía (Tema 3). Comprueba: (a) dy/dx = −5/12 y d²y/dx² = −169/1,728 ≈ −0.0978; (b) coincide con la SOLUCIÓN de la guía. Sirve para: es la herramienta de las razones de cambio del paso 21."
+  },
+  {
+   "n": 19,
+   "etapa": 3,
+   "conceptos": [
+    "c19"
+   ],
+   "objetivo": "Derivar funciones dadas en forma paramétrica, incluida la segunda derivada.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/7-2-calculo-de-curvas-parametricas",
+     "tipo": "articulo",
+     "titulo": "7.2 Cálculo de curvas paramétricas",
+     "autor": "OpenStax (Rice University)",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: dy/dx = y′(t)/x′(t) y la segunda derivada de una curva paramétrica (4.6 paramétrica) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 2), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-036",
+     "minutos_estimado": false,
+     "tramo": "Objetivos de aprendizaje, ‘Derivadas de ecuaciones paramétricas’ y ‘Derivadas de segundo orden’ (≈ 964 palabras); sin integrales con paramétricas, área ni longitud de arco"
+    }
+   ],
+   "practica": "Haz (~0.75 h): (a) Para x = t² − 1, y = t³ − 3t calcula dy/dx y d²y/dx² en t = 2. (b) Resuelve sin ver la solución el ejercicio 3.6 (derivadas de una función dada paramétricamente) de la guía (Tema 3). Comprueba: (a) dy/dx = 9/4 y d²y/dx² = 15/32 ≈ 0.469; (b) coincide con la SOLUCIÓN de la guía. Sirve para: completa el repertorio de derivación que usas en el análisis de V (pasos 22 a 25)."
+  },
+  {
+   "n": 20,
+   "etapa": 3,
+   "conceptos": [
+    "c20"
+   ],
+   "objetivo": "Hallar la tangente y la normal a una curva y el ángulo de intersección entre dos curvas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Udn3QvsO8qM",
+     "tipo": "video",
+     "titulo": "Ángulos entre dos curvas",
+     "autor": "Rick Math",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: el procedimiento para hallar el punto de corte, las dos pendientes y el ángulo entre curvas (4.8), que el libro base no trata · Autoridad: 9,008 vistas y 106 likes observados en la página del video (2026-12-03), publicado 2020-04-22; vigencia: tema matemático estable, no depende de una versión.",
+     "senales": {
+      "vistas": 9008,
+      "likes": 106,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-04-22"
+     },
+     "obtenido_con": "q-031",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~0.75 h): (a) Para y = x² y y = (x − 2)² halla el punto de corte, la tangente y la normal a y = x² en ese punto y el ángulo de intersección. (b) Resuelve sin ver la solución el ejercicio 3.9 (tangente y normal a una parábola) de la guía (Tema 3). Comprueba: (a) punto (1, 1), tangente y = 2x − 1, normal y − 1 = −½(x − 1) y ángulo ≈ 53.1°; (b) coincide con la SOLUCIÓN de la guía. Sirve para: es la aplicación geométrica de la derivada del programa (4.8); la pendiente de la tangente de tu V(x) la usas en el paso 25."
+  },
+  {
+   "n": 21,
+   "etapa": 3,
+   "conceptos": [
+    "c21"
+   ],
+   "objetivo": "Resolver problemas de razones de cambio de variables relacionadas y ver cómo cambia el volumen de tu caja.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-1-tasas-relacionadas",
+     "tipo": "articulo",
+     "titulo": "4.1 Tasas relacionadas",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 21,
+     "costo_usd": 0,
+     "por_que": "Agrega: razones de cambio de variables relacionadas con cadena e implícita (4.9) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-011",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~1.25 h): (a) Resuelve sin ver la solución el ejercicio 3.8 de la guía (Tema 3, razón de cambio con una persona frente a una pared). (b) Con tu caja de x = 4 (con carta la base mide 19.9 × 13.6 cm): calcula V′(2) y V′(6) de tu modelo e interprétalas en mL por cm; vierte arroz con la taza medidora a 120 mL cada 20 s durante 60 s y predice con una razón de cambio cuánto sube el nivel. Comprueba: (a) coincide con la SOLUCIÓN de la guía; (b) V′(2) = 254.64 y V′(6) = −153.36 mL por cm (carta); el nivel sube ≈ 1.33 cm en 60 s y tu regla marca entre 1.1 y 1.6 cm. Sirve para: sección 3 del cuaderno (cómo cambia el volumen de tu caja al cambiar x y al llenarla); además explícale a un familiar o compañero por qué el nivel sube a ese ritmo."
+  },
+  {
+   "n": 22,
+   "etapa": 4,
+   "conceptos": [
+    "c22"
+   ],
+   "objetivo": "Aproximar cambios con la diferencial y estimar el error de una aproximación lineal.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-2-aproximaciones-lineales-y-diferenciales",
+     "tipo": "articulo",
+     "titulo": "4.2 Aproximaciones lineales y diferenciales",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 14,
+     "costo_usd": 0,
+     "por_que": "Agrega: la diferencial dy = f′(x)dx, su interpretación geométrica y errores de aproximación (4.10) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-015",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~1.0 h): (a) En V(x) de tu proyecto (con carta) calcula dV con dx = 0.2 en x = 2 y en x = 4 y compara con el cambio real ΔV = V(x + 0.2) − V(x). (b) Diferencial de segundo orden: d²V = V″(x)·dx² (definición del programa; ningún recurso la desarrolla, la práctica la da); calcula d²V en x = 4 y comprueba que ΔV − dV ≈ d²V/2. Comprueba: (a) en x = 2: dV = 50.93 y ΔV = 47.96 (6 % de diferencia); en x = 4: dV = 0.53 y ΔV = −1.48; (b) d²V = −4.08 y ΔV − dV = −2.01 ≈ −2.04. Sirve para: sección 3 del cuaderno: la tolerancia de tu corte (cuánto cambia el volumen si te equivocas 2 mm)."
+  },
+  {
+   "n": 23,
+   "etapa": 4,
+   "conceptos": [
+    "c23"
+   ],
+   "objetivo": "Enunciar el teorema de Weierstrass y el de Bolzano y localizar los extremos de una función en un intervalo cerrado.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-3-maximos-y-minimos",
+     "tipo": "articulo",
+     "titulo": "4.3 Máximos y mínimos",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Agrega: extremos absolutos, teorema del valor extremo (el de Weierstrass), puntos críticos y método del intervalo cerrado (5.1 y 5.3) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "minutos_estimado": false
+    },
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/capitulo-4",
+     "tipo": "articulo",
+     "titulo": "Clave de respuestas Capítulo 4",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: las respuestas de los ejercicios impares de 4.1 a 4.7 para comparar tu trabajo · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-022",
+     "minutos_estimado": false,
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.0 h): (a) Halla los puntos críticos de V y su máximo absoluto en [0, 10.8] y justifica con el teorema del valor extremo que existe. (b) Resuelve sin ver la solución el ejercicio 4.1 de la guía (hipótesis de Weierstrass) y 6 ejercicios impares de 4.3. Comprueba: (a) puntos críticos x ≈ 4.03 (dentro) y x ≈ 12.47 (fuera del dominio), con V máximo ≈ 1,082.6 mL en x ≈ 4.03; (b) 4.1 igual a la SOLUCIÓN y 5 de 6 iguales a la clave del capítulo 4. Sirve para: sección 4 del cuaderno: el candidato a óptimo que construyes en el paso 26."
+  },
+  {
+   "n": 24,
+   "etapa": 4,
+   "conceptos": [
+    "c24"
+   ],
+   "objetivo": "Aplicar los teoremas de Rolle y del Valor Medio y relacionar el signo de la derivada con el crecimiento.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-4-el-teorema-del-valor-medio",
+     "tipo": "articulo",
+     "titulo": "4.4 El teorema del valor medio",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 14,
+     "costo_usd": 0,
+     "por_que": "Agrega: teorema de Rolle y del valor medio con su interpretación geométrica y la relación entre signo de la derivada y crecimiento (5.1 y 5.2) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-010",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~0.75 h): (a) Comprueba las hipótesis del teorema del valor medio para V en [2, 6] y halla el valor c. (b) Resuelve sin ver la solución los ejercicios 4.5 (valor medio) y 4.6 (Rolle) de la guía (Tema 4). Comprueba: (a) con carta c ≈ 3.85 y V′(c) = 18.64, la pendiente de la secante; (b) coinciden con la SOLUCIÓN de la guía. Sirve para: justifica por qué el signo de V′ decide dónde V crece y dónde decrece (paso 25)."
+  },
+  {
+   "n": 25,
+   "etapa": 4,
+   "conceptos": [
+    "c25"
+   ],
+   "objetivo": "Usar el signo de la primera y segunda derivada para decidir crecimiento, concavidad, extremos relativos y puntos de inflexión.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-5-las-derivadas-y-la-forma-de-un-grafico",
+     "tipo": "articulo",
+     "titulo": "4.5 Las derivadas y la forma de un gráfico",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 22,
+     "costo_usd": 0,
+     "por_que": "Agrega: criterio de la primera derivada, concavidad, puntos de inflexión y criterio de la segunda derivada (5.2 y 5.3) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-018",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~0.75 h): (a) Haz la tabla de signos de V′ y V″ en [0, 10.8]: intervalos donde crece y decrece, concavidad y punto de inflexión. (b) Resuelve sin ver la solución el ejercicio 4.8 (análisis de la variación) de la guía (Tema 4). Comprueba: (a) V crece en (0, 4.03) y decrece en (4.03, 10.8), es cóncava hacia abajo hasta x = 8.25 y hacia arriba después, con inflexión en x = 8.25; (b) coincide con la SOLUCIÓN de la guía. Sirve para: sección 4 del cuaderno: demuestra con el criterio de la segunda derivada que x ≈ 4.03 es un máximo, lo que construyes y entregas en el paso 26."
+  },
+  {
+   "n": 26,
+   "etapa": 4,
+   "conceptos": [
+    "c26"
+   ],
+   "objetivo": "Resolver un problema de optimización completo, de la fórmula a la construcción y entrega, y analizar la variación de una función.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-7-problemas-de-optimizacion-aplicados",
+     "tipo": "articulo",
+     "titulo": "4.7 Problemas de optimización aplicados",
+     "autor": "Gilbert Strang y Edwin Herman (OpenStax, Rice University)",
+     "idioma": "es",
+     "minutos": 24,
+     "costo_usd": 0,
+     "por_que": "Agrega: la estrategia de optimización (dibujo, variable, función, puntos críticos, verificación) con áreas, volúmenes y costos (5.3 problemas de aplicación y 5.4) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 1), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-018",
+     "minutos_estimado": false
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=aHnQ_N0OvLo",
+     "tipo": "video",
+     "titulo": "Optimización. Cálculo del volumen máximo de una caja sin tapa a partir de una cartulina.",
+     "autor": "a tus problemas",
+     "idioma": "es",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: la resolución completa de la caja sin tapa recortando esquinas de una cartulina de otra medida; sirve de demostración del método antes de que lo hagas con tu hoja · Autoridad: 26,388 vistas y 230 likes observados en la página del video (2026-12-03), publicado 2015-04-21; vigencia: tema matemático estable, no depende de una versión.",
+     "senales": {
+      "vistas": 26388,
+      "likes": 230,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2015-04-21"
+     },
+     "obtenido_con": "q-042",
+     "minutos_estimado": false,
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3.5 h): (a) Resuelve 2 problemas impares de 4.7 y el ejercicio 4.4 de la guía (excavación en la mina) sin ver la solución. (b) Sin plantilla, para tu variante B (otra hoja que midas, por ejemplo 21.6 × 35.6 cm; si eliges la C, A(r) = 2πr² + 710/r), escribe V(x), resuelve V′(x) = 0, descarta la raíz fuera del dominio, confirma el máximo con V″ y calcula x* y V(x*). (c) Corta tu hoja en x*, arma la caja, mide su volumen con arroz y compáralo con tu predicción. (d) Entrega la caja a tu destinatario con una hoja de una página que lleve el dibujo con las medidas de corte y pídele que la arme solo. (e) Muestra tu cuaderno (secciones 1 a 4) a un compañero y pídele que te explique con sus palabras por qué el máximo está donde V′ = 0. (f) Escribe 5 líneas: qué aprendiste y qué cambiarías. Comprueba: (a) 4.4 igual a la SOLUCIÓN de la guía y los 2 de 4.7 iguales a la clave del capítulo 4 (paso 23); (b) para hoja de 21.6 × 35.6: x* ≈ 4.36 cm y V ≈ 1,509 mL (con carta 4.03 cm y 1,082.6 mL; con la lata de 355 mL r ≈ 3.84 cm, h ≈ 7.67 cm y A ≈ 277.5 cm²); (c) tu volumen medido queda a ≤ 5 % de V(x*); (d) tu destinatario la arma sin ayuda en ≤ 5 minutos y confirma que le cabe lo que quería; (e) tu compañero explica que ahí la tangente es horizontal y que V′ cambia de signo de + a −; (f) tienes las 5 líneas escritas. Sirve para: es el cierre del proyecto (sección 4 y entrega al destinatario) y la tarea sin plantilla del tercio final: la ruta ya no te da el modelo."
+  },
+  {
+   "n": 27,
+   "etapa": 5,
+   "conceptos": [
+    "c27"
+   ],
+   "objetivo": "Decidir si una sucesión converge y si es monótona o acotada.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=uz7YxTRJuDE",
+     "tipo": "video",
+     "titulo": "Sucesiones y series infinitas. Lección 1 (Segunda parte): Sucesiones infinitas.",
+     "autor": "Juan Carlos Beltrán Beltrán (Centauro-Quirón)",
+     "idioma": "es",
+     "minutos": 29,
+     "costo_usd": 0,
+     "por_que": "Agrega: definición de sucesión, límite y convergencia, sucesiones monótonas y acotadas (6.1) · Autoridad: 13,568 vistas y 230 likes observados en la página del video (2026-12-03), publicado 2018-01-15; vigencia: tema matemático estable, no depende de una versión.",
+     "senales": {
+      "vistas": 13568,
+      "likes": 230,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018-01-15"
+     },
+     "obtenido_con": "q-030",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~0.5 h): (a) Para 5 sucesiones (aₙ = (3n² + 1)/(n² + 5), aₙ = (−1)ⁿ/n, aₙ = n/(n + 1), aₙ = 2ⁿ y aₙ = (n + 1)/(2n − 1)) decide cuáles convergen y su límite. (b) Resuelve sin ver la solución el ejercicio 5.1 de la guía (Tema 5, sucesión acotada). Comprueba: (a) convergen a 3, 0, 1 y 1/2 y la de 2ⁿ diverge; (b) coincide con la SOLUCIÓN de la guía. Sirve para: una serie es el límite de una sucesión de sumas parciales (paso 28) y los límites son los de los pasos 9 y 10."
+  },
+  {
+   "n": 28,
+   "etapa": 5,
+   "conceptos": [
+    "c28"
+   ],
+   "objetivo": "Definir una serie como límite de sumas parciales y sumar series geométricas y de sumas parciales conocidas.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-2-serie-infinita",
+     "tipo": "articulo",
+     "titulo": "5.2 Serie infinita",
+     "autor": "OpenStax (Rice University)",
+     "idioma": "es",
+     "minutos": 22,
+     "costo_usd": 0,
+     "por_que": "Agrega: definición de serie como límite de sumas parciales, propiedades (suma y múltiplo escalar), serie geométrica, telescópica y armónica (6.2 y la serie geométrica de 6.3) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 2), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-019",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~0.5 h): (a) Escribe 0.2323… como fracción con una serie geométrica y calcula Σ (2/3)ⁿ desde n = 0. (b) Resuelve sin ver la solución el ejercicio 5.5 de la guía (Tema 5, suma de una serie con sumas parciales). Comprueba: (a) 23/99 y 3; (b) coincide con la SOLUCIÓN de la guía. Sirve para: las series de los pasos 29 a 34 son sumas parciales de esta sección."
+  },
+  {
+   "n": 29,
+   "etapa": 5,
+   "conceptos": [
+    "c29"
+   ],
+   "objetivo": "Usar la prueba de divergencia y reconocer cuándo converge una serie p.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-3-las-pruebas-de-divergencia-e-integral",
+     "tipo": "articulo",
+     "titulo": "5.3 Las pruebas de divergencia e integral",
+     "autor": "OpenStax (Rice University)",
+     "idioma": "es",
+     "minutos": 3,
+     "costo_usd": 0,
+     "por_que": "Agrega: la prueba de divergencia (si aₙ no tiende a 0, la serie diverge) y el enunciado de las series p, que convergen si p > 1 (6.3 serie p); la demostración con la prueba de la integral no se pide en este curso · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 2), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-020",
+     "minutos_estimado": false,
+     "tramo": "Objetivos de aprendizaje, ‘Prueba de divergencia’ y ‘La serie p’ (≈ 535 palabras); sin prueba de la integral ni estimación de restos"
+    }
+   ],
+   "practica": "Haz (~0.5 h): Clasifica como convergentes o divergentes Σ 1/n², Σ 1/√n y Σ n/(n + 1) y escribe el criterio que usaste en cada una. Comprueba: convergente (serie p con p = 2), divergente (serie p con p = 1/2) y divergente por la prueba de divergencia (el término tiende a 1). Sirve para: la serie p y la prueba de divergencia son las referencias del paso 30."
+  },
+  {
+   "n": 30,
+   "etapa": 5,
+   "conceptos": [
+    "c30"
+   ],
+   "objetivo": "Aplicar los criterios de comparación directa y por límite a series de términos positivos.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-4-pruebas-de-comparacion",
+     "tipo": "articulo",
+     "titulo": "5.4 Pruebas de comparación",
+     "autor": "OpenStax (Rice University)",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: prueba de comparación directa y por límite con series geométricas y p (6.4 criterio de comparación) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 2), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-034",
+     "minutos_estimado": false,
+     "tramo": "Toda la sección; omite el ejemplo con ln n (ese límite queda fuera de este curso)"
+    }
+   ],
+   "practica": "Haz (~0.75 h): (a) Clasifica Σ 1/(n² + 3n) y Σ (2n + 1)/(n³ + 4) y escribe el criterio que usaste en cada una. (b) Resuelve sin ver la solución el ejercicio 5.3 de la guía (Tema 5, criterio de comparación). Comprueba: (a) convergente por comparación con 1/n² y convergente por comparación por límite con 1/n²; (b) coincide con la SOLUCIÓN de 5.3. Sirve para: es el primer criterio del programa para series de términos positivos (6.4); el paso 31 agrega el del cociente."
+  },
+  {
+   "n": 31,
+   "etapa": 5,
+   "conceptos": [
+    "c31"
+   ],
+   "objetivo": "Aplicar el criterio del cociente de D’Alembert.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-6-criterios-del-cociente-y-la-raiz",
+     "tipo": "articulo",
+     "titulo": "5.6 Criterios del cociente y la raíz",
+     "autor": "OpenStax (Rice University)",
+     "idioma": "es",
+     "minutos": 14,
+     "costo_usd": 0,
+     "por_que": "Agrega: criterio del cociente (D’Alembert) con factoriales y exponenciales (6.4) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 2), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-020",
+     "minutos_estimado": false,
+     "tramo": "Solo ‘Criterio del cociente’ y su ejemplo; omite el criterio de la raíz y ‘Elegir una prueba de convergencia’"
+    }
+   ],
+   "practica": "Haz (~0.5 h): (a) Con el criterio del cociente decide Σ 2ⁿ/n!, Σ n²/3ⁿ y Σ n!/10ⁿ. (b) Resuelve sin ver la solución el ejercicio 5.4 de la guía (Tema 5, D’Alembert). Comprueba: (a) converge, converge, diverge; (b) coincide con la SOLUCIÓN de la guía. Sirve para: el criterio del cociente es la herramienta del radio de convergencia del paso 33."
+  },
+  {
+   "n": 32,
+   "etapa": 5,
+   "conceptos": [
+    "c32"
+   ],
+   "objetivo": "Aplicar el criterio de Leibniz a series de signos alternados y distinguir convergencia absoluta de condicional.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-5-series-alternadas",
+     "tipo": "articulo",
+     "titulo": "5.5 Series alternadas",
+     "autor": "OpenStax (Rice University)",
+     "idioma": "es",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: criterio de Leibniz, convergencia absoluta y condicional (6.5); idea distinta al cociente · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 2), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-020",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~0.75 h): (a) Clasifica Σ (−1)ⁿ/n, Σ (−1)ⁿ/n² y Σ (−1)ⁿ/√n como absolutamente convergente, condicionalmente convergente o divergente. (b) Resuelve sin ver la solución el ejercicio 5.6 de la guía (Tema 5, Leibniz). Comprueba: (a) condicional, absoluta, condicional; (b) coincide con la SOLUCIÓN de la guía. Sirve para: en los extremos del intervalo de convergencia del paso 33 se necesita decidir entre convergencia absoluta, condicional y divergencia."
+  },
+  {
+   "n": 33,
+   "etapa": 5,
+   "conceptos": [
+    "c33"
+   ],
+   "objetivo": "Hallar el radio y el intervalo de convergencia de una serie de potencias.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/6-1-series-y-funciones-de-potencia",
+     "tipo": "articulo",
+     "titulo": "6.1 Series y funciones de potencia",
+     "autor": "OpenStax (Rice University)",
+     "idioma": "es",
+     "minutos": 13,
+     "costo_usd": 0,
+     "por_que": "Agrega: series de potencias de x y de x − a, radio e intervalo de convergencia con el cociente (6.6) · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 2), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-035",
+     "minutos_estimado": false
+    }
+   ],
+   "practica": "Haz (~0.75 h): (a) Halla el intervalo de convergencia de Σ xⁿ/n y de Σ (x − 1)ⁿ/n!. (b) Resuelve sin ver la solución los ejercicios 5.10 y 5.13 de la guía (Tema 5). Comprueba: (a) [−1, 1) y (−∞, ∞); (b) iguales a la SOLUCIÓN de la guía. Sirve para: es el paso previo a desarrollar funciones en serie (paso 34)."
+  },
+  {
+   "n": 34,
+   "etapa": 5,
+   "conceptos": [
+    "c34"
+   ],
+   "objetivo": "Desarrollar funciones como serie de Maclaurin y de Taylor y comprobar todo el curso con un examen sin plantilla.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/6-3-series-de-taylor-y-maclaurin",
+     "tipo": "articulo",
+     "titulo": "6.3 Series de Taylor y Maclaurin",
+     "autor": "OpenStax (Rice University)",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega: polinomios y series de Taylor y Maclaurin, el residuo y el desarrollo de sen x y cos x (6.7); idea distinta al radio de convergencia · Autoridad: OpenStax, editorial universitaria abierta de Rice University; es el libro base de la ruta (Cálculo vol. 2), declarado para pasar el 40 % de un autor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-021",
+     "minutos_estimado": false,
+     "tramo": "Objetivos de aprendizaje hasta ‘Convergencia de las series de Taylor’ (≈ 2,957 palabras); sin ejercicios ni proyecto; los ejemplos con eˣ suponen que su derivada es eˣ (sección 3.9, fuera del programa): úsalos solo para ver el procedimiento"
+    }
+   ],
+   "practica": "Haz (~1.75 h): (a) Escribe la serie de Maclaurin de sen x (4 términos no nulos) y úsala para estimar sen(0.5); resuelve el ejercicio 5.8 de la guía. (b) Examen sin plantilla de 90 minutos, sin apuntes ni libro: elige un ejercicio de cada Tema (1 a 5) de la guía que no hayas hecho, resuélvelos a tiempo y califícate con la SOLUCIÓN impresa. Comprueba: (a) 0.5 − 0.5³/6 + 0.5⁵/120 − 0.5⁷/5040 = 0.4794255 y difiere de sen(0.5) de la calculadora en menos de 0.000001, y 5.8 igual a la SOLUCIÓN; (b) al menos 4 de 5 ejercicios coinciden con la SOLUCIÓN impresa. Sirve para: cierra el programa (6.7) y es la tarea comparable sin plantilla que mezcla funciones, límites, derivadas, variación y series de los pasos 3, 8, 14, 25 y 31."
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "ninguno: es el primer paso"
+   ],
+   "visto_en": [
+    "no requiere recurso previo"
+   ]
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "regla, taza medidora y una hoja carta (material cotidiano)",
+    "qué es una tangente, una velocidad y un área"
+   ],
+   "visto_en": [
+    "material cotidiano",
+    "paso 2 · OpenStax 2.1 (explica los tres problemas); geometría de bachillerato (nivel de entrada)"
+   ]
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "dominio y recorrido, composición, paridad",
+    "evaluar V(x) = x(27.9 − 2x)(21.6 − 2x) con una calculadora",
+    "graficar puntos"
+   ],
+   "visto_en": [
+    "paso 3 · OpenStax 1.1 (definición, dominio, composición, funciones pares e impares)",
+    "la fórmula de V(x) viene dada en la práctica; el paso 7 formula el modelo",
+    "graficar puntos es de bachillerato (nivel de entrada)"
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "definición de función y de recorrido"
+   ],
+   "visto_en": [
+    "paso 3 · OpenStax 1.1 (definición de función, dominio y recorrido)"
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "función inversa y composición",
+    "biyectividad",
+    "evaluar V(x)"
+   ],
+   "visto_en": [
+    "paso 5 · OpenStax 1.4 (inversa y composición)",
+    "paso 4 · video de profe Alex (definiciones de inyectiva, suprayectiva y biyectiva)",
+    "paso 3 · V(x) y composición de OpenStax 1.1"
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "funciones polinomiales, racionales y trigonométricas",
+    "dominio de una función"
+   ],
+   "visto_en": [
+    "paso 6 · OpenStax 1.2 (las clases se definen ahí)",
+    "paso 3 · OpenStax 1.1 (dominio)"
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "eliminar el parámetro",
+    "modelar un rectángulo inscrito y una sombra con triángulos semejantes",
+    "área del cilindro 2πr² + 2πrh y V = πr²h (variante C)",
+    "clases de funciones"
+   ],
+   "visto_en": [
+    "paso 7 · OpenStax 7.1 (Eliminar el parámetro)",
+    "triángulos semejantes, áreas y volúmenes: geometría de bachillerato (nivel de entrada)",
+    "paso 6 · OpenStax 1.2 y sus ejercicios 1.11 y 1.12 de la guía",
+    "paso 3 · V(x) para comparar con la caja medida del paso 2"
+   ]
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "tabla numérica de un cociente incremental",
+    "gráfica de una función",
+    "V(x)"
+   ],
+   "visto_en": [
+    "paso 8 · OpenStax 2.2 (tablas, gráficas y laterales)",
+    "paso 3 · V(x)",
+    "evaluar con calculadora: bachillerato (nivel de entrada)"
+   ]
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "límite en un punto y límites laterales",
+    "factorización de polinomios e identidades trigonométricas"
+   ],
+   "visto_en": [
+    "paso 8 · OpenStax 2.2",
+    "paso 9 · OpenStax 2.3 (leyes, factorización y emparedado)",
+    "factorización e identidades: bachillerato (nivel de entrada)"
+   ]
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "límite de un cociente de polinomios",
+    "valor absoluto y raíz cuadrada"
+   ],
+   "visto_en": [
+    "paso 9 · OpenStax 2.3 (leyes de los límites)",
+    "paso 10 · OpenStax 4.6 (comportamiento final)",
+    "paso 3 · OpenStax 1.1 (valor absoluto)"
+   ]
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "límites laterales y leyes de los límites",
+    "bisección con V(x)",
+    "la forma por incrementos de la continuidad (dada en la práctica)"
+   ],
+   "visto_en": [
+    "paso 8 · OpenStax 2.2 (laterales)",
+    "paso 9 · OpenStax 2.3",
+    "paso 11 · OpenStax 2.4 (continuidad y valor intermedio)",
+    "el equivalente por incrementos no tiene recurso: la práctica lo da como definición"
+   ]
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "límite del cociente incremental",
+    "expandir V(x)",
+    "factorización"
+   ],
+   "visto_en": [
+    "paso 8 · OpenStax 2.2 (cociente incremental numérico)",
+    "paso 9 · OpenStax 2.3 (factorización)",
+    "paso 12 · OpenStax 3.1"
+   ]
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "derivada por definición",
+    "continuidad",
+    "derivadas laterales"
+   ],
+   "visto_en": [
+    "paso 12 · OpenStax 3.1",
+    "paso 11 · OpenStax 2.4",
+    "paso 13 · OpenStax 3.2 (derivabilidad y continuidad, derivadas de orden superior) y solución del ejercicio 3.5 de la guía"
+   ]
+  },
+  {
+   "paso": 14,
+   "usa": [
+    "derivada por definición",
+    "derivada de V",
+    "regla de la potencia"
+   ],
+   "visto_en": [
+    "paso 12 · OpenStax 3.1",
+    "paso 14 · OpenStax 3.3 (reglas)",
+    "V′ del paso 12 para comparar"
+   ]
+  },
+  {
+   "paso": 15,
+   "usa": [
+    "regla del producto y del cociente",
+    "potencias racionales"
+   ],
+   "visto_en": [
+    "paso 14 · OpenStax 3.3",
+    "paso 15 · OpenStax 3.6 (cadena y potencias racionales)"
+   ]
+  },
+  {
+   "paso": 16,
+   "usa": [
+    "límites de sen x / x y (1 − cos x) / x",
+    "regla de la cadena y del cociente",
+    "identidades trigonométricas"
+   ],
+   "visto_en": [
+    "paso 9 · OpenStax 2.3 (límites trigonométricos)",
+    "paso 15 · OpenStax 3.6 y paso 14 · OpenStax 3.3",
+    "paso 16 · OpenStax 3.5",
+    "identidades trigonométricas: bachillerato (nivel de entrada)"
+   ]
+  },
+  {
+   "paso": 17,
+   "usa": [
+    "función inversa",
+    "cadena",
+    "derivadas trigonométricas"
+   ],
+   "visto_en": [
+    "paso 5 · OpenStax 1.4 (inversa y trigonométricas inversas)",
+    "paso 15 · OpenStax 3.6",
+    "paso 16 · OpenStax 3.5",
+    "paso 17 · OpenStax 3.7"
+   ]
+  },
+  {
+   "paso": 18,
+   "usa": [
+    "cadena y producto",
+    "derivar y como función de x"
+   ],
+   "visto_en": [
+    "paso 15 · OpenStax 3.6",
+    "paso 14 · OpenStax 3.3",
+    "paso 18 · OpenStax 3.8"
+   ]
+  },
+  {
+   "paso": 19,
+   "usa": [
+    "derivada implícita",
+    "curvas paramétricas",
+    "sec t y cos t (ejercicio 3.6 de la guía)",
+    "cociente"
+   ],
+   "visto_en": [
+    "paso 18 · OpenStax 3.8",
+    "paso 7 · OpenStax 7.1 (curvas paramétricas)",
+    "paso 16 · OpenStax 3.5 (derivada de sec)",
+    "paso 19 · OpenStax 7.2 (tramo de derivadas y de segundo orden)"
+   ]
+  },
+  {
+   "paso": 20,
+   "usa": [
+    "derivadas de polinomios",
+    "pendiente y ecuación de una recta",
+    "fórmula del ángulo entre rectas a partir de dos pendientes"
+   ],
+   "visto_en": [
+    "paso 12 · OpenStax 3.1 (pendiente de la tangente)",
+    "paso 14 · OpenStax 3.3",
+    "paso 20 · video Rick Math (ángulo entre curvas)",
+    "normal = recta perpendicular a la tangente: pendiente −1/m, geometría analítica de bachillerato (nivel de entrada), con el ejemplo resuelto 3.9 de la guía"
+   ]
+  },
+  {
+   "paso": 21,
+   "usa": [
+    "derivación implícita",
+    "regla de la cadena",
+    "volumen de un prisma",
+    "interpretar V′ en mL por cm",
+    "medir con regla"
+   ],
+   "visto_en": [
+    "paso 18 · OpenStax 3.8 y paso 15 · OpenStax 3.6",
+    "paso 21 · OpenStax 4.1",
+    "V′ del paso 12 o 14",
+    "volumen de un prisma: geometría de bachillerato (nivel de entrada)"
+   ]
+  },
+  {
+   "paso": 22,
+   "usa": [
+    "derivada de V",
+    "V″",
+    "evaluar con calculadora"
+   ],
+   "visto_en": [
+    "V′ y V″ de los pasos 12 y 13",
+    "paso 22 · OpenStax 4.2 (diferencial)",
+    "la fórmula d²y = f″dx² no la desarrolla ningún recurso: la práctica la da"
+   ]
+  },
+  {
+   "paso": 23,
+   "usa": [
+    "derivada y puntos donde se anula",
+    "continuidad en un intervalo cerrado",
+    "resolver una ecuación cuadrática"
+   ],
+   "visto_en": [
+    "paso 12 y 14 · derivada de V",
+    "paso 11 · OpenStax 2.4 (continuidad en [a, b])",
+    "paso 23 · OpenStax 4.3 (puntos críticos, teorema del valor extremo y método del intervalo cerrado)",
+    "fórmula cuadrática: álgebra de bachillerato (nivel de entrada)"
+   ]
+  },
+  {
+   "paso": 24,
+   "usa": [
+    "continuidad y derivabilidad (hipótesis)",
+    "signo de V′",
+    "puntos críticos"
+   ],
+   "visto_en": [
+    "paso 11 · OpenStax 2.4",
+    "paso 13 · OpenStax 3.2",
+    "paso 23 · OpenStax 4.3",
+    "paso 24 · OpenStax 4.4"
+   ]
+  },
+  {
+   "paso": 25,
+   "usa": [
+    "hipótesis y conclusión del TVM",
+    "signo de V′ y V″",
+    "punto de inflexión"
+   ],
+   "visto_en": [
+    "paso 24 · OpenStax 4.4",
+    "paso 13 · V″",
+    "paso 25 · OpenStax 4.5"
+   ]
+  },
+  {
+   "paso": 26,
+   "usa": [
+    "estrategia de optimización",
+    "V′ = 0 y criterio de la segunda derivada",
+    "medir volumen con arroz",
+    "hoja de instrucciones con dibujo y medidas"
+   ],
+   "visto_en": [
+    "paso 26 · OpenStax 4.7 y el video a tus problemas",
+    "paso 25 · OpenStax 4.5 (segunda derivada)",
+    "paso 23 · OpenStax 4.3 (puntos críticos)",
+    "paso 2 · método de medición con taza medidora"
+   ]
+  },
+  {
+   "paso": 27,
+   "usa": [
+    "límites de racionales",
+    "límite al infinito"
+   ],
+   "visto_en": [
+    "paso 10 · OpenStax 4.6 (límites al infinito)",
+    "paso 9 · OpenStax 2.3",
+    "paso 27 · video Centauro-Quirón (sucesiones)"
+   ]
+  },
+  {
+   "paso": 28,
+   "usa": [
+    "límite de una sucesión",
+    "suma geométrica",
+    "sumas parciales"
+   ],
+   "visto_en": [
+    "paso 27 · video Centauro-Quirón (sucesiones)",
+    "paso 28 · OpenStax 5.2 (serie, geométrica, telescópica y armónica)"
+   ]
+  },
+  {
+   "paso": 29,
+   "usa": [
+    "serie como límite de sumas parciales",
+    "serie geométrica",
+    "límite de un término general"
+   ],
+   "visto_en": [
+    "paso 28 · OpenStax 5.2",
+    "paso 10 · OpenStax 4.6",
+    "paso 29 · OpenStax 5.3 (tramo)"
+   ]
+  },
+  {
+   "paso": 30,
+   "usa": [
+    "serie p (enunciado)",
+    "prueba de divergencia",
+    "límite de cocientes de polinomios"
+   ],
+   "visto_en": [
+    "paso 29 · OpenStax 5.3 (tramo)",
+    "paso 10 · OpenStax 4.6",
+    "paso 28 · OpenStax 5.2 (serie geométrica)",
+    "paso 30 · OpenStax 5.4"
+   ]
+  },
+  {
+   "paso": 31,
+   "usa": [
+    "factoriales",
+    "comparación y series p",
+    "límite de un cociente"
+   ],
+   "visto_en": [
+    "factoriales: se definen dentro de OpenStax 5.2 y 5.6",
+    "paso 29 · OpenStax 5.3 (tramo) y paso 30 · OpenStax 5.4",
+    "paso 31 · OpenStax 5.6 (tramo del cociente)"
+   ]
+  },
+  {
+   "paso": 32,
+   "usa": [
+    "serie p",
+    "convergencia de una serie",
+    "valor absoluto"
+   ],
+   "visto_en": [
+    "paso 29 · OpenStax 5.3 (tramo)",
+    "paso 28 · OpenStax 5.2",
+    "paso 32 · OpenStax 5.5",
+    "paso 3 · OpenStax 1.1 (valor absoluto)"
+   ]
+  },
+  {
+   "paso": 33,
+   "usa": [
+    "criterio del cociente",
+    "convergencia absoluta",
+    "series geométricas"
+   ],
+   "visto_en": [
+    "paso 31 · OpenStax 5.6 (tramo del cociente)",
+    "paso 32 · OpenStax 5.5",
+    "paso 28 · OpenStax 5.2",
+    "paso 33 · OpenStax 6.1"
+   ]
+  },
+  {
+   "paso": 34,
+   "usa": [
+    "intervalo de convergencia con el cociente",
+    "derivadas sucesivas de sen x",
+    "examen sin plantilla que mezcla los pasos 3 a 33"
+   ],
+   "visto_en": [
+    "paso 33 · OpenStax 6.1 y paso 34 · OpenStax 6.3 (tramo)",
+    "paso 31 · OpenStax 5.6 (cociente)",
+    "paso 16 · OpenStax 3.5 (derivadas de sen y cos)",
+    "la derivada de eˣ aparece en ejemplos de 6.3 pero la práctica no la usa"
+   ]
+  }
+ ],
+ "horas_totales": 43.5,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "OpenStax Cálculo Volumen 1 derivadas límites sección",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-6-limites-al-infinito-y-asintotas",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/prefacio",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-1-definir-la-derivada",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-8-la-regla-de-lhopital",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-3-las-leyes-de-los-limites",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-3-maximos-y-minimos",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-1-un-repaso-previo-del-calculo",
+    "https://openstax.org/details/books/calculus-volume-1",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-conceptos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-2-la-derivada-como-funcion"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "Khan Academy en español cálculo diferencial definición de la derivada límites",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.khanacademy.org/math/differential-calculus/taking-derivatives",
+    "https://es.khanacademy.org/math/calculus-all-old/taking-derivatives-calc",
+    "https://es.khanacademy.org/math/ap-calculus-ab/ab-differentiation-1-new/ab-2-2/v/calculus-derivatives-1-new-hd-version",
+    "https://es.khanacademy.org/math/ap-calculus-ab/ab-differentiation-1-new",
+    "https://es.khanacademy.org/math/ap-calculus-ab/ab-differentiation-1-new/ab-2-2/v/alternate-form-of-the-derivative",
+    "https://es.khanacademy.org/math/differential-calculus/derivative-intro-dc/using-the-formal-definition-of-derivative-dc/v/tangent-slope-as-limiting-value-of-secant-slope-example-3",
+    "https://es.khanacademy.org/math/calculus-all-old/taking-derivatives-calc/basic-differentiation-rules-calc/v/basic-differentiation-rules",
+    "https://es.khanacademy.org/math/differential-calculus/dc-context-app",
+    "https://es.khanacademy.org/math/ap-calculus-ab/ab-differentiation-1-new/ab-2-1/v/derivative-as-a-concept",
+    "https://es.khanacademy.org/math/differential-calculus/dc-limits"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "curso gratuito cálculo diferencial constancia gratis en línea México",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://edutin.com/curso-de-Calculo-diferencial-365",
+    "https://edutin.com/curso-de-la-regla-de-lhopital-3470",
+    "https://www.edx.org/es/es/aprende/calculo",
+    "https://edutin.com/curso-de-Calculo-diferencial",
+    "https://edutin.com/curso-de-derivadas-3468",
+    "https://edutin.com/curso-de-calculo-diferencial-limites-especiales-3406",
+    "https://alison.com/es/curso/calculo-diferencial-para-principiantes",
+    "https://edx.org/es/course/calculo-diferencial-galileox-cmath001rx",
+    "https://alison.com/es/verificar/e0a8de1018",
+    "https://www.edx.org/es/aprende/calculo",
+    "https://coursera.org/learn/calculo-diferencial",
+    "https://alison.com/es/curso/clep-calculus-limites-calculo-diferencial-y-aplicaciones",
+    "https://alison.com/es/curso/calculo-clep-limites-calculo-diferencial-y-aplicaciones",
+    "https://itcampeche.edu.mx/wp-content/uploads/2026/04/CALCULO-DIF.pdf",
+    "https://www.coursera.org/lecture/calculo-diferencial/introduccion-EKnil",
+    "https://dgesum.sep.gob.mx/storage/recursos/planes2022/4Q1I7ezGu3-4944.pdf"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "Facultad de Ingeniería UNAM cálculo diferencial apuntes cuaderno de ejercicios con respuestas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dgire.unam.mx/images/planes/lic/16/1108.pdf",
+    "https://vueltaescuela.dgire.unam.mx/images/planes/lic/51/1108.pdf",
+    "https://profesores.dcb.unam.mx/aliciapr/calcygeom_archivos/apuntes_alumnosCYG.pdf",
+    "https://dcb.ingenieria.unam.mx/wp-content/themes/tempera-child/RegularizacionAcademica/Documentos/32_CD.pdf",
+    "https://www.ingenieria.unam.mx/ccic/assets/docs/calculogeo.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000608929/3/0608929.pdf",
+    "https://www.economia.unam.mx/suayed/20271/Dosificacion1/0211-9122.pdf",
+    "https://dgire.unam.mx/images/guiasexam/1501.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000289226/3/289226.pdf",
+    "https://www.sites.google.com/site/webasigjesusapr/home/asignaturas/calculo-diferencial",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000623326/3/0623326.pdf",
+    "https://dgire.unam.mx/images/guiasexam/1601.pdf",
+    "https://prometeo.matem.unam.mx/recursos/VariosNiveles/iCartesiLibri/pdfs/Calculo_Diferencial_e_Integral_I.pdf",
+    "https://ri-ng.uaq.mx/jspui/bitstream/123456789/3913/1/RI006923.pdf",
+    "https://ri-ng.uaq.mx/jspui/bitstream/123456789/3916/1/RI006925A.pdf",
+    "https://prometeo.matem.unam.mx/recursos/VariosNiveles/iCartesiLibri/pdfs/Calculo_1_Interactivo.pdf",
+    "https://uanl.mx/wp-content/uploads/2024/11/Calculo-diferencial_2024_ING.pdf"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "Historia del cálculo Newton Leibniz importancia y aplicaciones del cálculo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=OyFQi0yfsjo",
+    "https://www.youtube.com/watch?v=kxKFgivP_Ow",
+    "https://www.youtube.com/watch?v=nHcmJUMVv8I",
+    "https://www.youtube.com/watch?v=8peKjQdVMOM",
+    "https://www.youtube.com/watch?v=Rp14SbxdUJo",
+    "https://www.youtube.com/watch?v=0ZOGpMVUjV0",
+    "https://arxiv.org/pdf/1812.00226",
+    "https://arxiv.org/pdf/1205.0174",
+    "https://arxiv.org/pdf/1207.0696"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "https://dgire.unam.mx/images/planes/lic/16/1108.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-007",
+   "consulta": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/prefacio",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/1-introduccion"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "Cálculo volumen 1 1.1 Revisión de funciones dominio rango función par impar valor absoluto composición",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/1-1-repaso-de-las-funciones",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/1-terminos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/1-conceptos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/1-2-clases-basicas-de-funciones",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/capitulo-1",
+    "https://openstax.org/books/prec%C3%A1lculo-2ed/pages/1-conceptos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/1-ejercicios-de-repaso",
+    "https://openstax.org/books/prec%C3%A1lculo-2ed/pages/1-1-funciones-y-notacion-de-funciones",
+    "https://arxiv.org/pdf/2404.11626"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "Cálculo volumen 1 1.4 Funciones inversas funciones trigonométricas inversas uno a uno",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/b-tabla-de-derivadas",
+    "https://openstax.org/books/prec%C3%A1lculo-2ed/pages/6-3-funciones-trigonometricas-inversas",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/a-tabla-de-integrales",
+    "https://arxiv.org/pdf/1905.10438",
+    "https://openstax.org/books/prec%C3%A1lculo-2ed/pages/6-conceptos-clave"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "Cálculo volumen 1 2.2 El límite de una función 2.4 Continuidad teorema del valor intermedio",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/indice",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-4-continuidad",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/5-3-el-teorema-fundamental-del-calculo",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-4-el-teorema-del-valor-medio",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-ejercicios-de-repaso",
+    "https://openstax.org/books/prec%C3%A1lculo-2ed/pages/12-3-continuidad",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-terminos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-conceptos-clave",
+    "https://arxiv.org/pdf/2005.13259"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "Cálculo volumen 1 3.3 Reglas de diferenciación 3.4 La derivada como tasa de cambio 3.5 derivadas de funciones trigonométricas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-3-reglas-de-diferenciacion",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-conceptos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-1-definir-la-derivada",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-6-la-regla-de-la-cadena",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-1-tasas-relacionadas",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-introduccion",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-9-derivadas-de-funciones-exponenciales-y-logaritmicas",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-2-la-derivada-como-funcion",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-terminos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-1-un-repaso-previo-del-calculo"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "Cálculo volumen 1 1.3 Funciones trigonométricas 1.4 Funciones inversas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/1-conceptos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/1-4-funciones-inversas",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/indice",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/1-introduccion",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/b-tabla-de-derivadas",
+    "https://openstax.org/books/calculus-volume-1/pages/1-4-inverse-functions",
+    "https://openstax.org/books/calculus-volume-1/pages/1-introduction",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/1-terminos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/1-ecuaciones-clave"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "Cálculo volumen 1 2.2 El límite de una función límites laterales límites infinitos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-2-el-limite-de-una-funcion",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-6-limites-al-infinito-y-asintotas",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-5-la-definicion-precisa-de-un-limite",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-ecuaciones-clave",
+    "https://openstax.org/books/calculus-volume-1/pages/4-6-limits-at-infinity-and-asymptotes",
+    "https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-terminos-clave",
+    "https://openstax.org/books/prec%C3%A1lculo-2ed/pages/12-1-hallar-los-limites-enfoques-numericos-y-graficos",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-conceptos-clave",
+    "https://openstax.org/books/calculus-volume-1/pages/2-key-equations"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "Cálculo volumen 1 3.4 Las derivadas como tasas de cambio 3.5 Derivadas de funciones trigonométricas 3.7 Derivadas de funciones inversas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-7-derivadas-de-funciones-inversas",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/indice",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-1-tasas-relacionadas",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-1-definir-la-derivada",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-2-la-derivada-como-funcion",
+    "https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-6-la-regla-de-la-cadena",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-1-un-repaso-previo-del-calculo",
+    "https://openstax.org/books/calculus-volume-1/pages/b-table-of-derivatives",
+    "https://openstax.org/books/prec%C3%A1lculo-2ed/pages/12-4-derivadas"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "Cálculo volumen 1 4.2 Aproximaciones lineales y diferenciales 4.5 Derivadas y la forma de un gráfico 4.7 Problemas de optimización",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-2-aproximaciones-lineales-y-diferenciales",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-conceptos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-introduccion",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/indice",
+    "https://openstax.org/books/calculus-volume-1/pages/index",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-ejercicios-de-repaso",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-conceptos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-3-reglas-de-diferenciacion",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/prefacio",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-2-la-derivada-como-funcion"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "Cálculo volumen 1 3.5 Derivadas de funciones trigonométricas seno coseno",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-5-derivadas-de-funciones-trigonometricas",
+    "https://openstax.org/books/calculus-volume-1/pages/3-5-derivatives-of-trigonometric-functions",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-conceptos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/b-tabla-de-derivadas",
+    "https://openstax.org/books/calculus-volume-1/pages/b-table-of-derivatives",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-6-la-regla-de-la-cadena",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-7-derivadas-de-funciones-inversas",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/6-9-calculo-de-las-funciones-hiperbolicas",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-ejercicios-de-repaso",
+    "https://openstax.org/books/prec%C3%A1lculo-2ed/pages/5-3-las-otras-funciones-trigonometricas"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "Cálculo volumen 1 3.8 Diferenciación implícita derivadas de orden superior",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-8-diferenciacion-implicita",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-conceptos-clave",
+    "https://openstax.org/books/calculus-volume-1/pages/3-8-implicit-differentiation",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/indice",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-terminos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-2-la-derivada-como-funcion",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-introduccion",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-5-derivadas-de-funciones-trigonometricas",
+    "https://openstax.org/books/calculus-volume-1/pages/3-introduction",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/6-9-calculo-de-las-funciones-hiperbolicas"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "Cálculo volumen 1 4.5 Las derivadas y la forma de un gráfico 4.3 Máximos y mínimos 4.7 Problemas de optimización",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-introduccion",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-7-problemas-de-optimizacion-aplicados",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-5-las-derivadas-y-la-forma-de-un-grafico",
+    "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph",
+    "https://openstax.org/books/calculus-volume-1/pages/4-introduction",
+    "https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima",
+    "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems",
+    "https://openstax.org/books/calculus-volume-1/pages/index",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/3-conceptos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/4-ejercicios-de-repaso"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "Cálculo volumen 2 5.1 Secuencias 5.2 Series infinitas serie geométrica",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-2-serie-infinita",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-1-secuencias",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-conceptos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/indice",
+    "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-terminos-clave",
+    "https://openstax.org/books/calculus-volume-2/pages/5-1-sequences",
+    "https://openstax.org/books/calculus-volume-2/pages/index"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "Cálculo volumen 2 5.3 El criterio de divergencia y de la integral 5.4 Pruebas de comparación 5.5 Series alternas 5.6 Pruebas de la razón y de la raíz",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-6-criterios-del-cociente-y-la-raiz",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-3-las-pruebas-de-divergencia-e-integral",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-terminos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-conceptos-clave",
+    "https://openstax.org/books/calculus-volume-2/pages/5-6-ratio-and-root-tests",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-5-series-alternadas",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-ecuaciones-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/capitulo-5",
+    "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "https://openstax.org/books/calculus-volume-2/pages/5-key-terms"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "Cálculo volumen 2 6.1 Series de potencias y funciones 6.3 Series de Taylor y Maclaurin",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/6-3-series-de-taylor-y-maclaurin",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/6-conceptos-clave",
+    "https://openstax.org/books/calculus-volume-2/pages/6-key-concepts",
+    "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/6-introduccion",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/indice",
+    "https://openstax.org/books/calculus-volume-2/pages/6-introduction",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/6-terminos-clave",
+    "https://openstax.org/books/calculus-volume-2/pages/index",
+    "https://openstax.org/books/calculus-volume-2/pages/6-key-terms"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "Cálculo volumen 1 Clave de respuestas Capítulo 3 Capítulo 4 Capítulo 2",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/capitulo-2",
+    "https://openstax.org/books/calculus-volume-1/pages/chapter-2",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/capitulo-4",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/capitulo-2",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/capitulo-3",
+    "https://openstax.org/books/calculus-volume-1/pages/chapter-4",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-ecuaciones-clave",
+    "https://openstax.org/books/calculus-volume-1/pages/chapter-3",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/capitulo-4",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/2-terminos-clave"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "Cálculo volumen 2 Clave de respuestas Capítulo 5 Capítulo 6 series",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/capitulo-6",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/capitulo-5",
+    "https://openstax.org/books/calculus-volume-2/pages/chapter-6",
+    "https://openstax.org/books/calculus-volume-2/pages/chapter-5",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-ecuaciones-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-terminos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-6-criterios-del-cociente-y-la-raiz",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/6-conceptos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/6-terminos-clave",
+    "https://openstax.org/books/precalculus-2e/pages/chapter-5"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "función inyectiva suprayectiva biyectiva explicación ejemplos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=V_KG0prKjj4",
+    "https://www.youtube.com/watch?v=4zmLsudDHLU",
+    "https://www.youtube.com/watch?v=xhBWUbY1VrM&pp=0gcJCfwAo7VqN5tD",
+    "https://www.youtube.com/watch?v=XXzsOT5cIAM",
+    "https://www.youtube.com/watch?v=pdtSzLBYhcQ",
+    "https://www.youtube.com/watch?v=oX5gNhxTFW8",
+    "https://www.youtube.com/watch?v=Pkc4YEV5AL4",
+    "https://www.youtube.com/watch?v=OwEGVUzBI70",
+    "https://www.youtube.com/watch?v=SPIE0eF74-c",
+    "https://www.youtube.com/watch?v=MpFb7p-jh90"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "Cálculo 1 límites concepto intuitivo límites laterales indeterminaciones Facultad de Ingeniería UNAM clase",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Za_HYpt4_qY",
+    "https://www.youtube.com/watch?v=PE8LpHnZXIE",
+    "https://www.youtube.com/playlist?list=PLsTMY2fmkuRy7uCel1FDPHrcU2H68O1SL",
+    "https://www.youtube.com/watch?v=NncfpeFgvhQ",
+    "https://www.youtube.com/watch?v=uYkX8Zq3jHQ",
+    "https://www.youtube.com/watch?v=0kkepRXIknw",
+    "https://www.youtube.com/watch?v=efEMfcXwkYk",
+    "https://www.youtube.com/watch?v=ZSYx8-Baak4",
+    "https://youtube.com/playlist?cbrd=1&list=PLmhTd3f-s24qveA-fhh10is8gcPxNSFzE",
+    "https://www.youtube.com/watch?v=hkyM-WjLNFQ"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "Khan Academy en español introducción a las derivadas razón de cambio instantánea pendiente de la recta tangente",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=CPMDUrlxhmk",
+    "https://www.youtube.com/watch?v=rAof9Ld5sOg",
+    "https://www.youtube.com/watch?v=S4fN5Gs5sno",
+    "https://www.youtube.com/watch?v=jhdyxVUT1pA",
+    "https://www.youtube.com/watch?v=zgx-DxFxYsg",
+    "https://www.youtube.com/watch?v=4ZkBEy5nOXQ",
+    "https://www.youtube.com/watch?v=CXqnjvPOl8A",
+    "https://www.youtube.com/watch?v=rYKt6d3Ycsw",
+    "https://www.youtube.com/watch?v=br00fTcCnrA",
+    "https://www.youtube.com/watch/GH8-URjRQpQ"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "teorema de Rolle y teorema del valor medio interpretación geométrica demostración cálculo diferencial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=bffjXtBWhZo&pp=0gcJCfwAo7VqN5tD",
+    "https://www.youtube.com/watch?v=iGzmoioQ6a8",
+    "https://www.youtube.com/watch?v=3RwhbaBz4YU",
+    "https://www.youtube.com/watch?v=-Ebf3RWb-nY",
+    "https://www.youtube.com/watch?v=Qo1LAz9pUzU",
+    "https://www.youtube.com/watch?v=nbGWB0jXmFE",
+    "https://www.youtube.com/watch?v=zXp-t2dMzlo",
+    "https://www.youtube.com/watch?v=9UW-zctabKA",
+    "https://arxiv.org/pdf/2101.03960"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "derivada de ecuaciones paramétricas dy/dx ejemplo recta tangente curva paramétrica",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=qawpE9No6JY",
+    "https://www.youtube.com/watch?v=_2XhxCrnhtc",
+    "https://www.youtube.com/watch?v=0u4Qo3aH454",
+    "https://www.youtube.com/watch?v=cODSlm7uliE",
+    "https://www.youtube.com/watch?v=PoZt8pQFqiY",
+    "https://arxiv.org/pdf/math/0703239",
+    "https://arxiv.org/pdf/1607.04323",
+    "https://www.youtube.com/watch?v=ccANFhcWbzE",
+    "https://www.youtube.com/live/O5SOPnF_xN8"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "series de Taylor y Maclaurin explicación desarrollo en series de potencias",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=r2yXZFqz_-g",
+    "https://www.youtube.com/watch?v=0hZxJFj3BqU",
+    "https://www.youtube.com/watch?v=5sRbYY9zX3Y",
+    "https://www.youtube.com/watch?v=S-KnzKQC408",
+    "https://www.youtube.com/watch?v=C4JvzZyNoLU",
+    "https://www.youtube.com/watch?v=hoixO5Uxx7k",
+    "https://www.youtube.com/watch?v=nNjd8-QW8oQ",
+    "https://www.youtube.com/watch?v=olnsUZ4ucE0",
+    "https://www.youtube.com/watch?v=aAeOpzQc-Yw"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "sucesiones y series convergencia límite de una sucesión serie geométrica serie p cálculo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=TItcwculIug",
+    "https://www.youtube.com/watch?v=GAVuZ26WJoE",
+    "https://www.youtube.com/watch?v=E5KKR_TYXYs",
+    "https://www.youtube.com/watch?v=L_HY_yw4stk",
+    "https://www.youtube.com/watch?v=uz7YxTRJuDE",
+    "https://www.youtube.com/playlist?list=PLrCCHWAlNqbd50vQ3BrB92_nUnxh7avRP",
+    "https://www.youtube.com/watch?v=O16aIAWipTU&pp=ygUYI3VuYXNlcmllcGFyYWVzdHJhdGVnaWFz",
+    "https://www.youtube.com/playlist?list=PLpkXLf6Zhdx1s5nPN_FPRIzeuyTuW4bIR",
+    "https://arxiv.org/pdf/1308.1618"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "ángulo de intersección entre dos curvas recta normal tangente derivada ejemplo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=NBkR35Djqi8",
+    "https://www.youtube.com/watch?v=OW_c9hBbq_U",
+    "https://www.youtube.com/watch?v=0E-vNuudUvI",
+    "https://www.youtube.com/watch?v=vmgwP5nivUs",
+    "https://www.youtube.com/watch?v=Udn3QvsO8qM",
+    "https://www.youtube.com/watch?v=22VM_x1pXHE",
+    "https://www.youtube.com/watch?v=bZzTtcEmcRU",
+    "https://arxiv.org/pdf/1607.04323",
+    "https://arxiv.org/pdf/1303.5369"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "https://dcb.ingenieria.unam.mx/wp-content/themes/tempera-child/RegularizacionAcademica/Documentos/32_CD.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-033",
+   "consulta": "https://prometeo.matem.unam.mx/recursos/VariosNiveles/iCartesiLibri/pdfs/Calculo_Diferencial_e_Integral_I.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-034",
+   "consulta": "Cálculo volumen 2 5.4 Pruebas de comparación series de términos positivos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-4-pruebas-de-comparacion",
+    "https://openstax.org/books/calculus-volume-2/pages/5-4-comparison-tests",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-conceptos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-terminos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/capitulo-5",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/5-6-criterios-del-cociente-y-la-raiz",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/indice",
+    "https://openstax.org/books/calculus-volume-2/pages/chapter-5",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/capitulo-6",
+    "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "Cálculo volumen 2 6.1 Series de potencias y funciones radio de convergencia intervalo de convergencia",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/6-1-series-y-funciones-de-potencia",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/6-2-propiedades-de-las-series-de-potencia",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/6-conceptos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/6-terminos-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/capitulo-6",
+    "https://openstax.org/books/calculus-volume-2/pages/chapter-6",
+    "https://openstax.org/books/calculus-volume-2/pages/6-2-properties-of-power-series",
+    "https://openstax.org/books/calculus-volume-2/pages/6-key-concepts",
+    "https://openstax.org/books/calculus-volume-2/pages/6-key-terms"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "Cálculo volumen 2 7.2 Cálculo con ecuaciones paramétricas derivadas dy/dx",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/7-2-calculo-de-curvas-parametricas",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/7-ecuaciones-clave",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/7-1-ecuaciones-parametricas",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-3/pages/1-2-calculo-de-curvas-parametricas",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/capitulo-7",
+    "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/2-ecuaciones-clave",
+    "https://openstax.org/books/calculus-volume-2/pages/7-key-equations",
+    "https://arxiv.org/pdf/math/0703239"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "Saberes MX curso cálculo diferencial microcredencial gratuito",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dgesum.sep.gob.mx/storage/recursos/planes2022/4Q1I7ezGu3-4944.pdf",
+    "https://edx.org/es/course/calculo-diferencial-galileox-cmath001rx",
+    "https://www.sectei.cdmx.gob.mx/storage/app/media/oferta-educativa/5acffbc9daed3008156798.pdf",
+    "https://blogs.ugto.mx/rea/?p=15425",
+    "https://grupoanimal.mx/estilo-de-vida/con-ganas-de-aprender-algo-nuevo-conoce-saberesmx-la-plataforma-de-aprendizaje-en-linea",
+    "https://guiauniversitaria.mx/?p=8438",
+    "https://organoscolegiados.anuies.mx/asambleageneral/wp-content/uploads/sites/3/2025/11/7-Participacion-de-las-Instituciones-de-Educacion-Superior-en-las-Comisiones-regionales-de-Aprendizaje-a-lo-Largo-de-la-Vida.pdf",
+    "https://ith.mx/documentos/reticulas/ige/SEMESTRE 1/vxErwN-PROGRAMA_CALCULO_DIFERENCIAL_2024.pdf",
+    "https://blogs.ugto.mx/rea/guia-didactica-de-calculo-diferencial-4/",
+    "https://doaj.org/article/e2bcd587c49b46e8b92f4593d5835196",
+    "https://dgdp.uaa.mx/escuelas/descargas/2015/5_calculo_diferencial.pdf",
+    "https://www.edx.org/es/es/aprende/calculo",
+    "https://edutin.com/curso-de-Calculo-diferencial",
+    "https://dgesum.sep.gob.mx/storage/recursos/Planes 2018/MAT/lhxZLbfdFI-1463.pdf",
+    "https://coursera.org/learn/calculo-diferencial",
+    "https://www.coursera.org/fr-FR/learn/calculo-diferencial",
+    "https://www.cch.unam.mx/sites/default/files/C%C3%A1lculo%20Diferencial%20e%20Integral%20I-II.pdf",
+    "https://edutin.com/curso-de-calculo-diferencial-limites-especiales-3406",
+    "https://edutin.com/curso-de-la-regla-de-lhopital-3470",
+    "https://www.coursera.org/lecture/calculo-diferencial/introduccion-EKnil"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "MOOC TecNM Cálculo diferencial curso gratuito constancia inscripción",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://itcampeche.edu.mx/wp-content/uploads/2024/02/Calculo-Diferencial.pdf",
+    "https://itcampeche.edu.mx/wp-content/uploads/2026/04/CALCULO-DIF.pdf",
+    "https://itcampeche.edu.mx/wp-content/uploads/2024/09/AC_MOOC-Calculo-Diferencial.pdf",
+    "https://conectastg.tec.mx/es/pdf-generator/132731",
+    "https://mooc.tec.mx/es/faq",
+    "https://edx.org/es/course/calculo-diferencial-galileox-cmath001rx",
+    "https://fr.coursera.org/learn/calculo-1",
+    "https://ith.mx/documentos/reticulas/ige/SEMESTRE 1/vxErwN-PROGRAMA_CALCULO_DIFERENCIAL_2024.pdf",
+    "https://www.coursera.org/lecture/calculo-diferencial/introduccion-EKnil",
+    "https://coursera.org/de-DE/learn/calculo-1",
+    "https://www.coursera.org/learn/calculo-1/lecture/8bpl6/presentacion",
+    "https://coursera.org/learn/calculo-diferencial",
+    "https://www.coursera.org/fr-FR/learn/calculo-diferencial",
+    "https://core.ac.uk/download/154798612.pdf",
+    "https://dgesum.sep.gob.mx/storage/recursos/planes2022/4Q1I7ezGu3-4944.pdf",
+    "https://www.coursera.org/learn/calculo-diferencial?recoOrder=12",
+    "https://www.coursera.org/programs/national-elearning-center-learning-program-axbbe/learn/calculo-diferencial",
+    "https://www.coursera.org/learn/calculo-diferencial/home/welcome",
+    "https://www.coursera.org/lecture/calculo-diferencial/situacion-que-tienen-en-comun-el-agua-hirviendo-el-coche-andando-y-el-escalador-subiendo-oDdCg"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "saberes.gob.mx cursos matemáticas cálculo catálogo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://saberes.gob.mx/catalog/courses",
+    "https://saberes.gob.mx/catalog/",
+    "https://saberes.gob.mx/catalog/course/942300",
+    "https://saberes.gob.mx/cms/index.php",
+    "https://saberes.gob.mx/cms/index.php/preguntas-frecuentes",
+    "https://saberes.gob.mx/catalog/course/942129",
+    "https://saberes.gob.mx/catalog/courses?term=SANAMENTE+LIBREMENTE",
+    "https://saberes.gob.mx/cms/index.php/como-funciona",
+    "https://saberes.gob.mx/catalog/course/942330"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "https://mooc.tecnm.mx/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-041",
+   "consulta": "https://www.datos.gob.mx/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-042",
+   "consulta": "problema de optimización caja sin tapa recortando cuadrados en las esquinas de una hoja volumen máximo derivada",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=GkH56yhH66A",
+    "https://www.youtube.com/watch?v=aHnQ_N0OvLo",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=-rJuBkR_OIQ",
+    "https://www.youtube.com/watch?v=lCzHWkp8ECM",
+    "https://www.youtube.com/watch?v=2wBe5Gphg_A",
+    "https://www.youtube.com/watch?v=JY30JA3CEN4",
+    "https://www.youtube.com/watch?v=o8EyboYHviE",
+    "https://www.youtube.com/watch?v=UyfARQnk_GA",
+    "https://www.youtube.com/watch?v=ScRshU0dyq4",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=5V9IKRYzQoQ"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 36,
+  "usd": null,
+  "segundos": null,
+  "fetches": 6
+ }
+}
