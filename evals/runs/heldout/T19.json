@@ -1,0 +1,1466 @@
+{
+ "tema_id": "T19",
+ "generador": "agente-heldout (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Primer resultado visible: paso 1, a 1.8 h de 22.0 (8 %): la ficha de una página con tema delimitado y pregunta; la primera publicación en una dirección pública es el paso 2, a 3.2 h (15 %). Horas medidas con la tabla: estudio 5.76 h (26 %; prosa = palabras del tramo / 200 contadas en el PDF o la página; video x 1.25, y x 1.5 en el paso 3 porque se busca mientras se ve) y práctica 16.25 h; total 22.01 h de 24 pedidas (92 %). Las sesiones con una persona suman 30 min en los pasos 3 y 7. Comprobaciones con página abierta y citada: paso 2 (publicacion, registro de ejemplo de Zenodo leído con WebFetch), paso 4 (respuestas, soluciones pp. 31-36 del PDF de la UNAM leídas con pypdf) y paso 8 (publicacion, guía de la Universidad de Alcalá leída en PDF con pdftotext). Pasos 1, 5 y 6 usan criterios copiados de páginas o PDF que leí (autocontenida: UChile, IIES pp. 28 y 47, CRIM pp. 61, 99-100 y 159) y pasos 3 y 7 usan a una persona; no existe un solucionario publicado para esos escritos y no inventé uno. No pude verificar: (1) el contenido de los dos videos de Redalyc y UNED y del de Sevilla (la transcripción vino vacía): solo leí título, canal, descripción, vistas y duración, por eso nunca cito un minuto; (2) el flujo real de Zenodo: no creé cuenta ni publiqué nada (la regla lo prohíbe); (3) que una cuenta nueva vea su registro público el mismo día: depende de Zenodo y está dicho como riesgo en los pasos 2 y 8; (4) la autoridad institucional del video de Sevilla: dos páginas de bib.us.es solo enlazan el canal general youtube.com/USevilla, no ese video, así que se queda como apoyo bajo umbral (980 vistas). Idioma: Zenodo está en inglés. Ningún recurso de la ruta está en inglés: la guía de la Universidad de Alcalá (788 palabras, orientada a conjuntos de datos, no trata el registro de la cuenta ni el botón Publish) y el video de Sevilla enseñan el depósito en español. Ninguna guía en español enseñaba el registro de la cuenta (la de la Universidad Pública de Navarra dio 404; la de Alcalá no lo trata), así que la práctica da 15 min para crearla y cita la ayuda oficial en inglés solo como apoyo, declarado fuera de los recursos. Las guías no coinciden en si se pueden cambiar los archivos tras publicar (Alcalá: no, salvo un mes para corregir errores; «Create new upload»: dentro de 45 días), por eso el paso 8 usa una versión nueva. El manual del IIES tiene sesgo hacia ciencias biológicas: lo uso solo para estructura, párrafo y oración, no para sus ejemplos, y recorté su tramo a pp. 13-54 porque la revisión la enseña ENES en el paso 7. El tramo del CRIM (117 min) es largo: conviene leerlo en dos sesiones. El video de Redalyc es de 2019: su por_que avisa de que la interfaz pudo cambiar. Credenciales: [] porque una búsqueda (q-024) mostró constancias gratuitas (OpenLearn «Español académico», 150 h; Universidad Autónoma de Chile, insignia, 84 h; CSIC, 62.5 h) cuyo curso exigido dura más que toda esta ruta (24 h); no abrí sus páginas oficiales para leer costo, y sin eso y sin cabida en las horas no entran. Fuentes descartadas porque no abrieron o no sirvieron: sitios de ucsc.cl (conexión rechazada), ucundinamarca.edu.co (certificado), guía de Navarra sobre Zenodo (404), udd.cl y FCA-UNAM (sin respuesta), doi.org (404), el curso CEPE-UNAM (solo contenido literario, sin claves usables) y dos PDF sobre Zenodo que no se podían leer como texto (REBIUN, Aguas Amazónicas). Autoridad: el selfcheck marca 4 de 11 (36 %) como bajo umbral o sin señal sin dominio institucional: 2 páginas de aprendizaje.uchile.cl y la guía de biblioteca.uah.es, que son de universidades (Universidad de Chile y Universidad de Alcalá; regla 30), y el video de Sevilla, que es el único bajo umbral real (1 de 11, 9 %). Ningún autor pasa de 25 % de los recursos. Conteo: 24 WebSearch y 41 WebFetch, más unas 20 ejecuciones de curl o scripts de metadatos de video y conteo de palabras (no sirvieron como fuente de URLs).",
+ "meta": {
+  "objetivo_final": "Al terminar puedes delimitar un tema, buscar y citar fuentes académicas en APA 7, escribir párrafos claros y redactar el protocolo completo de tu trabajo de titulación (problema, justificación, hipótesis, objetivos, marco teórico, metodología, índice, cronograma, introducción), revisado por un lector externo.",
+  "evidencia_final": "Un registro público en Zenodo con tu protocolo en PDF como versión 2 (y tu ficha como versión 1), que se abre sin cuenta, más la respuesta de un profesor o asesor al que se lo entregaste."
+ },
+ "proyecto": {
+  "titulo": "Protocolo de tu trabajo de titulación, publicado en Zenodo",
+  "entregable": "Protocolo de 8 a 12 páginas de un tema de tu carrera: ficha (v1) y documento completo con introducción, problema, justificación, hipótesis, objetivos, marco teórico, metodología, tabla de contenido, cronograma y referencias APA 7 (v2), en un registro público de Zenodo.",
+  "destinatario": "Un profesor/a o asesor/a de tu carrera que eliges en el paso 8, y cualquier persona que abra el registro público.",
+  "pasos": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sitio_url": "https://help.zenodo.org/docs/deposit/create-new-upload/",
+  "obtenido_con": "q-003",
+  "verificado": "2026-12-05: la página de ayuda «Create new upload» abre sin sesión y describe subir archivos, metadatos obligatorios y Publish; «Create an account» dice que hay que confirmar el correo antes de la primera subida; el registro de ejemplo (tipo Thesis, CC BY 4.0, un PDF de 5.5 MB, DOI 10.5281/zenodo.24443314) abre sin iniciar sesión. No subí nada: crear la cuenta y publicar es del alumno. Las páginas de ayuda no coinciden en si los archivos se pueden cambiar tras publicar (la guía rápida dice que no; «Create new upload» dice que se pueden editar dentro de 45 días), por eso el paso 8 usa «New version».",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://help.zenodo.org/docs/deposit/create-new-upload/",
+   "url_ejemplo": "https://zenodo.org/records/24443314",
+   "vio": "Ayuda: «Click “Publish,” then confirm. Once published, you can edit the metadata of the record at any time but you can only edit the files within 45 days.» Ejemplo: tipo Thesis, CC BY 4.0, un PDF, DOI 10.5281/zenodo.24443314, abre sin iniciar sesión.",
+   "por_que_no": null
+  },
+  "eleccion": "Eliges tú la variante (A: protocolo de tu trabajo de titulación, B: proyecto de un artículo corto), la licencia del registro y a qué profesor/a o asesor/a se lo entregas."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Tema, destino público y fuentes",
+   "pasos": [
+    1,
+    2,
+    3
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 2,
+   "titulo": "Escribir con fuentes y con claridad",
+   "pasos": [
+    4,
+    5
+   ],
+   "recurso_columna": "Manual de redacción científica (IIES-UNAM), pp. 13-54"
+  },
+  {
+   "n": 3,
+   "titulo": "El protocolo completo y su revisión",
+   "pasos": [
+    6,
+    7
+   ],
+   "recurso_columna": "Manual para la elaboración de trabajos de investigación (CRIM-UNAM), pp. 56-175"
+  },
+  {
+   "n": 4,
+   "titulo": "Introducción, entrega y reflexión",
+   "pasos": [
+    8
+   ],
+   "recurso_columna": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Tema delimitado y pregunta de investigación",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Delimitar un tema por qué, quién, dónde y cuándo",
+    "Formular una pregunta que no se contesta con sí o no"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Publicación abierta y versiones en Zenodo",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Crear una cuenta y publicar un PDF en un registro público",
+    "Publicar una versión nueva de un registro"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Búsqueda y evaluación de fuentes académicas",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Buscar en Redalyc y Google Académico",
+    "Descartar fuentes sin texto completo abierto o sin arbitraje"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Citas y referencias en APA 7",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Citar con autor y año en la narración o entre paréntesis",
+    "Escribir referencias de libro, capítulo y revista"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Paráfrasis y plagio",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Distinguir una paráfrasis suficiente de una con cambios menores",
+    "Citar la fuente de una idea parafraseada"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Estructura de un trabajo académico",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Escribir el mensaje, el título y las palabras clave",
+    "Reconocer qué va en cada sección"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "El párrafo: oración temática, apoyo y cierre",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Escribir una oración temática que sea una idea",
+    "Ordenar de 2 a 4 oraciones de apoyo y una concluyente"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Oraciones precisas, claras y breves",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Reescribir una oración larga sin perder la idea"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Planteamiento del problema y justificación",
+   "prerrequisitos": [
+    "c1",
+    "c3",
+    "c7"
+   ],
+   "objetivos": [
+    "Formular el problema sin juicios de valor y delimitado",
+    "Justificar con importancia, aportes, beneficiarios y recursos"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Hipótesis y objetivos",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Escribir una hipótesis Si A, entonces B",
+    "Escribir un objetivo general y tres específicos con verbo en infinitivo"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Marco teórico y revisión de la literatura",
+   "prerrequisitos": [
+    "c3",
+    "c4",
+    "c9"
+   ],
+   "objetivos": [
+    "Definir tres conceptos con su fuente"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Metodología, tabla de contenido y cronograma",
+   "prerrequisitos": [
+    "c10",
+    "c11"
+   ],
+   "objetivos": [
+    "Elegir enfoque cuantitativo, cualitativo o mixto",
+    "Armar un capítulo por objetivo específico y un cronograma"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Puntuación y marcadores del discurso",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Puntuar oraciones largas",
+    "Conectar párrafos con marcadores"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Planificación y revisión del texto",
+   "prerrequisitos": [
+    "c13"
+   ],
+   "objetivos": [
+    "Revisar información, forma, gramática y estructura",
+    "Probar el texto con un lector que no conoce el tema"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Introducción de una tesis",
+   "prerrequisitos": [
+    "c9",
+    "c11"
+   ],
+   "objetivos": [
+    "Establecer territorio, nicho y ocupar el nicho"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Entrega y reflexión",
+   "prerrequisitos": [
+    "c2",
+    "c14",
+    "c15"
+   ],
+   "objetivos": [
+    "Entregar el trabajo publicado a un destinatario",
+    "Reflexionar sobre lo aprendido y lo que cambiarías"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Elegir y delimitar el tema de investigación",
+   "paso": 1
+  },
+  {
+   "subtema": "Publicar y versionar el trabajo en un repositorio abierto",
+   "paso": 2
+  },
+  {
+   "subtema": "Buscar y evaluar fuentes académicas",
+   "paso": 3
+  },
+  {
+   "subtema": "Citar y referenciar en APA 7",
+   "paso": 4
+  },
+  {
+   "subtema": "Paráfrasis y plagio",
+   "paso": 4
+  },
+  {
+   "subtema": "Estructura del escrito, título y palabras clave",
+   "paso": 5
+  },
+  {
+   "subtema": "Párrafo y oración",
+   "paso": 5
+  },
+  {
+   "subtema": "Planteamiento del problema y justificación",
+   "paso": 6
+  },
+  {
+   "subtema": "Hipótesis y objetivos",
+   "paso": 6
+  },
+  {
+   "subtema": "Marco teórico y revisión de la literatura",
+   "paso": 6
+  },
+  {
+   "subtema": "Metodología, tabla de contenido y cronograma",
+   "paso": 6
+  },
+  {
+   "subtema": "Puntuación, cohesión y marcadores del discurso",
+   "paso": 7
+  },
+  {
+   "subtema": "Planificación y revisión del texto",
+   "paso": 7
+  },
+  {
+   "subtema": "Introducción de la tesis y entrega final",
+   "paso": 8
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Elegir un tema de tu carrera y delimitarlo hasta una frase y una pregunta de investigación que cabe en tu tiempo; dejarlo en una ficha de una página.",
+   "recursos": [
+    {
+     "url": "https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-la-escritura/como-delimitar-un-tema-de-investigacion/",
+     "tipo": "articulo",
+     "titulo": "¿Cómo delimitar un tema de investigación?",
+     "autor": "Aprendizaje UChile (Universidad de Chile)",
+     "idioma": "es",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega: las dimensiones para delimitar (qué, quién, dónde, cuándo), cómo evitar delimitar de más y un ejemplo resuelto de «redes sociales» a un tema acotado. · Autoridad: sitio de Aprendizaje UChile, unidad del Departamento de Pregrado de la Universidad de Chile (visto en https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-en-la-tesis/).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-021"
+    }
+   ],
+   "practica": "Haz (~1.7 h): (1) Elige tu variante del proyecto: A) protocolo de tu trabajo de titulación o B) proyecto de un artículo corto de tu carrera (5 min). (2) Anota 5 temas amplios de tu carrera que te interesen y elige uno (10 min). (3) Sigue el ejemplo resuelto de la página https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-la-escritura/como-delimitar-un-tema-de-investigacion/ (de «redes sociales» a un tema con qué, quién, dónde y cuándo) y, sin mirarla, escribe tu tema delimitado en una sola frase de máximo 25 palabras y una pregunta de investigación (40 min). (4) Escribe la ficha de una página: título provisional, tu frase delimitada, tu pregunta, 3 a 5 líneas de por qué el tema importa a tu disciplina (con argumentos académicos, no personales) y 3 palabras clave (45 min). Guárdala en un archivo de texto: es la primera versión de tu proyecto. Comprueba: en tu frase delimitada marca con colores las cuatro cosas que pide la página: qué aspecto estudias, a quiénes (sujetos), dónde (lugar) y cuándo (periodo). Si falta una, falló: reescribe la frase. Además, tu pregunta no debe poder contestarse con «sí» o «no». Sirve para: es la ficha v1 de tu protocolo (el paso 2 la publica) y el tema con el que buscarás fuentes en el paso 3.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Página leída hoy: «estrechar cada vez más el tema hasta que llegues a un nivel de especificidad adecuado»; tema final del ejemplo: «regulación del acceso a las redes sociales para optimizar la productividad en las PYMES chilenas».",
+    "origen": "criterio de cuatro dimensiones copiado de https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-la-escritura/como-delimitar-un-tema-de-investigacion/"
+   },
+   "horas": {
+    "estudio": 0.1,
+    "practica": 1.7
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Crear tu cuenta gratuita en Zenodo y publicar la ficha como versión 1 en una dirección pública que cualquiera abre sin cuenta.",
+   "recursos": [
+    {
+     "url": "https://biblioteca.uah.es/export/sites/biblioteca/.galleries/Galeria-Documentos-Biblioteca/DESCRIBIR_Y_PUBLICAR.pdf",
+     "tipo": "articulo",
+     "titulo": "Describir y publicar en Zenodo (guía de la Biblioteca de la Universidad de Alcalá)",
+     "autor": "Biblioteca, Universidad de Alcalá",
+     "idioma": "es",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: en español, el formulario «New upload», los campos para describir un registro (tipo de recurso, título, fecha, autores, licencia), la gestión de archivos y la gestión de versiones. · Autoridad: documento alojado en biblioteca.uah.es, sitio de la Biblioteca de la Universidad de Alcalá (visto en la dirección del documento); no explica el registro de la cuenta ni el botón Publish, y está redactado para conjuntos de datos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-013"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=gmREb3bVCNU",
+     "tipo": "video",
+     "titulo": "Cómo depositar un documento en ZENODO",
+     "autor": "Biblioteca Universidad Sevilla",
+     "idioma": "es",
+     "minutos": 4,
+     "costo_usd": 0,
+     "por_que": "Agrega: en español, el recorrido en pantalla de subir un archivo y asignar sus metadatos en Zenodo (de la descripción del video; no pude ver su contenido). · Autoridad: 980 vistas observadas el 2026-12-05; la descripción del canal cita bib.us.es (bajo el umbral de 5,000 vistas, por eso es solo apoyo).",
+     "senales": {
+      "vistas": 980,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-12-10"
+     },
+     "obtenido_con": "q-014",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.25 h): (1) Exporta tu ficha del paso 1 a PDF con el nombre ficha-v1.pdf desde tu procesador de texto (Guardar como o Descargar como PDF), o sube el archivo en el formato en que la escribiste (10 min). (2) Crea tu cuenta gratuita en Zenodo con el botón Sign up (con ORCID, GitHub o correo; el sitio está en inglés) y confirma tu correo, porque sin confirmarlo no deja subir; si dudas, la ayuda oficial, en inglés y fuera de los recursos de la ruta, está en https://help.zenodo.org/docs/get-started/create-an-account/ (15 min). (3) Con la guía de la Universidad de Alcalá https://biblioteca.uah.es/export/sites/biblioteca/.galleries/Galeria-Documentos-Biblioteca/DESCRIBIR_Y_PUBLICAR.pdf y el video, crea un «New upload»: sube tu archivo, elige el tipo de recurso que mejor describa tu ficha (el ejemplo publicado usa «Thesis»), escribe el título, tu nombre como autor/a y elige tú la licencia (el ejemplo usa CC BY 4.0; una más restrictiva también vale); guarda el borrador y publica (35 min). (4) Anota la dirección de tu registro, que tiene la forma zenodo.org/records/ seguida de un número (5 min). Lo que publicas es público: no pongas datos personales de otras personas. Comprueba: abre el ejemplo https://zenodo.org/records/24443314 para ver cómo luce un registro público (tipo, título, licencia, archivo PDF y un DOI que empieza por 10.5281/zenodo); luego abre tu dirección en una ventana privada, sin sesión: debe mostrar tu título, tu nombre, la licencia que elegiste, tu archivo con opción de descarga y un DOI que empieza por 10.5281/zenodo. Si pide iniciar sesión o dice que no existe, no quedó publicado. Riesgo: que una cuenta nueva vea su registro público el mismo día depende de Zenodo y no está garantizado; si no aparece, espera (la espera no cuenta) y vuelve a abrir la dirección. Sirve para: es el destino público del proyecto; en el paso 8 le agregas la versión final.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://zenodo.org/records/24443314",
+    "obtenido_con": "q-015",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Registro de ejemplo abierto hoy sin iniciar sesión: Resource type: Thesis; License: «Creative Commons Attribution 4.0 International (CC BY 4.0)»; archivo PDF de 5.5 MB; DOI «10.5281/zenodo.24443314»; Version v1.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.14,
+    "practica": 1.25
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Buscar en Redalyc y Google Académico y reunir 6 fuentes académicas de acceso abierto sobre tu tema, evaluadas con criterios escritos.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=foV6pgkQK5s",
+     "tipo": "video",
+     "titulo": "Tutorial para buscar información científica en Redalyc",
+     "autor": "Información científica con José Saavedra",
+     "idioma": "es",
+     "minutos": 16,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo buscar artículos de revistas científicas en Redalyc y por qué sus revistas indexadas pasaron un control de calidad (de la descripción del video). · Autoridad: 23,494 vistas observadas en la página del video el 2026-12-05. El video es de 2019: la interfaz de Redalyc pudo cambiar; si algo no coincide, guíate por la búsqueda del propio sitio.",
+     "senales": {
+      "vistas": 23494,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-10-23"
+     },
+     "obtenido_con": "q-007"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=MP0PKtcp444",
+     "tipo": "video",
+     "titulo": "Búsqueda de información en Google Académico (Google Scholar)",
+     "autor": "BibliotecasUNED",
+     "idioma": "es",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo hacer búsquedas en Google Académico, la segunda base que usas para contrastar resultados. · Autoridad: 7,275 vistas observadas en la página del video el 2026-12-05; el canal es de las bibliotecas de la UNED (su descripción enlaza a uned.es).",
+     "senales": {
+      "vistas": 7275,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-11-04"
+     },
+     "obtenido_con": "q-007",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.25 h): con la frase y las palabras clave de tu ficha del paso 1: (1) busca 3 artículos en Redalyc (redalyc.org) y 3 en Google Académico (scholar.google.com) siguiendo los videos (50 min); (2) abre cada uno en una ventana privada y descarta los que pidan cuenta o pago (10 min); (3) arma una tabla de 6 filas con autor, año, título, revista, enlace al texto completo y 2 líneas de qué aporta a tu tema (35 min); (4) marca sí o no en cuatro criterios: la revista aparece en Redalyc o su sitio dice que es arbitrada, año 2016 o posterior (o un clásico que justificas en una línea), texto completo abierto, autor con institución (10 min). (5) Consigue a una persona (compañero/a, profesor/a), pásale la tabla y haz con ella la sesión de abajo (30 min). Comprueba: esa persona elige 3 enlaces de tu tabla al azar y abre cada uno en una ventana privada: debe llegar al texto completo (PDF o página del artículo) sin iniciar sesión y sin pagar; 3 de 3. Si alguno falla, sustituye esa fuente por otra y repite. Sirve para: son las 6 fuentes que citarás en el marco teórico (paso 6) y las referencias APA del paso 4.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.58,
+    "practica": 2.25
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 2,
+   "conceptos": [
+    "c4",
+    "c5"
+   ],
+   "objetivo": "Citar y referenciar en APA 7 en español, y parafrasear con cita sin caer en plagio, usando tus fuentes del paso 3.",
+   "recursos": [
+    {
+     "url": "https://cuaed.unam.mx/descargas/CajaHerramientas4_V07.pdf",
+     "tipo": "libro",
+     "titulo": "m-APA 7. Claves para citar como experto (Caja de herramientas número 4)",
+     "autor": "CUAIEED, UNAM",
+     "idioma": "es",
+     "minutos": 29,
+     "costo_usd": 0,
+     "por_que": "Agrega: citas en el texto, lista de referencias por tipo de fuente (libro, capítulo, revista), tablas y figuras, y 12 elementos de actividades con sus soluciones al final. · Autoridad: la guía la publica la Coordinación de Universidad Abierta, Innovación Educativa y Educación a Distancia (CUAIEED) de la UNAM (visto en la Introducción, p.5 del PDF).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-006",
+     "tramo": "pp. 5-27 (citas, referencias, tablas y figuras); las actividades están en las pp. 28-30"
+    },
+    {
+     "url": "https://www.derecho.unam.mx/integridad-academica/pdf/enfrentando_el_plagio.pdf",
+     "tipo": "articulo",
+     "titulo": "Enfrentando el plagio (Integridad académica)",
+     "autor": "Facultad de Derecho, UNAM",
+     "idioma": "es",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es el plagio y cuándo no hace falta citar, y ejemplos de cita corta y larga y de una paráfrasis insuficiente (cambios menores) frente a una correcta, con el original al lado. · Autoridad: documento alojado en derecho.unam.mx, en su sección de integridad académica (visto en la propia URL).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-008",
+     "tramo": "pp. 1-2 (qué es el plagio) y pp. 11-13 (paráfrasis)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.9 h): (1) Sin abrir las soluciones, resuelve en https://cuaed.unam.mx/descargas/CajaHerramientas4_V07.pdf la Actividad 1 (p.28), elementos 1, 2, 5 y 6, y la Actividad 2 (p.29), elementos 1, 2 y 3; por cada uno escribe qué está mal y cómo queda bien (70 min). (2) Con tus fuentes del paso 3 escribe 3 referencias completas en APA 7 en español (30 min). (3) Elige un párrafo de 3 o más oraciones de una de ellas y escribe dos paráfrasis con cita, una con (Apellido, año, p. X) y otra con el autor dentro de la oración; cambia la estructura y no solo los sinónimos, como muestra https://www.derecho.unam.mx/integridad-academica/pdf/enfrentando_el_plagio.pdf en las pp. 11-13 (15 min). Comprueba: abre las soluciones en las pp. 31-36 del mismo PDF https://cuaed.unam.mx/descargas/CajaHerramientas4_V07.pdf y compara tus 7 respuestas: cada una debe señalar el mismo elemento (por ejemplo, en la Actividad 1, elemento 1, sobra «Ciudad de México»; en el 5, va «y» en lugar de «&» y las revistas no llevan «pp.»; en la Actividad 2, elemento 3, la cita lleva solo el apellido). Aciertas con 5 de 7 o más; si no, relee la sección que enseña ese tipo de fuente y repite los que fallaste. Para tus 3 referencias: van en orden alfabético y cada autor citado en tu texto aparece en la lista. Sirve para: son las referencias y las citas del protocolo (pasos 5, 6 y 8).",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://cuaed.unam.mx/descargas/CajaHerramientas4_V07.pdf",
+    "obtenido_con": "q-006",
+    "abierta_con": "pdf",
+    "sin_cuenta": true,
+    "vio": "Solución p.36: «Al indicar el o los autores se coloca su apellido, sin el nombre de pila.» Solución p.33: «En el caso de las revistas no se colocan las abreviaturas p. o pp.»",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.69,
+    "practica": 1.9
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c6",
+    "c7",
+    "c8"
+   ],
+   "objetivo": "Escribir con la estructura de un trabajo académico: el mensaje de tu trabajo, el título, las palabras clave y párrafos con oración temática, apoyo y cierre, en oraciones claras.",
+   "recursos": [
+    {
+     "url": "https://iies.unam.mx/libros/Manual-Redaccion-Cientifica_UNAM2025.pdf",
+     "tipo": "libro",
+     "titulo": "Manual de redacción científica: cómo escribir manuscritos de forma eficiente y efectiva",
+     "autor": "Alejandro G. Farji-Brener y Víctor Arroyo-Rodríguez (UNAM)",
+     "idioma": "es",
+     "minutos": 76,
+     "costo_usd": 0,
+     "por_que": "Agrega: la antesala de la escritura (mensaje del trabajo, primer esbozo), las secciones de un manuscrito (título, resumen, palabras clave, introducción, métodos), el párrafo con su Tabla 3 y la oración precisa, clara y breve. · Autoridad: libro de la UNAM (IIES y ENES Mérida), 1.ª edición electrónica, ISBN 978-607-587-923-9, 1 octubre 2025 (visto en la p.2 del PDF).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-10-01"
+     },
+     "obtenido_con": "q-019",
+     "tramo": "pp. 13-54 (antesala, estructura del manuscrito, párrafo, oración)"
+    }
+   ],
+   "practica": "Haz (~2 h): (1) Escribe en una oración el mensaje de tu protocolo (pp. 18-19 del manual https://iies.unam.mx/libros/Manual-Redaccion-Cientifica_UNAM2025.pdf) (10 min). (2) Con tus fuentes del paso 3 y las referencias del paso 4, escribe 3 párrafos de antecedentes de tu tema, de 4 a 6 oraciones cada uno, con la estructura de la Tabla 3 (p.47): 1 oración temática que sea una idea y no un hecho, de 2 a 4 oraciones de apoyo y 1 concluyente; cada párrafo cita al menos una fuente en APA 7 (80 min). (3) Escribe el título de tu protocolo y de 4 a 10 palabras clave en orden alfabético y distintas a las del título (p.28) (15 min). (4) Reescribe la oración más larga de cada párrafo para que sea precisa, clara y breve, con los criterios de las pp. 50-54 (15 min). Comprueba: marca al lado de cada oración T, A o C. Cada párrafo debe tener una sola T, de 2 a 4 A y una sola C; si la T es un dato que nadie discutiría, o una A podría estar en otro párrafo, falló y lo reescribes; si quitas la C y el párrafo pierde su idea, también. Pasan los 3 párrafos, y las palabras clave no repiten ninguna palabra del título. Sirve para: son los antecedentes y la base de la justificación (paso 6) y de la introducción (paso 8).",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Tabla 3 (p.47): Temática «1 · Debe ser una idea, no un hecho»; Apoyo «Varias (2 a 4)»; Concluyente «1 · Cierra el párrafo». p.28: Palabras Clave «entre 4 y 10 palabras en orden alfabético, que deben ser distintas a las palabras del Título».",
+    "origen": "criterios copiados del PDF https://iies.unam.mx/libros/Manual-Redaccion-Cientifica_UNAM2025.pdf (pp. 28 y 47), leído hoy"
+   },
+   "horas": {
+    "estudio": 1.27,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 3,
+   "conceptos": [
+    "c9",
+    "c10",
+    "c11",
+    "c12"
+   ],
+   "objetivo": "Redactar el cuerpo del protocolo: problema y antecedentes, justificación, hipótesis, objetivos, marco teórico, metodología, tabla de contenido y cronograma.",
+   "recursos": [
+    {
+     "url": "https://libros.crim.unam.mx/index.php/lc/catalog/download/146/230/1133-1?inline=1",
+     "tipo": "libro",
+     "titulo": "Manual para la elaboración de trabajos de investigación",
+     "autor": "Merizanda Ramírez Aceves y María Esther Morales Fajardo (CRIM, UNAM)",
+     "idioma": "es",
+     "minutos": 117,
+     "costo_usd": 0,
+     "por_que": "Agrega: cada parte de un protocolo de licenciatura (planteamiento, justificación, hipótesis, objetivos, marco teórico, metodología, tabla de contenido, cronograma) con casos y ejercicios. · Autoridad: libro del Centro Regional de Investigaciones Multidisciplinarias de la UNAM, 2015, sometido a dictaminación por pares académicos externos (visto en la p.6 del PDF).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2015"
+     },
+     "obtenido_con": "q-002",
+     "tramo": "pp. 56-175 (del planteamiento del problema al cronograma de trabajo)"
+    }
+   ],
+   "practica": "Haz (~2.8 h): con tu tema (paso 1), tus fuentes (paso 3) y lo escrito en el paso 5, redacta, sin copiar los casos del manual https://libros.crim.unam.mx/index.php/lc/catalog/download/146/230/1133-1?inline=1 estas partes: (1) tu problema de investigación en una oración, interrogativa o declarativa (pp. 56-61; 20 min); (2) sus antecedentes en 3 a 5 oraciones con la evidencia de al menos 2 de tus fuentes, citadas en APA 7 (pp. 61-63; 30 min); (3) la justificación en un párrafo con la estructura del paso 5 que responda las 4 preguntas de la p. 88 (importancia, aportaciones, a quiénes beneficia, con qué recursos cuentas; 25 min); (4) una hipótesis «Si A, entonces B» (o la pregunta guía, si tu trabajo es descriptivo), un solo objetivo general y 3 objetivos específicos (pp. 92-100; 35 min); (5) un esquema del marco teórico con 3 conceptos y la fuente que define cada uno (pp. 109-119; 15 min); (6) media página de metodología: si es cuantitativa, cualitativa o mixta y cómo conseguirás la información (pp. 120-158; 20 min); (7) tabla de contenido con un capítulo por objetivo específico más introducción, conclusiones y bibliografía, y un cronograma de 8 semanas (pp. 159-175; 25 min). Comprueba: con la lista del propio manual, tu problema no tiene «bueno», «malo» ni «mejor», no se responde con «sí» o «no» y dice cuándo, dónde y a quién (p. 61); hay un solo objetivo general y empieza con un verbo en infinitivo (pp. 99-100); tienes 3 objetivos específicos y exactamente 3 capítulos entre la introducción y las conclusiones (p. 159). Cumples los 3 puntos o corriges lo que falle. Sirve para: es el cuerpo del protocolo (secciones 2 a 7), el que revisas en el paso 7 y entregas en el paso 8.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "p.61: «Deberá carecer de expresiones que impliquen juicios de valor, tales como “bueno”, “malo”, “mejor”, entre otros. No deberá originar respuestas como “sí” o “no”. Estará delimitado en tiempo, espacio y población.»",
+    "origen": "criterios copiados del PDF https://libros.crim.unam.mx/index.php/lc/catalog/download/146/230/1133-1?inline=1 (pp. 61, 99-100 y 159), leído hoy"
+   },
+   "horas": {
+    "estudio": 1.95,
+    "practica": 2.83
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 3,
+   "conceptos": [
+    "c13",
+    "c14"
+   ],
+   "objetivo": "Revisar tu protocolo: puntuación, marcadores que conectan los párrafos y revisión general de información, forma, gramática y estructura, con un lector que no conoce tu tema.",
+   "recursos": [
+    {
+     "url": "https://librosoa.unam.mx/bitstream/handle/123456789/3697/9786073080422.pdf?sequence=1&isAllowed=y",
+     "tipo": "libro",
+     "titulo": "Producción pragmática de textos académicos",
+     "autor": "Julieta A. López Vázquez, Bernardo E. Pérez Álvarez, Araceli Enríquez Ovando y Carlos González Di Pierro (UNAM, ENES Morelia)",
+     "idioma": "es",
+     "minutos": 54,
+     "costo_usd": 0,
+     "por_que": "Agrega: puntuación como estructura del texto (cap. 1), expresiones referenciales y marcadores del discurso (cap. 3) y planificación y revisión del texto con los cuatro puntos de la revisión final (cap. 4). · Autoridad: libro de la UNAM, Escuela Nacional de Estudios Superiores Unidad Morelia, primera edición electrónica [2023] (visto en la página de catalogación, p.90 del PDF).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-019",
+     "tramo": "pp. 15-19 (1.1 Puntuación) y pp. 45-73 (3. La explicación y 4. Planificación y revisión)"
+    }
+   ],
+   "practica": "Haz (~1.9 h): toma lo que escribiste en el paso 6 (problema, justificación, objetivos, metodología) y revísalo en cuatro pasadas con el libro https://librosoa.unam.mx/bitstream/handle/123456789/3697/9786073080422.pdf?sequence=1&isAllowed=y siguiendo estas pasadas: (1) puntuación: elige tus 5 oraciones más largas y vuelve a puntuarlas con las reglas de 1.1 (pp. 15-18; 20 min); (2) marcadores: subraya tus conectores y comprueba con las familias de 3.2 (pp. 53-55) que cada párrafo, después del primero, abre con uno que diga qué relación tiene con el anterior (20 min); (3) revisión general con los cuatro puntos de 4.3 (pp. 70-73: información, cuestiones pragmáticas, aspectos gramaticales, estructura): anota 5 cambios y aplícalos, y comprueba que cada autor citado esté en tus referencias del paso 4 (45 min); (4) consigue a una persona (compañero/a o profesor/a) que no conozca tu tema, dale la versión y pídele que, sin que tú expliques nada, escriba con sus palabras (a) cuál es el problema y (b) qué se propone hacer (30 min con la sesión). Comprueba: compara sus dos respuestas con tu problema y tu objetivo general del paso 6: si en (a) o en (b) no coinciden el tema, el lugar y la acción, reescribe esa parte y vuelve a dársela; pasa cuando las dos coinciden, aunque haga falta una segunda ronda. Sirve para: es la versión revisada de las secciones 2 a 7 del protocolo que entregas en el paso 8.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.9,
+    "practica": 1.92
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 4,
+   "conceptos": [
+    "c15",
+    "c16"
+   ],
+   "objetivo": "Escribir la introducción sin plantilla, reunir el protocolo final, publicarlo como versión 2 en Zenodo, entregarlo a un profesor o asesor y reflexionar sobre lo aprendido.",
+   "recursos": [
+    {
+     "url": "https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-en-la-tesis/introduccion/",
+     "tipo": "articulo",
+     "titulo": "La introducción (Profundiza en la tesis)",
+     "autor": "Aprendizaje UChile (Universidad de Chile)",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: los tres movimientos de la introducción de una tesis (establecer el territorio, establecer un nicho, ocupar el nicho) con tres ejemplos completos. · Autoridad: sitio de Aprendizaje UChile, unidad del Departamento de Pregrado de la Universidad de Chile (visto en https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-en-la-tesis/).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-020"
+    }
+   ],
+   "practica": "Haz (~2.4 h): (1) Sin plantilla ni modelo, redacta la introducción de tu protocolo (de 3 a 5 párrafos con la estructura del paso 5) y decide tú el orden: la página https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-en-la-tesis/introduccion/ solo dice qué movimientos debe haber (territorio, nicho, ocupar el nicho), no cómo escribirlos; usa tu ficha del paso 1 y las fuentes de los pasos 3 y 4 (60 min). (2) Reúne el documento final en un PDF con portada, introducción, problema, justificación, hipótesis y objetivos, marco teórico, metodología, tabla de contenido, cronograma y referencias APA 7 (30 min). (3) Con la sección «Gestión de versiones» (p. 3) de la guía https://biblioteca.uah.es/export/sites/biblioteca/.galleries/Galeria-Documentos-Biblioteca/DESCRIBIR_Y_PUBLICAR.pdf abre tu registro del paso 2, pulsa «New version», usa «Import files» o reemplaza el archivo por tu PDF final, actualiza título y descripción y publica (30 min). (4) Entrega: envía la dirección de la versión 2 a un profesor/a o asesor/a de tu carrera (tú eliges a quién) y dile en una frase qué le pides revisar; su respuesta no cuenta como horas (10 min). (5) Reflexión: escribe de 6 a 8 líneas qué aprendiste, qué cambiarías y qué paso fue el más difícil, y guárdalas junto a tu proyecto (14 min). Comprueba: la versión 2 es un registro nuevo, con un número distinto al de la versión 1 (zenodo.org/records/ y otro número); abre las dos direcciones en una ventana privada: ambas cargan sin cuenta, la v2 muestra tu PDF final con introducción y la v1 sigue mostrando tu ficha. Si Zenodo no deja publicar el mismo día, depende del sitio: espera y vuelve a abrir. Sirve para: es la entrega del proyecto a su destinatario y el cierre de la ruta.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://biblioteca.uah.es/export/sites/biblioteca/.galleries/Galeria-Documentos-Biblioteca/DESCRIBIR_Y_PUBLICAR.pdf",
+    "obtenido_con": "q-013",
+    "abierta_con": "pdf",
+    "sin_cuenta": true,
+    "vio": "Gestión de versiones, p.3: «Pulsar sobre la opción New versión para crear un borrador del registro.» y «Import files from previous version.»",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.13,
+    "practica": 2.4
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "elegir un tema amplio de tu carrera",
+    "escribir una frase y una pregunta",
+    "las 4 dimensiones para delimitar"
+   ],
+   "visto_en": [
+    "paso 1 · recurso UChile «¿Cómo delimitar un tema de investigación?», secciones sobre dimensiones y ejemplo resuelto"
+   ],
+   "pide": "La práctica pide la frase con qué, quién, dónde y cuándo; la página de UChile nombra esas cuatro dimensiones (área o aspecto, periodo, tipo de sujetos, área geográfica) y trae un ejemplo."
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "crear cuenta en Zenodo (sitio en inglés) y confirmar correo",
+    "New upload, metadatos y publicar",
+    "exportar la ficha a PDF"
+   ],
+   "visto_en": [
+    "paso 2 · guía de la Universidad de Alcalá, secciones «New upload», «Cómo describir un registro» y «Gestión de archivos» (pp. 1-2)",
+    "paso 2 · video de la Biblioteca de la Universidad de Sevilla (título y descripción: carga del archivo y asignación de metadatos; no vi su contenido)",
+    "crear la cuenta: ningún recurso en español la enseña (la guía de Navarra dio 404; la de Alcalá no la trata); la práctica lo declara, da 15 min y remite a la ayuda oficial en inglés solo como apoyo, fuera de los recursos",
+    "exportar a PDF: función estándar de un procesador de texto, dentro del nivel de licenciatura; la práctica permite subir el archivo en su formato original"
+   ],
+   "pide": "La guía de Alcalá (788 palabras, leída hoy en PDF) enumera los campos del formulario: tipo de recurso, título, fecha de publicación, autores, licencia. No trata el botón Publish ni el registro de cuenta. La práctica solo pide esos campos y la licencia; el ejemplo publicado muestra CC BY 4.0."
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "buscar en Redalyc",
+    "buscar en Google Académico",
+    "ficha de la fuente: autor, año, título, revista, enlace",
+    "palabras clave y frase del paso 1"
+   ],
+   "visto_en": [
+    "paso 3 · video Redalyc (título y descripción: buscar artículos de revistas indexadas)",
+    "paso 3 · video UNED Google Académico (título y descripción)",
+    "paso 1 · ficha con palabras clave"
+   ],
+   "pide": "La práctica pide 3 búsquedas por base, abrir el texto completo en ventana privada y una tabla de 6 filas; los videos enseñan las dos bases. No pude ver el contenido de los videos: solo título y descripción."
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "citas narrativa y entre paréntesis",
+    "referencia de libro, capítulo y revista",
+    "más de 19 autores",
+    "tabla citada por su número",
+    "paráfrasis con cita"
+   ],
+   "visto_en": [
+    "paso 4 · CUAED pp. 8-10 (citas), p.12 (libros y 20 autores), p.13 (capítulos), p.14 (revistas), p.20 (tablas por su número)",
+    "paso 4 · Derecho UNAM pp. 11-13 (paráfrasis)",
+    "paso 3 · las fuentes que se convierten en referencias"
+   ],
+   "pide": "Actividad 1 pide corregir referencias de libro (1), revista con más de 19 autores (2), revista con «&» y «pp.» (5) y capítulo de libro (6); Actividad 2 pide corregir una cita narrativa (1), una referencia a una tabla (2) y una cita con nombre de pila (3). Todo está en pp. 8-20 del mismo PDF; abrí las soluciones pp. 31-36."
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "mensaje del trabajo",
+    "oración temática, de apoyo y concluyente",
+    "palabras clave",
+    "oraciones precisas, claras y breves",
+    "referencias APA 7 del paso 4"
+   ],
+   "visto_en": [
+    "paso 5 · IIES pp. 18-19 (mensaje), p.28 (palabras clave), pp. 45-49 (párrafo, Tabla 3 en p.47), pp. 50-54 (oración)",
+    "paso 4 · CUAED (citas y referencias)",
+    "paso 3 · fuentes"
+   ],
+   "pide": "La práctica pide 3 párrafos de 4 a 6 oraciones con T, A y C y palabras clave; la Tabla 3 de la p.47 define cantidades (1, de 2 a 4, 1) y las palabras clave de la p.28 (4 a 10, orden alfabético, distintas del título)."
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "problema de investigación",
+    "antecedentes con evidencia",
+    "justificación con 4 preguntas",
+    "hipótesis Si A entonces B",
+    "objetivo general y específicos",
+    "marco teórico",
+    "metodología",
+    "tabla de contenido y cronograma",
+    "citas APA y párrafos de los pasos 4 y 5"
+   ],
+   "visto_en": [
+    "paso 6 · CRIM pp. 56-61 (problema), 61-63 (antecedentes), 87-88 (justificación), 92-98 (hipótesis), 98-100 (objetivos), 109-119 (marco teórico), 120-158 (metodología), 159-175 (tabla de contenido, cronograma)",
+    "paso 5 · estructura del párrafo",
+    "paso 4 · citas",
+    "paso 3 · fuentes"
+   ],
+   "pide": "Leí la p.61 (3 condiciones del problema), la p.88 (4 preguntas de la justificación), la p.98 (Si A entonces B), la pp. 99-100 (un solo objetivo general, verbo en infinitivo) y la p.159 (un capítulo por objetivo específico). La práctica solo usa eso."
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "puntuación",
+    "marcadores del discurso",
+    "cuatro puntos de la revisión final",
+    "referencias APA del paso 4",
+    "el texto del paso 6"
+   ],
+   "visto_en": [
+    "paso 7 · ENES Morelia 1.1 pp. 15-18 (puntuación), 3.2 pp. 53-55 (marcadores: estructuradores, conectores, reformuladores), 4.3 pp. 70-73 (revisión: información, pragmática, gramática, estructura)",
+    "paso 4 · CUAED",
+    "paso 6 · texto a revisar"
+   ],
+   "pide": "La práctica pide 4 pasadas con esas secciones y una persona que lea sin contexto; leí las pp. 70-73: la revisión general mira información, cuestiones pragmáticas, aspectos gramaticales y estructura."
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "tres movimientos de la introducción",
+    "New version e Import files en Zenodo",
+    "PDF final",
+    "citas APA",
+    "ficha del paso 1",
+    "reflexión escrita"
+   ],
+   "visto_en": [
+    "paso 8 · UChile «La introducción» (territorio, nicho, ocupar el nicho)",
+    "paso 2 · guía de Alcalá, sección «Gestión de versiones» (p.3): botón New version e Import files from previous version",
+    "paso 2 · cuenta y registro v1",
+    "pasos 1 a 7 · contenido del PDF"
+   ],
+   "pide": "La guía de Alcalá, p.3, dice «Pulsar sobre la opción New versión para crear un borrador del registro» e «Import files from previous version»; la práctica solo pide eso. La reflexión no necesita recurso."
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "UChile · delimitar un tema",
+   "ideas": [
+    "importancia del tema para tu disciplina",
+    "dimensiones: aspecto, periodo, sujetos, geografía",
+    "no delimitar de más",
+    "factibilidad",
+    "ejemplo redes sociales"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 2,
+   "recurso": "Guía de la Universidad de Alcalá (Describir y publicar en Zenodo)",
+   "ideas": [
+    "New upload",
+    "campos para describir un registro",
+    "gestión de archivos",
+    "modificar archivos tras publicar",
+    "gestión de versiones"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna; las versiones se leen aquí y se usan en el paso 8 sin otro recurso"
+  },
+  {
+   "paso": 2,
+   "recurso": "Video de la Biblioteca de la Universidad de Sevilla (Zenodo)",
+   "ideas": [
+    "subir un archivo",
+    "asignar metadatos"
+   ],
+   "ya_explicadas": [
+    "New upload y metadatos (guía de Alcalá)"
+   ],
+   "accion": "ninguna: es la demostración en pantalla de lo que la guía describe en texto (funcion demostracion); no vi su contenido"
+  },
+  {
+   "paso": 3,
+   "recurso": "Video Redalyc",
+   "ideas": [
+    "buscar en Redalyc",
+    "revistas indexadas con comité científico",
+    "referencias en distintos formatos (descripción)"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna; no vi el contenido del video, solo título y descripción"
+  },
+  {
+   "paso": 3,
+   "recurso": "Video UNED Google Académico",
+   "ideas": [
+    "búsquedas en Google Académico"
+   ],
+   "ya_explicadas": [
+    "buscar fuentes (otra base distinta)"
+   ],
+   "accion": "ninguna; herramienta diferente, funcion demostracion"
+  },
+  {
+   "paso": 4,
+   "recurso": "CUAED m-APA 7",
+   "ideas": [
+    "adaptaciones al español",
+    "citas textuales cortas y largas",
+    "autores en la cita",
+    "referencias de libro, capítulo, revista",
+    "tablas y figuras",
+    "cambios APA 6 a 7"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo pp. 5-27; las actividades y soluciones son la práctica"
+  },
+  {
+   "paso": 4,
+   "recurso": "Derecho UNAM · Enfrentando el plagio",
+   "ideas": [
+    "qué es el plagio y cuándo no se cita",
+    "cita corta y larga con modificaciones",
+    "paráfrasis insuficiente frente a correcta"
+   ],
+   "ya_explicadas": [
+    "citar (CUAED pp. 8-10)"
+   ],
+   "accion": "tramo recortado a pp. 1-2 y 11-13: se saltan las pp. 3-10 (sanciones y formatos de referencia ISO) porque CUAED enseña las referencias APA y chocarían con ellas"
+  },
+  {
+   "paso": 5,
+   "recurso": "IIES manual de redacción científica",
+   "ideas": [
+    "mensaje del trabajo",
+    "primer esbozo",
+    "título y resumen",
+    "palabras clave",
+    "introducción y métodos",
+    "párrafo (Tabla 3)",
+    "oración precisa, clara y breve"
+   ],
+   "ya_explicadas": [
+    "búsqueda de literatura (solo mencionada en 2.3)"
+   ],
+   "accion": "tramo recortado a pp. 13-54: se saltan las pp. 55-60 (primer borrador y revisión) porque ENES 4.3 enseña la revisión en el paso 7; sus ejemplos de ecología no se usan"
+  },
+  {
+   "paso": 6,
+   "recurso": "CRIM manual de trabajos de investigación",
+   "ideas": [
+    "elección del tema",
+    "problema y antecedentes",
+    "justificación",
+    "hipótesis",
+    "objetivos",
+    "marco teórico",
+    "metodología",
+    "tabla de contenido",
+    "cronograma"
+   ],
+   "ya_explicadas": [
+    "elección del tema (UChile, paso 1; ya fuera del tramo)"
+   ],
+   "accion": "tramo recortado a pp. 56-175 para saltar la elección del tema (pp. 47-55), que UChile ya enseñó en el paso 1; las pp. 32-44 (fuentes) quedan fuera"
+  },
+  {
+   "paso": 7,
+   "recurso": "ENES Morelia producción pragmática de textos",
+   "ideas": [
+    "puntuación",
+    "expresiones referenciales",
+    "marcadores del discurso",
+    "planificación del texto",
+    "revisión del texto"
+   ],
+   "ya_explicadas": [
+    "párrafo y oración (IIES paso 5)"
+   ],
+   "accion": "tramo recortado a pp. 15-19 y 45-73; se omiten narración y descripción (cap. 1.2-2) que no sirven a un protocolo"
+  },
+  {
+   "paso": 8,
+   "recurso": "UChile · La introducción",
+   "ideas": [
+    "territorio",
+    "nicho",
+    "ocupar el nicho",
+    "no es un resumen"
+   ],
+   "ya_explicadas": [
+    "introducción en IIES (3.1.4, pp. 28-33)"
+   ],
+   "accion": "ninguna: IIES describe la introducción de un artículo con embudo y UChile los tres movimientos de una tesis; la práctica pide usar solo los tres movimientos"
+  }
+ ],
+ "horas_totales": 22.01,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "manual de redacción académica para estudiantes universitarios pdf libro acceso abierto español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://repository.usta.edu.co/bitstreams/46a7ab9d-43bd-4cd2-a30f-d4a97fdfe9a9/download",
+    "https://comunicaciones.udd.cl/files/2020/01/manual-de-escritura-ico-2019-interactivo.pdf",
+    "https://servicios-galileo.filos.unam.mx/uploads/temarios/20251214031611105/ComposiciÃ³n_de_Textos_AcadÃ©micos_en_EspaÃ±ol_Franco.pdf",
+    "https://www.ucundinamarca.edu.co/documents/centro-transmedia/CAI/MANUAL-ESTILO-ESCRITURA-ACADEMICA.pdf",
+    "https://repositorio.uvg.edu.gt/bitstreams/c2595763-d880-4162-bc2e-33021357278b/download",
+    "https://servicios-galileo.filos.unam.mx/uploads/temarios/20261214031611104/ComposiciÃ³n_de_Textos_AcadÃ©micos_en_EspaÃ±ol_Franco.pdf",
+    "https://perio.unlp.edu.ar/catedras/wp-content/uploads/sites/35/2020/03/manual-de-redaccion-academica-capitulo-1.pdf",
+    "https://www.hoopladigital.com/series/Manuales-Universitarios/10968629895",
+    "https://repositorio.cab.unam.mx/bitstream/123456789/136/459/ManualdeRedaccionMar26.pdf",
+    "https://repositorio.ucv.edu.pe/bitstream/handle/20.500.12692/140046/AC_Mendez_LEV.pdf?sequence=1",
+    "https://textos.pucp.edu.pe/textos/descargar/1706.pdf",
+    "https://dialnet.unirioja.es/descarga/articulo/9435657.pdf",
+    "https://sitios.ucsc.cl/pace/wp-content/uploads/sites/41/2020/03/GuiaLenguaje.pdf",
+    "https://fondoeditorial.une.edu.pe/index.php/lacantuta/catalog/download/58/61/137?inline=1",
+    "https://repositorio.ues.edu.sv/bitstreams/3a8cdd73-b5f7-4df8-ae3e-0b8f8074be6d/download",
+    "https://www.scielo.sa.cr/pdf/edu/v47n1/2215-2644-edu-47-01-00695.pdf",
+    "https://find.library.upenn.edu/catalog/9979466309103681/citation",
+    "https://suayedfca.unam.mx/assets/images/pdf/tedigo_como/trabajos_escritos.pdf",
+    "https://www.aacademica.org/edson.jorge.huaire.inacio/139"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "cómo elaborar protocolo de tesis licenciatura planteamiento del problema objetivos justificación guía UNAM",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dgapa.unam.mx/images/papiit/2027_papiit_como_escribir_una_buena_propuesta_modalidad_a-b-c-d-e.pdf",
+    "https://www.posgrado.unam.mx/musica/admision/docs/guia-doctorado/guia-para-la-elaboracion-del-protocolo-de-investigacion-doctoral.pdf",
+    "https://posgrado.derecho.unam.mx/estudiantes/FormatoProtocoloEspecializacionesTesis.pdf",
+    "https://suayedpoliticas.unam.mx/portal/assets/lineamientos/lineamientos2024-2/Especiales/1916-EK90.pdf",
+    "https://archivos.ujat.mx/2026/Div-AMJM/Gu%C3%ADa%20%20para%20protocolo%20de%20Tesis%202025.pdf",
+    "https://quimica.unam.mx/wp-content/uploads/2022/04/guiagradotesis.pdf",
+    "https://libros.crim.unam.mx/index.php/lc/catalog/download/146/230/1133-1?inline=1",
+    "https://www.uv.mx/ics/files/2025/11/CIUV_Guia-elaboracion-protocolos-investigacion.pdf",
+    "https://www.organojudicial.gob.pa/uploads/wp_repo/blogs.dir/18/files/2015/09/protocolodetesis.pdf",
+    "https://www.cucei.udg.mx/carreras/fisica/sites/default/files/adjuntos/plantillaprotocolo-2024.docx"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "Zenodo help create new upload publish document DOI",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.zenodo.org/docs/deposit/create-new-upload/",
+    "https://help.zenodo.org/docs/get-started/quickstart",
+    "https://developers.zenodo.org/",
+    "https://help.zenodo.org/docs/deposit",
+    "https://help.zenodo.org/docs/deposit/about-records",
+    "https://help.zenodo.org/docs/deposit/describe-records/reserve-doi",
+    "https://docs.google.com/presentation/d/1BZQSN_Oq1CATnutjSwrZ37znSyF3Gf6ejiCiZ1u-ZQ4/export?format=pdf",
+    "https://instruct-eric.org/help/other/zenodo-upload-guidelines",
+    "https://support.zenodo.org/help/en-gb/1-upload-deposit",
+    "https://vlp-new.ur.de/developers/",
+    "https://libguides.graduateinstitute.ch/rdm/zenodo",
+    "https://hackmd.io/@investinopen/zenodo",
+    "https://help.zenodo.org/docs",
+    "https://ict.ipbes.net/ipbes-ict-guide/data-and-knowledge-management/technical-guidelines/zenodo",
+    "https://accelerator.iiasa.ac.at/docs/recipe-zenodo-release",
+    "https://docs.google.com/presentation/d/11xwjHU2Z1Re2-RnbrtNtV_dAJnPguueF/htmlpresent",
+    "https://www.lib.uiowa.edu/data/?p=1304",
+    "https://support.zenodo.org/help/en-gb/1-upload-deposit/63-how-do-i-make-an-upload-to-zenodo",
+    "https://www.openaire.eu/community/blogs/zenodo-now-supports-doi-versioning-1"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "redacción de textos académicos curso universidad video párrafo cohesión coherencia",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Cf96pikJttQ",
+    "https://www.youtube.com/playlist?list=PLuMZ3qSk8OVUpZZpswFdM_sVfW83t1VCe",
+    "https://www.youtube.com/watch?v=ND_jYrUlOOc",
+    "https://www.youtube.com/watch?v=YdGwL2eJhRQ",
+    "https://www.youtube.com/watch?v=RTDGDZCaVkY",
+    "https://youtube.com/watch?pp=0gcJCfcAhR29_xXO&v=3EzJICqv3WY",
+    "https://www.youtube.com/watch?v=AP9yD610ehI",
+    "https://www.youtube.com/watch?v=cmyNS8qXhsU",
+    "https://www.youtube.com/watch?v=KYP6_l7ZBPw",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=YdGwL2eJhRQ"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "protocolo de tesis licenciatura estudiante anteproyecto de investigación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://zenodo.org/records/22246077",
+    "https://zenodo.org/records/23137775",
+    "https://zenodo.org/records/22719472",
+    "https://zenodo.org/records/7479023",
+    "https://zenodo.org/records/20710367",
+    "https://zenodo.org/records/24444859",
+    "https://zenodo.org/records/5920834",
+    "https://zenodo.org/records/16954286",
+    "https://zenodo.org/records/5920666",
+    "https://zenodo.org/records/24043811"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "normas APA séptima edición citas y referencias guía en español universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://core.ac.uk/download/401589324.pdf",
+    "https://revista.unam.mx/wp-content/uploads/3_Normas-APA-7-ed-2019-11-6.pdf",
+    "https://educacion.usal.es/wp-content/uploads/sites/45/2020/11/guia-normas-apa-7-ed-2020-08-12-2.pdf",
+    "https://cuaed.unam.mx/descargas/CajaHerramientas4_V07.pdf",
+    "https://omp.uru.edu/index.php/lb/catalog/download/Bibliotecarios2024/57/210?inline=1",
+    "https://faua.uni.edu.pe/wp-content/uploads/2025/03/NORMA-APA-7a_completo.pdf",
+    "https://intranet.uwiener.edu.pe/univwiener/portales/centroinvestigacion/libro-electronico/documentos/Guia-de-referenciacion-APA.pdf",
+    "https://bidi.unam.mx/pdfs/APA_7th_Edition_Standard_Spanish.pdf",
+    "https://udimundus.udima.es/bitstream/20.500.12226/305/1/Manual%20estilo%20APA.PDF",
+    "https://ocw.uca.es/mod/resource/view.php?id=3595",
+    "https://frrq.cvg.utn.edu.ar/mod/resource/view.php?id=16813",
+    "https://www.uni-mannheim.de/media/Einrichtungen/Schreibzentrum/Sprachen/Espanol/1_Guia_APA_7edicion.pdf",
+    "https://nuevaepoca.revistalatinacs.org/index.php/revista/libraryFiles/downloadPublic/19",
+    "https://www.uned.ac.cr/docencia/images/cidreb/manuales/apa_edicion_6_a_edicion_7.pdf",
+    "https://isp2-sfe.infd.edu.ar/sitio/wp-content/uploads/2024/09/NORMAS-APA-2024.pdf",
+    "https://suayedfca.unam.mx/assets/images/pdf/tedigo_como/como_citar_en_apa.pdf",
+    "https://es.scribd.com/document/841125147/APA",
+    "https://repositorioslatinoamericanos.uchile.cl/handle/2250/4255372"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "cómo buscar información académica en Redalyc SciELO Google Académico estudiantes licenciatura video biblioteca UNAM",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=foV6pgkQK5s",
+    "https://www.youtube.com/watch?v=vGEwnJLDY30",
+    "https://www.youtube.com/watch?v=fOSndboqhE8",
+    "https://www.youtube.com/watch?v=1WjIk-IoqpQ",
+    "https://www.youtube.com/watch?v=VUz7TP3pYRI",
+    "https://www.youtube.com/watch?v=YSp0RedRLsA",
+    "https://www.youtube.com/watch?v=mvC0_Hv0G0I",
+    "https://www.youtube.com/watch?v=FPezht_4CT8",
+    "https://www.youtube.com/watch?v=MP0PKtcp444",
+    "https://www.youtube.com/watch?v=nphgXDBsOTU"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "cómo parafrasear y evitar el plagio en trabajos académicos guía biblioteca universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ucm.es/cps/recursos-para-tfg-tfm-evitar-plagio",
+    "https://www.ub.edu/llibre-estil/criteri.php?id=3400",
+    "https://ddd.uab.cat/pub/artpub/2017/309362/Diezpropuestasparaevitarelplagioentrelosestudiantesuniversitarios_BID.pdf",
+    "https://ehu.eus/es/web/biblioteka/plagioa-eta-onestasun-akademikoa",
+    "https://www.uv.es/plagio/dos_estrategias_esenciales_parafrasear_y_citacin_literal.html",
+    "https://www.uv.es/plagio/pautas_y_recomendaciones_para_evitar_el_plagio.html",
+    "https://investiga.uva.es/files/2024/12/GuiaAcademicaPlagio_UVa.pdf",
+    "https://ehu.eus/documents/1738121/0/Plagio/1bdc46bf-6b8b-5135-c2cd-565f6522668a",
+    "https://core.ac.uk/download/344699335.pdf",
+    "https://www.upr.edu/biblioteca-uprbea/wp-content/uploads/sites/80/2018/08/UPR_CoPDI_PlagioenlaAcademia_2017.pdf",
+    "https://www.uv.es/websbd/formacio/Plagio2018.pdf",
+    "https://ddd.uab.cat/pub/recdoc/2023/271719/einestfm_MEINS_a2023c6r5iSPA.pdf",
+    "https://www.um.es/documents/669211/14436836/Guia+De+Plagio.pdf/c8492fbe-eca8-4be0-9a25-57ed680cd551",
+    "https://www.um.es/documents/669211/1825887/GU%C3%8DA+PLAGIO.pdf/6a534859-9a0e-42fd-b865-9d40a1486ee8",
+    "https://repository.uaeh.edu.mx/revistas/index.php/atotonilco/article/download/12811/11868/92174",
+    "https://espanol.libretexts.org/Bookshelves/Humanidades/Filosofia/Un_buen_argumento_de_la_presa_(Delf_Drummond_y_Kelly_Eds.)/05%3A_Estilo_Forma_Mecanica/5.04%3A_Deconstruyendo_el_plagio",
+    "https://www.uned.ac.cr/dpmd/pal/images/Part1_DefiningPlagiarism_Spanish.pdf",
+    "https://digitum.um.es/digitum/bitstream/10201/117544/4/C%c3%b3mo%20citar%20y%20elaborar%20la%20bibliograf%c3%ada%20de%20un%20trabajo%20acad%c3%a9mico.pdf",
+    "https://www.derecho.unam.mx/integridad-academica/pdf/enfrentando_el_plagio.pdf"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "taller escritura académica tesis licenciatura UNAM conferencia redacción",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=8h0RAlAKDvc",
+    "https://www.youtube.com/watch?v=1oj2ivbeops",
+    "https://www.youtube.com/watch?v=qarecz0ulYE",
+    "https://www.youtube.com/watch?v=LUX5FzCxCmg",
+    "https://www.youtube.com/watch?v=LUrs6BDc5zQ",
+    "https://www.youtube.com/watch?v=kJ3OI7pkfo0",
+    "https://www.youtube.com/watch?v=Er4jM81sAko",
+    "https://www.youtube.com/watch?v=qE5QTMzEwxA",
+    "https://www.youtube.com/watch?v=r7wME3tTJO4",
+    "https://www.youtube.com/watch?v=_kGeZK_r0z0"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "cómo redactar la introducción de una tesis universidad conferencia",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=t0185_si0Wo",
+    "https://www.youtube.com/watch?v=kf7_O_9px-M",
+    "https://www.youtube.com/playlist?list=PLZRfiVjihudbWfVmA5tF7D0cJLDnf5DTg",
+    "https://www.youtube.com/watch?v=0uYFil0iFEI",
+    "https://www.youtube.com/watch?v=dawN-GWKIIo",
+    "https://www.youtube.com/watch?v=aRgqSOV3P2M",
+    "https://www.youtube.com/watch?v=XQA7_2Vyxec",
+    "https://www.youtube.com/watch?v=8DOOWhHApeg",
+    "https://www.youtube.com/watch?v=Zm54pbkZGEw",
+    "https://www.youtube.com/watch?v=SFsRoGSGcQI"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "Zotero tutorial en español citas y bibliografía APA 7 biblioteca universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=zSo8sKLFRJ0&pp=0gcJCfwAo7VqN5tD",
+    "https://www.youtube.com/watch?v=0kfhkdaHlDg",
+    "https://www.youtube.com/watch?v=bw5uQU-XDt8",
+    "https://www.youtube.com/watch?v=Sc3xTeu0ZHw",
+    "https://www.youtube.com/watch?v=MSZA1Ps9mOs",
+    "https://www.youtube.com/watch?v=Vn7TNIla-48",
+    "https://www.youtube.com/watch?v=bJTuIpvWLmI",
+    "https://www.youtube.com/watch?v=63fYb6oBTYk",
+    "https://www.youtube.com/watch?v=wpIVPPwBKBo",
+    "https://www.youtube.com/watch?v=MWiOF3szPN4"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "Zotero guía instalación gestor de referencias bibliográficas en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.zotero.org/support/installation",
+    "https://www.zotero.org/",
+    "https://forums.zotero.org/discussion/103205/is-it-possible-to-extract-references-from-article-pdfs-webpage",
+    "https://forums.zotero.org/discussion/113033/zotero-7-stable-version",
+    "https://www.zotero.org/support/installation%EF%BC%9A",
+    "https://www.zotero.org/support/styles",
+    "https://www.zotero.org/support/preferences/cite",
+    "https://www.zotero.org/support/supported_languages",
+    "https://forums.zotero.org/discussion/107610/creating-citations-bibliographis",
+    "https://forums.zotero.org/discussion/124564/"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "cómo depositar un documento en Zenodo tutorial paso a paso guía biblioteca universidad crear cuenta subir archivo licencia",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://biblioteca.uah.es/export/sites/biblioteca/.galleries/Galeria-Documentos-Biblioteca/DESCRIBIR_Y_PUBLICAR.pdf",
+    "https://help.zenodo.org/docs/deposit",
+    "https://zenodo.org/records/11195686/files/REA_DOI_ZENODO.pdf",
+    "https://guias-tematicas.unavarra.es/sp/assets/users/_federico.soto/DepositarenZenodo.pdf",
+    "https://jardindigitaldesordenado.neocities.org/biblio/zenodo_repositorio.html",
+    "https://aguasamazonicas.org/wp-content/uploads/2026/06/Tutorial-para-el-uso-de-Zenodo.pdf",
+    "https://help.zenodo.org/docs/get-started/quickstart",
+    "https://zenodo.org/records/19060780",
+    "https://repositorio.rebiun.org/bitstreams/5c663ef5-96c0-4199-afa1-0f9da8cf1d10/download",
+    "https://uvadoc.uva.es/static/pdf/selfarchive_es.pdf",
+    "https://zenodo.org/records/5566927",
+    "https://upou-repository.freshdesk.com/support/solutions/articles/101000269081",
+    "https://biblioteca.unizar.es/sites/biblioteca/files/documentos/taller_zaguan_enero_2025.pdf",
+    "https://data-umbrella.github.io/esther-zenodo",
+    "https://ftp.fau.de/cran/web/packages/worcs/vignettes/zenodo.html"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "tutorial Zenodo subir archivo publicar DOI en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=OlFAjxXwpiw",
+    "https://www.youtube.com/watch?v=gmREb3bVCNU",
+    "https://www.youtube.com/watch?v=S1qK_TA52e4",
+    "https://www.youtube.com/watch?v=BPVSErzNtME",
+    "https://www.youtube.com/watch?v=-miwX7EsaQI",
+    "https://www.youtube.com/watch?v=SKnHG5a2Jxg",
+    "https://www.youtube.com/watch?v=l2gYxsJ8F_Q",
+    "https://www.youtube.com/watch?v=kaX8j1TQ11c",
+    "https://www.youtube.com/watch?v=Z2lIhyH4k6g",
+    "https://www.youtube.com/watch?v=IbDckNHxfuE"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "tesis de licenciatura proyecto de investigación estudiante licenciatura en versión PDF CC BY",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://zenodo.org/records/24443314",
+    "https://zenodo.org/records/20128172",
+    "https://zenodo.org/records/24662580",
+    "https://zenodo.org/records/14275879",
+    "https://zenodo.org/records/24288413",
+    "https://zenodo.org/records/15311361",
+    "https://zenodo.org/records/15311090",
+    "https://zenodo.org/records/15396573",
+    "https://zenodo.org/records/15396487",
+    "https://zenodo.org/records/23445605"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "Biblioteca Universidad de Sevilla Zenodo depositar documento acceso abierto guía",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://bib.us.es/estudia_e_investiga/investigacion/estrategias/gdi/Donde_depositar_los_datos",
+    "https://guiasbus.us.es/publicacion/idus",
+    "https://bib.us.es/sites/bib3.us.es/files/bibinves_forma_032026_tdyca_es.pdf",
+    "https://bib.us.es/humanidades/noticias/declaraci%C3%B3n-institucional-de-la-universidad-de-sevilla-para-el-fomento-del-acceso-abierto",
+    "https://idus.us.es/server/api/core/bitstreams/43b888f3-2040-4877-ab05-3a89221646ce/content",
+    "https://bib.us.es/comunicacion/noticias/la-biblioteca-de-comunicaci%C3%B3n-te-ayuda-depositar-en-abierto",
+    "https://bib.us.es/noticias/la-biblioteca-te-ayuda-preparar-la-1",
+    "https://guiasbus.us.es/publicacion/open",
+    "https://guiasbus.us.es/idus/datos_investigacion",
+    "https://idus.us.es/server/api/core/bitstreams/bdbc6213-684b-4f7b-8a3b-78fd584a452b/content"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "redacción de textos académicos párrafo conectores puntuación coma estudiantes licenciatura material descargable",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://tesiunamdocumentos.dgb.unam.mx/ptd2015/septiembre/0735290/0735290.pdf",
+    "https://www.enesmorelia.unam.mx/wp-content/uploads/2021/06/1.6-Redaccion-de-Textos-Academicos-I.pdf",
+    "https://tesiunamdocumentos.dgb.unam.mx/ptd2015/anteriores/filosofia/0727110/0727110.pdf",
+    "https://www.cut.unam.mx/cut/images/PDF/PE/T2/S1/Lengua-Espanola-I.pdf",
+    "https://servicios-galileo.filos.unam.mx/uploads/temarios/202610837TR010014/TR01_Lic._Jessica_Am%C3%A9rica_G%C3%B3mez_2026-1_.pdf",
+    "https://librosoa.unam.mx/bitstream/handle/123456789/3697/9786073080422.pdf?sequence=1&isAllowed=y",
+    "https://servicios-galileo.filos.unam.mx/uploads/temarios/202610837TR010005/TR01_Lic._Fernando_Trejo_Madrigal_2026-1_.pdf",
+    "https://ava.cepe.unam.mx/literaturaaplicada/files/CEPE_CURSO_IMPRESION_LECTURA_ESCRITURA.pdf",
+    "https://servicios-galileo.filos.unam.mx/uploads/temarios/202310837TR010014/TR1_Taller_de_redacci%C3%B3n_1_Lic._Jessica_G%C3%B3mez_.pdf",
+    "https://iies.unam.mx/libros/Manual-Redaccion-Cientifica_UNAM2025.pdf"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-en-la-tesis/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-en-la-tesis/introduccion/",
+    "https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-en-la-tesis/revision-bibliografica/",
+    "https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-en-la-tesis/metodologia/",
+    "https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-en-la-tesis/oph/",
+    "https://aprendizaje.uchile.cl/tesistas/formacion/"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-la-escritura/como-delimitar-un-tema-de-investigacion/",
+    "https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-la-escritura/como-conectar-ideas-en-un-texto/",
+    "https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-la-escritura/como-incorporar-citas-a-mis-textos/",
+    "https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-la-escritura/busquedas-academicas/",
+    "https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/lectura/ficha-lectura/",
+    "https://aprendizaje.uchile.cl/recursos-para-leer-escribir-y-hablar-en-la-universidad/profundiza/profundiza-la-escritura/como-escribir-una-introduccion-y-conclusion/"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "help.zenodo.org new version of a record manage versions Zenodo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.zenodo.org/docs/deposit/manage-versions/",
+    "https://help.zenodo.org/docs/deposit/manage-records/",
+    "https://help.zenodo.org/docs/deposit/manage-files/",
+    "https://help.zenodo.org/docs/deposit/about-records/",
+    "https://help.zenodo.org/docs/deposit/create-new-upload/",
+    "https://help.zenodo.org/docs/deposit/describe-records/",
+    "https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/",
+    "https://help.zenodo.org/docs/share/about/",
+    "https://help.zenodo.org/docs/deposit/describe-records/keywords-and-subjects/",
+    "https://help.zenodo.org/docs/communities/review-submissions/"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "help.zenodo.org create an account log in Zenodo sign up",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.zenodo.org/docs/get-started/create-an-account/",
+    "https://help.zenodo.org/",
+    "https://help.zenodo.org/docs/get-started/",
+    "https://help.zenodo.org/docs/get-started/logging-in/",
+    "https://help.zenodo.org/docs/profile/linking-accounts/",
+    "https://help.zenodo.org/docs/profile/manage-multiple-accounts/",
+    "https://help.zenodo.org/docs/profile/viewing-devices/",
+    "https://help.zenodo.org/guides/eu/requesting-a-community/",
+    "https://help.zenodo.org/docs/profile/managing-notifications/",
+    "https://help.zenodo.org/docs/profile/changing-profile-visibility/"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "curso gratuito redacción académica constancia certificado gratis en español universidad MOOC",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.open.edu/openlearncreate/course/view.php?id=3906",
+    "https://alison.com/es/curso/principios-de-la-redaccion-academica",
+    "https://www.edx.org/es/es/aprende/redaccion-de-textos",
+    "https://ih.csic.es/sites/default/files/Microcred_10032025_trip.pdf",
+    "https://wwwhatsnew.com/?p=234367",
+    "https://alison.com/es/curso/estrategias-de-escritura-academica-en-ingles-para-estudiantes-universitarios",
+    "https://alison.com/es/curso/escritura-academica-para-el-desarrollo-profesional",
+    "https://www.edx.org/es/aprende/redaccion-de-textos",
+    "https://www.edx.org/aprende/redaccion",
+    "https://csic.es/sites/default/files/2024-12/Ficha%20ESCRITURA%20CIENTÍFICA.pdf",
+    "https://alison.com/es/etiquetar/redacción-académica",
+    "https://www.credly.com/org/universidad-autonoma-de-chile/badge/redaccion-academica",
+    "https://alison.com/es/verificar/a78c747e7d",
+    "https://www.coursera.org/learn/escritura-academica-esp",
+    "https://docta.ucm.es/bitstreams/0b5c1d5c-51af-477e-b35d-71fc197dcbcd/download",
+    "https://www.uv.mx/formacionintegral/files/2025/04/EEXT80030-Redaccion-de-textos-academicos-en-espanol_PROGRAMA.pdf"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "Biblioteca Universidad de Sevilla tutorial cómo depositar en Zenodo vídeo youtube",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://bib.us.es/estudia_e_investiga/investigacion/estrategias/gdi/Donde_depositar_los_datos",
+    "https://bib.us.es/noticias/soporte-la-gestion-de-datos-de",
+    "https://guiasbus.us.es/publicacion/idus",
+    "https://bib.us.es/humanidades/",
+    "https://bib.us.es/arquitectura/",
+    "https://bib.us.es/informatica/noticias/open_access_week",
+    "https://bib.us.es/sites/bib3.us.es/files/manual_de_bienvenida_de_la_bus.pdf",
+    "https://bib.us.es/noticias/c%C3%B3mo-depositar-en-idus-dep%C3%B3sito-de-investigaci%C3%B3n-de-la-universidad-de-sevilla",
+    "https://bib.us.es/comunicacion/noticias/la-biblioteca-de-comunicaci%C3%B3n-te-ayuda-depositar-en-abierto",
+    "https://bib.us.es/politecnica/"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "Zenodo cómo registrarse crear cuenta con ORCID o GitHub y subir un archivo, guía en español de biblioteca universitaria",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.zenodo.org/docs/get-started/create-an-account/",
+    "https://guias-tematicas.unavarra.es/sp/assets/users/_federico.soto/DepositarenZenodo.pdf",
+    "https://biblioteca.uah.es/export/sites/biblioteca/.galleries/Galeria-Documentos-Biblioteca/DESCRIBIR_Y_PUBLICAR.pdf",
+    "https://inbo.r-universe.dev/checklist/doc/zenodo.html",
+    "https://zenodo.org/records/10500808/files/ORCID_Instructivo.pdf",
+    "https://aguasamazonicas.org/wp-content/uploads/2026/06/Tutorial-para-el-uso-de-Zenodo.pdf",
+    "https://openscience.cuni.cz/OSCIEN-183-version1.pdf",
+    "https://data.research.cornell.edu/?p=2445",
+    "https://docs.github.com/es/repositories/archiving-a-github-repository/referencing-and-citing-content",
+    "https://guides.github.com/activities/citable-code/",
+    "https://libguides.graduateinstitute.ch/rdm/zenodo",
+    "https://help.zenodo.org/docs",
+    "https://docs.google.com/document/d/1q7kk3O82V8a52aB17c8Fq564VkJDomTB7Fu7S9nE6-I/export?format=pdf",
+    "https://www.lib.uiowa.edu/data/?p=1304",
+    "https://www.lib.uiowa.edu/data/files/2022/10/Share_and_Preserve_Your_Code_20220728.pdf",
+    "https://library.hkust.edu.hk/sc/?p=2915"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 24,
+  "usd": null,
+  "segundos": null,
+  "fetches": 61
+ }
+}
