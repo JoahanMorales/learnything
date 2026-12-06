@@ -17,8 +17,12 @@ estos puntajes. Aprobada por el dueño el 2026-12-05.
 - Por ruta al terminar, lo mismo que en r4: `check.py`, `tools/r4_fields.py`, `tools/audit_provenance.py` y
   `tools/audit_checks.py` contra la transcripción; costo con `tools/gen_stats.py` y `tools/advisor_cost.py`.
 - **T16** pide como entrada «📷 fotos de una clase» y ese material no existe (`evals/inputs/` no está en el repo), y
-  `syllabi.md` no fija un temario para T16. Se preguntó al dueño cómo correrla antes de lanzarla; T16 no se genera
-  hasta tener la respuesta, y lo decidido se anota aquí antes de lanzar su generador. Las otras cinco no dependen de eso.
+  `../../syllabi.md` no fija un temario para T16. Se preguntó antes de lanzarla y la sesión que coordina el método (no
+  el dueño directamente) decidió seguir el precedente de r1 con T02 y T07: fijar el programa oficial público de un
+  curso de electromagnetismo de una universidad pública mexicana, el primero que cargue y liste sus unidades, sin
+  comparar candidatos. Quedó en `syllabi.md` de esta carpeta (UNAM, ENES Juriquilla), subido antes de lanzar el
+  generador de T16; el mismo texto va al generador y al juez. **Desvío:** el temario lo eligió esta sesión y la
+  entrada por fotos reales no se prueba. El prompt de T16 agrega la línea del temario fijado, como en r4 con T01.
 
 ### Calificación
 - Juez v2.4 con el procedimiento de `../r4/scores-judge-v2.4.md`: una captura de páginas con
