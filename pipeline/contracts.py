@@ -24,7 +24,14 @@ class ModelOutputError(PipelineError):
 
 
 class ProviderError(PipelineError):
-    """A search, video or model provider answered with an error (already redacted)."""
+    """A search, video or model provider answered with an error (already redacted).
+
+    `maybe_billed`: the request left but no answer came back (a timeout), so the provider may have charged it.
+    """
+
+    def __init__(self, stage, message, maybe_billed=False):
+        super().__init__(stage, message)
+        self.maybe_billed = maybe_billed
 
 
 @dataclass(frozen=True)
@@ -90,4 +97,4 @@ class ModelClient(Protocol):
     name: str
 
     def call(self, stage: str, schema: dict, input: dict, max_output_tokens: int) -> tuple:
-        """Returns (object, Usage). The only place that knows the provider."""
+        """Returns (object, Usage | None). The only place that knows the provider. Usage None = not reported."""

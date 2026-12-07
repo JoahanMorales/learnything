@@ -54,10 +54,11 @@ class _Api:
         try:
             status, raw = self._transport(method, url, headers, body, config.HTTP_TIMEOUT)
         except Exception as e:  # DNS, TLS, timeout: only the kind of error is kept
-            raise ProviderError(self.what, f"{self.what} unreachable ({type(e).__name__})") from None
+            raise ProviderError(self.what, f"{self.what} unreachable ({type(e).__name__})",
+                                maybe_billed=True) from None
         text = raw.decode("utf-8", "replace")
         if status != 200:
-            raise ProviderError(self.what, self._scrub(f"{self.what} HTTP {status}: {text[:300]}"))
+            raise ProviderError(self.what, f"{self.what} HTTP {status}: {self._scrub(text)[:300]}")  # scrub, then cut
         try:
             return json.loads(text)
         except ValueError:
@@ -75,7 +76,9 @@ class BraveSearch(_Api):
         params = urllib.parse.urlencode({"q": query, "count": min(n, 20), "search_lang": lang})
         data = self._json("GET", f"{self.URL}?{params}",
                           {"Accept": "application/json", "X-Subscription-Token": self._key})
-        results = ((data.get("web") or {}).get("results") or []) if isinstance(data, dict) else []
+        web = data.get("web") if isinstance(data, dict) else None
+        results = web.get("results") if isinstance(web, dict) else None
+        results = results if isinstance(results, list) else []
         return [SearchResult(url=r["url"], title=str(r.get("title") or ""), snippet=str(r.get("description") or ""))
                 for r in results if isinstance(r, dict) and isinstance(r.get("url"), str)
                 and re.match(r"https?://", r["url"])]
@@ -103,7 +106,8 @@ class YouTubeVideos(_Api):
                                              "id": ",".join(video_ids[i:i + 50])})
             data = self._json("GET", f"{self.URL}?{params}",
                               {"Accept": "application/json", "X-Goog-Api-Key": self._key})
-            for item in (data.get("items") or []) if isinstance(data, dict) else []:
+            items = data.get("items") if isinstance(data, dict) else None
+            for item in items if isinstance(items, list) else []:
                 try:
                     snippet, stats = item["snippet"], item.get("statistics") or {}
                     m = _DURATION.fullmatch(item["contentDetails"]["duration"])
@@ -144,10 +148,12 @@ class OpenAIModel(_Api):
                             json.dumps(body).encode("utf-8"))
         if not isinstance(answer, dict):
             raise ProviderError(self.what, f"{self.what} answered with an unexpected shape")
-        usage = answer.get("usage") or {}
-        used = Usage(input_tokens=_int(usage.get("input_tokens")) or 0,
-                     cached_tokens=_int((usage.get("input_tokens_details") or {}).get("cached_tokens")) or 0,
-                     output_tokens=_int(usage.get("output_tokens")) or 0)
+        usage, used = answer.get("usage"), None   # None: cost not reported; the caller charges the worst case
+        if isinstance(usage, dict) and None not in (_int(usage.get("input_tokens")), _int(usage.get("output_tokens"))):
+            details = usage.get("input_tokens_details")
+            cached = _int(details.get("cached_tokens")) if isinstance(details, dict) else None
+            used = Usage(input_tokens=_int(usage["input_tokens"]), cached_tokens=cached or 0,
+                         output_tokens=_int(usage["output_tokens"]))
         try:
             text = "".join(part.get("text", "") for item in answer.get("output") or []
                            if item.get("type") == "message"

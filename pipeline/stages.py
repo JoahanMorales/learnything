@@ -9,7 +9,7 @@ import math
 import re
 
 from . import config, hours, schema
-from .contracts import Candidate, ModelOutputError, PipelineError, ProviderError, Request
+from .contracts import Candidate, ModelOutputError, PipelineError, ProviderError, Request, Usage
 from .gates import check
 
 TOPIC_ID = re.compile(r"T\d{2}")
@@ -80,14 +80,17 @@ def ask(ctx, stage, schema_, payload, validate=None):
     worst_input = len(json.dumps([payload, schema_], ensure_ascii=False).encode("utf-8"))
     price = config.PRICES[ctx.model.name]
     worst = (worst_input * price["input"] + limit * price["output"]) / 1e6
+    worst_usage = Usage(input_tokens=worst_input, output_tokens=limit)
     problem = None
     for _ in range(2):
         ctx.ledger.precheck(stage, worst)
         try:
             out, usage = ctx.model.call(stage, schema_, payload, limit)
         except ProviderError as e:
+            if e.maybe_billed:   # no answer came back: assume the provider charged the whole call
+                ctx.ledger.charge_model(stage, ctx.model.name, worst_usage)
             raise ProviderError(stage, e.message) from None
-        ctx.ledger.charge_model(stage, ctx.model.name, usage)
+        ctx.ledger.charge_model(stage, ctx.model.name, usage or worst_usage)   # cost not reported: worst case
         try:
             schema.validate(out, schema_)
             schema.reject_urls(out)
@@ -176,6 +179,8 @@ def search(ctx, request, queries_):
         try:
             results = ctx.search.search(q["consulta"], q["dominios"], q["idioma"], config.RESULTS_PER_QUERY)
         except ProviderError as e:
+            if e.maybe_billed:
+                ctx.ledger.charge_search("s4_search")
             raise ProviderError("s4_search", e.message) from None
         ctx.ledger.charge_search("s4_search")
         urls = [r.url for r in results if isinstance(r.url, str)]

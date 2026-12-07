@@ -1,8 +1,12 @@
 """Validation of model output: a small JSON-schema subset, and the rule that the model never writes a URL."""
 import re
 
-# http(s)://..., www.... and a bare domain followed by a path (malo.test/x)
-URL_RE = re.compile(r"https?://|\bwww\.|\b(?:[a-z0-9-]+\.)+[a-z]{2,}/\S", re.I)
+# http(s)://..., www...., a domain followed by a path (malo.test/x), and a bare domain (malo.com). Two-letter
+# endings that are also Spanish words count only in lower case, so "foto.Es" with a missing space is not a domain.
+URL_RE = re.compile(
+    r"https?://|\bwww\.|\b(?:[a-z0-9-]+\.)+[a-z]{2,}/\S"
+    r"|\b(?:[a-z0-9-]+\.)+(?:com|org|net|edu|gov|gob|info|io|dev|app|xyz|site|online)\b"
+    r"|(?-i:\b(?:[a-z0-9-]+\.)+(?:mx|es|ar|cl|pe|co|uk|us|tv|me|be|ly|ai|gg|to|cc)\b)", re.I)
 
 _TYPES = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool}
 

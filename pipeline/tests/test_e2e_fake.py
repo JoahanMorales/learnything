@@ -15,8 +15,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(REPO, "evals"))
 import check  # noqa: E402  (the existing gate checker, used unchanged as the validator)
 
-from pipeline import cli, config, hours, providers  # noqa: E402
-from pipeline.contracts import SearchResult, Usage, VideoMeta  # noqa: E402
+from pipeline import cli, config, hours, providers, schema  # noqa: E402
+from pipeline.contracts import ProviderError, SearchResult, Usage, VideoMeta  # noqa: E402
 from pipeline.run import run_route  # noqa: E402
 
 with open(os.path.join(REPO, "evals", "topics.md"), encoding="utf-8") as _fh:
@@ -207,6 +207,15 @@ class EndToEnd(Case):
         self.assertTrue(res.ok, res.failure)
         self.assertNotIn("malo.test", json.dumps(self.route()))
 
+        # a domain with no path is rejected too, and one in a video title is not shown to the model
+        self.setUp()
+        res = self.run_fake(model=FakeModel(tweak={"s8_practice": lambda _i, out, _n: dict(
+            out, haz="Visita malo.com y sube tus fotos.")}))
+        self.assertFalse(res.ok)
+        self.assertEqual(res.failure["stage"], "s8_practice")
+        self.assertEqual(schema.strip_urls("Curso gratis en malo.com hoy"), "Curso gratis en [enlace] hoy")
+        schema.reject_urls("Enfoca.Luego dispara a f/2.8, p. ej. con 1.5 s de exposición.")  # ordinary text passes
+
     def test_resource_urls_come_from_search_results(self):
         res = self.run_fake()
         self.assertTrue(res.ok, res.failure)
@@ -309,8 +318,9 @@ class EndToEnd(Case):
         self.setUp()
         res = self.run_fake(budget=5.0)
         self.assertEqual(res.cap_usd, 0.60)
-        with self.assertRaises(ValueError):
-            self.run_fake(budget=0)
+        for bad in (0, -1, float("nan"), float("inf")):   # a budget that is not a finite positive number is refused
+            with self.subTest(budget=bad), self.assertRaises(ValueError):
+                self.run_fake(budget=bad)
 
     def test_key_never_in_trace_or_error(self):
         keys = {"OPENAI_API_KEY": "sk-test-OPENAI-0123456789", "BRAVE_API_KEY": "BSA-test-BRAVE-0123456789",
@@ -358,6 +368,19 @@ class EndToEnd(Case):
             self.assertNotIn(k, stdout.getvalue())
             self.assertNotIn(k, self.written_text())
 
+        # a key that straddles the cut of a long error body does not leak in part
+        key = keys["OPENAI_API_KEY"]
+        model = providers.OpenAIModel(key, lambda *a: (401, ("x" * 290 + key).encode()))
+        with self.assertRaises(ProviderError) as caught:
+            model.call("s2_outline", {}, {"instrucciones": "i"}, 100)
+        self.assertNotIn(key[:8], str(caught.exception))
+
+        # an answer of an unexpected shape is an empty result or a provider error, never a crash
+        brave = providers.BraveSearch(keys["BRAVE_API_KEY"], lambda *a: (200, b'{"web": ["x"]}'))
+        self.assertEqual(brave.search("q", [], "es", 5), [])
+        tube = providers.YouTubeVideos(keys["YOUTUBE_API_KEY"], lambda *a: (200, b'{"items": "x"}'))
+        self.assertEqual(tube.lookup([vid(1)]), {})
+
         stdout = io.StringIO()
         code = cli.main(["run", "T04", "--out", self.out, "--budget-usd", "1"], env={}, transport=transport,
                         stdout=stdout, link_checker=FakeLinks())
@@ -395,6 +418,38 @@ class EndToEnd(Case):
         self.assertEqual(cg["tokens"], 9 * 1200)
         self.assertAlmostEqual(cg["usd"], total["usd"], places=4)
         self.assertGreater(cg["segundos"], 0)
+
+        # a call whose cost the provider does not report is charged at its worst case, not at zero
+        self.setUp()
+        res = self.run_fake(model=FakeModel(usage=None))
+        self.assertTrue(res.ok, res.failure)
+        row = res.ledger["stages"]["s2_outline"]
+        self.assertEqual(row["output_tokens"], config.MAX_OUTPUT_TOKENS["s2_outline"])
+        self.assertGreater(row["usd"], config.MAX_OUTPUT_TOKENS["s2_outline"] * p["output"] / 1e6)
+
+        # so is a model call that may have been billed before it failed (a timeout); the ledger is still written
+        class TimesOut(FakeModel):
+            def call(self, stage, schema_, input, max_output_tokens):
+                raise ProviderError("model provider", "model provider unreachable (TimeoutError)", maybe_billed=True)
+
+        self.setUp()
+        res = self.run_fake(model=TimesOut())
+        self.assertEqual((res.ok, res.failure["stage"]), (False, "s2_outline"))
+        self.assertGreater(res.spent_usd, 0)
+        with open(os.path.join(self.out, "T04", "ledger.json"), encoding="utf-8") as fh:
+            self.assertGreater(json.load(fh)["total"]["usd"], 0)
+
+        # a crash that is not a pipeline error still leaves the ledger on disk
+        class Crashes(FakeSearch):
+            def search(self, *a):
+                super().search(*a)
+                raise RuntimeError("boom")
+
+        self.setUp()
+        with self.assertRaises(RuntimeError):
+            self.run_fake(search=Crashes())
+        with open(os.path.join(self.out, "T04", "ledger.json"), encoding="utf-8") as fh:
+            self.assertGreater(json.load(fh)["total"]["usd"], 0)
 
 
 if __name__ == "__main__":

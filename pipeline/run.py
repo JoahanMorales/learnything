@@ -2,6 +2,7 @@
 import datetime
 import hashlib
 import json
+import math
 import os
 import subprocess
 import time
@@ -88,8 +89,8 @@ def run_route(topic_id, out_dir, budget_usd, *, model, search, videos, link_chec
     `out_dir/<topic>/` and stay there when the route fails or the cap stops it. The cap is the smaller of
     `budget_usd` and the per-route cap of spec O5. Without `link_checker` gate G2 is skipped.
     """
-    if not budget_usd or budget_usd <= 0:
-        raise ValueError("budget_usd must be a positive number of USD; it has no default")
+    if isinstance(budget_usd, bool) or not isinstance(budget_usd, (int, float)) or not math.isfinite(budget_usd)             or budget_usd <= 0:
+        raise ValueError("budget_usd must be a finite positive number of USD; it has no default")
     if model.name not in config.PRICES:
         raise ValueError(f"no price known for model '{model.name}'; add it to pipeline/config.py")
     requests = gates.load_requests(topics_path)
@@ -137,7 +138,8 @@ def run_route(topic_id, out_dir, budget_usd, *, model, search, videos, link_chec
         result.failure = {"stage": e.stage, "reason": redact(e.message, secrets), "kind": type(e).__name__}
         ledger.stopped = result.failure
         files.stage("failure", result.failure)
-    result.spent_usd = ledger.total()["usd"]
-    result.ledger = ledger.as_dict()
-    files.stage("ledger", result.ledger)
+    finally:   # whatever happens, what was spent is on disk
+        result.spent_usd = ledger.total()["usd"]
+        result.ledger = ledger.as_dict()
+        files.stage("ledger", result.ledger)
     return result
