@@ -1,0 +1,1547 @@
+{
+ "tema_id": "T14",
+ "generador": "agente-r3 (claude-sonnet-5-5 subagente, playbook v3)",
+ "notas": "Tema sin temario: mapa_temario lista 15 bloques esenciales para quien sabe redes básicas. Horas: 10 semanas x 6 h = 60 h; la ruta suma 47.9 h (12.4 h de recursos = 26% más 35.5 h de práctica), por debajo de 60 pero dentro de ±25% para mantener el piso de 25% de contenido. Minutos: los videos usan la duración publicada (los tramos de MoureDev y Hixec suman los capítulos de su índice); las páginas de PortSwigger, OverTheWire y MDN, palabras ÷ 200; los módulos de Microsoft Learn, la duración publicada en la propia página (leída en sus metadatos). Solo el módulo de Hack The Box Academy del paso opcional 13 no publica duración y sus secciones se abren con cuenta: va estimado a 12 min por sección (minutos_estimado true), son 3.6 h, 29% del contenido de la ruta. Primer resultado visible: paso 2; la terminal conectada a Bandit empieza a ~3.4 h (7% de las horas) y el nivel 8 queda a ~6.4 h (13%). Apoyo que se retira: pasos 1 a 4 con clave y ejemplo resuelto, 5 a 8 parciales, 11 y 12 sin plantilla. Fuentes: la primera versión de esta ruta usaba 6 módulos de Hack The Box Academy; las páginas de HTB no muestran vistas ni reseñas medibles (solo un número sin etiqueta, que no se usó como señal), así que se sustituyeron por videos con vistas observadas y por documentación institucional (Microsoft Learn, MDN, PortSwigger). Sin señal de audiencia quedan 3 recursos: OverTheWire Bandit y Natas, que la regla de seguridad exige por ser laboratorios legales de práctica y cuyas páginas no publican vistas ni reseñas, y el módulo opcional de HTB del paso 13. Formato: MDN 'Aprende desarrollo web' (cliente-servidor), Microsoft Learn y PortSwigger Web Security Academy son lecciones de cursos y se tipifican 'curso'; los laboratorios, 'ejercicio'. No se usó ningún artículo suelto, porque 'articulo' no estaba entre los formatos pedidos. Las páginas de Microsoft Learn en español marcan que son traducción automática. Laboratorios: solo los legales hechos para eso (OverTheWire, PortSwigger y, en el paso opcional, Hack The Box Academy); la ruta nombra niveles y qué se aprende, sin pasos, comandos ni soluciones. picoCTF y TryHackMe no entran: sus páginas devuelven 403 o 429 al verificador o no resuelven (play.picoctf.org); Root-Me mostró una verificación anti robot que no se rodeó, así que no pude comprobar su contenido y no entra. Fuera de alcance por nivel: binarios, ingeniería inversa y forense avanzada piden programación y no se incluyen; el paso 10 no cita un módulo por sistema operativo. El video de Hixec invita a registrarse en su plataforma para un certificado cuyas condiciones no verifiqué; el tramo elegido no lo usa. Credenciales: se eligió la insignia gratuita de Cisco Networking Academy (gratis, en español, 6 h, examen final, leído hoy en su página; el paso 13 repasa el panorama con otros recursos). No entran: ISC2 Certified in Cybersecurity (según un resultado de búsqueda de ISC2, el programa gratuito terminó el 20 de mayo de 2026; no leí un precio en su página); Fortinet NSE 1 (su página dice que los cursos autodirigidos son gratis pero no da el precio del examen); exámenes de TryHackMe y Hack The Box: de pago, fuera de tu presupuesto y sin precio leído hoy. El taller del paso 4 y los videos de la Oficina de Seguridad del Internauta son de España; sus recomendaciones aplican igual. Uno de los videos del paso 1 no cita la ley mexicana: el paso pide buscar la norma de tu país. No pude verificar: no vi los videos completos, solo su duración, vistas y el índice de capítulos de la descripción de MoureDev y Hixec; del contenido de los módulos de Microsoft Learn leí solo objetivos y títulos de unidades, no el texto de cada unidad; el texto de las secciones de Hack The Box que solo se abren con cuenta; el contenido de cada nivel de Bandit y Natas más allá de las páginas de nivel leídas; ni que la insignia se emita de inmediato tras el examen.",
+ "meta": {
+  "objetivo_final": "Al terminar puedes practicar de forma legal y segura en laboratorios de CTF (terminal Linux, cifrado y hash, web básica), revisar y endurecer tus propias cuentas y equipos, y explicar a otras personas qué riesgos tienen y qué hacer.",
+  "evidencia_final": "Una guía de seguridad personal de 3 páginas con tu informe de auditoría, aplicada por 2 o 3 familiares que te devuelven su lista de 8 casillas; Bandit hasta el nivel 12, Natas hasta el nivel 4 y al menos un laboratorio de PortSwigger marcados por los propios laboratorios; opcional, la insignia de Cisco en tu cuenta."
+ },
+ "proyecto": {
+  "titulo": "Guía de seguridad personal y auditoría de mis cuentas y equipos",
+  "entregable": "Un informe de auditoría de tus propias cuentas y dispositivos (resumen, hallazgos con riesgo alto, medio o bajo, recomendaciones) y una guía de 3 páginas con una lista de 8 casillas que cada familiar aplica a sus propias cuentas.",
+  "destinatario": "2 o 3 familiares tuyos, que la aplican ellos mismos a sus cuentas; tú no ves ni tocas sus cuentas ni sus contraseñas.",
+  "pasos": [
+   1,
+   3,
+   4,
+   6,
+   8,
+   9,
+   10,
+   12
+  ],
+  "verificado": "2026-12-03: el destinatario son personas que el alumno conoce, así que no hay sitio de publicación ni convocatoria (el proyecto es defensivo y no se publica). Los sitios de práctica sí se verificaron hoy: OverTheWire Bandit (página leída: 'Absolute beginners'; carga), Hack The Box Academy (página de principiantes leída: módulos marcados 'Free' y '0 Cubes', cuenta gratuita), PortSwigger Web Security Academy (carga; su índice recomienda empezar por los temas del lado del servidor).",
+  "eleccion": "Qué rama del reto sin plantilla (Natas web o el laboratorio de PortSwigger, paso 11), qué equipo endurecer en el paso 10 (el que más usas, con tu sistema operativo) y si la guía enfatiza cuentas o dispositivos según lo que más necesite tu familia."
+ },
+ "credenciales": [
+  {
+   "url": "https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=es-XL",
+   "nombre": "Introducción a Ciberseguridad (Introduction to Cybersecurity): insignia del curso",
+   "emisor": "Cisco Networking Academy",
+   "tipo": "insignia",
+   "costo_usd": 0,
+   "idioma": "es",
+   "que_prueba": "insignia de curso con examen final en línea (la página lista 'Course Final Exam' y 'Badges you can earn'); no indica supervisión; mide conceptos de ciberseguridad básica, no práctica; reconocimiento de empleadores: no verificado, según el emisor",
+   "revisado": "aprox., revisado 2026-12-03",
+   "obtenido_con": "q-017"
+  }
+ ],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Reglas del juego, terminal y red",
+   "pasos": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "recurso_columna": "MoureDev (Bash y terminal, tramo) y OverTheWire Bandit"
+  },
+  {
+   "n": 2,
+   "titulo": "Cifrado, contraseñas y web",
+   "pasos": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "recurso_columna": "OverTheWire (Bandit y Natas), MDN (cliente-servidor) y Microsoft Learn (autenticación)"
+  },
+  {
+   "n": 3,
+   "titulo": "Personas y equipos: defensa real",
+   "pasos": [
+    9,
+    10
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 4,
+   "titulo": "Integración y entrega",
+   "pasos": [
+    11,
+    12
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 5,
+   "titulo": "Credencial opcional",
+   "pasos": [
+    13
+   ],
+   "recurso_columna": "Hack The Box Academy: Introduction to Information Security (tramo) y Microsoft Learn"
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Ética, autorización y marco legal",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar por qué el acceso sin autorización es delito y qué es el alcance",
+    "Clasificar casos como autorizados o no"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Qué es un CTF y los laboratorios legales",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Explicar qué es una bandera y un reto",
+    "Nombrar los laboratorios donde se practica"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Terminal Linux y archivos",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Navegar, buscar y filtrar archivos desde la terminal"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Tráfico de red visto desde seguridad",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Capturar tráfico propio y leer ICMP, DNS y direcciones"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Amenazas y activos personales",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Inventariar cuentas y dispositivos y qué pasa si se pierden o los ve otra persona"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Codificación, cifrado y hash",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Distinguir los tres y decir qué protege cada uno"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Contraseñas, gestor y segundo factor",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Usar gestor y segundo factor y detectar contraseñas repetidas"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Aplicaciones web, HTTP y cookies de sesión",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Dibujar una aplicación web y explicar qué hace la cookie de sesión"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Fallos de autenticación web",
+   "prerrequisitos": [
+    "c7",
+    "c8"
+   ],
+   "objetivos": [
+    "Leer una petición de inicio de sesión y explicar un fallo de segundo factor con su defensa"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Phishing e ingeniería social",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Reconocer un correo falso por sus señales"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Huella digital y metadatos",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Reducir la huella y quitar metadatos de una foto"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Endurecimiento de equipos y copias de seguridad",
+   "prerrequisitos": [
+    "c5",
+    "c7"
+   ],
+   "objetivos": [
+    "Aplicar una lista de 6 ajustes y restaurar un archivo"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Método para resolver retos sin guía",
+   "prerrequisitos": [
+    "c3",
+    "c6",
+    "c8",
+    "c9"
+   ],
+   "objetivos": [
+    "Resolver retos nuevos con bitácora y sin recurso abierto"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Informe y comunicación de riesgos",
+   "prerrequisitos": [
+    "c5",
+    "c12"
+   ],
+   "objetivos": [
+    "Escribir un informe con resumen, hallazgos y recomendaciones para no técnicos"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Repaso de ciberseguridad básica para la insignia",
+   "prerrequisitos": [
+    "c5",
+    "c10",
+    "c12"
+   ],
+   "objetivos": [
+    "Aprobar el examen final del curso de Cisco"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Ética, autorización y marco legal de la práctica",
+   "paso": 1
+  },
+  {
+   "subtema": "Qué es un CTF y laboratorios legales donde se practica",
+   "paso": 1
+  },
+  {
+   "subtema": "Línea de comandos Linux para seguridad",
+   "paso": 2
+  },
+  {
+   "subtema": "Redes y análisis de tráfico",
+   "paso": 3
+  },
+  {
+   "subtema": "Amenazas y modelo de riesgo de cuentas y dispositivos",
+   "paso": 4
+  },
+  {
+   "subtema": "Criptografía básica: codificación, cifrado y hash",
+   "paso": 5
+  },
+  {
+   "subtema": "Contraseñas, gestores y autenticación de dos factores",
+   "paso": 6
+  },
+  {
+   "subtema": "Web: HTTP, cookies y sesiones",
+   "paso": 7
+  },
+  {
+   "subtema": "Fallos de autenticación en aplicaciones web",
+   "paso": 8
+  },
+  {
+   "subtema": "Ingeniería social y phishing",
+   "paso": 9
+  },
+  {
+   "subtema": "Huella digital, OSINT defensivo y metadatos",
+   "paso": 9
+  },
+  {
+   "subtema": "Endurecimiento de equipos y copias de seguridad",
+   "paso": 10
+  },
+  {
+   "subtema": "Método de resolución de retos sin guía",
+   "paso": 11
+  },
+  {
+   "subtema": "Informes de seguridad para no técnicos",
+   "paso": 12
+  },
+  {
+   "subtema": "Credencial gratuita de ciberseguridad básica",
+   "paso": 13
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c2"
+   ],
+   "objetivo": "Explicar qué es la autorización, por qué solo se practica en laboratorios hechos para eso y dejar escrita tu carta de reglas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=P4Pmi25r8Tg",
+     "tipo": "video",
+     "titulo": "¿Es un delito HACKEAR un equipo informático? (Computadora/Celular)",
+     "autor": "Lex & Protection - Abogados",
+     "idioma": "es",
+     "minutos": 2.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: dice con palabras de abogado que entrar sin autorización al equipo de otra persona es delito y que la autorización del dueño es lo que cambia el caso; no cita un artículo de México, por eso la carta del paso 1 pide buscar la norma de tu país · Autoridad: 5,043 vistas observadas (justo sobre el umbral), canal de un despacho jurídico; no es fuente oficial",
+     "senales": {
+      "vistas": 5043,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-05-06"
+     },
+     "obtenido_con": "q-001"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=2bp7448KCFI",
+     "tipo": "video",
+     "titulo": "¿Qué es CTF (Capture the Flag)? (en Seguridad Informática)",
+     "autor": "Fazt Code",
+     "idioma": "es",
+     "minutos": 0.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: define en menos de un minuto qué es una bandera y un reto de práctica, el formato de los laboratorios de los pasos 2, 5, 7, 8 y 11 · Autoridad: 47,291 vistas observadas",
+     "senales": {
+      "vistas": 47291,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-05-21"
+     },
+     "obtenido_con": "q-002"
+    }
+   ],
+   "practica": "Haz (~1.5 h): (1) Escribe tu 'carta de reglas' de una página con 5 reglas numeradas: solo practicas en laboratorios hechos para eso (OverTheWire y PortSwigger Web Security Academy, que usarás en esta ruta, y Hack The Box Academy, solo en el paso opcional 13); nunca sobre redes, cuentas, equipos o personas que no sean tuyos; qué es 'alcance' y quién autoriza por escrito en el mundo real; qué haces si ves por error datos de otra persona (paras y avisas); y qué ley de tu país castiga el acceso sin autorización (busca el nombre del delito y anótalo con su fuente). (2) Sin los videos abiertos, clasifica estos 6 casos como 'autorizado' o 'no autorizado': a) resolver un nivel de OverTheWire; b) mirar qué redes wifi de tu edificio tienen contraseña débil; c) revisar los ajustes de seguridad de tu propia cuenta de correo; d) probar el sitio web de tu escuela 'solo para ver' sin que nadie lo sepa; e) probar un sitio con una carta firmada por su dueño que lista qué sistemas sí y cuáles no; f) revisar el teléfono de un familiar sin que lo sepa. Comprueba: tu clasificación coincide con esta clave: a sí, b no, c sí, d no, e sí (solo dentro de lo que la carta lista), f no; y tu carta tiene las 5 reglas numeradas, nombra los 3 laboratorios y escribe el nombre del delito de tu país con la fuente donde lo leíste. Sirve para: es la primera página de tu guía final (paso 12) y la regla con la que decides en cada paso siguiente si algo se practica o no."
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Moverte en una terminal Linux y llegar al nivel 8 de Bandit.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=ABgLEKFhlZE",
+     "tipo": "video",
+     "titulo": "Curso de BASH y Terminal desde CERO en Español",
+     "autor": "MoureDev by Brais Moure",
+     "idioma": "es",
+     "minutos": 110.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: muestra en pantalla y en español la terminal, la navegación, el manejo y los listados de archivos (incluidos los ocultos), la lectura, la búsqueda y las redirecciones, que son las tareas de los primeros niveles de Bandit · Autoridad: 172,494 vistas observadas, publicado en 2025; las lecciones y su índice vienen en la descripción del propio video",
+     "senales": {
+      "vistas": 172494,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-11-20"
+     },
+     "obtenido_con": "q-034",
+     "tramo": "lecciones 5–16 (00:36:30–02:04:56: orientación, navegación, ruta absoluta y relativa, ayuda, sistema de archivos, manipulación de archivos, comodines y listados) y 18–20 (02:06:23–02:28:37: lectura de archivos, búsqueda y recuento, redirecciones y pipes); el curso completo dura 5:51 h y el resto no se usa aquí"
+    },
+    {
+     "url": "https://overthewire.org/wargames/bandit/",
+     "tipo": "ejercicio",
+     "titulo": "OverTheWire: Bandit (wargame para principiantes)",
+     "autor": "OverTheWire",
+     "idioma": "en",
+     "minutos": 2.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: niveles encadenados donde la contraseña de cada nivel sale del anterior; el laboratorio da su propio entorno y la página de cada nivel trae su meta y sus lecturas · Autoridad: OverTheWire, laboratorio público de práctica; su página dice 'Absolute beginners' (leída hoy); minutos = palabras de la página ÷ 200",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-012",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~3 h): en OverTheWire Bandit sigue las instrucciones de la propia página del nivel 0 para conectarte con tu terminal y avanza hasta tener la contraseña del nivel 8 (metas de las páginas de nivel 1 a 8: listar archivos, nombres con espacios, archivos ocultos, buscar por tamaño y filtrar texto). Si una meta te atora, usa solo las lecturas de apoyo que enlaza la propia página del nivel. En un cuaderno anota por nivel qué tarea hiciste (leer, listar, buscar, filtrar). Comprueba: la contraseña que obtienes en cada nivel abre la sesión del nivel siguiente, y la que sale de la meta del nivel 7 al 8 abre la sesión del nivel 8 (el laboratorio la acepta o la rechaza); tu cuaderno tiene 8 entradas, una por nivel. Sirve para: primer resultado visible de la ruta; la terminal es la herramienta de los pasos 5 y 11."
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Capturar tu propio tráfico y leer qué muestra tu red de ti (nombres consultados, servidor DNS, paquetes).",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=yFLlNi3cioE",
+     "tipo": "video",
+     "titulo": "Tutorial 54 Wireshark para Principiantes",
+     "autor": "Tutoriales de Pablo Hidalgo",
+     "idioma": "es",
+     "minutos": 16.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: instalación, primera captura y filtros de visualización de Wireshark en español, que es lo que usa la práctica · Autoridad: 34,707 vistas observadas, publicado en 2021",
+     "senales": {
+      "vistas": 34707,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-12-11"
+     },
+     "obtenido_con": "q-004"
+    },
+    {
+     "url": "https://learn.microsoft.com/es-es/training/modules/describe-network-based-threats-mitigations/",
+     "tipo": "curso",
+     "titulo": "Describir las amenazas de red y las mitigaciones (Microsoft Learn)",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 28,
+     "costo_usd": 0,
+     "por_que": "Agrega: te da el lado defensivo de lo que capturas en Wireshark (tipos de red, cómo viajan los datos, amenazas y cómo proteger una red), sobre lo que ya sabes de redes · Autoridad: Microsoft Learn, módulo para principiantes con duración publicada de 28 min; la página marca traducción automática",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-036",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2 h): instala Wireshark. Captura 2 minutos de tu propio tráfico mientras envías exactamente 4 pings a una dirección pública que elijas y abres un sitio por su nombre; detén la captura. Sin el video abierto, usa filtros de visualización para mostrar solo ICMP y solo DNS y responde en tu cuaderno: ¿cuántos paquetes ICMP salieron y volvieron?, ¿cuál es la dirección del servidor DNS que usa tu equipo?, ¿qué nombre consultaste y qué respuesta recibió? Solo capturas tu propio equipo. Comprueba: el filtro ICMP muestra 8 paquetes (4 solicitudes y 4 respuestas; si tu sistema envía otro número de pings, el doble de ese número); el filtro DNS muestra la consulta y su respuesta con el mismo nombre; la dirección del servidor DNS coincide con la de la configuración de red de tu equipo. Sirve para: es la sección 'tu red' del informe del paso 12 y te enseña qué se ve en claro antes de estudiar cifrado en el paso 5."
+  },
+  {
+   "n": 4,
+   "etapa": 1,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Reconocer las amenazas a tus cuentas y dispositivos y hacer la primera versión del inventario del proyecto.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=nr98KZmxU2M",
+     "tipo": "video",
+     "titulo": "Curso de Ciberseguridad Desde Cero 2026 – Completo",
+     "autor": "Hixec",
+     "idioma": "es",
+     "minutos": 118.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: define con vocabulario de principiante la tríada CIA, el malware, la diferencia entre vulnerabilidad, amenaza y riesgo, qué es un hacker ético, contraseñas, antivirus, WhatsApp y la configuración del navegador, que es el mapa de amenazas con el que armas el inventario de este paso · Autoridad: 208,721 vistas observadas, publicado en 2026-04; canal comercial: el video invita a registrarse en su plataforma para obtener un certificado cuyas condiciones no verifiqué y que esta ruta no usa",
+     "senales": {
+      "vistas": 208721,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-04-09"
+     },
+     "obtenido_con": "q-033",
+     "tramo": "00:00–01:20:12 (introducción … privacidad vs anonimato) y 01:29:27–02:07:20 (navegador, VPN y Wi-Fi); se omiten la huella digital y el User-Agent (01:20:12–01:29:27, la huella se cubre con otro recurso en el paso 9) y los capítulos de Windows vs Linux, IA local y certificado"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=d6gwEBGR-fk",
+     "tipo": "video",
+     "titulo": "Taller 'Seguridad en dispositivos Android e iOS' | #DíaDeInternetSegura 2021",
+     "autor": "INCIBE",
+     "idioma": "es",
+     "minutos": 64.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué amenazas hay para un teléfono personal (apps, permisos, robo, enlaces) y los ajustes que las reducen, la base de tu inventario · Autoridad: INCIBE (instituto nacional de ciberseguridad de España, canal institucional), 7,191 vistas observadas; los trámites son de España, los ajustes del teléfono sirven igual en México",
+     "senales": {
+      "vistas": 7191,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-02-25"
+     },
+     "obtenido_con": "q-007",
+     "tramo": "taller completo (64:45 min)"
+    }
+   ],
+   "practica": "Haz (~2.5 h): (1) Con los videos cerrados, escribe 6 amenazas que recuerdes (por ejemplo malware, un correo falso, una contraseña repetida, un teléfono perdido) con una frase de qué daño hacen. (2) Arma una tabla con estas 5 columnas: Activo | Qué pasa si lo ve otra persona | Qué pasa si lo pierdes | Protección actual | Protección que falta. Ejemplo ya resuelto (primera fila): 'Correo principal | puede restablecer todas mis otras cuentas | pierdo acceso a todo | contraseña única | segundo factor'. Llénala con tus 10 cuentas más importantes y tus 3 dispositivos principales (teléfono, computadora y router de casa), sin escribir ninguna contraseña. Marca con una estrella las 3 cuentas críticas (correo, la que guarda dinero y la que recupera otras). Comprueba: tu lista tiene 6 amenazas con su daño; la tabla tiene al menos 13 filas con las 5 columnas llenas y 3 estrellas; una persona de confianza que lea solo los nombres de columna y una fila al azar puede decirte con sus palabras qué falta en esa fila (si no puede, reescribe esa fila). Sirve para: es la sección 1 de tu informe y la lista de lo que revisarás en los pasos 6, 9 y 10; es la versión mínima del proyecto."
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Distinguir codificar, cifrar y calcular un hash, y reconocer cada uno cuando aparezca en un laboratorio.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=wDpqrasDmxM",
+     "tipo": "video",
+     "titulo": "Encriptación (Cifrado) Simétrica y Asimétrica - Explicado Fácilmente",
+     "autor": "Profe Sang",
+     "idioma": "es",
+     "minutos": 15.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: la diferencia entre una clave compartida y un par de claves pública y privada, que explica el candado de HTTPS y la firma de descargas · Autoridad: 135,482 vistas observadas, publicado en 2021",
+     "senales": {
+      "vistas": 135482,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-04-16"
+     },
+     "obtenido_con": "q-005"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=NUEOvdZujP0",
+     "tipo": "video",
+     "titulo": "¿Qué es un HASH y para qué sirve? | Explicación sencilla de Hashing, MD5, SHA-1, SHA-256 y más",
+     "autor": "Luis Cabrera",
+     "idioma": "es",
+     "minutos": 16.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es un hash (huella de longitud fija sin vuelta atrás) y por qué las contraseñas se guardan así, un tema distinto de cifrar, que es el otro video del paso · Autoridad: 11,915 vistas observadas, publicado en 2024",
+     "senales": {
+      "vistas": 11915,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-11-17"
+     },
+     "obtenido_con": "q-006"
+    }
+   ],
+   "practica": "Haz (~2.5 h): (1) Sin los videos abiertos, clasifica como 'codificación', 'cifrado' o 'hash': 1) el texto SGVsbG8= ; 2) un PDF protegido con una clave que solo tú tienes; 3) los 64 caracteres hexadecimales que un sitio publica junto a un instalador; 4) cómo debe guardar un servidor tu contraseña; 5) lo que protege el candado de HTTPS entre tu navegador y el sitio. (2) En OverTheWire Bandit (la página del paso 2) continúa del nivel 8 hasta tener la contraseña del nivel 12 (metas de las páginas de nivel 9 a 12: texto repetido, texto legible dentro de un archivo binario, datos codificados y letras rotadas; cada página enlaza su lectura de apoyo). Comprueba: clave de la parte 1: 1 codificación, 2 cifrado, 3 hash, 4 hash, 5 cifrado; y la contraseña que sale de la meta del nivel 11 al 12 abre la sesión del nivel 12 de Bandit (el laboratorio la acepta). Sirve para: saber qué protege de verdad una contraseña guardada (paso 6) y reconocer datos solo 'disfrazados' en los retos web del paso 11."
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Usar un gestor de contraseñas y segundo factor en tus 3 cuentas críticas y detectar contraseñas repetidas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Fd87JLBz5Ac",
+     "tipo": "video",
+     "titulo": "Ventajas de utilizar un gestor de contraseñas",
+     "autor": "Oficina de Seguridad del Internauta",
+     "idioma": "es",
+     "minutos": 2.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: por qué una contraseña distinta por cuenta solo es posible con un gestor y qué cuidar de la contraseña maestra · Autoridad: Oficina de Seguridad del Internauta (INCIBE, España), 8,598 vistas observadas, publicado en 2024",
+     "senales": {
+      "vistas": 8598,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-02-28"
+     },
+     "obtenido_con": "q-007"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=mHpAJR7uN_U",
+     "tipo": "video",
+     "titulo": "Como utilizar Google Authenticator para hacer la verificación en dos pasos",
+     "autor": "Jorge Arellano",
+     "idioma": "es",
+     "minutos": 3.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: muestra paso a paso cómo se activa el segundo factor con una app autenticadora (escanear el código, guardar la clave de respaldo), que es lo que haces en la práctica · Autoridad: 328,700 vistas observadas; es de 2020 y se conserva porque el funcionamiento de las apps autenticadoras (código de 6 dígitos) no ha cambiado; si una pantalla difiere, manda la ayuda de la propia cuenta",
+     "senales": {
+      "vistas": 328700,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-04-09"
+     },
+     "obtenido_con": "q-008b",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.5 h): (1) Instala un gestor de contraseñas de tu elección y mete tus 3 cuentas críticas del paso 4 con contraseñas únicas generadas por el gestor. (2) Activa un segundo factor con una app autenticadora en esas 3 cuentas y guarda los códigos de respaldo fuera del teléfono. (3) Con la tabla del paso 4, marca cuáles de las 10 cuentas comparten contraseña (usa el reporte del gestor o tu memoria) y cambia al menos 3 más hoy; anota con fecha cuáles faltan. Comprueba: la página de seguridad de cada una de las 3 cuentas críticas muestra el segundo factor como activado; el gestor lista las 3 cuentas con contraseñas que no se repiten; tu tabla del paso 4 tiene la columna 'Protección actual' actualizada y una fecha para cada pendiente. Sirve para: es la sección 2 (cuentas) de tu informe y la parte que más cambia el riesgo de tu familia en la guía."
+  },
+  {
+   "n": 7,
+   "etapa": 2,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Explicar cómo está hecha una aplicación web, qué es una cookie de sesión y pasar los primeros niveles de Natas.",
+   "recursos": [
+    {
+     "url": "https://developer.mozilla.org/es/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
+     "tipo": "curso",
+     "titulo": "Descripción general de cliente-servidor (MDN, Aprende desarrollo web)",
+     "autor": "MDN Web Docs (Mozilla)",
+     "idioma": "es",
+     "minutos": 18.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: explica en español cómo el navegador pide y el servidor responde (métodos, códigos de estado, sitios estáticos y dinámicos con base de datos), que es el diagrama que dibujas en la práctica · Autoridad: MDN Web Docs, documentación de referencia de Mozilla; minutos = palabras de la página ÷ 200 (3,704)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-035"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=H6e3bV_KJv4",
+     "tipo": "video",
+     "titulo": "🍪 COOKIE HIJACKING - ¿En qué Consiste el Robo de Cookies de Sesión?",
+     "autor": "El Pingüino de Mario",
+     "idioma": "es",
+     "minutos": 10.0,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es la cookie de sesión y por qué quien la obtiene entra sin contraseña; se usa solo para entender la defensa y no se reproduce contra ningún sitio · Autoridad: 22,695 vistas observadas, publicado en 2024",
+     "senales": {
+      "vistas": 22695,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-07-28"
+     },
+     "obtenido_con": "q-003b",
+     "funcion": "demostracion"
+    },
+    {
+     "url": "https://overthewire.org/wargames/natas/",
+     "tipo": "ejercicio",
+     "titulo": "OverTheWire: Natas (wargame de seguridad web)",
+     "autor": "OverTheWire",
+     "idioma": "en",
+     "minutos": 0.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: laboratorio de seguridad web donde cada nivel es un sitio propio del laboratorio y la contraseña del siguiente nivel es la meta · Autoridad: OverTheWire; minutos = palabras de la página ÷ 200",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-013",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.5 h): (1) Sin las páginas abiertas, dibuja el diagrama de un sitio que uses: navegador, servidor y base de datos, con 3 flechas, y rotula qué mensaje viaja en cada flecha (método, código de estado, cookie) y dónde estaría tu contraseña. (2) En OverTheWire Natas completa los niveles 0 a 3 (lo que se aprende: el navegador muestra más de lo que parece, y un sitio puede dejar a la vista archivos y carpetas que no quería). Al terminar cada nivel anota en una línea qué había expuesto el sitio y cómo lo evitaría quien lo programa. Comprueba: el diagrama tiene los 3 elementos rotulados y 3 flechas con su mensaje; la contraseña que obtienes en cada nivel abre el siguiente, y la que obtienes en el nivel 3 abre el nivel 4 de Natas (el laboratorio la acepta o la rechaza); tienes 4 líneas de 'cómo lo evitaría'. Sirve para: te da el vocabulario web de los pasos 8 y 11 y la sección 'sitios y cookies' de la guía."
+  },
+  {
+   "n": 8,
+   "etapa": 2,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Leer una petición de inicio de sesión, explicar cómo falla un segundo factor y resolver un laboratorio de autenticación.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/es-es/training/modules/describe-authentication-authorization-cybersecurity/",
+     "tipo": "curso",
+     "titulo": "Describir la autenticación y la autorización en ciberseguridad (Microsoft Learn)",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 18,
+     "costo_usd": 0,
+     "por_que": "Agrega: define autenticación y autorización y los ataques comunes contra el inicio de sesión (con su defensa), el marco para entender por qué falla el segundo factor del laboratorio · Autoridad: Microsoft Learn, módulo para principiantes con duración publicada de 18 min; la página marca traducción automática",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-037"
+    },
+    {
+     "url": "https://portswigger.net/web-security/authentication/multi-factor",
+     "tipo": "curso",
+     "titulo": "Vulnerabilities in multi-factor authentication (Web Security Academy)",
+     "autor": "PortSwigger",
+     "idioma": "en",
+     "minutos": 4.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: por qué un segundo factor mal implementado no protege y qué debe cuidar el sitio, que cierra el tema del paso 6 desde el lado de quien programa · Autoridad: PortSwigger, empresa de Burp Suite y autora de la Web Security Academy; minutos = palabras de la página ÷ 200 (891)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-014"
+    },
+    {
+     "url": "https://portswigger.net/web-security/authentication/multi-factor/lab-2fa-broken-logic",
+     "tipo": "ejercicio",
+     "titulo": "Lab: 2FA broken logic (Web Security Academy)",
+     "autor": "PortSwigger",
+     "idioma": "en",
+     "minutos": 1.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: laboratorio legal de PortSwigger, con su propio entorno, que marca 'Solved' al completarse; enseña qué pasa cuando el segundo paso no se liga a la sesión · Autoridad: PortSwigger; minutos = palabras de la página ÷ 200 (221)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-014",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.5 h): (1) Sin las páginas abiertas, abre las herramientas de desarrollo de tu navegador (pestaña de red) mientras inicias sesión en un sitio donde tengas cuenta, y anota para 2 sitios: método HTTP, código de estado de la respuesta y nombre de la cookie de sesión que el sitio te asigna al entrar (sin copiar su valor). (2) En PortSwigger resuelve 'Lab: 2FA broken logic'. (3) Escribe 3 líneas de defensa: qué debe cambiar el sitio para que no pase (sin describir los pasos del laboratorio). Comprueba: PortSwigger muestra el laboratorio como 'Solved'; tu hoja tiene los 3 datos para 2 sitios y, para cada sitio, una frase de qué podría hacer alguien con esa cookie; cada línea de defensa nombra un control concreto (por ejemplo ligar el segundo factor a la sesión o limitar intentos). Sirve para: es la sección 3 de tu informe ('cómo fallan las cuentas') y prepara el reto sin plantilla del paso 11."
+  },
+  {
+   "n": 9,
+   "etapa": 3,
+   "conceptos": [
+    "c10",
+    "c11"
+   ],
+   "objetivo": "Reconocer un correo de phishing y reducir tu huella digital.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=oF0JKaJJFso",
+     "tipo": "video",
+     "titulo": "Cómo identificar un correo malicioso de tipo phishing analizando su URL. Ejemplo: Seguridad Social",
+     "autor": "Oficina de Seguridad del Internauta",
+     "idioma": "es",
+     "minutos": 1.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: la señal concreta para reconocer un correo falso (a dónde apunta de verdad el enlace) en menos de 2 minutos · Autoridad: Oficina de Seguridad del Internauta (INCIBE, España), 60,007 vistas observadas, publicado en 2021",
+     "senales": {
+      "vistas": 60007,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-03-12"
+     },
+     "obtenido_con": "q-008"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=CUxxV-v0rYg",
+     "tipo": "video",
+     "titulo": "Huella digital: qué es y cómo protegerla",
+     "autor": "Movistar España",
+     "idioma": "es",
+     "minutos": 1.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es la huella digital y qué hacer para reducirla, antes de buscarte a ti mismo · Autoridad: 5,520 vistas observadas, canal de una operadora; es breve y de divulgación, no sustituye a una fuente oficial",
+     "senales": {
+      "vistas": 5520,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-05-08"
+     },
+     "obtenido_con": "q-009"
+    }
+   ],
+   "practica": "Haz (~2 h): (1) Redacta tú mismo 6 mensajes de ejemplo, inventados y sin datos de nadie: 3 legítimos (aviso de un banco ficticio, de una paquetería ficticia y de una escuela ficticia) y 3 falsos con las señales del video (enlace que apunta a otro dominio, urgencia, pide datos). Pídele a un familiar que clasifique los 6 sin ayudarle. (2) Búscate a ti mismo en un buscador (tu nombre completo, tu usuario y tu teléfono entre comillas, solo para ti) y anota qué aparece y qué quieres retirar o hacer privado. Comprueba: tu familiar acierta al menos 5 de 6 y puede decir la señal que usó en los falsos; tu lista de huella tiene al menos 5 resultados clasificados como 'quiero retirar', 'ajusto la privacidad' o 'está bien' y 2 acciones hechas hoy. Sirve para: es la sección 4 (personas) de tu informe y la parte de la guía que tu familiar practica con sus propios mensajes."
+  },
+  {
+   "n": 10,
+   "etapa": 3,
+   "conceptos": [
+    "c11",
+    "c12"
+   ],
+   "objetivo": "Endurecer tu equipo principal y no publicar datos ocultos de tus fotos.",
+   "recursos": [
+    {
+     "url": "https://learn.microsoft.com/es-es/training/modules/describe-device-based-threats-security-controls/",
+     "tipo": "curso",
+     "titulo": "Descripción de las amenazas basadas en dispositivos y los controles de seguridad (Microsoft Learn)",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué sabe tu dispositivo de ti, cómo se vuelve una amenaza y cómo mitigarla, que se traduce en la lista de ajustes de tu equipo · Autoridad: Microsoft Learn, módulo para principiantes con duración publicada de 17 min; la página marca traducción automática",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-038"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=CFIokc80w6w&vl=es",
+     "tipo": "video",
+     "titulo": "2 modos de quitar información privada oculta en tus fotos",
+     "autor": "Spot Windows",
+     "idioma": "es",
+     "minutos": 3.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué datos ocultos lleva una foto (metadatos) y dos formas de quitarlos antes de compartirla · Autoridad: 6,384 vistas observadas; es de 2017 y se conserva porque el concepto de metadatos de una foto no cambia (los menús del sistema sí: si una pantalla difiere, busca la opción equivalente)",
+     "senales": {
+      "vistas": 6384,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-08-29"
+     },
+     "obtenido_con": "q-010"
+    }
+   ],
+   "practica": "Haz (~3 h): aplica a tu equipo principal (Windows, macOS o Linux) esta lista de 6 ajustes, usando la ayuda oficial de tu sistema para cada uno: sistema y navegador actualizados, protección contra virus activa, cuenta de uso diario sin permisos de administrador, cifrado del disco activado si tu edición lo permite, bloqueo de pantalla con tiempo corto y una copia de seguridad de tus archivos importantes hecha. Para cada ajuste escribe en una línea qué amenaza del módulo evita. Además toma una foto con tu teléfono, mira qué datos ocultos lleva y quítalos antes de compartirla. Si tu sistema no tiene alguno de los 6 ajustes, anota cuál usas en su lugar. Comprueba: cada uno de los 6 ajustes tiene su estado visible (la pantalla de seguridad de tu sistema sin acciones pendientes, el estado del cifrado, la fecha de la última actualización) y su línea de amenaza; restauras un archivo de prueba desde la copia y se abre; la foto compartida ya no muestra ubicación al revisar sus propiedades. Sirve para: es la sección 5 (dispositivos) de tu informe y de la guía; usa la tabla del paso 4."
+  },
+  {
+   "n": 11,
+   "etapa": 4,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Resolver retos nuevos sin plantilla, combinando web, codificación y terminal.",
+   "recursos": [
+    {
+     "url": "https://portswigger.net/web-security/information-disclosure/exploiting/lab-infoleak-authentication-bypass",
+     "tipo": "ejercicio",
+     "titulo": "Lab: Authentication bypass via information disclosure (Web Security Academy)",
+     "autor": "PortSwigger",
+     "idioma": "en",
+     "minutos": 1.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: laboratorio legal que junta la información que un sitio deja salir (paso 7) con la autenticación (paso 8); se resuelve con lo visto antes, sin lección propia en la ruta · Autoridad: PortSwigger; minutos = palabras de la página ÷ 200 (286)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-014"
+    }
+   ],
+   "practica": "Haz (~2.5 h): elige una rama y no abras ningún recurso del curso; si te atoras 20 minutos, anota qué probaste y sigue. Rama A (web): niveles 4 a 7 de OverTheWire Natas (lo que se practica: lo que el navegador manda al sitio, cookies, y archivos que el servidor deja accesibles). Rama B (autenticación): 'Lab: Authentication bypass via information disclosure' de PortSwigger y, con lo que aprendas, escribe qué cambio exacto evitaría el problema. En ambas ramas lleva una bitácora de 3 entradas: qué probaste primero, qué error cometiste y qué herramienta de los pasos 2, 5, 7 u 8 usaste. Comprueba: rama A, la contraseña que obtienes en el nivel 7 abre el nivel 8 de Natas; rama B, PortSwigger marca el laboratorio como 'Solved'; en ambas la bitácora tiene sus 3 entradas y nombra al menos 2 pasos anteriores. Sirve para: te demuestra que ya puedes resolver sin guía y cierra la sección 'cómo practico seguro' de la guía."
+  },
+  {
+   "n": 12,
+   "etapa": 4,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Entregar la guía y el informe a tu familia, medir si la aplican y cerrar con una reflexión.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=-3YvH6SnON8",
+     "tipo": "video",
+     "titulo": "Cómo hacer tu PRIMER REPORTE de PENTESTING | Para PRINCIPIANTES",
+     "autor": "El Pingüino de Mario",
+     "idioma": "es",
+     "minutos": 20.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: la estructura de un informe (resumen, hallazgos con su nivel de riesgo, recomendaciones) que aplicas a tu propia auditoría, no a un sistema ajeno · Autoridad: 7,717 vistas observadas, publicado en 2026",
+     "senales": {
+      "vistas": 7717,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-05-04"
+     },
+     "obtenido_con": "q-011"
+    }
+   ],
+   "practica": "Haz (~5.5 h): sin plantilla, arma tu 'Guía de seguridad personal' de 3 páginas: página 1, tu carta de reglas del paso 1; página 2, una lista de 8 casillas que cada persona marca en SUS cuentas (gestor de contraseñas en uso, segundo factor en correo y banco, sin contraseñas repetidas, actualizaciones al día, copia de seguridad hecha, bloqueo de pantalla, ubicación quitada de las fotos, sabe reconocer un correo falso); página 3, tu informe con la estructura del video: resumen, hallazgos de tus pasos 3, 4, 6, 8, 9 y 10 con riesgo alto, medio o bajo, y recomendaciones. Entrégala a 2 o 3 familiares y deja que cada uno la aplique solo a sus propias cuentas; tú nunca ves ni tocas sus cuentas ni sus contraseñas. Después escribe 5 líneas: qué aprendí y qué cambiaría. Comprueba: cada familiar te devuelve su lista con al menos 6 de 8 casillas marcadas y una nota de lo que no entendió; actualizas la guía con al menos 2 cambios a partir de esas notas. Sirve para: es el entregable final del proyecto, con destinatarios reales; ahí se cierra la carta del paso 1."
+  },
+  {
+   "n": 13,
+   "etapa": 5,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Opcional: repasar el panorama de ciberseguridad y obtener la insignia gratuita de Cisco Networking Academy.",
+   "recursos": [
+    {
+     "url": "https://academy.hackthebox.com/course/preview/introduction-to-information-security",
+     "tipo": "curso",
+     "titulo": "Introduction to Information Security (módulo gratuito de HTB Academy)",
+     "autor": "Hack The Box",
+     "idioma": "en",
+     "minutos": 216,
+     "costo_usd": 0,
+     "por_que": "Agrega: panorama de amenazas, ataques y equipos de defensa que repasas antes del examen de la insignia; no se repite en pasos anteriores · Autoridad: Hack The Box, dueño de la plataforma; módulo marcado 'Free'; minutos estimados a 12 por sección",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-018",
+     "tramo": "secciones 2–19 (Principles of Information Security … Purple Team)",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://learn.microsoft.com/es-es/training/modules/describe-security-concepts-methodologies/",
+     "tipo": "curso",
+     "titulo": "Descripción de conceptos de seguridad y cumplimiento (Microsoft Learn)",
+     "autor": "Microsoft Learn",
+     "idioma": "es",
+     "minutos": 48,
+     "costo_usd": 0,
+     "por_que": "Agrega: repasa defensa en profundidad, confianza cero, cifrado y hash y los conceptos de gobernanza y cumplimiento con vocabulario de empresa, para cerrar con el panorama que pide la insignia · Autoridad: Microsoft Learn, módulo con duración publicada de 48 min (nivel principiante); la página marca traducción automática",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-039"
+    }
+   ],
+   "practica": "Haz (~3.5 h): primero escribe, sin mirar nada, 10 preguntas de repaso con su respuesta sacadas de tu informe (amenazas, ataques y defensas); para abrir el módulo de Hack The Box Academy crea su cuenta gratuita. Luego haz en Cisco Networking Academy el curso gratuito 'Introducción a Ciberseguridad' (la dirección está en 'credenciales'; el curso publica 6 horas y ya conoces buena parte, así que cuenta unas 3 h de lectura y actividades) y presenta su examen final. Comprueba: Cisco Networking Academy te muestra el examen final aprobado y la insignia 'Introduction to Cybersecurity' en tu cuenta. Sirve para: cierra la ruta con una insignia del emisor; no sustituye a la práctica de los pasos 2 a 11.",
+   "opcional": true
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 2,
+   "usa": [
+    "terminal y conexión remota que da la página del nivel 0",
+    "listar, buscar por tamaño, filtrar texto"
+   ],
+   "visto_en": [
+    "paso 2 · video de MoureDev, lecciones 5–12 (orientación, navegación, ruta absoluta y relativa, ayuda), 16 (listados avanzados) y 18–20 (lectura de archivos, búsqueda y recuento, redirecciones y pipes)",
+    "paso 2 · la página de cada nivel de Bandit trae sus lecturas de apoyo"
+   ]
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "ping y consulta de nombres",
+    "filtros de Wireshark"
+   ],
+   "visto_en": [
+    "paso 3 · video de Wireshark de Tutoriales de Pablo Hidalgo (instalación, primera captura y filtros de visualización)",
+    "paso 3 · Microsoft Learn, amenazas de red, unidad 'Descripción de cómo se mueven los datos por una red'"
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "amenazas a un teléfono y ajustes",
+    "malware, correo falso y contraseñas repetidas",
+    "tabla con ejemplo resuelto"
+   ],
+   "visto_en": [
+    "paso 4 · video de Hixec (tríada CIA, malware, vulnerabilidad, amenaza y riesgo, tipos de ataques, contraseñas)",
+    "paso 4 · taller de INCIBE completo (64:45)",
+    "paso 3 · lo que expone tu red"
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "codificación, cifrado, hash, HTTPS",
+    "terminal para los niveles 9 a 12 de Bandit"
+   ],
+   "visto_en": [
+    "paso 5 · video de cifrado de Profe Sang (simétrico, asimétrico) y video de hash de Luis Cabrera",
+    "paso 2 · video de MoureDev (lectura de archivos, búsqueda, redirecciones) y el cuaderno de Bandit; la lectura de base64 y letras rotadas la enlaza la propia página del nivel"
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "gestor de contraseñas",
+    "segundo factor",
+    "tabla del paso 4",
+    "por qué no se guarda la contraseña en claro"
+   ],
+   "visto_en": [
+    "paso 6 · video de la Oficina de Seguridad del Internauta (gestor) y video de Google Authenticator",
+    "paso 4 · tabla de inventario",
+    "paso 5 · video de hash de Luis Cabrera"
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "navegador, servidor y base de datos",
+    "método, código de estado y cookie de sesión",
+    "ver el código fuente y archivos públicos en Natas 0–3"
+   ],
+   "visto_en": [
+    "paso 7 · MDN, Descripción general de cliente-servidor",
+    "paso 7 · video de cookies de El Pingüino de Mario",
+    "paso 3 · lo que viaja por la red"
+   ]
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "petición HTTP, método y código de estado",
+    "cookie de sesión",
+    "qué es un segundo factor"
+   ],
+   "visto_en": [
+    "paso 7 · MDN, cliente-servidor (métodos y códigos) y video de cookies (cookie de sesión)",
+    "paso 6 · video de Google Authenticator",
+    "paso 8 · Microsoft Learn, autenticación y autorización, y PortSwigger multi-factor, texto de la lección"
+   ]
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "señales de un correo falso",
+    "huella digital"
+   ],
+   "visto_en": [
+    "paso 9 · video de phishing de la Oficina de Seguridad del Internauta (enlace que apunta a otro dominio)",
+    "paso 9 · video de huella digital de Movistar España",
+    "paso 4 · tabla de activos"
+   ]
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "ajustes del sistema, permisos y cifrado",
+    "metadatos de fotos",
+    "copia de seguridad"
+   ],
+   "visto_en": [
+    "paso 10 · Microsoft Learn, amenazas basadas en dispositivos y controles de seguridad",
+    "paso 10 · video de metadatos de Spot Windows",
+    "paso 4 · tabla de activos y paso 5 · cifrado"
+   ]
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "lo que manda el navegador y las cookies",
+    "datos codificados",
+    "terminal",
+    "autenticación"
+   ],
+   "visto_en": [
+    "paso 7 · MDN cliente-servidor, video de cookies y Natas 0–3",
+    "paso 5 · videos de cifrado y hash y Bandit 9–12",
+    "paso 8 · Microsoft Learn autenticación y PortSwigger multi-factor",
+    "paso 2 · video de MoureDev y Bandit 1–8"
+   ]
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "estructura de informe",
+    "tabla, cuentas, red, dispositivos, personas"
+   ],
+   "visto_en": [
+    "paso 12 · video de reporte de El Pingüino de Mario (resumen, hallazgos con riesgo, recomendaciones)",
+    "pasos 1, 3, 4, 6, 8, 9 y 10 · tus propios productos"
+   ]
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "amenazas, ataques y defensas en general"
+   ],
+   "visto_en": [
+    "paso 13 · HTB Introduction to Information Security secciones 2–19",
+    "paso 13 · Microsoft Learn, conceptos de seguridad y cumplimiento",
+    "pasos 4, 6, 9 y 10 · tu informe"
+   ]
+  }
+ ],
+ "horas_totales": 47.9,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "delitos informáticos México acceso ilícito a sistemas código penal explicado hacking ético autorización",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Z-f-PdrgoYY",
+    "https://www.youtube.com/watch?v=T-k_Ohs41Xs",
+    "https://www.youtube.com/watch?v=P4Pmi25r8Tg",
+    "https://www.youtube.com/watch?v=rpWXrKaVEmc",
+    "https://www.youtube.com/watch?v=J5mUzc6rQOo",
+    "https://www.youtube.com/watch?v=JL_zBWUDs5c",
+    "https://www.youtube.com/watch?v=6mcbPMKzEbE",
+    "https://www.youtube.com/watch?v=J6ZC9HXiRtE",
+    "https://www.youtube.com/watch?v=ofZp2K8D2CA",
+    "https://www.youtube.com/watch?v=9EZburlD0KQ"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "introducción a CTF capture the flag categorías explicación español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=2bp7448KCFI",
+    "https://www.youtube.com/watch?v=zi1dQs5M0ZQ",
+    "https://www.youtube.com/watch?v=P0W8yBUHPK8",
+    "https://www.youtube.com/watch?v=gGeTQsPcTnU",
+    "https://www.youtube.com/watch?v=kLgyiFawTyU",
+    "https://www.youtube.com/watch?v=H30cf65M-vY",
+    "https://www.youtube.com/watch?v=40YVH-oEVWU",
+    "https://www.youtube.com/watch?v=iaqOplx0BOI",
+    "https://www.youtube.com/watch?v=jo0S0ibyb1E"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "curso ciberseguridad desde cero comandos Linux terminal para principiantes hacking",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=4CRR4-QakcE",
+    "https://m.youtube.com/watch?pp=0gcJCa0JAYcqIYzv&v=y86BDauomNw",
+    "https://www.youtube.com/watch?v=IkuPKJmhTi4",
+    "https://www.youtube.com/watch?v=KKISN4Vo_HI",
+    "https://www.youtube.com/watch?v=73pE5q1ckSE",
+    "https://www.youtube.com/watch?v=adF5tUP-C0o"
+   ]
+  },
+  {
+   "id": "q-003b",
+   "consulta": "cómo funciona HTTP cookies sesiones peticiones respuestas explicado para principiantes seguridad web",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=4sR-ObRrWQY",
+    "https://www.youtube.com/watch?v=zHBpJA5XfDk",
+    "https://www.youtube.com/watch?v=zR_UkpPZC4M",
+    "https://www.youtube.com/watch?v=Mj6eROxWHhY",
+    "https://www.youtube.com/watch?v=H6e3bV_KJv4",
+    "https://www.youtube.com/watch?v=74uR5psBBJY",
+    "https://www.youtube.com/watch?v=sovAIX4doOE"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "Wireshark curso para principiantes en español analizar tráfico de red capturar paquetes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Y5rZlmmqVQk",
+    "https://www.youtube.com/watch?v=yFLlNi3cioE",
+    "https://www.youtube.com/watch?v=zZUUtkH3fww",
+    "https://www.youtube.com/watch?v=lblFuIKcXJA",
+    "https://www.youtube.com/watch?v=K5UnKwTKHJc",
+    "https://www.youtube.com/watch?v=mwqBUih8FG8"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "criptografía explicada hash cifrado simétrico asimétrico diferencia codificación base64 español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ZGdEKNl7JSo",
+    "https://www.youtube.com/watch?v=EQsHGbp3TGc",
+    "https://www.youtube.com/watch?v=xLw5u5OZfDI",
+    "https://www.youtube.com/watch?v=awLk3jES1l8",
+    "https://www.youtube.com/watch?v=wDpqrasDmxM"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "qué es un hash MD5 SHA-256 contraseñas cómo se guardan sal bcrypt explicado fácil",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=pd8aMJcmxPo",
+    "https://www.youtube.com/watch?v=NUEOvdZujP0",
+    "https://www.youtube.com/watch?v=SL730LBZX6s"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "Oficina de Seguridad del Internauta contraseñas robustas qué es un gestor de contraseñas vídeo OSI INCIBE",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=n0vvSJJCFbs",
+    "https://www.youtube.com/watch?v=Fd87JLBz5Ac",
+    "https://www.youtube.com/watch?v=d6gwEBGR-fk",
+    "https://www.youtube.com/watch?v=U8dcl3jN-jg",
+    "https://www.youtube.com/watch?v=bT4Ym4C4x70",
+    "https://www.youtube.com/watch?v=l0nnL4xr3k0"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "phishing ingeniería social cómo identificar correo fraudulento explicado ciberseguridad UNAM CERT Banxico CONDUSEF",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=iJZX5FyrXJk",
+    "https://www.youtube.com/watch?v=oF0JKaJJFso",
+    "https://www.youtube.com/watch?v=MAvPp24gETY",
+    "https://www.youtube.com/watch?v=nzWmDMjWl9U",
+    "https://www.youtube.com/watch?v=ITocfUfsJVE",
+    "https://www.youtube.com/watch?v=8pt8E2a2zb0",
+    "https://www.youtube.com/watch?v=HCOxxHEbneg",
+    "https://www.youtube.com/watch?v=sRddWgGnKrE"
+   ]
+  },
+  {
+   "id": "q-008b",
+   "consulta": "qué es la verificación en dos pasos autenticación de dos factores cómo funciona app autenticadora explicado",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=mHpAJR7uN_U",
+    "https://www.youtube.com/watch?v=0tpin55ra88",
+    "https://www.youtube.com/watch?v=4wNr97NR4cc",
+    "https://www.youtube.com/watch?v=qCzimSOkbcY",
+    "https://www.youtube.com/watch?v=h2LCI1-ucqo",
+    "https://www.youtube.com/watch?v=iy50iBUVKuA",
+    "https://www.youtube.com/watch?v=WakhzueTXSQ",
+    "https://www.youtube.com/watch?v=Sa1VVufHOfk",
+    "https://www.youtube.com/watch?v=ktjO_YkP9CE"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "huella digital OSINT qué información hay de ti en internet metadatos fotos privacidad protege tus datos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=6XT-nR_lNFQ",
+    "https://www.youtube.com/watch?v=369AIgVf6Ps",
+    "https://www.youtube.com/watch?v=CUxxV-v0rYg",
+    "https://www.youtube.com/watch?v=UfV7axSUKdI",
+    "https://www.youtube.com/watch?v=GTNUHE77Bu4",
+    "https://www.youtube.com/watch?v=COf-LBvi14g"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "metadatos EXIF de una foto qué son cómo verlos y eliminarlos privacidad ubicación GPS",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=hoWklsjgp0o",
+    "https://www.youtube.com/watch?v=4msKTHl01xk",
+    "https://www.youtube.com/watch?v=VtROfXuRE8E",
+    "https://www.youtube.com/watch?v=hGk-GOUZLjo",
+    "https://www.youtube.com/watch?v=K7dYxxFNFGA",
+    "https://www.youtube.com/watch?v=CFIokc80w6w&vl=es"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "cómo redactar un informe de seguridad vulnerabilidades hallazgos riesgo recomendaciones reporte para no técnicos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=-3YvH6SnON8",
+    "https://www.youtube.com/watch?v=Vgt-frmOYdk",
+    "https://www.youtube.com/watch?v=KhcKUoWGR5k",
+    "https://www.youtube.com/watch?v=1pR1G3DwSAY",
+    "https://www.youtube.com/watch?v=3xj3qTjOK64",
+    "https://www.youtube.com/watch?v=QEH3WdZc37Y",
+    "https://www.youtube.com/watch?v=sQ4arJSqXzk",
+    "https://www.youtube.com/watch?v=xUkLlS5OAzM",
+    "https://www.youtube.com/watch?v=IzeMpxXuWmA"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "OverTheWire Bandit Level 5 Level 6 Level 10 Level 11 instructions",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://overthewire.org/wargames/bandit/",
+    "https://overthewire.org/wargames/bandit/bandit6.html",
+    "https://overthewire.org/wargames/bandit/bandit5.html",
+    "https://overthewire.org/wargames/bandit/bandit11.html",
+    "https://overthewire.org/wargames/bandit/bandit1.html",
+    "https://overthewire.org/wargames/bandit/bandit10.html",
+    "https://overthewire.org/wargames/bandit/bandit2.html",
+    "https://overthewire.org/wargames/bandit/bandit8.html",
+    "https://overthewire.org/wargames/bandit/bandit24.html",
+    "https://overthewire.org/wargames/bandit/bandit12.html"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "OverTheWire Krypton Natas wargames cryptography web security level 0",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://overthewire.org/wargames/natas/natas0.html",
+    "https://overthewire.org/wargames/natas/",
+    "https://overthewire.org/wargames/krypton/",
+    "https://overthewire.org/wargames/",
+    "https://overthewire.org/wargames/krypton/krypton0.html",
+    "https://overthewire.org/wargames/natas/natas1.html"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "PortSwigger Web Security Academy authentication vulnerabilities access control labs",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://portswigger.net/web-security/authentication",
+    "https://portswigger.net/web-security/all-topics",
+    "https://portswigger.net/web-security/learning-paths/authentication-vulnerabilities",
+    "https://portswigger.net/web-security/oauth",
+    "https://portswigger.net/web-security/learning-paths/server-side-vulnerabilities-apprentice",
+    "https://portswigger.net/web-security/jwt",
+    "https://portswigger.net/web-security/authentication/multi-factor",
+    "https://portswigger.net/web-security/authentication/multi-factor/lab-2fa-broken-logic",
+    "https://portswigger.net/web-security/information-disclosure/exploiting/lab-infoleak-authentication-bypass",
+    "https://portswigger.net/web-security/access-control/lab-method-based-access-control-can-be-circumvented"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "Introduction to Cybersecurity Cisco Networking Academy free course self-paced",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=en-US",
+    "https://www.netacad.com/catalogs/learn/cybersecurity",
+    "https://www.netacad.com/courses/introduction-to-cybersecurity/1000",
+    "https://www.netacad.com/en/",
+    "https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=es-XL"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "https://www.hackthebox.com/hacker/htb-for-beginners",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://academy.hackthebox.com/course/preview/intro-to-academy",
+    "https://academy.hackthebox.com/course/preview/introduction-to-information-security",
+    "https://academy.hackthebox.com/course/preview/network-foundations",
+    "https://academy.hackthebox.com/course/preview/linux-fundamentals",
+    "https://academy.hackthebox.com/course/preview/windows-fundamentals",
+    "https://academy.hackthebox.com/course/preview/introduction-to-web-applications",
+    "https://academy.hackthebox.com/path/preview/information-security-foundations",
+    "https://app.hackthebox.com/starting-point"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "https://www.hackthebox.com/blog/learn-cybersecurity-for-free",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://academy.hackthebox.com/course/preview/introduction-to-networking",
+    "https://academy.hackthebox.com/course/preview/linux-fundamentals/linux-structure",
+    "https://academy.hackthebox.com/course/preview/windows-fundamentals",
+    "https://academy.hackthebox.com/course/preview/incident-handling-process",
+    "https://academy.hackthebox.com/course/preview/web-requests"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "https://academy.hackthebox.com/path/preview/information-security-foundations",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-021",
+   "consulta": "https://academy.hackthebox.com/course/preview/linux-fundamentals",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-022",
+   "consulta": "https://academy.hackthebox.com/course/preview/introduction-to-information-security",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-023",
+   "consulta": "https://academy.hackthebox.com/course/preview/network-foundations",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-024",
+   "consulta": "https://academy.hackthebox.com/course/preview/introduction-to-web-applications",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-025",
+   "consulta": "https://academy.hackthebox.com/course/preview/windows-fundamentals",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-026",
+   "consulta": "https://academy.hackthebox.com/course/preview/web-requests",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-027",
+   "consulta": "https://overthewire.org/wargames/bandit/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://overthewire.org/wargames/bandit/bandit0.html",
+    "https://overthewire.org/wargames/bandit/bandit1.html"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "https://portswigger.net/web-security/all-topics",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-030",
+   "consulta": "Microsoft Learn módulo Describir los conceptos de seguridad y cumplimiento defensa en profundidad Confianza cero modelo de responsabilidad compartida SC-900 ruta de aprendizaje",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/sc-900",
+    "https://learn.microsoft.com/es-es/training/paths/describe-concepts-of-security-compliance-identity/",
+    "https://learn.microsoft.com/es-es/training/modules/describe-security-concepts-methodologies/",
+    "https://learn.microsoft.com/es-es/security/zero-trust/",
+    "https://learn.microsoft.com/es-es/training/educator-center/programs/msle/fundamentals",
+    "https://learn.microsoft.com/es-es/shows/on-demand-instructor-led-training-series/sc-900-module-1",
+    "https://learn.microsoft.com/es-es/credentials/certifications/cybersecurity-architect-expert/",
+    "https://learn.microsoft.com/es-es/training/modules/secure-network-connectivity-azure/",
+    "https://learn.microsoft.com/es-es/security/zero-trust/security-adoption-discipline-architecture-tips",
+    "https://learn.microsoft.com/es-es/azure/defender-for-cloud/zero-trust"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "Describir los conceptos de ciberseguridad ruta de aprendizaje Microsoft Learn principiante conceptos básicos de ciberseguridad amenazas autenticación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/paths/describe-basic-concepts-of-cybersecurity/",
+    "https://learn.microsoft.com/es-es/security/",
+    "https://learn.microsoft.com/en-us/training/paths/describe-basic-concepts-of-cybersecurity/?wt.mc_id=lfo_general_blog_wwl",
+    "https://learn.microsoft.com/es-es/training/paths/describe-concepts-of-security-compliance-identity/",
+    "https://learn.microsoft.com/sk-sk/training/paths/describe-basic-concepts-of-cybersecurity/",
+    "https://learn.microsoft.com/es-es/training/modules/transition-prepare-fundamentals-level-security-compliance-identity/",
+    "https://learn.microsoft.com/es-es/azure/architecture/security/security-get-started",
+    "https://learn.microsoft.com/es-es/shows/start-dev-change-start-dev-change/intro-to-cyber-security",
+    "https://learn.microsoft.com/en-us/answers/questions/5893629/i-wanted-to-take-a-cybersecurity-course-at-microso",
+    "https://learn.microsoft.com/es-es/training/paths/describe-capabilities-of-microsoft-compliance-solutions/"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "MDN Descripción general de HTTP cookies HTTP uso Set-Cookie HttpOnly Secure guía",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/headers/Set-Cookie",
+    "https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/Cookies",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+    "https://developer.mozilla.org/en-US/docs/Glossary/Cookie"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "curso completo de ciberseguridad para principiantes seguridad informática fundamentos horas español defensa",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=nr98KZmxU2M",
+    "https://www.youtube.com/playlist?list=PLvfYsDfexJnzrxfNoaOJT8ClZjvbC6ngR",
+    "https://www.youtube.com/watch?v=NoV_pP0Bx_Q&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/playlist?list=PLNprkBBDnR7a-KUp7CNVyzQ4FfJCqyNSL",
+    "https://www.youtube.com/watch?v=IxLwKKl_2G0",
+    "https://www.youtube.com/watch?v=gzES0MuWqHE",
+    "https://www.youtube.com/watch?v=WqXcmVBaBws",
+    "https://www.youtube.com/watch?v=Bz1jX-dH3K8",
+    "https://www.youtube.com/watch?v=w7T8CGHLOLE"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "curso de Linux completo desde cero terminal comandos varias horas español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ABgLEKFhlZE",
+    "https://www.youtube.com/playlist?list=PLbcS-eIZbbxUqcd3Kr74fo46HzfnYpMqc",
+    "https://m.youtube.com/watch?pp=0gcJCa0JAYcqIYzv&v=y86BDauomNw",
+    "https://www.youtube.com/playlist?list=PL9k8nMt_92ov49QzxA5RLtVo6TRZsAdA7",
+    "https://www.youtube.com/watch?v=AGGDwYRSd0k",
+    "https://www.youtube.com/watch?v=mBmM0ZqZm0w",
+    "https://www.youtube.com/watch?v=-ccxUK_i2qg"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "MDN Cómo funciona la Web navegador cliente servidor HTTP petición respuesta aprender desarrollo web",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Overview",
+    "https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+    "https://developer.mozilla.org/es/docs/learn/getting_started_with_the_web/how_the_web_works",
+    "https://developer.mozilla.org/es/docs/Web/HTTP/Sesi%C3%B3n",
+    "https://developer.mozilla.org/es/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
+    "https://developer.mozilla.org/es/docs/Web/HTTP",
+    "https://developer.mozilla.org/es/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server",
+    "https://developer.mozilla.org/es/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction",
+    "https://developer.mozilla.org/es/docs/Learn/Server-side/First_steps/Introduction"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "https://learn.microsoft.com/es-es/training/modules/describe-network-based-threats-mitigations/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/modules/describe-network-based-threats-mitigations/"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "https://learn.microsoft.com/es-es/training/modules/describe-authentication-authorization-cybersecurity/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/modules/describe-authentication-authorization-cybersecurity/"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "https://learn.microsoft.com/es-es/training/modules/describe-device-based-threats-security-controls/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/modules/describe-device-based-threats-security-controls/"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "https://learn.microsoft.com/es-es/training/modules/describe-security-concepts-methodologies/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://learn.microsoft.com/es-es/training/modules/describe-security-concepts-methodologies/"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 59,
+  "usd": null,
+  "segundos": null,
+  "fetches": 63
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "_nota": "Datos de proyecto y primer resultado para recalcular D7 y D8 con walk_score.py (juez v2.2) sobre las tablas que escribieron las instancias v2.1. Leídos a mano de la línea Cierre y de la línea D7 de cada salida; `fuente` cita la frase. Regla: `real` si la instancia puso proyecto=sí; `sin destinatario` si nombró un entregable final integrador y lo descartó solo por no tener destinatario o sitio; `no` si dijo que no hay proyecto integrador o que no hay entregable. primer_pct = el porcentaje que la instancia escribió en su Cierre (null si no lo escribió).",
+ "J221": {
+  "proyecto": "sin destinatario",
+  "inicia": 16,
+  "primer_pct": 14,
+  "fuente": "T03 · «el paso 16 es integrador, pero con una app de juguete, sin destinatario ni sitio real» · «14 % de mis ~108 h»"
+ },
+ "J233": {
+  "proyecto": "sin destinatario",
+  "inicia": 15,
+  "primer_pct": 11,
+  "fuente": "T10 · «la línea maestra y el ensayo del paso 15 no tienen destinatario ni sitio de publicación» · «11 % de 26.7 h»"
+ },
+ "J250": {
+  "proyecto": "real",
+  "inicia": 15,
+  "primer_pct": 12,
+  "fuente": "T06 · «proyecto=sí (el plan de una página, pero llega hasta el último paso)» · «12 % de mis 20.95 h»"
+ },
+ "J258": {
+  "proyecto": "no",
+  "inicia": null,
+  "primer_pct": 8,
+  "fuente": "T01 · «No hay proyecto integrador con entregable y destinatario reales: todas las prácticas son ejercicios» · «8 % de mis horas»"
+ },
+ "J448": {
+  "proyecto": "no",
+  "inicia": null,
+  "primer_pct": 4,
+  "fuente": "T07 · «lo más cercano es el paso 16 …, pero es un ejercicio suelto» · «4 % de mis 29.5 h»"
+ },
+ "J484": {
+  "proyecto": "sin destinatario",
+  "inicia": 14,
+  "primer_pct": 12,
+  "fuente": "T02 · «el paso 14 trae entregable (README) pero no destinatario ni sitio, el escenario es inventado» · «12 % de mis 60 h»"
+ },
+ "J614": {
+  "proyecto": "no",
+  "inicia": null,
+  "primer_pct": 6,
+  "fuente": "T13 · «el hilo de datos del INEGI (pasos 6 a 16) es real y continuo, pero no hay entregable ni destinatario» · «~6 % de mis horas»"
+ },
+ "J625": {
+  "proyecto": "sin destinatario",
+  "inicia": 16,
+  "primer_pct": 1.7,
+  "fuente": "T11 · «el integrador del paso 16 (9 h) arranca en el último paso y no tiene destinatario ni sitio de publicación» · «1.7 % de las horas»"
+ },
+ "J694": {
+  "proyecto": "real",
+  "inicia": 16,
+  "primer_pct": 5,
+  "fuente": "T12 · «proyecto=sí (paso 16, comida para otra persona, empieza en el último tercio)» · «5 % de las horas»"
+ },
+ "J703": {
+  "proyecto": "sin destinatario",
+  "inicia": 13,
+  "primer_pct": null,
+  "fuente": "T08 · «La Bamba (paso 13) es una grabación sin destinatario ni sitio donde se publique» · el Cierre da ~2.2 h hasta el primer resultado y no da porcentaje"
+ },
+ "J873": {
+  "proyecto": "sin destinatario",
+  "inicia": 10,
+  "primer_pct": 6,
+  "fuente": "T04 · «el paso 10 integra …, pero su entregable queda en un álbum del celular, sin destinatario» · «(6 %)»"
+ },
+ "J934": {
+  "proyecto": "real",
+  "inicia": 1,
+  "primer_pct": 34,
+  "fuente": "T09 · «Proyecto integrador = sí: desde el paso 1 …» · «el primer resultado de diseño visible … ~34 % de las horas» (la instancia aplicó el ajuste)"
+ },
+ "J983": {
+  "proyecto": "real",
+  "inicia": 15,
+  "primer_pct": 7.6,
+  "fuente": "T05 · «Proyecto = sí (paso 15: simulacros con una persona real …), pero llega solo en el último paso» · «7.6 % de mis 45.8 h»"
+ }
+}

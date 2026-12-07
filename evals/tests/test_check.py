@@ -159,6 +159,76 @@ class GateTests(unittest.TestCase):
         self.assertNotIn("G7", gates_failed(r))
 
 
+def credencial(url="https://example.org/constancia", **kw):
+    c = {
+        "url": url,
+        "nombre": "Constancia de cálculo",
+        "emisor": "Universidad",
+        "tipo": "constancia",
+        "costo_usd": 0,
+        "idioma": "es",
+        "que_prueba": "Terminó el curso y aprobó el examen final.",
+        "obtenido_con": "q-001",
+    }
+    c.update(kw)
+    return c
+
+
+def route_v2(**cred_kw):
+    r = base_route()
+    r["meta"] = {"objetivo_final": "Derivar funciones", "evidencia_final": "Un cuaderno de problemas resueltos"}
+    r["proyecto"] = {"titulo": "Guía", "entregable": "PDF publicado", "destinatario": "compañeros", "pasos": [1]}
+    r["credenciales"] = [credencial(**cred_kw)]
+    r["log_busquedas"][0]["resultados"].append("https://example.org/constancia")
+    return r
+
+
+class OptionalFieldsTests(unittest.TestCase):
+    def test_g1_accepts_optional_meta_proyecto_credenciales(self):
+        self.assertEqual(gates_failed(route_v2()), set())
+        r = base_route()
+        r["credenciales"] = []
+        self.assertEqual(gates_failed(r), set())
+
+    def test_g1_rejects_malformed_credencial(self):
+        r = route_v2()
+        del r["credenciales"][0]["que_prueba"]
+        self.assertIn("G1", gates_failed(r))
+        self.assertIn("G1", gates_failed(route_v2(tipo="diploma")))
+        self.assertIn("G1", gates_failed(route_v2(costo_usd=-1)))
+        r = route_v2()
+        r["meta"] = {"objetivo_final": "Derivar"}
+        self.assertIn("G1", gates_failed(r))
+        r = route_v2()
+        r["proyecto"]["pasos"] = [7]  # no such step
+        self.assertIn("G1", gates_failed(r))
+        r = route_v2()
+        r["credenciales"] = {"url": "https://example.org/constancia"}
+        self.assertIn("G1", gates_failed(r))
+
+    def test_g2_dead_credential_url_fails(self):
+        f = FakeFetcher(dead={"https://example.org/constancia"})
+        self.assertEqual(gates_failed(route_v2(), f), {"G2"})
+        self.assertIn("https://example.org/constancia", f.calls)
+
+    def test_g3_credential_url_not_in_search_log_fails(self):
+        r = route_v2(url="https://invented.example/cert")
+        self.assertEqual(gates_failed(r), {"G3"})
+        self.assertEqual(gates_failed(route_v2(obtenido_con="q-404")), {"G3"})
+
+    def test_g5_credential_cost_counts_in_budget(self):
+        r = route_v2(costo_usd=10, tipo="examen")  # T01 budget is 0
+        r["costo_total_usd"] = 10
+        self.assertEqual(gates_failed(r), {"G5"})
+        r = route_v2(costo_usd=10, tipo="examen")  # declared total leaves the credential out
+        self.assertIn("G5", gates_failed(r))
+        r = route_v2(costo_usd=20, tipo="examen")
+        r["tema_id"] = "T02"  # budget 30
+        r["horas_totales"] = 50
+        r["costo_total_usd"] = 20
+        self.assertEqual(gates_failed(r), set())
+
+
 class TopicsTests(unittest.TestCase):
     def test_parses_request_from_topics_table(self):
         t01 = REQUESTS["T01"]

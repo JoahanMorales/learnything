@@ -1,0 +1,3198 @@
+{
+ "tema_id": "T16",
+ "generador": "agente-heldout (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Temario fijado: programa 4.3 Electromagnetismo de la ENES Juriquilla (UNAM), el mismo texto para generador y juez; las fotos de clase del tema no existían, así que lo reemplaza este programa (decisión de la sesión coordinadora). Primer resultado visible: paso 1 (cuatro problemas con clave, a 2.12 h, 4 % de las 56.03 h) y, antes del paso 3, el repositorio público del paso 2 a 3.98 h (7 %). Horas: 56.03 h medidas con la tabla frente a 60 pedidas (6 h por semana por 10 semanas); estudio 32 %. 21 pasos de 2.7 h de media. Recorte para caber en 10 semanas: se salta lo que ningún problema usa (9.2, 10.4, 11.6, 11.7, 13.4 a 13.7, 14.x salvo lo citado, 15.6 transformadores, 6.4, 7.4, 7.5) y la profundidad por subtema es menor que en un curso de 16 semanas. Semiconductores: solo el contraste de resistividad de 9.3 (paso 7); no hay recurso que explique bandas. Susceptibilidad eléctrica (1.6): ninguna fuente que abrí la nombra; el temario se cubre con constante dieléctrica κ y el modelo molecular (8.4 y 8.5) y una búsqueda de videos (q-039) dio solo videos con menos de 5.000 vistas. No pude verificar: la lectura del amperímetro del simulador de circuitos (solo vi el valor por defecto 9,0 V y 10,0 Ω; 0,90 A está calculado), la desviación de la aguja del simulador de Faraday (la predicción sale de la ley de Lenz), que subir un README.md reemplace al creado con el repositorio, que las cuatro ecuaciones diferenciales de Maxwell vengan de una fuente primaria: las copié de la tabla de vacío de la Wikipedia en español (q-048), no de un libro; el video 20 apoya solo la de ∇×B; y que cada URL de los videos siga abierta mañana. Los problemas cuya clave no coincidió con mi cálculo se descartaron: 10/29, 12/31 (clave 8×10⁻⁶ N/m frente a 2,0×10⁻⁵ N/m calculado), 12/37, 12/63 y 13/47. Solo los problemas impares tienen clave. Para el paso 20 dos PDF en español (ESFM-IPN y UNC, q-045 y q-046) devolvieron 404 al abrirlos. Las claves se leyeron hoy con el navegador integrado (no con curl) en las 12 páginas capitulo-5 a capitulo-16; el texto de cada problema se leyó con curl en la página de problemas. Conteo de costo_generacion: busquedas = 31 llamadas a WebSearch y fetches = 26 llamadas a WebFetch; además hubo lecturas con el navegador integrado y con curl que no cuentan como fetches ni entran al log. Vigencia: la serie de Rodrigo Bravo es de 2017 (más de 6 años) y el video de Gauss es de 2014; es física que no cambia, y su razón va en cada por_que. El video 20 de la serie tiene 4.393 vistas (bajo el umbral); es 1 recurso de 46. Nivel: la ruta pide cálculo integral; los pasos 18 y 19 usan derivadas parciales y teoremas de Stokes y de la divergencia, que el nivel pedido no incluye y que se enseñan solo con videos: es el tramo más alto del nivel y puede requerir repasar derivadas parciales. Credenciales: ninguna. Busqué constancia gratuita en español (q-036) y Saberes MX (q-037): lo que salió son cursos introductorios de nivel de secundaria en Alison, programas de estudio de universidades mexicanas sin constancia y cursos de pago o con certificado de pago en edX y Coursera (no leí sus precios hoy); ninguna prueba lo que enseña esta ruta con costo 0 verificado, así que no entra. La guía de GitHub (docs.github.com) está en inglés y se usa solo para verificar el destino; todos los recursos del alumno están en español. Los dos simuladores PhET y la página de Cargas y campos se abrieron con WebFetch y con el navegador integrado para ver sus controles; sus lecturas están en cada práctica. Esperas: la respuesta del lector del paso 2 puede tardar y no cuenta como horas.",
+ "temario_fuente": "https://www.enesjuriquilla.unam.mx/wp-content/uploads/licenciaturas/tecnologias/4_sem/4_sem_Electromagnetismo.pdf",
+ "meta": {
+  "objetivo_final": "Resolver con cálculo integral problemas de electromagnetismo clásico (electrostática, circuitos, magnetismo, inducción, corriente alterna y ecuaciones de Maxwell) y pasar entre la forma integral y la diferencial de las ecuaciones de Maxwell.",
+  "evidencia_final": "Un repositorio público de GitHub con los 16 grupos de problemas resueltos y comparados con claves publicadas, una ficha propia, un examen sin apuntes calificado con clave y un lector real que resolvió uno de los problemas usando solo la solución escrita."
+ },
+ "proyecto": {
+  "titulo": "Problemario público de electromagnetismo",
+  "entregable": "Un repositorio público de GitHub con un README con índice de los 7 temas, 16 secciones de problemas resueltos por el alumno (datos, fórmula, cuenta, resultado y comparación con la clave), una ficha de una página elegida por él y una reflexión corta.",
+  "destinatario": "La persona de su clase o grupo de estudio que recibe la dirección en el paso 2 y lo usa para preparar parciales (y cualquier estudiante que abra la dirección pública).",
+  "pasos": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "sitio_url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+  "obtenido_con": "q-033",
+  "verificado": "2026-12-05: la guía de GitHub abre sin cuenta y dice «Toggle Add README to On.» y «Click Create repository.»; el ejemplo cuaderno-electro de otro estudiante carga sin iniciar sesión, es público, tiene 2 archivos (README.md e index.html) y 7 commits; no hay convocatoria ni cupo. No verifiqué si crear la cuenta tiene costo ni cómo se crea: la práctica no lo afirma y el video del paso 2 es el recurso para ese paso.",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+   "url_ejemplo": "https://github.com/sergioan12-coder/cuaderno-electro",
+   "vio": "Guía: «Toggle Add README to On.» y «Click Create repository.» · Ejemplo público (WebFetch, sin iniciar sesión): «Guía de estudio interactiva de electromagnetismo, construida a partir de los apuntes de clase.» con 7 Commits.",
+   "por_que_no": null
+  },
+  "eleccion": "La variante de la ficha final (circuitos, magnetismo e inducción, u ondas y Maxwell) y qué problemas elegir de cada capítulo para cada sección."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Electrostática: carga, campo, Gauss, potencial y condensadores",
+   "pasos": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "recurso_columna": "Física universitaria, volumen 2 (OpenStax), capítulos 5 a 8"
+  },
+  {
+   "n": 2,
+   "titulo": "Corriente y circuitos de corriente directa",
+   "pasos": [
+    7,
+    8,
+    9
+   ],
+   "recurso_columna": "Física universitaria, volumen 2 (OpenStax), capítulos 9 y 10"
+  },
+  {
+   "n": 3,
+   "titulo": "Magnetismo: fuerza, Biot-Savart, Ampère y materiales",
+   "pasos": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "recurso_columna": "Física universitaria, volumen 2 (OpenStax), capítulos 11 y 12"
+  },
+  {
+   "n": 4,
+   "titulo": "Inducción, oscilaciones y corriente alterna",
+   "pasos": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "recurso_columna": "Física universitaria, volumen 2 (OpenStax), capítulos 13 a 15"
+  },
+  {
+   "n": 5,
+   "titulo": "Ecuaciones de Maxwell y entrega del problemario",
+   "pasos": [
+    18,
+    19,
+    20,
+    21
+   ],
+   "recurso_columna": "Física universitaria, volumen 2 (OpenStax), capítulo 16, y la serie «Entendiendo las Ecuaciones de Maxwell» (Rodrigo Bravo)"
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Carga eléctrica y ley de Coulomb",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Contar electrones de una carga dada",
+    "Calcular la fuerza entre cargas puntuales por superposición"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Campo eléctrico",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Calcular E de cargas puntuales y de distribuciones continuas",
+    "Usar líneas de campo y el dipolo"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Flujo y ley de Gauss",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Calcular flujos",
+    "Hallar E con simetría esférica, cilíndrica y plana"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Potencial y energía eléctricos",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Calcular V y ΔV de cargas puntuales y de campos uniformes",
+    "Relacionar V con E"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Capacitancia y dieléctricos",
+   "prerrequisitos": [
+    "c3",
+    "c4"
+   ],
+   "objetivos": [
+    "Calcular C, Q, V y la energía de un condensador",
+    "Explicar el efecto de un dieléctrico (κ) y su polarización"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Corriente, resistencia y ley de Ohm",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Calcular corriente, resistencia y potencia",
+    "Distinguir conductores, aislantes y semiconductores por la resistividad"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Circuitos de corriente directa",
+   "prerrequisitos": [
+    "c5",
+    "c6"
+   ],
+   "objetivos": [
+    "Reducir resistores en serie y paralelo",
+    "Resolver mallas con Kirchhoff",
+    "Calcular la carga de un condensador en un RC"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Fuerza magnética y producto vectorial",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Calcular productos vectoriales",
+    "Hallar la fuerza sobre cargas y cables y la trayectoria circular"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Fuentes del campo magnético: Biot-Savart, Ampère y materiales",
+   "prerrequisitos": [
+    "c8",
+    "c3"
+   ],
+   "objetivos": [
+    "Calcular B de cables, bucles, solenoides y toroides",
+    "Clasificar materiales por su susceptibilidad"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Inducción de Faraday y ley de Lenz",
+   "prerrequisitos": [
+    "c3",
+    "c9"
+   ],
+   "objetivos": [
+    "Calcular emf inducida por variación de flujo y por movimiento",
+    "Dar el sentido de la corriente inducida"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Inductancia y circuitos RL",
+   "prerrequisitos": [
+    "c10",
+    "c7"
+   ],
+   "objetivos": [
+    "Calcular autoinducción y energía de un inductor",
+    "Calcular la corriente de un RL"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Oscilaciones LC y RLC",
+   "prerrequisitos": [
+    "c5",
+    "c11"
+   ],
+   "objetivos": [
+    "Calcular frecuencia y energía de un LC",
+    "Describir el amortiguamiento de un RLC"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Corriente alterna",
+   "prerrequisitos": [
+    "c12"
+   ],
+   "objetivos": [
+    "Calcular reactancias, impedancia, fase y potencia",
+    "Encontrar la resonancia de un RLC en serie"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Divergencia y rotacional",
+   "prerrequisitos": [
+    "c3",
+    "c9"
+   ],
+   "objetivos": [
+    "Calcular divergencia y rotacional de campos dados",
+    "Verificar los teoremas de la divergencia y de Stokes"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Ecuaciones de Maxwell",
+   "prerrequisitos": [
+    "c14",
+    "c10",
+    "c9",
+    "c3"
+   ],
+   "objetivos": [
+    "Enunciarlas en forma integral y diferencial y pasar de una a la otra",
+    "Calcular c = 1/√(μ₀ε₀) y la corriente de desplazamiento"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Publicar y documentar un problemario",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Crear un repositorio público y subir archivos",
+    "Documentar problemas resueltos para otro lector"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "1.1 Ley de Coulomb.",
+   "paso": 1
+  },
+  {
+   "subtema": "1.2 Carga eléctrica y materia. Cuantización de la carga.",
+   "paso": 1
+  },
+  {
+   "subtema": "1.3 Conductores, aislantes y semiconductores.",
+   "paso": 1
+  },
+  {
+   "subtema": "1.4 Ley de Gauss.",
+   "paso": 4
+  },
+  {
+   "subtema": "1.5 Campo y potencial eléctricos. Ejemplos.",
+   "paso": 5
+  },
+  {
+   "subtema": "1.6 Susceptibilidad y constante dieléctrica.",
+   "paso": 6
+  },
+  {
+   "subtema": "2.1 Corriente eléctrica",
+   "paso": 7
+  },
+  {
+   "subtema": "2.2 Resistencia y capacitancia",
+   "paso": 7
+  },
+  {
+   "subtema": "2.3 Circuitos de corriente directa",
+   "paso": 9
+  },
+  {
+   "subtema": "3.1 Campo magnético",
+   "paso": 11
+  },
+  {
+   "subtema": "3.2 Ley de Ampere",
+   "paso": 13
+  },
+  {
+   "subtema": "3.3 Susceptibilidad magnética",
+   "paso": 13
+  },
+  {
+   "subtema": "3.4 Propiedades magnéticas de los materiales",
+   "paso": 13
+  },
+  {
+   "subtema": "3.5 Ley de Biot-Savar",
+   "paso": 12
+  },
+  {
+   "subtema": "4.1 Inducción electromagnética",
+   "paso": 14
+  },
+  {
+   "subtema": "4.2 Ley de Faraday",
+   "paso": 14
+  },
+  {
+   "subtema": "4.3 Inductancia",
+   "paso": 15
+  },
+  {
+   "subtema": "5.1 Oscilaciones electromagnéticas",
+   "paso": 16
+  },
+  {
+   "subtema": "5.2 Fuerza electromotriz",
+   "paso": 8
+  },
+  {
+   "subtema": "5.3 Circuitos eléctricos RLC",
+   "paso": 16
+  },
+  {
+   "subtema": "6.1 Introducción. Circuitos de corriente alterna que contienen solamente resistencia R.",
+   "paso": 17
+  },
+  {
+   "subtema": "6.2 Circuitos de corriente alterna que contienen solamente capacitancia C.",
+   "paso": 17
+  },
+  {
+   "subtema": "6.3 Circuitos de corriente alterna que contienen solamente inductancia L.",
+   "paso": 17
+  },
+  {
+   "subtema": "6.4 Circuitos de corriente alterna con series RLC",
+   "paso": 17
+  },
+  {
+   "subtema": "7.1 Antecedentes: Ley de Faraday y Ley de Ampere",
+   "paso": 20
+  },
+  {
+   "subtema": "7.2 Establecimiento de las ecuaciones de Maxwell",
+   "paso": 20
+  },
+  {
+   "subtema": "7.3 Aplicación de las ecuaciones de Maxwell",
+   "paso": 20
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Calcular la fuerza eléctrica entre cargas puntuales y contar electrones de una carga dada, comprobando contra una clave publicada.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-1-carga-electrica",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 5.1 + 5.2 + 5.3",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 42,
+     "costo_usd": 0,
+     "por_que": "Libro base declarado de las etapas 1 a 5 (Física universitaria vol. 2, OpenStax, en español, nivel de cálculo integral). Agrega: carga, cuantización y conservación; conductores frente a aislantes; fuerza de Coulomb entre varias cargas (superposición), primer contacto con el libro base · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-5)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-018",
+     "tramo": "secciones 5.1 Carga eléctrica, 5.2 Conductores, aislantes y carga por inducción, 5.3 Ley de Coulomb"
+    },
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-problemas",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas del capítulo 5 (con clave de respuestas)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Agrega: cuatro problemas de Coulomb con clave publicada: contar electrones, fuerza entre protones, tres cargas en línea y en triángulo · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-5)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-014",
+     "tramo": "problemas 37, 51, 53, 61",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.4 h): sin abrir el capítulo, resuelve en papel los problemas 37, 51, 53 y 61 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-problemas (37: cuántos electrones hacen –2,00 nC y cuántos hay que quitar para dejar 0,500 µC; 51: fuerza entre dos protones a 10⁻¹⁵ m; 53: fuerza sobre q3 = 20 µC a medio camino entre q1 = 50 µC y q2 = –25 µC separadas 1,0 m; 61: fuerza sobre la tercera partícula del triángulo de lados 13, 13 y 24 cm). Pasa cada uno en limpio a un archivo de texto: problema, datos, fórmula, cuenta y resultado con unidades (en el paso 2 los publicas). Comprueba: compara con la clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-5 : 37a 1,248×10¹⁰ electrones, 37b 3,121×10¹² electrones, 51 → 230,7 N, 53 → 53,94 N, 61 → Fy = 2,56 N; si un resultado difiere más de 2 %, rehaz la cuenta antes de seguir. Sirve para: son los cuatro primeros problemas de tu problemario público (paso 2) y la base de los campos del paso 3.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-5",
+    "obtenido_con": "q-012",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "37. a. 2,00×10−9C(...)=1,248×1010electrones … 51. 𝐹=230,7N … 53. 𝐹=53,94N … 𝐹𝑦=2,56N",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-5 ; valores marcados «calculado» ejecutados con Python (math/numpy) el 2026-12-05"
+   },
+   "horas": {
+    "estudio": 0.7,
+    "practica": 1.42
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Tener un problemario público en GitHub con los primeros cuatro problemas resueltos y un lector real que ya conoce la dirección.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=9d7lq4oMyPk",
+     "tipo": "video",
+     "titulo": "Cómo Crear Tu Primer Repositorio en GitHub (Guía Paso a Paso para Principiantes 2025)",
+     "autor": "Código Espinoza - Automatiza tu Vida",
+     "idioma": "es",
+     "minutos": 8.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: cuenta de GitHub, crear un repositorio público, qué es el README y la diferencia público/privado; es lo que hace falta para publicar el problemario · Autoridad: 28,769 vistas y 680 likes, publicado el 2025-10-27 (visto en la página del video)",
+     "senales": {
+      "vistas": 28769,
+      "likes": 680,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-10-27"
+     },
+     "obtenido_con": "q-031"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=cGL8nH9HOoE",
+     "tipo": "video",
+     "titulo": "Como crear un Repositorio y Subir Proyectos en GitHub paso a paso 2022",
+     "autor": "Thian Code",
+     "idioma": "es",
+     "minutos": 4.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: crear un repositorio y subir proyectos (según su descripción: «aprenderás a crear un repositorio y subir tus proyectos en github»; no vi su contenido), que es lo que usarás cada vez que agregues problemas · Autoridad: 88,548 vistas y 1,627 likes (visto en la página del video); tutorial de la interfaz web, sin tema de física",
+     "senales": {
+      "vistas": 88548,
+      "likes": 1627,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-03-02"
+     },
+     "obtenido_con": "q-031",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.6 h): (1) crea tu cuenta de GitHub y un repositorio público llamado problemario-electromagnetismo con la opción «Add README» activada (primer video). (2) En un editor de texto escribe README.md con esta plantilla y los 4 problemas del paso 1: «# Problemario de electromagnetismo», «## Tema 1. Electrostática», «### Problema 5.51», «Enunciado (con tus palabras): …», «Fórmula: F = k·q1·q2 / r²», «Datos: …», «Resultado: 230,7 N», repetida para 5.37, 5.53 y 5.61; escribe las fórmulas con caracteres normales (r², ε₀), sin LaTeX. (3) Súbelo al repositorio como en el segundo video, mándale la dirección a una persona de tu clase o grupo de estudio (tu primer lector) y pídele que te diga si entiende el problema 5.53; su respuesta puede tardar, revísala otro día. Comprueba: abre github.com/TU-USUARIO/problemario-electromagnetismo (la dirección de tu repositorio) en una ventana privada, sin sesión iniciada: debe cargar sin pedir cuenta, mostrar el título, el Tema 1 y los 4 problemas con 230,7 N, 53,94 N y 2,56 N, y verse como el ejemplo público de otro estudiante en https://github.com/sergioan12-coder/cuaderno-electro (título, descripción y README visibles). Sirve para: es la primera versión del proyecto, ya puesta donde va a quedar; cada paso siguiente le agrega una sección y su dirección ya la tiene tu lector.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://github.com/sergioan12-coder/cuaderno-electro",
+    "obtenido_con": "q-030",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Guía de estudio interactiva de electromagnetismo, construida a partir de los apuntes de clase. · 7 Commits (la página cargó sin iniciar sesión)",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.28,
+    "practica": 1.58
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Calcular el campo eléctrico de cargas puntuales y de una línea de carga, y comparar la cuenta con una medición en un simulador.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-4-campo-electrico",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 5.4 + 5.5",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Agrega: campo como fuerza por unidad de carga, líneas de campo, dipolo y campos de distribuciones continuas (línea, plano) con integrales · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-5)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-014",
+     "tramo": "secciones 5.4 Campo eléctrico, 5.5 Cálculo de los campos eléctricos de las distribuciones de carga"
+    },
+    {
+     "url": "https://phet.colorado.edu/es/simulations/charges-and-fields",
+     "tipo": "ejercicio",
+     "titulo": "Cargas y campos (simulación PhET)",
+     "autor": "PhET Interactive Simulations, University of Colorado Boulder",
+     "idioma": "es",
+     "minutos": 40,
+     "costo_usd": 0,
+     "por_que": "Agrega: medir el campo de una y de dos cargas en un punto y compararlo con kq/r² antes de hacer los problemas; sin cuenta · Autoridad: © 2026 University of Colorado (visto en la misma página)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-025",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~1.9 h): (1) en el simulador https://phet.colorado.edu/es/simulations/charges-and-fields (sin cuenta) pon una carga positiva de 1 nC y mide el campo con la herramienta de medición a 1 m y a 2 m; después arma un dipolo (+1 nC y –1 nC a 2 m una de otra) y mide en el punto medio. Antes de medir, calcula cada valor con E = k·q/r² (k = 8,99×10⁹ N·m²/C²). (2) Sin el libro abierto resuelve 65, 73, 75 (solo el inciso a) y 81 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-problemas (el mismo banco del paso 1). (3) Agrega al problemario del paso 2 la sección «Campo eléctrico» con 65, 73 y 81 (mismo formato). Comprueba: valores esperados del simulador, calculados con Python: 8,99 V/m a 1 m, 2,25 V/m a 2 m y 17,98 V/m en el punto medio del dipolo (el simulador mostró 9,00, 2,25 y 18,0 V/m el 2026-12-05; V/m equivale a N/C); y la clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-5 : 65a E = 2,0×10² N/C hacia arriba, 65b F = 2,0×10⁻⁶ N hacia abajo, 73 q = 2,78×10⁻⁹ C, 75a E = 1,15×10¹² N/C, 81 E = 3,6×10⁴ N/C. Sirve para: segunda sección de tu problemario público; el campo de 5.4 y 5.5 vuelve en el flujo (paso 4) y en el potencial (paso 5).",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-5",
+    "obtenido_con": "q-012",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "65. a. 𝐸=2,0×102 N/C arriba; b 𝐹=2,0×10−6N abajo … 73 . 𝑞=2,78×10−9C 75 . a. 𝐸=1,15×1012 N/C … 81 … 𝐄(𝑧)=3,6×104N/C",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-5 ; 8,99 / 2,25 / 17,98 V/m calculado con Python (k·q/r²); lecturas 9,00 / 2,25 / 18,0 V/m vistas en el simulador"
+   },
+   "horas": {
+    "estudio": 0.75,
+    "practica": 1.95
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Aplicar la ley de Gauss para hallar el campo de distribuciones con simetría y calcular flujos con un campo dado.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/6-1-flujo-electrico",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 6.1 + 6.2 + 6.3",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 92,
+     "costo_usd": 0,
+     "por_que": "Agrega: flujo eléctrico, ley de Gauss y su uso con simetría esférica, cilíndrica y plana para hallar E · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-6)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-012",
+     "tramo": "secciones 6.1 Flujo eléctrico, 6.2 Explicar la ley de Gauss, 6.3 Aplicación de la ley de Gauss"
+    },
+    {
+     "url": "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=u8L0YYwUnUU",
+     "tipo": "video",
+     "titulo": "Ley de Gauss - Campo Eléctrico",
+     "autor": "Mayken Espinoza",
+     "idioma": "es",
+     "minutos": 7.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: una explicación de la ley de Gauss para calcular E, para ver el patrón de la superficie gaussiana antes de hacer los tuyos (según su descripción: «Explicación de la ley de Gauss para el cálculo del campo eléctrico»; no vi su contenido) · Autoridad: 198,035 vistas y 1,851 likes (visto en la página del video); es de 2014, pero la ley de Gauss no cambia y el video no usa programas ni versiones",
+     "senales": {
+      "vistas": 198035,
+      "likes": 1851,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2014-04-27"
+     },
+     "obtenido_con": "q-020",
+     "funcion": "demostracion"
+    },
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/6-problemas",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas del capítulo 6 (con clave de respuestas)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Agrega: flujo con E vectorial, carga encerrada, campo de una línea y de placas con la ley de Gauss · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-6)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-012",
+     "tramo": "problemas 27, 37, 43, 67",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.8 h): (1) tras ver el video, sin verlo otra vez, deduce con una superficie gaussiana el campo de una línea infinita con λ = 50 µC/m a 2,0 cm de distancia. (2) Resuelve 27, 37, 43 y 67 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/6-problemas (27: flujo de E = (4,0 ĵ + 3,0 k̂)×10³ N/C por un círculo de 2,0 m de radio en el plano xy; 37: carga que encierra una esfera con flujo 4,0×10⁴ N·m²/C; 43: campo a 2,0 cm de un cable con 50 µC/m; 67: campo entre dos placas de 10 cm de lado con ±5,0 nC). (3) Agrega la sección «Ley de Gauss» al problemario con 37, 43 y 67 y tu deducción de (1). Comprueba: clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-6 : 27 → Φ = 3,8×10⁴ N·m²/C, 37 → q = 3,54×10⁻⁷ C, 43 → E = 4,50×10⁷ N/C, 67 → E = 5,65×10⁴ N/C; tu deducción (1) debe dar E = 2kλ/r = 4,49×10⁷ N/C (calculado con Python), que la clave del 43 redondea a 4,50×10⁷ N/C. Sirve para: tercera sección del problemario; el flujo reaparece en Faraday (paso 14) y en las ecuaciones de Maxwell (pasos 18 y 20).",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-6",
+    "obtenido_con": "q-010",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "27 … Φ=3,8×104N·m2/C 37 . 𝑞=3,54×10−7C 43 . … 𝐸=4,50×107N/C 67 . 𝐸=5,65×104N/C",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-6 ; valores marcados «calculado» ejecutados con Python (math/numpy) el 2026-12-05"
+   },
+   "horas": {
+    "estudio": 1.7,
+    "practica": 1.78
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 1,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Calcular potenciales y diferencias de potencial de cargas puntuales y de placas, y relacionarlos con el campo.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-1-energia-potencial-electrica",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 7.1 + 7.2 + 7.3",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 93,
+     "costo_usd": 0,
+     "por_que": "Agrega: energía potencial eléctrica, potencial y diferencia de potencial, potencial de cargas puntuales y de distribuciones, y V = E·d en campos uniformes · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-7)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-010",
+     "tramo": "secciones 7.1 Energía potencial eléctrica, 7.2 Potencial eléctrico y diferencia de potencial, 7.3 Cálculo del potencial eléctrico"
+    },
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-problemas",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas del capítulo 7 (con clave de respuestas)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Agrega: diferencia de potencial entre placas, electrón acelerado en un campo uniforme, carga puntual y dos radios · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-7)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-010",
+     "tramo": "problemas 37, 41, 47, 51",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.6 h): (1) resuelve 37, 41, 47 y 51 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-problemas (37: diferencia de potencial entre placas separadas 4,00 cm con E = 7,50×10⁴ V/m y potencial a 1,00 cm; 41: energía de un electrón acelerado 0,400 m con 2,00×10⁶ V/m y distancia para ganar 50,0 GeV; 47: carga puntual con 5,00×10² V a 15,0 m; 51: diferencia de potencial entre puntos a 10 cm y 20 cm de 3,0 µC). (2) Con el campo entre placas del paso 4 (problema 6/67, E = 5,65×10⁴ N/C) halla la diferencia de potencial entre esas placas separadas 1,5 mm usando V = E·d. (3) Agrega «Potencial eléctrico» al problemario. Comprueba: clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-7 : 37a 3,00 kV y 37b 750 V, 41a 800 keV y 41b 25,0 km, 47 → Q = 8,33×10⁻⁷ C, 51 → ΔV = 135×10³ V; y (2) debe dar 84,8 V (calculado con Python: 5,65×10⁴ × 1,5×10⁻³). Sirve para: cuarta sección del problemario; el potencial es la base de condensadores (paso 6) y de la aceleración de partículas en magnetismo (paso 11).",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-7",
+    "obtenido_con": "q-008",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "37. a. 𝑉𝐴𝐵=3,00kV; b. 𝑉𝐴𝐵=750V … 41 . a. Δ𝐾 = 800keV; b. 𝑑=25,0km … 47 𝑄=8,33×10−7C",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-7 ; 84,8 V calculado con Python (5,65e4 × 1,5e-3)"
+   },
+   "horas": {
+    "estudio": 1.55,
+    "practica": 1.62
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 1,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Calcular carga, voltaje y energía de condensadores solos, en serie y con dieléctrico, y explicar qué hace el dieléctrico.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/8-1-condensadores-y-capacitancia",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 8.1 + 8.2 + 8.3 + 8.4 + 8.5",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 92,
+     "costo_usd": 0,
+     "por_que": "Agrega: capacitancia, condensadores en serie y paralelo, energía almacenada, efecto de un dieléctrico (constante dieléctrica κ) y su explicación molecular (polarización) · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-8)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-008",
+     "tramo": "secciones 8.1 Condensadores y capacitancia, 8.2 Condensadores en serie y en paralelo, 8.3 Energía almacenada en un condensador, 8.4 Condensador con dieléctrico, 8.5 Modelo molecular de un dieléctrico"
+    },
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/8-problemas",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas del capítulo 8 (con clave de respuestas)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 75,
+     "costo_usd": 0,
+     "por_que": "Agrega: área de placas, serie con voltaje dado, energía almacenada, dieléctrico con carga constante y teflón con batería · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-8)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-008",
+     "tramo": "problemas 25, 31, 41, 53, 57",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.7 h): (1) resuelve 25, 31, 41, 53 y 57 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/8-problemas (25: área de las placas de un condensador de 5,0 pF con separación 2,0 mm; 31: condensadores de 4,00 pF y 8,00 pF en serie a 400 V; 41: energía con 2,5 µC y 6,0 V; 53: dieléctrico κ = 5 con la carga constante; 57: condensador de teflón a 200 V). (2) En 5 líneas explica con tus palabras por qué en el 53 el campo baja a la quinta parte (usa lo de la ley de Gauss del paso 4). (3) Agrega «Condensadores y dieléctricos» al problemario. Comprueba: clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-8 : 25 → 1,1×10⁻³ m², 31 → a. 1,07 nC; b. 267 V, 133 V, 41 → 7,5 µJ, 53 → antes de 3,00 V y 1500 V/m, después de 0,600 V y 300 V/m, 57 → a. 37 nC; b. 0,4 MV/m; c. 19 nC; tu explicación (2) debe decir que el dieléctrico reduce el campo en el factor κ = 5. Sirve para: quinta sección del problemario; el condensador reaparece en los circuitos RC (paso 9) y en las oscilaciones LC (paso 16).",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-8",
+    "obtenido_con": "q-006",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "25 … 1,1×10−3 m2 … 31 . a. 1,07 nC; b. 267 V, 133 V … 41 7,5μJ … 53 a. antes de 3,00 V; después de 0,600 V; b. antes de 1500 V/m; después de 300 V/m … 57 a. 37 nC; b. 0,4 MV/m; c. 19 nC",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-8 ; valores marcados «calculado» ejecutados con Python (math/numpy) el 2026-12-05"
+   },
+   "horas": {
+    "estudio": 1.54,
+    "practica": 1.73
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 2,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Calcular corriente, resistencia, voltaje y potencia con la ley de Ohm y distinguir conductores, aislantes y semiconductores por su resistividad.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/9-1-corriente-electrica",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 9.1 + 9.3 + 9.4 + 9.5",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 69,
+     "costo_usd": 0,
+     "por_que": "Agrega: corriente y densidad de corriente, resistividad (conductores, aislantes y semiconductores), ley de Ohm y potencia disipada; se salta 9.2 (modelo de conducción) · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-9)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-006",
+     "tramo": "secciones 9.1 Corriente eléctrica, 9.3 Resistividad y resistencia, 9.4 Ley de Ohm, 9.5 Energía eléctrica y potencia (se salta 9.2)"
+    },
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/9-problemas",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas del capítulo 9 (con clave de respuestas)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Agrega: contar electrones con la corriente, resistencia efectiva, resistencia de un cable de cobre y corriente/voltaje con la potencia · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-9)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-006",
+     "tramo": "problemas 23, 35, 37, 59",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.7 h): (1) resuelve 23, 35, 37 y 59 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/9-problemas (23: electrones que pasan en 3,00 s con 4,00 A; 35: resistencia de una calculadora con 1,35 V y 0,200 mA; 37: resistencia de 20,0 m de cable de cobre de 2,053 mm de diámetro; 59: corriente y voltaje de un resistor de 100 Ω que disipa 2,0 W). (2) Usa la tabla de resistividades de 9.3 para ordenar de menor a mayor resistencia tres cables de igual forma (cobre, un aislante y un semiconductor) y escribe en 4 líneas por qué (la carga elemental que contaste en el paso 1 sirve para el 23). (3) Agrega «Corriente y resistencia» al problemario. Comprueba: clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-9 : 23 → 7,5×10¹⁹ electrones, 35 → R = 6,750 kΩ, 37 → R = 0,10 Ω, 59 → I = 0,14 A y V = 14 V; tu orden en (2) debe poner al cobre primero y al aislante último. Sirve para: sexta sección del problemario; la ley de Ohm es la base de los circuitos de los pasos 8 y 9.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-9",
+    "obtenido_con": "q-004",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "23 … nº de electrones = 7,5×1019 … 35 . 𝑅=6,750kΩ 37 . 𝑅=0,10Ω … 59 . 𝐼=0,14A,𝑉=14V",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-9 ; valores marcados «calculado» ejecutados con Python (math/numpy) el 2026-12-05"
+   },
+   "horas": {
+    "estudio": 1.15,
+    "practica": 1.7
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 2,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Calcular la corriente y la caída de voltaje en circuitos de una malla con resistores en serie y en paralelo y baterías reales.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-1-fuerza-electromotriz",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 10.1 + 10.2",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 59,
+     "costo_usd": 0,
+     "por_que": "Agrega: fuerza electromotriz y resistencia interna de una batería; resistores en serie y en paralelo · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-10)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-004",
+     "tramo": "secciones 10.1 Fuerza electromotriz, 10.2 Resistores en serie y en paralelo"
+    },
+    {
+     "url": "https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc-virtual-lab",
+     "tipo": "ejercicio",
+     "titulo": "Kit de construcción de circuitos CC: laboratorio virtual (simulación PhET)",
+     "autor": "PhET Interactive Simulations, University of Colorado Boulder",
+     "idioma": "es",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Agrega: armar un circuito con batería y resistores y leer corrientes antes de usar las fórmulas; sin cuenta · Autoridad: © 2026 University of Colorado (visto en la misma página)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-026",
+     "funcion": "laboratorio"
+    },
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-problemas",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas del capítulo 10 (con clave de respuestas)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Agrega: resistencia interna, potencia disipada dentro de la batería y resistencia equivalente máxima y mínima · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-10)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-004",
+     "tramo": "problemas 23, 25, 27",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.8 h): (1) en https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc-virtual-lab (sin cuenta) arma una batería de 9,0 V con un resistor de 10,0 Ω y predice antes la corriente; luego arma 10 Ω y 20 Ω en serie, y 10 Ω y 20 Ω en paralelo, y predice la corriente de la batería y la caída de voltaje en cada resistor. (2) Resuelve 23, 25 y 27 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-problemas . (3) Agrega «Circuitos: fem y resistores» al problemario. Comprueba: valores calculados con Python (V = 9,0 V): un resistor de 10 Ω → 0,90 A y 8,1 W; serie 10 + 20 Ω → 0,30 A con 3,0 V y 6,0 V; paralelo → resistencia 6,67 Ω, 1,35 A en total (0,90 A y 0,45 A por rama) (no vi la lectura del amperímetro del simulador, solo que parte de 9,0 V y 10,0 Ω; si tu lectura difiere revisa cómo conectaste); y la clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-10 : 23 → a. 0,400 Ω; b. no se puede hallar la emf, 25 → a. 0,400 Ω; b. 40,0 W; c. 0,0956 °C/min, 27 → 786 Ω y 20,32 Ω. Sirve para: séptima sección del problemario; la regla de la potencia y el uso de la resistencia (paso 7) se combinan aquí con las reglas de Kirchhoff del paso 9.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-10",
+    "obtenido_con": "q-003",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "23 . a. 0,400Ω; b. No, solo hay una ecuación independiente … 25 . a. 0,400Ω; b. 40.0 W; c 0,0956°C/min 27 . el más grande, 786Ω, el más pequeño, 20,32Ω",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-10 ; 0,90 A, 8,1 W, 0,30 A, 3,0 V, 6,0 V, 6,67 Ω, 1,35 A calculados con Python (V/R)"
+   },
+   "horas": {
+    "estudio": 0.99,
+    "practica": 1.78
+   }
+  },
+  {
+   "n": 9,
+   "etapa": 2,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Resolver un circuito de dos mallas con las reglas de Kirchhoff y calcular el voltaje de un condensador durante la carga.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-3-reglas-de-kirchhoff",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 10.3 + 10.5",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 62,
+     "costo_usd": 0,
+     "por_que": "Agrega: reglas de Kirchhoff de los nudos y de las mallas, y carga/descarga de un condensador con constante de tiempo RC; se salta 10.4 (instrumentos de medida) · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-10)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-004",
+     "tramo": "secciones 10.3 Reglas de Kirchhoff, 10.5 Circuitos RC (se salta 10.4)"
+    }
+   ],
+   "practica": "Haz (~1.8 h): (1) un circuito con dos baterías: la rama izquierda tiene E1 = 12,0 V y R1 = 4,0 Ω, la derecha E2 = 6,0 V y R2 = 2,0 Ω, y la central R3 = 6,0 Ω (todas las baterías con el positivo arriba; toma I1 subiendo por la rama izquierda, I2 subiendo por la derecha e I3 bajando por la central); plantea las reglas de Kirchhoff y halla I1, I2 e I3 y el voltaje en R3. (2) Un condensador de 47 µF se carga con 9,0 V a través de 2,0 kΩ: halla τ y el voltaje del condensador en t = τ y en t = 3τ (usa los condensadores del paso 6). (3) Resuelve 51 y 53 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-problemas (el mismo banco del paso 8). (4) Agrega «Kirchhoff y RC» al problemario. Comprueba: valores calculados con numpy (np.linalg.solve) y math.exp: I1 = 1,364 A, I2 = –0,273 A (el signo menos dice que la batería 2 se está cargando), I3 = 1,091 A, V en R3 = 6,55 V; τ = 0,094 s, Vc(τ) = 5,69 V, Vc(3τ) = 8,55 V; y la clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-10 : 51 → a. 2,50 µF; b. 2,00 s, 53 → a. 12,3 mA; b. 7,50×10⁻⁴ s; c. 4,53 mA; d. 3,89 V. Sirve para: octava sección del problemario; cierra la etapa de corriente directa; sus resistores y condensadores se reusan en el RL (paso 15) y en la corriente alterna (paso 17).",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-10",
+    "obtenido_con": "q-003",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "51 . a. 2,50𝜇F; b. 2,00 s 53 . a. 12,3 mA; b. 7,50×10−4s; c. 4,53 mA; d. 3,89 V",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-10 ; circuito de dos baterías y RC calculados con numpy.linalg.solve y math.exp"
+   },
+   "horas": {
+    "estudio": 1.04,
+    "practica": 1.78
+   }
+  },
+  {
+   "n": 10,
+   "etapa": 3,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Calcular productos vectoriales en componentes, saber su dirección con la regla de la mano derecha y verificarlos con la magnitud |a||b|sen θ.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/2-4-productos-de-los-vectores",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 1 (OpenStax): 2.4 Productos de los vectores",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 27,
+     "costo_usd": 0,
+     "por_que": "Agrega: el producto vectorial (regla de la mano derecha y componentes), que la fuerza magnética y Biot-Savart necesitan y que ningún paso anterior enseñó · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/2-4-productos-de-los-vectores)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-09-28"
+     },
+     "obtenido_con": "q-034",
+     "tramo": "solo «El producto vectorial de dos vectores (el producto cruz)» de la sección 2.4 (≈2.700 palabras con fórmulas; se salta el producto escalar)"
+    }
+   ],
+   "practica": "Haz (~1.0 h): sin mirar la sección, (1) calcula a mano a×b y b×a para a = (2, –1, 3) y b = (1, 4, –2) y comprueba que b×a = –(a×b); (2) calcula |a×b| con |a|·|b|·sen θ usando el ángulo que sale de a·b = –8; (3) con v = (3, 4, 0)×10⁶ m/s y B = (0, 0, 2,0)×10⁻³ T halla v×B y señala su dirección con la regla de la mano derecha (apunta los dedos a v, cierra hacia B). (4) Agrega a tu problemario la sección «Herramienta: producto vectorial» con estos tres cálculos. Comprueba: valores calculados con numpy.cross: a×b = (–10, 7, 9), b×a = (10, –7, –9), |a×b| = 15,17 (= √230) con sen θ = 0,8845; v×B = (8.000, –6.000, 0). Si tu signo sale cambiado, revisa el orden de los vectores. Sirve para: es la herramienta de las fuerzas del paso 11 y de la ley de Biot-Savart del paso 12; sin ella el magnetismo se vuelve memorizar reglas de la mano.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python: numpy.cross, numpy.dot, numpy.linalg.norm (2026-12-05)"
+   },
+   "horas": {
+    "estudio": 0.45,
+    "practica": 1.0
+   }
+  },
+  {
+   "n": 11,
+   "etapa": 3,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Calcular la fuerza magnética sobre cargas y cables y describir trayectorias circulares en un campo uniforme.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-2-campos-y-lineas-magneticas",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 11.2 + 11.3 + 11.4 + 11.5",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 39,
+     "costo_usd": 0,
+     "por_que": "Agrega: campo magnético y su fuerza sobre cargas en movimiento (F = qv×B), trayectorias circulares, fuerza sobre un cable con corriente y torque en un bucle (momento dipolar) · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-11)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-003",
+     "tramo": "secciones 11.2 Campos y líneas magnéticas, 11.3 Movimiento de una partícula cargada en un campo magnético, 11.4 Fuerza magnética sobre un conductor portador de corriente, 11.5 Fuerza y torque en un bucle de corriente"
+    },
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-problemas",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas del capítulo 11 (con clave de respuestas)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 75,
+     "costo_usd": 0,
+     "por_que": "Agrega: ángulo de la fuerza, radio de la trayectoria, velocidad y voltaje de aceleración, fuerza sobre un cable y corriente para un torque dado · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-11)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-003",
+     "tramo": "problemas 23, 25, 31, 37, 41",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.9 h): (1) resuelve 23, 25, 31, 37 y 41 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-problemas (23: ángulo de un electrón a 4,00×10³ m/s con 1,25 T y 1,40×10⁻¹⁶ N; 25: radio de la órbita de un electrón a 7,5×10⁶ m/s con 1,0×10⁻⁵ T; 31: partícula alfa de radio 25 cm con 1,5 T; 37: fuerza sobre 100 m de línea con 1.000 A a 30° de 5,0×10⁻⁵ T; 41: corriente para un torque máximo de 9,0 N·m en 50 vueltas cuadradas de 15,0 cm); en el 31 (c) usa la diferencia de potencial aceleradora del paso 5 y en el 23 el producto vectorial del paso 10. (2) Agrega «Fuerza magnética» al problemario. Comprueba: clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-11 : 23 → 10,1° y 169,9°, 25 → 4,27 m, 31 → a. 1,8×10⁷ m/s; b. 6,8×10⁶ eV; c. 3,4×10⁶ V, 37 → 2,50 N, 41 → 10,0 A. Sirve para: décima sección del problemario; la fuerza sobre un cable mide después la fuerza entre dos corrientes (paso 12).",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-11",
+    "obtenido_con": "q-001",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "23 … 10,1°;169,9° … 25 . 4,27 m … 31 . a. 1,8×107m/s; b. 6,8×106 eV; c. 3,4×106V 37 . a. 2,50 N … 41 . 10,0 A",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-11"
+   },
+   "horas": {
+    "estudio": 0.64,
+    "practica": 1.87
+   }
+  },
+  {
+   "n": 12,
+   "etapa": 3,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Calcular el campo magnético de cables rectos y bucles con Biot-Savart y la fuerza entre dos corrientes.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-1-la-ley-de-biot-savart",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 12.1 + 12.2 + 12.3 + 12.4",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 40,
+     "costo_usd": 0,
+     "por_que": "Agrega: ley de Biot-Savart con el producto vectorial, campo de un cable recto y de un bucle, y la fuerza entre dos corrientes paralelas · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-005",
+     "tramo": "secciones 12.1 La ley de Biot-Savart, 12.2 Campo magnético debido a un cable recto delgado, 12.3 Fuerza magnética entre dos corrientes paralelas, 12.4 Campo magnético de un bucle de corriente"
+    },
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-problemas",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas del capítulo 12 (con clave de respuestas)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Agrega: corriente a partir del campo de un cable, suma vectorial de un cable y un campo uniforme, radio de un bucle · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-005",
+     "tramo": "problemas 23, 25, 35",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.6 h): (1) resuelve 23, 25 y 35 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-problemas (23: corriente de un cable largo con 8,0 µT a 50 cm; 25: campo a 20 cm arriba y abajo de un cable con 20 A dentro de un campo uniforme de 4,0×10⁻⁵ T; 35: radio de un bucle con 6,0 A y 2,0×10⁻⁴ T en su centro); en el 25 suma los campos como vectores con lo del paso 10. (2) Calcula la fuerza por unidad de longitud entre dos cables paralelos separados 10 cm con 2,0 A y 5,0 A (12.3) y el campo en el centro de un bucle de 20 vueltas, R = 10,0 cm y 0,50 A. (3) Agrega «Biot-Savart» al problemario. Comprueba: clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12 : 23 → 20 A, 25 → 4,5×10⁻⁵ T en ambos puntos, 35 → 0,019 m; y calculado con Python: 2,0×10⁻⁵ N/m entre los cables (atractiva si las corrientes van en el mismo sentido) y 6,28×10⁻⁵ T en el centro del bucle (μ₀·N·I/2R). Sirve para: undécima sección del problemario; el campo de bucles y cables es lo que usan la ley de Ampère del paso 13 y los solenoides.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12",
+    "obtenido_con": "q-003",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "23 … 20 A 25 . Ambas respuestas tienen la magnitud del campo magnético de 4,5×10−5T … 35 . … 0,019 m",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12 ; 2,0e-5 N/m y 6,28e-5 T calculados con Python (μ0 = 4π×10⁻⁷)"
+   },
+   "horas": {
+    "estudio": 0.67,
+    "practica": 1.6
+   }
+  },
+  {
+   "n": 13,
+   "etapa": 3,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Aplicar la ley de Ampère a cables, solenoides y toroides, y clasificar materiales magnéticos con su susceptibilidad.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-5-ley-de-ampere",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 12.5 + 12.6 + 12.7",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 62,
+     "costo_usd": 0,
+     "por_que": "Agrega: ley de Ampère con simetría, campo de un solenoide y un toroide, y magnetismo en la materia (susceptibilidad magnética, paramagnetismo, diamagnetismo y ferromagnetismo) · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-005",
+     "tramo": "secciones 12.5 Ley de Ampère, 12.6 Solenoides y toroides, 12.7 El magnetismo en la materia"
+    }
+   ],
+   "practica": "Haz (~1.7 h): (1) resuelve 49, 51, 55 y 59 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-problemas (el mismo banco del paso 12) (49: campo de un solenoide con 2.000 vueltas/m y 5,2 A; 51: vueltas por cm para 2,0×10⁻³ T con 2,0 A; 55: corriente de un solenoide de 25 vueltas/cm para que un electrón a 2,0×10⁵ m/s describa un círculo de 2,0 cm; 59: susceptibilidad del núcleo con n = 1.000 vueltas/m, I = 5,0 A y B = 2,0 T). (2) Con la tabla de susceptibilidades de 12.7 clasifica el material del 59 (paramagnético, diamagnético o ferromagnético) y justifica en 3 líneas. (3) Calcula B de un solenoide con 5.000 vueltas/m y 1,5 A y de un toroide de 500 vueltas con 2,0 A a 10 cm de su centro. (4) Agrega «Ampère y materiales» al problemario. Comprueba: clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12 : 49 → B = 1,3×10⁻² T, 51 → aproximadamente ocho vueltas por cm, 55 → 0,0181 A, 59 → 317,31; calculado con Python: 9,42×10⁻³ T (solenoide) y 2,0×10⁻³ T (toroide); tu clasificación (2) debe decir ferromagnético porque χ ≈ 317 ≫ 1. Sirve para: duodécima sección del problemario; el solenoide de este paso es el que se usa en Faraday (paso 14) y en la autoinducción (paso 15).",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12",
+    "obtenido_con": "q-003",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "49 . 𝐵=1,3×10−2T 51 . aproximadamente ocho vueltas por cm … 59 . 317,31",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12 ; 9,42e-3 T y 2,0e-3 T calculados con Python (μ0·n·I y μ0·N·I/2πr)"
+   },
+   "horas": {
+    "estudio": 1.03,
+    "practica": 1.73
+   }
+  },
+  {
+   "n": 14,
+   "etapa": 4,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Calcular emf inducidas por variación de flujo y por movimiento y predecir el sentido de la corriente con Lenz.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-1-ley-de-faraday",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 13.1 + 13.2 + 13.3",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 42,
+     "costo_usd": 0,
+     "por_que": "Agrega: ley de Faraday (ε = –N dΦ/dt), sentido con la ley de Lenz y emf de movimiento (cable que se mueve en un campo) · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-13)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-007",
+     "tramo": "secciones 13.1 Ley de Faraday, 13.2 Ley de Lenz, 13.3 Fuerza electromotriz (emf) de movimiento"
+    },
+    {
+     "url": "https://phet.colorado.edu/es/simulations/faradays-law",
+     "tipo": "ejercicio",
+     "titulo": "Ley de Faraday (simulación PhET)",
+     "autor": "PhET Interactive Simulations, University of Colorado Boulder",
+     "idioma": "es",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Agrega: ver cuándo se enciende la lámpara al mover un imán frente a una bobina y comprobar la predicción de Lenz · Autoridad: © 2026 University of Colorado (visto en la misma página)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-027",
+     "funcion": "laboratorio"
+    },
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-problemas",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas del capítulo 13 (con clave de respuestas)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Agrega: emf por un campo que cambia, emf de movimiento en una antena, bobina que gira y media emf al voltear una bobina · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-13)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-007",
+     "tramo": "problemas 33, 37, 57, 67",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.1 h): (1) en https://phet.colorado.edu/es/simulations/faradays-law (sin cuenta) activa «Voltímetro» y «Líneas de campo»; antes de mover el imán escribe tu predicción con la ley de Lenz: qué pasa con el voltímetro y con la lámpara al acercar y al alejar el imán, y qué pasa si lo dejas quieto dentro de la bobina. (2) Resuelve 33, 37, 57 y 67 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-problemas (33: emf en un bucle de 50 mm de radio con B de 200 a 300 mT en 0,10 s; 37: antena de 1,0 m a 100,0 km/h con 5,5×10⁻⁵ T; 57: bobina de 50 vueltas de 0,15 m × 0,40 m a 3.600 rev/min en 0,75 T; 67: bobina de 50 vueltas y 10 cm² volteada 180° en 0,20 s en 0,75 T). (3) Integra: una bobina de 100 vueltas y 0,020 m² dentro del solenoide de 5.000 vueltas/m con 1,5 A del paso 13 ve caer la corriente a cero en 0,10 s: halla la emf media (usa el flujo del paso 4 y el campo del paso 13). (4) Agrega «Faraday y Lenz» al problemario. Comprueba: clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-13 : 33 → a. 7,8×10⁻³ V y b. en sentido contrario a las agujas del reloj, 37 → 0,0015 V, 57 → ω = 120π rad/s y ε = 850 sen 120πt V, 67 → 0,375 V; (3) debe dar 0,1885 V (calculado con Python: N·A·ΔB/Δt con B = 9,42×10⁻³ T). Para (1), tu predicción es el criterio: la lámpara solo debe encender mientras el imán se mueve (la emf depende de dΦ/dt) y el sentido se invierte al cambiar acercar por alejar; si el simulador muestra otra cosa, revisa tu aplicación de Lenz. Sirve para: decimotercera sección del problemario; es la ley que conecta los pasos 4 (flujo) y 13 (solenoide) y la base de la inductancia y de las ecuaciones de Maxwell.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-13",
+    "obtenido_con": "q-005",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "33 . a. 7,8×10−3V; b. En sentido contrario a las agujas del reloj … 37 . 0,0015 V … 57 . a. 𝜔 = 120𝜋rad/s, 𝜀 = 850 sin 120𝜋tV … 67 . 0,375 V",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-13 ; 0,1885 V calculado con Python; la predicción de la lámpara sale de la ley de Lenz (13.2), no de una lectura del simulador"
+   },
+   "horas": {
+    "estudio": 0.7,
+    "practica": 2.12
+   }
+  },
+  {
+   "n": 15,
+   "etapa": 4,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Calcular la autoinducción de un solenoide, la energía de un inductor y la corriente de un circuito RL.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-1-inductancia-mutua",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 14.1 + 14.2 + 14.3 + 14.4",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 45,
+     "costo_usd": 0,
+     "por_que": "Agrega: inductancia mutua, autoinducción de un solenoide, energía almacenada en un inductor y la corriente que crece en un circuito RL con τ = L/R · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-14)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-009",
+     "tramo": "secciones 14.1 Inductancia mutua, 14.2 Autoinducción e inductores, 14.3 Energía en un campo magnético, 14.4 Circuitos RL"
+    },
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-problemas",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas del capítulo 14 (con clave de respuestas)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Agrega: autoinducción a partir de una emf, razón de cambio de corriente, polaridad y autoinducción por metro de un solenoide · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-14)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-009",
+     "tramo": "problemas 35, 37, 41, 43",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.8 h): (1) resuelve 35, 37, 41 y 43 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-problemas (35: autoinducción con 0,40 V cuando la corriente va de 0,10 a 0,60 A en 0,30 s; 37: dI/dt de una bobina de 0,30 H con 0,12 V; 41: emf de una bobina de 3,0 H con dI/dt = –0,050 A/s y su polaridad; 43: solenoide de 100 vueltas/cm y 1,5 cm de radio). (2) Un inductor de 0,20 H y un resistor de 4,0 Ω se conectan a una batería de 12 V (resistores del paso 9): halla τ, la corriente final, la corriente en t = τ y en t = 2τ, y la energía almacenada al final. (3) Agrega «Inductancia y RL» al problemario. Comprueba: clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-14 : 35 → 0,24 H, 37 → 0,4 A/s, 41 → 0,15 V con la misma polaridad que la emf que conduce la corriente, 43 → a. 0,089 H/m; b. 0,44 V/m; (2) calculado con Python: τ = 0,050 s, I∞ = 3,0 A, I(τ) = 1,90 A, I(2τ) = 2,59 A, U = 0,90 J. Sirve para: decimocuarta sección del problemario; el inductor y el condensador (paso 6) forman el circuito oscilante del paso 16.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-14",
+    "obtenido_con": "q-007",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "35 . 0,24 H 37 . 0,4 A/s … 41 . 0,15 V. Esta es la misma polaridad que la emf que conduce la corriente. 43 . a. 0,089 H/m; b. 0,44 V/m",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-14 ; RL calculado con Python (τ = L/R, I = (ε/R)(1 – e^(–t/τ)), U = ½LI²)"
+   },
+   "horas": {
+    "estudio": 0.76,
+    "practica": 1.78
+   }
+  },
+  {
+   "n": 16,
+   "etapa": 4,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Calcular la frecuencia y la energía de un circuito LC y el decaimiento de un RLC.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-5-oscilaciones-en-un-circuito-lc",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 14.5 + 14.6",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 18,
+     "costo_usd": 0,
+     "por_que": "Agrega: oscilación de carga y corriente en un circuito LC (ω = 1/√LC), intercambio de energía y amortiguamiento en un RLC · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-14)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-009",
+     "tramo": "secciones 14.5 Oscilaciones en un circuito LC, 14.6 Circuitos RLC en serie"
+    }
+   ],
+   "practica": "Haz (~1.8 h): (1) resuelve 63, 69 y 71 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-problemas (el mismo banco del paso 15) (63: ω de un LC con 0,20 mH y 5,0 pF; 69: rango de capacitancia para sintonizar de 540 a 1.600 kHz con 2,5 mH; 71: tiempo para que la amplitud de un RLC con L = 10 mH, C = 1,5 µF y R = 2,0 Ω caiga a la mitad). (2) Un LC con L = 2,0 mH y C = 5,0 µF y carga máxima 1,0 µC: halla ω₀, f₀, T, la corriente máxima y comprueba con la energía del condensador (paso 6) y del inductor (paso 15) que son iguales. (3) Agrega «Oscilaciones LC y RLC» al problemario. Comprueba: clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-14 : 63 → ω = 3,2×10⁷ rad/s, 69 → C₁ = 3,5×10⁻¹¹ F (540 kHz) y C₂ = 4,0×10⁻¹² F (1.600 kHz), 71 → 6,9 ms; calculado con Python: ω₀ = 1,00×10⁴ rad/s, f₀ = 1,59 kHz, T = 0,628 ms, I máx = 1,0×10⁻² A y ½Q²/C = ½LI² = 1,0×10⁻⁷ J. Sirve para: decimoquinta sección del problemario; la resonancia de este paso reaparece en la corriente alterna del paso 17.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-14",
+    "obtenido_con": "q-007",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "63 . 𝜔=3,2×107rad/s … 69 . … 𝐶1 = 3,5×10−11F … 𝑓2 = 1.600Hz; 𝐶2 = 4,0×10−12 … 71 . 6,9 ms",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-14 ; LC calculado con Python (ω0 = 1/√(LC), ½Q²/C, ½LI²)"
+   },
+   "horas": {
+    "estudio": 0.3,
+    "practica": 1.78
+   }
+  },
+  {
+   "n": 17,
+   "etapa": 4,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Resolver circuitos de corriente alterna con resistencia, capacitancia e inductancia, solos y en serie RLC, incluida la resonancia.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-1-fuentes-de-ac",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 15.1 + 15.2 + 15.3 + 15.4 + 15.5",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 62,
+     "costo_usd": 0,
+     "por_que": "Agrega: fuentes de ac, reactancia de un condensador y de un inductor, impedancia y fase de un RLC en serie, potencia y resonancia · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-15)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-011",
+     "tramo": "secciones 15.1 Fuentes de ac, 15.2 Circuitos simples de ac, 15.3 Circuitos en serie RLC con ac, 15.4 Potencia en un circuito de ac, 15.5 Resonancia en un circuito de ac"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Oc912ZceLCo",
+     "tipo": "video",
+     "titulo": "RLC en Serie: guía de resolución analítica (Paso a paso).",
+     "autor": "Gerardo Leal",
+     "idioma": "es",
+     "minutos": 9.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: un RLC en serie resuelto con números después de la teoría: corrientes, caídas de tensión en cada elemento y diagrama fasorial (capítulos de su descripción: 06:35 Corrientes y caídas de tensión, 10:54 Diagrama Fasorial; no vi su contenido) · Autoridad: 181,874 vistas y 3,560 likes, publicado el 2020-09-07 (visto en la página del video)",
+     "senales": {
+      "vistas": 181874,
+      "likes": 3560,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-09-07"
+     },
+     "obtenido_con": "q-024",
+     "tramo": "de 06:35 a 15:44 (se salta Reactancias e Impedancia total, que 15.2 y 15.3 ya explicaron)",
+     "funcion": "demostracion"
+    },
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-problemas",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas del capítulo 15 (con clave de respuestas)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Agrega: reactancias, frecuencia de igualdad, RLC con corriente y fase, capacitancia de resonancia y potencia máxima con factor de calidad · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-15)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-011",
+     "tramo": "problemas 15, 17, 19, 27, 37, 39",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.5 h): (1) resuelve 15, 17, 19, 27, 37 y 39 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-problemas (15: reactancia de 5,0 µF a 60, 600 y 6.000 Hz; 17: reactancia de 5,0 mH a las mismas frecuencias; 19: frecuencia en que 20 µF y 10 mH tienen igual reactancia; 27: RLC con 100 V, 500 Hz, R = 500 Ω, L = 0,20 H y C = 2,0 µF (impedancia, corriente y fase); 37: C para resonancia a 2,0 kHz con 5,0 mH; 39: frecuencia de máxima potencia y Q con R = 100 Ω, L = 150 mH y C = 0,25 µF). (2) Sin plantilla, con tus datos: un RLC en serie con R = 100 Ω, L = 0,20 H, C = 10 µF, 60 Hz y V₀ = 170 V: halla XL, XC, Z, I₀, la fase, la frecuencia de resonancia y la potencia promedio, y dibuja el diagrama fasorial. (3) Agrega «Corriente alterna» al problemario (usa lo de LC del paso 16 para explicar de dónde sale la resonancia). Comprueba: clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-15 : 15 → 530 Ω, 53 Ω y 5,3 Ω; 17 → 1,9 Ω, 19 Ω y 190 Ω; 19 → 360 Hz; 27 → a. 690 Ω; b. 0,15 A; c. I = (0,15 A) sen(1.000πt – 0,753); 37 → 1,3×10⁻⁶ F; 39 → a. 820 Hz; b. 7,8; y (2) calculado con Python: XL = 75,4 Ω, XC = 265,3 Ω, Z = 214,6 Ω, I₀ = 0,792 A, la corriente se adelanta 62,2° al voltaje, f₀ = 112,5 Hz, P = 31,4 W. Sirve para: decimosexta sección del problemario; con ella termina la parte de circuitos (temas 5 y 6 del temario) y el proyecto ya tiene casi todas sus secciones.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-15",
+    "obtenido_con": "q-009",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "15 . a 530Ω; b 53Ω; c 5,3Ω 17 . a 1,9Ω … 19 . 360 Hz … 27 . a 690Ω; b. 0,15 A … 37 . 1,3×10−6F 39 . a. 820 Hz; b. 7,8",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-15 ; RLC propio calculado con Python (math, impedancia y fase)"
+   },
+   "horas": {
+    "estudio": 1.22,
+    "practica": 2.53
+   }
+  },
+  {
+   "n": 18,
+   "etapa": 5,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Calcular la divergencia de un campo, relacionarla con la ley de Gauss y verificar el teorema de la divergencia.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=wjhdYFqD9A4",
+     "tipo": "video",
+     "titulo": "Entendiendo las Ecuaciones de Maxwell - 10/ El Operador Divergencia",
+     "autor": "Rodrigo Bravo",
+     "idioma": "es",
+     "minutos": 19.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: el operador divergencia con su significado de flujo por unidad de volumen y su expresión en coordenadas cartesianas (su descripción: «Damos su definición, haciendo énfasis en su significado físico intuitivo, asociado al flujo de un campo vectorial»); el nivel de cálculo vectorial que el curso no enseñó antes · Autoridad: 7,768 vistas y 119 likes, publicado el 2017-04-30; la serie no cambia con los años porque es matemática y las ecuaciones de Maxwell son las mismas (visto en la página del video)",
+     "senales": {
+      "vistas": 7768,
+      "likes": 119,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-04-30"
+     },
+     "obtenido_con": "q-035"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=JfhrMBmF20I",
+     "tipo": "video",
+     "titulo": "Entendiendo las Ecuaciones de Maxwell - 15/ Divergencia del Campo Eléctrico",
+     "autor": "Rodrigo Bravo",
+     "idioma": "es",
+     "minutos": 26.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: la ley de Gauss escrita como ∇·E = ρ/ε₀ y cómo se obtiene la forma integral del paso 4 integrando en un volumen (su descripción: «Esta ecuación es la forma diferencial de la conocida como Ley de Gauss») · Autoridad: 9,689 vistas y 163 likes, publicado el 2017-08-23 (visto en la página del video)",
+     "senales": {
+      "vistas": 9689,
+      "likes": 163,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-08-23"
+     },
+     "obtenido_con": "q-023",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.5 h): sin los videos abiertos, (1) para el campo E = (a·x, a·y, a·z) con a = 2,0 N/(C·m) calcula ∇·E y la densidad de carga ρ = ε₀·∇·E que lo produce; (2) para H = (x²y, y²z, z²x) calcula ∇·H, la integral de ∇·H sobre el cubo [0,1]³ y el flujo de H por cada una de las seis caras del cubo, y comprueba el teorema de la divergencia; (3) escribe con tus palabras qué significa ∇·E = ρ/ε₀ frente a la ley de Gauss del paso 4 y agrégalo al problemario como «Divergencia». Comprueba: valores calculados con sympy (diff e integrate): ∇·E = 3a = 6,0 N/(C·m) y ρ = 5,31×10⁻¹¹ C/m³; ∇·H = 2xy + 2yz + 2zx, su integral en el cubo = 3/2 y el flujo suma 3/2 (1/2 por las caras x = 1, y = 1 y z = 1, y 0 por las otras tres). Sirve para: es la mitad de las ecuaciones de Maxwell en forma diferencial (paso 20) y una sección más del problemario.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python: sympy.diff y sympy.integrate; ρ = ε₀·3a con ε₀ = 8,854×10⁻¹² (2026-12-05)"
+   },
+   "horas": {
+    "estudio": 0.96,
+    "practica": 1.5
+   }
+  },
+  {
+   "n": 19,
+   "etapa": 5,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Calcular el rotacional de un campo, distinguir campos irrotacionales y verificar el teorema de Stokes.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=yDb3a0v97p4",
+     "tipo": "video",
+     "titulo": "Entendiendo las Ecuaciones de Maxwell - 13/ El Operador Rotacional",
+     "autor": "Rodrigo Bravo",
+     "idioma": "es",
+     "minutos": 21.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: el operador rotacional asociado a la circulación y su expresión en componentes (su descripción: «El rotacional nos permite expresar como relaciones puntuales las relaciones que involucran a la circulación de un campo vectorial en un contorno cerrado») · Autoridad: 6,372 vistas y 88 likes, publicado el 2017-08-18; mismo autor y serie del paso 18, cuyo capítulo 1 tiene 82,028 vistas (visto en https://www.youtube.com/watch?v=pTWhwzqTXtY)",
+     "senales": {
+      "vistas": 6372,
+      "likes": 88,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-08-18"
+     },
+     "obtenido_con": "q-040"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=xm9y0upE_yE",
+     "tipo": "video",
+     "titulo": "Entendiendo las Ecuaciones de Maxwell - 14/ El Teorema de Stokes",
+     "autor": "Rodrigo Bravo",
+     "idioma": "es",
+     "minutos": 8.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: el teorema de Stokes (circulación en un contorno = flujo del rotacional por la superficie), que convierte las dos leyes integrales de Faraday y Ampère en ecuaciones diferenciales (su descripción: «Enunciamos el teorema de Stokes…») · Autoridad: 6,123 vistas y 95 likes, publicado el 2017-08-22 (visto en la página del video)",
+     "senales": {
+      "vistas": 6123,
+      "likes": 95,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-08-22"
+     },
+     "obtenido_con": "q-035",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.5 h): (1) para F = (–b·y, b·x, 0) con b = 3,0 calcula ∇×F, la circulación de F por una circunferencia de radio 0,50 m en el plano xy y el flujo de ∇×F por el círculo, y comprueba Stokes; (2) para G = (y·z, x·z, x·y) calcula ∇×G y di si G es irrotacional (¿de qué función es el gradiente?); (3) para K = (x²y, y²z, z²x) calcula ∇×K y evalúalo en (1, 2, 3); (4) agrega «Rotacional y Stokes» al problemario con tus tres cálculos y una frase sobre qué mide la circulación (la usaste en la ley de Faraday del paso 14 y la de Ampère del paso 13). Comprueba: valores calculados con sympy: ∇×F = (0, 0, 6,0); circulación = 4,712 y flujo del rotacional = 4,712 (iguales, 1,5π); ∇×G = (0, 0, 0) y G = ∇(xyz); ∇×K = (–y², –z², –x²), que en (1, 2, 3) vale (–4, –9, –1). Sirve para: es la otra mitad que necesitan las ecuaciones de Maxwell en forma diferencial (paso 20).",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python: sympy.diff, circulación e integral de superficie en coordenadas polares (2026-12-05)"
+   },
+   "horas": {
+    "estudio": 0.63,
+    "practica": 1.5
+   }
+  },
+  {
+   "n": 20,
+   "etapa": 5,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Enunciar las ecuaciones de Maxwell en forma integral y diferencial, pasar de una a la otra y calcular la velocidad de la luz con μ₀ y ε₀.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-1-ecuaciones-de-maxwell-y-ondas-electromagneticas",
+     "tipo": "libro",
+     "titulo": "Física universitaria, volumen 2 (OpenStax): 16.1",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 27,
+     "costo_usd": 0,
+     "por_que": "Agrega: las cuatro ecuaciones de Maxwell en forma integral, la corriente de desplazamiento y la velocidad de las ondas electromagnéticas · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-16)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-001",
+     "tramo": "sección 16.1 Ecuaciones de Maxwell y ondas electromagnéticas"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=jjRsSYwqP0A",
+     "tipo": "video",
+     "titulo": "Entendiendo las Ecuaciones de Maxwell - 20/ Rotacional del Campo Magnético (parte 2)",
+     "autor": "Rodrigo Bravo",
+     "idioma": "es",
+     "minutos": 23.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: la ecuación del rotacional de B con la corriente de desplazamiento ∂D/∂t en forma diferencial (su descripción: «tenemos que añadir a J un término adicional llamado corriente de desplazamiento») · Autoridad: 4,393 vistas (bajo el umbral de 5.000) y 81 likes, publicado el 2017-11-26; es la parte 2 de la serie del paso 19, cuyo capítulo 1 tiene 82,028 vistas (visto en https://www.youtube.com/watch?v=pTWhwzqTXtY)",
+     "senales": {
+      "vistas": 4393,
+      "likes": 81,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-11-26"
+     },
+     "obtenido_con": "q-040",
+     "funcion": "demostracion"
+    },
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-problemas",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas del capítulo 16 (con clave de respuestas)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Agrega: corriente de desplazamiento en un condensador y longitud de onda a 12 MHz · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-16)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-013",
+     "tramo": "problemas 39, 43",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.9 h): (1) con la sección 16.1 escribe las cuatro ecuaciones de Maxwell en forma integral con una frase cada una (qué ley es y en qué paso la viste). (2) Sin plantilla: con el teorema de la divergencia (paso 18) y el de Stokes (paso 19) pasa cada una a forma diferencial; tu resultado debe coincidir con ∇·E = ρ/ε₀, ∇·B = 0, ∇×E = –∂B/∂t y ∇×B = μ₀J + μ₀ε₀ ∂E/∂t (el último término es la corriente de desplazamiento). (3) Calcula c = 1/√(μ₀ε₀) y resuelve 39 y 43 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-problemas (39: corriente de desplazamiento entre placas de 800 cm² separadas 2 mm con V = (15 mV) cos(150 t); 43: longitud de onda de 12 MHz). (4) Agrega «Ecuaciones de Maxwell» al problemario. Comprueba: clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-16 : 39 → Id = (7,97×10⁻¹⁰ A) sen(150 t), 43 → 25 m; c calculado con Python = 2,998×10⁸ m/s; y las cuatro ecuaciones de (2), que en español aparecen en la tabla de vacío de https://es.wikipedia.org/wiki/Ecuaciones_de_Maxwell (sección «En medios materiales») como ∇·E = ρ/ε0, ∇·B = 0, ∇×E = −∂B/∂t y ∇×B = μ0J + μ0ε0 ∂E/∂t. Sirve para: cierra el temario de la materia; la sección «Ecuaciones de Maxwell» es la más alta de tu problemario.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-16",
+    "obtenido_con": "q-011",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "39 . 𝐼d=(7,97×10−10A) sen(150𝑡) … 43 . 25 m",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-16 ; las cuatro ecuaciones diferenciales copiadas de https://es.wikipedia.org/wiki/Ecuaciones_de_Maxwell (visto en q-048: «En la siguiente tabla encontramos las ecuaciones como se las formula en el vacío y en la materia.»); c = 1/√(μ₀ε₀) calculado con Python"
+   },
+   "horas": {
+    "estudio": 0.93,
+    "practica": 1.87
+   }
+  },
+  {
+   "n": 21,
+   "etapa": 5,
+   "conceptos": [
+    "c16",
+    "c15"
+   ],
+   "objetivo": "Entregar el problemario completo a su lector, comprobar lo aprendido con un examen sin apuntes y reflexionar sobre el proceso.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-problemas-adicionales",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas adicionales del capítulo 7 (con clave)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega: condensador de placas con electrones transferidos, un problema de examen que aún no hiciste · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-7)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-010",
+     "tramo": "problemas 99"
+    },
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-problemas-adicionales",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas adicionales del capítulo 12 (con clave)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega: toroide con las vueltas que caben en una capa, un problema de examen que aún no hiciste · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-005",
+     "tramo": "problemas 73",
+     "funcion": "ejercicios"
+    },
+    {
+     "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-problemas-adicionales",
+     "tipo": "ejercicio",
+     "titulo": "Física universitaria vol. 2: problemas adicionales del capítulo 15 (con clave)",
+     "autor": "William Moebs, Samuel J. Ling, Jeff Sanny (OpenStax)",
+     "idioma": "es",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Agrega: inductor con frecuencia variable y potencia de un RLC en serie, un problema de examen que aún no hiciste · Autoridad: libro universitario abierto de OpenStax, autores William Moebs, Samuel J. Ling y Jeff Sanny, publicado el 17 nov 2021 (visto en https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-15)",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-17"
+     },
+     "obtenido_con": "q-011",
+     "tramo": "problemas 51, 57",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~3.4 h): (1) examen sin apuntes ni libro, con reloj de 75 minutos: 7/99 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-problemas-adicionales , 12/73 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-problemas-adicionales , y 15/51 y 15/57 de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-problemas-adicionales ; (99: 10¹² electrones pasan entre placas de 400 cm² a 2,0 cm; 73: toroide de radio interior 20 cm y exterior 22 cm con alambre de 0,25 mm y 2,0 A; 51: inductor de 20 mH con 9,0 V a 20 kHz y a 60 Hz; 57: RLC en serie con R = 200 Ω, L = 1,0 H, C = 50 µF, 120 V y 50 Hz); califícate con la clave. (2) Sin plantilla, elige tu variante: una ficha de una página para tu lector sobre circuitos (temas 2 y 6), sobre magnetismo e inducción (temas 3 y 4) o sobre ondas y Maxwell (tema 7), con fórmulas y un ejemplo resuelto que hayas hecho en pasos anteriores. (3) Deja el README con un índice de los 7 temas, una sección por tema (las 16 de pasos anteriores) y tu ficha; reorganiza lo que haga falta. (4) Siéntate 30 a 45 minutos con tu lector del paso 2 (o con otra persona de tu grupo): que resuelva el problema 5.53 o el 6.43 usando solo tu solución y anota en qué línea se trabó; corrige esa línea. (5) Escribe en el README «Qué aprendí / qué cambiaría» en 5 a 8 líneas. Comprueba: clave de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-15 : 15/57 → 14 W (el 15/51 → a. 2,5×10³ Ω y 3,6×10⁻³ A; b. 7,5 Ω y 1,2 A) y, en sus capítulos, 7/99 → a. 9,0×10³ V; b. –5,7×10³ V (https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-7 ) y 12/73 → a. 5026 vueltas; b. 0,00957 T (https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12 ); aprobado = al menos 3 de 4 correctos; además tu lector debe resolver el problema que elegiste y el README debe abrir en una ventana privada con los 7 temas. Sirve para: es la entrega del proyecto: el problemario completo y su ficha, con la dirección ya conocida por tu lector, y cierra el curso con un examen que mide si lo aprendiste.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-15",
+    "obtenido_con": "q-009",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "cap. 15: 57 . 14 W 59 . a. 5,9×104W … · cap. 7: 99 . a. 𝑉=9,0×103V; b. −9,0×103V(1,25cm 2,0cm)=−5,7×103V · cap. 12: 73 . a. 5026 vueltas; b. 0,00957 T",
+    "origen": "claves copiadas de https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-15 , https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-7 y https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12"
+   },
+   "horas": {
+    "estudio": 0.0,
+    "practica": 3.42
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "vectores en componentes y trigonometría básica",
+    "notación científica y carga elemental"
+   ],
+   "visto_en": [
+    "nivel pedido (cálculo integral)",
+    "paso 1 · OpenStax 5.1 (carga elemental) y 5.3 (superposición)"
+   ],
+   "pide": "5/37 cuenta electrones con e = 1,602×10⁻¹⁹ C; 5/51 y 5/53 usan F = k·q1·q2/r² en línea; 5/61 pide componentes de un triángulo 13-13-24 cm; los cuatro solo usan 5.1 a 5.3 (leídos hoy en la página de problemas, con curl)"
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "cuenta de correo",
+    "editor de texto simple",
+    "crear cuenta y repositorio en GitHub",
+    "subir archivos desde el navegador",
+    "README"
+   ],
+   "visto_en": [
+    "paso 2 · video 9d7lq4oMyPk (cuenta, repositorio, README, público/privado)",
+    "paso 2 · video cGL8nH9HOoE (subir archivos)"
+   ],
+   "pide": "la práctica trae la plantilla del README con «#» y texto plano para que no haga falta aprender Markdown; la opción «Add README» sale en la guía de GitHub abierta hoy («Toggle Add README to On.»); no verifiqué que subir un README.md nuevo reemplace al creado con el repositorio, solo que el video 2 muestra subir archivos"
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "E = kq/r²",
+    "integral de una línea de carga",
+    "simulador PhET sin cuenta",
+    "GitHub: subir archivos (paso 2)"
+   ],
+   "visto_en": [
+    "paso 3 · OpenStax 5.4, 5.5 (ejemplo 5.6: línea de carga infinita)",
+    "paso 2 · video cGL8nH9HOoE"
+   ],
+   "pide": "5/65 campo por fuerza y carga; 5/73 q a partir de E; 5/75a campo de un núcleo de oxígeno (8 protones) a 10⁻¹⁰ m; 5/81 línea larga con λ = 4,0 µC/m: todos con 5.4 y 5.5 (leídos hoy)"
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "flujo E·A",
+    "superficie gaussiana",
+    "simetría"
+   ],
+   "visto_en": [
+    "paso 4 · OpenStax 6.1 a 6.3",
+    "paso 3 · 5.5 (campo de la línea y del plano que ahora se deducen con Gauss)"
+   ],
+   "pide": "6/27 flujo con E vectorial por un círculo en xy (6.1); 6/37 q = ε₀Φ (6.2); 6/43 línea de carga (6.3); 6/67 placas con campo σ/ε₀ (6.3); no usan cálculo vectorial más allá del producto punto con componentes"
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "V = kq/r",
+    "V = E·d",
+    "electronvoltio"
+   ],
+   "visto_en": [
+    "paso 5 · OpenStax 7.1 a 7.3",
+    "paso 4 · campo de las placas (6/67)"
+   ],
+   "pide": "7/37 y 7/41 usan V = E·d y ΔK = qΔV (7.2); 7/47 y 7/51 V = kQ/r (7.3); 7/99 usa C = ε₀A/d y V = Q/C, del paso 6: por eso no se pide aquí sino en el examen del paso 21"
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "C = Q/V",
+    "serie y paralelo",
+    "U = ½CV²",
+    "campo entre placas del paso 4",
+    "κ"
+   ],
+   "visto_en": [
+    "paso 6 · OpenStax 8.1 a 8.5",
+    "paso 4 · 6.3 (campo de placas)"
+   ],
+   "pide": "8/25 C = ε₀A/d; 8/31 serie; 8/41 U = ½QV; 8/53 y 8/57 con κ: 8.4; todos con 8.1 a 8.4 (leídos hoy); el término susceptibilidad eléctrica no aparece en ninguna fuente que abrí"
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "I = ΔQ/Δt",
+    "ρ, R = ρL/A",
+    "V = IR",
+    "P = IV",
+    "carga elemental del paso 1"
+   ],
+   "visto_en": [
+    "paso 7 · OpenStax 9.1, 9.3, 9.4, 9.5",
+    "paso 1 · 5.1"
+   ],
+   "pide": "9/23 electrones por segundo; 9/35 R = V/I; 9/37 R = ρL/A con la resistividad del cobre de la tabla de 9.3; 9/59 P = I²R; todos con 9.1 a 9.5 (se salta 9.2 porque ningún problema suyo lo usa)"
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "emf y resistencia interna",
+    "resistores en serie y paralelo",
+    "P = I²r",
+    "simulador PhET"
+   ],
+   "visto_en": [
+    "paso 8 · OpenStax 10.1, 10.2",
+    "paso 7 · 9.4 y 9.5"
+   ],
+   "pide": "10/23 y 10/25 resistencia interna con V = ε – Ir y potencia; 10/27 equivalentes serie/paralelo de 36, 50 y 700 Ω; en el simulador el valor por defecto de batería y resistor (9,0 V y 10,0 Ω) lo vi hoy; no vi la lectura del amperímetro"
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "reglas de nudos y de mallas",
+    "τ = RC",
+    "carga de un condensador (paso 6)"
+   ],
+   "visto_en": [
+    "paso 9 · OpenStax 10.3 y 10.5",
+    "paso 6 · 8.1"
+   ],
+   "pide": "10/51 τ = RC y C = τ/R; 10/53 corriente inicial ε/R, τ = RC, I(τ) = I₀/e y Vc(τ); el circuito de dos baterías lo calculé yo (solo usa 10.3); ningún problema de este paso usa 10.4"
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "componentes de vectores",
+    "determinante o fórmula del producto cruz",
+    "regla de la mano derecha"
+   ],
+   "visto_en": [
+    "paso 10 · vol. 1 sección 2.4 (producto vectorial)"
+   ],
+   "pide": "la práctica pide a×b en componentes y |a×b| = |a||b|sen θ con a·b para el ángulo; el producto escalar se calcula con la fórmula de componentes, que es lo único del producto punto que usa (la sección completa lo explica, el tramo citado empieza después; el alumno de cálculo lo conoce)"
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "F = qv×B",
+    "r = mv/(qB)",
+    "F = IL×B",
+    "τ = NIAB sen θ",
+    "V acelerador del paso 5"
+   ],
+   "visto_en": [
+    "paso 11 · OpenStax 11.2 a 11.5",
+    "paso 10 · producto vectorial",
+    "paso 5 · 7.2"
+   ],
+   "pide": "11/23 ángulo con sen θ; 11/25 y 11/31 radio y velocidad en órbita circular; 11/37 fuerza en un cable; 11/41 torque en un bucle de 50 vueltas: todos con 11.2 a 11.5; no hay problemas del efecto Hall"
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "Biot-Savart",
+    "campo de un cable y de un bucle",
+    "F/L entre cables",
+    "suma vectorial"
+   ],
+   "visto_en": [
+    "paso 12 · OpenStax 12.1 a 12.4",
+    "paso 10 · producto vectorial"
+   ],
+   "pide": "12/23 B = μ₀I/2πr; 12/25 suma vectorial de B del cable y del campo uniforme; 12/35 B = μ₀I/2R; no se usa 12/31 ni 12/37 porque su clave no coincide con mi cálculo"
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "ley de Ampère",
+    "solenoide y toroide",
+    "χ y μ",
+    "movimiento circular del paso 11"
+   ],
+   "visto_en": [
+    "paso 13 · OpenStax 12.5 a 12.7",
+    "paso 11 · 11.3"
+   ],
+   "pide": "12/49 B = μ₀nI; 12/51 n a partir de B; 12/55 combina el radio de la órbita (11.3) con el solenoide (12.6); 12/59 χ a partir de B/B₀ (12.7)"
+  },
+  {
+   "paso": 14,
+   "usa": [
+    "Φ = BA cos θ del paso 4",
+    "ε = –N dΦ/dt",
+    "Lenz",
+    "ε = BLv",
+    "B del solenoide del paso 13"
+   ],
+   "visto_en": [
+    "paso 14 · OpenStax 13.1 a 13.3",
+    "paso 4 · 6.1",
+    "paso 13 · 12.6"
+   ],
+   "pide": "13/33 ε = A dB/dt; 13/37 ε = BLv; 13/57 ε = NBAω sen ωt con ω = 2πf; 13/67 media = NΔΦ/Δt; el simulador PhET se abre con la dirección escrita y sin cuenta; no vi la desviación de la aguja, la predicción sale de la ley de Lenz"
+  },
+  {
+   "paso": 15,
+   "usa": [
+    "ε = –L dI/dt",
+    "L = μ₀n²A",
+    "U = ½LI²",
+    "τ = L/R",
+    "resistores del paso 9"
+   ],
+   "visto_en": [
+    "paso 15 · OpenStax 14.1 a 14.4",
+    "paso 13 · 12.6"
+   ],
+   "pide": "14/35 y 14/37 ε = L ΔI/Δt; 14/41 polaridad (14.2); 14/43 solenoide de 100 vueltas/cm (L/l = μ₀n²A, 14.2); la cuenta del RL propio usa 14.4"
+  },
+  {
+   "paso": 16,
+   "usa": [
+    "ω = 1/√LC",
+    "U = ½Q²/C del paso 6",
+    "U = ½LI² del paso 15",
+    "q(t) con e^(–Rt/2L)"
+   ],
+   "visto_en": [
+    "paso 16 · OpenStax 14.5 y 14.6",
+    "paso 6 · 8.3",
+    "paso 15 · 14.3"
+   ],
+   "pide": "14/63 y 14/69 ω = 1/√LC; 14/71 amplitud con e^(–Rt/2L), que sale en la ecuación 14.45 de 14.6; los tres problemas son de 14.5 y 14.6"
+  },
+  {
+   "paso": 17,
+   "usa": [
+    "ω = 2πf",
+    "X_C = 1/ωC",
+    "X_L = ωL",
+    "Z, fase y potencia promedio",
+    "resonancia"
+   ],
+   "visto_en": [
+    "paso 17 · OpenStax 15.1 a 15.5",
+    "paso 16 · 14.5"
+   ],
+   "pide": "15/15, 15/17 y 15/19 reactancias; 15/27 RLC en serie con fase; 15/37 y 15/39 resonancia y Q (15.5); el video de la práctica sale después de la teoría"
+  },
+  {
+   "paso": 18,
+   "usa": [
+    "derivadas parciales",
+    "integral triple y de superficie",
+    "flujo del paso 4"
+   ],
+   "visto_en": [
+    "paso 18 · video Bravo 10 (divergencia, definición y coordenadas cartesianas)",
+    "paso 4 · 6.1 y 6.3"
+   ],
+   "pide": "las cuentas piden derivadas parciales de polinomios e integrales sobre un cubo unitario; el nivel declarado es cálculo integral y las derivadas parciales no se enseñan en esta ruta: es el punto más alto del nivel (ver notas)"
+  },
+  {
+   "paso": 19,
+   "usa": [
+    "rotacional",
+    "circulación",
+    "integral de línea y de superficie"
+   ],
+   "visto_en": [
+    "paso 19 · video Bravo 13 (rotacional) y 14 (Stokes)",
+    "paso 13 · 12.5 (circulación en Ampère)"
+   ],
+   "pide": "las cuentas piden el rotacional en componentes, una circulación en polares y un flujo sobre un círculo; usa el teorema de Stokes del segundo video"
+  },
+  {
+   "paso": 20,
+   "usa": [
+    "forma integral de cada ecuación",
+    "divergencia (paso 18)",
+    "Stokes (paso 19)",
+    "ley de Faraday (paso 14)",
+    "corriente de desplazamiento"
+   ],
+   "visto_en": [
+    "paso 20 · OpenStax 16.1",
+    "paso 20 · video Bravo 20",
+    "pasos 18 y 19"
+   ],
+   "pide": "16/39 corriente de desplazamiento Id = ε₀A dV/(d dt); 16/43 λ = c/f; la pasada a forma diferencial de los rotacionales usa Stokes y la ecuación integral que 16.1 y el video 20 dan"
+  },
+  {
+   "paso": 21,
+   "usa": [
+    "todo lo anterior",
+    "README público",
+    "ficha propia"
+   ],
+   "visto_en": [
+    "pasos 1 a 20"
+   ],
+   "pide": "7/99 usa C = ε₀A/d y V = Q/C (paso 6) y el campo entre placas; 12/73 toroide: N = vueltas que caben en la circunferencia (12.6); 15/51 reactancia del inductor (15.2); 15/57 potencia promedio (15.4); leídos hoy en las páginas de problemas adicionales"
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "OpenStax 5.1 a 5.3",
+   "ideas": [
+    "carga y su cuantización",
+    "conductores, aislantes y carga por inducción",
+    "ley de Coulomb y superposición"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna (primer recurso)"
+  },
+  {
+   "paso": 1,
+   "recurso": "OpenStax cap. 5, problemas",
+   "ideas": [
+    "práctica con clave: 37, 51, 53, 61"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 2,
+   "recurso": "Video 9d7lq4oMyPk",
+   "ideas": [
+    "cuenta de GitHub",
+    "crear un repositorio",
+    "README",
+    "público y privado"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna (primer recurso del tema)"
+  },
+  {
+   "paso": 2,
+   "recurso": "Video cGL8nH9HOoE",
+   "ideas": [
+    "crear un repositorio y subir proyectos (según su descripción)"
+   ],
+   "ya_explicadas": [
+    "crear un repositorio (también en el video anterior)"
+   ],
+   "accion": "se cita completo (4,4 min) porque no se pudo ver dónde empieza la parte de subir archivos; la práctica lo pide solo para subir"
+  },
+  {
+   "paso": 3,
+   "recurso": "OpenStax 5.4 y 5.5",
+   "ideas": [
+    "campo eléctrico",
+    "líneas de campo",
+    "dipolo",
+    "línea de carga infinita, anillo, disco y planos"
+   ],
+   "ya_explicadas": [
+    "fuerza de Coulomb (5.3, solo se usa)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 3,
+   "recurso": "PhET Cargas y campos",
+   "ideas": [
+    "medir E de una y de dos cargas"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna (laboratorio, no explica de nuevo)"
+  },
+  {
+   "paso": 4,
+   "recurso": "OpenStax 6.1 a 6.3",
+   "ideas": [
+    "flujo eléctrico",
+    "ley de Gauss",
+    "simetría esférica, cilíndrica y plana"
+   ],
+   "ya_explicadas": [
+    "campo de una línea y de un plano (5.5, ahora con otra técnica)"
+   ],
+   "accion": "ninguna: 6.4 (conductores en equilibrio) quedó fuera para no repetir 5.2"
+  },
+  {
+   "paso": 4,
+   "recurso": "Video Mayken Espinoza",
+   "ideas": [
+    "explicación de la ley de Gauss para calcular E (según su descripción)"
+   ],
+   "ya_explicadas": [
+    "ley de Gauss (6.2)"
+   ],
+   "accion": "se cita completo (8 min) como segunda mirada en un video corto, marcado demostración; si resulta que repite 6.2, el alumno puede saltarlo y la práctica no depende de él"
+  },
+  {
+   "paso": 5,
+   "recurso": "OpenStax 7.1 a 7.3",
+   "ideas": [
+    "energía potencial eléctrica",
+    "potencial y diferencia de potencial",
+    "V de cargas puntuales y de distribuciones"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna; se omite 7.4 y 7.5 para no alargar"
+  },
+  {
+   "paso": 6,
+   "recurso": "OpenStax 8.1 a 8.5",
+   "ideas": [
+    "capacitancia",
+    "serie y paralelo",
+    "energía almacenada",
+    "dieléctrico y κ",
+    "modelo molecular"
+   ],
+   "ya_explicadas": [
+    "campo entre placas (6.3, solo se usa)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 7,
+   "recurso": "OpenStax 9.1, 9.3 a 9.5",
+   "ideas": [
+    "corriente y densidad de corriente",
+    "resistividad y resistencia",
+    "ley de Ohm",
+    "potencia eléctrica"
+   ],
+   "ya_explicadas": [],
+   "accion": "se salta 9.2 (modelo de conducción) por no necesitarse"
+  },
+  {
+   "paso": 8,
+   "recurso": "OpenStax 10.1 y 10.2",
+   "ideas": [
+    "fem y resistencia interna",
+    "serie y paralelo"
+   ],
+   "ya_explicadas": [
+    "ley de Ohm y potencia (9.4, 9.5)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 8,
+   "recurso": "PhET CCK CC",
+   "ideas": [
+    "armar y medir circuitos"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 9,
+   "recurso": "OpenStax 10.3 y 10.5",
+   "ideas": [
+    "reglas de Kirchhoff",
+    "circuitos RC"
+   ],
+   "ya_explicadas": [
+    "serie y paralelo (10.2, solo se usa)"
+   ],
+   "accion": "se salta 10.4"
+  },
+  {
+   "paso": 10,
+   "recurso": "OpenStax vol. 1, 2.4",
+   "ideas": [
+    "producto vectorial",
+    "regla de la mano derecha",
+    "torque como producto vectorial",
+    "partícula en un campo magnético (ejemplo 2.19)"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a la parte del producto cruz para no repetir el producto escalar que la ruta no necesita"
+  },
+  {
+   "paso": 11,
+   "recurso": "OpenStax 11.2 a 11.5",
+   "ideas": [
+    "campo magnético y líneas",
+    "trayectoria circular",
+    "fuerza sobre un cable",
+    "torque en un bucle"
+   ],
+   "ya_explicadas": [
+    "producto vectorial (11.2 lo vuelve a enunciar con la fuerza)"
+   ],
+   "accion": "ninguna: el producto vectorial no se vuelve a explicar, solo se usa"
+  },
+  {
+   "paso": 12,
+   "recurso": "OpenStax 12.1 a 12.4",
+   "ideas": [
+    "Biot-Savart",
+    "cable recto",
+    "fuerza entre corrientes paralelas",
+    "bucle"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 13,
+   "recurso": "OpenStax 12.5 a 12.7",
+   "ideas": [
+    "ley de Ampère",
+    "solenoide y toroide",
+    "magnetismo en la materia y χ"
+   ],
+   "ya_explicadas": [
+    "campo de un cable (12.2, solo se usa como caso de comprobación)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 14,
+   "recurso": "OpenStax 13.1 a 13.3",
+   "ideas": [
+    "ley de Faraday",
+    "ley de Lenz",
+    "emf de movimiento"
+   ],
+   "ya_explicadas": [
+    "flujo (6.1, solo se usa)"
+   ],
+   "accion": "se salta 13.4 en adelante"
+  },
+  {
+   "paso": 14,
+   "recurso": "PhET Ley de Faraday",
+   "ideas": [
+    "mover un imán frente a una bobina"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 15,
+   "recurso": "OpenStax 14.1 a 14.4",
+   "ideas": [
+    "inductancia mutua",
+    "autoinducción",
+    "energía de un inductor",
+    "circuito RL"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 16,
+   "recurso": "OpenStax 14.5 y 14.6",
+   "ideas": [
+    "oscilación LC",
+    "RLC amortiguado"
+   ],
+   "ya_explicadas": [
+    "energía de condensador (8.3) y de inductor (14.3)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 17,
+   "recurso": "OpenStax 15.1 a 15.5",
+   "ideas": [
+    "fuentes de ac",
+    "reactancia",
+    "impedancia RLC",
+    "potencia",
+    "resonancia"
+   ],
+   "ya_explicadas": [
+    "resonancia LC (14.5)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 17,
+   "recurso": "Video Gerardo Leal",
+   "ideas": [
+    "corrientes y caídas de tensión de un RLC",
+    "diagrama fasorial"
+   ],
+   "ya_explicadas": [
+    "reactancias e impedancia total (15.2 y 15.3)"
+   ],
+   "accion": "tramo recortado a 06:35–15:44 para saltar reactancias e impedancia, que el libro ya explicó; del diagrama fasorial queda solo la aplicación numérica"
+  },
+  {
+   "paso": 18,
+   "recurso": "Video Bravo 10",
+   "ideas": [
+    "operador divergencia",
+    "coordenadas cartesianas, cilíndricas y esféricas"
+   ],
+   "ya_explicadas": [
+    "flujo (6.1)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 18,
+   "recurso": "Video Bravo 15",
+   "ideas": [
+    "∇·E = ρ/ε₀",
+    "ejemplos con simetría esférica, cilíndrica y plana"
+   ],
+   "ya_explicadas": [
+    "ley de Gauss con simetría (6.3, aquí en forma diferencial)"
+   ],
+   "accion": "se mantiene porque la forma diferencial es nueva; los ejemplos con simetría se dejan al alumno ya vistos en el paso 4"
+  },
+  {
+   "paso": 19,
+   "recurso": "Video Bravo 13",
+   "ideas": [
+    "operador rotacional",
+    "circulación"
+   ],
+   "ya_explicadas": [
+    "circulación (12.5, solo se usa)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 19,
+   "recurso": "Video Bravo 14",
+   "ideas": [
+    "teorema de Stokes",
+    "campos irrotacionales"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 20,
+   "recurso": "OpenStax 16.1",
+   "ideas": [
+    "corrección de Maxwell a Ampère",
+    "las cuatro ecuaciones integrales",
+    "ondas electromagnéticas"
+   ],
+   "ya_explicadas": [
+    "ley de Gauss (6.2), Faraday (13.1), Ampère (12.5): se usan como tabla, no se re-explican"
+   ],
+   "accion": "tramo solo de 16.1"
+  },
+  {
+   "paso": 20,
+   "recurso": "Video Bravo 20",
+   "ideas": [
+    "rotacional de B con corriente de desplazamiento en forma diferencial"
+   ],
+   "ya_explicadas": [
+    "Ampère (12.5)"
+   ],
+   "accion": "se cita solo la parte 2 de la serie porque la parte 1 es magnetostática y repite el paso 13"
+  },
+  {
+   "paso": 21,
+   "recurso": "OpenStax problemas adicionales 7, 12, 15",
+   "ideas": [
+    "problemas de examen con clave"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna (solo problemas que no se hicieron antes)"
+  }
+ ],
+ "horas_totales": 56.03,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "OpenStax Física universitaria volumen 2 índice electricidad y magnetismo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/indice",
+    "https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-2",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-introduccion",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-resumen",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-introduccion",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/prefacio",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-1-ecuaciones-de-maxwell-y-ondas-electromagneticas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-resumen",
+    "https://openstax.org/details/books/university-physics-volume-2",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-11"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "electromagnetismo curso completo ley de Coulomb campo eléctrico clase universitaria (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=W-lD0PFeJk4",
+    "https://www.youtube.com/playlist?list=PLTkkbugHQ-zWXc3hu53ZxvjIS7fRScPwY",
+    "https://www.youtube.com/watch?v=K7cPcdIYVq0",
+    "https://www.youtube.com/watch?v=w0Ey-uCsfR0",
+    "https://www.youtube.com/watch?v=19dTgZI_V2k",
+    "https://www.youtube.com/watch?v=CXpZRi1v7iU",
+    "https://www.youtube.com/playlist?list=PLGbus6FBQQ9V1Wb_RsAZG-3OF49w0ffgL",
+    "https://www.youtube.com/watch?v=2pA5YS9MXRQ",
+    "https://www.youtube.com/playlist?list=PLZYbKN3HnPsQ9qzbQGm07gggT5U0_zrlK",
+    "https://www.youtube.com/watch?v=EhCX3JR6mHQ"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-11",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-2-campos-y-lineas-magneticas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-3-movimiento-de-una-particula-cargada-en-un-campo-magnetico",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-4-fuerza-magnetica-sobre-un-conductor-portador-de-corriente",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-5-fuerza-y-torque-en-un-bucle-de-corriente",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-6-el-efecto-hall",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-7-aplicaciones-de-las-fuerzas-y-campos-magneticos",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-preguntas-conceptuales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-problemas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-problemas-adicionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-problemas-de-desafio",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-10",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-10",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-1-fuerza-electromotriz",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-2-resistores-en-serie-y-en-paralelo",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-3-reglas-de-kirchhoff",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-4-instrumentos-de-medicion-electrica",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-preguntas-conceptuales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-problemas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-problemas-adicionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-problemas-de-desafio",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-9",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-11"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-1-la-ley-de-biot-savart",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-2-campo-magnetico-debido-a-un-cable-recto-delgado",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-3-fuerza-magnetica-entre-dos-corrientes-paralelas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-4-campo-magnetico-de-un-bucle-de-corriente",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-5-ley-de-ampere",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-6-solenoides-y-toroides",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-7-el-magnetismo-en-la-materia",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-preguntas-conceptuales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-problemas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-problemas-adicionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-problemas-de-desafio",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-11",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-13"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-9",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/9-1-corriente-electrica",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/9-2-modelo-de-conduccion-en-metales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/9-3-resistividad-y-resistencia",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/9-4-ley-de-ohm",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/9-5-energia-electrica-y-potencia",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/9-preguntas-conceptuales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/9-problemas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/9-problemas-adicionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/9-problemas-de-desafio",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-8",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-10"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-13",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-1-ley-de-faraday",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-2-ley-de-lenz",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-3-fuerza-electromotriz-emf-de-movimiento",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-4-campos-electricos-inducidos",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-preguntas-conceptuales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-problemas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-problemas-adicionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-problemas-de-desafio",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-12",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-14"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-8",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-7",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-9",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/8-1-condensadores-y-capacitancia",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/8-2-condensadores-en-serie-y-en-paralelo",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/8-3-energia-almacenada-en-un-condensador",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/8-4-condensador-con-dielectrico",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/8-5-modelo-molecular-de-un-dielectrico",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/8-preguntas-conceptuales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/8-problemas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/8-problemas-adicionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/8-problemas-de-desafio"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-14",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-13",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-15",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-1-inductancia-mutua",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-2-autoinduccion-e-inductores",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-3-energia-en-un-campo-magnetico",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-4-circuitos-rl",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-5-oscilaciones-en-un-circuito-lc",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-6-circuitos-rlc-en-serie",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-preguntas-conceptuales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-problemas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-problemas-adicionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-problemas-de-desafio"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-7",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-1-energia-potencial-electrica",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-2-potencial-electrico-y-diferencia-de-potencial",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-3-calculo-del-potencial-electrico",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-4-determinacion-del-campo-a-partir-del-potencial",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-5-superficies-equipotenciales-y-conductores",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-preguntas-conceptuales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-problemas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-problemas-adicionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-problemas-de-desafio",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-6",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-8"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-15",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-1-fuentes-de-ac",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-2-circuitos-simples-de-ac",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-3-circuitos-en-serie-rlc-con-ac",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-4-potencia-en-un-circuito-de-ac",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-5-resonancia-en-un-circuito-de-ac",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-6-transformadores",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-preguntas-conceptuales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-problemas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-problemas-adicionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/15-problemas-de-desafio",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-14",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-16"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-6",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/6-1-flujo-electrico",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/6-2-explicar-la-ley-de-gauss",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/6-3-aplicacion-de-la-ley-de-gauss",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/6-4-conductores-en-equilibrio-electrostatico",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-5-calculo-de-los-campos-electricos-de-las-distribuciones-de-carga",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/6-preguntas-conceptuales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/6-problemas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/6-problemas-adicionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/6-problemas-de-desafio",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-5",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-7"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-16",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-1-ecuaciones-de-maxwell-y-ondas-electromagneticas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-2-ondas-electromagneticas-planas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-4-momento-y-presion-de-radiacion",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-5-el-espectro-electromagnetico",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-preguntas-conceptuales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-problemas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-problemas-adicionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-problemas-de-desafio",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-15",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/indice"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-5",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-3-ley-de-coulomb",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-4-campo-electrico",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-5-calculo-de-los-campos-electricos-de-las-distribuciones-de-carga",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-preguntas-conceptuales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-problemas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-problemas-adicionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-4",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-6"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "Física universitaria volumen 2 Carga eléctrica 5.1 conductores aislantes y carga por inducción (openstax.org)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-2-conductores-aislantes-y-carga-por-induccion",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/indice",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-resumen",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/6-4-conductores-en-equilibrio-electrostatico",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-terminos-clave",
+    "https://openstax.org/books/university-physics-volume-2/pages/5-2-conductors-insulators-and-charging-by-induction",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-5",
+    "https://openstax.org/books/university-physics-volume-2/pages/5-introduction",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-introduccion",
+    "https://openstax.org/books/university-physics-volume-2/pages/5-key-terms"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "Física universitaria volumen 2 circuitos RC 10.5 constante de tiempo (openstax.org)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-5-circuitos-rc",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/14-4-circuitos-rl",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-resumen",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/indice",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-problemas",
+    "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-problemas-adicionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-ecuaciones-clave",
+    "https://openstax.org/books/university-physics-volume-2/pages/10-additional-problems",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-preguntas-conceptuales"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "Física universitaria volumen 2 corrientes de Foucault generadores eléctricos y fuerza contraelectromotriz 13.5 13.6 (openstax.org)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-6-generadores-electricos-y-fuerza-contraelectromotriz",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-resumen",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/indice",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-introduccion",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-5-corrientes-de-foucault",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-problemas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-terminos-clave",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-problemas-adicionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/13-7-aplicaciones-de-la-induccion-electromagnetica",
+    "https://openstax.org/books/university-physics-volume-2/pages/index"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "Física universitaria volumen 2 5.1 Carga eléctrica cuantización de la carga conservación electrón protón (openstax.org)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-1-carga-electrica",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-resumen",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-3-ley-de-coulomb",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/7-2-potencial-electrico-y-diferencia-de-potencial",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-problemas",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-terminos-clave",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/5-4-campo-electrico",
+    "https://openstax.org/books/university-physics-volume-2/pages/5-summary",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-5",
+    "https://openstax.org/books/college-physics-2e/pages/18-section-summary"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "Física universitaria volumen 2 16.1 ecuaciones de Maxwell corriente de desplazamiento forma integral (openstax.org)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-1-ecuaciones-de-maxwell-y-ondas-electromagneticas",
+    "https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/11-6-el-efecto-hall",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/12-5-ley-de-ampere",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/indice",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/capitulo-16",
+    "https://openstax.org/books/university-physics-volume-2/pages/16-key-equations",
+    "https://openstax.org/books/university-physics-volume-2/pages/12-1-the-biot-savart-law",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/16-terminos-clave",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/7-1-trabajo"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "electromagnetismo clase universidad UNAM Facultad de Ciencias ley de Gauss campo eléctrico (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Ckvhi_oNlPA",
+    "https://www.youtube.com/watch?v=nAx-vEwSRwE",
+    "https://www.youtube.com/watch?v=1qNSynf3wn4",
+    "https://www.youtube.com/watch?v=HrwqRB0rlww",
+    "https://www.youtube.com/watch?v=thq_4Y_gfMk",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=u8L0YYwUnUU",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=H8BIK5wBn58",
+    "https://www.youtube.com/watch?v=-D6ZeC6RaU4",
+    "https://www.youtube.com/watch?v=bhwhmtCM1bw",
+    "https://www.youtube.com/watch?v=2vANyKFP_5I"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "Khan Academy en Español ley de Faraday inducción electromagnética video (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=MHRBjGCgb4U",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=hJtMy73VyhM",
+    "https://www.youtube.com/watch?v=i_g3eHI9GBs",
+    "https://www.youtube.com/watch?v=tw48RyMUMTo",
+    "https://www.youtube.com/watch?v=RScRe1I8CUI",
+    "https://www.youtube.com/watch?v=PT9bh_BrX9M",
+    "https://www.youtube.com/watch?v=We2t9eKy9CQ",
+    "https://www.youtube.com/watch?v=Nf-MrUVTsKk&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=eo3XnaafZPU",
+    "https://www.youtube.com/watch?v=yOLF43n8gAM"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "universidadurjc ecuaciones de Maxwell electromagnetismo vídeo clase (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=W6EI_QfLjU0",
+    "https://www.youtube.com/watch?v=cTfVD7Z_b_o",
+    "https://www.youtube.com/playlist?list=PL_JHZ-4bQd1Uep32TFK4-y_1QNo8QoQtQ",
+    "https://www.youtube.com/watch?v=Cs_ZQXuKD6s",
+    "https://www.youtube.com/watch?v=Wjj6X6k-pBQ",
+    "https://www.youtube.com/watch?v=fgS5aq87nFw",
+    "https://www.youtube.com/watch?v=Am_T9ifogSU",
+    "https://www.youtube.com/watch?v=o2GJU_6_f40",
+    "https://www.youtube.com/watch?v=JB9GFi7TJFQ",
+    "https://www.youtube.com/watch?v=T2HeiAXotUM"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "ecuaciones de Maxwell explicación divergencia rotacional forma diferencial forma integral español (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Wjj6X6k-pBQ",
+    "https://www.youtube.com/watch?v=6It1vfFmUZE",
+    "https://www.youtube.com/watch?v=bXs8prLLYrM",
+    "https://www.youtube.com/watch?v=KQyvOvm760I",
+    "https://www.youtube.com/watch?v=f9POFGbBHK8",
+    "https://youtube.com/watch?pp=ygUSI2lqYWlqYXdhbmphaWtpc2Fu&v=l5YF42lmdBI",
+    "https://www.youtube.com/watch?v=z1V71U1Gtfg",
+    "https://youtube.com/watch?pp=0gcJCfcAhR29_xXO&v=upJ8mb4vC6g",
+    "https://www.youtube.com/watch?v=B_DUIHvUE_w",
+    "https://www.youtube.com/watch?v=JfhrMBmF20I"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "circuito RLC corriente alterna fasores impedancia clase física universidad vídeo (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=-fUWP1UobBc",
+    "https://www.youtube.com/watch?v=Oc912ZceLCo&pp=0gcJCfcAhR29_xXO",
+    "https://www.youtube.com/watch?v=Oc912ZceLCo",
+    "https://www.youtube.com/watch?v=UdapXCzjhX4",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=yeO1Y_qAW7o",
+    "https://www.youtube.com/watch?v=urLJNlCU4D8",
+    "https://www.youtube.com/playlist?list=PLcJ1NYursFxirhFFi9GQTrhyHo1lkGoWM",
+    "https://www.youtube.com/watch?v=T4urOQ73yZ4",
+    "https://www.youtube.com/watch?v=-DFkoO1PiJE",
+    "https://www.youtube.com/watch?v=XP8vRVrtitQ"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "PhET simulación Cargas y campos electrostática en español (phet.colorado.edu)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://phet.colorado.edu/es/simulations/charges-and-fields",
+    "https://phet.colorado.edu/es_PE/simulations/charges-and-fields",
+    "https://phet.colorado.edu/es/activities/6444",
+    "https://phet.colorado.edu/es/simulations/efield",
+    "https://phet.colorado.edu/es/simulations/balloons-and-static-electricity",
+    "https://phet.colorado.edu/es_PE/simulation/balloons?pagewanted=all",
+    "https://phet.colorado.edu/es_PE/simulations/coulombs-law"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "PhET Kit de construcción de circuitos CC laboratorio virtual en español (phet.colorado.edu)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc-virtual-lab",
+    "https://phet.colorado.edu/es/simulations/circuit-construction-kit-ac-virtual-lab",
+    "https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc",
+    "https://phet.colorado.edu/es_PE/simulations/legacy/circuit-construction-kit-ac-virtual-lab"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "PhET Ley de Faraday imán bobina simulación español (phet.colorado.edu)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://phet.colorado.edu/es/simulations/faradays-law",
+    "https://phet.colorado.edu/es/simulations/faradays-electromagnetic-lab",
+    "https://phet.colorado.edu/es_PE/simulations/faradays-law",
+    "https://phet.colorado.edu/es/simulations/faradays-law/about",
+    "https://phet.colorado.edu/es_PE/simulations/faradays-electromagnetic-lab/activities?locale=ak",
+    "https://phet.colorado.edu/es_PE/simulations/generator",
+    "https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab/translations",
+    "https://phet.colorado.edu/es/simulations/magnets-and-electromagnets",
+    "https://phet.colorado.edu/in/simulations/faradays-law",
+    "https://phet.colorado.edu/es/simulations/generator"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "cómo crear un repositorio en GitHub desde cero tutorial español README (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=gZE5sseLfcQ",
+    "https://www.youtube.com/watch?v=CcAbMYbc7js",
+    "https://m.youtube.com/live/lGnvLt78sl8",
+    "https://www.youtube.com/watch?v=ErMT3ShkOL4",
+    "https://www.youtube.com/watch?v=_jlbhZd-BJ8",
+    "https://www.youtube.com/watch?v=UAvJ905nsZ8",
+    "https://www.youtube.com/watch?v=RGsTr0t-O30",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=aUbasIfag-E",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=tKalXTv-EfY",
+    "https://www.youtube.com/watch?v=x03HP-z6brc"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "GitHub escribir expresiones matemáticas LaTeX en Markdown README (docs.github.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions",
+    "https://docs.github.com/en/github-ae@latest/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions",
+    "https://docs.github.com/en/enterprise-server@3.6/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions",
+    "https://docs.github.com/fr/enterprise-server@3.11/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions",
+    "https://docs.github.com/en/enterprise-cloud@latest/communities/documenting-your-project-with-wikis/about-wikis",
+    "https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis?LanguageId=1",
+    "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting",
+    "https://docs.github.com/en/get-started/writing-on-github",
+    "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax",
+    "https://docs.github.com/es/enterprise-server@3.19/get-started/writing-on-github"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "github repositorio problemas resueltos electromagnetismo física universitaria markdown (github.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/DavidCoder132/campo-y-corriente",
+    "https://github.com/rodrigo-chi/electromagnetismo",
+    "https://github.com/AngelCieep/ApuntesPauAngelMariblanca",
+    "https://github.com/arturama-cmd/electro_agent",
+    "https://github.com/JonZepeda/fisica2-estudio",
+    "https://github.com/DamarisRivera/TAREA-5",
+    "https://github.com/sergioan12-coder/cuaderno-electro",
+    "https://github.com/ngulloa/electricidad_y_magnetismo",
+    "https://github.com/diego-riosp/electricity-and-magnetism-202401",
+    "https://github.com/EmilioGordillo/ProyectoElectro1"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "GitHub para principiantes crear cuenta primer repositorio subir archivos desde el navegador curso en español (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=9d7lq4oMyPk",
+    "https://www.youtube.com/watch?v=a5WFlo_slH4",
+    "https://www.youtube.com/watch?v=uAQO8HchmTg",
+    "https://www.youtube.com/watch?v=cGL8nH9HOoE",
+    "https://www.youtube.com/watch?v=RGsTr0t-O30",
+    "https://www.youtube.com/watch?v=xDYg8-3x1MY",
+    "https://www.youtube.com/watch?v=_xHbRmJ38M0",
+    "https://www.youtube.com/watch?v=c9aDIVi54rw",
+    "https://www.youtube.com/watch?v=sb32xM7kpVA",
+    "https://www.youtube.com/watch?v=_jlbhZd-BJ8"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "ecuaciones LaTeX en Markdown GitHub README fórmulas matemáticas tutorial (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=M8ra1n2oiTY",
+    "https://www.youtube.com/watch?v=nN59j4TELcE",
+    "https://m.youtube.com/watch?pp=ygUMI3phdWphdGkyMDIz&v=wsXG_2W84ck",
+    "https://www.youtube.com/watch?v=TkgkS-Cmi6c",
+    "https://www.youtube.com/watch?v=LfuY7EvxuH0",
+    "https://www.youtube.com/watch?v=_gknWWa2OF0",
+    "https://www.youtube.com/watch?v=FvwRSpmVYyw&vl=en",
+    "https://www.youtube.com/watch?v=uuYrENU1KcQ",
+    "https://www.youtube.com/watch?v=73RZvMjiVi4",
+    "https://www.youtube.com/watch?v=T70t3mDiwvg"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "GitHub Docs crear un repositorio nuevo guía de inicio rápido repositorios público (docs.github.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/pages/quickstart",
+    "https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/get-started/using-github/hello-world",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories",
+    "https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop",
+    "https://docs.github.com/en/get-started/start-your-journey/creating-a-repository-for-your-project-on-github",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories",
+    "https://docs.github.com/en/enterprise-server@3.19/repositories/creating-and-managing-repositories/creating-a-new-repository"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "producto vectorial producto cruzado Física universitaria volumen 1 productos de vectores (openstax.org)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/2-4-productos-de-los-vectores",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/2-resumen",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/2-terminos-clave",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/2-problemas",
+    "https://openstax.org/books/university-physics-volume-1/pages/2-4-products-of-vectors",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/2-preguntas-conceptuales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/capitulo-11",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/10-1-variables-rotacionales",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/10-7-segunda-ley-de-newton-para-la-rotacion",
+    "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/12-2-ejemplos-de-equilibrio-estatico"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "Entendiendo las Ecuaciones de Maxwell Rodrigo Bravo rotacional campo eléctrico divergencia (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=PivMW2Julv4",
+    "https://www.youtube.com/watch?v=MFcy1U0s4YY",
+    "https://www.youtube.com/watch?v=uKPcMokm88U",
+    "https://www.youtube.com/watch?v=t2dzpJ5MU6s",
+    "https://www.youtube.com/watch?v=JfhrMBmF20I",
+    "https://www.youtube.com/watch?v=qQYRDyoeSdg",
+    "https://www.youtube.com/watch?v=wjhdYFqD9A4",
+    "https://www.youtube.com/watch?v=fy3TMPNeijo",
+    "https://www.youtube.com/watch?v=xm9y0upE_yE",
+    "https://www.youtube.com/watch?v=Wjj6X6k-pBQ"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "constancia gratuita curso electromagnetismo electricidad y magnetismo en español certificado gratis universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://alison.com/es/etiquetar/electromagnetismo",
+    "https://alison.com/es/curso/magnetismo-para-principiantes",
+    "https://www.edx.org/es/es/aprende/ingenieria-electrica",
+    "https://alison.com/es/curso/fisica-de-secundaria-electricidad-y-magnetismo",
+    "https://edx.org/es/learn/magnetism/universitat-politecnica-de-valencia-fundamentos-de-electromagnetismo-para-ingenieria",
+    "https://www.edx.org/es/learn/electrical-engineering",
+    "https://alison.com/es/curso/introduccion-al-electromagnetismo",
+    "https://alison.com/es/curso/magnetismo-principiante",
+    "https://alison.com/es/verificar/99835fc591",
+    "https://edutin.com/curso-de-magnetismo-3431",
+    "https://edutin.com/curso-de-introduccion-al-magnetismo-3431",
+    "https://www.coursera.org/fr-FR/learn/fundamentos-de-electromagnetismo-para-ingenieria",
+    "https://www.edx.org/es/learn/magnetism",
+    "https://alison.com/es/curso/alta-fisica-escolar-electricidad-y-magnetismo",
+    "https://alison.com/es/curso/comprender-la-electricidad-basica",
+    "https://alison.com/es/curso/diploma-en-tecnologia-electrica"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "Saberes MX curso física electricidad magnetismo microcredencial gratuita",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dgesum.sep.gob.mx/storage/recursos/planes2022/bx0nqVo7r1-5154.pdf",
+    "https://www.cucei.udg.mx/carreras/logistica/sites/default/files/adjuntos/electromagnetismo.pdf",
+    "https://www.cucei.udg.mx/carreras/industrial/sites/default/files/i7350_electromagnetismo.pdf",
+    "https://www.cucei.udg.mx/carreras/industrial/sites/default/files/i7351_laboratorio_de_electromagnetismo_para_ingenieria_industrial.pdf",
+    "https://www.uv.mx/matematicas/files/2021/01/TRCC-18007-Electromagnetismo.pdf",
+    "https://dgep.uas.edu.mx/plan2024/escolarizada/programas/semestre5/ProgramaDeEstudioElectromagnetismo2024.pdf",
+    "https://dgesum.sep.gob.mx/storage/recursos/Planes 2018/FIS/NigE1hLbsW-0563.pdf",
+    "https://blogs.ugto.mx/rea/?p=23309",
+    "https://www.cucei.udg.mx/carreras/logistica/sites/default/files/adjuntos/laboratorio_de_electromagnetismo.pdf",
+    "https://blogs.ugto.mx/rea/guia-didactica-electromagnetismo-b/",
+    "https://www.industrial.uson.mx/asignaturas-ime-2025/electromagnetismo.pdf",
+    "https://www.industrial.uson.mx/asignaturas-iis-2025/electromagnetismo.pdf",
+    "https://alison.com/es/curso/fisica-de-secundaria-electricidad-y-magnetismo",
+    "https://www.elimparcial.com/mexico/2025/11/26/sep-lanza-saberes-mx-plataforma-gratuita-de-cursos-y-diplomados-con-validez-oficial/",
+    "https://www.coursera.org/learn/electricidad--magnetismo-con-simulaciones-interactivas-phet",
+    "https://politica.expansion.mx/mexico/2025/11/21/gobierno-lanza-saberesmx-una-plataforma-con-cursos-en-linea",
+    "https://www.coursera.org/fr-FR/learn/electricidad--magnetismo-con-simulaciones-interactivas-phet",
+    "https://amp.milenio.com/comunidad/saberes-mx-como-ingresar-a-todos-estos-cursos-gratis",
+    "https://alison.com/es/verificar/99835fc591"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "cómo crear una cuenta en GitHub paso a paso registro verificación correo (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=6tw1PHdMu1g",
+    "https://www.youtube.com/watch?v=SqradjsB5sE",
+    "https://www.youtube.com/watch?v=zISrUXL-N7o",
+    "https://youtube.com/watch?pp=0gcJCfcAhR29_xXO&v=ldPuFlquiRk",
+    "https://m.youtube.com/watch?v=2faRmntcWwo",
+    "https://www.youtube.com/watch?v=15JdnYqPEtc",
+    "https://www.youtube.com/watch?v=GKPBargXSTY",
+    "https://www.youtube.com/watch?v=JaKUEnVkAmY",
+    "https://www.youtube.com/watch?v=UhwR9NMucrg&vl=en",
+    "https://m.youtube.com/watch?v=h5cKAd94QNo"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "susceptibilidad eléctrica constante dieléctrica polarización dieléctricos clase física (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=hxtOH7RBmhY",
+    "https://www.youtube.com/watch?v=nIl1BCa08os",
+    "https://www.youtube.com/watch?v=qbr44PdBdVY",
+    "https://www.youtube.com/watch?v=dM2GLs4BGnE",
+    "https://www.youtube.com/watch?v=PTVQ6mMUkhw",
+    "https://www.youtube.com/watch?v=iPjKY9k8LNA",
+    "https://m.youtube.com/watch?pp=ygURI2VsZWN0cmljY29uc3RhbnQ%3D&v=4hpLxJYEBHA",
+    "https://www.youtube.com/watch?v=aZVurHX5wYw",
+    "https://www.youtube.com/watch?v=j-ZtK-AZn_U",
+    "https://www.youtube.com/watch?v=EWYIjMGkFPo"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "Entendiendo las Ecuaciones de Maxwell Rodrigo Bravo 12 13 gradiente rotacional operador (youtube.com)",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=PivMW2Julv4",
+    "https://www.youtube.com/watch?v=yDb3a0v97p4",
+    "https://www.youtube.com/watch?v=t2dzpJ5MU6s",
+    "https://www.youtube.com/watch?v=uKPcMokm88U",
+    "https://www.youtube.com/watch?v=jjRsSYwqP0A",
+    "https://www.youtube.com/watch?v=xm9y0upE_yE",
+    "https://www.youtube.com/watch?v=nscR_UACnuI",
+    "https://www.youtube.com/watch?v=pTWhwzqTXtY",
+    "https://www.youtube.com/watch?v=f9POFGbBHK8",
+    "https://www.youtube.com/watch?v=fy3TMPNeijo"
+   ]
+  },
+  {
+   "id": "q-041",
+   "consulta": "https://github.com/sergioan12-coder/cuaderno-electro",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-042",
+   "consulta": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-043",
+   "consulta": "https://www.enesjuriquilla.unam.mx/wp-content/uploads/licenciaturas/tecnologias/4_sem/4_sem_Electromagnetismo.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-044",
+   "consulta": "ecuaciones de Maxwell forma diferencial divergencia de E rotacional de B texto",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://fcefyn.aulavirtual.unc.edu.ar/pluginfile.php/27073/course/section/16160/ONDAS%20ELECTROMAGNETICAS.pdf",
+    "https://arxiv.org/pdf/0806.1492",
+    "https://arxiv.org/pdf/math-ph/0610068",
+    "https://archive.org/download/2012LasEcuacionesDeMaxwell/2012_las-ecuaciones-de-maxwell.pdf",
+    "https://www.esfm.ipn.mx/assets/files/esfm/docs/RNAFM/articulos-2021/XXVIRNAFM053.pdf",
+    "https://pages.charlotte.edu/phys2102/?p=459",
+    "https://es.scribd.com/document/919871107/Cap5",
+    "https://miscelaneamatematica.org/download/tbl_articulos.pdf2.ad2243c5ddf3e09b.373730342e706466.pdf",
+    "https://arxiv.org/pdf/0809.0102",
+    "https://arxiv.org/pdf/1209.3257"
+   ]
+  },
+  {
+   "id": "q-045",
+   "consulta": "https://www.esfm.ipn.mx/assets/files/esfm/docs/RNAFM/articulos-2021/XXVIRNAFM053.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-046",
+   "consulta": "https://fcefyn.aulavirtual.unc.edu.ar/pluginfile.php/27073/course/section/16160/ONDAS%20ELECTROMAGNETICAS.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-047",
+   "consulta": "ecuaciones de Maxwell en forma diferencial rotacional de E igual a menos derivada de B respecto al tiempo apuntes física",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Ecuaciones_de_Maxwell",
+    "https://es.wikipedia.org/wiki/Teor%C3%ADa_de_Maxwell",
+    "http://www.ugr.es/~bjanssen/text/BertJanssen-RelatividadGeneral.pdf",
+    "https://editorial.ugr.es/media/ugr/files/sample-138753.pdf",
+    "http://www.ugr.es/~jillana/SR/sr8.pdf",
+    "http://prometeo.matem.unam.mx/recursos/VariosNiveles/iCartesiLibri/recursos/Fisica_Basica_II/index.html",
+    "https://tesiunamdocumentos.dgb.unam.mx/pmig2016/0159350/0159350.pdf",
+    "https://ru.dgb.unam.mx/server/api/core/bitstreams/9ccf8bfe-e7a6-4463-b4f6-bb4ffa617c6c/content",
+    "https://es.wikipedia.org/wiki/Ley_de_Amp%C3%A8re-Maxwell",
+    "https://recursoseducativos.unam.mx/bitstream/123456789/19784/1177/CV-lectura18.pdf"
+   ]
+  },
+  {
+   "id": "q-048",
+   "consulta": "https://es.wikipedia.org/wiki/Ecuaciones_de_Maxwell",
+   "herramienta": "web_fetch",
+   "resultados": []
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 31,
+  "usd": null,
+  "segundos": null,
+  "fetches": 26
+ }
+}

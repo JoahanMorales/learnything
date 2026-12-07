@@ -1,0 +1,2246 @@
+{
+ "tema_id": "T18",
+ "generador": "agente-heldout (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Ritmo: 36 h pedidas; la ruta declara 34.4 h (96%), medidas con la tabla (texto de kubernetes.io y GitHub a 100 palabras por minuto sobre el tramo contado con curl; video x1.25). Estudio 8.7 h = 25% del total. Primer resultado visible: paso 1, a las 2.3 h (cluster corriendo y pods de kube-system listados) y paso 2 (app respondiendo) a las 4.5 h. Tema sin temario fijado: mapa_temario lista 14 bloques esenciales para quien ya sabe Docker. Comprobaciones: páginas abiertas y citadas en los pasos 3, 6, 8, 10 y 12 (WebFetch; las citas se verificaron literalmente con curl sobre el texto de la página; en el paso 10 la página salió cortada por WebFetch y la cita es de la parte leída). Pasos con comprobación autocontenida porque ninguna página que abrí imprime la salida esperada: 1, 2, 4, 5, 7, 9 y 11. Los pasos 5, 7 y 9 usan valores calculados en mi terminal (base64, SHA1 de «hola k8s» y `kubectl kustomize` con kubectl 1.29.2); el cluster no se ejecutó en mi máquina (no instalé minikube ni kind), así que los STATUS y salidas de cluster descritos (Running, READY, OOMKilled, ErrImagePull, FailedScheduling, EndpointSlices sin IPs) son comportamiento estándar de Kubernetes que no vi ejecutarse hoy; los de OOMKilled y FailedScheduling sí están impresos en las páginas citadas. No pude verificar: que `kubectl exec ... -- env`, `cat` y `printenv` existan en la imagen de podinfo (es una imagen basada en Alpine según mi conocimiento, no visto en una página); que el nombre de los pods de kube-system sea exactamente el listado; el formato exacto de lo que devuelve /store de podinfo (la práctica dice que la respuesta debe contener el hash); versiones: kubectl local 1.29.2 mientras la documentación es de la 1.37. Prerrequisitos sin recurso que los enseñe (dicho en chequeo_prerrequisitos): `kubectl delete` (se remite a `--help`), `minikube stop`, `emptyDir` y `curl --fail`; la cuenta de GitHub se enseña con una guía enlazada en la práctica del paso 3 (no es un recurso del paso). docs/api.md de podinfo (https://github.com/stefanprodan/podinfo/blob/master/docs/api.md) aparece en el log solo por un listado de la carpeta docs (q-046) y se usa para el comportamiento de /store, /panic y /version; no es un recurso de la ruta. Credenciales: ninguna. Busqué una credencial gratuita que pruebe lo que enseña la ruta: el curso LFS158 Introduction to Kubernetes (Linux Foundation) da una insignia gratuita con 70% en el examen final (Credly: «Cost Free»), pero su página dice «15-20 Hours of Course Material», exige iniciar sesión en el portal antes de inscribirse y las horas del curso no caben en las 36 h; el CKAD cuesta 445 USD según la página de la Linux Foundation y queda fuera de tu presupuesto de 50 USD. Mejor ninguna que una que no prueba lo que enseña la ruta. Formatos: curso = módulos 2 y 3 de Learn Kubernetes Basics (tutorial oficial de seis módulos, cada uno con su dirección); video = dos (Nana y freeCodeCamp, por tramos); artículo = el resto. No se pidió libro ni ejercicio. Concentración de autor: kubernetes.io y su documentación son 17 de 22 recursos (77%): es la base declarada de la ruta en cada por_que. Vigencia: videos de 2021 y 2022 (dentro de 6 años); el tutorial de Ingress es la copia v1.33 de la documentación (2025). Pasos de la ruta cuya práctica el generador no ejecutó en un cluster: todos. Cifras sin verificar: el tiempo real de arranque de minikube depende de la conexión (es espera y no cuenta). Costo de herramientas: 0 USD. Conteo: fetches = solo WebFetch; además descargué con curl el texto de unas 33 páginas de kubernetes.io, GitHub y minikube y el HTML de los 2 videos para medir palabras y verificar citas, y no están en ese número.",
+ "meta": {
+  "objetivo_final": "Desplegar, configurar, exponer, escalar y depurar una aplicación contenerizada en un cluster de Kubernetes con manifiestos propios, y dejar el despliegue reproducible con una prueba automática.",
+  "evidencia_final": "Un repositorio público de GitHub con los manifiestos (base y overlays), un README que otra persona siguió sola hasta ver la app respondiendo y una ejecución verde de GitHub Actions que levanta un cluster kind y comprueba la app."
+ },
+ "proyecto": {
+  "titulo": "k8s-podinfo: un despliegue de ejemplo en Kubernetes que cualquiera clona y levanta con un comando",
+  "entregable": "Repositorio público en GitHub con manifiestos en k8s/base (Deployment con sondas y recursos, Service, ConfigMap, Secret de ejemplo, PVC, Ingress con dos hosts, HPA), overlays dev y prod con Kustomize, docs/arquitectura.md, docs/depuracion.md, README probado por otra persona y un workflow de GitHub Actions que levanta un cluster kind y comprueba la app en cada push.",
+  "destinatario": "Otros desarrolladores que quieran un ejemplo mínimo de Kubernetes con CI para clonar y probar en su minikube, y la persona que prueba tu README en el paso 12. Sin datos de terceros; no tiene impacto social directo: es infraestructura de aprendizaje y se dice así.",
+  "pasos": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "sitio_url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+  "obtenido_con": "q-034",
+  "verificado": "2026-12-06: leí la página de GitHub Docs que enseña a crear el repositorio y hacer el primer push; abrí un repositorio ya publicado de alguien de este nivel (AmanMasood/kubernetes-deployment: README con Kustomize, sondas, ConfigMap y Secret, CI con kind) que carga sin sesión. Riesgo que no puedo comprobar: una cuenta nueva de GitHub puede tardar en verificar el correo antes de crear el repositorio.",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+   "url_ejemplo": "https://github.com/AmanMasood/kubernetes-deployment",
+   "vio": "Quickstart: «Learn how to create a new repository and commit your first change in 5 minutes.»; ejemplo: «Every push builds the image, spins up a real kind cluster in GitHub Actions, deploys the app and runs end-to-end tests.» (el repositorio ejemplo muestra 6 commits en la página)",
+   "por_que_no": null
+  },
+  "eleccion": "La prueba de humo del CI (paso 12): (i) /healthz, (ii) /version con la versión esperada o (iii) escalar a 3 réplicas; y opcionalmente reemplazar podinfo por una app propia con Dockerfile si responde en un puerto y tiene /healthz (el despliegue de podinfo sigue siendo el camino probado de esta ruta)."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Un cluster local y tu primera app",
+   "pasos": [
+    1,
+    2,
+    3
+   ],
+   "recurso_columna": "Learn Kubernetes Basics (kubernetes.io), por módulos, más la página Deployments por tramo"
+  },
+  {
+   "n": 2,
+   "titulo": "Red, configuración y estado",
+   "pasos": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "recurso_columna": "Documentación de Kubernetes (kubernetes.io): conceptos y tareas por tramos"
+  },
+  {
+   "n": 3,
+   "titulo": "Exponer, empaquetar y escalar",
+   "pasos": [
+    8,
+    9,
+    10
+   ],
+   "recurso_columna": "Documentación de Kubernetes (kubernetes.io): Ingress, Kustomize y HPA"
+  },
+  {
+   "n": 4,
+   "titulo": "Operar y entregar",
+   "pasos": [
+    11,
+    12
+   ],
+   "recurso_columna": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Orquestación de contenedores y arquitectura de Kubernetes",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar para qué sirve un orquestador sobre Docker",
+    "Nombrar los componentes del control plane y del nodo"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Cluster local con minikube y kubectl",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Instalar y arrancar un cluster local",
+    "Listar nodos y pods del sistema"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Pod",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Entrar a un Pod y leer sus logs",
+    "Ver que un Pod borrado se repone"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Deployment, ReplicaSet y rollout",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Crear, escalar, actualizar y revertir un Deployment"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Manifiestos declarativos y repositorio público",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Escribir YAML a mano y aplicarlo",
+    "Publicar los manifiestos en un repositorio"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Service y descubrimiento por DNS",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Exponer Pods con ClusterIP y NodePort",
+    "Alcanzar un Service por nombre"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "ConfigMap",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Inyectar configuración como variables",
+    "Saber qué se actualiza solo"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Secret",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Crear un Secret en base64 y montarlo"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Sondas de salud (liveness, readiness)",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Configurar sondas HTTP",
+    "Reconocer un Pod Running pero no Ready"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Requests y limits de recursos",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Fijar requests y limits",
+    "Reconocer OOMKilled"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Volúmenes persistentes (PV, PVC)",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Reclamar almacenamiento y montarlo",
+    "Comprobar que sobrevive a un Pod"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Ingress",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Enrutar por host hacia dos Services"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Kustomize: bases y overlays",
+   "prerrequisitos": [
+    "c5",
+    "c7"
+   ],
+   "objetivos": [
+    "Separar base y entorno",
+    "Cambiar nombre, imagen y réplicas por overlay"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Autoescalado horizontal (HPA)",
+   "prerrequisitos": [
+    "c10",
+    "c4"
+   ],
+   "objetivos": [
+    "Declarar un HPA y leer su estado"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Diagnóstico de fallas",
+   "prerrequisitos": [
+    "c6",
+    "c9",
+    "c10"
+   ],
+   "objetivos": [
+    "Ir del síntoma a la causa con describe, eventos y EndpointSlices"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "CI con GitHub Actions y kind",
+   "prerrequisitos": [
+    "c13",
+    "c15"
+   ],
+   "objetivos": [
+    "Probar el despliegue en un cluster efímero en cada push"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Qué problema resuelve Kubernetes y su arquitectura (control plane y nodos)",
+   "paso": 1
+  },
+  {
+   "subtema": "Cluster local y kubectl",
+   "paso": 1
+  },
+  {
+   "subtema": "Pods: crear, inspeccionar, logs y exec",
+   "paso": 2
+  },
+  {
+   "subtema": "Deployments: crear, escalar, actualizar, revertir",
+   "paso": 3
+  },
+  {
+   "subtema": "Manifiestos YAML y gestión declarativa",
+   "paso": 3
+  },
+  {
+   "subtema": "Services y DNS interno",
+   "paso": 4
+  },
+  {
+   "subtema": "ConfigMaps y Secrets",
+   "paso": 5
+  },
+  {
+   "subtema": "Sondas de salud y límites de recursos",
+   "paso": 6
+  },
+  {
+   "subtema": "Almacenamiento persistente (PV y PVC)",
+   "paso": 7
+  },
+  {
+   "subtema": "Ingress",
+   "paso": 8
+  },
+  {
+   "subtema": "Empaquetado con Kustomize (overlays)",
+   "paso": 9
+  },
+  {
+   "subtema": "Autoescalado horizontal (HPA)",
+   "paso": 10
+  },
+  {
+   "subtema": "Depuración de despliegues",
+   "paso": 11
+  },
+  {
+   "subtema": "CI/CD básico: probar manifiestos en un cluster efímero",
+   "paso": 12
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c2"
+   ],
+   "objetivo": "Tener un cluster de Kubernetes corriendo en tu máquina y poder nombrar cada pieza de su arquitectura.",
+   "recursos": [
+    {
+     "url": "https://m.youtube.com/watch?v=s_o8dwzRlu4&pp=ygUGI3Jjazhz",
+     "tipo": "video",
+     "titulo": "Kubernetes Crash Course for Absolute Beginners [NEW]",
+     "autor": "TechWorld with Nana",
+     "idioma": "en",
+     "minutos": 26,
+     "costo_usd": 0,
+     "por_que": "Agrega: el mapa de ideas antes de tocar nada (qué problema resuelve Kubernetes, arquitectura de control plane y nodos, qué es un Pod y los componentes principales), con la voz de quien ya sabe Docker; es la única explicación en video de la arquitectura de la ruta. · Autoridad: 4,028,839 vistas observadas el 2026-12-06 en la página del video (viewCount), publicado 2021-09-30 (dentro de los 6 años).",
+     "senales": {
+      "vistas": 4028839,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-09-30"
+     },
+     "obtenido_con": "q-004",
+     "tramo": "min 0:00–26:28 (qué es Kubernetes, arquitectura, componentes principales); el resto del video (configuración, minikube, demo con MongoDB) no se usa"
+    },
+    {
+     "url": "https://minikube.sigs.k8s.io/docs/start/",
+     "tipo": "articulo",
+     "titulo": "minikube start",
+     "autor": "minikube (Kubernetes SIG)",
+     "idioma": "en",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo instalar minikube para tu sistema, arrancar el cluster y hablarle con kubectl (`kubectl get po -A`, `minikube service`, `kubectl port-forward`); lo único que el video no trae. · Autoridad: sitio del proyecto minikube, alojado en minikube.sigs.k8s.io; el pie dice «© 2026 The Kubernetes Authors» (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-020",
+     "tramo": "secciones 1 Installation (solo tu sistema), 2 Start your cluster, 3 Interact with your cluster y 4 Deploy applications (≈1,000 palabras de la parte que te toca)",
+     "funcion": "laboratorio",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~1.6 h): (a) Instala minikube y kubectl para tu sistema siguiendo https://minikube.sigs.k8s.io/docs/start/ (Docker Desktop ya trae kubectl; si no, usa `minikube kubectl --`) y arranca con `minikube start --driver=docker` (~0.5 h con las instalaciones; la descarga inicial es espera y no cuenta). (b) Corre `kubectl get nodes` y `kubectl get po -A` (~0.2 h). (c) Crea `docs/arquitectura.md` con una tabla de 6 filas: nombre real del pod de kube-system → componente (apiserver, etcd, scheduler, controller-manager, kube-proxy, DNS) → qué hace en una frase → si corre en el control plane o en cada nodo (~0.6 h; usa el video). (d) Corre `minikube stop`, luego `minikube start` y vuelve a listar los pods (~0.3 h). Comprueba: `kubectl get nodes` muestra una sola fila llamada minikube con STATUS Ready y ROLES control-plane; en kube-system hay pods cuyos nombres empiezan con coredns-, etcd-minikube, kube-apiserver-minikube, kube-controller-manager-minikube, kube-proxy- y kube-scheduler-minikube, todos con STATUS Running; tras `minikube stop` y `minikube start` los mismos pods vuelven a Running sin que apliques nada. Tu tabla debe decir: etcd = almacén de todo el estado del cluster, scheduler = elige nodo para los Pods sin nodo, apiserver = entrada de la API, controller-manager = ciclos que llevan lo real a lo declarado, kube-proxy = reglas de red de los Services en cada nodo, coredns = DNS del cluster. Sirve para: es el cluster donde vive todo el proyecto y `docs/arquitectura.md` es el primer archivo de tu repositorio (paso 3).",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "criterio observable que puede salir mal (un pod que no llega a Running); no copiado de una página: las páginas de minikube que abrí no imprimen esta lista. Lo único que cito de la página de minikube es el comando de verificación: «kubectl get po -A»."
+   },
+   "horas": {
+    "estudio": 0.71,
+    "practica": 1.6
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c3",
+    "c4"
+   ],
+   "objetivo": "Desplegar una imagen de contenedor como Deployment, entrar a su Pod y comprobar que Kubernetes lo repone solo.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/",
+     "tipo": "curso",
+     "titulo": "Learn Kubernetes Basics · módulo 2: Using kubectl to Create a Deployment",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es un Deployment y el primer `kubectl create deployment` con una imagen de contenedor, más `kubectl proxy` para hablarle a la API. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-019",
+     "tramo": "módulo 2 completo, 1,160 palabras"
+    },
+    {
+     "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/explore/explore-intro/",
+     "tipo": "curso",
+     "titulo": "Learn Kubernetes Basics · módulo 3: Viewing Pods and Nodes",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es un Pod y un Nodo y los cuatro verbos para investigar (`get`, `describe`, `logs`, `exec`) con acceso al Pod por el proxy de la API; cubre lo que el módulo 2 no trae. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-019",
+     "tramo": "módulo 3 completo, 1,205 palabras",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~1.8 h): (a) Crea el Deployment con `kubectl create deployment podinfo --image=stefanprodan/podinfo:6.16.0` (podinfo es un microservicio de ejemplo que escucha en el puerto 9898) y mira `kubectl get deployments` y `kubectl get pods` (~0.3 h). (b) Abre `kubectl proxy` en otra terminal y, con el nombre del Pod en `$POD_NAME` como en el módulo 3, corre `curl localhost:8001/api/v1/namespaces/default/pods/$POD_NAME:9898/proxy/version` (~0.5 h). (c) Lee sus logs con `kubectl logs $POD_NAME`, corre `kubectl exec $POD_NAME -- env` y compáralo con lo que harías con `docker logs` y `docker exec` (~0.4 h). (d) Borra el Pod (`kubectl delete pod $POD_NAME`; `kubectl delete --help` explica el verbo) y repite `kubectl get pods` cada pocos segundos hasta ver al reemplazo (~0.4 h). (e) `kubectl describe deployment podinfo` y encuentra la línea Image (~0.2 h). Comprueba: `kubectl get deployments` muestra podinfo con READY 1/1; la respuesta de `/version` contiene el texto 6.16.0; tras borrar el Pod aparece otro Pod con un nombre distinto al anterior y READY 1/1 en menos de un minuto; `describe` muestra Image: stefanprodan/podinfo:6.16.0. Sirve para: es la app que empaquetarás en tu repositorio; el paso 3 la convierte en archivos.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "criterio observable que puede salir mal (nombre repetido, READY 0/1, versión distinta). La imagen stefanprodan/podinfo:6.16.0 existe en Docker Hub (consultada con la API pública de etiquetas el 2026-12-06); el endpoint /version figura en la lista de la API de podinfo (https://github.com/stefanprodan/podinfo/blob/master/docs/api.md, abierta con WebFetch): «GET /version prints podinfo version and git commit hash»."
+   },
+   "horas": {
+    "estudio": 0.4,
+    "practica": 1.8
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c5",
+    "c4"
+   ],
+   "objetivo": "Describir la app en archivos YAML versionados, actualizarla, volver atrás y publicar la primera versión del repositorio.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+     "tipo": "articulo",
+     "titulo": "Deployments",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 70,
+     "costo_usd": 0,
+     "por_que": "Agrega: el Deployment como archivo YAML (`kubectl apply -f`), actualización con rollout, estado, historial y `rollout undo`, y cómo escalar; el módulo 2 solo lo creó con un comando. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-049",
+     "tramo": "toda la página salvo «Label selector updates» y «Canary deployments» (≈6,997 palabras)"
+    },
+    {
+     "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+     "tipo": "articulo",
+     "titulo": "Quickstart for repositories",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 9,
+     "costo_usd": 0,
+     "por_que": "Agrega: crear un repositorio con README y hacer el primer commit y push (`git add`, `git commit`, `git push --set-upstream origin HEAD`); nada de esto lo enseña un recurso anterior. · Autoridad: documentación oficial de GitHub, dominio docs.github.com (la propia página se titula «GitHub Docs»).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-034",
+     "tramo": "página completa, 900 palabras",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2.6 h): (a) Si no tienes cuenta de GitHub, créala con la guía https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github (~0.2 h; cuenta siempre). Luego crea tu repositorio público (nombre sugerido: k8s-podinfo-tu-ciudad) con README siguiendo https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories y haz el primer push (~0.5 h). (b) Escribe a mano, sin copiar de la página, `k8s/base/deployment.yaml`: Deployment podinfo, 2 réplicas, label app: podinfo, un contenedor llamado podinfo con imagen stefanprodan/podinfo:6.16.0, containerPort 9898; borra el Deployment del paso 2 con `kubectl delete deployment podinfo` y aplícalo con `kubectl apply -f k8s/base/deployment.yaml` (~0.8 h). (c) Sube a 3 réplicas editando el archivo y aplicando; actualiza la imagen sin tocar el archivo con `kubectl set image deployment/podinfo podinfo=stefanprodan/podinfo:6.17.0`, sigue con `kubectl rollout status deployment/podinfo`, y vuelve con `kubectl rollout undo deployment/podinfo` (~0.8 h). (d) Escribe en README.md los comandos para levantarlo y haz commit y push (~0.3 h). Comprueba: abre tu repositorio en una ventana privada, sin sesión: se ven README.md, docs/arquitectura.md y k8s/base/deployment.yaml. En el cluster, `kubectl get deployment podinfo` muestra READY 3/3 tras escalar; después de `kubectl set image`, `describe` muestra Image: stefanprodan/podinfo:6.17.0 y después de `rollout undo` vuelve a Image: stefanprodan/podinfo:6.16.0; tu archivo deployment.yaml sigue diciendo 6.16.0 (el undo solo cambia el cluster, no el archivo). Tu YAML debe tener apiVersion: apps/v1, spec.selector.matchLabels app: podinfo igual al label de la plantilla del Pod, y containerPort: 9898 (así queda el que genera `kubectl create deployment podinfo --image=stefanprodan/podinfo:6.16.0 --replicas=3 --port=9898` con kubectl 1.29.2). Riesgo: una cuenta nueva puede tardar en verificar el correo antes de crear el repositorio. Sirve para: es la primera versión de tu proyecto ya puesta donde va a quedar: un repositorio público con el Deployment declarado.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "obtenido_con": "q-034",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Quickstart for repositories — «Learn how to create a new repository and commit your first change in 5 minutes.» y «git push --set-upstream origin HEAD»",
+    "origen": "los campos del YAML esperado salen de `kubectl create deployment … --dry-run=client -o yaml` ejecutado con kubectl 1.29.2 en mi terminal"
+   },
+   "horas": {
+    "estudio": 1.32,
+    "practica": 2.6
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 2,
+   "conceptos": [
+    "c6",
+    "c5"
+   ],
+   "objetivo": "Dar a los Pods un nombre y una dirección estables con un Service, y comprobar que otro Pod los alcanza por nombre.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+     "tipo": "articulo",
+     "titulo": "Service",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 47,
+     "costo_usd": 0,
+     "por_que": "Agrega: Service con selector, puertos, tipos ClusterIP, NodePort y LoadBalancer, DNS y variables de entorno para descubrirlo, y EndpointSlices; el módulo 3 solo accedió al Pod por el proxy. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-026",
+     "tramo": "Services in Kubernetes, Cloud-native service discovery, Defining a Service, Port definitions, Multi-port, Service type, ClusterIP, NodePort, LoadBalancer, Headless, Discovering services (variables y DNS), EndpointSlices; se omiten Services without selectors, ExternalName y External IPs (≈4,725 palabras)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=d6WC5n9G_sM",
+     "tipo": "video",
+     "titulo": "Kubernetes Course - Full Beginners Tutorial (Containerize Your Apps!)",
+     "autor": "freeCodeCamp.org (Bogdan Stashchuk)",
+     "idioma": "en",
+     "minutos": 26,
+     "costo_usd": 0,
+     "por_que": "Agrega: ver hecho el caso de dos Deployments conectados por el nombre de su Service y resolver el nombre a IP; lo que el artículo describe sin demostrar. · Autoridad: 821,439 vistas observadas el 2026-12-06 en la página del video (viewCount), canal freeCodeCamp.org (ownerChannelName en la página), publicado 2022-01-19.",
+     "senales": {
+      "vistas": 821439,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-01-19"
+     },
+     "obtenido_con": "q-005",
+     "tramo": "min 2:24:13–2:49:52 (YAML del Service, plan de dos Deployments, conectividad entre ellos, resolver el nombre del Service); se omite el resto",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.4 h): (a) Escribe `k8s/base/service.yaml` a mano: tipo ClusterIP, puerto 80 hacia targetPort 9898, selector app: podinfo; aplícalo (~0.5 h). (b) Escribe un segundo Deployment `k8s/base/tester.yaml` con la imagen curlimages/curl:8.11.1 y `command: [sleep, \"3600\"]` (label app: tester), aplícalo, copia el nombre de su Pod desde `kubectl get pods` y corre dentro `kubectl exec NOMBRE_DEL_POD -- curl -s podinfo/version` y luego con el nombre completo `podinfo.default.svc.cluster.local/version` (~0.8 h). (c) Cambia el tipo a NodePort, aplica y ábrelo con `minikube service podinfo --url` y curl a esa dirección (~0.4 h). (d) Corre `kubectl get endpointslices`, borra un Pod de podinfo y vuelve a correrlo para ver la IP nueva (~0.4 h). (e) Commit y push de service.yaml y tester.yaml (~0.3 h). Comprueba: `kubectl get endpointslices` muestra la fila de podinfo con PORTS 9898 y tres IPs de Pods en ENDPOINTS; después de borrar un Pod siguen siendo tres IPs y una es distinta; el curl desde el Pod tester con el nombre corto y con el nombre completo devuelve ambos un texto que contiene 6.16.0. Si cambias el selector a app: podinf, `kubectl get endpointslices` deja de listar IPs y el curl falla (devuélvelo a app: podinfo). Tu service.yaml debe tener port: 80, targetPort: 9898 y selector app: podinfo (el que genera `kubectl create service clusterip podinfo --tcp=80:9898` con kubectl 1.29.2 en tipo ClusterIP). Sirve para: es la sección 2 de tu repositorio: el Service que da nombre estable a la app y que usarán el Ingress (paso 8) y la prueba de humo del CI (paso 12).",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "calculado con `kubectl create service clusterip podinfo --tcp=80:9898 --dry-run=client -o yaml` (kubectl 1.29.2) para los campos del Service; la imagen curlimages/curl:8.11.1 existe en Docker Hub (API de etiquetas, 2026-12-06); el comportamiento de EndpointSlices viene de la sección «EndpointSlices» de https://kubernetes.io/docs/concepts/services-networking/service/ (leída con curl)"
+   },
+   "horas": {
+    "estudio": 1.32,
+    "practica": 2.4
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c7",
+    "c8"
+   ],
+   "objetivo": "Sacar la configuración de la imagen: variables desde un ConfigMap y credenciales desde un Secret montado como archivo.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+     "tipo": "articulo",
+     "titulo": "ConfigMaps",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: separar la configuración de la imagen, consumirla como variables de entorno o como archivos, y qué se actualiza solo y qué no. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-027",
+     "tramo": "página completa, 1,997 palabras"
+    },
+    {
+     "url": "https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/",
+     "tipo": "articulo",
+     "titulo": "Distribute Credentials Securely Using Secrets",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Agrega: crear un Secret (valores en base64 con `echo -n`, o `kubectl create secret generic`) y montarlo como archivos o variables; es otra idea que el ConfigMap. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-027",
+     "tramo": "página completa, 1,707 palabras",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2.0 h): (a) Escribe `k8s/base/configmap.yaml`: ConfigMap podinfo-config con la clave PODINFO_UI_COLOR=#2b8a3e; conéctalo al Deployment con `envFrom` y aplica ambos (~0.7 h). (b) Escribe `k8s/base/secret.yaml`: Secret podinfo-secret con la clave API_TOKEN cuyo valor es el texto mx-demo-2026 (es un valor de ejemplo; nunca subas un secreto real a un repositorio público), en base64 con `echo -n`; móntalo como volumen de solo lectura en /etc/podinfo-secret y comprueba con `kubectl exec NOMBRE_DEL_POD -- cat /etc/podinfo-secret/API_TOKEN` (~0.7 h). (c) Cambia el color a #c92a2a en el ConfigMap, aplica y mira con `kubectl exec NOMBRE_DEL_POD -- printenv PODINFO_UI_COLOR` qué Pod ve cuál color; luego borra ese Pod y vuelve a mirar el del reemplazo (~0.4 h). (d) Commit y push (~0.2 h). Comprueba: en `secret.yaml`, data.API_TOKEN vale exactamente bXgtZGVtby0yMDI2; si te salió bXgtZGVtby0yMDI2Cg== lo creaste con `echo` sin `-n` (trae un salto de línea): rehazlo. `cat` del archivo montado imprime mx-demo-2026. Tras cambiar el ConfigMap, el Pod viejo sigue imprimiendo #2b8a3e y el Pod de reemplazo imprime #c92a2a (la página de ConfigMaps lo dice: «ConfigMaps consumed as environment variables are not updated automatically and require a pod restart.»). Sirve para: es la configuración de tu repositorio (secciones 3 y 4) que los overlays del paso 9 cambiarán por entorno.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "calculado con Python: base64.b64encode(b'mx-demo-2026') = bXgtZGVtby0yMDI2 y con salto de línea bXgtZGVtby0yMDI2Cg==; la frase sobre variables de entorno está copiada de https://kubernetes.io/docs/concepts/configuration/configmap/ (leída con curl); PODINFO_UI_COLOR figura en https://github.com/stefanprodan/podinfo/blob/master/kustomize/deployment.yaml (abierta con WebFetch)"
+   },
+   "horas": {
+    "estudio": 0.62,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c9",
+    "c10"
+   ],
+   "objetivo": "Decirle a Kubernetes cuándo un Pod está vivo y listo y cuánta memoria y CPU puede usar, y reconocer lo que pasa cuando algo de eso falla.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+     "tipo": "articulo",
+     "titulo": "Liveness, Readiness, and Startup Probes",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 28,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué hace el kubelet con cada sonda, cuándo usar cada una y los campos de configuración (HTTP y TCP). · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028",
+     "tramo": "toda la página salvo «gRPC probes» (≈2,800 palabras)"
+    },
+    {
+     "url": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/",
+     "tipo": "articulo",
+     "titulo": "Assign Memory Resources to Containers and Pods",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Agrega: requests y limits de memoria y qué pasa al pasarse (OOMKilled), con un Pod que lo provoca a propósito. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-028",
+     "tramo": "página completa, 1,728 palabras",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2.2 h): (a) En tu Deployment agrega readinessProbe httpGet a /readyz y livenessProbe httpGet a /healthz en el puerto 9898, y resources con requests de 100m CPU y 64Mi de memoria y limits de 500m y 128Mi; aplica (~0.6 h). (b) Rompe la lectura: cambia la ruta de readiness a /ready, aplica y mira con `kubectl get pods`, `kubectl rollout status deployment/podinfo` y `kubectl get endpointslices` qué pasa; arréglala a /readyz y aplica de nuevo (~0.4 h). (c) Con `kubectl proxy`, llama a `localhost:8001/api/v1/namespaces/default/pods/NOMBRE_DEL_POD:9898/proxy/panic` (podinfo termina el proceso con exit code 255) y mira cómo cambia RESTARTS (~0.3 h). (d) Haz el laboratorio de https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/ hasta ver el Pod memory-demo-2 en OOMKilled y bórralo (~0.6 h). (e) Commit y push (~0.3 h). Comprueba: con la ruta /ready, el despliegue nuevo no termina: aparece un Pod nuevo en Running pero READY 0/1, `kubectl rollout status` se queda esperando y los Pods viejos siguen en 1/1 con sus IPs en `kubectl get endpointslices` (Kubernetes no los retira hasta que haya un Pod nuevo listo); al volver a /readyz el Pod nuevo pasa a 1/1 y el despliegue termina. Después de llamar a /panic, el Pod pasa a RESTARTS 1 sin que hagas nada y vuelve a READY 1/1. En el laboratorio, memory-demo-2 termina con STATUS OOMKilled y el YAML del Pod dice reason: OOMKilled, porque pide asignar 250M con un límite de 100Mi. Sirve para: son las secciones de salud y recursos de tu Deployment; el paso 10 necesita los requests de CPU para que el autoscaler calcule porcentajes.",
+   "chequeo": {
+    "tipo": "laboratorio",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/",
+    "obtenido_con": "q-028",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "memory-demo-2 0/1 OOMKilled 1 24s y  «reason: OOMKilled»; el Pod usa la imagen polinux/stress con request 50Mi, limit 100Mi y pide asignar 250M",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.75,
+    "practica": 2.2
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 2,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Guardar datos que sobreviven a la muerte de un Pod con un PersistentVolumeClaim.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+     "tipo": "articulo",
+     "titulo": "Persistent Volumes",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 25,
+     "costo_usd": 0,
+     "por_que": "Agrega: PersistentVolume, PersistentVolumeClaim, aprovisionamiento dinámico con StorageClass, modos de acceso y qué pasa al borrar. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-029",
+     "tramo": "Introduction, Lifecycle of a volume and claim, Provisioning, Binding, Using, Reclaiming, Access Modes, Class (de PersistentVolumeClaims), Claims As Volumes y Writing Portable Configuration (≈2,489 palabras)"
+    },
+    {
+     "url": "https://kubernetes.io/docs/tutorials/configuration/configure-persistent-volume-storage/",
+     "tipo": "articulo",
+     "titulo": "Configure a Pod to Use a PersistentVolume for Storage",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: el recorrido completo PV → PVC → Pod montando el volumen, con sus comandos. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-029",
+     "tramo": "página completa, 1,953 palabras",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2.0 h): (a) Escribe `k8s/base/pvc.yaml`: PersistentVolumeClaim podinfo-data de 64Mi, ReadWriteOnce, con la StorageClass por defecto del cluster, y móntalo en /data en tu Deployment; pon las réplicas en 1 mientras haces este paso (~0.5 h). (b) Con `kubectl proxy`, guarda un dato: `curl -d 'hola k8s' localhost:8001/api/v1/namespaces/default/pods/NOMBRE_DEL_POD:9898/proxy/store`; borra el Pod y pide el dato al reemplazo con `curl localhost:8001/api/v1/namespaces/default/pods/NUEVO_POD:9898/proxy/store/HASH` (~0.5 h). (c) Cambia el volumen /data a `emptyDir: {}`, repite (b) y anota qué pasa (~0.4 h). (d) Sigue de https://kubernetes.io/docs/tutorials/configuration/configure-persistent-volume-storage/ la parte que crea el PersistentVolumeClaim y compara el estado Bound con `kubectl get pvc` de tu volumen (~0.4 h). (e) Vuelve a PVC, 2 réplicas, commit y push (~0.2 h). Comprueba: la respuesta del POST a /store contiene el hash eec157b04f0a704ac570ea3af31487c3536ba446 (SHA1 de los bytes hola k8s, sin salto de línea); `kubectl get pvc` muestra podinfo-data en STATUS Bound; con PVC, el GET a /store/eec157b04f0a704ac570ea3af31487c3536ba446 del Pod nuevo devuelve hola k8s; con emptyDir, el Pod nuevo no devuelve ese contenido. Sirve para: es la sección de almacenamiento de tu repositorio y la primera práctica que usa a la vez el Deployment (paso 3), el Service (paso 4) y las sondas (paso 6).",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "calculado con Python: hashlib.sha1(b'hola k8s').hexdigest() = eec157b04f0a704ac570ea3af31487c3536ba446; el comportamiento de /store sale de la lista de la API de podinfo (https://github.com/stefanprodan/podinfo/blob/master/docs/api.md, abierta con WebFetch): «POST/PUT /store writes the posted content to disk at /data/hash and returns the SHA1 hash of the content»"
+   },
+   "horas": {
+    "estudio": 0.75,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 3,
+   "conceptos": [
+    "c12",
+    "c6"
+   ],
+   "objetivo": "Publicar dos versiones de la app bajo nombres de host distintos con un Ingress.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+     "tipo": "articulo",
+     "titulo": "Ingress",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 34,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es Ingress, reglas por host y por ruta, tipos de ruta e IngressClass; el Service solo exponía un puerto. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-030",
+     "tramo": "página completa, 3,421 palabras"
+    },
+    {
+     "url": "https://v1-33.docs.kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/",
+     "tipo": "articulo",
+     "titulo": "Set up Ingress on Minikube with the NGINX Ingress Controller (documentación v1.33)",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 14,
+     "costo_usd": 0,
+     "por_que": "Agrega: activar el controlador en minikube y probar rutas con `curl --resolve`, con la salida esperada «Hello, world! Version: 1.0.0» y «Version: 2.0.0». · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io). (versión 1.33 de la documentación, 2025; es la única copia del tutorial que devolvieron las búsquedas).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-030",
+     "tramo": "página completa, 1,351 palabras",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2.2 h): (a) Activa el controlador con `minikube addons enable ingress` y espera a que los Pods de ingress-nginx estén Running (~0.3 h). (b) Escribe `k8s/base/ingress.yaml`: ingressClassName nginx, host podinfo.example, ruta / hacia el Service podinfo, puerto 80 (~0.6 h). (c) Crea `k8s/base/podinfo-next.yaml` con un Deployment y un Service llamados podinfo-next con la imagen stefanprodan/podinfo:6.17.0 y su regla en el mismo Ingress con host next.podinfo.example (~0.8 h). (d) Prueba con `curl --resolve \"podinfo.example:80:$(minikube ip)\" podinfo.example/version` y lo mismo para next.podinfo.example; si `minikube ip` no responde con el driver docker (Windows o macOS), abre `minikube tunnel` y usa 127.0.0.1 como en https://v1-33.docs.kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/ (~0.3 h). (e) Commit y push (~0.2 h). Comprueba: `kubectl get ingress` muestra una dirección en la columna ADDRESS; la respuesta de podinfo.example/version contiene 6.16.0 y la de next.podinfo.example/version contiene 6.17.0. Para ver cómo se ve un Ingress sano, el tutorial imprime «Hello, world!» con «Version: 1.0.0» en la ruta / y «Version: 2.0.0» en /v2; si ambos hosts devuelven la misma versión, revisa que cada regla apunte a su propio Service. Sirve para: es la entrada pública de tu proyecto en el cluster; el paso 9 la trae al overlay de cada entorno.",
+   "chequeo": {
+    "tipo": "laboratorio",
+    "url": "https://v1-33.docs.kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/",
+    "obtenido_con": "q-030",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«minikube addons enable ingress»; salida esperada «Hello, world! Version: 1.0.0» y, en /v2, «Hello, world! Version: 2.0.0»",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.8,
+    "practica": 2.2
+   }
+  },
+  {
+   "n": 9,
+   "etapa": 3,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Empaquetar tus manifiestos en una base y overlays por entorno con Kustomize.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+     "tipo": "articulo",
+     "titulo": "Declarative Management of Kubernetes Objects Using Kustomize",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 29,
+     "costo_usd": 0,
+     "por_que": "Agrega: kustomization.yaml, bases y overlays, `namePrefix`, `images` con `newTag`, parches (`increase_replicas.yaml`), `kubectl kustomize` y `kubectl apply -k`. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-031",
+     "tramo": "página completa, 2,940 palabras"
+    }
+   ],
+   "practica": "Haz (~2.0 h): (a) Reorganiza `k8s/` en `k8s/base/` (con su `kustomization.yaml` que lista todos tus archivos: deployment, service, configmap, secret, pvc, ingress, podinfo-next, tester) y dos overlays, `k8s/overlays/dev` y `k8s/overlays/prod` (~0.7 h). (b) En prod: `namePrefix: prod-`, `images` con `newTag: 6.17.0` para stefanprodan/podinfo y un parche `increase_replicas.yaml` que pone 3 réplicas (~0.6 h). (c) En dev: solo `namePrefix: dev-` (~0.1 h). (d) Mira `kubectl kustomize k8s/overlays/prod` y `kubectl kustomize k8s/overlays/dev`; borra lo creado a mano con `kubectl delete -f k8s/base` (cada archivo) y aplica el overlay dev con `kubectl apply -k k8s/overlays/dev` (~0.4 h). (e) Commit y push (~0.2 h). Comprueba: con una base que tenga solo el Deployment podinfo (2 réplicas) y el Service podinfo, `kubectl kustomize k8s/overlays/prod` imprime dos objetos, Service prod-podinfo y Deployment prod-podinfo, con replicas: 3, image: stefanprodan/podinfo:6.17.0 y el selector del Service todavía app: podinfo (el prefijo no toca los selectores). Con tu base completa, ningún recurso de la salida de prod conserva el nombre sin prefijo prod-. Tras `kubectl apply -k k8s/overlays/dev`, `kubectl get deploy` muestra dev-podinfo con READY 2/2. Sirve para: separa lo común de lo que cambia por entorno; el CI del paso 12 aplicará el overlay dev.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "calculado con `kubectl kustomize` de kubectl 1.29.2 (Kustomize v5.0.4) sobre una base de Deployment+Service y un overlay prod con namePrefix prod-, images newTag 6.17.0 y un parche de 3 réplicas: la salida trae Service prod-podinfo (selector app: podinfo) y Deployment prod-podinfo (replicas: 3, image: stefanprodan/podinfo:6.17.0)"
+   },
+   "horas": {
+    "estudio": 0.48,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 10,
+   "etapa": 3,
+   "conceptos": [
+    "c14",
+    "c10"
+   ],
+   "objetivo": "Escalar réplicas automáticamente según CPU y declarar el autoscaler en tu repositorio.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+     "tipo": "articulo",
+     "titulo": "Horizontal Pod Autoscaling",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 32,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo calcula réplicas el HPA a partir del uso de CPU frente a lo pedido (requests), cuándo sube y baja y por qué necesita metrics-server. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-031",
+     "tramo": "Intro, How does a HorizontalPodAutoscaler work?, Algorithm details, Pod readiness and autoscaling metrics, API object, Autoscaling during rolling update, Support for resource metrics y Container resource metrics (≈3,200 palabras)"
+    },
+    {
+     "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/",
+     "tipo": "articulo",
+     "titulo": "HorizontalPodAutoscaler Walkthrough",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 26,
+     "costo_usd": 0,
+     "por_que": "Agrega: crear el HPA con `kubectl autoscale`, generar carga y ver subir y bajar las réplicas, y el HPA declarativo `autoscaling/v2`. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-031",
+     "tramo": "página completa, 2,648 palabras",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2.0 h): (a) Con `minikube addons enable metrics-server` activo, sigue https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/ desde crear php-apache hasta ver que bajan las réplicas al quitar la carga (~1.0 h de trabajo; las esperas no cuentan). (b) Sin copiar de la página, escribe `k8s/base/hpa.yaml` (autoscaling/v2) para tu Deployment podinfo: mínimo 2, máximo 5, objetivo 60% de CPU; agrégalo a la base (~0.6 h). (c) Aplica el overlay dev y corre `kubectl get hpa` (~0.2 h). (d) Commit y push (~0.2 h). Comprueba: en el laboratorio, la columna TARGET sube por encima de 50% con carga y REPLICAS pasa de 1 a más de 1; al quitarla vuelve a 1 (la página lo describe con la tabla «php-apache Deployment/php-apache/scale 0% / 50% 1 10 1»). En tu HPA, `kubectl get hpa` muestra MINPODS 2, MAXPODS 5 y un TARGET con denominador 60% (solo puede calcular porcentaje porque en el paso 6 pusiste requests de CPU; si ves <unknown>, revisa metrics-server y esos requests). Sirve para: es la sección de escalado de tu repositorio y una prueba de lo hecho en los pasos 3 (Deployment) y 6 (requests).",
+   "chequeo": {
+    "tipo": "laboratorio",
+    "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/",
+    "obtenido_con": "q-031",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«minikube addons enable metrics-server», «kubectl autoscale deployment php-apache --cpu=50% --min=1 --max=10» y la fila «php-apache Deployment/php-apache/scale 0% / 50% 1 10 1 18s»",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.97,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 11,
+   "etapa": 4,
+   "conceptos": [
+    "c15",
+    "c6",
+    "c9",
+    "c10"
+   ],
+   "objetivo": "Diagnosticar por qué una app desplegada no responde, usando solo lo que el cluster te dice.",
+   "recursos": [
+    {
+     "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+     "tipo": "articulo",
+     "titulo": "Debug Pods",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 13,
+     "costo_usd": 0,
+     "por_que": "Agrega: el orden para diagnosticar un Pod (Pending, Waiting, que se reinicia) y revisar Services y EndpointSlices. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-032",
+     "tramo": "página completa, 1,255 palabras"
+    },
+    {
+     "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+     "tipo": "articulo",
+     "titulo": "Debug Running Pods",
+     "autor": "Kubernetes Authors",
+     "idioma": "en",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: leer los eventos de un Pod que no se programa y el contenedor efímero de depuración; no repite `describe`, `logs` ni `exec` del módulo 3. · Autoridad: documentación oficial del proyecto Kubernetes; el pie de la página dice «© 2026 The Kubernetes Authors» (visto en la misma página). Es la base declarada de la ruta (la mayoría de los pasos citan tramos de kubernetes.io).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-032",
+     "tramo": "«Example: debugging Pending Pods», «Debugging with an ephemeral debug container» y «Example debugging using ephemeral containers» (≈1,141 palabras)",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2.1 h): sobre tu overlay dev, rompe tu propio despliegue de tres maneras, una a la vez, y diagnostica cada una sin mirar la solución (restaura con `kubectl rollout undo` o con el archivo de git entre una y otra). Falla 1: cambia la imagen a stefanprodan/podinfo:6.16.O (letra O) y aplica (~0.5 h). Falla 2: cambia el selector del Service a app: podinf (~0.4 h). Falla 3: pon en el Deployment resources.requests.cpu y resources.limits.cpu en \"100\" (cien núcleos) (~0.5 h). Para cada una escribe en `docs/depuracion.md`: síntoma exacto (la columna STATUS o la que cambió), comando que mostró la causa (por ejemplo `kubectl describe pod`, `kubectl get endpointslices -l kubernetes.io/service-name=podinfo`, `kubectl rollout status`) y el arreglo (~0.4 h). Restaura todo, commit y push (~0.3 h). Comprueba: Falla 1: aparece un Pod nuevo con STATUS ErrImagePull y luego ImagePullBackOff mientras los viejos siguen Running, y `kubectl rollout status` no termina. Falla 2: el Service sigue existiendo pero `kubectl get endpointslices -l kubernetes.io/service-name=podinfo` ya no lista ninguna IP y el curl desde el Pod tester falla. Falla 3: el Pod nuevo queda en STATUS Pending y `kubectl describe pod` muestra en Events un FailedScheduling. Tu tabla debe nombrar esos tres síntomas y la causa de cada uno; si una de tus filas dice solo «no funcionaba», no cuenta. Sirve para: es `docs/depuracion.md`, la guía de fallas de tu repositorio, y vuelve a poner a prueba el Service (paso 4), las sondas y requests (paso 6) y el rollout (paso 3) sin ninguna guía.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "criterio observable escrito en la práctica; FailedScheduling está en la salida de eventos de https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/ («Warning FailedScheduling pod (nginx-deployment-1370807587-fz9sd) failed to fit in any node», leída con curl) y el comando de EndpointSlices copiado de https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/ (abierta con curl). Los STATUS ErrImagePull/ImagePullBackOff son los estados estándar de Kubernetes para una imagen que no se descarga; no los vi impresos en las páginas citadas."
+   },
+   "horas": {
+    "estudio": 0.4,
+    "practica": 2.1
+   }
+  },
+  {
+   "n": 12,
+   "etapa": 4,
+   "conceptos": [
+    "c16",
+    "c5"
+   ],
+   "objetivo": "Entregar el repositorio con una prueba automática en GitHub Actions que levanta un cluster, despliega y comprueba la app.",
+   "recursos": [
+    {
+     "url": "https://docs.github.com/en/actions/get-started/quickstart",
+     "tipo": "articulo",
+     "titulo": "Quickstart for GitHub Actions",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: dónde vive un workflow (`.github/workflows/*.yml`), `on: [push]`, `jobs`, `steps` y `actions/checkout`, y cómo ver la ejecución en la pestaña Actions. · Autoridad: documentación oficial de GitHub, dominio docs.github.com (la propia página se titula «GitHub Docs»).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-036",
+     "tramo": "página completa, 1,135 palabras"
+    }
+   ],
+   "practica": "Haz (~2.8 h): (a) Lee el README de la acción que crea clusters kind en https://github.com/helm/kind-action (~0.15 h) y, sin plantilla, escribe `.github/workflows/k8s.yml`: en cada push, un job en ubuntu-latest que haga checkout, cree un cluster con `helm/kind-action@v1`, aplique `kubectl apply -k k8s/overlays/dev`, espere `kubectl rollout status deployment/dev-podinfo --timeout=120s` y corra una prueba de humo a tu elección: (i) `kubectl port-forward service/dev-podinfo 8080:80 &` y `curl --fail localhost:8080/healthz`, (ii) lo mismo con /version y verificar que contenga 6.16.0, o (iii) escalar a 3 réplicas y esperar `rollout status` (~1.15 h). (b) Empuja, mira la ejecución en la pestaña Actions de tu repositorio y arregla hasta ver una verde; luego rompe a propósito la prueba (por ejemplo /nope con `curl --fail`) en una rama y comprueba que sale roja (~0.5 h). (c) Pide a una persona que no vio tu trabajo que clone el repositorio en otra máquina y siga solo tu README en un cluster nuevo (`minikube delete`, `minikube start`, `kubectl apply -k k8s/overlays/dev`); anota dónde se atoró y corrige el README (~0.5 h). (d) Agrega al README una sección «Qué aprendí / qué cambiaría» de 5 a 8 líneas y la tabla de qué hace cada archivo (~0.5 h). Comprueba: abre la pestaña Actions de tu repositorio en una ventana privada: la última ejecución en main tiene la marca verde y la rama rota tiene la roja (`curl --fail` sale con código 22 ante un 404). La persona que lo probó debe reportar, tras `kubectl apply -k k8s/overlays/dev`, `kubectl get deploy` con dev-podinfo READY 2/2 y el curl a /version con 6.16.0; si reporta otra cosa o más de 15 minutos, tu README falló. Así se ve un ejemplo ya publicado por alguien de tu nivel, que escribe «Every push builds the image, spins up a real kind cluster in GitHub Actions, deploys the app and runs end-to-end tests»: https://github.com/AmanMasood/kubernetes-deployment Sirve para: es la entrega de tu proyecto a otros desarrolladores que clonen el repositorio, y la reflexión corta queda en el README además del repositorio.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://github.com/AmanMasood/kubernetes-deployment",
+    "obtenido_con": "q-037",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Every push builds the image, spins up a real kind cluster in GitHub Actions, deploys the app and runs end-to-end tests. Those tests cover scaling, self-healing, a rolling update and a rollback.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.18,
+    "practica": 2.8
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "Docker (ya sabido)",
+    "minikube start",
+    "kubectl get nodes / get po -A",
+    "minikube stop"
+   ],
+   "visto_en": [
+    "Docker: nivel de entrada de la persona",
+    "paso 1 · minikube start, sección 1 Installation y 2 Start your cluster",
+    "paso 1 · minikube start, sección 3 Interact with your cluster: `kubectl get po -A`",
+    "paso 1: `minikube stop` no lo enseña ningún recurso; se pide su ayuda (`minikube stop --help`); lo mismo para el reinicio"
+   ],
+   "pide": "Nada de otros pasos. Riesgo conocido: `minikube stop` no está en la página citada; es el verbo opuesto a `minikube start` y se dice en la práctica."
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "kubectl create deployment",
+    "kubectl get",
+    "kubectl proxy + curl al Pod",
+    "kubectl logs / exec / describe",
+    "kubectl delete pod"
+   ],
+   "visto_en": [
+    "paso 2 · módulo 2 Deploy an app (`kubectl create deployment`, `kubectl get deployments`, `kubectl proxy`)",
+    "paso 2 · módulo 3 (`kubectl get pods`, `describe`, `logs`, `exec`, curl por proxy a `.../pods/$POD_NAME:8080/proxy/`)",
+    "`kubectl delete pod`: ninguna página de los pasos 1–2 lo enseña; la práctica remite a `kubectl delete --help`"
+   ],
+   "pide": "El módulo 3 usa el puerto 8080 de su app de ejemplo; la práctica cambia a 9898 (puerto de podinfo, visto en kustomize/deployment.yaml de podinfo)."
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "YAML de Deployment",
+    "kubectl apply -f",
+    "kubectl rollout status / undo",
+    "kubectl describe deployment",
+    "git add / commit / push",
+    "cuenta de GitHub y repositorio"
+   ],
+   "visto_en": [
+    "paso 3 · Deployments, «Creating a Deployment» (`kubectl apply -f`) y «Rolling Back a Deployment» (`kubectl rollout undo`, `kubectl rollout status`)",
+    "paso 3 · Quickstart for repositories (crear repositorio, `git add README.md && git commit`, `git push --set-upstream origin HEAD`)",
+    "cuenta de GitHub: guía enlazada en la práctica (436 palabras, leída con curl); `kubectl delete deployment` como en el paso 2"
+   ],
+   "pide": "Escribir un Deployment de 2 réplicas: la página trae el YAML de ejemplo con replicas, selector y plantilla; no hay ejercicios numerados."
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "YAML de Service",
+    "selector y labels",
+    "ClusterIP, NodePort",
+    "DNS de Service",
+    "minikube service",
+    "kubectl get endpointslices",
+    "Deployment tester con curl"
+   ],
+   "visto_en": [
+    "paso 4 · Service, «Defining a Service», «Service type», «Discovering services» (DNS)",
+    "paso 4 · Service, sección «EndpointSlices»",
+    "paso 1 · minikube start, sección Deploy applications (`minikube service hello-minikube`)",
+    "paso 3 · Deployment YAML (para el tester)",
+    "paso 4 · video min 2:24:13–2:49:52 (conectar dos Deployments por nombre de Service)"
+   ],
+   "pide": "Dos Deployments conectados por nombre; sin ejercicios numerados."
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "ConfigMap con envFrom",
+    "Secret en base64 con echo -n",
+    "montaje de Secret como volumen",
+    "kubectl exec ... cat / printenv"
+   ],
+   "visto_en": [
+    "paso 5 · ConfigMaps, «Using Configmaps as environment variables»",
+    "paso 5 · Distribute Credentials Securely Using Secrets (`echo -n 'my-app' | base64`, `mountPath: /etc/secret-volume`, `readOnly: true`)",
+    "paso 2 · `kubectl exec`"
+   ],
+   "pide": "Secret con una clave y un volumen de solo lectura: la página de Secrets monta dos archivos; el mismo patrón con una clave."
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "readinessProbe/livenessProbe httpGet",
+    "requests y limits",
+    "kubectl get endpointslices",
+    "proxy a /panic",
+    "namespace mem-example"
+   ],
+   "visto_en": [
+    "paso 6 · Probes, «HTTP probes», «Configuration fields»",
+    "paso 6 · Assign Memory Resources (requests, limits, `kubectl create namespace mem-example`)",
+    "paso 4 · EndpointSlices",
+    "paso 2 · `kubectl proxy`"
+   ],
+   "pide": "El laboratorio de memoria usa la imagen polinux/stress y Pods memory-demo, memory-demo-2 y memory-demo-3; solo se usa memory-demo-2 (OOMKilled). Es de nivel principiante y solo pide `kubectl apply -f`, `get` y `delete`."
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "PersistentVolumeClaim",
+    "StorageClass por defecto",
+    "volumeMounts",
+    "/store de podinfo por proxy",
+    "emptyDir"
+   ],
+   "visto_en": [
+    "paso 7 · Persistent Volumes, «Provisioning», «Binding», «Claims As Volumes», «Class»",
+    "paso 7 · Configure a Pod to Use a PersistentVolume for Storage",
+    "paso 2 · proxy de la API",
+    "emptyDir: aparece en kustomize/deployment.yaml de podinfo (verificado con WebFetch); no hay recurso de la ruta que lo enseñe, se da escrito en la práctica"
+   ],
+   "pide": "El tutorial crea un PV hostPath a mano; la práctica usa solo la parte del PersistentVolumeClaim con la StorageClass por defecto, que la página de Persistent Volumes explica en «Provisioning»."
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "Ingress YAML",
+    "minikube addons enable ingress",
+    "curl --resolve",
+    "minikube tunnel",
+    "Deployment y Service adicionales"
+   ],
+   "visto_en": [
+    "paso 8 · Ingress, «The Ingress resource», «Name based virtual hosting»",
+    "paso 8 · tutorial de Ingress en minikube (`minikube addons enable ingress`, `curl --resolve`, `minikube tunnel`)",
+    "pasos 3–4 · Deployment y Service"
+   ],
+   "pide": "El tutorial usa host hello-world.example y las rutas / y /v2; la práctica cambia a dos hosts con la misma técnica."
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "kustomization.yaml",
+    "namePrefix",
+    "images/newTag",
+    "parche de réplicas",
+    "kubectl kustomize",
+    "kubectl apply -k"
+   ],
+   "visto_en": [
+    "paso 9 · Kustomize: `namePrefix: dev-`, `images` con `newTag`, parche `increase_replicas.yaml`, `kubectl kustomize ./`, `kubectl apply -k`"
+   ],
+   "pide": "Usa overlay con `resources: - ../../base`, que la página enseña en su sección de bases y overlays."
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "metrics-server",
+    "kubectl autoscale",
+    "HPA autoscaling/v2",
+    "requests de CPU",
+    "kubectl run con busybox"
+   ],
+   "visto_en": [
+    "paso 10 · HPA Walkthrough (`minikube addons enable metrics-server`, `kubectl autoscale deployment php-apache --cpu=50% --min=1 --max=10`, `kubectl run -i --tty load-generator --rm --image=busybox:1.28`)",
+    "paso 6 · requests de CPU",
+    "paso 10 · HPA, «How does a HorizontalPodAutoscaler work?»"
+   ],
+   "pide": "El tutorial pide metrics-server, php-apache y un generador de carga con busybox; solo requiere los pasos anteriores."
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "describe pod",
+    "eventos FailedScheduling",
+    "EndpointSlices por servicio",
+    "rollout undo",
+    "docs/depuracion.md"
+   ],
+   "visto_en": [
+    "paso 11 · Debug Pods (`kubectl get endpointslices -l kubernetes.io/service-name=${SERVICE_NAME}`)",
+    "paso 11 · Debug Running Pods, «Example: debugging Pending Pods» (evento FailedScheduling)",
+    "paso 2 · `kubectl describe`",
+    "paso 3 · `kubectl rollout undo`"
+   ],
+   "pide": "Nada nuevo: usa lo de los pasos 3, 4 y 6."
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "workflow en .github/workflows",
+    "on: push",
+    "helm/kind-action@v1",
+    "kubectl apply -k",
+    "kubectl rollout status",
+    "kubectl port-forward",
+    "curl --fail"
+   ],
+   "visto_en": [
+    "paso 12 · Quickstart for GitHub Actions (`.github/workflows`, `on: [push]`, `actions/checkout`, pestaña Actions)",
+    "paso 12 · README de helm/kind-action, leído dentro de la práctica (`uses: helm/kind-action@v1`, `runs-on: ubuntu-latest`)",
+    "paso 9 · `kubectl apply -k`",
+    "paso 3 · `kubectl rollout status`",
+    "paso 1 · minikube start, sección Deploy applications (`kubectl port-forward service/hello-minikube 7080:8080`)",
+    "`curl --fail`: no hay recurso de la ruta que lo enseñe; está escrito en la práctica con su efecto (código de salida 22 ante un 404)"
+   ],
+   "pide": "Escribir un workflow sin plantilla: el quickstart muestra los campos on, jobs, steps y checkout; el README de kind-action muestra el paso del cluster."
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "Kubernetes Crash Course for Absolute Beginners [NEW]",
+   "ideas": [
+    "Por qué un orquestador sobre contenedores",
+    "Arquitectura: control plane y nodos",
+    "Componentes principales (Node, Pod, Service, ConfigMap, Volume, Deployment) a nivel de visión general"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: es la visión general; ninguna otra explicación en video; los pasos 2–10 piden YAML, comandos y comportamiento que el video no cubre"
+  },
+  {
+   "paso": 1,
+   "recurso": "minikube start",
+   "ideas": [
+    "Instalar minikube",
+    "minikube start",
+    "kubectl get po -A",
+    "minikube service y port-forward"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a las secciones 1–4; la sección de Ingress del final se omite (la cubre el paso 8)"
+  },
+  {
+   "paso": 2,
+   "recurso": "Learn Kubernetes Basics · módulo 2: Using kubectl to Create a Deployme",
+   "ideas": [
+    "Deployment como objeto",
+    "kubectl create deployment",
+    "kubectl proxy"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 2,
+   "recurso": "Learn Kubernetes Basics · módulo 3: Viewing Pods and Nodes",
+   "ideas": [
+    "Pod y Nodo",
+    "get/describe/logs/exec",
+    "acceso a un Pod por el proxy"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 3,
+   "recurso": "Deployments",
+   "ideas": [
+    "Deployment en YAML",
+    "actualización, rollout y rollback",
+    "escalado"
+   ],
+   "ya_explicadas": [
+    "Deployment como objeto y creación (módulo 2 del paso 2)"
+   ],
+   "accion": "ninguna: se mantiene «Creating a Deployment» porque agrega el YAML y `kubectl apply -f`; el módulo 2 solo usó el comando imperativo"
+  },
+  {
+   "paso": 3,
+   "recurso": "Quickstart for repositories",
+   "ideas": [
+    "Crear repositorio",
+    "commit y push"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 4,
+   "recurso": "Service",
+   "ideas": [
+    "Service, selector y puertos",
+    "ClusterIP, NodePort, LoadBalancer",
+    "DNS y variables de entorno",
+    "EndpointSlices"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado: se omiten Services without selectors, ExternalName y External IPs"
+  },
+  {
+   "paso": 4,
+   "recurso": "Kubernetes Course - Full Beginners Tutorial (Containerize Your Apps!)",
+   "ideas": [
+    "YAML de Service (breve)",
+    "dos Deployments conectados por nombre de Service",
+    "resolución de nombres"
+   ],
+   "ya_explicadas": [
+    "Service y su YAML (explicado por el artículo anterior)"
+   ],
+   "accion": "tramo recortado a 2:24:13–2:49:52 (el resto del video repetía Deployment, rolling update y NodePort de pasos anteriores); queda como demostración de la conexión entre Deployments"
+  },
+  {
+   "paso": 5,
+   "recurso": "ConfigMaps",
+   "ideas": [
+    "ConfigMap",
+    "uso como variables y como archivos",
+    "actualización"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 5,
+   "recurso": "Distribute Credentials Securely Using Secrets",
+   "ideas": [
+    "Secret en base64",
+    "montaje como archivos y variables"
+   ],
+   "ya_explicadas": [
+    "Montar un ConfigMap como volumen (parecido, pero la idea nueva es el Secret y su base64)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 6,
+   "recurso": "Liveness, Readiness, and Startup Probes",
+   "ideas": [
+    "Tipos de sonda",
+    "cuándo usar cada una",
+    "campos de configuración",
+    "sondas HTTP y TCP"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado: sin gRPC probes"
+  },
+  {
+   "paso": 6,
+   "recurso": "Assign Memory Resources to Containers and Pods",
+   "ideas": [
+    "requests y limits de memoria",
+    "OOMKilled"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 7,
+   "recurso": "Persistent Volumes",
+   "ideas": [
+    "PV, PVC y StorageClass",
+    "aprovisionamiento dinámico",
+    "modos de acceso",
+    "reclaiming"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a lo que sirve a un desarrollador (sin expansión, snapshots, bloques ni clonación)"
+  },
+  {
+   "paso": 7,
+   "recurso": "Configure a Pod to Use a PersistentVolume for Storage",
+   "ideas": [
+    "PV hostPath → PVC → Pod"
+   ],
+   "ya_explicadas": [
+    "PVC y su binding (explicado por el concepto)"
+   ],
+   "accion": "ninguna: es el recorrido práctico de lo explicado, función laboratorio"
+  },
+  {
+   "paso": 8,
+   "recurso": "Ingress",
+   "ideas": [
+    "Ingress y reglas",
+    "path types",
+    "IngressClass",
+    "hosts virtuales"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 8,
+   "recurso": "Set up Ingress on Minikube with the NGINX Ingress Controller (document",
+   "ideas": [
+    "Activar ingress en minikube",
+    "curl --resolve",
+    "segunda ruta"
+   ],
+   "ya_explicadas": [
+    "Qué es un Ingress (concepto del recurso anterior)"
+   ],
+   "accion": "ninguna: es el laboratorio de lo explicado"
+  },
+  {
+   "paso": 9,
+   "recurso": "Declarative Management of Kubernetes Objects Using Kustomize",
+   "ideas": [
+    "kustomization",
+    "bases y overlays",
+    "namePrefix, images, parches"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 10,
+   "recurso": "Horizontal Pod Autoscaling",
+   "ideas": [
+    "Cómo calcula el HPA",
+    "métricas de recursos"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado: sin comportamiento configurable, custom metrics ni escalado a cero"
+  },
+  {
+   "paso": 10,
+   "recurso": "HorizontalPodAutoscaler Walkthrough",
+   "ideas": [
+    "kubectl autoscale",
+    "carga y escalado",
+    "HPA v2 declarativo"
+   ],
+   "ya_explicadas": [
+    "cómo calcula el HPA (resumen del tutorial)"
+   ],
+   "accion": "ninguna: laboratorio"
+  },
+  {
+   "paso": 11,
+   "recurso": "Debug Pods",
+   "ideas": [
+    "orden de diagnóstico de Pods",
+    "Pending, Waiting, Services"
+   ],
+   "ya_explicadas": [
+    "`kubectl describe pod` (módulo 3)"
+   ],
+   "accion": "ninguna: la página trae el orden y los casos, no el verbo"
+  },
+  {
+   "paso": 11,
+   "recurso": "Debug Running Pods",
+   "ideas": [
+    "eventos de un Pod Pending",
+    "contenedor efímero"
+   ],
+   "ya_explicadas": [
+    "describe, logs, exec (módulo 3 del paso 2)"
+   ],
+   "accion": "tramo recortado: se quitaron «Using kubectl describe pod», «Examining pod logs» y «Debugging with container exec» porque el módulo 3 ya los enseñó"
+  },
+  {
+   "paso": 12,
+   "recurso": "Quickstart for GitHub Actions",
+   "ideas": [
+    "workflow, on, jobs, steps",
+    "actions/checkout",
+    "ver ejecuciones"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  }
+ ],
+ "horas_totales": 34.4,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "Kubernetes full course for beginners developers hands-on",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ETD_AfgG1JU",
+    "https://www.youtube.com/@Shubhamgourtech",
+    "https://www.youtube.com/watch?v=uqAZKGeIJ4A",
+    "https://www.youtube.com/playlist?list=PLaSgAnUP3OoDUcZV6YRQG-piL0xcHGzG8",
+    "https://www.youtube.com/watch?v=_4uQI4ihGVU",
+    "https://www.youtube.com/watch?v=kTp5xUtcalw",
+    "https://www.youtube.com/playlist?list=PLl4APkPHzsUUOkOv3i62UidrLmSB8DcGC",
+    "https://www.youtube.com/watch?v=_Ymu0M5X_SU",
+    "https://www.youtube.com/watch?v=avVciVV5f5o",
+    "https://www.youtube.com/playlist?list=PLy7NrYWoggjziYQIDorlXjTvvwweTYoNC"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "Introduction to Kubernetes free course LFS158 Linux Foundation",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://training.linuxfoundation.org/resources/free-courses/introduction-to-kubernetes/",
+    "https://training.linuxfoundation.org/linux-courses/system-administration-training/introduction-to-kubernetes%20",
+    "https://www.linuxfoundation.org/press/press-release/the-linux-foundation-cncf-and-edx-org-announce-new-free-intro-to-kubernetes-course?hs_amp=true",
+    "https://training.linuxfoundation.org/linux-courses/system-administration-training/introduction-to-kubernetes",
+    "https://training.linuxfoundation.org/ja/resources/free-courses/introduction-to-kubernetes/",
+    "https://training.linuxfoundation.org/training/introduction-to-kubernetes/",
+    "https://www.cncf.io/announcement/2017/07/10/linux-foundation-cncf-edx-org-announce-new-free-intro-to-kubernetes-course",
+    "https://www.cncf.io/announcements/2017/07/10/linux-foundation-cncf-edx-org-announce-new-free-intro-to-kubernetes-course/",
+    "https://training.linuxfoundation.org/ja/training/introduction-to-kubernetes/?lid=axmt8lvbjbl8",
+    "https://training.linuxfoundation.org/linux-courses/system-administration-training/kubernetes-fundamentals",
+    "https://edx.org/es/course/introduction-kubernetes-linuxfoundationx-lfs158x",
+    "https://gist.github.com/misho-kr/0e85a7d4068276d64d53c781f2e86fe6",
+    "https://training.linuxfoundation.org/training/introduction-to-kubernetes-lfs158-jp/",
+    "https://www.credly.com/org/the-linux-foundation/badge/lfs158-introduction-to-kubernetes",
+    "https://training.linuxfoundation.org/courses/kubernetes-fundamentals/",
+    "https://www.linuxfoundation.org/press/press-release/the-linux-foundation-cncf-and-edx-org-announce-new-free-intro-to-kubernetes-course",
+    "https://www.linux.com/?p=473533",
+    "https://appdevelopermagazine.com/introduction-to-kubernetes-from-the-linux-foundation-released/amp/"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "kind quick start create cluster kubectl install",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kind.sigs.k8s.io/docs/user/quick-start/",
+    "https://kind.sigs.k8s.io/",
+    "https://kind.sigs.k8s.io/docs/user/working-offline/",
+    "https://kind.sigs.k8s.io/docs/user/configuration/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/create-cluster/cluster-intro/",
+    "https://v1-36.docs.kubernetes.io/blog/2020/05/21/wsl-docker-kubernetes-on-the-windows-desktop/",
+    "https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/",
+    "https://kind.sigs.k8s.io/docs/user/using-wsl2/",
+    "https://kubernetes.io/docs/setup/learning-environment/",
+    "https://v1-35.docs.kubernetes.io/docs/setup/learning-environment/"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "TechWorld with Nana Kubernetes Tutorial for Beginners full course",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/channel/UCdngmbVKX1Tgre699-XLlUA",
+    "https://www.youtube.com/watch?v=Krpb44XR0bk",
+    "https://www.youtube.com/c/techworldwithnana",
+    "https://m.youtube.com/watch?v=s_o8dwzRlu4&pp=ygUGI3Jjazhz",
+    "https://m.youtube.com/watch?v=pDrjQWo3CxI&pp=ygUGI2NrYTIw",
+    "https://www.youtube.com/watch?v=eYPUUkFZ2hw",
+    "https://www.youtube.com/playlist?list=PLy7NrYWoggjziYQIDorlXjTvvwweTYoNC",
+    "https://www.youtube.com/@TechWorldwithNana/videos",
+    "https://www.youtube.com/watch?v=dtNeuZRcyB8",
+    "https://www.youtube.com/playlist?list=UUdngmbVKX1Tgre699-XLlUA"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "freeCodeCamp Kubernetes course full beginners tutorial containerize your apps",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=d6WC5n9G_sM",
+    "https://www.youtube.com/watch?v=kTp5xUtcalw",
+    "https://www.youtube.com/watch?v=IluVqhoCChw",
+    "https://www.youtube.com/watch?v=Wf2eSG3owoA",
+    "https://www.youtube.com/@Shubhamgourtech",
+    "https://www.youtube.com/watch?v=ETD_AfgG1JU",
+    "https://youtube.com/watch?pp=ygUPI2Jhc2ljc29mZG9ja2Vy&v=XuSQU5Grv1g",
+    "https://m.youtube.com/watch?pp=ygUJI2ZpbGV6ZXJh&v=X48VuDVv0do",
+    "https://www.youtube.com/watch?v=LGHNDuyOmkY",
+    "https://www.youtube.com/watch?v=_4uQI4ihGVU"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "Kubernetes tutorials kubernetes-basics deploy an app interactive tutorial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/",
+    "https://kubernetes.io/docs/tutorials/",
+    "https://v1-33.docs.kubernetes.io/docs/tutorials/kubernetes-basics/",
+    "https://v1-35.docs.kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/",
+    "https://v1-36.docs.kubernetes.io/docs/tutorials/kubernetes-basics/",
+    "https://v1-33.docs.kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/",
+    "https://kubernetes.io/docs/tasks/run-application/run-stateless-application-deployment/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/",
+    "https://kubernetes.io/docs/home/?path=users&amp=&persona=app-developer&amp=&level=foundational"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "Microsoft Learn Introduction to Kubernetes module learning path",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://learn.microsoft.com/ms-my/training/modules/intro-to-kubernetes/?ns-enrollment-type=Collection",
+    "https://learn.microsoft.com/en-au/training/paths/intro-to-kubernetes-on-azure/",
+    "https://learn.microsoft.com/en-us/training/modules/intro-to-kubernetes/",
+    "https://learn.microsoft.com/en-us/training/paths/deploy-manage-containers-azure-kubernetes-service/",
+    "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-start-here",
+    "https://learn.microsoft.com/en-us/azure/aks/get-started-kubernetes",
+    "https://learn.microsoft.com/en-us/answers/questions/2114234/kubernetes",
+    "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-kubernetes-service/?WT.mc_id=api_CatalogApi",
+    "https://learn.microsoft.com/en-us/azure/aks/get-started-aks",
+    "https://learn.microsoft.com/en-us/training/modules/plan-azure-kubernetes-service-deployment/"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "Kubernetes and Cloud Native Associate KCA exam price CKAD exam price",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/",
+    "https://training.linuxfoundation.org/cyber-week-2026/",
+    "https://training.linuxfoundation.org/cloud-containers/?sv1=affiliate&sv_campaign_id=572811&awc=85919_1789730467_f06b3019adb391fe162e162121544576",
+    "https://training.linuxfoundation.org/cyber-week-2026-cncf/?amp=",
+    "https://training.linuxfoundation.org/cloud-containers/",
+    "https://training.linuxfoundation.org/osseu-2026/",
+    "https://training.linuxfoundation.org/full-catalog/",
+    "https://training.linuxfoundation.org/kcna24/",
+    "https://training.linuxfoundation.org/certification-catalog/",
+    "https://training.linuxfoundation.org/certification/kyverno-certified-associate-kca/"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "free Kubernetes course developers lessons Helm ConfigMap Ingress hands-on no signup",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://training.linuxfoundation.org/linux-courses/system-administration-training/kubernetes-fundamentals",
+    "https://training.linuxfoundation.org/courses/kubernetes-fundamentals/",
+    "https://www.udemy.com/course/kubernetes-zero-to-hero-hands-on-with-real-projects-2026/",
+    "https://training.linuxfoundation.org/training/kubernetes-fundamentals/",
+    "https://www.udemy.com/course/kubernetesmastery/",
+    "https://www.udemy.com/kubernetesmastery",
+    "https://www.udemy.com/course/kubernetes-masterclass-for-beginners/",
+    "https://www.udemy.com/course/kubernetes-training-learn-kubernetes-from-zero-to-cloud/",
+    "https://www.udemy.com/course/kubernetes-beyond-the-basics-with-hands-on-labs/",
+    "https://github.com/gerassimos/kgs",
+    "https://www.udemy.com/course/mastering-kubernetes-administration-from-intro-to-advanced/?quantity=1",
+    "https://www.udemy.com/course/helm-the-kubernetes-package-manager-hands-on-course/",
+    "https://golinuxcloud.com/kubernetes-tutorial/",
+    "https://www-cloudfront-alias.coursera.org/learn/packt-practical-kubernetes-beyond-cka-and-ckad-hands-on-ilp9u",
+    "https://www.educative.io/courses/kubernetes-in-practice?aff=xvXa",
+    "https://www.freecodecamp.org/news/master-kubernetes-through-production-ready-practice/",
+    "https://www.udemy.com/course/hands-on-introduction-to-orchestration-with-kubernetes/",
+    "https://www.udemy.com/course/learn-kubernetes-cli-by-example-hands-on-labs/",
+    "https://www.udemy.com/course/hands-on-kubernetes-mastering-the-fundamentals/"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "free self-paced Kubernetes course online lessons chapters open to all no account required",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.ibm.com/cloud/kubernetes-service/kubernetes-tutorials",
+    "https://www.simplilearn.com/learn-kubernetes-basics-free-course-skillup",
+    "https://www.simplilearn.com/learn-kubernetes-basics-free-course-skillup?tag=docker",
+    "https://reed.co.uk/courses/kubernetes-for-beginners/349571",
+    "https://www.udemy.com/course/kubernetesmastery/",
+    "https://www.simplilearn.com/skillup-free-online-courses/kubernetes",
+    "https://classcentral.com/report/?p=85069",
+    "https://github.com/gerassimos/kgs",
+    "https://blogs.vmware.com/tanzu/introducing-kubernetes-academy-brought-to-you-by-vmware-a-free-cloud-native-education-platform/",
+    "https://training.linuxfoundation.org/courses/kubernetes-fundamentals/",
+    "https://www.mygreatlearning.com/academy/courses/6002906/52050",
+    "https://www.udemy.com/course/kubernetes-for-absolute-beginners/",
+    "https://www.udemy.com/learn-kubernetes/",
+    "https://coddy.tech/landing/kubernetes",
+    "https://hackr.io/tutorial/self-paced-kubernetes-online-course",
+    "https://golinuxcloud.com/kubernetes-tutorial/",
+    "https://www.codecademy.com/learn/ext-courses/working-with-containers-introduction-to-kubernetes",
+    "https://www.udemy.com/course/learn-kubernetes-cli-by-example-hands-on-labs/"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "Kubernetes by Example OR learnk8s free course lessons",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.redhat.com/zh-tw/blog/learn-kubernetes-example",
+    "https://redhat.com/en/blog/learn-kubernetes-example",
+    "https://www.redhat.com/pt-br/blog/learn-kubernetes-example",
+    "https://redhat.com/de/blog/learn-kubernetes-example",
+    "https://www.redhat.com/fr/blog/learn-kubernetes-example",
+    "https://redhat.com/ja/blog/learn-kubernetes-example",
+    "https://redhat.com/it/blog/learn-kubernetes-example",
+    "https://www.redhat.com/zh-cn/blog/learn-kubernetes-example",
+    "https://www.redhat.com/es/blog/learn-kubernetes-example",
+    "https://redhat.com/zh/blog/learn-kubernetes-example",
+    "https://www.redhat.com/en/blog/kube-example-adds-five-learning-paths-and-previews-new-community-forum",
+    "https://www.udemy.com/course/learn-kubernetes-cli-by-example-hands-on-labs/",
+    "https://www.udemy.com/kubernetesmastery",
+    "https://www.udemy.com/course/kubernetesmastery/",
+    "https://www.udemy.com/course/kubernetes-by-example/",
+    "https://classcentral.com/course/udemy-kubernetes-by-example-36095",
+    "https://www.educative.io/courses/kubernetes-in-practice?aff=xvXa",
+    "https://www.simplilearn.com/learn-kubernetes-basics-free-course-skillup?tag=docker",
+    "https://coddy.tech/landing/kubernetes",
+    "https://learnk8s.io/bundle",
+    "https://learnk8s.io/first-steps",
+    "https://learnk8s.io/academy",
+    "https://civo.com/academy",
+    "https://www.simplilearn.com/skillup-free-online-courses/kubernetes",
+    "https://www.freecodecamp.org/news/master-kubernetes-through-production-ready-practice/",
+    "https://www.udemy.com/kubernetesmastery",
+    "https://www.simplilearn.com/learn-kubernetes-basics-free-course-skillup",
+    "https://www.educative.io/courses/learn-kubernetes?aff=xvXa",
+    "https://www.udemy.com/learn-kubernetes/",
+    "https://leanpub.com/sh/OtfLHfrW",
+    "https://www.classcentral.com/report/?p=85069",
+    "https://github.com/rwxrob/learnk8s",
+    "https://coddy.tech/landing/kubernetes"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "Docker docs deploy to Kubernetes Docker Desktop Kubernetes YAML deployment service",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.docker.com/guides/dotnet/deploy/",
+    "https://docs.docker.com/guides/language/python/deploy",
+    "https://docs.docker.com/guides/language/php/deploy",
+    "https://docs.docker.com/compose/bridge/usage/",
+    "https://docs.docker.com/guides/rust/deploy/",
+    "https://beta.docs.docker.com/v17.09/docker-for-mac/kubernetes/",
+    "https://docs.docker.com/compose/bridge/",
+    "https://docs.docker.com/compose/bridge/use-model-runner/",
+    "https://docs.docker.com/reference/compose-file/deploy/",
+    "https://docs.docker.com/reference/compose-file/services/"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "minikube start docs get started driver docker",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://minikube.sigs.k8s.io/docs/drivers/docker/",
+    "https://minikube.sigs.k8s.io/docs/faq/",
+    "https://minikube.sigs.k8s.io/docs/contrib/drivers/",
+    "https://minikube.sigs.k8s.io/docs/tutorials/wsl_docker_driver/",
+    "https://minikube.sigs.k8s.io/docs/handbook/config/",
+    "https://minikube.sigs.k8s.io/docs/tutorials/docker_desktop_replacement/",
+    "https://minikube.sigs.k8s.io/docs/tutorials/multi_control_plane_ha_clusters/",
+    "https://minikube.sigs.k8s.io/docs/tutorials/nvidia/",
+    "https://minikube.sigs.k8s.io/docs/tutorials/amd/"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "https://training.linuxfoundation.org/training/introduction-to-kubernetes/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-015",
+   "consulta": "https://www.credly.com/org/the-linux-foundation/badge/lfs158-introduction-to-kubernetes",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-016",
+   "consulta": "https://civo.com/academy",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://civo.com/academy/kubernetes-objects"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "https://www.redhat.com/en/blog/kube-example-adds-five-learning-paths-and-previews-new-community-forum",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://kubebyexample.com/"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "https://civo.com/academy/kubernetes-objects",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.civo.com/academy/kubernetes-objects/introduction-to-kubernetes-pods"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/create-cluster/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/create-cluster/cluster-intro/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/explore/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/explore/explore-intro/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/scale/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/scale/scale-intro/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/",
+    "https://kubernetes.io/docs/setup/learning-environment/"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "minikube start installation page Linux macOS Windows binary installer",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://minikube.sigs.k8s.io/docs/start/",
+    "https://minikube.sigs.k8s.io/docs/start/?arch=%2Fmacos%2Farm64%2Fstable%2Fbinary+download",
+    "https://minikube.sigs.k8s.io/docs/faq/",
+    "https://minikube.sigs.k8s.io/docs/tutorials/index.xml",
+    "https://minikube.sigs.k8s.io/docs/tutorials/setup_minikube_gui/",
+    "https://minikube.sigs.k8s.io/docs/drivers/docker/?amp=",
+    "https://minikube.sigs.k8s.io/docs/tutorials/docker_desktop_replacement/",
+    "https://minikube.sigs.k8s.io/docs/contrib/building/iso/",
+    "https://minikube.sigs.k8s.io/docs/contrib/building/binaries/"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "Install tools kubectl Windows macOS Linux install and set up kubectl",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/releases/download/",
+    "https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/",
+    "https://v1-32.docs.kubernetes.io/docs/tasks/tools/",
+    "https://kubernetes.io/docs/tasks/tools/install-kubectl-macos/",
+    "https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/",
+    "https://kubectl.docs.kubernetes.io/installation/kubectl/",
+    "https://v1-36.docs.kubernetes.io/releases/download/",
+    "https://v1-36.docs.kubernetes.io/docs/tasks/tools/install-kubectl-macos/",
+    "https://v1-35.docs.kubernetes.io/docs/tasks/tools/install-kubectl-macos/",
+    "https://v1-36.docs.kubernetes.io/docs/tasks/tools/install-kubectl-windows/"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "Kubernetes components overview control plane kube-apiserver etcd kube-scheduler kubelet",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/concepts/overview/components/",
+    "https://kubernetes.io/docs/concepts/architecture/",
+    "https://v1-32.docs.kubernetes.io/docs/concepts/overview/components/",
+    "https://v1-32.docs.kubernetes.io/docs/concepts/architecture/",
+    "https://kubernetes.io/docs/reference/",
+    "https://kubernetes.io/docs/reference/networking/ports-and-protocols/",
+    "https://kubernetes.io/docs/reference/glossary/?all=true",
+    "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/",
+    "https://kubernetes.io/docs/concepts/workloads/pods/static-pods/",
+    "https://v1-35.docs.kubernetes.io/docs/reference/glossary/"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "https://kubernetes.io/docs/tutorials/kubernetes-basics/create-cluster/cluster-intro/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-024",
+   "consulta": "https://kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-025",
+   "consulta": "https://kubernetes.io/docs/tutorials/kubernetes-basics/explore/explore-intro/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-026",
+   "consulta": "Service concept ClusterIP NodePort DNS for Services and Pods",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+    "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "https://kubernetes.io/docs/tutorials/services/connect-applications-service/",
+    "https://kubernetes.io/docs/concepts/services-networking/cluster-ip-allocation/",
+    "https://v1-36.docs.kubernetes.io/docs/concepts/services-networking/service/",
+    "https://v1-34.docs.kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+    "https://kubernetes.io/docs/reference/kubernetes-api/core/service-v1/",
+    "https://v1-33.docs.kubernetes.io/docs/concepts/services-networking/service/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/",
+    "https://kubernetes.io/docs/tutorials/services/source-ip/"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "Configure a Pod to Use a ConfigMap; Distribute Credentials Securely Using Secrets",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/",
+    "https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/",
+    "https://kubernetes.io/docs/concepts/configuration/configmap/",
+    "https://kubernetes.io/docs/concepts/configuration/secret/",
+    "https://kubernetes.io/docs/concepts/storage/projected-volumes/",
+    "https://kubernetes.io/blog/2016/04/configuration-management-with-containers/",
+    "https://v1-36.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "Configure Liveness, Readiness and Startup Probes; Assign Memory Resources to Containers and Pods",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+    "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+    "https://v1-36.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+    "https://v1-32.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+    "https://kubernetes.io/docs/tasks/configure-pod-container/",
+    "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+    "https://v1-35.docs.kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+    "https://v1-35.docs.kubernetes.io/blog/2025/10/20/seven-kubernetes-pitfalls-and-how-to-avoid/",
+    "https://v1-35.docs.kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+    "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "Configure a Pod to Use a PersistentVolume for Storage; Run a Single-Instance Stateful Application",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/tutorials/configuration/configure-persistent-volume-storage/",
+    "https://kubernetes.io/docs/tasks/run-application/run-single-instance-stateful-application/",
+    "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+    "https://kubernetes.io/docs/tasks/configure-pod-container/configure-volume-storage/",
+    "https://v1-34.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-persistent-volume-storage/",
+    "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "https://kubernetes.io/docs/tutorials/stateful-application/mysql-wordpress-persistent-volume/",
+    "https://v1-34.docs.kubernetes.io/docs/tasks/run-application/run-single-instance-stateful-application/",
+    "https://v1-33.docs.kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+    "https://kubernetes.io/zh/docs/tasks/configure-pod-container/configure-persistent-volume-storage/"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "Set up Ingress on Minikube with the NGINX Ingress Controller",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://v1-33.docs.kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/",
+    "https://kubernetes.io/search/?q=ingress",
+    "https://discuss.kubernetes.io/t/ingress-nginx-ssh-access-and-forwarding-to-workspace-container-pod/14219",
+    "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+    "https://v1-33.docs.kubernetes.io/docs/concepts/services-networking/ingress/",
+    "https://discuss.kubernetes.io/t/unable-to-connect-to-minikube-cluster-with-cloud-vm-public-ip/27418",
+    "https://discuss.kubernetes.io/t/how-to-ingress-correctly-via-nginx-ingress-controller-and-some-questions/27615",
+    "https://discuss.kubernetes.io/t/ingress-nginx-ssh-access-and-forwarding-to-workspace-container-pod/14219/20",
+    "https://discuss.kubernetes.io/t/laravel-and-kubernetes-8-on-minikube/9574",
+    "https://discuss.kubernetes.io/t/whats-the-function-of-ingress-nginx-admission-create-and-ingress-nginx-admission-patch/17819"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "Declarative Management of Kubernetes Objects Using Kustomize; Horizontal Pod Autoscaler Walkthrough",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/",
+    "https://v1-35.docs.kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/",
+    "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "https://v1-34.docs.kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/",
+    "https://kubernetes.io/docs/concepts/workloads/management/",
+    "https://kubernetes.io/docs/concepts/workloads/autoscaling/",
+    "https://v1-33.docs.kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/",
+    "https://v1-32.docs.kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "Debug Pods; Troubleshooting Applications ImagePullBackOff CrashLoopBackOff kubectl describe",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+    "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+    "https://v1-33.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+    "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+    "https://v1-36.docs.kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+    "https://v1-36.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+    "https://discuss.kubernetes.io/t/deployment/7103",
+    "https://kubernetes.io/blog/2025/09/17/kubernetes-v1-34-pods-report-dra-resource-health/",
+    "https://kubernetes.io/docs/tasks/debug/debug-application/debug-init-containers/",
+    "https://v1-32.docs.kubernetes.io/docs/reference/generated/kubectl/kubectl-commands"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "GitHub Docs create a repo quickstart; helm kind-action GitHub Actions create kind cluster",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/helm/kind-action",
+    "https://github.com/marketplace/actions/kind-cluster",
+    "https://github.com/helm/kind-action/blob/main/action.yml",
+    "https://github.com/container-tools/kind-action",
+    "https://github.com/marcofranssen/kind-action",
+    "https://github.com/marketplace/actions/kubernetes-kind-cluster",
+    "https://github.com/marketplace/actions/local-kind-cluster",
+    "https://github.com/helm/kind-action/blob/main/kind.sh",
+    "https://github.com/chainguard-actions/helm-kind-action",
+    "https://github.com/helm/kind-action/actions/runs/986486394/workflow"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "Create a repo GitHub Docs quickstart for repositories",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/get-started/start-your-journey/creating-a-repository-for-your-project-on-github",
+    "https://docs.github.com/get-started/quickstart/hello-world",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template",
+    "https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories",
+    "https://docs.github.com/en/get-started/learning-to-code/getting-started-with-git",
+    "https://docs.github.com/en/enterprise/2.13/user/articles/creating-a-new-repository",
+    "https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "podinfo stefanprodan README ports health endpoints environment variables container image",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/stefanprodan/podinfo/blob/master/README.md?plain=1",
+    "https://github.com/stefanprodan/podinfo/blob/master/charts/podinfo/README.md",
+    "https://github.com/stefanprodan/podinfo",
+    "https://github.com/marianod92/stefanprodan-podinfo/blob/master/README.md",
+    "https://github.com/stefanprodan/podinfo/blob/master/charts/podinfo/values.yaml",
+    "https://github.com/stefanprodan/podinfo/tree/v1.3.0",
+    "https://github.com/danielrh135568/podinfo/blob/main/README.md",
+    "https://github.com/stefanprodan/podinfo/blob/master/kustomize/deployment.yaml",
+    "https://github.com/stefanprodan/podinfo/blob/master/deploy/webapp/backend/deployment.yaml",
+    "https://github.com/openshift-fluxv2-poc/podinfo"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "GitHub Docs Quickstart for GitHub Actions workflow yaml on push",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/actions/get-started/quickstart",
+    "https://docs.github.com/en/actions/tutorials/create-an-example-workflow",
+    "https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions",
+    "https://docs.github.com/enterprise-cloud@latest/actions/using-workflows/workflow-syntax-for-github-actions",
+    "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow",
+    "https://docs.github.com/actions/using-workflows/events-that-trigger-workflows",
+    "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands",
+    "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/control-deployments",
+    "https://docs.github.com/en/packages/quickstart",
+    "https://docs.github.com/en/enterprise-server@3.19/packages/quickstart"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "github repository kubernetes manifests minikube kustomize example deployment service ingress README learning project",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/tsadimasteaching/kubernetes-playground",
+    "https://github.com/mooceanstudio/kubernetes-deployment-examples",
+    "https://github.com/AmanMasood/kubernetes-deployment",
+    "https://github.com/Ranmmy001/project-assignment1",
+    "https://github.com/mustbebuilt/minikube-server-examples",
+    "https://github.com/BaleNikhil01/mini-project_03",
+    "https://github.com/OmMaheshwari653/Canopy-k8s",
+    "https://github.com/shelleg/kubernetes-101",
+    "https://github.com/sheeshmohsin/kubernetes-showcase",
+    "https://github.com/Breno600/kubernetes-platform-toolkit"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "github actions workflow kind cluster kubectl apply -k smoke test curl",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/marketplace/actions/kind-cluster",
+    "https://github.com/AndriyKalashnykov/kind-cluster",
+    "https://github.com/applycoding/k8s-microservice-deploy",
+    "https://github.com/Luucaaas/cube-s3-petite-maison-epouvante/pull/36",
+    "https://github.com/EmirhanErdal/devops-labs",
+    "https://github.com/hrhelena/elisa-task/issues/13",
+    "https://github.com/hardKOrr/homelab-infra/pull/84",
+    "https://github.com/marketplace/actions/kubernetes-deployment-tester",
+    "https://github.com/Hermida95/infra-atlas/pull/4",
+    "https://github.com/gke-labs/auto-optimizer/issues/2"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "https://github.com/AmanMasood/kubernetes-deployment",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-040",
+   "consulta": "https://github.com/helm/kind-action",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-041",
+   "consulta": "https://github.com/stefanprodan/podinfo",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-042",
+   "consulta": "https://github.com/stefanprodan/podinfo/blob/master/README.md?plain=1",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-043",
+   "consulta": "https://github.com/stefanprodan/podinfo/blob/master/kustomize/deployment.yaml",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-044",
+   "consulta": "https://github.com/stefanprodan/podinfo/blob/master/charts/podinfo/values.yaml",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-045",
+   "consulta": "podinfo docs api.md HTTP and gRPC API GET /healthz /readyz /env /version",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/stefanprodan/podinfo/blob/master/README.md",
+    "https://github.com/stefanprodan/podinfo",
+    "https://github.com/danielrh135568/podinfo/blob/main/README.md",
+    "https://github.com/aidantiu/podinfo"
+   ]
+  },
+  {
+   "id": "q-046",
+   "consulta": "https://github.com/stefanprodan/podinfo/tree/master/docs",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://github.com/stefanprodan/podinfo/blob/master/docs/api.md"
+   ]
+  },
+  {
+   "id": "q-047",
+   "consulta": "https://github.com/stefanprodan/podinfo/blob/master/docs/api.md",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-048",
+   "consulta": "Creating an account on GitHub docs sign up personal account",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github",
+    "https://docs.github.com/en/get-started/onboarding/getting-started-with-your-github-account",
+    "https://docs.github.com/api/article/body?pathname=%2Fen%2Fget-started%2Fstart-your-journey%2Fcreating-an-account-on-github",
+    "https://docs.github.com/en/enterprise-server@3.20/account-and-profile/how-tos/account-management/creating-an-account-on-github",
+    "https://docs.github.com/en/account-and-profile",
+    "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts",
+    "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-your-personal-account",
+    "https://docs.github.com/en/account-and-profile/how-tos",
+    "https://docs.github.com/en/enterprise-server@3.19/get-started/onboarding/getting-started-with-your-github-account",
+    "https://docs.github.com/en/account-and-profile/get-started/account"
+   ]
+  },
+  {
+   "id": "q-049",
+   "consulta": "Kubernetes Deployments concept creating a Deployment updating rolling back scaling",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/",
+    "https://kubernetes.io/docs/concepts/workloads/management/",
+    "https://kubernetes.io/docs/tasks/run-application/update-deployment-rolling/",
+    "https://v1-33.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "https://v1-32.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "https://kubernetes.io/docs/concepts/workloads/management/?trk=article-ssr-frontend-pulse_little-text-block",
+    "https://v1-34.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/scale/scale-intro/",
+    "https://v1-32.docs.kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/"
+   ]
+  },
+  {
+   "id": "q-050",
+   "consulta": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-051",
+   "consulta": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-052",
+   "consulta": "https://v1-33.docs.kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-053",
+   "consulta": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 32,
+  "usd": null,
+  "segundos": null,
+  "fetches": 21
+ }
+}

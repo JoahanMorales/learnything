@@ -1,0 +1,1818 @@
+{
+ "tema_id": "T05",
+ "generador": "agente-r3 (claude-sonnet-5-5 subagente, playbook v3)",
+ "notas": "Supuestos: la persona estudia o trabaja en software/TI y tiene al menos un proyecto (de trabajo, escuela o personal) que puede explicar; el nivel inicial es B1 y se pretende B2. Para grabar usa el teléfono, para hablar con alguien real una cuenta de Tandem (o un colega que hable inglés), siempre con permiso de esa persona. Horas: horas_totales = Σ minutos de recursos / 60 + Σ horas de práctica = 45.7 h (12 semanas x 4 h/semana = 48 h; G7 permite 36-60). El contenido es 11.5 h = 25 % de las horas. Cuenta como contenido el curso de freeCodeCamp (300 min estimados) y las pruebas en línea (minutos estimados), marcados minutos_estimado. Primer resultado visible: paso 1, a unas 2.9 h (6 % de las horas): dos audios de línea base y el resultado de la prueba de Cambridge; la intro presentable llega en el paso 2, a unas 6 h acumuladas (13 %). Formatos: video, curso (lecciones de Penn en Coursera por lección, curso de freeCodeCamp por tramo) y artículo (Tech Interview Handbook, GitHub Docs, Cambridge, EF); no hay libro ni ejercicio porque no se pidieron. Idiomas: en primero, con un video en es (paso 1). Apoyo que se retira: pasos 1-4 guiados con plantilla; 5-8 con pedido claro y sin ejemplo igual; 9-12 sin plantilla (README 'Design decisions', respuestas a objeciones, simulacro sin guion). Pasos 3 y 9-12 reúsan lo de 2 o más pasos previos; el paso 12 pone a prueba la intro del paso 2 y las historias del paso 5 (7 y 10 pasos atrás). Credencial: EF SET de 4 habilidades, gratis según su página leída hoy (paso 13, opcional). No entra: freeCodeCamp B1 (examen gratis, pero prueba B1, el nivel de partida), certificado de Coursera (precio no leído), Cambridge B2 First (la página oficial no da precio; lo fija cada centro), Tandem certificates (precio no leído), Santander Open Academy 'Inglés para entrevistas y networking' (la página no se pudo leer: es JavaScript). Autoridad: el script de evidencia marca 7 de 24 recursos sin señal observada (Cambridge x2, GitHub Docs, EF, freeCodeCamp, Tech Interview Handbook x2); por las reglas 20 y 30 son institucionales (universidad, dueño de la herramienta o emisor del examen, organización) o de autor con cargo, y el repositorio del Tech Interview Handbook muestra 143.9k estrellas leídas hoy. No pude verificar: minutos de la prueba de Cambridge, de Write & Improve y de la sección de freeCodeCamp (estimados); que Coursera siga dando 'Full Course, No certificate' gratis a cada alumno; qué tan rápido aprueba Tandem una cuenta; el contenido exacto de la lección 'Answering Typical Interview Questions' de Penn (no encontré su URL, no se usa). Pramp quedó fuera: su FAQ habla de sí misma en pasado ('Pramp was...'). Fetches aproximados: 15 WebFetch más unas 70 consultas curl o de script a páginas de video y de conteo de palabras. Costo: 0 USD de recursos y 0 USD de credencial; presupuesto 20 USD sin usar (podrías gastarlo en una sesión de práctica con tutor pagado, fuera de esta ruta).",
+ "meta": {
+  "objetivo_final": "Al terminar puedes sostener en inglés (nivel B2) una entrevista técnica de 25 minutos: presentarte en 60-90 s, contar tres historias con el formato STAR, explicar tu proyecto y sus decisiones, hacer preguntas aclaratorias y razonar en voz alta mientras resuelves un problema pequeño, pedir repetición con cortesía y cerrar con preguntas al entrevistador.",
+  "evidencia_final": "Existen: (1) un README público en inglés de tu proyecto real en GitHub; (2) la grabación de un simulacro de 25 minutos con una persona real y la rúbrica de 8 puntos que ella llenó; (3) tu banco de 3 historias STAR; (4) el certificado gratuito EF SET de cuatro habilidades con tu nivel medido (paso opcional 13), comparable con la prueba de nivel del paso 1."
+ },
+ "proyecto": {
+  "titulo": "Mi kit de entrevista técnica en inglés",
+  "entregable": "Tres piezas que crecen en la ruta: (a) el README público en inglés de un proyecto tuyo real (versión 1 en el paso 4, versión 2 con 'Design decisions' en el paso 10); (b) un banco de 3 historias STAR y una explicación de 3 min de ese proyecto (pasos 5-6); (c) un simulacro grabado de 25 min con una persona real que lo califica con una rúbrica de 8 puntos (paso 12).",
+  "destinatario": "Tu compañero o compañera de intercambio de idiomas en Tandem (o un colega que hable inglés) que escucha tus audios, lee el README y hace el simulacro; además, cualquier reclutador o desarrollador que abra tu repositorio público.",
+  "pasos": [
+   2,
+   4,
+   6,
+   10,
+   12
+  ],
+  "sitio_url": "https://tandem.net/",
+  "obtenido_con": "q-041",
+  "verificado": "2026-12-03: abrí https://www.tandem.net/ (WebFetch): carga, el pie dice '© 2026 Tandem', lista English y Spanish entre los idiomas a practicar, dice 'sign up for free' y que revisan cada solicitud ('We review every application'), y se practica por texto, nota de voz, audio o video. No dice nivel mínimo ni tiene convocatoria: el registro está abierto sin fecha límite. El destinatario es una persona real; hay que pedirle permiso antes de grabarla y no se publica nada suyo (solo tu lado de la grabación).",
+  "eleccion": "Tú eliges: el proyecto que explicas (de trabajo, escuela o personal), el rol al que apuntas (frontend, backend, datos, QA...), el problema pequeño que razonas en voz alta en el simulacro, y si tu persona de práctica es alguien de Tandem o un colega."
+ },
+ "credenciales": [
+  {
+   "url": "https://efset.org/4-skill",
+   "nombre": "EF SET English Certificate (examen de 4 habilidades: lectura, escucha, escritura y habla)",
+   "emisor": "EF Education First",
+   "tipo": "examen",
+   "costo_usd": 0,
+   "idioma": "en",
+   "que_prueba": "Examen gratuito en línea de 4 habilidades (90 min según su página) que emite un certificado con tu nivel CEFR; según el emisor, no una validación de empleadores; la página no menciona supervisión, así que se trata como no supervisado; no mide habilidades de entrevista técnica, solo tu nivel de inglés.",
+   "revisado": "aprox., revisado 2026-12-03",
+   "obtenido_con": "q-007"
+  }
+ ],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Tu historia en inglés (nivel de partida, presentación, tiempos verbales, README v1)",
+   "pasos": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "recurso_columna": "freeCodeCamp, B1 English for Developers (sección 'Past Experiences'), citada por tramo en el paso 3"
+  },
+  {
+   "n": 2,
+   "titulo": "Tus respuestas: historias STAR, tu proyecto, pronunciación",
+   "pasos": [
+    5,
+    6,
+    7
+   ],
+   "recurso_columna": "Tech Interview Handbook (artículos de Yangshun y Austen McDonald), citado por página"
+  },
+  {
+   "n": 3,
+   "titulo": "Pensar y justificar en voz alta (preguntas aclaratorias, cortesía, decisiones técnicas)",
+   "pasos": [
+    8,
+    9,
+    10
+   ],
+   "recurso_columna": "Curso 'English for Career Development' de Penn (Coursera), citado por lección"
+  },
+  {
+   "n": 4,
+   "titulo": "Entender, simular, entregar y medir (escucha, cierre, simulacro, examen opcional)",
+   "pasos": [
+    11,
+    12,
+    13
+   ],
+   "recurso_columna": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Diagnóstico de nivel y rutina de práctica oral",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Conocer tu nivel de partida y fijar una línea base grabada",
+    "Armar una rutina semanal de práctica oral con grabación"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Presentación personal: presente, pasado, futuro",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Decir quién eres, qué has hecho y qué buscas en 60-90 s"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Narrar experiencia: pasado simple y present perfect",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Elegir entre 'I worked' y 'I have worked'",
+    "Contar una línea de tiempo profesional sin errores de tiempo verbal"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Escribir un README técnico en inglés",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Describir qué hace un proyecto, cómo se usa y cuál fue tu rol"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Historias conductuales con STAR",
+   "prerrequisitos": [
+    "c2",
+    "c3"
+   ],
+   "objetivos": [
+    "Estructurar Situation, Task, Action, Result",
+    "Hablar de tu acción con 'I' y cerrar con un resultado medible"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Explicar un proyecto técnico y tu rol",
+   "prerrequisitos": [
+    "c3",
+    "c5"
+   ],
+   "objetivos": [
+    "Contar contexto, rol, una decisión y resultado en 3 min con vocabulario de proyecto"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Pronunciación inteligible: acento de palabra y ritmo",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Poner el acento correcto en términos técnicos",
+    "Acentuar las palabras de contenido de la frase"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Preguntas aclaratorias y pensar en voz alta",
+   "prerrequisitos": [
+    "c6",
+    "c7"
+   ],
+   "objetivos": [
+    "Replantear un problema, hacer 3 preguntas aclaratorias y narrar el enfoque antes de codificar"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Lenguaje cortés y de cobertura (B2)",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Suavizar desacuerdos y afirmaciones con modales y expresiones de cobertura"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Comparar y justificar decisiones técnicas",
+   "prerrequisitos": [
+    "c8",
+    "c9"
+   ],
+   "objetivos": [
+    "Contrastar dos opciones y justificar la elegida",
+    "Usar el segundo condicional: 'If I had more time, I would...'"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Comprender al entrevistador y pedir repetición",
+   "prerrequisitos": [
+    "c7",
+    "c9"
+   ],
+   "objetivos": [
+    "Entender preguntas a velocidad real",
+    "Pedir repetición o aclaración sin cortar la conversación"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Cierre: preguntas al entrevistador y seguimiento",
+   "prerrequisitos": [
+    "c5",
+    "c9"
+   ],
+   "objetivos": [
+    "Hacer 2-3 preguntas buenas al final",
+    "Cerrar con cortesía"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Simulacro de entrevista completo",
+   "prerrequisitos": [
+    "c2",
+    "c5",
+    "c6",
+    "c8",
+    "c10",
+    "c11",
+    "c12"
+   ],
+   "objetivos": [
+    "Sostener 25 min de entrevista con otra persona y medir tu progreso contra la línea base"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Evidencia de nivel con examen de cuatro habilidades",
+   "prerrequisitos": [
+    "c13"
+   ],
+   "objetivos": [
+    "Obtener un certificado gratuito con tu nivel CEFR medido"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Diagnóstico de nivel B1 y rutina de práctica oral",
+   "paso": 1
+  },
+  {
+   "subtema": "Presentación personal ('Tell me about yourself'): presente, pasado, futuro",
+   "paso": 2
+  },
+  {
+   "subtema": "Narrar experiencia: pasado simple y present perfect",
+   "paso": 3
+  },
+  {
+   "subtema": "Escribir en inglés: README y descripción de proyecto",
+   "paso": 4
+  },
+  {
+   "subtema": "Respuestas conductuales con el formato STAR",
+   "paso": 5
+  },
+  {
+   "subtema": "Explicar un proyecto técnico, tu rol y vocabulario de proyecto",
+   "paso": 6
+  },
+  {
+   "subtema": "Pronunciación inteligible: acento de palabra, ritmo y entonación",
+   "paso": 7
+  },
+  {
+   "subtema": "Preguntas aclaratorias y pensar en voz alta al resolver un problema",
+   "paso": 8
+  },
+  {
+   "subtema": "Cortesía y lenguaje de cobertura (hedging) a nivel B2",
+   "paso": 9
+  },
+  {
+   "subtema": "Comparar opciones y justificar decisiones (contraste, segundo condicional)",
+   "paso": 10
+  },
+  {
+   "subtema": "Comprensión del entrevistador y petición de repetición o aclaración",
+   "paso": 11
+  },
+  {
+   "subtema": "Preguntas al entrevistador, cierre y seguimiento",
+   "paso": 12
+  },
+  {
+   "subtema": "Simulacro completo de entrevista con una persona real",
+   "paso": 12
+  },
+  {
+   "subtema": "Evidencia de nivel B2 con un examen de cuatro habilidades",
+   "paso": 13
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Conocer tu nivel de partida con una prueba gratuita, tener tu línea base grabada (90 s hablando sin leer) y dejar lista tu rutina de práctica y tu cuenta de intercambio.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=66-5OAK6QTI",
+     "tipo": "video",
+     "titulo": "Cómo practicar para una entrevista en inglés",
+     "autor": "Inglés con el Teacher Bocarando",
+     "idioma": "es",
+     "minutos": 18,
+     "costo_usd": 0,
+     "por_que": "Agrega: método para practicar en voz alta y por qué grabarte, explicado en español antes de empezar a hacerlo en inglés · Autoridad: 285,900 vistas observadas; es de 2020 pero el método de práctica oral no depende de la versión de ninguna herramienta.",
+     "senales": {
+      "vistas": 285900,
+      "likes": 9267,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-09-28"
+     },
+     "obtenido_con": "q-034"
+    },
+    {
+     "url": "https://www.cambridgeenglish.org/es/test-your-english/",
+     "tipo": "articulo",
+     "titulo": "Test Your English (prueba gratuita de nivel, Cambridge English)",
+     "autor": "Cambridge University Press & Assessment",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega: da un nivel aproximado B1/B2 al instante, sin cuenta, para que midas el punto de partida de la ruta · Autoridad: Cambridge English (institución examinadora); la página aclara que el resultado es aproximado y no es un examen oficial.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-030",
+     "funcion": "ejercicios",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~2.3 h): (1) haz la prueba de Cambridge y anota nivel y puntaje; (2) elige el proyecto real (de trabajo, escuela o personal) que explicarás en toda la ruta y escribe en inglés 3 frases: what it does, which technologies it uses, what your role was; (3) con la grabadora del teléfono y sin leer, grábate 90 s respondiendo 'Tell me about yourself' y 90 s respondiendo 'Describe a project you worked on'; (4) crea tu cuenta de Tandem (practicar English, hablar Spanish): revisan cada solicitud y puede tardar días. Comprueba: la prueba de Cambridge muestra un nivel aproximado y lo anotas; existen los dos audios y cada uno dura entre 60 y 120 s con el cronómetro; al escucharlos llenas esta tabla de línea base: nº de silencios de más de 3 s, nº de palabras en español, nº de veces que te corriges; la cuenta de Tandem aparece como solicitud enviada o aprobada. Sirve para: es la línea base que repetirás en el paso 12, y el proyecto del punto (2) es la materia prima de los pasos 4, 6, 8 y 10."
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Armar y grabar una presentación de 60-90 s ('Tell me about yourself') con la estructura presente, pasado, futuro, para un puesto técnico concreto.",
+   "recursos": [
+    {
+     "url": "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=aJdA4eD7rkA",
+     "tipo": "video",
+     "titulo": "How To Introduce Yourself as a Software Engineer: Tell Me About Yourself!",
+     "autor": "Leonard Thiele",
+     "idioma": "en",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega: estructura presente-pasado-futuro aplicada a ingeniería de software, con frases modelo para cada parte · Autoridad: 93,601 vistas observadas, publicado en 2023.",
+     "senales": {
+      "vistas": 93601,
+      "likes": 1675,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-05-18"
+     },
+     "obtenido_con": "q-005"
+    },
+    {
+     "url": "https://www.coursera.org/lecture/careerdevelopment/sample-spoken-networking-elevator-speech-gbkwt",
+     "tipo": "curso",
+     "titulo": "Sample Spoken Networking Elevator Speech (Unit 4, lección de 2 min)",
+     "autor": "Universidad de Pensilvania (Coursera, 'English for Career Development')",
+     "idioma": "en",
+     "minutos": 2,
+     "costo_usd": 0,
+     "por_que": "Agrega: una presentación hablada completa de ejemplo, para oír el ritmo y la duración de 60 s que imitarás · Autoridad: curso de la Universidad de Pensilvania financiado por el Departamento de Estado de EE. UU., 4.8 de 17,044 reseñas observadas; modo 'Full Course, No certificate' gratis.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.8,
+      "resenas": 17044,
+      "publicado": null
+     },
+     "obtenido_con": "q-023",
+     "tramo": "Unit 4, lección 'Sample Spoken Networking Elevator Speech' (2 min)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3 h): cierra el video y escribe en inglés tu 'Tell me about yourself' de 120-150 palabras para un puesto real (elige una oferta pública de empleo técnico y copia solo el título del puesto). Usa esta plantilla guiada: Present: 'I'm a ... with ... years of experience in ...'; Past: 'Before that, I ...'; Future: 'Now I'm looking for ... at <company>'. Memoriza los puntos, no el texto, y graba 3 tomas sin leer. Comprueba: lista observable sobre tu mejor toma: dura entre 60 y 90 s con cronómetro; la primera frase dice tu rol y tus años de experiencia; menciona 2 tecnologías por nombre, 1 logro con un número y el nombre del puesto al que aplicas; no hay silencios de más de 3 s; y la transcripción automática de tu teléfono (dictado) reproduce al menos el 90 % de las palabras de las 10 primeras frases. Sirve para: es tu apertura en el simulacro del paso 12 y la base de la sección 'About' del README del paso 4."
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Elegir entre pasado simple y present perfect para contar tu experiencia y usarlos sin errores en una línea de tiempo oral de 3 min.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=eJF-sXujcVg",
+     "tipo": "video",
+     "titulo": "SIMPLE PAST or PRESENT PERFECT? When + how to use them!",
+     "autor": "James (engVid)",
+     "idioma": "en",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: la regla que decide entre 'I worked' (hecho terminado con fecha) y 'I have worked' (experiencia hasta hoy), con ejemplos de trabajo · Autoridad: 166,892 vistas observadas, publicado en 2024, canal engVid.",
+     "senales": {
+      "vistas": 166892,
+      "likes": 8062,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-04-30"
+     },
+     "obtenido_con": "q-037"
+    },
+    {
+     "url": "https://www.freecodecamp.org/learn/b1-english-for-developers/",
+     "tipo": "curso",
+     "titulo": "B1 English for Developers (freeCodeCamp)",
+     "autor": "freeCodeCamp",
+     "idioma": "en",
+     "minutos": 300,
+     "costo_usd": 0,
+     "por_que": "Agrega: diálogos con vocabulario de desarrollo y tareas interactivas autocorregidas que te dan práctica guiada con respuesta inmediata en cada tiempo verbal · Autoridad: freeCodeCamp es una organización sin fines de lucro; el curso se anunció el 19 dic 2025 con 73 diálogos grabados por hablantes nativos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-12-19"
+     },
+     "obtenido_con": "q-015",
+     "tramo": "Sección 'Learn How to Talk About Past Experiences' (Dialogue 1 y siguientes) y su 'Quiz Talking About Past Experiences'; no hagas el resto del curso",
+     "funcion": "ejercicios",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~1.5 h): sin mirar el video ni el curso, escribe 8 frases sobre tu historial con tu proyecto del paso 1: 4 con present perfect (experiencia o duración, con for, since, ever o already) y 4 con pasado simple con una fecha o 'ago'. Luego grábate 3 min narrando tu línea de tiempo (estudios, trabajos o proyectos, proyecto actual) sin leer. Comprueba: el 'Quiz Talking About Past Experiences' de freeCodeCamp lo corrige la plataforma: repítelo hasta sacar 80 % o más y anota la calificación; tus 8 frases cumplen la cuenta 4 + 4; en la grabación cuentas al menos 4 present perfect y 4 pasados simples y ningún verbo irregular mal conjugado (compara contra la corrección de los ejercicios del curso). Sirve para: los verbos de las historias STAR del paso 5 y la sección de historia del README del paso 4."
+  },
+  {
+   "n": 4,
+   "etapa": 1,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Publicar la versión 1 del README en inglés de tu proyecto, con las secciones que GitHub recomienda y sin errores de ortografía marcados.",
+   "recursos": [
+    {
+     "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+     "tipo": "articulo",
+     "titulo": "About the repository README file",
+     "autor": "GitHub Docs",
+     "idioma": "en",
+     "minutos": 3.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué debe responder un README (qué hace, por qué sirve, cómo empezar, dónde pedir ayuda, quién lo mantiene) · Autoridad: documentación oficial de GitHub; 675 palabras ÷ 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-038"
+    },
+    {
+     "url": "https://writeandimprove.com/free",
+     "tipo": "articulo",
+     "titulo": "Write & Improve (herramienta gratuita de escritura con retroalimentación)",
+     "autor": "Cambridge University Press & Assessment",
+     "idioma": "en",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: califica tu texto con un nivel CEFR y marca errores al instante, para saber si mejoró sin esperar a una persona · Autoridad: herramienta de Cambridge; según su página no requiere cuenta.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-031",
+     "funcion": "laboratorio",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~2.6 h): usa como plantilla las 5 preguntas de la página de GitHub y escribe en inglés el README de tu proyecto del paso 1 con 5 encabezados: What it does, Why it is useful, Getting started, Tech stack, My role (mínimo 150 palabras en total; usa tu 'About' del paso 2 y tus frases del paso 3). Pégalo en Write & Improve, corrige y reenvía hasta que ya no marque errores de ortografía, y publícalo en un repositorio público. Comprueba: el repositorio abre sin iniciar sesión en https://github.com/<tu-usuario>/<repo>; el README muestra los 5 encabezados; Write & Improve muestra nivel B1 o superior y cero errores de ortografía marcados. Sirve para: es la versión 1 del README público de tu proyecto (entregable a); lo ampliarás en el paso 10."
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Escribir y contar en voz alta 3 historias conductuales en formato STAR (conflicto, error, logro) de menos de 2 min cada una.",
+   "recursos": [
+    {
+     "url": "https://techinterviewhandbook.org/star-format/",
+     "tipo": "articulo",
+     "titulo": "STAR format: how to answer behavioral interview questions",
+     "autor": "Tech Interview Handbook (Yangshun, ex-ingeniero Staff en Meta, y Austen McDonald, ex-gerente de ingeniería y presidente de comités de contratación en Meta)",
+     "idioma": "en",
+     "minutos": 9.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: define S-T-A-R, trae un ejemplo resuelto y los pasos para organizar tus historias · Autoridad: autores con cargo en contratación de ingeniería; el repositorio del Tech Interview Handbook muestra 143.9k estrellas en GitHub (leído hoy); la página dice 'Last updated on Aug 7, 2026'; 1,973 palabras ÷ 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-08-07"
+     },
+     "obtenido_con": "q-002"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ktUHzfvCNs8",
+     "tipo": "video",
+     "titulo": "SOFTWARE ENGINEER Behavioral Interview Questions & ANSWERS! (STAR TECHNIQUE ANSWERS!)",
+     "autor": "CareerVidz (Richard McMunn)",
+     "idioma": "en",
+     "minutos": 15.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: respuestas habladas completas a preguntas conductuales de ingeniería, para oír cómo suena una historia STAR en inglés, que el artículo solo muestra por escrito · Autoridad: 35,988 vistas observadas, publicado en 2023.",
+     "senales": {
+      "vistas": 35988,
+      "likes": 711,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-08-01"
+     },
+     "obtenido_con": "q-033",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3 h): elige 3 situaciones reales distintas: un conflicto con alguien del equipo, un error o retraso tuyo, y un logro con una medida. Escribe cada una en inglés en 4 bloques (Situation, Task, Action, Result, unas 120 palabras en total) con la plantilla del artículo; usa el pasado simple del paso 3 y menciona tu proyecto del paso 1 en al menos una. Luego cuéntalas en voz alta sin leer, máximo 2 min cada una. Comprueba: lista observable en cada historia: tiene los 4 bloques en orden; dura 120 s o menos con cronómetro; el bloque Action usa 'I' y no 'we' en al menos 4 de sus frases; el Result incluye un número o un hecho verificable. Sirve para: es el banco de 3 historias del entregable (b) y el material de las preguntas conductuales del simulacro del paso 12."
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Explicar tu proyecto en 3 min (contexto, tu rol, una decisión técnica, resultado) con vocabulario de proyecto y verificar con una persona real que se entendió.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=fpmZ7cYTxNQ",
+     "tipo": "video",
+     "titulo": "Talking about projects in English",
+     "autor": "Derek Callan (English for Professionals)",
+     "idioma": "en",
+     "minutos": 6.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: vocabulario y frases para hablar de alcance, entregables, partes interesadas y estado de un proyecto · Autoridad: 32,026 vistas observadas; es de 2019 pero es vocabulario general de proyectos que no depende de una versión tecnológica.",
+     "senales": {
+      "vistas": 32026,
+      "likes": 762,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-08-14"
+     },
+     "obtenido_con": "q-016"
+    }
+   ],
+   "practica": "Haz (~3 h): sin mirar el video, prepara una explicación de 3 min de tu proyecto en este orden: contexto, tu rol, una decisión técnica y su resultado; usa al menos 4 palabras de proyecto del video (scope, deliverables, stakeholders...) y el pasado del paso 3. Dentro de la explicación responde en voz alta dos preguntas: 'What was your role?' y 'What would you do differently?'. Grábala (150-200 s) y envíala como nota de voz a tu compañero de Tandem o a un colega que hable inglés, con su permiso, pidiéndole que te conteste por escrito: 'In your words: what does the project do and what was your role?'. Comprueba: respuesta de una persona real: su resumen en 2-3 frases coincide con tu proyecto y tu rol; si omite o cambia algo, regraba y reenvía hasta que coincida. Sirve para: es la parte 'explica tu proyecto' del simulacro del paso 12 y alimenta la sección 'My role' del README."
+  },
+  {
+   "n": 7,
+   "etapa": 2,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Poner el acento en la sílaba correcta de 15 términos técnicos de tu proyecto y acentuar las palabras de contenido de tus frases, de modo que un transcriptor automático te entienda.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=vvdFF5PO1G8",
+     "tipo": "video",
+     "titulo": "Word Stress in American English: English Rhythm for Clear Pronunciation (Syllable Stress)",
+     "autor": "English with Kim",
+     "idioma": "en",
+     "minutos": 14.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: reglas para ubicar la sílaba tónica (sufijos y tipo de palabra), que el español cambia con frecuencia en términos como 'database' o 'analytics' · Autoridad: 55,606 vistas observadas; es de 2018 pero la pronunciación del inglés no cambia con versiones de herramientas.",
+     "senales": {
+      "vistas": 55606,
+      "likes": 1812,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018-04-10"
+     },
+     "obtenido_con": "q-036"
+    },
+    {
+     "url": "https://gb.coursera.org/lecture/careerdevelopment/language-focus-networking-elevator-speech-delivery-pIXwx",
+     "tipo": "curso",
+     "titulo": "Language Focus: Networking Elevator Speech - Delivery (Unit 4, lección de 6 min)",
+     "autor": "Universidad de Pensilvania (Coursera, 'English for Career Development')",
+     "idioma": "en",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega: acento de las palabras clave, pausas y entonación al hablar de ti, que complementa el acento de palabra del video anterior con la frase completa · Autoridad: curso de la Universidad de Pensilvania, 4.8 de 17,044 reseñas observadas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.8,
+      "resenas": 17044,
+      "publicado": null
+     },
+     "obtenido_con": "q-023",
+     "tramo": "Unit 4, lección 'Language Focus: Networking Elevator Speech- Delivery' (6 min)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.6 h): escribe 15 términos técnicos de tu proyecto (por ejemplo: database, cache, queue, authentication, deployment, repository...) y marca la sílaba tónica de cada uno aplicando las reglas del video. Luego dicta con el dictado de voz de tu teléfono la lista completa y 3 frases de tu explicación del paso 6, con pausas y entonación como en la lección de Penn, y repite tu intro del paso 2. Comprueba: el dictado automático escribe correctamente al menos 13 de los 15 términos y reproduce al menos el 90 % de las palabras de las 3 frases; en tu nueva intro cuentas menos silencios de más de 3 s y menos palabras en español que en la línea base del paso 1. Sirve para: que te entiendan en el simulacro del paso 12 sin pedir repeticiones y para el criterio de comprensión de la rúbrica."
+  },
+  {
+   "n": 8,
+   "etapa": 3,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Resolver en voz alta un problema pequeño: replantearlo, hacer 3 preguntas aclaratorias, decir tu enfoque antes de teclear y probarlo con un ejemplo.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Q4C3ZRJLnac",
+     "tipo": "video",
+     "titulo": "How to Solve ANY Coding Interview Question in 6 Steps",
+     "autor": "Anthony D. Mays",
+     "idioma": "en",
+     "minutos": 12.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: método en 6 pasos que pone las preguntas aclaratorias, el ejemplo hablado y el enfoque antes del código, con las frases que dices en cada paso · Autoridad: 223,808 vistas observadas, publicado en 2025.",
+     "senales": {
+      "vistas": 223808,
+      "likes": 9729,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-04-15"
+     },
+     "obtenido_con": "q-006"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=V8DGdPkBBxg",
+     "tipo": "video",
+     "titulo": "A Jane Street Software Engineering Mock Interview with Grace and Nolen",
+     "autor": "Jane Street",
+     "idioma": "en",
+     "minutos": 37.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: una entrevista técnica completa en inglés donde se ve cuándo se aclara, cuándo se narra y cómo se prueba, para imitar los movimientos de comunicación · Autoridad: canal de la empresa Jane Street, 677,506 vistas observadas, publicado en 2023.",
+     "senales": {
+      "vistas": 677506,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-02-27"
+     },
+     "obtenido_con": "q-044",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3 h): elige un problema pequeño que ya hayas resuelto en el trabajo, la escuela o una plataforma y que no hayas explicado en voz alta. Pon un cronómetro de 20 min, graba pantalla y voz y resuélvelo de nuevo en inglés sin ver tu solución anterior, y cuida la pronunciación de los términos del paso 7. Comprueba: lista observable en tu grabación: replanteas el problema con tus palabras en una frase; haces al menos 3 preguntas aclaratorias (entradas vacías, tamaño, duplicados u otras) antes de teclear; dices tu enfoque antes de escribir código; mencionas una limitación o la complejidad; terminas probando un ejemplo en voz alta; la grabación dura 25 min o menos. Sirve para: es la parte técnica del simulacro del paso 12 y el material de las decisiones del README del paso 10."
+  },
+  {
+   "n": 9,
+   "etapa": 3,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Suavizar desacuerdos, correcciones y respuestas inciertas con modales y expresiones de cobertura sin sonar evasivo, a nivel B2.",
+   "recursos": [
+    {
+     "url": "https://m.youtube.com/watch?v=0uO_GKExLMo",
+     "tipo": "video",
+     "titulo": "Polite & Professional English: How to soften your language",
+     "autor": "Adam (engVid)",
+     "idioma": "en",
+     "minutos": 13.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: modales y estrategias para suavizar una corrección o una opinión en el trabajo, con ejemplos del tipo 'I'm not sure that's entirely accurate' · Autoridad: 315,452 vistas observadas, publicado en 2022, canal engVid.",
+     "senales": {
+      "vistas": 315452,
+      "likes": 13806,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-07-25"
+     },
+     "obtenido_con": "q-035"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=8jQbp0y14-w",
+     "tipo": "video",
+     "titulo": "Being polite - soften your language: Live English Class",
+     "autor": "BBC Learning English",
+     "idioma": "en",
+     "minutos": 36.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: una clase en vivo con práctica de suavizar al hablar de problemas, opiniones y peticiones, para oírlas en situaciones y no solo en listas · Autoridad: BBC Learning English (institucional), 86,501 vistas observadas, publicado en 2025.",
+     "senales": {
+      "vistas": 86501,
+      "likes": 2106,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-11-06"
+     },
+     "obtenido_con": "q-035",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.8 h): primero, reescribe 10 frases directas de tu README y de tus historias (por ejemplo 'Your design is wrong' o 'I don't know') en versiones corteses, usando al menos 5 de las estrategias del video de Adam. Luego, sin leer, graba tus respuestas a 3 objeciones de un entrevistador que tú redactas ('Why didn't you use X?', 'That sounds slow', 'Isn't that a risk?') sobre tu proyecto del paso 6, y aclara primero con tus preguntas aclaratorias del paso 8 cuando no sea claro. Comprueba: lista observable: las 10 reescrituras usan al menos 5 estrategias distintas de las del video; en cada una de las 3 respuestas hay 2 o más expresiones de cobertura y ninguna frase como 'No, that is wrong'; la grabación completa cabe en 6 min. Sirve para: las respuestas del simulacro del paso 12 y los 'Design decisions' del paso 10."
+  },
+  {
+   "n": 10,
+   "etapa": 3,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Comparar dos opciones técnicas, justificar la elegida y decir qué harías con más tiempo, y reflejarlo en la versión 2 del README.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=uwkw_5D9jvg&pp=0gcJCdgAo7VqN5tD",
+     "tipo": "video",
+     "titulo": "English Class: Second conditional with 'would', 'could' and 'might'",
+     "autor": "BBC Learning English",
+     "idioma": "en",
+     "minutos": 32.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: el segundo condicional ('If I had more time, I would...') para hablar de alternativas y mejoras, que no está en ningún paso anterior · Autoridad: BBC Learning English (institucional), 27,404 vistas observadas, publicado en 2023.",
+     "senales": {
+      "vistas": 27404,
+      "likes": 1025,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-01-11"
+     },
+     "obtenido_con": "q-039"
+    },
+    {
+     "url": "https://www.coursera.org/lecture/careerdevelopment/language-focus-phrases-to-contrast-differences-x2Pkl",
+     "tipo": "curso",
+     "titulo": "Language Focus: Phrases to Contrast Differences (Unit 1, lección de 5 min)",
+     "autor": "Universidad de Pensilvania (Coursera, 'English for Career Development')",
+     "idioma": "en",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: conectores de contraste (whereas, however, unlike) para comparar dos opciones, usados en las 'Design decisions' de tu README · Autoridad: curso de la Universidad de Pensilvania, 4.8 de 17,044 reseñas observadas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.8,
+      "resenas": 17044,
+      "publicado": null
+     },
+     "obtenido_con": "q-018",
+     "tramo": "Unit 1, lección 'Language Focus: Phrases to Contrast Differences' (5 min)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3 h): sin plantilla, agrega a tu README del paso 4 una sección 'Design decisions' con 3 decisiones reales de tu proyecto; en cada una compara la opción elegida con otra (con un conector de contraste), da una razón y cierra con una frase en segundo condicional ('If I had more time, I would...'). Aplica la cortesía del paso 9 al hablar de límites y pasa el README completo por Write & Improve hasta que muestre B2 (si tras 3 revisiones queda en B1, corrige todo lo marcado). Comprueba: lista observable: la sección tiene 3 decisiones, 3 o más conectores de contraste y 2 o más frases con 'if + pasado simple, would + verbo'; Write & Improve muestra B2 o, si no lo alcanza, tu compañero de Tandem lee el README y te dice por escrito cuáles son las 3 decisiones y si las entendió. Sirve para: es la versión 2 del README público (entregable a) y tu respuesta 'why did you choose X' del simulacro."
+  },
+  {
+   "n": 11,
+   "etapa": 4,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Entender preguntas de un entrevistador a velocidad real y pedir repetición o aclaración con frases corteses variadas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=ASyBOOq5yKc",
+     "tipo": "video",
+     "titulo": "Stop overusing 'Can you repeat?' or 'I don't understand' - ask for repetition in this BETTER way!",
+     "autor": "English with Lucy",
+     "idioma": "en",
+     "minutos": 15.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: frases variadas y corteses para pedir repetición o aclarar sin cortar la conversación · Autoridad: 3,505,654 vistas observadas, publicado en 2020; son frases de uso general que no cambian con la tecnología.",
+     "senales": {
+      "vistas": 3505654,
+      "likes": 115233,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-04-29"
+     },
+     "obtenido_con": "q-040"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=t3qZR6Qjy-c",
+     "tipo": "video",
+     "titulo": "Mock Technical Interview - Javascript Developer Entry Level",
+     "autor": "Tech with Nader",
+     "idioma": "en",
+     "minutos": 60,
+     "costo_usd": 0,
+     "por_que": "Agrega: una entrevista técnica larga de nivel inicial con entrevistador real a velocidad nativa para entrenar la comprensión · Autoridad: 521,828 vistas observadas, publicado en 2022; solo se usa su audio de preguntas, no su código.",
+     "senales": {
+      "vistas": 521828,
+      "likes": 9682,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-11-30"
+     },
+     "obtenido_con": "q-044",
+     "tramo": "min 0:00-60:00 (preguntas del entrevistador; no necesitas seguir el código)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.5 h): sin subtítulos, reproduce el video de la entrevista, pausa 5 veces justo después de una pregunta del entrevistador y escribe en inglés la pregunta que entendiste (antes de ver la respuesta). Después, en 3 de esas preguntas finge no haber entendido y graba en voz alta la frase con la que pedirías repetición o aclaración, usando 3 fórmulas distintas del video de Lucy y una de cortesía del paso 9. Comprueba: respuesta contra solución: activa los subtítulos del propio video y compara; al menos 4 de tus 5 preguntas conservan el sentido de la pregunta real; en la grabación usas 3 fórmulas distintas, ninguna es 'What?' ni solo 'Can you repeat?'. Sirve para: es el punto de partida de tu respuesta a una pregunta que no entiendes en el simulacro del paso 12."
+  },
+  {
+   "n": 12,
+   "etapa": 4,
+   "conceptos": [
+    "c12",
+    "c13"
+   ],
+   "objetivo": "Hacer un simulacro de 25 min con una persona real, cerrarlo con preguntas al entrevistador y entregar tu kit (README, historias, grabación y rúbrica) con una reflexión corta.",
+   "recursos": [
+    {
+     "url": "https://www.techinterviewhandbook.org/final-questions/",
+     "tipo": "articulo",
+     "titulo": "Software Engineer interviews: Best end of interview questions to ask",
+     "autor": "Tech Interview Handbook (Yangshun, ex-ingeniero Staff en Meta)",
+     "idioma": "en",
+     "minutos": 5.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué preguntar al final de una entrevista (equipo, proceso, crecimiento) y cuáles evitar, que ningún paso anterior cubre · Autoridad: autor con cargo en contratación de ingeniería; el repositorio del Tech Interview Handbook muestra 143.9k estrellas en GitHub (leído hoy); 1,056 palabras ÷ 200.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-032"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=PdG5IOqUqXs",
+     "tipo": "video",
+     "titulo": "Amazon Engineer puts me through Coding Interview!",
+     "autor": "James Peralta",
+     "idioma": "en",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Agrega: una entrevista completa con apertura, problema y cierre con preguntas, para tomar el orden y el tono de la tuya · Autoridad: 29,711 vistas observadas, publicado en 2025.",
+     "senales": {
+      "vistas": 29711,
+      "likes": 684,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-02-08"
+     },
+     "obtenido_con": "q-006",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3.4 h): (1) escribe 8 preguntas sin respuestas escritas: tell me about yourself, 2 conductuales (de tu banco del paso 5), explica tu proyecto (paso 6), un problema pequeño nuevo que elige tu compañero (como el paso 8), y 'do you have any questions for us?' con 2 preguntas tuyas de la página; (2) pide permiso y haz un simulacro de 25 min por videollamada con tu compañero de Tandem o un colega, grabado, sin guion; (3) tu compañero llena esta rúbrica sí/no: intro de 60-90 s; 2 historias con S-T-A-R; 2 o más preguntas aclaratorias antes del código; explica su solución sin silencios de más de 10 s; usa 2 o más expresiones corteses; pide aclaración al menos una vez con una frase correcta; hace 2 preguntas al final; lo entendió sin pedirte repetir más de 2 veces; (4) escribe 5 frases en inglés: what I learned, what I would change, y envía a tu compañero el enlace de tu README v2. Comprueba: respuesta de una persona real: la rúbrica de tu compañero marca 6 de 8 'sí' o más; y comparado con la línea base del paso 1, el simulacro tiene menos silencios de más de 3 s y menos palabras en español. Sirve para: es el entregable (c) del proyecto, la entrega al destinatario y la reflexión de cierre; vuelve a usar la intro del paso 2, las historias del paso 5 y la técnica de aclarar del paso 8."
+  },
+  {
+   "n": 13,
+   "etapa": 4,
+   "conceptos": [
+    "c14"
+   ],
+   "opcional": true,
+   "objetivo": "Opcional: obtener un certificado gratuito con tu nivel CEFR medido en lectura, escucha, escritura y habla, para compararlo con la prueba del paso 1.",
+   "recursos": [
+    {
+     "url": "https://www.efset.org/cefr/",
+     "tipo": "articulo",
+     "titulo": "The CEFR and EF SET",
+     "autor": "EF Education First",
+     "idioma": "en",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: la escala de puntajes EF SET por nivel (B2 corresponde a 51-60 en la escala de la prueba de lectura y escucha) para saber qué resultado buscas · Autoridad: página del emisor del examen (EF); minutos por conteo aproximado de palabras del cuerpo (900-1,000 palabras ÷ 200).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-007",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~1.5 h): en un lugar sin ruido y sin ayuda, haz de una sola vez el examen EF SET de cuatro habilidades (90 min según su página), sin abrir ningún recurso de la ruta. Comprueba: respuesta del mundo real: el examen emite un certificado con tu nivel; anota el nivel por habilidad y compáralo con tu resultado de Cambridge del paso 1; el objetivo es ver B2 en comprensión y comprobar si el habla y la escritura llegan al mismo nivel. Sirve para: es la evidencia final de nivel de la meta (según el emisor, no una validación de empleadores) y te dice qué habilidad reforzar después."
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "prueba de nivel en línea",
+    "grabadora del teléfono",
+    "crear una cuenta en Tandem"
+   ],
+   "visto_en": [
+    "no requiere recursos previos: la prueba la explica su propia página y el video del paso 1 (min 0:00-17:40) enseña cómo grabarte"
+   ]
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "estructura presente-pasado-futuro",
+    "cronómetro y grabación (paso 1)"
+   ],
+   "visto_en": [
+    "paso 2 · video de Leonard Thiele (min 0:00-5:56): la estructura",
+    "paso 1 · video de Bocarando: grabarte y escucharte"
+   ]
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "pasado simple vs present perfect",
+    "tu proyecto elegido en el paso 1"
+   ],
+   "visto_en": [
+    "paso 3 · video de engVid (min 0:00-20:27): la regla",
+    "paso 3 · sección 'Past Experiences' de freeCodeCamp: ejercicios autocorregidos"
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "qué debe contener un README",
+    "frases en present perfect y pasado (paso 3)",
+    "tu 'About' del paso 2",
+    "crear un repositorio público en GitHub y editar un archivo Markdown"
+   ],
+   "visto_en": [
+    "paso 4 · GitHub Docs 'About READMEs' (las 5 preguntas del README y el formato Markdown)",
+    "paso 3 · tiempos verbales",
+    "nota: crear un repositorio y editar Markdown se asume (el alumno es de TI y la propia página de GitHub lo describe)"
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "formato S-T-A-R",
+    "pasado simple (paso 3)",
+    "intro del paso 2",
+    "tu proyecto (paso 1)"
+   ],
+   "visto_en": [
+    "paso 5 · Tech Interview Handbook 'STAR format' (sección 'Learn the STAR answer format')",
+    "paso 3 · video de engVid"
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "vocabulario de proyecto (scope, deliverables, stakeholders)",
+    "pasado simple (paso 3)",
+    "historias STAR (paso 5)",
+    "responder 'What was your role?'"
+   ],
+   "visto_en": [
+    "paso 6 · video de Derek Callan (min 0:00-6:24)",
+    "paso 3 · tiempos verbales",
+    "paso 5 · historias STAR"
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "reglas de acento de palabra",
+    "entonación y pausas",
+    "términos de tu proyecto (paso 6)",
+    "dictado de voz del teléfono"
+   ],
+   "visto_en": [
+    "paso 7 · video de English with Kim (min 0:00-14:06)",
+    "paso 7 · lección de Penn 'Delivery' (min 0:00-6:00)",
+    "paso 1 · grabación y línea base"
+   ]
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "preguntas aclaratorias y narrar el enfoque",
+    "pronunciación de términos (paso 7)",
+    "grabación de pantalla y voz",
+    "un problema que ya resolviste"
+   ],
+   "visto_en": [
+    "paso 8 · video de Anthony D. Mays (min 0:00-12:33): preguntas aclaratorias y enfoque antes del código",
+    "paso 8 · mock de Jane Street (min 0:00-37:24)",
+    "paso 7 · acento"
+   ]
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "estrategias de cortesía y cobertura",
+    "preguntas aclaratorias (paso 8)",
+    "proyecto (paso 6) y README (paso 4)"
+   ],
+   "visto_en": [
+    "paso 9 · video de engVid Adam (min 0:00-13:20)",
+    "paso 9 · clase en vivo de BBC Learning English (min 0:00-36:25)",
+    "paso 8 · preguntas aclaratorias"
+   ]
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "segundo condicional",
+    "conectores de contraste",
+    "cortesía (paso 9)",
+    "README v1 (paso 4)",
+    "decisiones de tu proyecto (pasos 6 y 8)",
+    "revisar texto con Write & Improve (paso 4)"
+   ],
+   "visto_en": [
+    "paso 10 · clase de BBC 'Second conditional' (min 0:00-32:37)",
+    "paso 10 · lección de Penn 'Phrases to Contrast Differences' (min 0:00-5:00)",
+    "paso 9 · cortesía",
+    "paso 4 · Write & Improve"
+   ]
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "frases para pedir repetición",
+    "cortesía (paso 9)",
+    "comprensión de entrevistas a velocidad real",
+    "subtítulos automáticos del video"
+   ],
+   "visto_en": [
+    "paso 11 · video de English with Lucy (min 0:00-15:08)",
+    "paso 9 · cortesía",
+    "nota: la comprensión oral se entrena con el propio video del mock, no se enseña antes"
+   ]
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "intro (paso 2)",
+    "historias STAR (paso 5)",
+    "explicar tu proyecto (paso 6)",
+    "pronunciación (paso 7)",
+    "problema en voz alta (paso 8)",
+    "cortesía (paso 9)",
+    "decisiones (paso 10)",
+    "pedir aclaración (paso 11)",
+    "preguntas al entrevistador",
+    "videollamada con grabación"
+   ],
+   "visto_en": [
+    "paso 12 · Tech Interview Handbook 'end of interview questions' (lista de preguntas y cuáles evitar)",
+    "pasos 2, 5, 6, 8, 9, 10 y 11 como se indica",
+    "nota: usar videollamada y grabar con permiso se asume"
+   ]
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "escala de niveles EF SET",
+    "examen de cuatro habilidades",
+    "resultado de Cambridge (paso 1)"
+   ],
+   "visto_en": [
+    "paso 13 · efset.org/cefr (bandas de puntaje)",
+    "paso 1 · prueba de Cambridge"
+   ]
+  }
+ ],
+ "horas_totales": 45.68,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "consulta": "freeCodeCamp English for Developers curriculum B1 B2 certification",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.freecodecamp.org/news/freecodecamps-b1-english-for-developers-certification-is-now-live/",
+    "https://www.freecodecamp.org/news/freecodecamps-a2-english-for-developers-certification-is-now-live/",
+    "https://www.freecodecamp.org/news/learn-english-for-developers-a2/",
+    "https://www.freecodecamp.org/news/tag/english/rss/",
+    "https://www.freecodecamp.org/news/a-very-freecodecamp-christmas/",
+    "https://www.freecodecamp.org/news/christmas-2025-freecodecamp-curriculum-updates/",
+    "https://www.freecodecamp.org/news/christmas-gifts-freecodecamp-community-2025/",
+    "https://forum.freecodecamp.org/t/a-very-freecodecamp-christmas-announcing-python-javascript-upgrades-our-english-curriculum-and-the-odin-project-on-fcc/656917",
+    "https://www.freecodecamp.org/espanol/news/aprender-ingles-para-desarrolladores-a2/",
+    "https://learn.freecodecamp.org",
+    "https://forum.freecodecamp.org/t/christmas-gifts-for-you-from-the-freecodecamp-community-learn-python-sql-spanish-and-more/771234",
+    "https://www.freecodecamp.org/news/author/quincy/rss/",
+    "https://hashnode.com/@nielda",
+    "https://forum.freecodecamp.org/t/merry-christmas-campers/726492",
+    "https://forum.freecodecamp.org/t/a2-english-certification/770024.md",
+    "https://forum.freecodecamp.org/t/will-i-get-a-certificate-after-completing-the-a2-english-for-developers-beta-course/751841.md",
+    "https://www.freecodecamp.org/news/tag/freecodecamp-curriculum/rss/"
+   ],
+   "id": "q-001"
+  },
+  {
+   "consulta": "Tech Interview Handbook behavioral interview questions STAR format",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://techinterviewhandbook.org/star-format/",
+    "https://www.dice.com/career-advice/behavioral-questions-for-tech-professionals-how-to-answer",
+    "https://github.com/ashishps1/awesome-behavioral-interviews",
+    "https://dev.to/shashikumar_pattanashetti/mastering-the-star-method-a-guide-to-behavioral-tech-interviews-23gp",
+    "https://dzone.com/articles/how-to-stand-out-in-engineering-behavioral-intervi",
+    "https://career.kean.edu/blog/2025/05/16/what-is-the-star-method-how-to-use-it-in-interviews/",
+    "https://www.educative.io/blog/behavioral-interviews-how-to-prepare-and-ace-interview-questions?eid=5082902844932096",
+    "https://www.tryexponent.com/blog/what-is-the-star-method-and-how-to-use-it-during-interviews",
+    "https://cpd.spelman.edu/?p=93219",
+    "https://www.scribd.com/document/743751987/Behaviour-Interview-Guide",
+    "https://datahub.io/lodely-tech/Lodely-Articles/behavioral-interview-guide-for-software-engineers",
+    "https://www.dice.com/hiring/wp-json/wp/v2/posts/999881977",
+    "https://www.teamblind.com/blog/star-how-to-answer-behavioral-questions-in-tech-interviews",
+    "https://www.interviewbit.com/star-interview-questions/",
+    "https://veedaily19.substack.com/p/everything-you-will-ever-need-for",
+    "https://www.dice.com/hiring/?p=999881977"
+   ],
+   "id": "q-002"
+  },
+  {
+   "consulta": "https://www.freecodecamp.org/news/freecodecamps-b1-english-for-developers-certification-is-now-live/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.freecodecamp.org/learn/b1-english-for-developers/",
+    "https://www.freecodecamp.org/learn/a2-english-for-developers/",
+    "https://github.com/freeCodeCamp/exam-env"
+   ],
+   "id": "q-003"
+  },
+  {
+   "consulta": "https://techinterviewhandbook.org/star-format/",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-004"
+  },
+  {
+   "consulta": "English for software engineers job interview \"tell me about yourself\" video",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=iJ2gxWzdW2I",
+    "https://www.youtube.com/watch?v=7Jfvna34M4s&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=0PN_W-7fBRo",
+    "https://www.youtube.com/watch?v=Xs4ECoM9IFY",
+    "https://www.youtube.com/watch?v=Mp_8tPwCr94",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=aJdA4eD7rkA",
+    "https://www.youtube.com/watch?v=RtXqF1_rKMk",
+    "https://www.youtube.com/watch?v=ZcNT-FoLJ3o",
+    "https://www.youtube.com/watch?v=UcehLfzgwas",
+    "https://www.youtube.com/watch?v=oWSbJ89bPnQ"
+   ],
+   "id": "q-005"
+  },
+  {
+   "consulta": "how to think out loud coding interview communicate clarifying questions",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=c1gjL47uH3w",
+    "https://www.youtube.com/watch?v=_F-Z9gJhKbY",
+    "https://www.youtube.com/watch?v=Q4C3ZRJLnac",
+    "https://www.youtube.com/watch?v=1sW9Ub0MO0A",
+    "https://m.youtube.com/watch?v=W2YfdEkioRo",
+    "https://www.youtube.com/watch?v=PdG5IOqUqXs",
+    "https://www.youtube.com/watch?v=PDepAdbljCg",
+    "https://www.youtube.com/watch?v=1FDqDHqwzm4",
+    "https://www.youtube.com/watch?v=f5dWhNKYdo0",
+    "https://www.youtube.com/playlist?list=PL9qc9sDGD1CbW4ZFvR7VogM8Mhbuc_Mq9"
+   ],
+   "id": "q-006"
+  },
+  {
+   "consulta": "EF SET free English test certificate CEFR level",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://wikipedia.com/wiki/EF_test",
+    "https://www.efset.org/cefr/",
+    "https://www.ef.edu/english-tests/efset/english-certificate/",
+    "https://www.ef.com/ca/english-tests/efset/english-certificate/",
+    "https://www.ef.com/wwru/english-tests/efset/english-certificate-plus/",
+    "https://www.ef.co.uk/english-tests/efset/english-certificate/",
+    "https://efset.org/",
+    "https://www.ef.com/wwen/english-tests/efset/english-certificate/",
+    "https://www.ef.edu/english-tests/efset/",
+    "https://efset.org/4-skill",
+    "https://www.ef.com/kz/english-tests/efset/english-certificate/",
+    "https://efset.org/faq",
+    "https://efset.org/en/efset",
+    "https://www.ef.edu/blog/faq/whats-level-english/"
+   ],
+   "id": "q-007"
+  },
+  {
+   "consulta": "https://efset.org/4-skill",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-008"
+  },
+  {
+   "consulta": "https://www.freecodecamp.org/learn/b1-english-for-developers/",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-009"
+  },
+  {
+   "consulta": "BBC Learning English \"English at Work\" job interview lesson",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.scribd.com/doc/311002578/bltg-01-pdf",
+    "https://play.anghami.com/episode/87100505",
+    "https://caslsintercom.uoregon.edu/content/19309",
+    "https://learnenglish.britishcouncil.org/business-english/youre-hired/episode-04?page=2",
+    "https://play.anghami.com/episode/1178423165",
+    "https://learnenglish.britishcouncil.org/comment/128405",
+    "https://learnenglish.britishcouncil.org/comment/145795",
+    "https://learnenglish.britishcouncil.org/comment/148443",
+    "https://play.anghami.com/episode/1228056734",
+    "https://learnenglish.britishcouncil.org/free-resources/business/youre-hired/episode-01?page=3",
+    "https://learnenglish.britishcouncil.org/comment/203631",
+    "https://pocketcasts.com/podcast/learning-english-for-work/89a46320-9ba1-013c-9fff-0acc26574db2/job-applications-interviews-part-1/28c40745-0121-41c6-bb5e-351cdbe406a0",
+    "https://learnenglish.britishcouncil.org/comment/182338",
+    "https://getpodcast.com/podcast/learning-english-for-work/job-applications-preparing-for-a-job-interview_bbc54eccb9",
+    "https://learnenglish.britishcouncil.org/comment/200087",
+    "https://play.anghami.com/episode/1177287124",
+    "https://learnenglish.britishcouncil.org/comment/133970",
+    "https://learnenglish.britishcouncil.org/comment/120559"
+   ],
+   "id": "q-010"
+  },
+  {
+   "consulta": "free online course English for IT professionals intermediate B1 B2 interviews meetings lessons",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.udemy.com/course/english-for-tech",
+    "https://www.udemy.com/course/english-you-need-to-get-an-it-job/",
+    "https://www.udemy.com/course/english-speaking-for-tech-professionals-intermediate/",
+    "https://www.udemy.com/course/english-for-information-technology-it/",
+    "https://www.cambly.com/english/courses/632ca0947739bd98d3b297de",
+    "https://www.udemy.com/course/business-english-for-it-professionals-k/",
+    "https://www.udemy.com/course/business-english-in-it-meetings-feedback-and-emails/",
+    "https://www.cambly.com/english/courses/632ca0947739bd98d3b297de?lang=en",
+    "https://stepik.org/197642",
+    "https://www.udemy.com/course/english-for-it-professionals-2-0/",
+    "https://preply.com/en/courses/english/english-for-it-course?page=1407",
+    "https://stepik.org/course/199171",
+    "https://preply.com/en/courses/english/english-for-it-course?page=3",
+    "https://preply.com/en/courses/english/business-english-for-it-professionals-course?page=148",
+    "https://preply.com/en/classes/english/business/it-professionals",
+    "https://edube.org/study/eitb2partone",
+    "https://preply.com/en/courses/english/business-english-for-it-professionals-course?page=150"
+   ],
+   "id": "q-011"
+  },
+  {
+   "consulta": "Santander Open Academy inglés para entrevistas de trabajo curso gratis",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://pe.linkedin.com/in/oscarsaavedrasocola/en",
+    "https://www.bancosantander.es/blog/educacion-financiera/jovenes-menores/como-aprender-ingles",
+    "https://www.lanacion.com.ar/lifestyle/buscan-a-10000-latinos-para-aprender-ingles-en-british-council-solo-necesitan-inscribirse-nid29072025/",
+    "https://talent24h.okdiario.com/?p=26127",
+    "https://www.anep.edu.uy/sites/default/files/2026-02/Bases_1.pdf",
+    "https://www.santander.com/es/accionistas-e-inversores/yo-soy-accionista/promociones/santander-open-academy",
+    "https://www.santander.com/es/stories/becas-santander",
+    "https://www.cronista.com/usa/trending/aprender-ingles-gratis-british-council-lanza-cupos-para-10000-personas-requisitos-y-como-inscribirse-sin-costo",
+    "https://www.elindependiente.com/economia/2026/05/07/banco-santander-british-council-lanzan-500-plazas-preparar-gratis-examen-ielts/amp/",
+    "https://www.infobae.com/america/agencias/2026/02/24/british-council-y-santander-ofrecen-30000-cursos-de-ingles-online-gratuitos-en-2026/",
+    "https://www.vozpopuli.com/hablemos-de-futuro/banco-santander-formacion-idiomas.html",
+    "https://trabajarporelmundo.org/cursos-gratis-santander/",
+    "https://www.meganoticias.cl/dato-util/504436-curso-ingles-british-council-banco-santander-gratis-inscribirse-04-11-2025.html",
+    "https://www.elespectador.com/economia/emprendimiento-y-liderazgo/cursos-gratis-que-ofrece-un-banco-internacional-para-emprendedores-y-emprendedoras-se-pueden-hacer-todo-los-que-usted-quiera/",
+    "https://www.cronista.com/mexico/actualidad-mx/emigrar-a-usa-aprende-ingles-gratis-lanzan-cursos-para-todos-los-niveles",
+    "https://www.cronista.com/espana/pc-movil/banco-santander-y-google-se-unen-para-ofrecer-un-curso-gratuito-en-inteligencia-artificial-donde-anotarse",
+    "https://www.santander.com/es/sala-de-comunicacion/notas-de-prensa/2026/02/banco-santander-ofrece-mas-de-30000-plazas-gratuitas-para-aprender-ingles-en-2026",
+    "https://theobjective.com/sociedad/2026-02-24/british-council-santander-ingles-online/"
+   ],
+   "id": "q-012"
+  },
+  {
+   "consulta": "https://stepik.org/197642",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-013"
+  },
+  {
+   "consulta": "https://www.udemy.com/course/english-you-need-to-get-an-it-job/",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-014"
+  },
+  {
+   "consulta": "freecodecamp.org/learn/b1-english-for-developers learn how to discuss past experiences interview workshop lecture",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.freecodecamp.org/learn/b1-english-for-developers/",
+    "https://www.freecodecamp.org/news/freecodecamps-b1-english-for-developers-certification-is-now-live/",
+    "https://forum.freecodecamp.org/c/english/592?page=1",
+    "https://www.freecodecamp.org/news/christmas-2025-freecodecamp-curriculum-updates/",
+    "https://www.freecodecamp.org/",
+    "https://www.freecodecamp.org/learn/coding-interview-prep/",
+    "https://www.freecodecamp.org/news/mastering-behavioral-interviews-for-software-developers/",
+    "https://www.freecodecamp.org/news/tag/english/",
+    "https://www.freecodecamp.org/news/a-very-freecodecamp-christmas/",
+    "https://www.freecodecamp.org/news/freecodecamp-turns-10-major-curriculum-updates/"
+   ],
+   "id": "q-015"
+  },
+  {
+   "consulta": "English for developers job interview vocabulary phrases explain your project technical interview non-native speakers",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=aZwi0Ab79w4",
+    "https://m.youtube.com/watch?v=Twn1q82SKpE",
+    "https://m.youtube.com/watch?pp=ygURI3Byb2plY3RvZmVuZ2xpc2g%3D&v=fpmZ7cYTxNQ",
+    "https://www.youtube.com/watch?v=FShO1caTIGA&pp=ygUKIzUwcGhyYXNlcw%3D%3D",
+    "https://www.youtube.com/watch?v=fpmZ7cYTxNQ",
+    "https://www.youtube.com/watch?v=j68GnGwd2Qk",
+    "https://www.youtube.com/watch?v=KzzDJP_B74U",
+    "https://www.youtube.com/watch?v=ZxjlvMBQTck",
+    "https://www.youtube.com/watch?v=B8sJVS9KV4M",
+    "https://www.youtube.com/watch?v=0gtF0S9kdHw"
+   ],
+   "id": "q-016"
+  },
+  {
+   "consulta": "Santander Open Academy \"Inglés para entrevistas y networking\"",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://santanderopenacademy.com/es/courses/english-fundamentals-successful-networking-interviews.html?amp=&amp=",
+    "https://www.santanderopenacademy.com/en/courses/english-fundamentals-successful-networking-interviews.html",
+    "https://www.santanderopenacademy.com/en/sites/courses/languages.html",
+    "https://www.santanderopenacademy.com/es/blog/aprender-ingles-cambia-tu-futuro.html",
+    "https://www.santanderopenacademy.com/es/blog/entrevista-online-ingles.html",
+    "https://www.santanderopenacademy.com/es/blog/inmersion-linguistica-ingles.html",
+    "https://app.santanderopenacademy.com/es/program/ingles-para-todos-slang-2026",
+    "https://www.santanderopenacademy.com/en/courses/communication-skills.html",
+    "https://www.santanderopenacademy.com/en/courses/elevating-your-english-crafting-engaging-presentations.html",
+    "https://app.santanderopenacademy.com/en/course/business-english-listening-communication-skills-1"
+   ],
+   "id": "q-017"
+  },
+  {
+   "consulta": "Coursera English for Career Development University of Pennsylvania job interview syllabus",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.coursera.org/learn/careerdevelopment",
+    "https://gb.coursera.org/lecture/careerdevelopment/overview-of-the-job-interview-so2Xs",
+    "https://www.coursera.org/lecture/careerdevelopment/language-focus-phrases-to-compare-similarities-pnzBE",
+    "https://www.coursera.org/lecture/careerdevelopment/language-focus-phrases-to-contrast-differences-x2Pkl",
+    "https://www.coursera.org/courses?query=career+development",
+    "https://www.coursera.org/browse/language-learning/learning-english",
+    "https://www.coursera.org/courses?query=career",
+    "https://www.coursera.org/courses?query=curso+de+ingles",
+    "https://blog.coursera.org/job-interviews-how-to-confidently-prepare/",
+    "https://www.coursera.org/learn/stem"
+   ],
+   "id": "q-018"
+  },
+  {
+   "consulta": "https://www.coursera.org/learn/careerdevelopment",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-019"
+  },
+  {
+   "consulta": "https://www.santanderopenacademy.com/en/sites/courses/languages.html",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-020"
+  },
+  {
+   "consulta": "\"Answering Typical Interview Questions\" Unit 5 Interviewing For a Job English for Career Development",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.coursera.org/learn/careerdevelopment?irclickid=3I7XCJRboxycTYA3PG0mAU:7Ukp30RSQ1Ww9wQ0&irgwc=1",
+    "https://gb.coursera.org/lecture/careerdevelopment/overview-of-the-job-interview-so2Xs",
+    "https://coursera.org/lecture/careerdevelopment/job-search-overview-S5baj"
+   ],
+   "id": "q-021"
+  },
+  {
+   "consulta": "\"Language Focus– Asking for Clarification in an Interview\" careerdevelopment",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://gb.coursera.org/lecture/careerdevelopment/overview-of-the-job-interview-so2Xs",
+    "https://www.coursera.org/articles/active-listening",
+    "https://www.coursera.org/articles/questions-to-ask-at-the-end-of-an-interview?trk_ref=relatedArticlesCard",
+    "https://www.coursera.org/articles/gaps-in-employment",
+    "https://www.coursera.org/gb/articles/questions-to-ask-at-the-end-of-an-interview",
+    "https://www.coursera.org/in/articles/questions-to-ask-at-the-end-of-an-interview",
+    "https://www.coursera.org/lecture/careerdevelopment/language-focus-phrases-to-compare-similarities-pnzBE",
+    "https://www.coursera.org/lecture/careerdevelopment/language-focus-networking-elevator-speech-delivery-pIXwx",
+    "https://www.coursera.org/articles/common-it-interview-questions-and-how-to-answer-them",
+    "https://www.coursera.org/articles/front-end-developer-interview-questions"
+   ],
+   "id": "q-022"
+  },
+  {
+   "consulta": "\"Networking Elevator speech- What to Say When Networking\" Unit 4 Networking careerdevelopment lecture",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://gb.coursera.org/lecture/careerdevelopment/language-focus-networking-elevator-speech-delivery-pIXwx",
+    "https://www.coursera.org/lecture/careerdevelopment/sample-spoken-networking-elevator-speech-gbkwt",
+    "https://www.coursera.org/lecture/careerdevelopment/unlockable-achievement-10-qGzqJ",
+    "https://www.coursera.org/articles/elevator-pitch-example",
+    "https://www.coursera.org/learn/careerdevelopment",
+    "https://www.coursera.org/learn/business-networking-101-how-to-network-like-a-pro",
+    "https://gb.coursera.org/lecture/speak-english-professionally/the-elevator-speech-Dat3e",
+    "https://www.coursera.org/articles/networking-tips",
+    "https://blog.coursera.org/how-to-get-interviews-coursera-networking-for-job-search-guide/",
+    "https://www.coursera.org/articles/network-engineer-interview-questions"
+   ],
+   "id": "q-023"
+  },
+  {
+   "consulta": "coursera careerdevelopment lecture \"Unit 5: Interviewing For a Job\" Answering Typical Interview Questions",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.coursera.org/lecture/careerdevelopment/unlockable-achievement-cMKNI"
+   ],
+   "id": "q-024"
+  },
+  {
+   "consulta": "coursera careerdevelopment lecture Language Focus Present Perfect vs. Past Tense Unit 3 Writing a Cover Letter",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.coursera.org/learn/careerdevelopment",
+    "https://www.coursera.org/learn/perfect-tenses-modals",
+    "https://es.coursera.org/lecture/verb-passives/present-perfect-tense-review-lecture-TVLDP",
+    "https://mx.coursera.org/lecture/perfect-tenses-modals/present-perfect-overview-lecture-9ElYk",
+    "https://www.coursera.org/lecture/perfect-tenses-modals/present-perfect-with-since-and-for-lecture-3uQmF",
+    "https://www.coursera.org/learn/teaching-verb-tenses-modals",
+    "https://www.coursera.org/learn/resume-writing",
+    "https://www.coursera.org/articles/how-to-address-a-cover-letter",
+    "https://www.coursera.org/lecture/careerdevelopment/language-focus-using-modal-verbs-to-write-politely-gbsF8",
+    "https://www.coursera.org/learn/word-forms-simple-present-tense"
+   ],
+   "id": "q-025"
+  },
+  {
+   "consulta": "Tandem language exchange app learn English speak with native speakers free",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://play.google.com/store/apps/details?id=net.tandem",
+    "https://apps.apple.com/app/id959001619",
+    "https://apps.apple.com/tn/app/id959001619?l=ar-eg",
+    "https://apps.apple.com/dk/app/id959001619",
+    "https://apps.apple.com/lk/app/id959001619?l=en-gb",
+    "https://apps.apple.com/nr/app/id959001619?l=en-gb",
+    "https://apps.apple.com/tr/app/tandem-practice-languages/id959001619",
+    "https://apps.apple.com/gm/app/id959001619?l=en-gb",
+    "https://apps.apple.com/app/tandem-learn-languages/id959001619",
+    "https://apps.apple.com/ca/app/id959001619",
+    "https://apps.apple.com/us/app/tandem-practice-languages/id959001619",
+    "https://apps.apple.com/kz/app/id959001619?l=en-gb",
+    "https://apps.apple.com/mn/app/id959001619?l=en-gb",
+    "https://apps.apple.com/cz/app/tandem-learn-new-languages/id959001619",
+    "https://apps.apple.com/us/app/id959001619",
+    "https://apple.co/2RrUyuG",
+    "https://apps.apple.com/dk/app/id959001619?l=en-gb",
+    "https://apps.apple.com/ca/story/tandem/id1334434719"
+   ],
+   "id": "q-026"
+  },
+  {
+   "consulta": "https://www.tandem.net/",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-027"
+  },
+  {
+   "consulta": "Pramp free peer mock interviews software engineers practice with peers",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.baeldung.com/pramp",
+    "https://www.producthunt.com/products/pramp-2-0?page=2",
+    "https://www.producthunt.com/products/pramp/reviews",
+    "https://www.producthunt.com/products/pramp/awards",
+    "https://www.producthunt.com/products/pramp/launches",
+    "https://dev.to/alex_hunter_44f4c9ed6671e/is-pramp-worth-it-in-2026-my-review-after-23-sessions-19dj",
+    "https://www.pramp.com/faq",
+    "https://www.producthunt.com/products/pramp/makers",
+    "https://medium.com/javarevisited/review-is-pramp-by-exponent-good-for-system-design-and-algorithms-mock-interviews-83d62862cced",
+    "https://www.sitepoint.com/community/t/pramp-practice-live-technical-interviews-for-free/195603",
+    "https://www.audacy.com/national/news/entrepreneur-create-interviewing-platform",
+    "https://pramp.com/about",
+    "https://pramp.com/",
+    "https://igotanoffer.com/en/advice/pramp-alternatives",
+    "https://codecompasss.github.io/code_campus_userguide/Desktop/learning/interview/pramp/",
+    "https://alternativeto.net/software/pramp/about",
+    "https://ship.producthunt.com/posts/pramp-for-product-managers",
+    "https://rehmanh.github.io/2024/01/19/Winning-Tech-Interviews"
+   ],
+   "id": "q-028"
+  },
+  {
+   "consulta": "https://www.pramp.com/faq",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-029"
+  },
+  {
+   "consulta": "Cambridge English test your English level quick online free B1 B2",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.cambridgeenglish.org/supporting-learners/?level=basic",
+    "https://www.cambridgeenglish.org",
+    "https://www.cambridgeenglish.org/pl/test-your-english/index.aspx",
+    "https://www.cambridgeenglish.org/es/test-your-english/",
+    "https://www.cambridgeenglish.org/es/test-your-english/business/",
+    "https://www.cambridgeenglish.org/test-your-english/general-english/results-3",
+    "https://www.cambridgeenglish.org/test-your-english/for-schools/results-5",
+    "https://www.cambridgeenglish.org/es/test-your-english/index.aspx",
+    "https://www.cambridgeenglish.org/learning-english/?skill=listening",
+    "https://www.cambridgeenglish.org/learning-english//?skill=writing",
+    "https://englishonline.britishcouncil.org/free-english-level-test-cefr-2?country=co",
+    "https://cambridgeenglish.org/test-your-english/business/results-1",
+    "https://assets.cambridgeenglish.org/portal/learner/",
+    "https://memrise.com/blog/english-level-test",
+    "https://www.abaenglish.com/en/english-level-test/cambridge/"
+   ],
+   "id": "q-030"
+  },
+  {
+   "consulta": "Write & Improve Cambridge free writing practice instant feedback CEFR level",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.cambridgeenglish.org/learning-english/free-resources/write-and-improve/",
+    "https://writeandimprove.com/free",
+    "https://www.ecml.at/en/Resources/ICT-tools/InventoryID/289",
+    "https://writeandimprove.com/teachers",
+    "https://bestpractices.teslontario.org/en/all-resources/write-improve-with-cambridge/",
+    "https://writeandimprove.com/",
+    "https://swiss-exams.ch/news-blog/enhance-english-writing-with-cambridge-s-free-tool-en",
+    "https://ecml.at/de/Resources/ICT/InventoryID/289",
+    "https://www.ecml.at/de/Resources/ICT-tools/InventoryID/289",
+    "https://bestpractices.teslontario.org/en/?p=4948",
+    "https://cambridgeenglish.org/jp/learning-english/write-and-improve",
+    "https://www.ecml.at/en/Resources/ICT/InventoryID/289",
+    "https://researchdatasets.cambridge.org/datasets/write-and-improve-corpus-2024",
+    "https://www.ki-syndikat.de/tools/write-and-improve/",
+    "https://dspace.ut.ee/bitstreams/3c04a663-13c9-4c56-b930-83abbbcbc13c/download",
+    "https://www.cl.cam.ac.uk/~hy260/WI-cefr.pdf",
+    "https://www.cambridgeenglish.org/gr/learning-english/free-resources/write-and-improve/index.aspx",
+    "https://assets.cambridgeenglish.org/webinars/w-&-i-webinar-global-webinar-july-2020-v3.pdf",
+    "https://thepienews.com/news/cambridge-english-offers-free-writing-feedback-online/"
+   ],
+   "id": "q-031"
+  },
+  {
+   "consulta": "Tech Interview Handbook coding interview techniques communication clarify questions think out loud during the interview",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.techinterviewhandbook.org/coding-interview-cheatsheet/",
+    "https://www.techinterviewhandbook.org/during-coding-interview",
+    "https://www.techinterviewhandbook.org/coding-interview-rubrics/",
+    "https://www.techinterviewhandbook.org/coding-interview-prep/",
+    "https://www.techinterviewhandbook.org/blog/take-control-over-your-coding-interview/",
+    "https://www.techinterviewhandbook.org/coding-interview-techniques/",
+    "https://www.techinterviewhandbook.org/algorithms/study-cheatsheet/",
+    "https://www.techinterviewhandbook.org/interviewer-cheatsheet/",
+    "https://www.techinterviewhandbook.org/final-questions/",
+    "https://www.techinterviewhandbook.org/questions-to-ask"
+   ],
+   "id": "q-032"
+  },
+  {
+   "consulta": "STAR method behavioral interview software engineer answer example Situation Task Action Result",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=-jmqqgf1P84",
+    "https://www.youtube.com/watch?v=dRqN4BuhCHU",
+    "https://www.youtube.com/watch?v=ktUHzfvCNs8",
+    "https://www.youtube.com/watch?v=JZGihpNQ450",
+    "https://www.youtube.com/watch?v=kxGaNzWT9Jg",
+    "https://m.youtube.com/watch?pp=ygUNI3NvZnR3YXJlc3Rhcg%3D%3D&v=ktUHzfvCNs8",
+    "https://m.youtube.com/watch?v=2uM7gYuOvr4",
+    "https://www.youtube.com/watch?v=Jvf8NUmpgqE",
+    "https://www.youtube.com/watch?v=04BK19fgZdg",
+    "https://www.youtube.com/watch?v=-nKX9H1P1Rw",
+    "https://m.youtube.com/watch?v=VUePf1m4TvQ&pp=0gcJCfcAhR29_xXO",
+    "https://www.youtube.com/watch?v=qjcOpLlc8EQ",
+    "https://www.youtube.com/embed/EqFZZGiI0TA",
+    "https://www.youtube.com/watch?v=f7p-d9IRYGU",
+    "https://m.youtube.com/watch?v=yESdurWnlgs",
+    "https://www.youtube.com/watch?v=FnTzOwZrk9s",
+    "https://m.youtube.com/watch?pp=ygUKI3N0YXJiYXNlZA%3D%3D&v=JkHOvJa4_hc",
+    "https://m.youtube.com/watch?v=sC99N08crU4",
+    "https://www.youtube.com/watch?v=S43n7UPwlLU",
+    "https://www.youtube.com/watch?v=mkc6l4S0XHg&vl=en-US"
+   ],
+   "id": "q-033"
+  },
+  {
+   "consulta": "cómo prepararse entrevista técnica en inglés desarrollador hispanohablante errores comunes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=yEGarBtux9g",
+    "https://www.youtube.com/watch?v=rq_rc0XMhr8",
+    "https://www.youtube.com/watch?v=66-5OAK6QTI",
+    "https://www.youtube.com/watch?v=bGbNxklOJa4",
+    "https://www.youtube.com/watch?v=8En3R4xrnwM",
+    "https://www.youtube.com/watch?v=cQtGAg2cRQ8",
+    "https://www.youtube.com/watch?v=QVhUBLoM3pY",
+    "https://www.youtube.com/watch?v=Yzf26_LOUEQ",
+    "https://www.youtube.com/watch?v=Ls9-Cm28JW4",
+    "https://www.youtube.com/watch?v=zV5eRjE18PY"
+   ],
+   "id": "q-034"
+  },
+  {
+   "consulta": "softening language polite English hedging \"I would say\" \"it seems\" B2 speaking lesson professional",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=pkPqXTCfOjw",
+    "https://www.youtube.com/watch?v=rQN4-l5AXE0",
+    "https://www.youtube.com/watch?v=8jQbp0y14-w",
+    "https://www.youtube.com/watch?v=zJuoGTjdN-Q",
+    "https://www.youtube.com/watch?v=mbN5egCvEUw",
+    "https://m.youtube.com/watch?v=0uO_GKExLMo",
+    "https://www.youtube.com/watch?v=G9r3HDMZQnY",
+    "https://www.youtube.com/watch?v=xuMRby6PTEQ",
+    "https://www.youtube.com/shorts/4O2AA-nNoTQ",
+    "https://www.youtube.com/watch?v=YEqQUtTlbNg"
+   ],
+   "id": "q-035"
+  },
+  {
+   "consulta": "American English pronunciation word stress intonation sentence rhythm Spanish speakers professional English",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=EDdmqlarRQA",
+    "https://www.youtube.com/playlist?list=PLSiNnpIC9038",
+    "https://arxiv.org/pdf/2310.13974",
+    "https://www.youtube.com/watch?v=JE-tMHkIuk0",
+    "https://www.youtube.com/watch?v=vvdFF5PO1G8",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10019995",
+    "https://www.youtube.com/playlist?list=PL81YJkck6j1vHrMoHzzgti7vMwqzjwWwZ",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10565997",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6029131",
+    "https://arxiv.org/pdf/2507.19026"
+   ],
+   "id": "q-036"
+  },
+  {
+   "consulta": "present perfect vs past simple talking about experience job interview lesson",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=KgmRRlXks4c&vl=en",
+    "https://www.youtube.com/watch?v=iZyKs6PYWHY",
+    "https://m.youtube.com/shorts/fKJpWYMXxeg",
+    "https://m.youtube.com/watch?pp=ygULI2hhdmV3b3JrZWQ%3D&v=iZyKs6PYWHY",
+    "https://www.youtube.com/watch?v=g_4NfFnCdnQ",
+    "https://www.youtube.com/watch?v=eJF-sXujcVg",
+    "https://www.youtube.com/watch?v=7J0jTff_eK8",
+    "https://www.youtube.com/watch?v=INZsxAJy7uA",
+    "https://www.youtube.com/watch?v=ngaxO7qcs3A",
+    "https://www.youtube.com/watch?v=2gzjRlk_QwI"
+   ],
+   "id": "q-037"
+  },
+  {
+   "consulta": "GitHub Docs About READMEs how to write a README",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+    "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github",
+    "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-your-enterprise-account/creating-a-readme-for-an-enterprise",
+    "https://docs.github.com/en/enterprise/2.14/user/articles/about-readmes",
+    "https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme",
+    "https://docs.github.com/en/copilot/tutorials/customization-library/prompt-files/create-readme",
+    "https://docs.github.com/en/enterprise-server@3.23/admin/managing-your-enterprise-account/creating-a-readme-for-an-enterprise",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/customizing-your-organizations-profile",
+    "https://docs.github.com/en/account-and-profile/tutorials/using-your-github-profile-to-enhance-your-resume"
+   ],
+   "id": "q-038"
+  },
+  {
+   "consulta": "second conditional \"if I had more time I would\" hypothetical English explain trade offs lesson",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=NyznrKLXw4c",
+    "https://www.youtube.com/watch?v=uwkw_5D9jvg&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=e94nmfUPfU0",
+    "https://www.youtube.com/watch?v=aCM633yN5V4",
+    "https://www.youtube.com/watch?v=ZefMOOqaBe0",
+    "https://www.youtube.com/watch?v=Pl57UInld_w",
+    "https://www.youtube.com/watch?v=RU8MrUUtOCI",
+    "https://www.youtube.com/watch?v=f1KMKDbIs34",
+    "https://www.youtube.com/watch?v=v_dtu3S7rqo",
+    "https://m.youtube.com/watch?pp=ygUGIzJjb25k&v=wA85Nu5mo68"
+   ],
+   "id": "q-039"
+  },
+  {
+   "consulta": "phrases to ask for clarification and repeat question in English interview \"could you repeat\" \"just to make sure I understand\" B2",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=qE_k_0SUm_w",
+    "https://www.youtube.com/watch?v=YAOksjQK03M",
+    "https://www.youtube.com/watch?v=Ifs-cHHfWBM",
+    "https://www.youtube.com/watch?v=qXTVVHcYwcY",
+    "https://www.youtube.com/watch?v=unuU4Ce6XcU",
+    "https://www.youtube.com/watch?v=ASyBOOq5yKc",
+    "https://youtube.com/watch?pp=ygUNI25paGFyaWthZm9udA%3D%3D&v=RAvpQB8g4Do",
+    "https://www.youtube.com/watch?v=PmEPRaZZOPw",
+    "https://www.youtube.com/watch?v=rwe-CwXW_zY",
+    "https://youtube.com/watch?pp=ygUGI29yb2Zp&v=ASyBOOq5yKc"
+   ],
+   "id": "q-040"
+  },
+  {
+   "consulta": "Tandem language exchange app official site practice English Spanish",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://tandem.net/",
+    "https://tandem.net/learn/language/online",
+    "https://tandem.net/en/practice/spanish",
+    "https://tandem.net/en/language-exchange/United-States",
+    "https://tandem.net/en/learn/spanish/tucson",
+    "https://tandem.net/learn/english/madrid",
+    "https://tandem.net/en/partner/Spain",
+    "https://tandem.net/practice/english",
+    "https://tandem.net/learn/english/engels"
+   ],
+   "id": "q-041"
+  },
+  {
+   "consulta": "https://www.efset.org/cefr/",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-042"
+  },
+  {
+   "consulta": "https://www.cambridgeenglish.org/es/test-your-english/",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-043"
+  },
+  {
+   "consulta": "full mock technical interview software engineer real interviewer feedback thinking out loud coding",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=V8DGdPkBBxg",
+    "https://www.youtube.com/watch?v=yju4zwKSriI",
+    "https://www.youtube.com/watch?v=t3qZR6Qjy-c",
+    "https://www.youtube.com/watch?v=AK0JgiFJmSY",
+    "https://www.youtube.com/watch?v=38cHdJgy4TE",
+    "https://www.youtube.com/watch?v=6sWkF8IYg70",
+    "https://www.youtube.com/watch?v=1Z3wgs24z2Q",
+    "https://www.youtube.com/watch?v=ySdaBhXbH9U",
+    "https://www.youtube.com/watch?v=TpLuOxScXOs",
+    "https://www.youtube.com/watch?v=F5DkmS5l0Co"
+   ],
+   "id": "q-044"
+  },
+  {
+   "consulta": "mock behavioral interview software engineer full interview with feedback STAR answers",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ktUHzfvCNs8",
+    "https://m.youtube.com/watch?pp=ygUNI3NvZnR3YXJlc3Rhcg%3D%3D&v=ktUHzfvCNs8",
+    "https://www.youtube.com/watch?v=-jmqqgf1P84",
+    "https://www.youtube.com/watch?v=AK0JgiFJmSY",
+    "https://www.youtube.com/watch?v=xjKgyDaMTNc",
+    "https://www.youtube.com/watch?v=b8PXtpGhEgg",
+    "https://www.youtube.com/watch?v=sduvSv-yFFQ",
+    "https://www.youtube.com/watch?v=dRqN4BuhCHU",
+    "https://www.youtube.com/watch?v=xO2E_F_GZjg",
+    "https://www.youtube.com/watch?v=3AGLQYeKy3o&xstg=CAMSBhUDze3xHw%3D%3D"
+   ],
+   "id": "q-045"
+  },
+  {
+   "consulta": "Google careers how we hire interview tips software engineer communication",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://cn.linkedin.com/in/bernardalau",
+    "https://tw.linkedin.com/in/li-serena-a86160b6",
+    "https://www.tryexponent.com/guides/google-software-engineer-interview",
+    "https://www.tryexponent.com/blog/google-interview-process",
+    "https://www.tryexponent.com/guides/google/swe-interview",
+    "https://interviewing.io/guides/hiring-process/google",
+    "https://dev.to/karuha/i-interviewed-200-candidates-at-google-heres-what-actually-matters-2mjf",
+    "https://www.brightnetwork.co.uk/employer-advice/google/google-how-we-hire/",
+    "https://interviewing.io/google-interview-questions",
+    "https://video.byui.edu/media/t/1_srbazozi/10300902",
+    "https://www.scribd.com/document/658382937/GoogleInterviewQuestions",
+    "https://www.educative.io/blog/google-coding-interview?eid=5082902844932096",
+    "https://global-uploads.webflow.com/5d0cef7a72ca1b074065dfda/62d953383d4de441f8db2056_S013_Google%20Interview%20Prep_V1_20Jul%20(1).pdf",
+    "https://dev.to/samthor/comment/bk3f",
+    "https://interviewkickstart.com/blogs/articles/how-google-hires-only-the-best-software-engineers",
+    "https://www.exec.com/learn/how-to-get-a-job-at-google",
+    "https://managementconsulted.com/google-interview-questions/"
+   ],
+   "id": "q-046"
+  },
+  {
+   "consulta": "https://github.com/yangshun/tech-interview-handbook",
+   "herramienta": "web_fetch",
+   "resultados": [],
+   "id": "q-047"
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 34,
+  "usd": null,
+  "segundos": null,
+  "fetches": 85
+ }
+}

@@ -1,0 +1,2281 @@
+{
+ "tema_id": "T14",
+ "generador": "agente-r4 (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Tema sin temario fijo: aplico la regla 42 (seguridad). Spine en inglés (CS50's Introduction to Cybersecurity, Harvard, 5 lecciones, 2023) con 13 de 21 recursos en español (62 %): los videos en español son de derecho informático en México, SSH, GitHub, Linux, find, datos, hash, Wireshark, nmap, respaldo, BitLocker, CTF y Markdown; los 8 en inglés son 5 lecciones de CS50, las páginas de Bandit (en inglés, sin versión en español). Práctica ofensiva solo en OverTheWire Bandit niveles 0 a 9 (sin cuenta, con ssh) y nmap solo contra 127.0.0.1 (el propio equipo); la ruta nombra la página del nivel y qué se aprende, sin comandos de explotación ni soluciones, y no publica contraseñas, que es lo que piden las reglas de OverTheWire. Paso 11 diseña mini-retos propios con banderas inventadas. Primer resultado visible: paso 1, entrar a Bandit 0 por SSH, a ~2.2 h del inicio (el paso 1 completo dura 2.42 h); primer entregable del proyecto: README con la sección de cuentas (paso 2, de la hora 2.4 a la 7.2). Proyecto, paso 2. Horas: 56.33 h de 60 (93.9 %), estudio 14.93 h (26.5 %); video ×1.25, ×1.5 donde se sigue con la mano; 21 recursos. Conteos de generación: 59 WebSearch y 61 fetches (39 WebFetch y 22 llamadas de Bash con curl, algunas con varios curl, solo para vistas y fechas de YouTube), contados de mi transcripción; el log registra solo las búsquedas y fetches de donde salió una URL usada. Credenciales: ninguna; picoCTF y TryHackMe piden cuenta (no abrí ninguno), ISC2 CC cuesta USD 199 y su programa gratuito está cerrado (fuera de presupuesto), NetAcad no mostró nombre de insignia. No pude verificar: (a) que el curso de DeciLearn cubra el comando file que usa Bandit 4 (no vi el video completo, solo capítulos de su descripción); (b) que los videos de find y datos cubran 2>/dev/null; la práctica del paso 4 manda a buscarlo en el curso del paso 3, pero la página del nivel y man también lo cubren, y esto puede atorar a un principiante; (c) que alguien sin experiencia termine cada nivel de Bandit en 45 min (es mi estimación, sin medición); (d) ejecución de BitLocker: mi equipo es Windows 11 Pro pero no lo activé. Los hashes, las cifras de nmap/netstat y las cabeceras de GitHub los calculé y ejecuté yo el 2026-12-04. Los dos chequeos «laboratorio» (nivel 4 y 9) y el de publicación citan lo que mostraron las páginas el mismo día. Puntos débiles: el repositorio de ejemplo es de un profesional, no de un principiante; Bandit se detiene en 9 porque no hallé un buen recurso en español para los niveles 10-13 (strings, base64, tr); CS50 es en inglés; las sesiones con personas (pasos 5, 8, 11, 12) dependen de conseguir a esas personas.",
+ "meta": {
+  "objetivo_final": "Al terminar, la persona explica con sus palabras qué es autorización y por qué la práctica ofensiva solo ocurre en laboratorios hechos para eso; resuelve por sí sola retos de terminal tipo CTF (OverTheWire Bandit, niveles 0 a 9); inventaría y endurece sus propias cuentas y su propio equipo (2FA, gestor de contraseñas, puertos, respaldo, cifrado de disco, privacidad del navegador); y le enseña ese método a otra persona con una guía publicada.",
+  "evidencia_final": "Un repositorio público de GitHub con una guía de seguridad digital en español (cuentas, contraseñas y hashes, redes y puertos de tu propio equipo, amenazas web, privacidad, respaldos), una bitácora de laboratorio con conceptos aprendidos (sin contraseñas ni soluciones) y tres mini-retos de terminal propios; más dos personas que completaron con esa guía tareas de seguridad que podían fallar."
+ },
+ "proyecto": {
+  "titulo": "Guía de seguridad digital para mi familia o mis compañeros, con bitácora de laboratorios",
+  "entregable": "Repositorio público de GitHub con: README (guía en español en 6 secciones: cuentas, contraseñas y cifrado, tu red y tus puertos, amenazas web, privacidad, respaldos y cifrado de disco); carpeta bitacora-labs con lo aprendido en cada laboratorio legal (conceptos, nunca contraseñas ni soluciones, como pide OverTheWire); carpeta mini-ctf con los enunciados (sin soluciones) de tres retos de terminal que diseñaste. Los datos privados de tus cuentas, tus resultados de escaneo y tus claves se quedan en tu equipo y no se publican.",
+  "destinatario": "Dos personas concretas de tu entorno (un familiar y un compañero o amigo) que prueban la guía, y cualquier persona que abra el repositorio.",
+  "pasos": [
+   2,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "sitio_url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+  "obtenido_con": "q-047",
+  "verificado": "2026-12-04: la guía de GitHub Docs «Quickstart for repositories» abre sin cuenta y describe el formulario de repositorio nuevo con nombre, visibilidad y el interruptor del README; el repositorio de ejemplo davidpereiracib/protege-tu-vida-digital abre sin iniciar sesión (el inicio de sesión solo aparece para notificaciones, fork y estrella), tiene 6 commits y licencia CC BY 4.0. El ejemplo es de un profesional (SecPro), no de alguien del nivel del alumno: no encontré uno de un principiante. No hay convocatoria que revisar.",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+   "url_ejemplo": "https://github.com/davidpereiracib/protege-tu-vida-digital",
+   "vio": "Ejemplo: repositorio público en español con 'Empieza por aquí: las 7 acciones' y 'Cómo usar este repositorio: No intentes hacerlo todo en un día. La seguridad perfecta no existe; la seguridad proporcional sí.' Guía de GitHub: crear repositorio nuevo con nombre, visibilidad y README.",
+   "por_que_no": null
+  },
+  "eleccion": "El alumno elige para quién escribe la guía (familia con adultos mayores, compañeros de la escuela, o una tienda pequeña de un conocido) y, en el paso 11, cuál de tres temas usa para sus mini-retos (archivos ocultos, permisos, búsqueda por tamaño). Riesgo dicho: una cuenta nueva de GitHub puede tardar en verificar el correo, y no se promete que alguien más lea el repositorio."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Autorización, cuentas propias y primer acceso por terminal",
+   "pasos": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "recurso_columna": "CS50's Introduction to Cybersecurity (Harvard), lección 0; terminal con el curso de Linux de DeciLearn y OverTheWire Bandit"
+  },
+  {
+   "n": 2,
+   "titulo": "Cifrado, redes y puertos de tu propio equipo",
+   "pasos": [
+    5,
+    6,
+    7
+   ],
+   "recurso_columna": "CS50's Introduction to Cybersecurity, lecciones 1 y 2"
+  },
+  {
+   "n": 3,
+   "titulo": "Software, privacidad y defensa de tu equipo",
+   "pasos": [
+    8,
+    9,
+    10
+   ],
+   "recurso_columna": "CS50's Introduction to Cybersecurity, lecciones 3 y 4"
+  },
+  {
+   "n": 4,
+   "titulo": "Mini-CTF propio y entrega de la guía",
+   "pasos": [
+    11,
+    12
+   ],
+   "recurso_columna": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Autorización y marco legal",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Distinguir actuar con autorización y sin ella según el artículo 211 bis 1 del Código Penal Federal",
+    "Explicar por qué solo se practica en laboratorios hechos para eso"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Autenticación: contraseñas, 2FA, gestores y passkeys",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Nombrar los ataques a contraseñas (diccionario, fuerza bruta, relleno de credenciales)",
+    "Activar 2FA y un gestor de contraseñas en cuentas propias"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Ingeniería social y phishing",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Reconocer señales de phishing y de ataque de intermediario"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Línea de comandos de Linux",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Navegar el sistema de archivos, ver y leer archivos, usar tuberías, comodines y comillas",
+    "Interpretar los permisos de un archivo"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Acceso remoto con SSH",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Conectarse a un servidor con usuario y puerto indicados"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Búsqueda y filtrado de archivos y texto",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Encontrar archivos por tamaño, dueño y tipo con find",
+    "Filtrar y contar líneas con grep, sort y uniq"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Hashes y sal",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Calcular y comparar SHA-256",
+    "Explicar por qué se guardan hashes con sal y no contraseñas"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Cifrado simétrico, asimétrico y firmas",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Elegir entre hash, cifrado simétrico, asimétrico y firma según el problema"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Cómo viaja y se protege el tráfico",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Explicar Wi-Fi, HTTP, HTTPS, VPN, SSH y puertos",
+    "Capturar y leer tráfico propio con Wireshark"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Puertos y reconocimiento de tu propio equipo",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Escanear solo tu propio equipo con nmap y contrastar con netstat",
+    "Distinguir puertos open, closed y filtered"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Vulnerabilidades de software y web",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Reconocer inyección de código, XSS, inyección SQL, CSRF y sus defensas",
+    "Leer cabeceras de seguridad en las herramientas del navegador"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Malware y antivirus",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Explicar qué hace el malware y qué detecta y qué no un antivirus"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Privacidad y rastreo",
+   "prerrequisitos": [
+    "c9",
+    "c11"
+   ],
+   "objetivos": [
+    "Explicar cookies, huella del navegador, DNS seguro, VPN y Tor",
+    "Medir y mejorar la protección de tu navegador"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Respaldos y cifrado de disco",
+   "prerrequisitos": [
+    "c7",
+    "c8"
+   ],
+   "objetivos": [
+    "Aplicar la regla 3-2-1 y comprobar una restauración con hashes",
+    "Activar cifrado de disco y guardar la clave de recuperación"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Método de trabajo en CTF y diseño de retos",
+   "prerrequisitos": [
+    "c4",
+    "c6"
+   ],
+   "objetivos": [
+    "Leer el enunciado de un reto, elegir herramientas y registrar lo aprendido sin publicar soluciones",
+    "Diseñar retos simples para otra persona"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Documentar y enseñar seguridad a otra persona",
+   "prerrequisitos": [
+    "c2",
+    "c14"
+   ],
+   "objetivos": [
+    "Publicar una guía que otra persona pueda seguir sola y comprobar que le funciona"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Ética, autorización y marco legal (Código Penal Federal, art. 211 bis 1)",
+   "paso": 1
+  },
+  {
+   "subtema": "Autenticación: contraseñas, 2FA, gestores de contraseñas, passkeys",
+   "paso": 2
+  },
+  {
+   "subtema": "Phishing e ingeniería social",
+   "paso": 2
+  },
+  {
+   "subtema": "Línea de comandos de Linux y SSH",
+   "paso": 3
+  },
+  {
+   "subtema": "Búsqueda y filtrado con find, grep, sort y uniq; permisos",
+   "paso": 4
+  },
+  {
+   "subtema": "Hashes, sal, cifrado simétrico y asimétrico, firmas digitales",
+   "paso": 5
+  },
+  {
+   "subtema": "Tráfico de red, HTTP/HTTPS, VPN, Wi-Fi, análisis con Wireshark",
+   "paso": 6
+  },
+  {
+   "subtema": "Puertos y reconocimiento de tu propio equipo con nmap",
+   "paso": 7
+  },
+  {
+   "subtema": "Vulnerabilidades de software y web (inyección, XSS, SQL, CSRF) y malware",
+   "paso": 8
+  },
+  {
+   "subtema": "Privacidad: cookies, huella del navegador, DNS, VPN, Tor",
+   "paso": 9
+  },
+  {
+   "subtema": "Respaldos 3-2-1, actualizaciones y cifrado de disco",
+   "paso": 10
+  },
+  {
+   "subtema": "Método CTF y diseño de retos propios",
+   "paso": 11
+  },
+  {
+   "subtema": "Documentar y enseñar seguridad a otra persona",
+   "paso": 12
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c5"
+   ],
+   "objetivo": "Decir con base en el texto del artículo 211 bis 1 cuándo una prueba de seguridad tiene autorización, y conectarte por SSH al nivel 0 de un laboratorio legal.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Ve8c3e5Uy6k",
+     "tipo": "video",
+     "titulo": "Delitos Informáticos en México (Panorama actual)",
+     "autor": "Lex & Protection - Abogados",
+     "idioma": "es",
+     "minutos": 3.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: el panorama de los delitos informáticos en México, que ubica por qué la autorización es el límite entre un pentest y un delito · Autoridad: 15,159 vistas observadas (curl a la página del video el 2026-12-04); canal de un despacho de abogados.",
+     "senales": {
+      "vistas": 15159,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-01-31"
+     },
+     "obtenido_con": "q-018"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=kSbKMSt0H-c",
+     "tipo": "video",
+     "titulo": "Conexión SSH con PuTTY",
+     "autor": "Codingraph",
+     "idioma": "es",
+     "minutos": 5.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo llenar host, puerto y usuario en un cliente SSH de Windows, que el nivel 0 de Bandit necesita y ningún otro recurso de la ruta muestra antes · Autoridad: 26,580 vistas observadas (curl el 2026-12-04); publicado en 2023.",
+     "senales": {
+      "vistas": 26580,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-10-12"
+     },
+     "obtenido_con": "q-052",
+     "funcion": "demostracion"
+    },
+    {
+     "url": "https://overthewire.org/wargames/bandit/bandit0.html",
+     "tipo": "ejercicio",
+     "titulo": "OverTheWire Bandit, nivel 0",
+     "autor": "OverTheWire",
+     "idioma": "en",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Agrega: el primer laboratorio legal de la ruta; su página declara host, puerto y usuario públicos · Autoridad: sin señal numérica; la página del juego dice «The Bandit wargame is aimed at absolute beginners» (visto en https://overthewire.org/wargames/bandit/ ), cuenta como recurso sin señal.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "tramo": "Nivel 0 (solo entrar por SSH)",
+     "funcion": "ejercicios",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~2.2 h): (1) Abre https://www.diputados.gob.mx/LeyesBiblio//pdf/CPF.pdf en la página 70, lee el artículo 211 bis 1 (15 min), y lee las reglas de https://overthewire.org/rules/ y la introducción de https://overthewire.org/wargames/bandit/ (15 min); anota en un archivo de tu equipo, con tus palabras, la regla que prohíbe publicar contraseñas. (2) Sin volver a abrir el artículo, escribe Sí o No (¿hay autorización y estás dentro de su alcance?) para 6 casos: A) entras por SSH a un nivel de OverTheWire con la contraseña que la página del juego publica; B) pruebas contraseñas en el Wi-Fi de un vecino «por curiosidad»; C) escaneas tu propia laptop; D) tu escuela no te dio permiso y entras a su servidor «solo para ver qué hay»; E) un cliente te contrata por escrito para revisar su tienda en línea pero el contrato excluye el servidor de pagos y tú también lo revisas; F) un familiar te da por escrito permiso para probar su máquina de pruebas y pruebas solo esa (30 min). (3) Verifica que tienes un cliente SSH: en Windows 10 u 11 escribe ssh -V en PowerShell; si no existe, instala PuTTY como en el video (25 min). (4) Conéctate al nivel 0 con los datos de https://overthewire.org/wargames/bandit/bandit0.html (host, puerto y usuario salen de esa página) y haz 'exit' al entrar (30 min). Comprueba: contrasta tus 6 respuestas con esta clave, que sale solo de lo que dice el artículo («sin autorización», sistemas «protegidos por algún mecanismo de seguridad», modificar: 6 meses a 2 años de prisión; conocer o copiar: 3 meses a 1 año): A Sí, B No, C Sí, D No, E No, F Sí. Debes acertar 6 de 6; si fallas una, vuelve a leer el artículo en https://www.diputados.gob.mx/LeyesBiblio//pdf/CPF.pdf antes de seguir (es una lectura del texto, no asesoría legal). Para el nivel 0 la señal es que el servidor acepta el usuario y la contraseña que publica la página; si te rechaza, revisa el puerto de la página. Sirve para: es el criterio con el que decides, en todos los pasos siguientes, dónde sí practicar; y tu primer acceso a un laboratorio legal.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio//pdf/CPF.pdf",
+    "obtenido_con": "q-049",
+    "abierta_con": "pdf",
+    "sin_cuenta": true,
+    "vio": "Artículo 211 bis 1 .- Al que sin autorización modifique, destruya o provoque pérdida de información contenida en sistemas o equipos de informática protegidos por algún mecanismo de seguridad, se le impondrán de seis meses a dos años de prisión",
+    "origen": "copiado de https://www.diputados.gob.mx/LeyesBiblio//pdf/CPF.pdf (p. 70 de 356, texto extraído con evals/tools/pdf_text.py); la clave A-F sale de ese texto y de las reglas de OverTheWire leídas hoy"
+   },
+   "horas": {
+    "estudio": 0.22,
+    "practica": 2.2
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c2",
+    "c3",
+    "c16"
+   ],
+   "objetivo": "Inventariar y endurecer 5 de tus cuentas, y publicar la primera versión de tu guía en un repositorio público.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=kUovJpWqEMk",
+     "tipo": "curso",
+     "titulo": "CS50 Cybersecurity - Lecture 0 - Securing Accounts",
+     "autor": "David J. Malan, CS50 (Harvard)",
+     "idioma": "en",
+     "minutos": 72.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: contraseñas, 2FA, relleno de credenciales, phishing, ataque de intermediario, SSO, gestores y passkeys en una sola lección · Autoridad: canal CS50 de Harvard, 433,705 vistas observadas; la página https://cs50.harvard.edu/cybersecurity/notes/0/ (leída hoy) enlaza la lista de reproducción.",
+     "senales": {
+      "vistas": 433705,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-10-01"
+     },
+     "obtenido_con": "q-037",
+     "tramo": "00:00:17 hasta el final (73 min)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=uTo8_IZDVVk",
+     "tipo": "video",
+     "titulo": "07.- Crear una cuenta en Github.com y subir nuestro repositorio",
+     "autor": "Programador Novato",
+     "idioma": "es",
+     "minutos": 6.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: crear la cuenta de GitHub, que ningún otro recurso de la ruta enseña · Autoridad: 8,601 vistas observadas (curl el 2026-12-04). Vigencia: publicado en 2019, fuera de los 6 años; el alumno contrasta los pasos con la guía de GitHub Docs que abre en la práctica, porque la pantalla de registro ha cambiado.",
+     "senales": {
+      "vistas": 8601,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-06-24"
+     },
+     "obtenido_con": "q-054",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3.4 h): (1) Anota en un archivo privado de tu equipo 5 cuentas tuyas (correo, banco o app de pagos, red social, cuenta escolar o de trabajo, nube) y qué protege cada una hoy: ¿contraseña única?, ¿2FA?, ¿correo de recuperación vigente? (35 min). (2) Elige un gestor de contraseñas gratuito de los que nombra el repositorio https://github.com/davidpereiracib/protege-tu-vida-digital (Bitwarden o Proton Pass), instálalo y mueve esas 5 contraseñas; cambia las repetidas por contraseñas generadas (50 min, incluye la instalación). (3) Activa 2FA en 2 de las 5 cuentas (25 min). (4) Crea tu cuenta de GitHub con la guía https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github y el video (15 min), y crea un repositorio público siguiendo https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories con README activado; edita el README desde la página web y guarda el cambio con «Commit changes» (30 min). (5) Escribe en el README la sección «Cuentas» de tu guía: título, para quién es, y una lista de 5 acciones con los porqués de la lección 0 (contraseña única por sitio, 2FA, gestor, señales de phishing, passkeys), sin ningún dato tuyo (30 min). (6) Abre la dirección de tu repositorio en una ventana privada y busca con Ctrl+F tu correo y tu nombre de usuario de otras cuentas (20 min). Comprueba: tu repositorio se abre en la ventana privada sin iniciar sesión, muestra el título y las 5 acciones, y la búsqueda de tu correo y tus teléfonos da 0 coincidencias; compáralo con el repositorio publicado https://github.com/davidpereiracib/protege-tu-vida-digital , que abre sin cuenta y tiene la sección «Cómo usar este repositorio». Si te pide iniciar sesión, el repositorio quedó privado: cámbialo a público. Riesgo: GitHub puede pedirte verificar el correo antes de crear el repositorio. Sirve para: es la versión 1 de tu entregable (sección 1 de 6) y deja puesto el destino donde crecerá en los pasos 5, 6, 7, 8, 9, 10, 11 y 12.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://github.com/davidpereiracib/protege-tu-vida-digital",
+    "obtenido_con": "q-046",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "No intentes hacerlo todo en un día. La seguridad perfecta no existe; la seguridad proporcional sí.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 1.67,
+    "practica": 3.4
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c4",
+    "c5"
+   ],
+   "objetivo": "Moverte y leer archivos en la terminal de Linux y resolver los niveles 0→1 a 3→4 de Bandit sin copiar soluciones.",
+   "recursos": [
+    {
+     "url": "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=jVQKk8IB9pA",
+     "tipo": "curso",
+     "titulo": "Linux Para Principiantes - Curso completo",
+     "autor": "DeciLearn",
+     "idioma": "es",
+     "minutos": 86.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: sistema de archivos, shell, comandos básicos, cat y less, canalizaciones, comodines, expansiones y comillas, y permisos con chmod, que los niveles 0 a 9 usan · Autoridad: 617,620 vistas observadas (curl el 2026-12-04), publicado en 2024; capítulos leídos en la descripción del video.",
+     "senales": {
+      "vistas": 617620,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-02-02"
+     },
+     "obtenido_con": "q-022",
+     "tramo": "04:17–44:40 (sistema de archivos, shell, comandos básicos, cat y less), 1:11:52–1:45:05 (canalizaciones, comodines, expansiones, cancelar expansiones) y 1:52:50–2:05:44 (permisos y chmod)"
+    },
+    {
+     "url": "https://overthewire.org/wargames/bandit/bandit1.html",
+     "tipo": "ejercicio",
+     "titulo": "OverTheWire Bandit, niveles 0→1 a 3→4",
+     "autor": "OverTheWire",
+     "idioma": "en",
+     "minutos": 180,
+     "costo_usd": 0,
+     "por_que": "Agrega: cuatro niveles consecutivos de laboratorio legal con las mismas herramientas (ls, cd, cat, file, du, find) · Autoridad: sin señal numérica; mismo juego del paso 1, cuenta como recurso sin señal.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "tramo": "Páginas bandit1, bandit2, bandit3 y bandit4 (niveles 0→1, 1→2, 2→3 y 3→4)",
+     "funcion": "laboratorio",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~3.5 h): (1) Crea en tu equipo una carpeta de práctica con tres archivos de texto, uno cuyo nombre empiece con guion y otro con espacios, y una carpeta con un archivo oculto; recórrela con ls, ls -a, cd y cat usando comillas y rutas relativas (12 min). (2) Resuelve en orden los niveles de https://overthewire.org/wargames/bandit/bandit1.html , https://overthewire.org/wargames/bandit/bandit2.html , https://overthewire.org/wargames/bandit/bandit3.html y https://overthewire.org/wargames/bandit/bandit4.html ; cada contraseña obtenida es el acceso al nivel siguiente por SSH, y se guarda en tu gestor de contraseñas del paso 2 (3 h, unos 45 min por nivel). (3) En tu archivo de notas escribe, por nivel, qué concepto usaste (por ejemplo, un nombre con guion, o con espacios, o un archivo oculto), nunca la contraseña ni el comando exacto de la solución (18 min). Comprueba: cada nivel queda resuelto cuando el servidor acepta tu inicio de sesión del nivel siguiente; la página https://overthewire.org/wargames/bandit/bandit4.html dice que la contraseña está en un archivo oculto del directorio inhere y que el acceso al siguiente nivel se hace por SSH en el puerto 2220. Al terminar debes poder entrar como bandit4. Si no entras tras 15 minutos, relee en el curso los capítulos de comillas y de listar archivos antes de pedir ayuda. Sirve para: es tu primera práctica de terminal en un laboratorio legal y la base de los niveles 4 a 9 del paso 4; tu archivo de notas será la base de la carpeta bitacora-labs de tu repositorio.",
+   "chequeo": {
+    "tipo": "laboratorio",
+    "url": "https://overthewire.org/wargames/bandit/bandit4.html",
+    "obtenido_con": "q-001",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "The password for the next level is stored in a hidden file in the inhere directory.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 2.16,
+    "practica": 3.5
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 1,
+   "conceptos": [
+    "c4",
+    "c6"
+   ],
+   "objetivo": "Buscar archivos por dueño, tamaño y tipo, y filtrar texto con grep, sort y uniq, resolviendo los niveles 4→5 a 8→9 de Bandit.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Qd7yUrAf5lE",
+     "tipo": "video",
+     "titulo": "TUTORIAL comando FIND: búsqueda de archivos y directorios en LINUX",
+     "autor": "Redes Plus",
+     "idioma": "es",
+     "minutos": 20.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: find por nombre, propietario, tamaño, tipo y combinación de opciones, que los niveles 5→6 y 6→7 piden · Autoridad: 6,501 vistas observadas (curl el 2026-12-04), publicado en 2021; su descripción dice que sirve «en ciberseguridad, como resolviendo CTF».",
+     "senales": {
+      "vistas": 6501,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-10-27"
+     },
+     "obtenido_con": "q-053",
+     "tramo": "00:00–20:20 (capítulos 1 a 10: nombre, propietario, tamaño, tipo, opciones combinadas y directorios)"
+    },
+    {
+     "url": "https://youtube.com/watch?pp=ygULI2NvbWFuZG9jYXQ%3D&v=A0-sg8KqHk8",
+     "tipo": "video",
+     "titulo": "Comandos para manejo de datos en LINUX: more, cat, grep, head, tail, sort, wc, cut, awk, uniq",
+     "autor": "Enrique Camacho",
+     "idioma": "es",
+     "minutos": 22,
+     "costo_usd": 0,
+     "por_que": "Agrega: grep, sort y uniq sobre un archivo, que los niveles 7→8 y 8→9 piden · Autoridad: 16,170 vistas observadas (curl el 2026-12-04). Vigencia: publicado en 2020, un año fuera de los 6; los comandos grep, sort y uniq son de coreutils y no cambian.",
+     "senales": {
+      "vistas": 16170,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-05-14"
+     },
+     "obtenido_con": "q-023",
+     "funcion": "demostracion"
+    },
+    {
+     "url": "https://overthewire.org/wargames/bandit/bandit5.html",
+     "tipo": "ejercicio",
+     "titulo": "OverTheWire Bandit, niveles 4→5 a 8→9",
+     "autor": "OverTheWire",
+     "idioma": "en",
+     "minutos": 225,
+     "costo_usd": 0,
+     "por_que": "Agrega: cinco niveles con file, find, grep, sort y uniq, sin pistas de solución en la página · Autoridad: sin señal numérica; mismo juego del paso 1, cuenta como recurso sin señal.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-051",
+     "tramo": "Páginas bandit5, bandit6, bandit7, bandit8 y bandit9 (niveles 4→5 a 8→9)",
+     "funcion": "ejercicios",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~4.5 h): (1) En tu carpeta de práctica crea 10 archivos de distintos tamaños y con permisos distintos (usa chmod) y escribe con find, sin mirar el video, un comando que liste solo los archivos de tu usuario, de un tamaño exacto y sin permiso de ejecución (27 min). (2) Resuelve en orden los niveles de https://overthewire.org/wargames/bandit/bandit5.html , https://overthewire.org/wargames/bandit/bandit6.html , https://overthewire.org/wargames/bandit/bandit7.html , https://overthewire.org/wargames/bandit/bandit8.html y https://overthewire.org/wargames/bandit/bandit9.html ; guarda cada contraseña en tu gestor (3 h 45 min, unos 45 min por nivel; si el nivel de find te inunda de errores de permiso, busca en el capítulo de canalizaciones del curso del paso 3 cómo descartar los mensajes de error). (3) Agrega a tu archivo de notas, por nivel, el concepto y la herramienta que usaste, sin contraseñas ni soluciones (18 min). Comprueba: el nivel 8→9 queda resuelto cuando el servidor acepta tu inicio de sesión como bandit9; la página https://overthewire.org/wargames/bandit/bandit9.html dice que la contraseña es la única línea de data.txt que aparece una sola vez. Para el ejercicio (1) tu comando debe devolver exactamente los archivos que tú sabes que cumplen las tres condiciones (si devuelve más o menos, corrige el criterio). Sirve para: te deja con los comandos de búsqueda y filtrado que usas en el paso 11 para diseñar tus propios retos, y completa la bitácora de lo aprendido en terminal.",
+   "chequeo": {
+    "tipo": "laboratorio",
+    "url": "https://overthewire.org/wargames/bandit/bandit9.html",
+    "obtenido_con": "q-010",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "The password for the next level is stored in the file data.txt and is the only line of text that occurs only once",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.97,
+    "practica": 4.5
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c7",
+    "c8"
+   ],
+   "objetivo": "Calcular y comparar hashes SHA-256, explicar la sal, y elegir entre hash, cifrado y firma para cinco problemas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=X3DVaMnl5n8&pp=0gcJCfwAo7VqN5tD",
+     "tipo": "curso",
+     "titulo": "CS50 Cybersecurity - Lecture 1 - Securing Data",
+     "autor": "David J. Malan, CS50 (Harvard)",
+     "idioma": "en",
+     "minutos": 100.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: hashing, sal, cifrado de clave secreta y pública, firmas digitales, borrado, cifrado en reposo, ransomware y computación cuántica · Autoridad: canal CS50 de Harvard, 321,819 vistas observadas; página de notas https://cs50.harvard.edu/cybersecurity/notes/1/ leída hoy.",
+     "senales": {
+      "vistas": 321819,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-10-01"
+     },
+     "obtenido_con": "q-036",
+     "tramo": "00:02:21–01:27:57 (hashing, clave secreta, clave pública, firmas) y 01:40:10 hasta el final (borrado, cifrado en reposo, ransomware, cuántica); se omiten passkeys (ya vistas en la lección 0) y cifrado en tránsito (lo explica la lección 2 en el paso 6)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=rZdIJbVSWn4",
+     "tipo": "video",
+     "titulo": "Cómo comprobar el HASH SHA256 de un archivo y verificar su integridad y no-repudio",
+     "autor": "David Casas M. Competencia Digital",
+     "idioma": "es",
+     "minutos": 12.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo calcular un SHA-256 de un archivo con el sistema de tu equipo, que la lección solo explica en teoría · Autoridad: 6,250 vistas observadas (curl el 2026-12-04), publicado en 2024.",
+     "senales": {
+      "vistas": 6250,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-04-30"
+     },
+     "obtenido_con": "q-032",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3 h): (1) Crea 3 archivos de texto cuyo contenido sea exactamente hola, Hola y hola con un espacio al final, sin salto de línea (en PowerShell: [IO.File]::WriteAllText(\"a.txt\",\"hola\") ; en Linux o Git Bash: printf 'hola' > a.txt) y calcula su SHA-256 con el comando del video (30 min). (2) Crea un cuarto archivo con el texto holak3 (la palabra hola más la sal k3) y calcula su hash (10 min). (3) Cambia un solo carácter de un archivo y vuelve a calcular su hash (10 min). (4) Escribe, sin mirar el curso, una tabla de decisión con 5 filas: guardar la contraseña de acceso de un sitio; comprobar que un instalador descargado no cambió; enviar un mensaje que solo lea una persona; probar que un programa lo publicó su autor; guardar una copia de seguridad en un disco ajeno; en cada fila elige hash, cifrado simétrico, cifrado de clave pública, firma digital o cifrado de disco y di por qué en una línea (45 min). (5) Explícale a una persona cercana, en 5 minutos y sin términos técnicos, por qué un sitio serio guarda hashes con sal y no tu contraseña, y pídele que te diga con sus palabras qué pasaría si le robaran la base de datos (30 min, incluye conseguir a la persona). (6) Escribe en tu README la sección «Contraseñas y cifrado» con tu tabla (1 h). Comprueba: los 4 hashes deben ser estos (mayúsculas o minúsculas no importan): hola = b221d9dbb083a7f33428d7c2a3c3198ae925614d70210e28716ccaa7cd4ddb79 ; Hola = e633f4fc79badea1dc5db970cf397c8248bac47cc3acf9915ba60b5d76b0e88f ; hola con espacio = cd10cd29a0da17a6eebbca50d7b54af247ad08936296baea9d62cc6c2955f4fa ; holak3 = eb228f69e3e0fd90dd80770f93e262629a430d6f7b3ec87cd1a4b20a423c7ebf . Si alguno no coincide, revisa si tu archivo trae un salto de línea o un BOM. El hash del archivo cambiado del punto (3) debe ser distinto del original en todo el texto, no solo en un carácter. Clave de la tabla: contraseña de acceso = hash con sal; instalador = hash publicado por el autor o firma; mensaje privado = cifrado de clave pública; programa del autor = firma digital; copia en disco ajeno = cifrado de disco o simétrico; acierta 4 de 5. La persona del punto (5) debe decir que con hashes con sal no se obtienen las contraseñas directamente y que cada hash exige adivinar de nuevo. Sirve para: es la sección 2 de 6 de tu guía y la prueba de integridad que usas en el paso 10.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "No aplica: la respuesta esperada está escrita en la práctica (4 valores SHA-256 y la clave de la tabla).",
+    "origen": "calculado con Python hashlib.sha256 y verificado con Get-FileHash, certutil y sha256sum el 2026-12-04 en mi equipo (Windows 11): los cuatro valores salen de ejecutar el código, no de memoria"
+   },
+   "horas": {
+    "estudio": 2.4,
+    "practica": 3.0
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c9",
+    "c12"
+   ],
+   "objetivo": "Explicar cómo viaja y se protege el tráfico (Wi-Fi, HTTP, HTTPS, VPN, SSH, puertos, malware) y leer una captura de tráfico propia en Wireshark.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=9phdZjF8qOk",
+     "tipo": "curso",
+     "titulo": "CS50 Cybersecurity - Lecture 2 - Securing Systems",
+     "autor": "David J. Malan, CS50 (Harvard)",
+     "idioma": "en",
+     "minutos": 76.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: Wi-Fi, HTTP, rastreo de paquetes, cookies, HTTPS, VPN, SSH, puertos, direcciones IP, proxy, malware, antivirus y ataques de día cero · Autoridad: canal CS50 de Harvard, 149,199 vistas observadas; notas https://cs50.harvard.edu/cybersecurity/notes/2/ leídas hoy.",
+     "senales": {
+      "vistas": 149199,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-10-01"
+     },
+     "obtenido_con": "q-038",
+     "tramo": "00:00:17 hasta el final"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=I7zlZ1bQuQQ",
+     "tipo": "video",
+     "titulo": "¡Wireshark desde CERO! Aprende a Analizar Tráfico de Red para principiantes",
+     "autor": "ciberactualidad",
+     "idioma": "es",
+     "minutos": 12.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: instalar Wireshark, capturar, filtrar y seguir una conversación, con una parte sobre las bases legales de su uso, que la lección 2 no muestra en pantalla · Autoridad: 48,541 vistas observadas (curl el 2026-12-04), publicado en 2025; capítulos leídos en la descripción.",
+     "senales": {
+      "vistas": 48541,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-07-18"
+     },
+     "obtenido_con": "q-029",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3.5 h): (1) Instala Wireshark siguiendo el video (25 min). (2) Averigua la dirección de tu puerta de enlace (el router de tu casa) con ipconfig o ip route, inicia una captura en tu interfaz Wi-Fi o Ethernet, ejecuta ping -n 4 hacia esa dirección (en Linux ping -c 4), detén la captura y aplica el filtro icmp; anota cuántas 'Echo (ping) request' y cuántas 'Echo (ping) reply' aparecen (50 min). (3) Captura 2 minutos mientras abres el repositorio de tu guía en el navegador, filtra por la IP de tu equipo y anota en una línea el protocolo y el puerto de destino de las conexiones que más paquetes tienen (40 min). (4) Revisa tu router: confirma que la red Wi-Fi usa WPA2 o WPA3, cambia la contraseña de administración del router si sigue siendo la de fábrica y anota qué cambiaste, sin publicar la contraseña (50 min). (5) Escribe en tu README la sección «Tu red»: cuándo conviene una VPN, por qué HTTPS no te protege del sitio en sí, y cómo revisar tu Wi-Fi (45 min). (6) Escribe 5 líneas sobre lo que viste en la captura: IP de origen, IP de destino, protocolo y qué haría un atacante con eso si el tráfico no fuera HTTPS (30 min). Comprueba: con ping -n 4 hacia tu router, Wireshark con el filtro icmp debe mostrar 4 'Echo request' y tantos 'Echo reply' como diga la línea «recibidos» del propio ping (4 si todo respondió); si la cuenta no coincide, tu captura estaba en la interfaz equivocada. En el punto (3), si el destino es el puerto 443 el tráfico viaja cifrado. Sirve para: es la sección 3 de 6 de tu guía y deja las capturas que el paso 7 contrasta con los puertos de tu equipo, dentro de la misma sección.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "No aplica: el criterio es observable y puede salir mal (las respuestas 'reply' de Wireshark contra la línea de recibidos del ping).",
+    "origen": "calculado con ping -n 4 127.0.0.1 en mi equipo: Paquetes enviados = 4, recibidos = 4; Wireshark no estaba instalado aquí, el conteo 4 + 4 es la aritmética del ping y se declara no capturada"
+   },
+   "horas": {
+    "estudio": 1.92,
+    "practica": 3.5
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 2,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Inventariar los puertos de tu propio equipo con nmap, contrastar el resultado con netstat y cerrar lo que no necesitas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=apvgul-8UsM",
+     "tipo": "video",
+     "titulo": "TUTORIAL de NMAP Completo: Aprende a descubrir EQUIPOS VULNERABLES en la red [Versión didáctica]",
+     "autor": "Redes Plus",
+     "idioma": "es",
+     "minutos": 32.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: instalar nmap, especificar el objetivo, sondeo de puertos, especificación de puertos y detección de servicios y versiones · Autoridad: 13,564 vistas observadas (curl el 2026-12-04), publicado en 2022; capítulos leídos en la descripción.",
+     "senales": {
+      "vistas": 13564,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-01-12"
+     },
+     "obtenido_con": "q-031",
+     "tramo": "0:00–6:23 (qué es, instalar, especificar el objetivo) y 23:00–48:44 (sondeo de puertos, especificación de puertos, detección de servicios y versiones); se omite el descubrimiento de equipos de una red (6:23–23:00), que no se usa en esta ruta"
+    }
+   ],
+   "practica": "Haz (~3.2 h), solo contra tu propio equipo (127.0.0.1), sin scripts, sin detección de sistema operativo y sin escanear ninguna otra red, ni la de tu casa ni la de tu escuela: (1) Instala Nmap como muestra el capítulo 2 del video (25 min). (2) Ejecuta nmap -p 1-1024 127.0.0.1 y anota cuántos puertos salen open, cuántos filtered y el número de la línea «Not shown: N closed» (20 min). (3) Ejecuta netstat -an y localiza cuáles puertos aparecen como LISTENING (30 min). (4) Ejecuta nmap -sV -p con los puertos open que encontraste, también contra 127.0.0.1 (25 min). (5) Con ncat -l 8888 (ncat se instala con Nmap) deja un servicio de prueba escuchando, escanea nmap -p 8888 127.0.0.1, detén ncat con Ctrl+C y escanea otra vez (25 min). (6) Compara tus definiciones con las de https://nmap.org/book/man-port-scanning-basics.html , que dice: «A closed port is accessible (it receives and responds to Nmap probe packets), but there is no application listening on it» (10 min). (7) Agrega a la sección «Tu red» del paso 6 una subsección «Tu equipo y sus puertos»: una plantilla vacía de inventario (puerto, servicio, ¿lo necesito?, cómo cerrarlo) y tu regla para decidir, sin publicar tus puertos reales ni tu IP (45 min). (8) Si tu inventario muestra un servicio que no necesitas, desactívalo y repite el escaneo; si no hay ninguno, anótalo (12 min). Comprueba: en el punto (2) la suma de puertos open + filtered + el N de «Not shown» debe ser 1024; todo puerto open debe aparecer como LISTENING en netstat; en el punto (5) la primera vez 8888/tcp debe salir open y la segunda closed. Si un puerto sale open pero no aparece en netstat, lo estás escaneando desde otra dirección. Sirve para: es la segunda mitad de la sección 3 de 6 de tu guía («Tu red», con tu equipo y sus puertos) y te enseña a leer en una línea qué está expuesto en tu equipo; el paso 8 usa esa idea de superficie expuesta.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "vio": "No aplica: la respuesta esperada está escrita en la práctica (suma 1024, open aparece en LISTENING, 8888 open y luego closed).",
+    "origen": "calculado ejecutando nmap 7.99 contra 127.0.0.1 en mi equipo el 2026-12-04: nmap -p 1-1024 dio 1021 closed + 135 open + 137 filtered + 445 open = 1024 y netstat -an mostró 135 y 445 en LISTENING; ncat -l 8888 dio 8888/tcp open y, tras detenerlo, closed. Tus puertos serán otros; lo que debe repetirse es la suma y la relación con netstat",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null
+   },
+   "horas": {
+    "estudio": 0.8,
+    "practica": 3.2
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 3,
+   "conceptos": [
+    "c11",
+    "c12"
+   ],
+   "objetivo": "Reconocer los ataques de inyección y de CSRF, decir cuál es la defensa de cada uno y leer cabeceras de seguridad en tu navegador.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=5rsKrTh3fAo",
+     "tipo": "curso",
+     "titulo": "CS50 Cybersecurity - Lecture 3 - Securing Software",
+     "autor": "David J. Malan, CS50 (Harvard)",
+     "idioma": "en",
+     "minutos": 105.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: inyección de código, XSS almacenado, inyección SQL y declaraciones preparadas, inyección de comandos, validación en servidor, CSRF, ejecución de código arbitrario, software abierto y cerrado, tiendas de apps y gestores de paquetes y catálogos de vulnerabilidades · Autoridad: canal CS50 de Harvard; la página https://cs50.harvard.edu/cybersecurity/weeks/3/ (leída hoy) enlaza este video; la lección 3 aparece en https://cs50.harvard.edu/cybersecurity/notes/3/ . Vistas: 133,206 observadas.",
+     "senales": {
+      "vistas": 133206,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-10-01"
+     },
+     "obtenido_con": "q-041",
+     "tramo": "00:11:48 hasta el final (se omite el phishing de 00:00:17 a 00:11:48, ya visto en la lección 0)"
+    }
+   ],
+   "practica": "Haz (~3.2 h): (1) Sin volver al video, clasifica estos 5 casos (tipo de ataque y defensa): A) un buscador repite en la página lo que escribiste sin tratar los caracteres especiales; B) un foro guarda los comentarios tal cual y los muestra a todos; C) un formulario de acceso arma su consulta SQL pegando el texto que escribe la persona; D) un botón «eliminar cuenta» actúa con solo cargar un enlace estando con sesión iniciada; E) una aplicación valida el formulario solo con código que corre en el navegador (25 min). (2) Abre las herramientas de desarrollo de tu navegador (F12), pestaña Red, recarga https://github.com/davidpereiracib/protege-tu-vida-digital y anota los valores de las cabeceras de respuesta strict-transport-security, x-content-type-options y x-frame-options (30 min). (3) Revisa tus 3 programas más usados: ¿qué versión tienen y se actualizan solos? Activa la actualización automática donde no esté (35 min). (4) Revisa las extensiones de tu navegador y quita las que no uses o que piden permisos sobre todos los sitios (25 min). (5) Explícale a una persona cercana, en 3 minutos, qué haría ante un correo que pide «verificar tu cuenta» y qué sitio abriría en su lugar; anota qué respondió (30 min, incluye conseguir a la persona). (6) Escribe en tu README la sección «Amenazas web y de software» con tus 5 casos y las dos reglas que tu persona sí recordó (47 min). Comprueba: clave de los casos: A inyección de código (XSS reflejado), defensa: escapar los caracteres especiales; B XSS almacenado, defensa: escapar al mostrar; C inyección SQL, defensa: declaraciones preparadas; D CSRF, defensa: token CSRF; E validación en el cliente, defensa: validar también en el servidor; acierta 4 de 5. Las cabeceras de https://github.com/davidpereiracib/protege-tu-vida-digital deben salir así: strict-transport-security con max-age=31536000; includeSubdomains; preload, x-content-type-options con nosniff y x-frame-options con deny; si ves otros valores, GitHub cambió su configuración y debes anotar la fecha de tu lectura. En el punto (5) la persona debe decir que no abre el enlace del correo y que entra escribiendo la dirección oficial; si dice que contesta el correo, el consejo no le quedó. Sirve para: es la sección 4 de 6 de tu guía y la base de lo que el paso 9 llama rastreo y el paso 12 prueba con tu segunda persona.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "vio": "No aplica: la respuesta esperada está escrita en la práctica (clave A-E y valores de tres cabeceras).",
+    "origen": "calculado ejecutando una petición HEAD con urllib de Python a https://github.com/davidpereiracib/protege-tu-vida-digital el 2026-12-04: Strict-Transport-Security: max-age=31536000; includeSubdomains; preload, X-Content-Type-Options: nosniff, X-Frame-Options: deny; la clave A-E sale de las notas de https://cs50.harvard.edu/cybersecurity/notes/3/ (escapar, declaraciones preparadas, token CSRF, validación en el servidor) leídas hoy",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null
+   },
+   "horas": {
+    "estudio": 2.2,
+    "practica": 3.2
+   }
+  },
+  {
+   "n": 9,
+   "etapa": 3,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Medir y mejorar cuánto rastrean tu navegador y tus apps, y explicar cookies, huella del navegador, DNS seguro, VPN y Tor.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=6IeqJtudKnk",
+     "tipo": "curso",
+     "titulo": "CS50 Cybersecurity - Lecture 4 - Preserving Privacy",
+     "autor": "David J. Malan, CS50 (Harvard)",
+     "idioma": "en",
+     "minutos": 73.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: historial, registros, cabeceras, huella del navegador, cookies de sesión y de rastreo, parámetros de rastreo, cookies de terceros, navegación privada, DNS, DNS sobre HTTPS, VPN, Tor, permisos y ubicación · Autoridad: canal CS50 de Harvard, 91,394 vistas observadas.",
+     "senales": {
+      "vistas": 91394,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-10-01"
+     },
+     "obtenido_con": "q-042",
+     "tramo": "00:00:17–00:26:35 y 00:31:00 hasta el final (se omiten las cookies de sesión, 26:35–31:00, ya explicadas en la lección 2)"
+    }
+   ],
+   "practica": "Haz (~3 h): (1) Abre https://coveryourtracks.eff.org/ , pulsa «Test Your Browser» y anota las tres líneas del resumen (tracking ads, invisible trackers, fingerprinting) con la fecha y tu navegador (15 min). (2) En los ajustes de privacidad de tu navegador activa la protección contra rastreo en su nivel más estricto, bloquea las cookies de terceros y activa el DNS seguro (DNS sobre HTTPS) si tu navegador lo ofrece (35 min). (3) Repite la prueba en la misma dirección y anota las tres líneas otra vez (15 min). (4) En tu teléfono revisa los permisos de ubicación, micrófono y cámara de 10 apps y quita los que no necesiten (40 min). (5) En tu cuenta principal revisa qué guarda de ubicación y de anuncios y limita lo que no uses, sin publicar nada (25 min). (6) Escribe en tu README la sección «Privacidad»: qué rastrea cada elemento de la lección (cookies de terceros, huella, DNS, ubicación) y qué cambiaste tú, sin datos tuyos (35 min). (7) Anota en una tabla de 3 filas qué cambió entre tu prueba antes y después y qué sigue igual (15 min). Comprueba: la página https://coveryourtracks.eff.org/ dice «Test your browser to see how well you are protected from tracking and fingerprinting»; tras tus cambios, al menos una de las líneas «tracking ads?» o «invisible trackers?» debe pasar de No a Yes; si ninguna cambia, tu cambio no está bloqueando rastreadores y debes probar otro nivel de protección u otro navegador. La línea de huella puede seguir diciendo que tu navegador es único: eso no significa que el bloqueo falló. Sirve para: es la sección 5 de 6 de tu guía, deja a tu segunda persona algo medible que cambiar en su navegador en el paso 12.",
+   "chequeo": {
+    "tipo": "autocalificador",
+    "url": "https://coveryourtracks.eff.org/",
+    "obtenido_con": "q-050",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "Test your browser to see how well you are protected from tracking and fingerprinting: [botón «Test Your Browser»]. Resultado en mi navegador sin protección: «Our tests indicate that you are not protected against tracking on the Web.» con tracking ads? No e invisible trackers? No.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 1.53,
+    "practica": 3.0
+   }
+  },
+  {
+   "n": 10,
+   "etapa": 3,
+   "conceptos": [
+    "c14",
+    "c7",
+    "c8"
+   ],
+   "objetivo": "Hacer un respaldo 3-2-1, comprobar con hashes que se restaura sin cambios, activar el cifrado de disco y mantener tu equipo actualizado.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=T3tbjc35vZI",
+     "tipo": "video",
+     "titulo": "Backup perfecto: regla 3-2-1-1-0 paso a paso. Cómo proteger tus datos (guía definitiva)",
+     "autor": "NASeros",
+     "idioma": "es",
+     "minutos": 16.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: la regla 3-2-1 y su variante 3-2-1-1-0 paso a paso, que la lección 1 no cubre (solo cifrado en reposo) · Autoridad: 8,465 vistas observadas (curl el 2026-12-04), publicado en 2026.",
+     "senales": {
+      "vistas": 8465,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-03-31"
+     },
+     "obtenido_con": "q-044"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=y_ik4_HUJpQ",
+     "tipo": "video",
+     "titulo": "Activar Bitlocker en Windows 11 [Tutorial]",
+     "autor": "MDTechVideos2",
+     "idioma": "es",
+     "minutos": 8.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo activar BitLocker y dónde guardar la clave de recuperación, que la lección 1 explica solo como idea · Autoridad: 9,027 vistas observadas (curl el 2026-12-04), publicado en 2021. Si tu equipo es Windows Home o no es Windows, el alumno documenta la opción equivalente de su sistema.",
+     "senales": {
+      "vistas": 9027,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-09-22"
+     },
+     "obtenido_con": "q-044",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3.4 h): (1) Lista tus 10 archivos más importantes y decide dónde estarán 3 copias en 2 tipos de medio con 1 fuera de casa (20 min). (2) Haz la primera copia en un disco externo y otra en la nube (40 min). (3) Crea un archivo de texto con exactamente copia de prueba 3-2-1 (sin salto de línea), calcula su SHA-256, cópialo a tu respaldo, borra el original, restáuralo y vuelve a calcular el hash (30 min). (4) Cambia el último carácter por 2 y calcula otra vez (5 min). (5) Activa el cifrado de disco de tu equipo (BitLocker, FileVault o LUKS) y guarda la clave de recuperación fuera del equipo; si tu edición no lo permite, anótalo y activa el cifrado del teléfono (50 min). (6) Actualiza el sistema y tus apps y activa las actualizaciones automáticas (20 min). (7) Ejecuta un análisis rápido con el antivirus de tu sistema y anota su resultado (15 min). (8) Escribe en tu README la sección de respaldos y cifrado: tu plan 3-2-1 sin rutas ni nombres de archivos privados (24 min). Comprueba: el hash del archivo restaurado debe ser idéntico al del original y debe ser 6dcd34d19f05f0a2cc2eaae003e93251b2710970589df20f40faba7a4d5ffb92 ; el del archivo con 2 al final debe ser 28b9a2e829ee3a5f5435685ef8b404f80e76edac89a290e776cd57f889a68f32 . Si tu hash restaurado difiere, la copia se alteró o tu archivo trae un salto de línea. Tu plan debe mostrar 3 copias, 2 tipos de medio y 1 copia fuera de casa; si falta alguno, no cumple 3-2-1. Sirve para: es la sección 6 de 6 de tu guía (la última técnica) y reutiliza el hash del paso 5; el paso 12 pide a otra persona hacer este mismo respaldo.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "vio": "No aplica: la respuesta esperada está escrita en la práctica (dos valores SHA-256 y las tres condiciones de 3-2-1).",
+    "origen": "calculado con Python hashlib.sha256 el 2026-12-04 sobre los textos copia de prueba 3-2-1 y copia de prueba 3-2-2 (sin salto de línea)",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null
+   },
+   "horas": {
+    "estudio": 0.56,
+    "practica": 3.4
+   }
+  },
+  {
+   "n": 11,
+   "etapa": 4,
+   "conceptos": [
+    "c15",
+    "c4",
+    "c6"
+   ],
+   "objetivo": "Diseñar y poner a prueba con otra persona tres mini-retos de terminal propios, sin plantilla, al estilo de los niveles de Bandit.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=P0W8yBUHPK8",
+     "tipo": "video",
+     "titulo": "¿El mejor CTF para principiantes?",
+     "autor": "notMalafama",
+     "idioma": "es",
+     "minutos": 4.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es un CTF, qué es una bandera y cómo se juega en línea, para decidir cómo presentar tus retos · Autoridad: 7,289 vistas observadas (curl el 2026-12-04), publicado en 2023. El enlace de inscripción que da el video no se usa en la ruta (requiere cuenta).",
+     "senales": {
+      "vistas": 7289,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-04-21"
+     },
+     "obtenido_con": "q-055"
+    }
+   ],
+   "practica": "Haz (~4.3 h), sin plantilla, solo en una carpeta de tu propio equipo y con una bandera inventada que no sea ninguna contraseña tuya: (1) Elige 3 retos de estos temas (archivo oculto, nombre con espacios o guion, archivo de tamaño exacto, archivo de un solo dueño, línea que aparece una sola vez) y escribe un enunciado de 2 líneas para cada uno, al estilo de la página de https://overthewire.org/wargames/bandit/bandit5.html , sin pistas de solución (35 min). (2) Construye los 3 retos con la bandera con la forma FLAG{texto inventado} escondida según cada enunciado (50 min). (3) Resuélvelos tú con cronómetro (20 min). (4) Haz una sesión de 45 minutos con una persona que sepa abrir una terminal: dale solo los enunciados y anota qué comandos intentó y qué pistas pidió (45 min). (5) Ajusta los enunciados según lo que pasó (40 min). (6) Publica en la carpeta mini-ctf de tu repositorio los enunciados, sin banderas ni soluciones (25 min). (7) Completa la carpeta bitacora-labs con lo aprendido en Bandit 0 a 9, solo conceptos y herramientas y ninguna contraseña, como piden las reglas de https://overthewire.org/rules/ (43 min). Comprueba: la persona debe entregarte las banderas exactas de al menos 2 de los 3 retos en 45 minutos, usando solo los enunciados; si resolvió los 3 sin pedir ayuda, tus retos son demasiado fáciles; si resolvió 0, son demasiado difíciles; ajusta y vuelve a probar. Revisa en tu carpeta mini-ctf que no aparezca ninguna palabra FLAG ni contraseña alguna. Sirve para: es la tarea comparable sin plantilla de la etapa final, reúne lo de los pasos 3 y 4 (búsqueda, permisos, filtrado) y deja en tu repositorio la prueba de que no solo resuelves retos sino que los entiendes lo bastante para diseñarlos.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "No aplica: la persona resuelve una tarea que puede fallar (entregar las banderas exactas de al menos 2 de 3 retos).",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.1,
+    "practica": 4.3
+   }
+  },
+  {
+   "n": 12,
+   "etapa": 4,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Entregar tu guía final a dos personas, comprobar que pueden seguirla solas, publicar la versión final y escribir qué aprendiste.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=_hI14xuvQag&pp=0gcJCdgAo7VqN5tD",
+     "tipo": "video",
+     "titulo": "Tutorial Completo de Markdown",
+     "autor": "FalconMasters",
+     "idioma": "es",
+     "minutos": 23.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: la sintaxis de Markdown (encabezados, enlaces, listas, citas, bloques de código y tablas) para dar formato final a tu README; antes solo escribiste texto simple con encabezados y ningún otro recurso de la ruta enseña la sintaxis · Autoridad: 19,076 vistas observadas (curl el 2026-12-04), publicado en 2023; capítulos leídos en la descripción.",
+     "senales": {
+      "vistas": 19076,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-06-26"
+     },
+     "obtenido_con": "q-058",
+     "tramo": "06:03–21:53 (encabezados, estilos de texto, enlaces, imágenes, listas, citas, código y tablas); se omiten la introducción, el editor en línea y Visual Studio Code"
+    }
+   ],
+   "practica": "Haz (~4.2 h): (1) Consolida el README de tu repositorio con índice (encabezados y enlaces internos, como en el video) y las 6 secciones en su versión final, con una tabla de resumen al inicio, y agrega una licencia (el ejemplo https://github.com/davidpereiracib/protege-tu-vida-digital usa CC BY 4.0) (70 min). (2) Sesión de 45 minutos con un familiar: sin ayudarle, pídele con tu guía en mano (a) activar 2FA en una cuenta suya, (b) copiar 5 archivos suyos a un segundo lugar y calcular que la copia es idéntica y (c) decir qué haría con un correo falso que tú escribes con 3 señales de phishing (45 min). (3) Sesión de 45 minutos con un compañero o amigo, con las mismas tareas pero con su propio equipo (45 min). (4) Corrige tu guía en lo que fallaron (40 min). (5) Comparte el enlace de tu repositorio con un grupo (tu clase o una comunidad) y pide a una persona que lea y te diga 2 cosas que no entendió (25 min). (6) Publica la versión final y ábrela en una ventana privada para ver que carga sin cuenta (17 min). (7) Escribe al final del README una reflexión de 5 líneas: qué aprendiste, qué cambiarías, qué hiciste con el consejo de OverTheWire sobre no publicar credenciales (10 min). Comprueba: tu familiar debe terminar las 3 tareas en 20 minutos o menos solo con la guía; en la tarea (c) debe decir que no abre ningún enlace del correo y que entra escribiendo la dirección oficial del banco o servicio. Si alguno de los dos no termina una tarea, anota en qué paso se atoró y corrige esa sección antes de dar la guía por terminada. En la ventana privada el repositorio debe mostrar las 6 secciones sin ningún dato personal. Sirve para: es la entrega al destinatario de tu proyecto y cierra la ruta con tu reflexión además de la entrega.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "No aplica: dos personas hacen tareas que pueden fallar y las respuestas correctas están escritas en la práctica.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.4,
+    "practica": 4.2
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "nociones de redes (nivel pedido)",
+    "terminal con ssh"
+   ],
+   "visto_en": [
+    "nivel de entrada: sabe redes básicas",
+    "paso 1 · video «Conexión SSH con PuTTY» y comando ssh -V"
+   ],
+   "pide": "https://overthewire.org/wargames/bandit/bandit0.html pide un cliente SSH, el host, el puerto 2220 y el usuario bandit0; todo está en esa página y en el video de PuTTY"
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "nada previo de la ruta"
+   ],
+   "visto_en": [
+    "paso 2 · CS50 Lecture 0 (contraseñas, 2FA, gestores, phishing)"
+   ],
+   "pide": "la guía de GitHub Docs pide una cuenta de GitHub, que el mismo paso hace crear con el video de la cuenta; no pide Git instalado ni terminal"
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "ssh con puerto",
+    "ls, cd, cat, comillas y rutas relativas, archivos ocultos"
+   ],
+   "visto_en": [
+    "paso 1 · SSH y bandit0",
+    "paso 3 · curso de Linux 04:17–44:40 (sistema de archivos, shell, comandos básicos, cat y less)"
+   ],
+   "pide": "las páginas bandit1 a bandit4 piden leer un archivo con nombre con guion, uno con espacios, uno oculto y reconocer un archivo legible entre varios; el comando file que usa bandit4 no verifiqué que el tramo del curso lo cubra: la práctica manda a las páginas de man y a la propia página del nivel, y lo digo en las notas"
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "find con -size, -user y -group",
+    "grep, sort y uniq",
+    "descartar errores de permiso en la salida"
+   ],
+   "visto_en": [
+    "paso 4 · video del comando find (capítulos 1 a 10)",
+    "paso 4 · video de comandos para datos (cat, grep, head, tail, sort, uniq)",
+    "paso 3 · canalizaciones del curso de Linux"
+   ],
+   "pide": "bandit5 a bandit9 piden buscar por tamaño exacto, por dueño y grupo, y filtrar la única línea que aparece una vez; si los videos no cubren una opción exacta, la práctica manda a la lista de comandos que la propia página del nivel ofrece"
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "calcular un hash en la terminal",
+    "archivos de texto"
+   ],
+   "visto_en": [
+    "paso 5 · video «Cómo comprobar el HASH SHA256 de un archivo»",
+    "paso 3 · comandos básicos de terminal"
+   ],
+   "pide": "la práctica pide crear archivos sin salto de línea y calcular su SHA-256, lo que el video muestra con el comando; la tabla de decisión usa solo lo de CS50 Lecture 1 del mismo paso"
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "IP, puertos y protocolos",
+    "ping",
+    "filtros de Wireshark"
+   ],
+   "visto_en": [
+    "nivel de entrada: redes básicas",
+    "paso 6 · CS50 Lecture 2 y video «Wireshark desde CERO»",
+    "paso 5 · HTTPS y cifrado de la lección 1"
+   ],
+   "pide": "la práctica pide capturar tráfico propio, filtrar icmp y leer el puerto de destino; el video explica instalación, interfaces y filtros"
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "puertos y estados de un puerto",
+    "ping y captura del paso 6",
+    "línea de comandos"
+   ],
+   "visto_en": [
+    "paso 6 · puertos en CS50 Lecture 2 y capturas",
+    "paso 7 · video de nmap, tramos 0:00–6:23 y 23:00–48:44"
+   ],
+   "pide": "la práctica pide ejecutar nmap -p 1-1024, netstat -an, nmap -sV y ncat -l contra 127.0.0.1; los dos primeros salen del video y de la sección de nmap.org enlazada, ncat se instala con Nmap"
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "HTTP y HTTPS",
+    "cookies y sesiones",
+    "phishing"
+   ],
+   "visto_en": [
+    "paso 6 · HTTP/HTTPS",
+    "paso 2 · phishing y sesiones en CS50 Lecture 0",
+    "paso 8 · CS50 Lecture 3 desde 00:11:48"
+   ],
+   "pide": "la clasificación de 5 casos usa los términos de la lección 3 del mismo paso; las cabeceras se leen en las herramientas del navegador (F12), que la práctica describe"
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "cookies y sesiones",
+    "VPN",
+    "DNS",
+    "HTTPS"
+   ],
+   "visto_en": [
+    "paso 8 · CS50 Lecture 3",
+    "paso 6 · VPN y HTTPS",
+    "paso 9 · CS50 Lecture 4"
+   ],
+   "pide": "la prueba de coveryourtracks.eff.org (chequeo del paso) pide solo abrir la página con el navegador y pulsar el botón; no pide cuenta ni instalar nada"
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "hash SHA-256",
+    "cifrado en reposo",
+    "regla de respaldo"
+   ],
+   "visto_en": [
+    "paso 5 · hash y cifrado de CS50 Lecture 1 y video de SHA256",
+    "paso 10 · videos de respaldo 3-2-1 y BitLocker"
+   ],
+   "pide": "la práctica pide copiar archivos, calcular y comparar hashes y activar el cifrado de disco; BitLocker exige una edición de Windows que lo incluya, y la práctica dice qué hacer si la tuya no"
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "find, grep, sort, uniq, permisos y archivos ocultos",
+    "cómo se redacta un nivel"
+   ],
+   "visto_en": [
+    "pasos 3 y 4 · Bandit 0 a 9 y los videos de find y comandos",
+    "paso 11 · video sobre CTF"
+   ],
+   "pide": "la práctica pide construir y resolver tres retos propios en una carpeta; solo usa lo que el alumno hizo en 10 niveles de Bandit"
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "README final con formato Markdown",
+    "2FA, respaldo con hash, phishing",
+    "publicar en GitHub"
+   ],
+   "visto_en": [
+    "paso 2 · README básico",
+    "pasos 5, 7, 8, 9, 10 y 11 · secciones y tareas",
+    "paso 12 · video de Markdown"
+   ],
+   "pide": "las tres tareas que hacen las dos personas son las de los pasos 2 (2FA), 10 (copia con hash) y 8 (phishing), por lo que ya fueron practicadas por el alumno"
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "Delitos Informáticos en México",
+   "ideas": [
+    "artículo 211 bis 1 y el panorama legal en México"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 1,
+   "recurso": "Conexión SSH con PuTTY",
+   "ideas": [
+    "instalar PuTTY y conectarse por SSH con host, puerto y usuario"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 1,
+   "recurso": "Bandit nivel 0",
+   "ideas": [
+    "primer acceso por SSH al laboratorio, puerto 2220"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: es el primer uso de SSH en la ruta"
+  },
+  {
+   "paso": 2,
+   "recurso": "CS50 Lecture 0",
+   "ideas": [
+    "contraseñas, ataques a contraseñas, 2FA, gestores, passkeys, phishing"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: es la primera lección"
+  },
+  {
+   "paso": 2,
+   "recurso": "Crear una cuenta en Github",
+   "ideas": [
+    "crear cuenta y subir un repositorio con la interfaz"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: la lección 0 no habla de GitHub"
+  },
+  {
+   "paso": 3,
+   "recurso": "Linux Para Principiantes - Curso completo",
+   "ideas": [
+    "sistema de archivos, shell, comandos básicos, cat y less"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a 04:17–44:40; se omite lo que repite SSH"
+  },
+  {
+   "paso": 3,
+   "recurso": "Bandit niveles 0→1 a 3→4",
+   "ideas": [
+    "leer archivos con nombres especiales y ocultos"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 4,
+   "recurso": "TUTORIAL comando FIND",
+   "ideas": [
+    "buscar por nombre, dueño, tamaño y tipo"
+   ],
+   "ya_explicadas": [
+    "ls y cd del paso 3"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 4,
+   "recurso": "Comandos para manejo de datos en LINUX",
+   "ideas": [
+    "more, cat, grep, head, tail, sort y uniq"
+   ],
+   "ya_explicadas": [
+    "cat y less del paso 3"
+   ],
+   "accion": "ninguna: cat se menciona de pasada; el valor está en grep, sort y uniq"
+  },
+  {
+   "paso": 4,
+   "recurso": "Bandit niveles 4→5 a 8→9",
+   "ideas": [
+    "find, grep, sort | uniq -u"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 5,
+   "recurso": "CS50 Lecture 1",
+   "ideas": [
+    "hash, sal, cifrado simétrico y asimétrico, firmas"
+   ],
+   "ya_explicadas": [
+    "contraseñas y 2FA de la lección 0"
+   ],
+   "accion": "tramo 00:02:21–01:27:57 y siguiente: se omite el inicio, que repite el recap de la lección 0"
+  },
+  {
+   "paso": 5,
+   "recurso": "Cómo comprobar el HASH SHA256 de un archivo",
+   "ideas": [
+    "calcular SHA-256 en terminal"
+   ],
+   "ya_explicadas": [
+    "qué es un hash (lección 1 del mismo paso)"
+   ],
+   "accion": "ninguna: agrega el comando, no la teoría"
+  },
+  {
+   "paso": 6,
+   "recurso": "CS50 Lecture 2",
+   "ideas": [
+    "Wi-Fi, HTTP, HTTPS, VPN, SSH, puertos, firewalls"
+   ],
+   "ya_explicadas": [
+    "SSH como conexión (paso 1)",
+    "HTTPS de la lección 1"
+   ],
+   "accion": "tramo desde 00:00:17; SSH aparece de pasada"
+  },
+  {
+   "paso": 6,
+   "recurso": "Wireshark desde CERO",
+   "ideas": [
+    "instalar y usar filtros de Wireshark"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 7,
+   "recurso": "TUTORIAL de NMAP Completo",
+   "ideas": [
+    "instalar nmap, especificar objetivo, puertos, versiones"
+   ],
+   "ya_explicadas": [
+    "puertos de la lección 2"
+   ],
+   "accion": "tramo recortado a 0:00–6:23 y 23:00–48:44; se omite el descubrimiento de una red"
+  },
+  {
+   "paso": 8,
+   "recurso": "CS50 Lecture 3",
+   "ideas": [
+    "inyección, XSS, SQL, CSRF, software abierto, catálogos de vulnerabilidades"
+   ],
+   "ya_explicadas": [
+    "phishing de la lección 0"
+   ],
+   "accion": "tramo recortado desde 00:11:48: se omite phishing"
+  },
+  {
+   "paso": 9,
+   "recurso": "CS50 Lecture 4",
+   "ideas": [
+    "cookies de terceros, huella, DNS, VPN, Tor, permisos"
+   ],
+   "ya_explicadas": [
+    "cookies de sesión de la lección 2",
+    "VPN de la lección 2"
+   ],
+   "accion": "tramo recortado: se omiten las cookies de sesión 26:35–31:00"
+  },
+  {
+   "paso": 10,
+   "recurso": "Backup perfecto: regla 3-2-1-1-0",
+   "ideas": [
+    "regla 3-2-1 y 3-2-1-1-0"
+   ],
+   "ya_explicadas": [
+    "cifrado en reposo de la lección 1"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 10,
+   "recurso": "Activar Bitlocker en Windows 11",
+   "ideas": [
+    "activar BitLocker y guardar la clave de recuperación"
+   ],
+   "ya_explicadas": [
+    "cifrado de disco como concepto (lección 1)"
+   ],
+   "accion": "ninguna: agrega el procedimiento"
+  },
+  {
+   "paso": 12,
+   "recurso": "Tutorial Completo de Markdown",
+   "ideas": [
+    "sintaxis de Markdown para formatear el README"
+   ],
+   "ya_explicadas": [
+    "crear un repositorio y un README básico (paso 2)"
+   ],
+   "accion": "tramo recortado a 06:03–21:53"
+  },
+  {
+   "paso": 11,
+   "recurso": "¿El mejor CTF para principiantes?",
+   "ideas": [
+    "qué es un CTF y cómo se juega"
+   ],
+   "ya_explicadas": [
+    "CTF como práctica de Bandit"
+   ],
+   "accion": "ninguna: son 4.6 min"
+  }
+ ],
+ "horas_totales": 56.33,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "OverTheWire Bandit Level 0 Level 1 goal",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://overthewire.org/wargames/bandit/bandit1.html",
+    "https://overthewire.org/wargames/bandit/bandit0.html",
+    "https://overthewire.org/wargames/bandit/",
+    "https://overthewire.org/wargames/bandit/bandit2.html",
+    "https://overthewire.org/wargames/bandit/bandit21.html",
+    "https://overthewire.org/wargames/bandit/bandit8.html",
+    "https://overthewire.org/wargames/bandit/bandit4.html",
+    "https://overthewire.org/wargames/bandit/bandit32.html",
+    "https://overthewire.org/wargames/bandit/bandit14.html",
+    "https://overthewire.org/wargames/bandit/bandit7.html"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "curso hacking ético ciberseguridad desde cero español marco legal autorización",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLuW9TowYhe9o-P88G-flTVyJTRYuhtLt0",
+    "https://www.youtube.com/watch?v=Y1yN7eGZKbM",
+    "https://www.youtube.com/watch?v=7_4jljxzvcA",
+    "https://www.youtube.com/watch?v=fUs1LM2b3JA",
+    "https://www.youtube.com/playlist?list=PL2Z95CSZ1N4FGTkt5FPscS6n-QqN1dRCX",
+    "https://www.youtube.com/watch?v=s01g8hblBjM",
+    "https://www.youtube.com/live/UTJk2ZGaxaA?pp=ugUHEgVlbi1VU9IHCQndCXX-syszgw%3D%3D",
+    "https://youtube.com/playlist?cbrd=1&list=PLMd59HZRUmEg539WgqJjbsvto4V3fRwn5",
+    "https://www.youtube.com/channel/UCHWzlQ-UK8sR0HWAYr06XBw",
+    "https://www.youtube.com/playlist?list=PLa8PF7Z_n1hWZa8Tz78GAHrk17ELpGy1u"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "introducción a la ciberseguridad curso UNAM CERT seguridad informática fundamentos video",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLQpe1zyko1pjQ6bgMtyDdObB77QWDhkX-",
+    "https://www.youtube.com/watch?v=UeVWwNjbNGs",
+    "https://www.youtube.com/watch?v=3k9kFvaLldo",
+    "https://www.youtube.com/watch?v=zTc7bFynY38",
+    "https://www.youtube.com/watch?v=04mODLcPI8Q",
+    "https://www.youtube.com/watch?v=bRw8rNbKeKA",
+    "https://www.youtube.com/watch?v=58-6YR3f1Mg",
+    "https://www.youtube.com/watch?v=sNu8mOJATPE",
+    "https://www.youtube.com/watch?v=AdoJPEXe-So",
+    "https://www.youtube.com/playlist?list=PLLGEPqNsB4horH9GyM_WPsim8WaujZRzD"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "curso gratis ciberseguridad fundamentos lecciones en español universidad OR INCIBE OR UNAM",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.edx.org/es/aprende/ciberseguridad",
+    "https://edx.org/es/learn/cybersecurity/inter-american-development-bank-fundamentos-de-ciberseguridad-un-enfoque-practico",
+    "https://edx.org/es/course/fundamentos-de-ciberseguridad-para-usuarios",
+    "https://cursos.iadb.org/es/node/1349",
+    "https://www.cronista.com/espana/actualidad-es/consigue-un-sueldo-de-60000-euros-con-este-curso-gratuito-del-sepe-y-google",
+    "https://alison.com/es/curso/diplomatura-en-operaciones-de-ciberseguridad",
+    "https://alison.com/es/curso/herramientas-para-profesionales-fundamentos-de-ciberseguridad",
+    "https://trabajarporelmundo.org/cisco-netacad-cursos-ciberseguridad-gratis-espanol/",
+    "https://www.coursera.org/fr-FR/learn/fundamentos-de-la-ciberseguridad",
+    "https://www.coursera.org/learn/fundamentos-de-la-ciberseguridad",
+    "https://www.coursera.org/de-DE/learn/fundamentos-de-la-ciberseguridad",
+    "https://www.guru99.com/es/cyber-security-certifications-courses.html",
+    "https://www.mygreatlearning.com/academy/learn-for-free/courses/ciberseguridad-esencial",
+    "https://www.coursera.org/learn/fundamentos-de-ciberseguridad",
+    "https://alison.com/es/curso/fundamentos-de-la-ciberseguridad-impulsada-por-la-ia",
+    "https://www-cloudfront-alias.coursera.org/learn/fundamentos-de-la-ciberseguridad",
+    "https://edx.org/es/course/ciberseguridad-bases-y-estructuras-para-la-proteccion-de-la-informacion",
+    "https://alison.com/es/curso/breve-guia-sobre-ciberseguridad",
+    "https://www.pue.es/Areas/Academy/Resources/Documents/Programs/Cisco/cisco-cibersecurity-essentials.pdf"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "https://overthewire.org/wargames/bandit/bandit0.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://overthewire.org/wargames/bandit/bandit1.html"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "OverTheWire rules wargames do not post solutions spoilers",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://overthewire.org/rules/",
+    "https://overthewire.org/wargames/",
+    "https://overthewire.org/wargames/krypton/",
+    "https://overthewire.org/wargames/bandit/bandit1.html",
+    "https://overthewire.org/wargames/natas/",
+    "https://overthewire.org/information/chat.html",
+    "https://overthewire.org/wargames/vortex/",
+    "https://overthewire.org/wargames/leviathan/"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "https://overthewire.org/wargames/bandit/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://overthewire.org/wargames/bandit/bandit0.html",
+    "https://overthewire.org/wargames/bandit/bandit1.html"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "https://overthewire.org/rules/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-009",
+   "consulta": "Bandit Level 2 → Level 3, Level 3 → Level 4, Level 5 → Level 6, Level 6 → Level 7 level goal",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://overthewire.org/wargames/bandit/",
+    "https://overthewire.org/wargames/bandit/bandit2.html",
+    "https://overthewire.org/wargames/bandit/bandit3.html",
+    "https://overthewire.org/wargames/bandit/bandit1.html",
+    "https://overthewire.org/wargames/bandit/bandit6.html",
+    "https://overthewire.org/wargames/bandit/bandit0.html",
+    "https://overthewire.org/wargames/bandit/bandit7.html",
+    "https://overthewire.org/wargames/bandit/bandit17.html",
+    "https://overthewire.org/wargames/bandit/bandit4.html",
+    "https://overthewire.org/wargames/bandit/bandit10.html"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "Bandit Level 9 → Level 10, Level 10 → Level 11, Level 11 → Level 12 base64 strings level goal",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://overthewire.org/wargames/bandit/bandit10.html",
+    "https://overthewire.org/wargames/bandit/bandit11.html",
+    "https://overthewire.org/wargames/bandit/bandit9.html",
+    "https://overthewire.org/wargames/bandit/bandit12.html",
+    "https://overthewire.org/wargames/bandit/bandit1.html",
+    "https://overthewire.org/wargames/bandit/",
+    "https://overthewire.org/wargames/bandit/bandit2.html",
+    "https://overthewire.org/wargames/bandit/bandit8.html",
+    "https://overthewire.org/wargames/bandit/bandit7.html",
+    "https://overthewire.org/wargames/bandit/bandit6.html"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "https://overthewire.org/wargames/natas/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "http://natas0.natas.labs.overthewire.org"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "Natas Level 0 Level 0 → Level 1 Level 1 Level 2 Level 3 goal username URL",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://overthewire.org/wargames/natas/natas0.html",
+    "https://overthewire.org/wargames/natas/",
+    "https://overthewire.org/wargames/natas/natas0"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "https://overthewire.org/wargames/natas/natas0.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://overthewire.org/",
+    "https://overthewire.org/wargames/",
+    "https://overthewire.org/rules/",
+    "https://overthewire.org/information/donate.html",
+    "https://overthewire.org/information/chat.html"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "picoPrimer picoCTF primer beginner guide CTF basics",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/alenzen/ctf-primer",
+    "https://primer.picoctf.com",
+    "https://primer.picoctf.org/",
+    "https://picoctf.com/get_started.html",
+    "https://medium.com/technology-hits/capture-the-flag-ctf-resources-for-beginners-9394ee2ea07a",
+    "https://hackerdna.com/blog/picoctf",
+    "https://m-watermelon.github.io/WatermelonBlog/guide/2022/04/03/Starting-picoCTF.html",
+    "https://www.usenix.org/system/files/conference/ase17/ase17_paper_burns.pdf",
+    "https://www.scribd.com/document/688720451/CTF-1",
+    "https://csc.fau.edu/compete/ctf/getting-started/",
+    "https://ubcctf.github.io/getting_started",
+    "https://snyk.io/jp/series/ctf/strategies-techniques",
+    "https://dev.to/james-kabingu/picoctf-general-skills-5-challenge-walkthrough-beginner-friendly-23cb",
+    "https://infosecwriteups.com/ctf-beginner-guide-8566e7183f3d",
+    "https://infosecwriteups.com/picoctf-unlocked-mastering-cybersecurity-one-step-at-a-time-stackzero-cfbc0fe4de8e"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "picoGym practice challenge General Skills picoCTF",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://picoctf.org/resources.html",
+    "https://primer.picoctf.com/",
+    "https://picoctf.org/get_started.html",
+    "https://play.picoctf.org/participants/107287",
+    "https://picoctf.org/research.html",
+    "https://play.picoctf.org/participants/107289",
+    "https://picoctf.org/about.html",
+    "https://play.picoctf.org/participants/74810",
+    "https://play.picoctf.org/participants/15975",
+    "https://picoctf.org/pdfs/FINAL_CISSE_paper.pdf"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "https://picoctf.org/resources.html",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-017",
+   "consulta": "https://primer.picoctf.org/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://learn.cylabacademy.org/library/189"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "hacking ético legal autorización alcance pentesting delitos informáticos México código penal explicación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=J5mUzc6rQOo",
+    "https://www.youtube.com/watch?v=rpWXrKaVEmc",
+    "https://www.youtube.com/watch?v=FZDamZiIOkE",
+    "https://www.youtube.com/watch?v=6mcbPMKzEbE",
+    "https://www.youtube.com/watch?v=P4Pmi25r8Tg",
+    "https://www.youtube.com/watch?v=Ve8c3e5Uy6k",
+    "https://www.youtube.com/watch?v=ofZp2K8D2CA",
+    "https://www.youtube.com/watch?v=T-k_Ohs41Xs",
+    "https://www.youtube.com/watch?v=ncMk42EmKV8",
+    "https://www.youtube.com/watch?v=FZU4MG1XzgI"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "qué es el hacking ético y es legal conferencia universidad ciberseguridad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=ncMk42EmKV8",
+    "https://www.youtube.com/watch?v=J5mUzc6rQOo",
+    "https://www.youtube.com/watch?v=rhEhjk2iDYU",
+    "https://www.youtube.com/watch?v=BZmFOh4095U",
+    "https://www.youtube.com/watch?v=ofZp2K8D2CA",
+    "https://www.youtube.com/watch?v=hXEHsx68V7I",
+    "https://www.youtube.com/watch?v=ZNZ0cQlqxMI",
+    "https://www.youtube.com/watch?v=wSpNr2ALNF0",
+    "https://www.youtube.com/shorts/-D9A-BQVoGA?cbrd=1",
+    "https://www.youtube.com/watch?v=MLw7zaG0fOs"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "freeCodeCamp Español curso completo ciberseguridad hacking ético Linux redes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLa8PF7Z_n1hWZa8Tz78GAHrk17ELpGy1u",
+    "https://youtube.com/playlist?cbrd=1&list=PLMd59HZRUmEg539WgqJjbsvto4V3fRwn5",
+    "https://www.youtube.com/watch?v=6RIF8-b94Ks",
+    "https://www.youtube.com/watch?v=FZU4MG1XzgI",
+    "https://www.youtube.com/playlist?list=PLG1hKOHdoXkvhIO_x62ivA3iLh-m9L_3V",
+    "https://www.youtube.com/watch?v=ae7IsG7v9nY",
+    "https://www.youtube.com/watch?v=yNyjCicFlCU",
+    "https://www.youtube.com/watch?v=fzlI_ef93jI",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=9tPZZu7Bseo",
+    "https://youtube.com/playlist?cbrd=1&cbrd=1&list=PLg7ZNf8WsbWAeoCT0j4HtptN3-v9KLILN"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "curso Linux línea de comandos para principiantes completo español terminal bash ls cd grep find",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?pp=0gcJCa0JAYcqIYzv&v=y86BDauomNw",
+    "https://www.youtube.com/watch?v=sVtbUs5a978",
+    "https://www.youtube.com/watch?v=-ccxUK_i2qg",
+    "https://www.youtube.com/watch?v=oa4E4Nfscxg",
+    "https://www.youtube.com/watch?v=okvAkfGpYac",
+    "https://youtube.com/watch?pp=ygUOI2d1aWFwYXJhbGludXg%3D&v=y86BDauomNw",
+    "https://www.youtube.com/watch?v=TGhh7b9SBfU&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=v7uu358SEuE",
+    "https://www.youtube.com/watch?v=eXWf9xVj-Gk",
+    "https://www.youtube.com/watch?v=FBdn0hniJEE"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "curso completo de Linux para principiantes horas comandos find grep sort uniq redirección tuberías permisos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PL2Z95CSZ1N4FKsZQKqCmbylDqssYFJX5A",
+    "https://www.youtube.com/watch?v=i0DX8U5ttqQ",
+    "https://www.youtube.com/watch?v=k0A6B7Ansx4&vl=en",
+    "https://www.youtube.com/playlist?list=PLbcS-eIZbbxUqcd3Kr74fo46HzfnYpMqc",
+    "https://www.youtube.com/watch?v=xEckAK9pYyY",
+    "https://www.youtube.com/watch?v=Iaxu036152s",
+    "https://www.youtube.com/watch?v=CmO7P-z5VsY",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=jVQKk8IB9pA",
+    "https://www.youtube.com/playlist?list=PL9k8nMt_92ov49QzxA5RLtVo6TRZsAdA7",
+    "https://www.youtube.com/watch?v=3DFtM3rmxmk"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "comandos find grep uniq sort strings tuberías pipes Linux tutorial español explicado",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=n8tU04c4Vd8",
+    "https://youtube.com/watch?pp=ygULI2NvbWFuZG9jYXQ%3D&v=A0-sg8KqHk8",
+    "https://www.youtube.com/watch?v=4LIrOZKVOps",
+    "https://www.youtube.com/watch?v=3DFtM3rmxmk",
+    "https://www.youtube.com/watch?v=CmO7P-z5VsY",
+    "https://www.youtube.com/watch?v=k0A6B7Ansx4",
+    "https://www.youtube.com/watch?v=p11n_ao982I",
+    "https://www.youtube.com/watch?v=kkUgzXiteDI&vl=pt-BR",
+    "https://www.youtube.com/watch?v=C5AVM7y6KYg",
+    "https://www.youtube.com/watch?v=Hsno6279tik"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "Cisco Networking Academy Skills for All Introducción a la Ciberseguridad curso gratuito insignia español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=es-XL",
+    "https://www.netacad.com/",
+    "https://u.cisco.com/courses/introduction-cybersecurity-26628",
+    "https://www.netacad.com/trainings/introduction-to-cybersecurity?courseLang=en-US",
+    "https://learningnetwork.cisco.com/s/question/0D53i00000KsoKjCAJ/intro-to-cybersecurity",
+    "https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=pl-PL",
+    "https://learningnetwork.cisco.com/s/question/0D5Kd0000BcDzeVKQS/-top-free-cisco-courses-with-certificates",
+    "https://prelogin-authoring.netacad.com/courses/cybersecurity/introduction-cybersecurity",
+    "https://community.cisco.com/t5/network-security/cyber-security-course/td-p/5268247",
+    "https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=uk-UA"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "ISC2 Certified in Cybersecurity CC free exam One Million Certified in Cybersecurity",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.isc2.org/landing/1mcc",
+    "https://www.isc2.org/Insights/2026/04/one-million-certified-cyber-conclusion",
+    "https://www.isc2.org/frequently-asked-questions",
+    "https://www.isc2.org/Insights/2022/09/Enrollment-Is-Open-for-Free-One-Million-Certified-in-Cybersecurity",
+    "https://www.isc2.org/Insights/2022/07/ISC2-Pledges-One-Million-Certified-in-Cybersecurity",
+    "https://www.isc2.org/training/online-self-paced/german"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "seguridad digital contraseñas verificación en dos pasos phishing cómo protegerte curso ciudadanos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=kZC3nF4soP0",
+    "https://www.youtube.com/watch?v=y0XYc49mNM4",
+    "https://www.youtube.com/watch?v=oMJwMTi3x8g",
+    "https://www.youtube.com/watch?v=NhfM4g78WyQ",
+    "https://www.youtube.com/watch?v=HbXkBq-HGp0",
+    "https://www.youtube.com/watch?v=l6W1597mR8E",
+    "https://www.youtube.com/watch?v=YoXjF_YGxoo",
+    "https://www.youtube.com/watch?v=FUNetUzaCLo",
+    "https://www.youtube.com/watch?v=H5vs6_kr-rM",
+    "https://www.youtube.com/watch?v=DRPEywsDrIA"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "criptografía desde cero hash cifrado simétrico asimétrico explicado español curso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=8ZXuUa9ldNI",
+    "https://www.youtube.com/watch?v=TmTe3DAQKRE",
+    "https://www.youtube.com/watch?v=qGVjQuX4ryY",
+    "https://www.youtube.com/watch?v=BSOzLKglIJg",
+    "https://www.youtube.com/watch?v=7brDAhRVbnc",
+    "https://www.youtube.com/watch?v=ZGdEKNl7JSo",
+    "https://www.youtube.com/watch?v=JBOu_VM-Ei0",
+    "https://www.youtube.com/watch?v=SIIqLgqRMCo",
+    "https://www.youtube.com/playlist?list=PLq6etZPDh0kvlQtQ4w6NkisPE4tEobKQd",
+    "https://www.youtube.com/watch?v=awLk3jES1l8"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "Criptored Jorge Ramió UPM criptografía clase función hash cifrado clave pública lección vídeo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=jHMa3oV3IEw",
+    "https://www.youtube.com/watch?v=maeFvCJUc9g",
+    "https://www.youtube.com/watch?v=rkBVdhfCy1c",
+    "https://www.youtube.com/watch?v=w-MIDN0tm5A",
+    "https://www.youtube.com/watch?v=T7JZVqdVFBU",
+    "https://www.youtube.com/watch?v=SzIqUXeqAG0",
+    "https://www.youtube.com/watch?v=uRp26lF0rkM",
+    "https://www.youtube.com/watch?v=1U9WUq92s2A",
+    "https://www.youtube.com/watch?v=8ZXuUa9ldNI",
+    "https://www.youtube.com/watch?v=r7TlawAQhy8"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "Wireshark curso análisis de tráfico de red desde cero filtros captura paquetes español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=I7zlZ1bQuQQ",
+    "https://www.youtube.com/watch?v=K5UnKwTKHJc",
+    "https://m.youtube.com/watch?v=yFLlNi3cioE&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=8mmrX57EifY",
+    "https://m.youtube.com/watch?v=DJeqkUJvjWg",
+    "https://www.youtube.com/playlist?list=PLucm8g_ezqNoBnWA9vtlqQeY7Es9Hv3FY",
+    "https://www.youtube.com/watch?v=cpZ1X8gJ2OY&vl=es",
+    "https://www.youtube.com/watch?v=skC0r8z8We8",
+    "https://m.youtube.com/watch?v=deTcvIX8R64",
+    "https://www.youtube.com/watch?v=jLbBQj7VVCI"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "qué es una función hash SHA-256 contraseñas almacenar hash salt explicado",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=SL730LBZX6s",
+    "https://www.youtube.com/watch?v=lFjlTWOtnaI",
+    "https://www.youtube.com/watch?v=q6YpJtFSvS0",
+    "https://www.youtube.com/shorts/f98ApAqO5dg",
+    "https://www.youtube.com/watch?v=T3cceblN1mE",
+    "https://www.youtube.com/watch?v=aXHmUHPXwb4",
+    "https://www.youtube.com/watch?v=8Qv05tq_WOk",
+    "https://m.youtube.com/watch?v=KKNXx51BbkI",
+    "https://www.youtube.com/watch?v=hnzZnvgZ27Q",
+    "https://www.youtube.com/watch?v=I4kUinD0dgg"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "nmap tutorial español escaneo de puertos estados open closed filtered principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=baqculpc5U0",
+    "https://www.youtube.com/watch?v=apvgul-8UsM",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=U5A3szBzne0",
+    "https://www.youtube.com/watch?v=S4MC6zJGJzk",
+    "https://www.youtube.com/watch?v=bYMR3HHUtWQ",
+    "https://www.youtube.com/watch?v=8n-GfcPOM_I",
+    "https://www.youtube.com/watch?v=OmH2ZfNvAEE",
+    "https://www.youtube.com/watch?v=NZ9s1yGDy5s",
+    "https://www.youtube.com/watch?v=hbbCbKf4Snk",
+    "https://www.youtube.com/watch?v=O15lPJUyeCA"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "funciones hash MD5 SHA integridad checksum verificar archivos sha256sum explicación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=F8WOR3sIKk8",
+    "https://www.youtube.com/watch?v=Z2FRDCimOMo",
+    "https://www.youtube.com/watch?v=rZdIJbVSWn4",
+    "https://www.youtube.com/watch?v=A5wsqGxNGQg",
+    "https://www.youtube.com/watch?v=uIIn6qVGOJQ",
+    "https://www.youtube.com/watch?v=vFVRLtJcxd4",
+    "https://www.youtube.com/watch?v=hreCuQiPXO4",
+    "https://www.youtube.com/watch?v=YM2CE6zKvoo",
+    "https://www.youtube.com/watch?v=k7eRj3-afQY",
+    "https://www.youtube.com/watch?v=TB90sqXDFgA&xstg=CAMSBhUD_LL2Hw%3D%3D"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "OWASP Top 10 explicado en español vulnerabilidades web inyección SQL XSS autenticación rota curso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=HVlUbCIK6Jw",
+    "https://www.youtube.com/watch?v=OXystBoekUo",
+    "https://www.youtube.com/watch?v=KRU8Ak5avGY",
+    "https://www.youtube.com/watch?v=9flYCh96uA0",
+    "https://www.youtube.com/watch?v=SPI4j8DbFEg",
+    "https://www.youtube.com/watch?v=DuKh_17PFE4",
+    "https://www.youtube.com/watch?v=NNJIl4NgO_k",
+    "https://www.youtube.com/watch?v=wIDBIgyfQus",
+    "https://www.youtube.com/watch?v=v1JN34cmeYE",
+    "https://www.youtube.com/watch?v=EvhLa9h3ggk"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "CS50's Introduction to Cybersecurity lectures securing accounts securing data securing systems YouTube",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://cs50.harvard.edu/extension/cybersecurity/2025/fall/notes/0/",
+    "https://cs50.harvard.edu/cybersecurity/notes/0/",
+    "https://cs50.harvard.edu/extension/cybersecurity/2025/spring/notes/0/",
+    "https://cs50.harvard.edu/extension/cybersecurity/2024/spring/notes/0",
+    "https://cs50.harvard.edu/extension/cybersecurity/2023/fall/notes/0/",
+    "https://cs50.harvard.edu/cybersecurity",
+    "https://cs50.harvard.edu/cybersecurity/2023/",
+    "https://cs50.harvard.edu/extension/cybersecurity/2025/spring/syllabus/",
+    "https://cs50.harvard.edu/extension/cybersecurity",
+    "https://pll.harvard.edu/node/23901",
+    "https://cs50.harvard.edu/extension/cybersecurity/2025/fall/syllabus",
+    "https://cs50.harvard.edu/cybersecurity/notes/1/",
+    "https://cs50.harvard.edu/extension/cybersecurity/2025/spring/notes/1/",
+    "https://cs50.harvard.edu/extension/cybersecurity/2025/fall/",
+    "https://glasp.co/youtube/9HOpanT0GRs",
+    "https://cs50.harvard.edu/extension/cybersecurity/2023/fall/syllabus/"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "https://cs50.harvard.edu/cybersecurity/notes/0/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLhQjrBD2T383Cqo5I1oRrbC1EKRAKGKUE",
+    "https://www.youtube.com/watch?v=9HOpanT0GRs"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "CS50 Cybersecurity - Lecture 0 - Securing Accounts; Lecture 1 - Securing Data; Lecture 2 - Securing Systems; Lecture 3 - Securing Software",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLhQjrBD2T383Cqo5I1oRrbC1EKRAKGKUE",
+    "https://www.youtube.com/watch?v=raNCSsZowGM",
+    "https://www.youtube.com/watch?v=YSgFOegfRro",
+    "https://www.youtube.com/watch?v=X3DVaMnl5n8&pp=0gcJCfwAo7VqN5tD",
+    "https://m.youtube.com/watch?v=kmJlnUfMd7I",
+    "https://www.youtube.com/watch?v=9KoYnFuHYL8",
+    "https://www.youtube.com/watch?v=etc3X7BBcGA"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "\"CS50 Cybersecurity - Lecture 0 - Securing Accounts\"",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=kUovJpWqEMk&pp=0gcJCf8Ao7VqN5tD",
+    "https://www.youtube.com/playlist?list=PLhQjrBD2T383Cqo5I1oRrbC1EKRAKGKUE",
+    "https://www.youtube.com/watch?v=raNCSsZowGM",
+    "https://www.youtube.com/watch?v=9HOpanT0GRs",
+    "https://www.youtube.com/watch?v=Id0qJt8ehHQ",
+    "https://www.youtube.com/watch?v=kUovJpWqEMk"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "\"CS50 Cybersecurity - Lecture 2 - Securing Systems\" OR \"Lecture 3 - Securing Software\" OR \"Lecture 4 - Preserving Privacy\"",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=9phdZjF8qOk",
+    "https://www.youtube.com/playlist?list=PLhQjrBD2T383Cqo5I1oRrbC1EKRAKGKUE",
+    "https://www.youtube.com/watch?v=raNCSsZowGM",
+    "https://www.youtube.com/watch?v=9HOpanT0GRs",
+    "https://m.youtube.com/watch?v=kmJlnUfMd7I",
+    "https://www.youtube.com/playlist?list=PLhQjrBD2T381WAHyx1pq-sBfykqMBI7V4",
+    "https://www.youtube.com/watch?v=P9JzUubM86w",
+    "https://www.youtube.com/watch?v=WTjSJ_Z_9ho",
+    "https://www.youtube.com/playlist?list=PLhQjrBD2T383f9scHRNYJkior2VvYjpSL"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "CS50 Cybersecurity Lecture 3 Securing Software Malan phishing code injection SQL injection",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=kmJlnUfMd7I",
+    "https://www.youtube.com/watch?v=WTjSJ_Z_9ho",
+    "https://www.youtube.com/playlist?list=PLhQjrBD2T383Cqo5I1oRrbC1EKRAKGKUE",
+    "https://m.youtube.com/watch?v=WnGEwakgihE",
+    "https://www.youtube.com/watch?v=bB2o81DnKHk",
+    "https://www.youtube.com/channel/UCcabW7890RKJzL968QWEykA",
+    "https://www.youtube.com/watch?v=raNCSsZowGM",
+    "https://m.youtube.com/watch?v=dUMNGeFJXCA",
+    "https://www.youtube.com/watch?v=kYI1fQ-LsuE",
+    "https://www.youtube.com/playlist?list=PLvAPtD_P7i276JaTDUM4C8LWVMjHYfNuV"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "\"CS50 Cybersecurity - Lecture 3 - Securing Software\"",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://cs50.harvard.edu/extension/cybersecurity/2025/fall/notes/3/",
+    "https://cs50.harvard.edu/extension/cybersecurity/2024/spring/notes/3",
+    "https://cs50.harvard.edu/extension/cybersecurity/2023/fall/notes/3/",
+    "https://cs50.harvard.edu/cybersecurity/notes/3/",
+    "https://cs50.harvard.edu/extension/cybersecurity/2025/spring/notes/3/",
+    "https://cs50.harvard.edu/extension/cybersecurity/2025/fall/lectures/3/",
+    "https://cs50.harvard.edu/extension/cybersecurity/2024/spring/lectures/3/",
+    "https://cs50.harvard.edu/cybersecurity/weeks/3/",
+    "https://cs50.harvard.edu/cybersecurity/2023/weeks/3",
+    "https://cs50.harvard.edu/extension/cybersecurity/2025/spring/lectures/3/",
+    "https://irc.pcper.com/cs50-cybersecurity-lecture-3-securing-software.html",
+    "https://web.kartcsainz.com/cs50-cybersecurity-lecture-3-securing-software.html",
+    "https://recapio.com/digest/cs50-cybersecurity-lecture-3-securing-software-by-cs50",
+    "https://rosetta.to/u/cs50/cs50-cybersecurity-lecture-3-securing-software",
+    "https://classes.cs.uchicago.edu/archive/2025/spring/23200-1/03.pdf",
+    "https://cs.lmu.edu/~ray/notes/softwaresecurity/",
+    "https://cs50.harvard.edu/x/2023/weeks/cybersecurity",
+    "https://cseweb.ucsd.edu/classes/fa26/cse127-001/CSE127fa26.3-Savage.pdf"
+   ]
+  },
+  {
+   "id": "q-041",
+   "consulta": "https://cs50.harvard.edu/cybersecurity/weeks/3/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/watch?v=5rsKrTh3fAo",
+    "https://www.youtube.com/playlist?list=PLhQjrBD2T383Cqo5I1oRrbC1EKRAKGKUE",
+    "https://www.youtube.com/watch?v=9HOpanT0GRs"
+   ]
+  },
+  {
+   "id": "q-042",
+   "consulta": "CS50 Cybersecurity Lecture 4 Preserving Privacy Malan tracking cookies VPN Tor",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=6IeqJtudKnk",
+    "https://www.youtube.com/watch?v=m4SCHk80zrw",
+    "https://www.youtube.com/playlist?list=PLhQjrBD2T383Cqo5I1oRrbC1EKRAKGKUE",
+    "https://www.youtube.com/watch?v=9HOpanT0GRs",
+    "https://www.youtube.com/watch?v=Z8wkCSyTdiA",
+    "https://www.youtube.com/playlist?list=PLhQjrBD2T380F_inVRXMIHCqLaNUd7bN4",
+    "https://www.youtube.com/watch?v=raNCSsZowGM",
+    "https://www.youtube.com/watch?v=Y5utTIuUNg4",
+    "https://www.youtube.com/watch?v=zVZCWQUIgnY",
+    "https://www.youtube.com/c/cs50/videos"
+   ]
+  },
+  {
+   "id": "q-043",
+   "consulta": "GitHub Skills Introduction to GitHub create repository README course",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/skills/introduction-to-github",
+    "https://github.com/winnwy/skills-introduction-to-github",
+    "https://github.com/fred-glpi/intro-to-github",
+    "https://github.com/AJosafatTG/intro-to-github",
+    "https://github.com/skills/introduction-to-github/blob/main/README.md",
+    "https://github.com/KMotsoge/intro-to-github",
+    "https://github.com/FBC915320/introduction-to-github",
+    "https://github.com/squaroll/introduction-to-github",
+    "https://github.com/skills-dev/introduction-to-github",
+    "https://github.com/GitSkilled/skills-introduction-to-github"
+   ]
+  },
+  {
+   "id": "q-044",
+   "consulta": "copias de seguridad 3-2-1 actualizaciones cifrado de disco BitLocker proteger tu computadora guía video",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=T3tbjc35vZI",
+    "https://www.youtube.com/watch?v=xWmlcY52kF4",
+    "https://www.youtube.com/watch?v=cUTlXJl8wso",
+    "https://www.youtube.com/shorts/oWtW-SnW8hc",
+    "https://www.youtube.com/shorts/wzG9OABiUfM",
+    "https://www.youtube.com/watch?v=3xeDJ_6uihA",
+    "https://www.youtube.com/watch?v=y_ik4_HUJpQ",
+    "https://www.youtube.com/watch?v=l4XeGEZJbnE",
+    "https://www.youtube.com/watch?v=LBo9sLAEcKs",
+    "https://www.youtube.com/watch?v=p2JyxE0zyKM"
+   ]
+  },
+  {
+   "id": "q-045",
+   "consulta": "GitHub Docs creating an account on GitHub sign up personal account",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github",
+    "https://docs.github.com/en/get-started/onboarding/getting-started-with-your-github-account",
+    "https://docs.github.com/api/article/body?pathname=%2Fen%2Fget-started%2Fstart-your-journey%2Fcreating-an-account-on-github",
+    "https://docs.github.com/en/account-and-profile",
+    "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts",
+    "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-your-personal-account"
+   ]
+  },
+  {
+   "id": "q-046",
+   "consulta": "github repositorio guía de seguridad digital personal checklist español contraseñas 2FA estudiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-strong-password",
+    "https://github.com/davidpereiracib/protege-tu-vida-digital",
+    "https://github.com/iamLudok/privacy_security_checklist",
+    "https://github.com/Lissy93/personal-security-checklist/blob/master/CHECKLIST.md",
+    "https://github.com/Lissy93/personal-security-checklist/blob/master/personal-security-checklist.yml",
+    "https://github.com/alulsh/personal-security-checklist",
+    "https://github.com/ismailyyildirim/personal-security-checklist-master",
+    "https://github.com/gnebbia/personal-security-checklist-1"
+   ]
+  },
+  {
+   "id": "q-047",
+   "consulta": "GitHub Docs create a repository quickstart public repository add README",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "https://docs.github.com/get-started/quickstart/hello-world",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github",
+    "https://docs.github.com/en/get-started/start-your-journey/creating-a-repository-for-your-project-on-github",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories",
+    "https://docs.github.com/en/pages/quickstart"
+   ]
+  },
+  {
+   "id": "q-048",
+   "consulta": "nmap port scanning basics six port states open closed filtered unfiltered open|filtered",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://nmap.org/book/man-port-scanning-basics.html",
+    "https://nmap.org/book/port-scanning.html",
+    "https://nmap.org/book/man-port-scanning-techniques.html",
+    "https://nmap.org/man/es/index.html"
+   ]
+  },
+  {
+   "id": "q-049",
+   "consulta": "Código Penal Federal artículo 211 bis 1 acceso sin autorización sistemas informáticos protegidos mecanismo de seguridad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.diputados.gob.mx/LeyesBiblio//pdf/CPF.pdf",
+    "https://sistemabibliotecario.scjn.gob.mx/sisbib/CST_2013/91580/91580.pdf",
+    "http://siga.jalisco.gob.mx/assets/documentos/normatividad/CodPenalFed.htm",
+    "https://www.ordenjuridico.gob.mx/Congreso/pdf/133.pdf"
+   ]
+  },
+  {
+   "id": "q-050",
+   "consulta": "EFF Cover Your Tracks test your browser tracking protection fingerprint",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://coveryourtracks.eff.org/learn",
+    "https://coveryourtracks.eff.org/",
+    "https://coveryourtracks.eff.org/about"
+   ]
+  },
+  {
+   "id": "q-051",
+   "consulta": "Bandit Level 4 → Level 5 human-readable file inhere -file00 level goal",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://overthewire.org/wargames/bandit/bandit5.html",
+    "https://overthewire.org/wargames/bandit/bandit4.html",
+    "https://overthewire.org/wargames/bandit/bandit2.html",
+    "https://overthewire.org/wargames/bandit/bandit6.html",
+    "https://overthewire.org/wargames/bandit/bandit11.html",
+    "https://overthewire.org/wargames/bandit/bandit10.html",
+    "https://overthewire.org/wargames/bandit/bandit8.html",
+    "https://overthewire.org/wargames/bandit/bandit13.html",
+    "https://overthewire.org/wargames/bandit/bandit12.html"
+   ]
+  },
+  {
+   "id": "q-052",
+   "consulta": "cómo conectarse por SSH a un servidor desde terminal Windows Linux usuario puerto -p tutorial para principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ezgSbrt5YMw",
+    "https://www.youtube.com/watch?v=wS2DYEu7C0o",
+    "https://www.youtube.com/watch?v=i74Dcuhr3-I",
+    "https://www.youtube.com/watch?v=dqfKsfE1uHI",
+    "https://www.youtube.com/watch?v=kSbKMSt0H-c",
+    "https://www.youtube.com/watch?v=zEFbUMD-Ssc",
+    "https://www.youtube.com/watch?v=_GQzgt9eUNc",
+    "https://www.youtube.com/watch?v=BRF3YeIQ_KM",
+    "https://www.youtube.com/watch?v=CUiUF2n-o8I",
+    "https://www.youtube.com/watch?v=B2xX6KU52dQ"
+   ]
+  },
+  {
+   "id": "q-053",
+   "consulta": "comando find Linux buscar archivos por tamaño usuario propietario permisos -size -user -type f tutorial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=PlFIF88w3Y8",
+    "https://www.youtube.com/watch?v=xKY_U-_FiWw",
+    "https://www.youtube.com/watch?v=mmsBlLDwo-I",
+    "https://www.youtube.com/watch?v=Qd7yUrAf5lE",
+    "https://www.youtube.com/watch?v=V3TzQ52YK3A",
+    "https://www.youtube.com/watch?v=7M4gIOFcJvs",
+    "https://www.youtube.com/watch?v=hRqNU5w-aPU",
+    "https://www.youtube.com/watch?v=peM8bpmTfTE",
+    "https://www.youtube.com/watch?v=wH232KxyB90",
+    "https://www.youtube.com/watch?v=cDZFno7w7BI"
+   ]
+  },
+  {
+   "id": "q-054",
+   "consulta": "cómo crear una cuenta en GitHub y subir un repositorio con README en español para principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=_jlbhZd-BJ8",
+    "https://www.youtube.com/watch?v=NBQODMbLN3Q",
+    "https://www.youtube.com/watch?v=G_y6aRT7q5E",
+    "https://www.youtube.com/watch?v=Yz52vuswhEk",
+    "https://www.youtube.com/watch?v=V-O1C2P7XRM",
+    "https://www.youtube.com/watch?v=1eEnboVooiY",
+    "https://www.youtube.com/watch?v=Y1z7_GfEPiE",
+    "https://www.youtube.com/watch?v=uTo8_IZDVVk",
+    "https://www.youtube.com/watch?v=i8pBJYDNq9I",
+    "https://www.youtube.com/watch?v=o0tCt5SJWiU"
+   ]
+  },
+  {
+   "id": "q-055",
+   "consulta": "qué es un CTF capture the flag cómo empezar categorías guía principiantes español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=P0W8yBUHPK8",
+    "https://www.youtube.com/watch?v=Ge7fy_YpMAo",
+    "https://www.youtube.com/watch?v=iaqOplx0BOI",
+    "https://www.youtube.com/watch?v=H30cf65M-vY",
+    "https://www.youtube.com/watch?v=2bp7448KCFI",
+    "https://www.youtube.com/watch?v=mb0taQQBlQY&vl=hi",
+    "https://www.youtube.com/watch?v=zi1dQs5M0ZQ",
+    "https://www.youtube.com/watch?v=40YVH-oEVWU",
+    "https://www.youtube.com/watch?v=kLgyiFawTyU",
+    "https://www.youtube.com/watch?v=DpewYny9EZA"
+   ]
+  },
+  {
+   "id": "q-056",
+   "consulta": "Have I Been Pwned check email breach pwned passwords k-anonymity",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://haveibeenpwned.com/Passwords",
+    "https://haveibeenpwned.com/",
+    "https://haveibeenpwned.com/API/v3"
+   ]
+  },
+  {
+   "id": "q-057",
+   "consulta": "Markdown para principiantes README GitHub video tutorial sintaxis títulos listas enlaces",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=TkgkS-Cmi6c",
+    "https://www.youtube.com/watch?v=_gknWWa2OF0",
+    "https://www.youtube.com/watch?v=t9HKw4NQFFg",
+    "https://www.youtube.com/watch?v=1UJiauE_LVQ",
+    "https://www.youtube.com/watch?v=lGis0HC6C20",
+    "https://www.youtube.com/watch?v=8lEDTrr-G4U",
+    "https://www.youtube.com/watch?v=UAvJ905nsZ8",
+    "https://www.youtube.com/watch?v=x0Boemw9teU",
+    "https://www.youtube.com/watch?v=LfuY7EvxuH0",
+    "https://www.youtube.com/watch?v=NI1uDPzk-eA"
+   ]
+  },
+  {
+   "id": "q-058",
+   "consulta": "Markdown tutorial completo en español aprende Markdown desde cero README",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=UAvJ905nsZ8",
+    "https://www.youtube.com/watch?v=uuYrENU1KcQ",
+    "https://www.youtube.com/watch?v=eaKFOC8lfjU",
+    "https://www.youtube.com/watch?v=TtSWo2nbzAk",
+    "https://www.youtube.com/watch?v=TkgkS-Cmi6c",
+    "https://www.youtube.com/watch?v=_hI14xuvQag&pp=0gcJCdgAo7VqN5tD",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=aUbasIfag-E",
+    "https://www.youtube.com/watch?v=4RGStFjGVQE",
+    "https://www.youtube.com/watch?v=TS2M9TQoAog",
+    "https://www.youtube.com/watch?v=CcAbMYbc7js"
+   ]
+  },
+  {
+   "id": "q-059",
+   "consulta": "https://cs50.harvard.edu/cybersecurity/notes/3/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 59,
+  "usd": null,
+  "segundos": null,
+  "fetches": 61
+ }
+}

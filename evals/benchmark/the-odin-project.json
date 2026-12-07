@@ -1,0 +1,481 @@
+{
+ "tema_id": "B03",
+ "nombre": "The Odin Project: Foundations + Full Stack JavaScript",
+ "tipo_benchmark": "referencia",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "desde cero, sin experiencia en programación",
+  "idiomas": [
+   "en"
+  ],
+  "ritmo": "a tu propio ritmo; el sitio no declara horas",
+  "presupuesto_usd": 0,
+  "meta": "llegar a desarrollador web de pila completa con JavaScript y un portafolio para buscar empleo"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://www.theodinproject.com/paths/foundations/courses/foundations",
+   "https://www.theodinproject.com/paths/full-stack-javascript",
+   "las 7 páginas de curso de la ruta Full Stack JavaScript",
+   "lecciones foundations-git-basics, foundations-intro-to-css; proyectos foundations-recipes, foundations-landing-page, node-path-javascript-library, node-path-nodejs-odin-book"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §4"
+ },
+ "notas": [
+  "Secciones, número de lecciones y nombres de proyectos leídos en las páginas de curso. Solo se abrieron 2 lecciones y 4 proyectos; los demás proyectos se listan por nombre, sin describir.",
+  "Las tres primeras secciones de Foundations (Introduction, Prerequisites, Git Basics) se juntan en un paso, y CSS Foundations con Flexbox en otro; el resto sigue las unidades del sitio.",
+  "El sitio no declara horas ni minutos: null."
+ ],
+ "meta": {
+  "objetivo_final": "Construir y desplegar aplicaciones web de pila completa con JavaScript y buscar empleo con ellas.",
+  "evidencia_final": "Unos 30 proyectos en GitHub (varios publicados en la web), un sitio personal y un currículum."
+ },
+ "proyecto": {
+  "titulo": "Portafolio de proyectos, con Odin-Book como proyecto final",
+  "entregable": "Proyectos publicados en GitHub y en la web; red social clonada y desplegada; sitio personal",
+  "destinatario": "Reclutadores y empleadores (el curso trata GitHub como portafolio) y la comunidad del curso, que publica sus soluciones.",
+  "pasos": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11
+  ]
+ },
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Foundations: Introduction, Prerequisites y Git Basics",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Dejar listo el entorno de trabajo (sistema, editor, terminal) y subir archivos a GitHub con el flujo básico de Git."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Foundations: HTML Foundations",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Escribir páginas HTML con texto, listas, enlaces e imágenes."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Foundations: CSS Foundations y Flexbox",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Dar estilo a páginas con selectores, cascada y modelo de caja, y acomodarlas con Flexbox."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Foundations: JavaScript Basics",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Programar con variables, condicionales, ciclos, funciones, arreglos y objetos, y manipular la página (DOM) con JavaScript."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Curso 1: Intermediate HTML and CSS",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Usar formularios, SVG, tablas, unidades, selectores avanzados, posicionamiento y Grid."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Curso 2: JavaScript",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Organizar código JavaScript (objetos, módulos, clases), usar APIs asíncronas, escribir pruebas y aplicar estructuras de datos y algoritmos básicos."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Curso 3: Advanced HTML and CSS",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Hacer sitios accesibles, animados y adaptables a cualquier pantalla."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Curso 4: React",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir interfaces con React: componentes, estado y efectos, pruebas y el ecosistema (rutas)."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Curso 5: Databases",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Consultar bases de datos relacionales con SQL."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Curso 6: NodeJS",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir el backend de un sitio con Node y Express: base de datos relacional, autenticación, ORM, APIs y pruebas."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Curso 7: Getting Hired",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Preparar la búsqueda de empleo: portafolio, currículum, postulaciones y entrevistas."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Foundations: Introduction, Prerequisites y Git Basics",
+   "objetivo": "Dejar listo el entorno de trabajo (sistema, editor, terminal) y subir archivos a GitHub con el flujo básico de Git.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/foundations/courses/foundations",
+     "tipo": "curso",
+     "titulo": "Foundations: Introduction (5 lecciones), Prerequisites (5), Git Basics (2)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Arranque de la ruta: qué hace un desarrollador web, cómo aprender, instalación y el flujo básico de Git que todos los proyectos posteriores usan.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Las lecciones traen una sección «Assignment». En Git Basics: crear un repositorio en GitHub, clonarlo, hacer commits y subirlos (git add, commit, push).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Foundations: HTML Foundations",
+   "objetivo": "Escribir páginas HTML con texto, listas, enlaces e imágenes.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/foundations/courses/foundations#section-html-foundations",
+     "tipo": "curso",
+     "titulo": "Foundations: HTML Foundations (7 lecciones + proyecto)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Primer contenido web; termina en un proyecto antes de ver CSS.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Proyecto «Recipes»: un sitio de recetas hecho solo con HTML, en un repositorio propio «odin-recipes» que se sube a GitHub y se publica con GitHub Pages. Cada proyecto va en un repositorio propio en GitHub, que el curso trata como portafolio; al final de cada proyecto hay una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos para comparar. No hay autocalificador.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Foundations: CSS Foundations y Flexbox",
+   "objetivo": "Dar estilo a páginas con selectores, cascada y modelo de caja, y acomodarlas con Flexbox.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/foundations/courses/foundations#section-css-foundations",
+     "tipo": "curso",
+     "titulo": "Foundations: CSS Foundations (5 lecciones) y Flexbox (4 lecciones + proyecto)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Sobre el HTML del paso anterior agrega estilo y maquetación.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios del repositorio de ejercicios de CSS (cada uno con su README; p. ej. métodos de CSS, selectores de clase e id, agrupar y encadenar selectores). Proyecto «Landing Page»: reproducir, lo más parecido posible, el diseño de una página completa que el curso entrega como imagen con sus fuentes y colores; se sube a GitHub y se publica con GitHub Pages. Cada proyecto va en un repositorio propio en GitHub, que el curso trata como portafolio; al final de cada proyecto hay una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos para comparar. No hay autocalificador.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Foundations: JavaScript Basics",
+   "objetivo": "Programar con variables, condicionales, ciclos, funciones, arreglos y objetos, y manipular la página (DOM) con JavaScript.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/foundations/courses/foundations#section-javascript-basics",
+     "tipo": "curso",
+     "titulo": "Foundations: JavaScript Basics (12 lecciones + 3 proyectos)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cierra Foundations: vuelve interactivas las páginas de los pasos 2 y 3.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Tres proyectos: «Rock Paper Scissors» (primero en consola; una lección posterior lo retoma para ponerle interfaz), «Etch-a-Sketch» y «Calculator». Cada proyecto va en un repositorio propio en GitHub, que el curso trata como portafolio; al final de cada proyecto hay una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos para comparar. No hay autocalificador.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Curso 1: Intermediate HTML and CSS",
+   "objetivo": "Usar formularios, SVG, tablas, unidades, selectores avanzados, posicionamiento y Grid.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/intermediate-html-and-css",
+     "tipo": "curso",
+     "titulo": "Intermediate HTML and CSS (20 lecciones, 2 proyectos)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Profundiza el HTML y CSS de Foundations: conceptos intermedios, formularios y Grid.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Proyectos «Sign-up Form» (al terminar Formularios) y «Admin Dashboard» (al terminar Grid). Cada proyecto va en un repositorio propio en GitHub, que el curso trata como portafolio; al final de cada proyecto hay una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos para comparar. No hay autocalificador.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "titulo": "Curso 2: JavaScript",
+   "objetivo": "Organizar código JavaScript (objetos, módulos, clases), usar APIs asíncronas, escribir pruebas y aplicar estructuras de datos y algoritmos básicos.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript",
+     "tipo": "curso",
+     "titulo": "JavaScript (29 lecciones, 12 proyectos)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso largo sobre el JavaScript de Foundations: organización del código, asincronía y APIs, pruebas, algo de ciencias de la computación y Git intermedio.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Doce proyectos repartidos por sección: Library (una biblioteca con botón «New Book» y formulario para agregar libros), Tic Tac Toe, Restaurant Page, Todo List; Weather App (API); Testing Practice; Recursion, Linked Lists, HashMap, Binary Search Trees, Knights Travails; y Battleship como cierre. Cada proyecto va en un repositorio propio en GitHub, que el curso trata como portafolio; al final de cada proyecto hay una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos para comparar. No hay autocalificador.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "titulo": "Curso 3: Advanced HTML and CSS",
+   "objetivo": "Hacer sitios accesibles, animados y adaptables a cualquier pantalla.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/advanced-html-and-css",
+     "tipo": "curso",
+     "titulo": "Advanced HTML and CSS (15 lecciones, 1 proyecto)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Tercer nivel de HTML y CSS: animación, accesibilidad y diseño responsivo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Proyecto «Homepage» al terminar Responsive Design. Cada proyecto va en un repositorio propio en GitHub, que el curso trata como portafolio; al final de cada proyecto hay una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos para comparar. No hay autocalificador.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "titulo": "Curso 4: React",
+   "objetivo": "Construir interfaces con React: componentes, estado y efectos, pruebas y el ecosistema (rutas).",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+     "tipo": "curso",
+     "titulo": "React (22 lecciones, 3 proyectos)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Lleva el JavaScript del curso 2 a una librería de interfaces.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Proyectos «CV Application» y «Memory Card» (estado y efectos) y «Shopping Cart» (ecosistema de React). Cada proyecto va en un repositorio propio en GitHub, que el curso trata como portafolio; al final de cada proyecto hay una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos para comparar. No hay autocalificador.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "titulo": "Curso 5: Databases",
+   "objetivo": "Consultar bases de datos relacionales con SQL.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/databases",
+     "tipo": "curso",
+     "titulo": "Databases (2 lecciones, 1 proyecto)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso corto que prepara el backend del curso 6.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Proyecto «SQL Zoo»: resolver los tutoriales de consultas de ese sitio externo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "titulo": "Curso 6: NodeJS",
+   "objetivo": "Construir el backend de un sitio con Node y Express: base de datos relacional, autenticación, ORM, APIs y pruebas.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+     "tipo": "curso",
+     "titulo": "NodeJS (21 lecciones, 9 proyectos)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Junta todo: JavaScript (curso 2), React (curso 4) y bases de datos (curso 5) en aplicaciones de pila completa.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Nueve proyectos: Basic Informational Site, Mini Message Board, Inventory Application, Members Only (autenticación), File Uploader (ORM), Blog API, Where's Waldo (app de etiquetado de fotos), Messaging App y el proyecto final «Odin-Book»: clonar una red social con autenticación y perfiles con foto, y desplegarla en un proveedor de hosting. Cada proyecto va en un repositorio propio en GitHub, que el curso trata como portafolio; al final de cada proyecto hay una sección «Student Solutions» con el código y los sitios en vivo de otros alumnos para comparar. No hay autocalificador.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "titulo": "Curso 7: Getting Hired",
+   "objetivo": "Preparar la búsqueda de empleo: portafolio, currículum, postulaciones y entrevistas.",
+   "recursos": [
+    {
+     "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/getting-hired",
+     "tipo": "curso",
+     "titulo": "Getting Hired (12 lecciones, 2 proyectos)",
+     "autor": "The Odin Project (comunidad de código abierto)",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cierre de la ruta: convierte los proyectos anteriores en un portafolio para buscar trabajo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Proyectos «Building Your Personal Website» y «Building Your Resume».",
+   "horas_declaradas": null
+  }
+ ],
+ "horas_totales": null,
+ "costo_total_usd": 0,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}

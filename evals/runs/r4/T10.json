@@ -1,0 +1,1480 @@
+{
+ "tema_id": "T10",
+ "generador": "agente-r4 (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Tema sin temario fijado: mapa_temario lista 14 bloques esenciales del siglo XX mexicano para cultura general. Horas: 22.47 h de 24 pedidas (94 %), medidas con la tabla; estudio 7.47 h (33 %). Primer resultado visible: paso 1, a unas 3.0 h (14 % de las horas): una línea del tiempo ordenada y comprobada; la primera publicación en Wikipedia ocurre en el paso 2 (hora ~5.3). Columna: los dos capítulos de la Nueva historia mínima de México (El Colegio de México) son el único libro de la columna y cada uno aparece en un solo paso (cap-6 y cap-7 tienen una sola URL), por eso el cap. 7 se lee de corrido en el paso 3 con 7 párrafos omitidos y los casos de 1968, 1982, los noventa, el EZLN y la alternancia se estudian después con videos y un cuaderno. Queda algo de solapamiento: la privatización y la crisis de 1994 se tratan en el cap. 7 (un párrafo cada una; el de la devaluación se usa como clave del paso 6) y a fondo en el documental del paso 6. Cobertura: el periodo 1970-1982 (Echeverría y López Portillo) solo lo cubre el cap. 7 y la comprobación del paso 5; no incluí un video propio. Los videos de Canal Once y CEEY no pude verlos: lo que digo de su contenido sale de su título y descripción, y todas las comprobaciones salen de texto (capítulos, INEGI, cronología de la UNAM, cuaderno de Woldenberg). Pasos cuya comprobación quedó autocontenida o con persona: 1, 5, 6, 7 (la respuesta esperada está escrita y se copió de cap-6 y cap-7, abiertos hoy). Paso 2: la comprobación (historial público de la subpágina) depende de que tu cuenta pueda crear la página; crear la subpágina Usuario:tu-nombre/Taller es una función estándar que no leí en una página de ayuda. Paso 8: la edición puede ser revertida por otro editor y las cuentas con menos de cuatro días o menos de 50 ediciones no pueden editar páginas semiprotegidas (según Wikipedia:Semiprotección); eso no se promete. Autoridad: bajo umbral o sin señal propia: el video de Wikimedia Chile (2 973 vistas) y cap. 6, cap. 7 y el cuaderno de Woldenberg sin señales numéricas (institucionales: El Colegio de México, y el cuaderno de dos instituciones de Hidalgo alojado en el INE). El de Wikimedia Argentina es de 2017 (vigencia no verificada, dicho en su por_que). Los videos de CEEY enlazan el canal por «youtube.com/user/ceeyorgmx» y el video sale de «@ceey_mx»: mismo nombre de canal, pero no comprobé que sea la misma dirección. No se pudo abrir: youtube.wikimedia.cl (error de certificado); recursosabiertos.wikimedia.org.ar (no resuelve); el video de Aragón sobre crear la cuenta lo quité porque tenía 2 246 vistas. Crear la cuenta se apoya solo en una guía de Genbeta de 2016 (no describe el formulario) y no cuenta como recurso. El ejemplo de destino (Editatón Memórica 1521) es una lista de tareas con participantes, no un diff de un principiante; no encontré un diff con URL en el log. Credenciales: []. Busqué constancias gratuitas de historia de México del siglo XX (UNAM, Saberes MX, Coursera, INAH): solo aparecieron programas cerrados (Diplomado del INAH 2026 ya terminó, UAM CUA mayo-agosto de 2025) o sin precio ni constancia verificados; un diplomado de decenas de horas no cabe en 24 h. Presupuesto: 0 USD de 25. Cociente de INEGI 1930→2000 calculado con Python = 5.889; el capítulo dice «casi cinco veces», se usa en el paso 3 como comprobación que puede salir mal. Los minutos de cap-6 y cap-7 y del cuaderno se midieron contando palabras del texto con curl (16 100, 15 900 y 6 400 ÷ 200); los videos, con la duración publicada.",
+ "meta": {
+  "objetivo_final": "Explicar con fechas, causas y cifras cómo México pasó de la Revolución (1910) al régimen de partido hegemónico, de su desgaste (1968-1994) a la alternancia del año 2000, y mostrarlo con aportes con fuentes publicados en la Wikipedia en español.",
+  "evidencia_final": "El historial público de un artículo de la Wikipedia en español con al menos 2 ediciones tuyas (pasos 3 y 8) con referencias a la Nueva historia mínima de México y a otras fuentes de la ruta, tu página de pruebas pública, y un balance escrito de 200 palabras que una persona escuchó y sobre el que contestó 3 preguntas."
+ },
+ "proyecto": {
+  "titulo": "Mejorar con fuentes un artículo de la Wikipedia en español sobre el siglo XX mexicano",
+  "entregable": "Ediciones públicas con referencias en un artículo de Wikipedia de historia contemporánea de México: primera versión en tu página de pruebas (paso 2), segunda edición en un artículo (paso 3) y ampliación final de 150-250 palabras con 4 referencias en ese mismo artículo (paso 8).",
+  "destinatario": "Lectores de la Wikipedia en español que consulten ese artículo",
+  "pasos": [
+   2,
+   3,
+   8
+  ],
+  "sitio_url": "https://es.wikipedia.org/wiki/Categor%C3%ADa:Historia_contempor%C3%A1nea_de_M%C3%A9xico",
+  "obtenido_con": "q-028",
+  "verificado": "2026-12-04: la categoría «Historia contemporánea de México» lista 11 subcategorías y 67 páginas (p. ej. Expropiación del petróleo en México, Milagro mexicano, Terremoto de México de 1985, Tratado de Libre Comercio de América del Norte). Abrí hoy el artículo Revolución mexicana y el de la expropiación del petróleo: ambos muestran la pestaña «Editar» y no «Ver código fuente», es decir, no estaban semiprotegidos para un visitante sin cuenta. La ayuda dice que una página semiprotegida no admite cuentas con menos de cuatro días o menos de 50 ediciones. No hay convocatoria: Wikipedia está abierta; las ediciones pueden ser revertidas por otros editores.",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://es.wikipedia.org/wiki/Ayuda:C%C3%B3mo_se_edita_una_p%C3%A1gina",
+   "url_ejemplo": "https://es.wikipedia.org/wiki/Wikipedia:Encuentros/Editat%C3%B3n_Mem%C3%B3rica_1521",
+   "vio": "Ayuda de edición: «haz clic en la pestaña «editar» ubicada en la parte superior de todas las páginas»; «Para editar Wikipedia no es necesario estar registrado». Ejemplo: Editatón Memórica 1521 (28 de agosto de 2021, virtual) abierto a «Público general interesado en aprender a editar en Wikipedia y contribuir en el proyecto», con una tabla de artículos y sus participantes (es una lista de tareas, no un diff).",
+   "por_que_no": null
+  },
+  "eleccion": "El alumno elige el artículo y el periodo (de las 67 páginas de la categoría) donde publica su ampliación final, y si el aporte es sobre 1968, la banca, el TLCAN, el petróleo o el movimiento zapatista."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "La Revolución y el Estado nuevo (1900-1929), y tu primera publicación",
+   "pasos": [
+    1,
+    2
+   ],
+   "recurso_columna": "Nueva historia mínima de México, cap. 6 (El Colegio de México)"
+  },
+  {
+   "n": 2,
+   "titulo": "Panorama de 1929 a 2000",
+   "pasos": [
+    3
+   ],
+   "recurso_columna": "Nueva historia mínima de México, cap. 7 (El Colegio de México)"
+  },
+  {
+   "n": 3,
+   "titulo": "Tres casos: 1968, la banca en 1982 y la crisis de los noventa",
+   "pasos": [
+    4,
+    5,
+    6
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 4,
+   "titulo": "1994, la alternancia y el cierre del proyecto",
+   "pasos": [
+    7,
+    8
+   ],
+   "recurso_columna": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Crisis del Porfiriato y estallido de la Revolución (1900-1911)",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Fechar el Plan de San Luis, los Tratados de Ciudad Juárez y la presidencia de Madero"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Facciones y lucha armada (1911-1917)",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Distinguir el Plan de Ayala y el Plan de Guadalupe y fechar Decena Trágica, Convención y Constitución"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Constitución de 1917 y Estado posrevolucionario (1917-1929)",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Explicar por qué el Estado posrevolucionario nace hacia 1920 y qué es el PNR"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Escribir con fuentes en la Wikipedia en español",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Crear una cuenta, editar con el editor visual y citar un libro como referencia"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Maximato y creación del PNR (1929-1934)",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Explicar por qué se creó el PNR y cómo estabilizó la política"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Cardenismo: reforma agraria, corporativismo y petróleo (1934-1940)",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Describir las políticas de Cárdenas y la expropiación petrolera"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Milagro mexicano y partido hegemónico (1940-1968)",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Explicar la industrialización por sustitución de importaciones y las instituciones sociales (IMSS)"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "1968 y el desgaste del régimen",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Fechar el movimiento estudiantil y relacionarlo con los rasgos del régimen"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Echeverría, López Portillo y el auge petrolero (1970-1982)",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Explicar el endeudamiento y la caída del precio del petróleo"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Crisis de 1982 y nacionalización de la banca",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Fechar y explicar la decisión del 1 de septiembre de 1982"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Apertura económica, privatización bancaria y TLCAN (1982-1994)",
+   "prerrequisitos": [
+    "c10"
+   ],
+   "objetivos": [
+    "Explicar el cambio de modelo económico"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Crisis de 1994-1995 y rescate bancario",
+   "prerrequisitos": [
+    "c11"
+   ],
+   "objetivos": [
+    "Fechar la devaluación y medir su efecto"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Levantamiento zapatista de 1994",
+   "prerrequisitos": [
+    "c11"
+   ],
+   "objetivos": [
+    "Explicar el levantamiento y su relación con el TLCAN"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Reformas electorales y alternancia del año 2000",
+   "prerrequisitos": [
+    "c8",
+    "c13"
+   ],
+   "objetivos": [
+    "Ordenar las reformas de 1977 a 1996 y explicar el significado del 2 de julio de 2000"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Leer cifras históricas (censos de INEGI)",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Calcular variaciones y cocientes con una serie publicada y contrastarlos con una afirmación del libro"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Crisis del Porfiriato y estallido de la Revolución (1900-1911)",
+   "paso": 1
+  },
+  {
+   "subtema": "Facciones y lucha armada: maderismo, huertismo, constitucionalismo, villismo y zapatismo (1911-1917)",
+   "paso": 1
+  },
+  {
+   "subtema": "Constitución de 1917 y Estado posrevolucionario hasta 1929",
+   "paso": 1
+  },
+  {
+   "subtema": "Cómo se escribe con fuentes: cuenta, edición y referencias en Wikipedia",
+   "paso": 2
+  },
+  {
+   "subtema": "Maximato y fundación del PNR (1929-1934)",
+   "paso": 3
+  },
+  {
+   "subtema": "Cardenismo: reforma agraria, corporativismo y expropiación petrolera (1934-1940)",
+   "paso": 3
+  },
+  {
+   "subtema": "Milagro mexicano, urbanización y régimen de partido hegemónico (1940-1968)",
+   "paso": 3
+  },
+  {
+   "subtema": "Echeverría, López Portillo y el auge petrolero (1970-1982)",
+   "paso": 3
+  },
+  {
+   "subtema": "Movimiento estudiantil de 1968",
+   "paso": 4
+  },
+  {
+   "subtema": "Crisis de 1982 y nacionalización de la banca",
+   "paso": 5
+  },
+  {
+   "subtema": "Apertura económica y privatización bancaria (1982-1994)",
+   "paso": 6
+  },
+  {
+   "subtema": "Crisis de 1994-1995 y rescate bancario",
+   "paso": 6
+  },
+  {
+   "subtema": "Levantamiento zapatista y año de las tres sorpresas (1994)",
+   "paso": 7
+  },
+  {
+   "subtema": "Reformas electorales de 1977 a 1996 y alternancia del año 2000",
+   "paso": 8
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "objetivo": "Ordenar con fechas los hechos de la Revolución (1910-1920) y explicar por qué el Estado posrevolucionario nace hacia 1920.",
+   "recursos": [
+    {
+     "url": "https://www.nhmdemexico.colmex.mx/cap-6.php",
+     "tipo": "libro",
+     "titulo": "Nueva historia mínima de México, cap. 6: La Revolución",
+     "autor": "Javier Garciadiego (El Colegio de México)",
+     "idioma": "es",
+     "minutos": 80,
+     "costo_usd": 0,
+     "por_que": "Agrega: la narración completa de 1900 a 1929 (críticos del Porfiriato, maderismo, Huerta, constitucionalismo contra convencionismos, carrancismo, Constitución de 1917 y los gobiernos de Obregón y Calles hasta el PNR), que es la columna de los pasos 1 y 2. Autoridad: obra de El Colegio de México; el capítulo lleva la firma de Javier Garciadiego (visto en la misma página: «CAPÍTULO 6 · LA REVOLUCIÓN · Javier Garciadiego»).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "tramo": "Toda la narración, de «Críticos, oposicionistas y precursores» al final de «El nuevo Estado» (hasta la fundación del PNR); sin los recuadros de biografías, el texto completo del Plan de San Luis ni las referencias. Medido: unas 16 100 palabras ÷ 200."
+    }
+   ],
+   "practica": "Haz (~1.7 h): (a) Sin abrir el capítulo, ordena de más antiguo a más reciente estos 8 hechos y anota para cada uno día, mes y año (de la Convención, solo mes y año): Plan de Guadalupe; asesinato de Venustiano Carranza; inicio de la Decena Trágica; Tratados de Ciudad Juárez; promulgación de la Constitución; creación del PNR; asesinato de Emiliano Zapata; inicio de la Convención que se trasladó a Aguascalientes. (b) En 3 líneas di quién fue designado Primer Jefe del Ejército Constitucionalista, en qué fecha y contra quién se levantó. (c) En 3 líneas explica con tus palabras por qué el capítulo dice que el Estado posrevolucionario nació hacia 1920 y no en 1910. Comprueba: termina primero y después abre https://www.nhmdemexico.colmex.mx/cap-6.php y compara con su cronología. Respuesta esperada, copiada de ese capítulo: 21 de mayo de 1911 Tratados de Ciudad Juárez; 9 de febrero de 1913 inicia la Decena Trágica; 26 de marzo de 1913 Plan de Guadalupe; octubre de 1914 Convención; 5 de febrero de 1917 Constitución; 10 de abril de 1919 Zapata asesinado en Chinameca; 21 de mayo de 1920 Carranza asesinado en Tlaxcalantongo; 4 de marzo de 1929 creación del PNR. Para (b): Venustiano Carranza, el 26 de marzo de 1913, contra «el gobierno usurpador de Victoriano Huerta». Para (c): el capítulo dice «El Estado posrevolucionario mexicano nació hacia 1920» porque solo entonces lo conformaron los grupos fundamentales del proceso revolucionario. Aprobado si los 8 hechos quedan en el orden correcto con al menos 6 fechas exactas y (b) y (c) contienen esas ideas. Sirve para: es tu primera línea del tiempo (el eje de toda la ruta) y el material de la primera versión de tu proyecto en el paso 2.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": "https://www.nhmdemexico.colmex.mx/cap-6.php",
+    "obtenido_con": "q-001",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«26 de marzo. Se firmó el Plan de Guadalupe, mediante el cual se designó a Venustiano Carranza como primer jefe del ejército constitucionalista.» y «El Estado posrevolucionario mexicano nació hacia 1920, pues sólo entonces lo conformaron…»",
+    "origen": "copiado de https://www.nhmdemexico.colmex.mx/cap-6.php (cronología y texto; las fechas se contrastaron además con el cuerpo del capítulo: Decena Trágica, 22 de febrero de 1913; Plan de Guadalupe, 26 de marzo de 1913; Chinameca, 10 de abril de 1919; Tlaxcalantongo, 21 de mayo de 1920)"
+   },
+   "horas": {
+    "estudio": 1.34,
+    "practica": 1.7
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c4",
+    "c3"
+   ],
+   "objetivo": "Crear una cuenta en la Wikipedia en español y dejar publicada, en tu página de pruebas pública, la primera versión de tu texto sobre la Revolución.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=1It24bzcI1Y",
+     "tipo": "video",
+     "titulo": "Edición en Wikipedia",
+     "autor": "Wikimedia Chile",
+     "idioma": "es",
+     "minutos": 9.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo usar el editor visual de Wikipedia para escribir, dar formato y guardar texto, que es lo que hace la práctica de este paso. Autoridad: Wikimedia Chile se presenta como «el capítulo local de la Fundación Wikimedia» (visto en https://wikimedia.cl/sabado-de-edicion-cientifico-en-wikimedia-chile/ ); 2 973 vistas observadas, bajo el umbral de 5 000; el dominio youtube.wikimedia.cl aparece en la búsqueda titulado «Wikimedia Chile - YouTube» pero no abrió (error de certificado).",
+     "senales": {
+      "vistas": 2973,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-04-25"
+     },
+     "obtenido_con": "q-022"
+    }
+   ],
+   "practica": "Haz (~2.0 h): (1) Crea tu cuenta en la Wikipedia en español gratis, desde es.wikipedia.org (la guía «Tú también puedes colaborar» de Genbeta (2016) dice «Lo primero que hay que hacer es crear una cuenta de usuario» y que sin ella Wikipedia te identifica por tu IP) (10–15 min). (2) Crea tu página de pruebas pública en es.wikipedia.org/wiki/Usuario:tu-nombre/Taller (escribe esa dirección con tu nombre de usuario en el buscador de Wikipedia y elige crear la página). (3) Con el editor visual que muestra el video de Wikimedia Chile, escribe ahí 5 oraciones (mínimo 80 palabras) sobre la Revolución con lo que aprendiste en el paso 1, sin copiar frases del capítulo: incluye al menos 3 de las 8 fechas del paso 1 y, entre paréntesis al final, «Garciadiego, cap. 6». (4) Guarda la página con un resumen de edición (20–30 min la primera vez). Comprueba: abre tu página de pruebas en una ventana privada, sin sesión iniciada: debe cargar y mostrar tu texto; en su «Ver historial» debe aparecer tu nombre de usuario con la fecha y la hora de hoy. Después compara cada fecha de tu texto con esta lista (copiada del capítulo 6 en https://www.nhmdemexico.colmex.mx/cap-6.php ): Ciudad Juárez, 21 de mayo de 1911; Decena Trágica, 9 de febrero de 1913; Plan de Guadalupe, 26 de marzo de 1913; Constitución, 5 de febrero de 1917; Zapata asesinado, 10 de abril de 1919; PNR, 4 de marzo de 1929. Aprobado: la página abre sin sesión, tiene tu edición de hoy y todas las fechas que usaste coinciden con la lista. La ayuda de edición de Wikipedia que usarás después para publicar en artículos es https://es.wikipedia.org/wiki/Ayuda:C%C3%B3mo_se_edita_una_p%C3%A1gina : dice «haz clic en la pestaña «editar» ubicada en la parte superior de todas las páginas». Sirve para: es la primera versión del proyecto, ya publicada en Wikipedia; en el paso 3 la pasas, con referencias, a un artículo.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://es.wikipedia.org/wiki/Ayuda:C%C3%B3mo_se_edita_una_p%C3%A1gina",
+    "obtenido_con": "q-026",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«Para editar Wikipedia no es necesario estar registrado.» «haz clic en la pestaña «editar» ubicada en la parte superior de todas las páginas.» «Recuerda realizar las pruebas en la zona de pruebas.»",
+    "origen": "citas copiadas de https://es.wikipedia.org/wiki/Ayuda:C%C3%B3mo_se_edita_una_p%C3%A1gina; fechas esperadas copiadas de https://www.nhmdemexico.colmex.mx/cap-6.php"
+   },
+   "horas": {
+    "estudio": 0.21,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 2,
+   "conceptos": [
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c11",
+    "c12",
+    "c15"
+   ],
+   "objetivo": "Recorrer el panorama de 1929 a 2000 (PNR, cardenismo, milagro mexicano, régimen de partido hegemónico, petróleo, apertura económica) y llevar tu primer texto a un artículo con referencias.",
+   "recursos": [
+    {
+     "url": "https://www.nhmdemexico.colmex.mx/cap-7.php",
+     "tipo": "libro",
+     "titulo": "Nueva historia mínima de México, cap. 7: El último tramo, 1929-2015",
+     "autor": "Luis Aboites Aguilar (El Colegio de México)",
+     "idioma": "es",
+     "minutos": 79.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: el hilo de 1929 a 2000 (Maximato y PNR, cardenismo, milagro mexicano, desajustes, petróleo, apertura y alternancia), que el paso 1 no cubre; es la columna de la etapa 2. Autoridad: obra de El Colegio de México; el capítulo lleva la firma de Luis Aboites Aguilar (visto en la misma página: «CAPÍTULO 7 · EL ÚLTIMO TRAMO, 1929-2015 · Luis Aboites Aguilar»).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "tramo": "De «Crisis mundial y reorganización política» al párrafo «En estos siete decenios (de 1928 a 2000)…»; se omiten los recuadros con bibliografía y 7 párrafos que los pasos 4 a 8 cubren con otro recurso: los dos sobre 1968 («Pero sin duda el acontecimiento clave…», «Después de 1968 fue evidente…»), «Por lo pronto el cálculo en torno al mercado petrolero…», «La primera sorpresa fue la rebelión…», «La tercera sorpresa de 1994…», «Las elecciones del 2 de julio de 1988…» y «En la noche del 2 de julio de 2000…». Medido: unas 15 900 palabras ÷ 200."
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=lKGu-jfD1xk",
+     "tipo": "video",
+     "titulo": "Wikipedia - Cómo agregar referencias en un artículo de Wikipedia",
+     "autor": "Wikimedia Argentina",
+     "idioma": "es",
+     "minutos": 1.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo insertar una referencia en el editor, que el paso 2 no enseña y que este paso necesita. Autoridad: 24 208 vistas observadas; su ficha dice «Esta obra de Wikimedia Argentina está bajo una Licencia Creative Commons» (visto en la página del video). Vigencia: es de 2017 (más de 6 años) y no pude comprobar que la interfaz siga igual; la práctica pide contrastarlo con el botón de citar que veas en tu pantalla.",
+     "senales": {
+      "vistas": 24208,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-01-09"
+     },
+     "obtenido_con": "q-022",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.8 h): (a) Con el cuadro 1.1 de https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/integracion/pais/historicas10/Tema1_Poblacion.pdf calcula tú: la variación de la población entre 1910 y 1921 (personas y %), cuántas veces creció entre 1940 y 1970 y entre 1930 y 2000. (b) Sin ver el capítulo, escribe 150 palabras que expliquen cómo se llegó de 1929 a 1968: qué fue el PNR y por qué se creó (paso 1), qué hizo Cárdenas con la tierra y el petróleo y qué modelo económico se siguió de 1940 a 1958; usa al menos 3 fechas. (c) Segunda edición del proyecto: elige (elección tuya) un artículo sin candado, con la pestaña «Editar», de https://es.wikipedia.org/wiki/Categor%C3%ADa:Historia_contempor%C3%A1nea_de_M%C3%A9xico o https://es.wikipedia.org/wiki/Revoluci%C3%B3n_mexicana , y pasa ahí 1 a 3 oraciones de tu texto del paso 2 o de este paso, cada una con su referencia al capítulo 6 (https://www.nhmdemexico.colmex.mx/cap-6.php ) o al capítulo 7 (https://www.nhmdemexico.colmex.mx/cap-7.php ), con autor, título y editorial; contrasta el botón de citar de tu pantalla con el del video. Una cuenta con menos de cuatro días o menos de 50 ediciones no puede editar páginas semiprotegidas. Riesgo: otro editor puede revertir tu edición; si ocurre, el historial dice por qué: corrige y vuelve a intentarlo. Comprueba: en esa tabla de INEGI, 1910 = 15 160 369, 1921 = 14 334 780, 1930 = 16 552 722, 1940 = 19 653 552, 1970 = 48 225 238 y 2000 = 97 483 412. Tus cálculos deben dar −825 589 personas (−5.45 %) de 1910 a 1921, ×2.45 de 1940 a 1970 y ×5.89 de 1930 a 2000. El capítulo 7 dice que en 2000 había 97.5 millones de habitantes, «casi cinco veces más que en 1930»: anota en una línea la diferencia con tu cociente (5.89 es casi seis veces). Si tus cifras no coinciden, revisa que dividiste el año mayor entre el menor. Tu edición se comprueba en el historial público del artículo (ventana privada): aparece tu usuario con la hora de hoy. Sirve para: es la segunda edición del proyecto y el cuadro de población que usarás en tu balance del paso 8.",
+   "chequeo": {
+    "tipo": "dato_conocido",
+    "url": "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/integracion/pais/historicas10/Tema1_Poblacion.pdf",
+    "obtenido_con": "q-034",
+    "abierta_con": "pdf",
+    "sin_cuenta": true,
+    "vio": "Cuadro 1.1: «1910 15 160 369 III Censo General de Población», «1921 14 334 780 IV Censo General de Población», «1930 16 552 722 V Censo General de Población», «1970 48 225 238 IX Censo…», «2000 97 483 412 XII Censo General de Población y Vivienda, 2000».",
+    "origen": "cifras copiadas de https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/integracion/pais/historicas10/Tema1_Poblacion.pdf; cocientes y variaciones calculados con Python (−825589; −5.45 %; 2.454; 5.889)"
+   },
+   "horas": {
+    "estudio": 1.37,
+    "practica": 1.8
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 3,
+   "conceptos": [
+    "c8",
+    "c5"
+   ],
+   "objetivo": "Explicar el movimiento estudiantil de 1968 como síntoma del desgaste del régimen y fecharlo con una cronología publicada.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=cohnS8nFDt4",
+     "tipo": "video",
+     "titulo": "Perspectivas Históricas - El movimiento estudiantil del 68 (22/09/2025)",
+     "autor": "Canal Once",
+     "idioma": "es",
+     "minutos": 27.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: el movimiento de 1968 contado con la voz de un participante (causas, actores, organización), que el paso 3 dejó fuera a propósito. Autoridad: Canal Once es la estación XEIPN del Instituto Politécnico Nacional (la memoria anual del IPN la lista con «Perspectivas históricas Once», en https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m2025/oap/canal11.pdf ) y https://canalonce.mx/programas/detalle-programa/perspectivas-historicas_28209_1910-el-ano-en-que-mexico-revoluciono enlaza https://www.youtube.com/user/CanalOnceIPN , el canal del video (oEmbed: @CanalOnceIPN); 7 235 vistas observadas.",
+     "senales": {
+      "vistas": 7235,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-09-22"
+     },
+     "obtenido_con": "q-009"
+    }
+   ],
+   "practica": "Haz (~2.0 h): Sin el video abierto, escribe 150–180 palabras que contesten: (a) qué distancia había entre el sistema político que dejaron el PNR y el milagro mexicano (paso 3) y lo que pedía el movimiento de 1968; (b) lista 5 fechas del movimiento, entre julio y octubre de 1968, con una línea para cada una. Usa en (a) al menos dos rasgos del régimen que viste en el paso 3 (por ejemplo partido hegemónico y crecimiento económico) y una idea del paso 1 sobre cómo el Estado posrevolucionario se legitimaba. Comprueba: abre https://m68.dgb.unam.mx/index.php/cronologia (cronología del sitio de la Dirección General de Bibliotecas de la UNAM) y compara tus fechas con sus entradas: Julio 26 («Al avanzar y llegar Zócalo fueron recibidos por granaderos a macanazos y con gases lacrimógenos.»), Agosto 3 («Pliego petitorio de seis puntos»), Agosto 7 (primera mención en prensa del CNH), Octubre 2 («La plaza de las Tres Culturas presenta un ambiente desolador.» en la entrada «Un día después») y Octubre 12 («Silencio sobre el movimiento»). Aprobado: al menos 4 de tus 5 fechas coinciden (día y mes) con entradas de esa cronología y (a) usa 2 rasgos del paso 3. Sirve para: es el primer caso de tu balance del paso 8 y un dato con fuente para tu artículo.",
+   "chequeo": {
+    "tipo": "dato_conocido",
+    "url": "https://m68.dgb.unam.mx/index.php/cronologia",
+    "obtenido_con": "q-031",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Entradas: «Julio 26 · Violencia armada en el centro de la ciudad»; «Agosto 3 · Pliego petitorio de seis puntos»; «Agosto 7 · Diálogo público exige el CNH»; «Octubre 2 · Un día después»; «Octubre 12 · Silencio sobre el movimiento». Pie: Dirección General de Bibliotecas, UNAM.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.57,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 3,
+   "conceptos": [
+    "c9",
+    "c10"
+   ],
+   "objetivo": "Explicar la crisis de 1982 y la nacionalización de la banca como una decisión del presidente, con fechas y cifras.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=X7XaslbYJWk",
+     "tipo": "video",
+     "titulo": "Documental «1982. La decisión del presidente» | Expropiación de la banca en México",
+     "autor": "Centro de Estudios Espinosa Yglesias (CEEY)",
+     "idioma": "es",
+     "minutos": 61.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: el caso a fondo de la nacionalización bancaria con sus protagonistas, que el paso 3 solo menciona en un párrafo omitido. Autoridad: CEEY, centro de investigación; su página https://ceey.org.mx/1982-la-decision-del-presidente-documental/ presenta el documental (CEEY, Fundación ESRU y Detalle Films) y enlaza https://www.youtube.com/user/ceeyorgmx (el canal del video se llama «Centro de Estudios Espinosa Yglesias - CEEY»; no verifiqué que sea la misma dirección); 1 788 800 vistas observadas.",
+     "senales": {
+      "vistas": 1788800,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-05-11"
+     },
+     "obtenido_con": "q-017"
+    }
+   ],
+   "practica": "Haz (~1.7 h): Sin ver el documental, escribe (a) una cronología de 5 líneas de 1976 a 1982, cada línea con un hecho y su efecto, usando lo del paso 3 sobre el auge petrolero y la deuda; (b) un párrafo de 100 palabras que conteste por qué la nacionalización de la banca del 1 de septiembre de 1982 se llama «una decisión del presidente», con una idea del paso 4 sobre la pérdida de apoyo del régimen. Comprueba: abre en https://www.nhmdemexico.colmex.mx/cap-7.php el párrafo que empieza «Por lo pronto el cálculo en torno al mercado petrolero falló por completo» (lo saltaste en el paso 3 a propósito) y compara: el precio del petróleo baja desde mayo de 1981; en agosto de 1982 se suspenden los pagos a los acreedores extranjeros; el dólar sube de 26 a 70 pesos; la inflación casi llega a 100 %; el 1 de septiembre de 1982 el presidente anuncia la expropiación de la banca. Tu cronología debe contener al menos 4 de esos 5 elementos con su fecha. Además, la ficha del documental en https://ceey.org.mx/1982-la-decision-del-presidente-documental/ lo describe como «emblema del autoritarismo presidencial en México»: tu párrafo debe decir con tus palabras qué significa eso y apoyarlo con un dato visto en el documental o en el capítulo. Sirve para: es el segundo caso de tu balance del paso 8 y la base de la tabla del paso 6.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": "https://www.nhmdemexico.colmex.mx/cap-7.php",
+    "obtenido_con": "q-001",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«En agosto de 1982 el secretario de Hacienda reconoció la quiebra de la economía mexicana y anunció la suspensión de pagos… elevaron el precio de esa moneda de 26 a 70 pesos. La inflación casi llegó a 100%… el 1 de septiembre de 1982 el presidente de la república anunció la expropiación de la banca.»",
+    "origen": "copiado de https://www.nhmdemexico.colmex.mx/cap-7.php"
+   },
+   "horas": {
+    "estudio": 1.28,
+    "practica": 1.7
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 3,
+   "conceptos": [
+    "c11",
+    "c12"
+   ],
+   "objetivo": "Explicar la privatización bancaria, la crisis de 1994-1995 y el rescate como decisiones encadenadas con la de 1982.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=LrSBuaPbfnE",
+     "tipo": "video",
+     "titulo": "Documental «Privatización bancaria. La decisión del presidente» | Carlos Salinas y Ernesto Zedillo",
+     "autor": "Centro de Estudios Espinosa Yglesias (CEEY)",
+     "idioma": "es",
+     "minutos": 77.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: la privatización de la banca, la crisis de 1994-1995 y el rescate bancario con sus protagonistas (la descripción del video nombra esos tres eventos de los años noventa); el paso 3 los trata en un párrafo omitido y no los explica. Autoridad: CEEY, centro de investigación; su página https://ceey.org.mx/privatizacion-ex-post-la-decision-del-presidente-documental/ presenta el documental (CEEY, Fundación ESRU y Detalle Films); 623 428 vistas observadas.",
+     "senales": {
+      "vistas": 623428,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-05-15"
+     },
+     "obtenido_con": "q-018"
+    }
+   ],
+   "practica": "Haz (~1.4 h): (a) Sin ver el documental, escribe una cronología de 6 líneas de 1982 a 1995 sobre la banca y la economía (qué decidió el gobierno, cuándo y con qué efecto); parte de tu cronología del paso 5. (b) Explícasela en voz alta a una persona que no sepa del tema (unos 15 min; entre conseguirla y hacer la sesión, ~40 min) y, sin que mire tus notas, pídele que conteste por escrito 3 preguntas. Respuestas correctas, copiadas del capítulo 7 en https://www.nhmdemexico.colmex.mx/cap-7.php : 1) ¿En qué año se nacionalizó la banca? En 1982. 2) ¿Qué le pasó al peso poco antes de la Navidad de 1994? Una devaluación de casi 100 %. 3) ¿Cuánto cayó la economía en 1995? Decreció más de 6 %. Comprueba: la persona acierta las 3. Si falla una, tu explicación omitió ese dato: corrige tu cronología y vuelve a explicarle solo esa parte. Sirve para: es el tercer caso de tu balance del paso 8 y entrena explicar sin notas, que usarás al presentar tu trabajo.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "",
+    "origen": "copiado de https://www.nhmdemexico.colmex.mx/cap-7.php (párrafo «La tercera sorpresa de 1994…»: «Una súbita devaluación del peso de casi 100% … en 1995 decreció más de 6%»; y 1 de septiembre de 1982 del párrafo de la banca)"
+   },
+   "horas": {
+    "estudio": 1.61,
+    "practica": 1.4
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 4,
+   "conceptos": [
+    "c13",
+    "c11"
+   ],
+   "objetivo": "Explicar 1994 (levantamiento zapatista, TLCAN, asesinato de Colosio) y relacionarlo con lo ocurrido antes.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=fex7rPffVV0",
+     "tipo": "video",
+     "titulo": "Cristianos en armas - Levantamiento Zapatista en Chiapas (12/03/2023)",
+     "autor": "Canal Once",
+     "idioma": "es",
+     "minutos": 26.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: el levantamiento zapatista de enero de 1994 contado en un programa de Canal Once; el paso 3 omitió ese párrafo. Autoridad: Canal Once, estación XEIPN del IPN (ver el paso 4: la página de canalonce.mx enlaza https://www.youtube.com/user/CanalOnceIPN ; oEmbed del video: @CanalOnceIPN); 14 725 vistas observadas. No pude leer su contenido: la comprobación sale del capítulo, no del video.",
+     "senales": {
+      "vistas": 14725,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-03-12"
+     },
+     "obtenido_con": "q-024"
+    }
+   ],
+   "practica": "Haz (~1.7 h): Sin plantilla ni video abierto, escribe 180–220 palabras que expliquen por qué 1994 se recuerda como un año de «tres sorpresas»: qué fue cada una, cómo se relaciona la rebelión zapatista con el día de entrada en vigor del TLCAN y cómo se conecta la devaluación de diciembre con lo que viste en los pasos 5 y 6. Haz además una tabla de 5 filas con fecha, hecho y protagonista de 1994. Comprueba: abre en https://www.nhmdemexico.colmex.mx/cap-7.php el párrafo «La primera sorpresa fue la rebelión del Ejército Zapatista de Liberación Nacional» (lo saltaste en el paso 3 a propósito) y verifica: el EZLN se levantó en Chiapas «justo el primer día de 1994», tomó varias localidades y la más importante fue San Cristóbal de las Casas; «La guerra duró apenas 11 días»; la segunda sorpresa fue el asesinato en marzo del candidato priista Luis Donaldo Colosio; Ernesto Zedillo ganó las elecciones de julio de 1994; en septiembre fue asesinado el dirigente priista José Francisco Ruiz Massieu; la tercera, la devaluación de casi 100 % antes de Navidad. Aprobado si tu texto y tu tabla contienen al menos 5 de esos 7 datos con su fecha. Sirve para: es el cuarto caso de tu balance del paso 8 y el puente hacia la transición democrática que leerás en el paso 8.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": "https://www.nhmdemexico.colmex.mx/cap-7.php",
+    "obtenido_con": "q-001",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«La primera sorpresa fue la rebelión del Ejército Zapatista de Liberación Nacional, ezln, en Chiapas, justo el primer día de 1994… Tomaron varias localidades, la más importante San Cristóbal de las Casas… La guerra duró apenas 11 días»",
+    "origen": "copiado de https://www.nhmdemexico.colmex.mx/cap-7.php"
+   },
+   "horas": {
+    "estudio": 0.56,
+    "practica": 1.7
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 4,
+   "conceptos": [
+    "c14",
+    "c4"
+   ],
+   "objetivo": "Explicar el paso del partido hegemónico a la alternancia del año 2000, escribir tu balance del siglo y publicar la versión final de tu aporte en Wikipedia.",
+   "recursos": [
+    {
+     "url": "https://portalanterior.ine.mx/archivos2/CDD/Reforma_Electoral2014/descargas/estudios_investigaciones/ElCambioPoliticoEnMexico.pdf",
+     "tipo": "libro",
+     "titulo": "El cambio político en México (Serie Cuadernos de Divulgación, 2007)",
+     "autor": "José Woldenberg",
+     "idioma": "es",
+     "minutos": 32,
+     "costo_usd": 0,
+     "por_que": "Agrega: la secuencia de reformas electorales de 1977 a 1996 y su resultado en 1988, 1997 y 2000, que ningún paso anterior enseña. Autoridad: cuaderno publicado por El Colegio del Estado de Hidalgo y el Tribunal Electoral del Estado de Hidalgo (visto en su presentación, p. 3 del PDF) y alojado en el portal anterior del INE (portalanterior.ine.mx). Se omiten los comentarios finales de José Francisco Olvera.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2007-07-01"
+     },
+     "obtenido_con": "q-032",
+     "tramo": "PDF pp. 4–42 (el ensayo de Woldenberg), sin el comentario de Olvera (pp. 43–51). Medido: unas 6 400 palabras ÷ 200."
+    }
+   ],
+   "practica": "Haz (~2.7 h): (a) Aporte final al proyecto, sin plantilla (tú decides la estructura): en un artículo sin candado de https://es.wikipedia.org/wiki/Categor%C3%ADa:Historia_contempor%C3%A1nea_de_M%C3%A9xico (el mismo de tu segunda edición del paso 3, para que su historial junte tus dos ediciones) publica una ampliación de 150–250 palabras sobre lo que viste en los pasos 4 a 8 (p. ej. 1968, la banca, el TLCAN o el movimiento zapatista) con al menos 4 referencias distintas: una al capítulo 6 o 7, una al cuaderno de Woldenberg, una a una fuente de los pasos 4–7 y una a la cronología o a los datos de INEGI. Una edición puede ser revertida por otro editor y una cuenta nueva no puede editar páginas semiprotegidas (1.2 h). (b) Escribe, sin ver nada, tu balance de 200 palabras «De la Revolución a la alternancia» con datos de los pasos 1, 3, 5, 6 y 7 y de este paso; termina con una reflexión de 4–5 líneas: qué aprendiste y qué cambiarías (0.8 h). (c) Léeselo a una persona (sesión de ~40 min) y pídele que conteste por escrito, sin tus notas, 3 preguntas. Respuestas correctas: 1) ¿En qué año se creó el PNR? En 1929 (capítulo 6). 2) ¿Qué anunció el presidente el 1 de septiembre de 1982? La expropiación de la banca (capítulo 7). 3) ¿Qué tuvo de inédito la elección del 2 de julio de 2000? Por primera vez en más de siete décadas triunfó un candidato que no fue postulado por el partido gobernante (Woldenberg) (0.7 h). Comprueba: abre el historial público del artículo en una ventana privada: deben verse al menos 2 ediciones tuyas del proyecto (la del paso 3 y la ampliación final del paso 8, con resumen de edición) y la ampliación con 4 referencias; la persona debe acertar 2 de las 3 preguntas. Para ver cómo se ve el trabajo de gente nueva en un proyecto de edición colectiva abre https://es.wikipedia.org/wiki/Wikipedia:Encuentros/Editat%C3%B3n_Mem%C3%B3rica_1521 : la página invita a «Público general interesado en aprender a editar en Wikipedia y contribuir en el proyecto» y muestra cada artículo con su participante y su estado. Sirve para: cierra el proyecto (la entrega a los lectores de Wikipedia) y es tu balance del siglo con lo de los pasos 1 a 8.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://es.wikipedia.org/wiki/Wikipedia:Encuentros/Editat%C3%B3n_Mem%C3%B3rica_1521",
+    "obtenido_con": "q-029",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«En esta ocasión editaremos sobre 1521, la caída de Tenochtitlan.» Sábado 28 de agosto de 2021. Audiencia: «Público general interesado en aprender a editar en Wikipedia y contribuir en el proyecto». Tabla de artículos con participante y estado (p. ej. «Los texcocanos en la conquista (Conquista de México)», hecho).",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.53,
+    "practica": 2.7
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "leer un capítulo en pantalla",
+    "ordenar fechas"
+   ],
+   "visto_en": [
+    "nada previo: el paso 1 es el primero"
+   ],
+   "pide": "Los 8 hechos y sus fechas están en la cronología y en el texto de cap-6.php (verificado hoy contra el texto descargado: Decena Trágica 22 de febrero de 1913, Plan de Guadalupe 26 de marzo de 1913, Chinameca 10 de abril de 1919, Tlaxcalantongo 21 de mayo de 1920). La práctica no usa nada de pasos posteriores."
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "crear una cuenta de Wikipedia (guía de Genbeta citada en la práctica)",
+    "crear una subpágina de usuario",
+    "usar el editor visual",
+    "las 8 fechas del capítulo 6"
+   ],
+   "visto_en": [
+    "paso 2 · guía de Genbeta (cuenta; página citada en la práctica)",
+    "paso 2 · video «Edición en Wikipedia», Wikimedia Chile (editor visual; no pude ver su contenido, solo su descripción: «cómo utilizar el editor visual de Wikipedia»)",
+    "paso 1 · cap. 6 (fechas)"
+   ],
+   "pide": "La guía de Genbeta (2016) dice que crear la cuenta es gratis y el primer paso, pero no describe el formulario; la subpágina Usuario:tu-nombre/Taller no las leí en una página de ayuda: son funciones estándar de MediaWiki; queda dicho en notas. La práctica no pide referencias (se enseñan en el paso 3)."
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "calcular variaciones y cocientes",
+    "citar un libro en el editor",
+    "elegir un artículo sin candado",
+    "PNR (paso 1)",
+    "Cárdenas, milagro mexicano (cap. 7)"
+   ],
+   "visto_en": [
+    "paso 3 · cap. 7, secciones 1929-1940 y 1940-1958",
+    "paso 3 · video de Wikimedia Argentina (referencias)",
+    "paso 1 · cap. 6, «El nuevo Estado» (PNR)",
+    "paso 2 · cuenta y editor"
+   ],
+   "pide": "INEGI cuadro 1.1 pide dividir y restar cifras que están en la tabla (leído hoy: 1910 15 160 369; 1921 14 334 780; 1930 16 552 722; 1940 19 653 552; 1970 48 225 238; 2000 97 483 412). Una cuenta con menos de cuatro días o menos de 50 ediciones no edita páginas semiprotegidas (leído hoy en https://es.wikipedia.org/wiki/Wikipedia:Semiprotecci%C3%B3n_de_p%C3%A1ginas )."
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "partido hegemónico y milagro mexicano (paso 3)",
+    "legitimidad del Estado posrevolucionario (paso 1)",
+    "fechas de 1968"
+   ],
+   "visto_en": [
+    "paso 3 · cap. 7, secciones 1929-1968",
+    "paso 1 · cap. 6, «El nuevo Estado»",
+    "paso 4 · video de Canal Once"
+   ],
+   "pide": "La cronología de la UNAM trae entradas con fecha (leído hoy: Julio 26, Agosto 3, Agosto 7, Octubre 2, Octubre 12); no pide nada de pasos posteriores."
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "auge petrolero y deuda (paso 3)",
+    "pérdida de apoyo del régimen (paso 4)",
+    "cronología"
+   ],
+   "visto_en": [
+    "paso 3 · cap. 7, «Desajustes y la respuesta estatista, 1958-1982»",
+    "paso 4 · video de Canal Once",
+    "paso 5 · documental de CEEY"
+   ],
+   "pide": "El párrafo de comprobación (cap. 7, «Por lo pronto el cálculo…») trae las 5 cifras y fechas (leído hoy)."
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "cronología del paso 5",
+    "explicar sin notas a otra persona",
+    "devaluación de 1994 y caída de 1995"
+   ],
+   "visto_en": [
+    "paso 5 · cronología y documental",
+    "paso 6 · documental de CEEY",
+    "paso 3 · cap. 7 (el párrafo «La tercera sorpresa de 1994» queda para la comprobación)"
+   ],
+   "pide": "Las 3 respuestas correctas están escritas en la práctica y se copiaron del capítulo (leído hoy: «devaluación del peso de casi 100%», «en 1995 decreció más de 6%»)."
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "TLCAN y apertura (pasos 3 y 6)",
+    "devaluación de diciembre (paso 6)",
+    "relacionar hechos de 1994"
+   ],
+   "visto_en": [
+    "paso 3 · cap. 7, sección 1982-2000 (apertura y TLCAN)",
+    "paso 6 · documental de CEEY",
+    "paso 7 · video de Canal Once"
+   ],
+   "pide": "El párrafo de comprobación (cap. 7, «La primera sorpresa…», leído hoy) trae EZLN, San Cristóbal, 11 días, Colosio, Zedillo, Ruiz Massieu y la devaluación."
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "reformas electorales 1977-1996",
+    "elección de 1988 y de 2000",
+    "citar varias fuentes en Wikipedia",
+    "cronología, datos y casos de los pasos 1 a 7"
+   ],
+   "visto_en": [
+    "paso 8 · Woldenberg, PDF pp. 4–42",
+    "paso 3 · video de Wikimedia Argentina",
+    "paso 2 · cuenta y editor",
+    "pasos 1, 3, 4–7"
+   ],
+   "pide": "Las respuestas de la persona salen de cap-6, cap-7 y Woldenberg p. 40 («Por primera vez en más de siete décadas triunfó un candidato que no fue postulado por el partido gobernante», leído hoy). La práctica no pide una herramienta que no se haya enseñado."
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "cap. 6: La Revolución",
+   "ideas": [
+    "Porfiriato en crisis y críticos",
+    "maderismo y Plan de San Luis",
+    "Huerta y constitucionalismo",
+    "Convención y facciones",
+    "Constitución de 1917 y carrancismo",
+    "Obregón, Calles y creación del PNR"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna (primer recurso)"
+  },
+  {
+   "paso": 2,
+   "recurso": "Edición en Wikipedia (Wikimedia Chile)",
+   "ideas": [
+    "editor visual: escribir, formato y guardar (según su descripción)"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna; no pude ver el video: no sé si cubre también la creación de la cuenta"
+  },
+  {
+   "paso": 3,
+   "recurso": "cap. 7: El último tramo",
+   "ideas": [
+    "crisis de 1929 y reorientación",
+    "PNR y Cárdenas",
+    "milagro mexicano",
+    "desajustes 1958-1968",
+    "Echeverría y López Portillo",
+    "apertura y TLCAN (solo lo no omitido)",
+    "transición política (solo lo no omitido)"
+   ],
+   "ya_explicadas": [
+    "el PNR (cap. 6, «El nuevo Estado»)"
+   ],
+   "accion": "tramo recortado: el PNR reaparece en la primera sección del cap. 7 como arranque del Maximato y del cardenismo y no repite su fundación; se omitieron 7 párrafos que cubren los pasos 4, 5, 7 y 8 (1968 ×2, crisis de 1982, EZLN, crisis de 1994, elecciones de 1988 y de 2000)"
+  },
+  {
+   "paso": 3,
+   "recurso": "Cómo agregar referencias (Wikimedia Argentina)",
+   "ideas": [
+    "insertar una referencia en el editor"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna; posible traslape con el video del paso 2 (no vi su contenido): ese video trata la edición general y este solo las referencias"
+  },
+  {
+   "paso": 4,
+   "recurso": "Perspectivas Históricas: el movimiento estudiantil del 68",
+   "ideas": [
+    "causas",
+    "actores",
+    "organización del movimiento",
+    "legado"
+   ],
+   "ya_explicadas": [
+    "1968 solo en los dos párrafos omitidos del cap. 7"
+   ],
+   "accion": "los dos párrafos del cap. 7 sobre 1968 se omiten en el tramo del paso 3"
+  },
+  {
+   "paso": 5,
+   "recurso": "1982. La decisión del presidente",
+   "ideas": [
+    "crisis de 1982",
+    "decisión de nacionalizar la banca",
+    "relación empresarios-régimen"
+   ],
+   "ya_explicadas": [
+    "el párrafo de la crisis de 1982 del cap. 7"
+   ],
+   "accion": "ese párrafo se omite en el paso 3 y se usa como clave de comprobación en el paso 5"
+  },
+  {
+   "paso": 6,
+   "recurso": "Privatización bancaria. La decisión del presidente",
+   "ideas": [
+    "privatización de la banca",
+    "crisis de 1994-1995",
+    "rescate bancario"
+   ],
+   "ya_explicadas": [
+    "la nacionalización de 1982 (paso 5), como antecedente; la devaluación de 1994 (párrafo omitido del cap. 7)"
+   ],
+   "accion": "recorte posible no hecho: el documental dura 77.5 min y no pude ver su contenido para cortarlo; el antecedente de 1982 puede repetirse en su arranque"
+  },
+  {
+   "paso": 7,
+   "recurso": "Cristianos en armas: levantamiento zapatista",
+   "ideas": [
+    "levantamiento de enero de 1994",
+    "contexto de Chiapas (según su descripción)"
+   ],
+   "ya_explicadas": [
+    "el párrafo del EZLN del cap. 7 (omitido en el paso 3)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 8,
+   "recurso": "Woldenberg: El cambio político en México",
+   "ideas": [
+    "reformas electorales de 1977 a 1996",
+    "elección de 1988",
+    "1997: Cámara sin mayoría",
+    "elección de 2000"
+   ],
+   "ya_explicadas": [
+    "la elección de 1988 y la de 2000 (dos párrafos del cap. 7)"
+   ],
+   "accion": "esos dos párrafos se omiten en el tramo del paso 3"
+  }
+ ],
+ "horas_totales": 22.47,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "Nueva historia mínima de México El Colegio de México capítulos Revolución mexicana texto completo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.nhmdemexico.colmex.mx/",
+    "https://www.nhmdemexico.colmex.mx/cap-6.php",
+    "https://www.nhmdemexico.colmex.mx/cap-4.php",
+    "https://2010.colmex.mx/proyecto70/pdfs/hmmi.pdf",
+    "https://www.nhmdemexico.colmex.mx/cap-5.php",
+    "https://repositorio.colmex.mx/concern/books/np193c33q",
+    "https://www.nhmdemexico.colmex.mx/cap-7.php",
+    "https://repositorio.colmex.mx/concern/books/x633f167w?locale=es",
+    "https://repositorio.colmex.mx/concern/books/z316q443b?f%5Bdate_created_sim%5D%5B%5D=2018&locale=en&per_page=100",
+    "https://repositorio.colmex.mx/concern/books/z316q443b?locale=es"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "Revolución mexicana 1910-1920 documental Canal Once historia de México",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?start=6&v=Lby49irlA0A",
+    "https://www.youtube.com/watch?v=qH0tLz28hr8",
+    "https://www.youtube.com/playlist?list=PLrFkZrRQk9nnYvSWoUT3HeaIfJbFJiBn4",
+    "https://www.youtube.com/watch?v=qOTUa0r2L_8",
+    "https://www.youtube.com/watch?v=wTiTy8ICSkI",
+    "https://www.youtube.com/watch?v=POfrjqia4pc",
+    "https://www.youtube.com/watch?v=xuM7_vAj3Ec",
+    "https://www.youtube.com/watch?v=9lt5qCM66EU",
+    "https://www.youtube.com/watch?v=DxVvfSDzwXs",
+    "https://www.youtube.com/watch?v=aKdH9M4wJrQ"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "movimiento estudiantil 1968 Tlatelolco documental TV UNAM",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=O8pbDg4SxgA",
+    "https://www.youtube.com/watch?v=yLdxjOkKYdE",
+    "https://www.youtube.com/watch?v=SIsk3cp9c90",
+    "https://www.youtube.com/watch?v=5OCIdR9EHOc",
+    "https://youtube.com/watch?pp=0gcJCf0Ao7VqN5tD&v=UduQ1pJhGpI",
+    "https://www.youtube.com/watch?v=NR3ryB74oss",
+    "https://www.youtube.com/watch?v=QrlFQDHSV2w",
+    "https://www.youtube.com/watch?v=-Oz-kPcFhEY",
+    "https://www.youtube.com/watch?v=C0PyCSXGwuU",
+    "https://www.youtube.com/watch?v=pSaRmqiwgx0"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "Lázaro Cárdenas expropiación petrolera 1938 reforma agraria historia de México video",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=rc7OiiTCqgY",
+    "https://www.youtube.com/watch?v=RznS9_O7LSA",
+    "https://www.youtube.com/watch?v=tRMxUmD_6kk",
+    "https://www.youtube.com/watch?v=aAWHVgPwvjg",
+    "https://www.youtube.com/watch?v=yH_vqQ6xw8w",
+    "https://www.youtube.com/watch?v=3AzGJf7MRuI",
+    "https://www.youtube.com/watch?v=on59ah_67Bs",
+    "https://www.youtube.com/watch?v=Nc08V6xdFeU",
+    "https://www.youtube.com/watch?v=8GlFYQfgSK8",
+    "https://www.youtube.com/watch?v=rz0B6LrHZY0"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "Canal Once Revolución Mexicana, una revolución popular programa especial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://canalonce.mx/programas/historia-del-pueblo-mexicano",
+    "https://canalonce.mx/programas/detalle-programa/perspectivas-historicas_28209_1910-el-ano-en-que-mexico-revoluciono",
+    "https://canalonce.mx/programas/detalle-programa/historia-del-pueblo-mexicano_20244_las-mujeres-en-la-revolucion",
+    "https://canalonce.mx/programas/masiosare",
+    "https://canalonce.mx/programas/detalle-programa/historia-del-pueblo-mexicano_20224_la-revolucion-de-independencia",
+    "https://canalonce.mx/programas/detalle-programa/conmemoraciones_19773_ricardo-flores-magon-la-antorcha-de-la-revolucion-20112022",
+    "https://canalonce.mx/programas/detalle-programa/conmemoraciones_20631_plan-de-guadalupe-el-triunfo-de-la-revolucion-22032023",
+    "https://canalonce.mx/horarios",
+    "https://canalonce.mx/programas/chamuco-tv",
+    "https://www.canalonce.mx/acercade/boletin_414.htm"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "Colegio de México conferencia historia de México siglo XX autoritarismo PRI crisis 1982 Soledad Loaeza",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=zcWLE6_xdt0",
+    "https://www.youtube.com/watch?v=XgwQGCP6O8I",
+    "https://www.youtube.com/watch?v=SOmCTeGsom0",
+    "https://www.youtube.com/watch?v=slJK1YjOjJM",
+    "https://www.youtube.com/watch?v=LwjtjwjGzm0",
+    "https://www.youtube.com/watch?v=74T1JaZZMoM",
+    "https://www.youtube.com/watch?v=HulzV1tfJ1o",
+    "https://www.youtube.com/watch?v=129tx1IgU_k",
+    "https://www.youtube.com/watch?v=YGNgIkDnmPQ",
+    "https://www.youtube.com/watch?v=mryJPkp34pM"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "México siglo XX documental 1994 levantamiento zapatista TLCAN Colosio historia",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=DRavq78Ef_U",
+    "https://www.youtube.com/watch?v=TCrQg2ykCC0",
+    "https://www.youtube.com/watch?v=LHOjAQGnd40",
+    "https://www.youtube.com/watch?v=If7wAyaoLwA",
+    "https://www.youtube.com/watch?v=LGUP2aLhkRM",
+    "https://www.youtube.com/watch?v=8j41DI3D2SI",
+    "https://www.youtube.com/watch?v=gg8SREQxS5Y",
+    "https://www.youtube.com/watch?v=X7evoBmRHuY",
+    "https://www.youtube.com/watch?v=h5jzcD3oNT0"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "Krauze Clío documental Lázaro Cárdenas \"México siglo XX\" capítulo cardenismo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=s_2Ux2k5Riw",
+    "https://www.youtube.com/watch?v=4cWaTpItNKk",
+    "https://www.youtube.com/playlist?cbrd=1&list=PLTtbgL_NNWPPW9QJJxhMLIeaJw2Pwitf0",
+    "https://www.youtube.com/playlist?list=PL44_M-6smjvSD2w1QCte4UnUXfgaIYing",
+    "https://www.youtube.com/watch?v=RGMRE1N9184",
+    "https://www.youtube.com/watch?v=24ZgXVreHdw",
+    "https://www.youtube.com/watch?v=AeEhrdRedyo",
+    "https://www.youtube.com/watch?v=oFafslXWbTQ",
+    "https://www.youtube.com/watch?v=_xeLKmT68Fc",
+    "https://www.youtube.com/watch?v=e_1I8mL_P9U"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "TVUNAM 1968 movimiento estudiantil historiadores explican antecedentes y consecuencias",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=kOuMaWCvt_g",
+    "https://www.youtube.com/watch?v=flEfQneFHX4",
+    "https://www.youtube.com/watch?v=dk0aXPZeLn0",
+    "https://www.youtube.com/watch?v=wVaIBF7wdy0",
+    "https://www.youtube.com/watch?v=KIDKdS-nwx8",
+    "https://www.youtube.com/watch?v=XggbKe2DE1c",
+    "https://www.youtube.com/watch?v=IToXhwiuEis",
+    "https://www.youtube.com/watch?v=cohnS8nFDt4",
+    "https://www.youtube.com/watch?v=G5CgxKpf2ww",
+    "https://www.youtube.com/watch?v=CdcxopBaM3A"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "milagro mexicano desarrollo estabilizador historia economía México 1940-1970 explicado",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=k22c8Lo0MCc",
+    "https://www.youtube.com/watch?v=GdL6jIcqBtw",
+    "https://www.youtube.com/watch?v=zTW3bJ8X0Ts",
+    "https://www.youtube.com/watch?v=Az9FwyfwcPc",
+    "https://www.youtube.com/watch?v=DqJh_7jNx8o",
+    "https://www.youtube.com/watch?v=N9xGie_uFeM",
+    "https://www.youtube.com/watch?v=nWp25_5EZjQ",
+    "https://www.youtube.com/watch?v=ZJWY6ssk_Ps",
+    "https://www.youtube.com/watch?v=OfXfpJ_2Rl0",
+    "https://www.youtube.com/watch?v=OTuiEqZMYm4"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "Canal Once Perspectivas históricas el movimiento estudiantil del 68 programa",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://canalonce.mx/programas/detalle-programa/perspectivas-historicas_19438_el-movimiento-estudiantil-del-68",
+    "https://canalonce.mx/programas/detalle-programa/perspectivas-historicas",
+    "https://canalonce.mx/programas/detalle-programa/masiosare_30976_historia-y-presente-el-movimiento-del-68-y-la-democracia-02102026",
+    "https://canalonce.mx/programas/a-medio-siglo-de-mexico-68",
+    "https://canalonce.mx/programas/detalle-programa/perspectivas-historicas_29046_el-legado-de-la-constitucion-de-1917",
+    "https://www.ipn.mx/assets/files/secgeneral/docs/memorias/m2025/oap/canal11.pdf",
+    "https://canalonce.mx/programas/detalle-programa/perspectivas-historicas_29593_la-migracion-a-estados-unidos",
+    "https://canalonce.mx/programas/detalle-programa/perspectivas-historicas_20499_origenes-del-anarquismo-en-mexico",
+    "https://canalonce.mx/programas/detalle-programa/perspectivas-historicas_19665_",
+    "https://canalonce.mx/programas/detalle-programa/perspectivas-historicas_25346_historia-de-la-pinata"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "https://canalonce.mx/programas/detalle-programa/perspectivas-historicas_28209_1910-el-ano-en-que-mexico-revoluciono",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.youtube.com/user/CanalOnceIPN",
+    "https://www.ipn.mx/"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "Los Sexenios Clío TV Luis Echeverría López Portillo episodio documental completo Enrique Krauze",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?cbrd=1&list=PLTtbgL_NNWPPW9QJJxhMLIeaJw2Pwitf0",
+    "https://www.youtube.com/watch?v=KXGhP4FQXXI",
+    "https://www.youtube.com/watch?v=7DeZc6qaYcM",
+    "https://www.youtube.com/watch?v=_mWVtqZK3bM",
+    "https://www.youtube.com/watch?v=s_2Ux2k5Riw",
+    "https://www.youtube.com/watch?v=e_1I8mL_P9U",
+    "https://www.youtube.com/watch?v=SN3_4H0vUkA",
+    "https://www.youtube.com/watch?v=4cWaTpItNKk",
+    "https://www.youtube.com/watch?v=1MmINFdC0RQ",
+    "https://www.youtube.com/watch?v=5eL1mMlE6t0"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "Instituto Nacional Electoral historia transición democrática México 1988 elecciones 1996 reforma electoral 2000 alternancia video",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=rS73uIdX4eU",
+    "https://www.youtube.com/watch?v=STZD1x4cH9E",
+    "https://www.youtube.com/watch?v=uaE-vw9iXXQ",
+    "https://www.youtube.com/watch?v=A5p1_yQlJfY",
+    "https://www.youtube.com/watch?v=InDlBanoim4",
+    "https://www.youtube.com/watch?v=Gj5-zAvQd8I",
+    "https://www.youtube.com/watch?v=pQlLuUb5Lms",
+    "https://www.youtube.com/watch?v=Rw40ciO9kag",
+    "https://www.youtube.com/watch?v=KYwNVSzAxUs",
+    "https://www.youtube.com/user/inehrm"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "Canal Once sismo 1985 sociedad civil terremoto Ciudad de México documental historia",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://canalonce.mx/multiplataforma/programas/detalle-programa/masiosare_27667_historia-y-humanismo-40-anos-sismo-1985-19092025",
+    "https://www.youtube.com/watch?v=iuPoOmej_Bk",
+    "https://canalonce.mx/galeria/",
+    "https://www.youtube.com/watch?v=VA60EgAMo8A",
+    "https://www.youtube.com/watch?v=JbPtIQkjM-Y",
+    "https://www.youtube.com/watch?v=BwsQDcEsLiY",
+    "https://www.youtube.com/watch?v=aELXrv4GuSo",
+    "https://www.youtube.com/watch?v=H1KNKZYm7co",
+    "https://www.youtube.com/watch?v=m9Kl1MKLMZc",
+    "https://www.youtube.com/watch?v=56RFLHIppbY"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "1982 nacionalización de la banca crisis de la deuda López Portillo Canal Once historia explicada",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ksyOgk9CHBQ",
+    "https://www.youtube.com/watch?v=X7XaslbYJWk",
+    "https://www.youtube.com/watch?v=Ap-EYNSzIHU",
+    "https://youtube.com/watch?pp=ygUOI2JhbmNhbWV4aWNhbmE%3D&v=X7XaslbYJWk",
+    "https://www.youtube.com/watch?v=GZv07rXzFCE",
+    "https://www.youtube.com/watch?v=D7mmD6RyYcA",
+    "https://www.youtube.com/watch?v=wxGoovupop0",
+    "https://www.youtube.com/watch?v=LTUF2WE3tho",
+    "https://www.youtube.com/watch?v=bPRhJKHNJWo",
+    "https://www.youtube.com/watch?v=10TupH82Kfg"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "Salinas de Gortari TLCAN reforma ejido privatizaciones 1988-1994 programa histórico Canal Once Canal 22 TV UNAM",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=IIiz-w2dIzo",
+    "https://www.youtube.com/watch?v=Y515vCVrZ7Q",
+    "https://www.youtube.com/watch?v=W5BMgmwkgRI",
+    "https://www.youtube.com/watch?v=4kzH-awXk1U",
+    "https://www.youtube.com/watch?v=9tGsfsFvqhc",
+    "https://www.youtube.com/watch?v=LrSBuaPbfnE",
+    "https://www.youtube.com/watch?v=MNPQkgk07-U",
+    "https://www.youtube.com/watch?v=r4B51Pjdg4U",
+    "https://www.youtube.com/watch?v=R_hgo8ss_ZY",
+    "https://www.youtube.com/watch?v=aQKoY4HL98Y"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "editar Wikipedia en español tutorial paso a paso cómo crear cuenta y hacer tu primera edición con referencias Wikimedia México",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=xgIMDfwCofk",
+    "https://www.youtube.com/watch?v=Q0ElTQcaKBk",
+    "https://www.youtube.com/watch?v=AG5GhlJ-Hes",
+    "https://www.youtube.com/watch?v=Y_29m6LFpfw",
+    "https://www.youtube.com/watch?v=veZBRC_7T2Q",
+    "https://www.youtube.com/watch?v=fhZlwiob4cQ",
+    "https://www.youtube.com/watch?v=Sy5hbvRK9D0",
+    "https://www.youtube.com/watch?v=y_5-Aumj8n4",
+    "https://www.youtube.com/watch?v=Vm4AJhfnAgk",
+    "https://www.youtube.com/watch?v=HPExEinKZFE"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "LAAAB Aragón Gobierno Abierto Wikipedia curso capítulo 2 capítulo 3 cómo editar un artículo referencias",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://gobiernoabierto.aragon.es/agoab/participacion/cursos-jornadas-formativas?all=true&format=&q=&ql=",
+    "https://gobiernoabierto.aragon.es/agoab/participacion/eventos/232476381063",
+    "https://gobiernoabierto.aragon.es/agoab/participacion/procesos/39534130000/texto-propuesto",
+    "https://gobiernoabierto.aragon.es/agoab/participacion",
+    "https://gobiernoabierto.aragon.es/agoab/participacion/procesos/232475986000/texto-propuesto",
+    "https://www.youtube.com/watch?v=YirS23swFK0",
+    "https://aplicaciones.aragon.es/agoab/documentos/participacion/normativa-publicaciones"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "Centro de Estudios Espinosa Yglesias CEEY documental \"La decisión del presidente\" serie canal YouTube ceey.org.mx",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://documentales.ceey.org.mx/",
+    "https://ceey.org.mx/contenido/que-hacemos/documentales/",
+    "https://ceey.org.mx/1982-la-decision-del-presidente-documental/",
+    "https://ceey.org.mx/privatizacion-ex-post-la-decision-del-presidente-documental/",
+    "https://ceey.org.mx/la-decision-del-presidente-ceey-2012/",
+    "https://ceey.org.mx/nuestro-origen/",
+    "https://ceey.org.mx/contenido/que-hacemos/",
+    "https://ceey.org.mx/wp-content/uploads/2018/10/Privatizaci%C3%B3n-crisis-y-rescate.-Tomo-I.pdf"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "Wikimedia España Wikimedia Argentina Wikimedia Chile taller cómo editar Wikipedia primera edición editor visual citas referencias video tutorial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=yL9qe8_2HQg",
+    "https://www.youtube.com/watch?v=1It24bzcI1Y",
+    "https://www.youtube.com/watch?v=7ztR7ZFaktY",
+    "https://www.youtube.com/watch?v=nZBFyfVtl1k",
+    "https://www.youtube.com/watch?v=u577WkW2TVY",
+    "https://www.youtube.com/watch?v=YirS23swFK0",
+    "https://www.youtube.com/watch?v=lKGu-jfD1xk",
+    "https://www.youtube.com/watch?v=xsUqqs_yBjk",
+    "https://www.youtube.com/watch?v=BHoA9hgzzDM",
+    "https://www.youtube.com/watch?v=U14yWfAa4z4"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "Wikipedia tutorial editor visual añadir una referencia cita libro página web español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=xsUqqs_yBjk",
+    "https://www.youtube.com/watch?v=L7M5wvSlGS0",
+    "https://www.youtube.com/watch?v=kqVRSk1Ctgc",
+    "https://www.youtube.com/watch?v=U14yWfAa4z4",
+    "https://www.youtube.com/watch?v=1It24bzcI1Y",
+    "https://www.youtube.com/watch?v=0YrS-L47SnY",
+    "https://www.youtube.com/watch?v=m2HFdEtYDyc",
+    "https://www.youtube.com/watch?v=u64bwXnX7W0",
+    "https://www.youtube.com/watch?v=N5ghERcRRHo",
+    "https://www.youtube.com/watch?v=W_a9fBc13b4"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "Canal Once levantamiento zapatista EZLN 1 de enero de 1994 TLCAN especial historia programa",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=EJ8i3FfTJ4s",
+    "https://www.youtube.com/watch?v=LHOjAQGnd40",
+    "https://www.youtube.com/watch?v=fex7rPffVV0",
+    "https://www.youtube.com/watch?v=rZFOQFCNeEU",
+    "https://www.youtube.com/@EnlaceZapatistaTV",
+    "https://www.youtube.com/shorts/PyYCOJzMeqA",
+    "https://www.youtube.com/watch?v=LGUP2aLhkRM",
+    "https://www.youtube.com/watch?v=bgdVcOYSjZE",
+    "https://youtube.com/watch?pp=0gcJCfcAhR29_xXO&v=Ieloc9PEvNw",
+    "https://www.youtube.com/watch?v=xz2G4rggVR0"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "Wikimedia Chile canal YouTube oficial capítulo chileno de Wikimedia sitio oficial",
+   "herramienta": "web_search",
+   "resultados": [
+    "http://youtube.wikimedia.cl/",
+    "https://meta.wikimedia.org/wiki/YouTube_channels",
+    "https://meta.wikimedia.org/wiki/IRC/Channels",
+    "https://wikimedia.cl/wikicafe-de-agosto-revolucionando-el-webcast/",
+    "https://wikimedia.cl/sabado-de-edicion-cientifico-en-wikimedia-chile/",
+    "https://wikimedia.cl/wikimedia-chile-dossier/",
+    "https://wikimedia.cl/participamos-de-la-primera-editaton-patrimonial-y-estos-son-los-resultados/",
+    "https://wikimedia.cl/vuelve-el-wikicafe-en-formato-podcast/",
+    "https://wikimedia.cl/wikimania-2021-cierra-con-exitosa-participacion-del-capitulo-chileno/",
+    "https://wikimedia.cl/wikimedia-chile-el-centro-del-patrimonio-uc-y-el-instituto-de-historia-uc-invitan-al-lanzamiento-del-dossier-herramientas-wiki-para-la-educacion-patrimonial/"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "Ayuda:Tutorial Wikipedia en español crear cuenta primera edición cómo editar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Ayuda:Tutorial",
+    "https://es.wikipedia.org/wiki/Ayuda:Tutorial_(registro)",
+    "https://es.wikipedia.org/wiki/Ayuda:Registro",
+    "https://es.wikipedia.org/wiki/Wikipedia:Wikimedia_Espa%C3%B1a/Taller_sobre_Wikipedia",
+    "https://es.wikipedia.org/wiki/Ayuda:C%C3%B3mo_se_edita_una_p%C3%A1gina",
+    "https://es.wikipedia.org/wiki/Ayuda:Introducci%C3%B3n",
+    "https://es.wikipedia.org/wiki/Wikipedia:Diez_reglas_simples_para_editar_Wikipedia",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:Medell%C3%ADn/Tutorial",
+    "https://es.wikipedia.org/wiki/Ayuda:Contenidos",
+    "https://es.wikipedia.org/wiki/Wikipedia:Editat%C3%B3n"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "Wikipedia:Páginas protegidas semiprotegida usuarios nuevos no pueden editar Wikipedia en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Wikipedia:Semiprotecci%C3%B3n_de_p%C3%A1ginas"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "Categoría artículos con pasajes que requieren referencias historia de México siglo XX Wikipedia",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Historia_de_M%C3%A9xico",
+    "https://es.wikipedia.org/wiki/Categor%C3%ADa:Wikipedia:Art%C3%ADculos_que_necesitan_referencias",
+    "https://es.wikipedia.org/wiki/Categor%C3%ADa:M%C3%A9xico_en_el_siglo_XX",
+    "https://es.wikipedia.org/wiki/Categor%C3%ADa:Historia_contempor%C3%A1nea_de_M%C3%A9xico",
+    "https://es.wikipedia.org/wiki/Categor%C3%ADa:Historia_de_M%C3%A9xico",
+    "https://es.wikipedia.org/wiki/Categor%C3%ADa:Wikipedia:Art%C3%ADculos_con_pasajes_que_requieren_referencias",
+    "https://es.wikipedia.org/wiki/Historia_social_de_M%C3%A9xico",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:M%C3%A9xico/Bicentenario_2010",
+    "https://es.wikipedia.org/wiki/Revoluci%C3%B3n_mexicana",
+    "https://es.wikipedia.org/wiki/Anexo:M%C3%A9xico_en_1929"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "Wikipedia editatón historia de México participantes artículos editados resultados lista de contribuciones nuevos editores",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Historia_de_M%C3%A9xico",
+    "https://es.wikipedia.org/wiki/Selecci%C3%B3n_de_f%C3%BAtbol_de_M%C3%A9xico",
+    "https://es.wikipedia.org/wiki/Categor%C3%ADa:Wikipedia:Editatones_de_M%C3%A9xico",
+    "https://es.wikipedia.org/wiki/Historia_territorial_de_M%C3%A9xico",
+    "https://es.wikipedia.org/wiki/Historia_mexicana",
+    "https://es.wikipedia.org/wiki/Historia_de_Mexico",
+    "https://es.wikipedia.org/wiki/Wikipedia:Encuentros/Editat%C3%B3n_Mem%C3%B3rica_1521",
+    "https://es.wikipedia.org/wiki/Categor%C3%ADa:Historia_de_M%C3%A9xico",
+    "https://es.wikipedia.org/wiki/M%C3%A9xico_en_la_Copa_Mundial_de_F%C3%BAtbol",
+    "https://es.wikipedia.org/wiki/M%C3%A9xico"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "https://es.wikipedia.org/wiki/Ayuda:C%C3%B3mo_se_edita_una_p%C3%A1gina",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Wikipedia:Zona_de_pruebas/9",
+    "https://es.wikipedia.org/wiki/Ayuda:Referencias",
+    "https://es.wikipedia.org/wiki/Wikipedia:Verificabilidad"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "cronología movimiento estudiantil 1968 26 de julio 2 de octubre Tlatelolco Plaza de las Tres Culturas pliego petitorio seis puntos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://cineenlinea.filmoteca.unam.mx/wp-content/uploads/2025/01/cronologia-movimiento-estudiantil-esp.pdf",
+    "https://m68.dgb.unam.mx/index.php/cronologia",
+    "https://www.iisue.unam.mx/publicaciones/descargas/memoria-documental-del-movimiento-estudiantil-de-1968.pdf",
+    "https://memoricamexico.gob.mx/es/memorica/Temas?ctId=1&cId=e61ecca4-59e6-4482-bd5e-280e7eca60b2",
+    "https://memoricamexico.gob.mx/es/memorica/Derechos_humanos_68_43",
+    "https://apiperiodico.jalisco.gob.mx/api/sites/periodicooficial.jalisco.gob.mx/files/la_noche_de_tlatelolco-_elena_poniatowska.pdf",
+    "https://puedjs.unam.mx/activismo_estudiantil/wp-content/uploads/2024/08/Ruiz-F.-2011.-El-movimiento-estudiantil-de-1968-en-el-proceso-de-radicalizacion.pdf",
+    "https://revistas-colaboracion.juridicas.unam.mx/index.php/derechos-humanos-cndh/article/download/36987/33894",
+    "https://www.memoriapoliticademexico.org/Textos/6Revolucion/1968-M-CNH.html",
+    "http://bibliodigitalibd.senado.gob.mx/bitstream/handle/123456789/4141/Historia68.pdf?sequence=1&isAllowed=y"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "Zapatista rebelión 1994 TLCAN Colosio Zedillo democracia alternancia 2000 Vicente Fox IFE 1996 autonomía",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://portalanterior.ine.mx/archivos2/CDD/Reforma_Electoral2014/descargas/estudios_investigaciones/GobernabilidadPartidosYEleccionesEnMExico1977-2010.pdf",
+    "https://portalanterior.ine.mx/archivos2/CDD/Reforma_Electoral2014/descargas/estudios_investigaciones/ElCambioPoliticoEnMexico.pdf",
+    "https://centralelectoral.ine.mx/2026/11/26/version-estenografica-de-la-mesa-1-representacion-proporcional-en-mexico-perspectiva-historico-sociologica-en-el-marco-del-foro-la-representacion-proporcional-en-mexico-perspectivas-y-dilemas/",
+    "https://www.ine.mx/wp-content/uploads/2021/02/CDCD-08.pdf",
+    "https://www.ine.mx/wp-content/uploads/2024/01/Deceyec-cm-46-cuantos-borradores-necesita-la-patria.pdf",
+    "https://ine.mx/wp-content/uploads/2024/11/Deceyec-PG-Tres-Decadas-Activismo.pdf",
+    "https://portalanterior.ine.mx/archivos2/portal/historico/contenido/recursos/IFE-v2/DECEYEC/EducacionCivica/CuadernosDivulgacion/CuadernosDivulgacion-pdfs/34-Democracia-medios-Mexico.pdf",
+    "https://centralelectoral.ine.mx/2019/08/21/1994-politica-frente-violencia-articulo-escrito-consejero-ciro-murayama-publicado-milenio/",
+    "https://portalanterior.ine.mx/documentos/DECEYEC/vgn_ivestigacion/indigenas_y_elecciones_chiapas.htm",
+    "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/150932/CICIE-20230331-147_0.pdf"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "curso gratuito historia de México siglo XX constancia certificado en línea UNAM Saberes MX Coursera Historia de México contemporánea",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://escolar.cepe.unam.mx/registro/ver_horarios.php?cve=4443",
+    "https://cursa.app/curso-historia-sp-online-gratis",
+    "https://estudioshistoricos.inah.gob.mx/wp-content/uploads/Programa-Diplomado-Mexico.pdf",
+    "https://cua.uam.mx/public/elfinder/files/PDF/educacion-continua/programacion-extracurricular/2025/08/historia-mx-ft.pdf",
+    "https://cursa.app/es/curso-gratis/historia-de-mexico-ddeb",
+    "https://www.inah.gob.mx/images/cartel/20220816_cartel_poster_diploHM.pdf"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "INEGI población total de México 1900 1950 2000 censos de población serie histórica habitantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/historicos/2104/702825491406/702825491406_2.pdf",
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/integracion/pais/historicas10/Tema1_Poblacion.pdf",
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/historicos/2104/702825493875/702825493875_1.pdf",
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/historicos/2104/702825491406/702825491406_1.pdf",
+    "https://www.inegi.org.mx/inegi/spc/doc/INTERNET/1-GEOGRAFIADEMEXICO/MANUAL_DISTRIB_POB_MEX_VS_ENERO_29_2008.pdf",
+    "https://en.www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/censos/poblacion/2010/perfil_socio/uem/702825047610_1.pdf",
+    "https://en.www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/historicos/380/702825002371/702825002371_3.pdf",
+    "https://www.inegi.org.mx/contenido/productos/prod_serv/contenidos/espanol/bvinegi/productos/integracion/pais/historicas/EHMII1.pdf",
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/historicos/2104/702825497651/702825497651_2.pdf",
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/historicos/2104/702825493783/702825493783_2.pdf"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "https://es.wikipedia.org/wiki/Categor%C3%ADa:Historia_contempor%C3%A1nea_de_M%C3%A9xico",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-036",
+   "consulta": "Wikimedia Argentina capítulo argentino Fundación Wikimedia sitio oficial canal de YouTube tutoriales",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://recursoscomunitarios.wikimedia.org.ar/",
+    "https://campus.wikimedia.org.ar/mod/data/view.php?id=77",
+    "https://campus.wikimedia.org.ar/mod/data/view.php?d=2&rid=36&lang=en",
+    "https://recursoscomunitarios.wikimedia.org.ar/recursos/tutoriales/wikimedia-commons",
+    "https://recursosabiertos.wikimedia.org.ar/proyectos/cultura-libre/videos",
+    "https://wikimedia.org.ar/2026/03/16/cruzar-los-wikipuentes-acercarse-a-los-proyectos-wiki",
+    "https://wikimedia.org.ar/2018/03/07/wikiddhh-el-nuevo-proyecto-de-wikimedia-argentina-en-la-wikipedia-en-espanol/",
+    "https://wikimedia.org.ar/2023/11/30/i-jornadas-wikiarchivistas-en-la-plata/",
+    "https://wikimedia.org.ar/2025/10/08/participa-de-la-segunda-jornada-sobre-acceso-a-la-informacion-junto-a-agn/",
+    "https://wikimedia.org.ar/2018/02/16/una-memoria-colectiva-y-documentada/"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "\"Capítulo 2\" Wikipedia Aragón [Gobierno] Abierto LAAAB edita tu primer artículo editor visual",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=24hlifyZCyk",
+    "https://www.youtube.com/watch?v=1It24bzcI1Y",
+    "https://www.youtube.com/playlist?list=PLShfeH51q5ECw9tXDectuu3n-dN9THPed",
+    "https://www.youtube.com/watch?v=u577WkW2TVY",
+    "https://www.youtube.com/watch?v=muwPvrHUmjg",
+    "https://www.youtube.com/watch?v=bSl_gB13rOI",
+    "https://www.youtube.com/watch?v=HPExEinKZFE",
+    "https://www.youtube.com/watch?v=xTADiNLFQcE",
+    "https://www.youtube.com/watch?v=xsUqqs_yBjk",
+    "https://www.youtube.com/watch?v=U14yWfAa4z4"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "Wikipedia en español ayuda crear una cuenta registrarse",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.genbeta.com/guia-de-inicio/tu-tambien-puedes-colaborar-guia-basica-del-editor-principiante-de-la-wikipedia",
+    "https://www.wikidex.net/wiki/Ayuda:Registrarse",
+    "https://meta.wikimedia.org/wiki/Newly_registered_user/es"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "https://www.genbeta.com/guia-de-inicio/tu-tambien-puedes-colaborar-guia-basica-del-editor-principiante-de-la-wikipedia",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.genbeta.com/guia-de-inicio/tu-tambien-puedes-colaborar-guia-basica-del-editor-principiante-de-la-wikipedia"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 39,
+  "usd": null,
+  "segundos": null,
+  "fetches": 25
+ }
+}

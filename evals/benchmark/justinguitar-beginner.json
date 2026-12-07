@@ -1,0 +1,920 @@
+{
+ "tema_id": "B09",
+ "nombre": "JustinGuitar Beginner Guitar Course, grados 1–3",
+ "tipo_benchmark": "referencia",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "desde cero, nunca ha tocado guitarra",
+  "idiomas": [
+   "en"
+  ],
+  "ritmo": "a tu propio ritmo; el sitio dice que la mayoría termina el grado 1 en 6–8 semanas",
+  "presupuesto_usd": 0,
+  "meta": "tocar canciones completas en guitarra y llegar al umbral del nivel intermedio"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://www.justinguitar.com/classes/beginner-guitar-course-grade-one (y -grade-two, -grade-three)",
+   "las 23 páginas de módulo en justinguitar.com/modules/…",
+   "justinguitar.com/guitar-lessons/: one-minute-changes-exercise-b1-110, module-1-practice-routine-b1-116, when-to-move-on-from-module-1-b1-118, module-2-practice-routine-b1-209, how-to-pass-grade-1-b1-710, module-8-practice-b2-810 (navegador, 2026-12-03)"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §14"
+ },
+ "notas": [
+  "Títulos de módulos y de lecciones, número de lecciones y duración de video leídos en los datos de las páginas del sitio. Se abrieron con navegador las lecciones «One Minute Changes Exercise», «Module 1 Practice Routine», «When to move on from Module 1?», «Module 2 Practice Routine», «How to PASS Grade 1» y «Module 8 Practice»; en los demás módulos la práctica se describe a partir de los títulos de sus lecciones y el paso lo dice.",
+  "minutos = duración de video del módulo según el sitio; es tiempo de video, no de práctica. El sitio no declara horas de práctica.",
+  "Sin certificado (investigación §14)."
+ ],
+ "meta": {
+  "objetivo_final": "Tocar canciones con acordes abiertos, power chords, primeras cejillas, fingerstyle e improvisación básica.",
+  "evidencia_final": "Un repertorio de canciones que el alumno toca de memoria; no hay entregable formal."
+ },
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Grado 1, módulo 0: Before You Begin: Guitar Basics",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Afinar la guitarra, sostenerla, colocar los dedos, leer diagramas de acordes y rasguear con y sin púa."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Grado 1, módulo 1: A & D Chords: Play Your First Song!",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar los acordes A y D, cambiar entre ellos y tocar las primeras canciones de dos acordes."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Grado 1, módulo 2: Rhythm & Chord Changes + Your First Riff!",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar el acorde E, rasguear a tiempo llevando el pulso con el pie y tocar un primer riff."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Grado 1, módulo 3: Capo, Minor Chords & Up Strums",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar acordes menores (Em, Am), rasgueos hacia arriba y usar el capo."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Grado 1, módulo 4: Metronome, Stretches & THE Pattern",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar Dm, usar el metrónomo, leer tablatura y tocar el patrón de rasgueo principal del curso."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Grado 1, módulo 5: Basic Theory & Strumming Development",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar el acorde C, entender los nombres de las notas y armar un cancionero propio."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Grado 1, módulo 6: 6:8 Time, Fast Changes & Alternate Picking",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar G, rasguear en 6/8, forzar cambios rápidos y empezar la púa alternada."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Grado 1, módulo 7: Air Changes, Dynamics & Consolidation!",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Consolidar los 8 acordes abiertos esenciales, cambiar «en el aire» y tocar canciones de memoria con dinámica."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Grado 2, módulo 8: Your First Scale, Pick Tricks & 8th Note Strumming",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar la primera escala (pentatónica menor de Mi abierta), rasgueo de corcheas y cambios rápidos."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Grado 2, módulo 9: The F Chord Journey & Pinky Workout",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Empezar el acorde F (con versiones fáciles), la escala de Do mayor y un ejercicio de meñique."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Grado 2, módulo 10: Alternate Picking, Hammer-Ons, and Improvisation!",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Improvisar con la escala mayor, usar púa alternada y ligados ascendentes (hammer-ons)."
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Grado 2, módulo 11: Fingerstyle & Songwriting First Steps",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar acordes sus, empezar fingerstyle y dar los primeros pasos componiendo."
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Grado 2, módulo 12: Rock Power Chords & Techniques for Beginners",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar power chords, la pentatónica menor de La y palm muting."
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Grado 2, módulo 13: Blues Guitar & Easy Improvisation",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar acordes de séptima abiertos, el blues de 12 compases y una improvisación sencilla de blues."
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Grado 2, módulo 14: Beginners: Get a PRO Upgrade!",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar sin mirar, improvisar con otros (jam), grabarse en casa y armar repertorio."
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Grado 3, módulo 15: Practice Better & Finger Gym Exercise",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Organizar la práctica en 6 áreas y hacer el ejercicio «Finger Gym»; transcribir canciones sencillas."
+   ]
+  },
+  {
+   "id": "c17",
+   "titulo": "Grado 3, módulo 16: Playing Melodies & Moving Chords Up",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar melodías, mover formas de acorde por el mástil y usar timeboxing para practicar."
+   ]
+  },
+  {
+   "id": "c18",
+   "titulo": "Grado 3, módulo 17: Finger Strums, Triads, & The Musician In You",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Fijar metas, rasguear con dedos y pulgar, y usar tríadas sencillas."
+   ]
+  },
+  {
+   "id": "c19",
+   "titulo": "Grado 3, módulo 18: Blues, Chips & Open Tuning",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar en afinación abierta, pentatónicas ligadas y un riff de blues solista."
+   ]
+  },
+  {
+   "id": "c20",
+   "titulo": "Grado 3, módulo 19: Master Song Practice & Learn to Sing",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Elegir tres tipos de canciones para practicar, empezar a cantar y tocar patrones de fingerstyle en 4/4."
+   ]
+  },
+  {
+   "id": "c21",
+   "titulo": "Grado 3, módulo 20: Chords in Keys Made Easy!",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entender acordes en tonalidades, cantar y tocar a la vez, coescribir una canción y grabarse."
+   ]
+  },
+  {
+   "id": "c22",
+   "titulo": "Grado 3, módulo 21: Double Strumming, Vibrato & Rut Busters!",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar vibrato y rasgueo doble y salir de estancamientos."
+   ]
+  },
+  {
+   "id": "c23",
+   "titulo": "Grado 3, módulo 22: Beginner Consolidation & Easy Barre Chords",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tocar acordes con cejilla fáciles y pasar de rutinas de principiante a intermedio."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Grado 1, módulo 0: Before You Begin: Guitar Basics",
+   "objetivo": "Afinar la guitarra, sostenerla, colocar los dedos, leer diagramas de acordes y rasguear con y sin púa.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/before-you-begin-guitar-basics",
+     "tipo": "video",
+     "titulo": "Module 0: Before You Begin: Guitar Basics (6 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 41,
+     "costo_usd": 0,
+     "por_que": "Preparación antes del primer acorde. 6 lecciones, 41 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "No hay rutina de práctica ni canciones en este módulo: son seis lecciones de preparación (afinar, postura, púa).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Grado 1, módulo 1: A & D Chords: Play Your First Song!",
+   "objetivo": "Tocar los acordes A y D, cambiar entre ellos y tocar las primeras canciones de dos acordes.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/a-d-chords-play-your-first-song",
+     "tipo": "video",
+     "titulo": "Module 1: A & D Chords: Play Your First Song! (12 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 63,
+     "costo_usd": 0,
+     "por_que": "Primeros acordes y primera canción desde el módulo 1. 12 lecciones, 63 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicio «One Minute Changes»: elegir dos acordes (A y D), contar cuántos cambios salen en un minuto y anotar el resultado en cada sesión; la meta declarada es unos 60 cambios por minuto. Canciones fáciles de 2 acordes con la app de canciones. La lección «Module 1 Practice Routine» da una sesión de 20 minutos con minutos por ejercicio (afinar 1, acorde D 3, acorde A 3, dedo ancla 2, cambios A→D 1, cambios D→A 1, canciones de 2 acordes 10) y dice cuándo pasar al módulo 2: «You've memorized both the A and D chords», «You can make at least 30 chord changes in one minute», «You had a go at playing a song».",
+   "horas_declaradas": null
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Grado 1, módulo 2: Rhythm & Chord Changes + Your First Riff!",
+   "objetivo": "Tocar el acorde E, rasguear a tiempo llevando el pulso con el pie y tocar un primer riff.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/module-2-the-e-gunn",
+     "tipo": "video",
+     "titulo": "Module 2: Rhythm & Chord Changes + Your First Riff! (9 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 52,
+     "costo_usd": 0,
+     "por_que": "Suma un acorde a A y D y trabaja el ritmo. 9 lecciones, 52 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Cambios de acorde, el riff del tema de Peter Gunn y canciones del módulo 2 (ya con A, D y E). La lección «Module 2 Practice Routine» da una sesión de 20 minutos con minutos por ejercicio (práctica de cada acorde E, D y A, dedo ancla, «One Minute Changes» A→D y A→E, entre otros) y recomienda 4 sesiones por semana. No se leyó si esa lección da criterio para pasar al módulo 3.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Grado 1, módulo 3: Capo, Minor Chords & Up Strums",
+   "objetivo": "Tocar acordes menores (Em, Am), rasgueos hacia arriba y usar el capo.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/capo-minor-chords-up-strums",
+     "tipo": "video",
+     "titulo": "Module 3: Capo, Minor Chords & Up Strums (11 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 56,
+     "costo_usd": 0,
+     "por_que": "Agrega acordes menores y patrones con rasgueos hacia arriba a los tres acordes anteriores. 11 lecciones, 56 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Patrones de rasgueo con subidas, el riff de Seven Nation Army y canciones del módulo 3. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Grado 1, módulo 4: Metronome, Stretches & THE Pattern",
+   "objetivo": "Tocar Dm, usar el metrónomo, leer tablatura y tocar el patrón de rasgueo principal del curso.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/metronome-stretches-the-pattern",
+     "tipo": "video",
+     "titulo": "Module 4: Metronome, Stretches & THE Pattern (8 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 47,
+     "costo_usd": 0,
+     "por_que": "Metrónomo y tablatura, que los módulos siguientes usan. 8 lecciones, 47 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Estiramientos de dedos, práctica con metrónomo, el riff de Sunshine of Your Love y canciones del módulo 4. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "titulo": "Grado 1, módulo 5: Basic Theory & Strumming Development",
+   "objetivo": "Tocar el acorde C, entender los nombres de las notas y armar un cancionero propio.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/basic-theory-strumming-development",
+     "tipo": "video",
+     "titulo": "Module 5: Basic Theory & Strumming Development (8 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 53,
+     "costo_usd": 0,
+     "por_que": "Primer módulo con teoría básica y desarrollo del rasgueo. 8 lecciones, 53 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Armar tu propio cancionero, el riff de Come As You Are y canciones del módulo 5. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "titulo": "Grado 1, módulo 6: 6:8 Time, Fast Changes & Alternate Picking",
+   "objetivo": "Tocar G, rasguear en 6/8, forzar cambios rápidos y empezar la púa alternada.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/6-8-time-fast-changes-alternate-picking",
+     "tipo": "video",
+     "titulo": "Module 6: 6:8 Time, Fast Changes & Alternate Picking (8 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 35,
+     "costo_usd": 0,
+     "por_que": "Último acorde abierto del grado 1 y un compás nuevo. 8 lecciones, 35 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicio de forzar cambios de acorde, patrón en 6/8 y canciones del módulo 6. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "titulo": "Grado 1, módulo 7: Air Changes, Dynamics & Consolidation!",
+   "objetivo": "Consolidar los 8 acordes abiertos esenciales, cambiar «en el aire» y tocar canciones de memoria con dinámica.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/air-changes-dynamics-consolidation",
+     "tipo": "video",
+     "titulo": "Module 7: Air Changes, Dynamics & Consolidation! (13 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 69,
+     "costo_usd": 0,
+     "por_que": "Cierre del grado 1: junta todo lo de los módulos 1–6. 13 lecciones, 69 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Memorizar canciones fáciles y práctica de consolidación. La lección «How to PASS Grade 1» lista 5 cosas que hay que poder hacer antes del grado 2: afinar la guitarra con afinador; tocar de memoria los 8 acordes (A, D, E, Am, Dm, Em, C, G) en cualquier orden, sonando bien al menos el 50 % de las veces; 30 cambios de acorde en 1 minuto con cualquier par; el patrón de rasgueo «Old Faithful» a 80 pulsos por minuto con metrónomo, sin perder el pulso; y 5 canciones fáciles de memoria. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "titulo": "Grado 2, módulo 8: Your First Scale, Pick Tricks & 8th Note Strumming",
+   "objetivo": "Tocar la primera escala (pentatónica menor de Mi abierta), rasgueo de corcheas y cambios rápidos.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/your-first-scale-pick-tricks-8th-note-strumming",
+     "tipo": "video",
+     "titulo": "Module 8: Your First Scale, Pick Tricks & 8th Note Strumming (11 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 98,
+     "costo_usd": 0,
+     "por_que": "Abre el grado 2 sobre los acordes del grado 1. 11 lecciones, 98 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Riff de Wish You Were Here, notas en posición abierta y canciones del módulo 8. La lección «Module 8 Practice» da una sesión de 30 minutos con minutos por ejercicio (acordes «stuck 3 & 4» 3, escala pentatónica menor de Mi 2, cambios G→D 1 + 1, rasgueo nuevo 3, riff 3, notas abiertas 2, canciones nuevas 10, repaso de repertorio 5), pide practicarlo al menos 2 semanas y lista lo que hay que poder hacer para pasar al módulo siguiente (empieza por tocar de memoria todos los acordes nuevos y decir su nombre; el resto de la lista no se transcribió).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "titulo": "Grado 2, módulo 9: The F Chord Journey & Pinky Workout",
+   "objetivo": "Empezar el acorde F (con versiones fáciles), la escala de Do mayor y un ejercicio de meñique.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/the-f-chord-journey-pinky-workout",
+     "tipo": "video",
+     "titulo": "Module 9: The F Chord Journey & Pinky Workout (11 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 80,
+     "costo_usd": 0,
+     "por_que": "El acorde F es el reto del grado 2; se introduce con atajos. 11 lecciones, 80 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Armar tu propio libro de acordes, ejercicio de meñique, riff de Californication y canciones del módulo 9. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "titulo": "Grado 2, módulo 10: Alternate Picking, Hammer-Ons, and Improvisation!",
+   "objetivo": "Improvisar con la escala mayor, usar púa alternada y ligados ascendentes (hammer-ons).",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/alternate-picking-hammer-ons-and-improvisation",
+     "tipo": "video",
+     "titulo": "Module 10: Alternate Picking, Hammer-Ons, and Improvisation! (12 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 98,
+     "costo_usd": 0,
+     "por_que": "Primera improvisación, sobre la escala de Do mayor del módulo 9. 12 lecciones, 98 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Improvisación con escala mayor, cambios con F, riff de La Bamba, 5 progresiones de acordes comunes y canciones del módulo 10. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c12"
+   ],
+   "titulo": "Grado 2, módulo 11: Fingerstyle & Songwriting First Steps",
+   "objetivo": "Tocar acordes sus, empezar fingerstyle y dar los primeros pasos componiendo.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/fingerstyle-songwriting-first-steps",
+     "tipo": "video",
+     "titulo": "Module 11: Fingerstyle & Songwriting First Steps (9 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 129,
+     "costo_usd": 0,
+     "por_que": "Módulo para soltarse: técnica de dedos y composición. 9 lecciones, 129 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Happy Birthday en fingerstyle, un ejercicio de composición con dados («Dice Songwriting») y canciones del módulo 11. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c13"
+   ],
+   "titulo": "Grado 2, módulo 12: Rock Power Chords & Techniques for Beginners",
+   "objetivo": "Tocar power chords, la pentatónica menor de La y palm muting.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/rock-power-chords-techniques-for-beginners",
+     "tipo": "video",
+     "titulo": "Module 12: Rock Power Chords & Techniques for Beginners (8 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 90,
+     "costo_usd": 0,
+     "por_que": "Entra el rock: acordes de quinta y distorsión. 8 lecciones, 90 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Riff de Enter Sandman, escribir riffs propios y canciones con power chords. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c14"
+   ],
+   "titulo": "Grado 2, módulo 13: Blues Guitar & Easy Improvisation",
+   "objetivo": "Tocar acordes de séptima abiertos, el blues de 12 compases y una improvisación sencilla de blues.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/blues-guitar-easy-improvisation",
+     "tipo": "video",
+     "titulo": "Module 13: Blues Guitar & Easy Improvisation (9 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 87,
+     "costo_usd": 0,
+     "por_que": "Primer contacto con el blues, usando la pentatónica del módulo 12. 9 lecciones, 87 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Solo de blues para principiantes, riff de shuffle de 12 compases, improvisación y canciones de blues. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c15"
+   ],
+   "titulo": "Grado 2, módulo 14: Beginners: Get a PRO Upgrade!",
+   "objetivo": "Tocar sin mirar, improvisar con otros (jam), grabarse en casa y armar repertorio.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/beginners-get-a-pro-upgrade",
+     "tipo": "video",
+     "titulo": "Module 14: Beginners: Get a PRO Upgrade! (11 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 153,
+     "costo_usd": 0,
+     "por_que": "Cierre del grado 2: consolidación y hábitos de músico. 11 lecciones, 153 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Desarrollar repertorio, tocar de pie, grabarse en casa y una lección de consolidación para salir de estancamientos. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 16,
+   "conceptos": [
+    "c16"
+   ],
+   "titulo": "Grado 3, módulo 15: Practice Better & Finger Gym Exercise",
+   "objetivo": "Organizar la práctica en 6 áreas y hacer el ejercicio «Finger Gym»; transcribir canciones sencillas.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/practice-better-finger-gym-exercise",
+     "tipo": "video",
+     "titulo": "Module 15: Practice Better & Finger Gym Exercise (9 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 160,
+     "costo_usd": 0,
+     "por_que": "Abre el grado 3 enseñando a practicar mejor. 9 lecciones, 160 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicio Finger Gym, tocar con otra persona usando capo, y transcribir canciones de oído en 4 pasos. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 17,
+   "conceptos": [
+    "c17"
+   ],
+   "titulo": "Grado 3, módulo 16: Playing Melodies & Moving Chords Up",
+   "objetivo": "Tocar melodías, mover formas de acorde por el mástil y usar timeboxing para practicar.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/playing-melodies-moving-chords-up",
+     "tipo": "video",
+     "titulo": "Module 16: Playing Melodies & Moving Chords Up (8 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 141,
+     "costo_usd": 0,
+     "por_que": "Sigue con práctica efectiva y agrega melodías. 8 lecciones, 141 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Tocar Greensleeves y una melodía, acordes rodados en fingerstyle. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 18,
+   "conceptos": [
+    "c18"
+   ],
+   "titulo": "Grado 3, módulo 17: Finger Strums, Triads, & The Musician In You",
+   "objetivo": "Fijar metas, rasguear con dedos y pulgar, y usar tríadas sencillas.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/finger-strums-triads-the-musician-in-you",
+     "tipo": "video",
+     "titulo": "Module 17: Finger Strums, Triads, & The Musician In You (9 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 145,
+     "costo_usd": 0,
+     "por_que": "Metas propias y más técnica de mano derecha. 9 lecciones, 145 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Transcribir riffs fáciles de oído; rasgueos con pulgar y dedos. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 19,
+   "conceptos": [
+    "c19"
+   ],
+   "titulo": "Grado 3, módulo 18: Blues, Chips & Open Tuning",
+   "objetivo": "Tocar en afinación abierta, pentatónicas ligadas y un riff de blues solista.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/blues-chips-open-tuning",
+     "tipo": "video",
+     "titulo": "Module 18: Blues, Chips & Open Tuning (9 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 136,
+     "costo_usd": 0,
+     "por_que": "Blues y afinaciones nuevas; el curso pide no apurarse. 9 lecciones, 136 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Riff de blues solista, «triad chips» y transcribir acordes abiertos de oído. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 20,
+   "conceptos": [
+    "c20"
+   ],
+   "titulo": "Grado 3, módulo 19: Master Song Practice & Learn to Sing",
+   "objetivo": "Elegir tres tipos de canciones para practicar, empezar a cantar y tocar patrones de fingerstyle en 4/4.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/master-song-practice-learn-to-sing",
+     "tipo": "video",
+     "titulo": "Module 19: Master Song Practice & Learn to Sing (9 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 131,
+     "costo_usd": 0,
+     "por_que": "Práctica de canciones completas y voz. 9 lecciones, 131 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Práctica de canciones, aprender a cantar y transcribir power chords de oído. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 21,
+   "conceptos": [
+    "c21"
+   ],
+   "titulo": "Grado 3, módulo 20: Chords in Keys Made Easy!",
+   "objetivo": "Entender acordes en tonalidades, cantar y tocar a la vez, coescribir una canción y grabarse.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/chords-in-keys-made-easy",
+     "tipo": "video",
+     "titulo": "Module 20: Chords in Keys Made Easy! (8 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 125,
+     "costo_usd": 0,
+     "por_que": "Teoría aplicada y creación propia. 8 lecciones, 125 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Coescribir una canción, grabarte y producir lo básico, y transcribir riffs menos fáciles. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 22,
+   "conceptos": [
+    "c22"
+   ],
+   "titulo": "Grado 3, módulo 21: Double Strumming, Vibrato & Rut Busters!",
+   "objetivo": "Tocar vibrato y rasgueo doble y salir de estancamientos.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/double-strumming-vibrato-rut-busters",
+     "tipo": "video",
+     "titulo": "Module 21: Double Strumming, Vibrato & Rut Busters! (7 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 100,
+     "costo_usd": 0,
+     "por_que": "Consolidación con técnicas nuevas. 7 lecciones, 100 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Diez ideas para salir de un estancamiento y transcripción con capo. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 23,
+   "conceptos": [
+    "c23"
+   ],
+   "titulo": "Grado 3, módulo 22: Beginner Consolidation & Easy Barre Chords",
+   "objetivo": "Tocar acordes con cejilla fáciles y pasar de rutinas de principiante a intermedio.",
+   "recursos": [
+    {
+     "url": "https://www.justinguitar.com/modules/beginner-consolidation-easy-barre-chords",
+     "tipo": "video",
+     "titulo": "Module 22: Beginner Consolidation & Easy Barre Chords (5 lecciones)",
+     "autor": "Justin Sandercoe (JustinGuitar)",
+     "idioma": "en",
+     "minutos": 56,
+     "costo_usd": 0,
+     "por_que": "Cierre del curso de principiantes. 5 lecciones, 56 min de video.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Transcribir riffs difíciles y la rutina puente hacia el nivel intermedio. El módulo cierra con una rutina de práctica propia (lección «Practice Routine»). La lección de rutina de práctica de este módulo no se abrió al transcribir: aquí no consta qué criterio da para pasar al siguiente módulo.",
+   "horas_declaradas": null
+  }
+ ],
+ "horas_totales": null,
+ "costo_total_usd": 0,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}

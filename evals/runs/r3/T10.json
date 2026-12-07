@@ -1,0 +1,793 @@
+{
+ "tema_id": "T10",
+ "generador": "agente-r3 (claude-sonnet-5-5 subagente, playbook v3)",
+ "notas": "Tema sin temario fijado: mapa_temario lista 12 bloques esenciales del siglo XX mexicano para cultura general. Ritmo 3 h/semana x 8 semanas = 24 h (la ruta suma 23.6 h); horas_totales sale de la suma exacta de minutos y horas de práctica. Primer resultado visible: paso 1, a unas 3.1 h de 23.6 (13 % de las horas): un párrafo con referencia publicado en el taller de Wikipedia. Apoyo que se retira: pasos 1-2 guiados (párrafo y tabla con fuente a la vista), pasos 3-5 parciales, paso 7 sin plantilla (el alumno decide el formato de la explicación) y paso 8 sin plantilla (la presentación y la reflexión). Elección real: el artículo de Wikipedia (paso 5). Momentos sociales: plática de 5 minutos a una persona (paso 3), la pregunta a quien escucha (pasos 6 y 8) y la edición pública (paso 7, revisada en el paso 8). Integración: a partir del paso 4 las prácticas usan lo de 2 o más pasos previos y lo dicen (el paso 4 usa los pasos 2 y 3, el 7 los pasos 4, 5 y 6); los pasos 6 y 8 vuelven a lo de los pasos 2 y 1 y 3. Proyecto: la opción principal es poner fuente (capítulos del libro, nunca videos) a 3 afirmaciones que el artículo ya trae marcadas con '[cita requerida]'; la difícil es redactar afirmaciones nuevas. La edición se publica en el paso 7 para que la revisión de 7 días ocurra dentro de la ruta, en el paso 8. Si la edición se revierte, el alumno lee el motivo y responde en la discusión. Credenciales: ninguna. Busqué constancias gratuitas de historia de México: el INEHRM (inehrm.gob.mx) da constancia gratuita con asistencia y evaluación, pero su página de cursos devolvió 503 hoy y los cursos de 2026 que vi en los resultados ya habían terminado; el Diplomado del INAH terminó el 18 de noviembre de 2026 según un resultado de búsqueda (no verificado en la página oficial); el curso gratuito de Cursa dura 9 h, es en su mayoría de antes de 1900, es de una plataforma comercial y emite el certificado solo en su aplicación móvil. Sin página oficial leída hoy con precio e idioma, ninguna entra. Formatos: libro = 3 capítulos de la Nueva historia mínima de México (El Colegio de México, texto abierto en línea; una sola URL por capítulo, por eso cada capítulo va en un solo paso con su tramo); video = 7 (4 sesiones del XVIII Diplomado del INAH, 1 mesa con Javier Garciadiego, 2 tutoriales de Wikimedia Chile). Minutos de libros: palabras del tramo de la página (medidas con curl, texto sin menús ni cuadros) ÷ 200. Minutos de video: duración publicada (lengthSeconds). Las sesiones del Diplomado del INAH (84 a 105 min) se citan completas porque no pude leer su transcripción ni sus capítulos: las prácticas piden anotar el minuto donde se dice cada cosa, y el alumno lo verifica. Autoridad: las 4 sesiones del INAH (554-867 vistas) y los 2 tutoriales de Wikimedia Chile (2,185-2,970 vistas) quedan bajo 5,000 vistas y el script judge_evidence los cuenta como 'baja' porque no reconoce canales: 6 de 10 recursos (60 %), muy por encima del 15 %. Los mantengo por la regla 20 (canal institucional: INAH es una institución del gobierno de México; Wikimedia Chile es capítulo afiliado a Wikimedia) y porque las alternativas con más de 5,000 vistas que vi eran videos populares sin autor académico (milagro mexicano, cardenismo, 1994, alternancia) o relatos de parte (Salinas); no encontré sesión del mismo nivel con más vistas. Es el punto débil de la ruta en D4. Tema histórico: la vigencia no exige fecha reciente, pero las sesiones son de 2025. El paso 3 usa la mesa de NMás con Garciadiego (17,187 vistas, 46 min) en lugar de la sesión del INAH, que duraba 86 min. Costo total 0 USD de un presupuesto de 25: ningún libro ni video de pago aportaba más que el material abierto. Búsquedas: 22 WebSearch; fetches aproximados (13 WebFetch, 3 curl de capítulos, unas 40 cargas de página de video con curl para vistas, fecha y duración, más intentos de subtítulos que no devolvieron nada). Puntos débiles: el cap. 7 (paso 5) ya cubre 1982-2000 y los pasos 7 y 8 lo retoman (se conserva como clave de respuestas); no hay un bloque de historia cultural (Vasconcelos, muralismo) ni de 1988 más allá del cap. 7.",
+ "meta": {
+  "objetivo_final": "Puedes explicar, con fechas, causas y consecuencias, cómo se pasó del porfiriato a la alternancia del 2000 en México, y lo sostienes con fuentes que otra persona puede revisar.",
+  "evidencia_final": "Una edición con referencias publicada en un artículo de Wikipedia en español sobre un hecho del siglo XX mexicano (visible en su historial y que sigue ahí 7 días después), tu cronología comentada de 1900 a 2000 en tu taller de Wikipedia y una presentación de 5 minutos a otra persona."
+ },
+ "proyecto": {
+  "titulo": "Un aporte con fuentes a Wikipedia en español sobre la historia de México del siglo XX",
+  "entregable": "Referencias verificables (hasta 3 afirmaciones respaldadas con los capítulos del libro) puestas en un artículo de Wikipedia en español sobre un hecho o proceso mexicano entre 1900 y 1982, publicadas en el paso 7, más tu cronología comentada 1900–2000 en tu taller y 5 líneas de reflexión.",
+  "destinatario": "Quienes lean ese artículo en Wikipedia en español, y la persona o el grupo que escuche tu presentación de 5 minutos en el paso 8.",
+  "pasos": [
+   1,
+   2,
+   5,
+   7,
+   8
+  ],
+  "sitio_url": "https://es.wikipedia.org/wiki/Wikiproyecto:M%C3%A9xico",
+  "obtenido_con": "q-006",
+  "verificado": "2026-12-03: leí con WebFetch la página Wikiproyecto:México (q-007) y la de Ayuda:Tutorial (referencias) (q-008). Carga; el proyecto está parcialmente activo (la entrada fechada más reciente es del 19 jun 2025, otras son de 2011, así que parte de la página es vieja); da la bienvenida a quienes quieran participar ('Inscríbete firmando aquí'), no exige cuenta para editar ('no es obligatorio') y dirige las preguntas a su página de discusión; su lista de tareas incluye artículos de historia por ampliar o referenciar (por ejemplo 'Historia de México' y 'Masacre de Aguas Blancas'). No tiene convocatoria ni plazo. Exige fuentes fiables, secundarias y publicadas, que es lo que la ruta hace citar. No pude comprobar cuántos aportes de principiantes se aceptan en la práctica; la edición puede ser revertida.",
+  "eleccion": "El alumno elige el artículo (cualquier hecho o proceso mexicano de 1900–1982 que haya estudiado en la ruta y que necesite referencias) en el paso 5, y puede elegir entre referenciar 3 afirmaciones que ya tiene el artículo (opción principal) o redactar afirmaciones nuevas con fuente (opción más difícil)."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Del porfiriato a la Revolución y la Constitución (1900–1929)",
+   "pasos": [
+    1,
+    2,
+    3
+   ],
+   "recurso_columna": "Nueva historia mínima de México (El Colegio de México), caps. 5 y 6"
+  },
+  {
+   "n": 2,
+   "titulo": "Estado posrevolucionario y milagro mexicano (1929–1968)",
+   "pasos": [
+    4,
+    5
+   ],
+   "recurso_columna": "XVIII Diplomado de Historia de los siglos XX y XXI mexicanos (INAH TV) y Nueva historia mínima de México, cap. 7"
+  },
+  {
+   "n": 3,
+   "titulo": "Crisis, apertura neoliberal y alternancia (1968–2000)",
+   "pasos": [
+    6,
+    7,
+    8
+   ],
+   "recurso_columna": "XVIII Diplomado de Historia de los siglos XX y XXI mexicanos (INAH TV)"
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Porfiriato: orden, progreso y desigualdad",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Describir cómo funcionaba el régimen de Díaz y a quién benefició"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Crisis del porfiriato y oposición (1900–1911)",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Nombrar al menos 3 causas de la crisis del régimen"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Revolución armada y facciones (1910–1920)",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Ordenar los hitos: maderismo, Huerta, constitucionalistas y convencionistas, Carranza"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Constitución de 1917",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Explicar qué cambió y a quién benefició"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Estado posrevolucionario: Obregón, Calles, guerra cristera y PNR (1920–1934)",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Ubicar la reconstrucción del poder y la creación del partido de Estado en 1929"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Cardenismo: tierra, petróleo y organización corporativa (1934–1940)",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Listar las medidas del cardenismo y quién ganó o perdió"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Milagro mexicano y partido hegemónico (1940–1958)",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Describir 3 rasgos del crecimiento y la estabilidad"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Desarrollo estabilizador y su desgaste (1958–1968)",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Describir 3 desajustes que se acumulan"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "1968 y la crisis del milagro (1968–1976)",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Explicar el 68 como desenlace del modelo y no como hecho aislado"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Petróleo, deuda y crisis de 1982",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Ubicar la crisis y su efecto en el Estado"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Neoliberalismo y TLC (1982–1994)",
+   "prerrequisitos": [
+    "c10"
+   ],
+   "objetivos": [
+    "Explicar qué cambió en el papel del Estado en la economía"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "1994: rebelión zapatista, crisis y magnicidios",
+   "prerrequisitos": [
+    "c11"
+   ],
+   "objetivos": [
+    "Ubicar los sucesos de 1994 en la línea del tiempo"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Reforma electoral y alternancia del 2000",
+   "prerrequisitos": [
+    "c12",
+    "c9"
+   ],
+   "objetivos": [
+    "Explicar cómo se pasó de la hegemonía del PRI a la alternancia"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Editar y citar en Wikipedia (editor visual, plantilla 'Cita libro')",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Publicar un párrafo con referencia verificable"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Fuentes secundarias fiables y cómo contrastarlas (cronologías, libros, sesiones)",
+   "prerrequisitos": [
+    "c14"
+   ],
+   "objetivos": [
+    "Verificar cada afirmación contra una fuente con su sección o minuto"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Porfiriato: orden, progreso y desigualdad",
+   "paso": 1
+  },
+  {
+   "subtema": "Crisis del porfiriato y oposición (1900–1911)",
+   "paso": 1
+  },
+  {
+   "subtema": "Revolución armada: Madero, Huerta, constitucionalistas y convencionistas (1910–1920)",
+   "paso": 2
+  },
+  {
+   "subtema": "Constitución de 1917 y sus reformas sociales",
+   "paso": 3
+  },
+  {
+   "subtema": "Estado posrevolucionario: Obregón, Calles, guerra cristera y PNR (1920–1934)",
+   "paso": 2
+  },
+  {
+   "subtema": "Cardenismo: reforma agraria, petróleo y corporativismo (1934–1940)",
+   "paso": 4
+  },
+  {
+   "subtema": "Milagro mexicano y partido hegemónico (1940–1958)",
+   "paso": 5
+  },
+  {
+   "subtema": "Desarrollo estabilizador y su desgaste (1958–1968)",
+   "paso": 5
+  },
+  {
+   "subtema": "1968 y la crisis del milagro (1968–1976)",
+   "paso": 6
+  },
+  {
+   "subtema": "Petróleo, deuda y crisis de 1982",
+   "paso": 7
+  },
+  {
+   "subtema": "Neoliberalismo, TLC y 1994",
+   "paso": 7
+  },
+  {
+   "subtema": "Reforma electoral y alternancia del 2000",
+   "paso": 8
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c2",
+    "c14"
+   ],
+   "objetivo": "Explicar con tus palabras por qué el régimen de Porfirio Díaz entra en crisis hacia 1910, y dejar publicado en tu taller de Wikipedia un primer párrafo con su fuente.",
+   "recursos": [
+    {
+     "url": "https://www.nhmdemexico.colmex.mx/cap-5.php",
+     "tipo": "libro",
+     "titulo": "El Porfiriato (cap. 5), Nueva historia mínima de México",
+     "autor": "Elisa Speckman Guerra",
+     "idioma": "es",
+     "minutos": 42,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se construyó el orden porfirista y por qué se agrietó entre 1900 y 1910, que es el punto de partida de toda la ruta · Autoridad: El Colegio de México, libro de referencia con autora especialista (Speckman Guerra); columna de la etapa 1 junto con el cap. 6.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "tramo": "Sección 'La política porfirista' completa: 'La primera etapa', 'La segunda etapa' y 'Los últimos años' (8,440 palabras ÷ 200)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=1It24bzcI1Y",
+     "tipo": "video",
+     "titulo": "Edición en Wikipedia",
+     "autor": "Wikimedia Chile",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: el procedimiento hecho de crear la cuenta y editar en el editor visual, que el libro no enseña y que el proyecto necesita desde el paso 1 · Autoridad: Wikimedia Chile, organización afiliada al movimiento Wikimedia (la institución dueña de Wikipedia); vigencia: 2022, el editor visual sigue siendo el mismo.",
+     "senales": {
+      "vistas": 2970,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-04-25"
+     },
+     "obtenido_con": "q-004",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.25 h): (1) Crea tu cuenta gratuita en es.wikipedia.org y abre tu taller (en el menú con tu nombre, 'Taller'). (2) Sin el capítulo abierto, escribe en el taller un párrafo de 5 a 8 líneas que responda '¿por qué entra en crisis el régimen de Díaz entre 1900 y 1910?', con al menos 3 causas. (3) Con el capítulo abierto, quita lo que no aparezca en 'La política porfirista' y agrega al final del párrafo una referencia con la plantilla 'Cita libro' (autora Elisa Speckman Guerra, capítulo 'El Porfiriato', obra Nueva historia mínima de México, editorial El Colegio de México). Comprueba: abre la URL pública de tu taller sin iniciar sesión y observa que hay 1 párrafo de 5 líneas o más, 3 o más causas y, en la sección Referencias, una entrada con autora, capítulo, obra y editorial; cada causa tuya debe estar mencionada en el capítulo (si alguna no, cámbiala hasta que sobrevivan 3). Sirve para: es la versión mínima de tu proyecto (el párrafo con fuente que crecerá hasta publicarse en el paso 8) y ensaya la edición con referencia que repetirás en los pasos 2, 5 y 8."
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c3",
+    "c5",
+    "c15"
+   ],
+   "objetivo": "Ubicar en el tiempo los hitos de la Revolución armada (1910–1920) y de la construcción del nuevo Estado (1920–1929), y citarlos con fuente en tu taller.",
+   "recursos": [
+    {
+     "url": "https://www.nhmdemexico.colmex.mx/cap-6.php",
+     "tipo": "libro",
+     "titulo": "La Revolución (cap. 6), Nueva historia mínima de México",
+     "autor": "Javier Garciadiego",
+     "idioma": "es",
+     "minutos": 82,
+     "costo_usd": 0,
+     "por_que": "Agrega: el hilo completo 1910–1929 (Madero, Huerta, constitucionalistas contra convencionistas, Carranza, Obregón, Calles, la guerra cristera y el PNR), que ninguna sesión posterior vuelve a contar · Autoridad: El Colegio de México; Javier Garciadiego es historiador especialista en la Revolución, autor de la obra citada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "tramo": "Cuerpo del capítulo, de 'Críticos, oposicionistas y precursores' a 'El nuevo Estado' (16,340 palabras ÷ 200), con la cronología con viñetas del final; sin los textos completos de los planes"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=6NB-vxiRUiM",
+     "tipo": "video",
+     "titulo": "Agregar referencias a Wikipedia",
+     "autor": "Wikimedia Chile",
+     "idioma": "es",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se cita un libro y qué fuentes acepta Wikipedia (el paso 1 solo mostró cómo se edita), necesario para citar el capítulo en cada fila de tu tabla · Autoridad: Wikimedia Chile, organización afiliada a Wikimedia.",
+     "senales": {
+      "vistas": 2185,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-06-15"
+     },
+     "obtenido_con": "q-004",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.5 h): Sin abrir el capítulo, en tu taller escribe una tabla de 6 filas con el mes y el año de cada hito: Tratados de Ciudad Juárez, Plan de Ayala, Decena Trágica, toma de posesión de Obregón, Ley Calles y asesinato de Obregón como presidente electo. En cada fila agrega con 'Cita libro' la referencia al capítulo 6. Comprueba: compara con las viñetas con fecha de la cronología del final de la página del capítulo 6 (una por hito): al menos 5 de 6 correctas, y las 6 filas muestran su referencia en la vista previa. Sirve para: es la cronología de la primera mitad del siglo que usarás en los pasos 3, 4 y 6 y ensaya citar varias veces el mismo libro, como harás en tu aporte final."
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Explicar qué cambió con la Constitución de 1917, a quién benefició y qué límites tuvo, y contárselo a otra persona.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=80wgjmXd_5A",
+     "tipo": "video",
+     "titulo": "Historia de la promulgación de la Constitución de 1917",
+     "autor": "Javier Garciadiego, Leo Zuckermann y Julio Patán (NMás)",
+     "idioma": "es",
+     "minutos": 46,
+     "costo_usd": 0,
+     "por_que": "Agrega: la discusión del Congreso Constituyente y de los artículos sociales (tierra, trabajo, educación), que el capítulo 6 solo resume en 'Virtudes y límites del carrancismo' · Autoridad: 17,187 vistas observadas; participa Javier Garciadiego, historiador de El Colegio de México y autor del capítulo 6 que ya leíste.",
+     "senales": {
+      "vistas": 17187,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-02-01"
+     },
+     "obtenido_con": "q-009"
+    }
+   ],
+   "practica": "Haz (~1.5 h): Sin notas, explica en voz alta durante 5 minutos a una persona cercana (familiar, amistad, compañera de trabajo) qué cambió con la Constitución de 1917 y a quién benefició, con 3 ejemplos concretos, ubicando 1917 entre dos hitos de tu tabla del paso 2. Antes de la plática, escribe en tu taller esos 3 ejemplos y, junto a cada uno, el minuto de la mesa donde se menciona. Comprueba: la persona repite con sus palabras al menos 2 de tus 3 ejemplos y nombra a 1 grupo beneficiado; tú confirmas en el video, en los minutos anotados, que los 3 ejemplos sí se dicen ahí (los que no, se corrigen). Sirve para: deja 3 afirmaciones con fuente para tu aporte de Wikipedia y ensaya la plática de 5 minutos con la que cerrarás en el paso 8."
+  },
+  {
+   "n": 4,
+   "etapa": 2,
+   "conceptos": [
+    "c6",
+    "c5"
+   ],
+   "objetivo": "Reconocer las medidas del cardenismo (tierra, petróleo, organización de obreros y campesinos) y a quién ganó o afectó cada una.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=bq49fTn7SFc",
+     "tipo": "video",
+     "titulo": "Diplomado DEH. La transformación cardenista. Su trascendencia (XVIII Diplomado, módulo VIII, sesión 12)",
+     "autor": "Anna Ribera Carbó (INAH TV)",
+     "idioma": "es",
+     "minutos": 105,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué hizo el cardenismo y por qué importa para el Estado posterior; el capítulo 6 termina en 1929 y nada antes trata 1934–1940 · Autoridad: INAH TV, canal oficial del Instituto Nacional de Antropología e Historia (institución del gobierno de México; oEmbed confirma el canal); entra por ser institucional, no por vistas (867 observadas); ponente Anna Ribera Carbó; es el curso base de las etapas 2 y 3.",
+     "senales": {
+      "vistas": 867,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-05-08"
+     },
+     "obtenido_con": "q-002",
+     "tramo": "sesión completa, 0:00–1:45:15"
+    }
+   ],
+   "practica": "Haz (~1.25 h): Sin ver la sesión, en tu taller arma una tabla de al menos 6 medidas del cardenismo con 3 columnas (medida, año, quién ganó o perdió) y, con tu tabla del paso 2 ubica el sexenio 1934–1940 respecto del PNR (1929) y de la guerra cristera, y marca en cuáles filas el beneficiado es alguno de los grupos que nombraste como favorecidos por 1917 en el paso 3. Después vuelve a la sesión y anota junto a cada fila el minuto donde la ponente la menciona. Comprueba: la tabla tiene 6 o más filas, cada una con año y actor, y al menos 4 filas con minuto localizado en la sesión (las que no encuentres, corrígelas o quítalas). Sirve para: es el tramo 1934–1940 de la cronología comentada que presentarás en el paso 8 y prepara el paso 5, donde el capítulo 7 retoma la organización del partido y el Estado."
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c7",
+    "c8",
+    "c10",
+    "c11",
+    "c12"
+   ],
+   "objetivo": "Describir con tres rasgos el crecimiento de 1940–1958 y con tres desajustes lo que lo desgastó hasta 1982, ver de un vistazo cómo siguió hasta 2000, y elegir el artículo de Wikipedia al que vas a ponerle fuentes.",
+   "recursos": [
+    {
+     "url": "https://www.nhmdemexico.colmex.mx/cap-7.php",
+     "tipo": "libro",
+     "titulo": "El último tramo, 1929-2015 (cap. 7), Nueva historia mínima de México",
+     "autor": "Luis Aboites Aguilar",
+     "idioma": "es",
+     "minutos": 78,
+     "costo_usd": 0,
+     "por_que": "Agrega: el panorama 1940–2000 de un solo autor (milagro, desajustes, crisis de 1982, TLC y la rebelión zapatista de 1994), que sirve de mapa y de clave de respuestas para los pasos 6 a 8, donde las sesiones profundizan · Autoridad: El Colegio de México; Luis Aboites Aguilar es historiador económico, autor de la obra citada.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "tramo": "Secciones 'Estabilidad y crecimiento económico, 1940-1958', 'Desajustes y la respuesta estatista, 1958-1982' y 'Movilización ciudadana y cambio político, 1982-2000' (15,652 palabras ÷ 200); sin 'Crisis mundial y reorganización política' (el paso 4 lo cubre) ni la sección 2001-2015"
+    }
+   ],
+   "practica": "Haz (~1.75 h): (1) Sin el capítulo, escribe 3 rasgos del crecimiento de 1940–1958 y 3 desajustes de 1958–1982. (2) Elige tu artículo de Wikipedia (decisión tuya): un hecho o proceso entre 1900 y 1982 que ya hayas estudiado en esta ruta (por ejemplo un hito de tu tabla del paso 2 o una medida del cardenismo del paso 4) y que tenga marcas '[cita requerida]' o el aviso de que necesita referencias. (3) Opción principal: elige 3 afirmaciones ya escritas en el artículo que lleven '[cita requerida]' y que el capítulo 5, 6 o 7 respalde; en tu taller copia cada afirmación y anota al lado la sección exacta del capítulo que la respalda, con la referencia armada con 'Cita libro'. Opción más difícil: en vez de eso, redacta 80 a 150 palabras con 3 afirmaciones nuevas con su referencia, sin repetir más de 5 palabras seguidas del capítulo. En ambos casos las referencias de Wikipedia apuntan solo a los capítulos del libro (los videos son para estudiar, no para citar). Comprueba: de tus 6 rasgos y desajustes, al menos 4 aparecen en las secciones indicadas del capítulo 7; el artículo elegido tiene las marcas; tienes 3 afirmaciones, cada una con sección del capítulo y referencia visible en la vista previa del taller; si una afirmación no aparece en el capítulo, no se le pone referencia y se cambia por otra. Sirve para: el artículo elegido y las 3 afirmaciones con fuente son la versión 2 de tu proyecto y se publican en el paso 7."
+  },
+  {
+   "n": 6,
+   "etapa": 3,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Explicar por qué 1968 es la crisis del milagro mexicano y no un hecho aislado.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=o1IhLqledog",
+     "tipo": "video",
+     "titulo": "Diplomado DEH. La crisis del milagro: 1968 y 1971 (XVIII Diplomado, sesión 17)",
+     "autor": "Francisco Pérez Arce (INAH TV)",
+     "idioma": "es",
+     "minutos": 84,
+     "costo_usd": 0,
+     "por_que": "Agrega: la lectura del 68 y de 1971 como desenlace del modelo de crecimiento, con más detalle que las secciones 1958–1982 del capítulo 7 leídas en el paso 5 · Autoridad: INAH TV, canal oficial del Instituto Nacional de Antropología e Historia (institución del gobierno de México; oEmbed confirma el canal); entra por ser institucional, no por vistas (751 observadas); ponente Francisco Pérez Arce; es el curso base de las etapas 2 y 3.",
+     "senales": {
+      "vistas": 751,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-06-12"
+     },
+     "obtenido_con": "q-002",
+     "tramo": "sesión completa, 0:00–1:24:16"
+    }
+   ],
+   "practica": "Haz (~1.25 h): Con tus 3 desajustes del paso 5 y la sesión de Pérez Arce, escribe en tu taller un texto de 150 a 200 palabras que responda '¿por qué 1968 es la crisis del milagro y no un hecho aislado?', enlazando al menos 2 desajustes del paso 5 con al menos 2 hechos de 1968–1971 que cite la sesión (con su minuto), y di en 2 líneas qué diferencia al sistema político de 1968 del diseño del PNR de 1929 que anotaste en el paso 2. Léelo a una persona que no haya visto el material. Comprueba: el texto tiene 2 o más enlaces causa→hecho explícitos y 2 o más minutos que se verifican en la sesión; la persona responde con sus palabras '¿qué fue el 68 para el sistema político?' y menciona al menos uno de tus enlaces. Sirve para: es el tramo 1968–1971 de tu cronología comentada del paso 8 y vuelve a poner a prueba lo del paso 2."
+  },
+  {
+   "n": 7,
+   "etapa": 3,
+   "conceptos": [
+    "c10",
+    "c11",
+    "c12"
+   ],
+   "objetivo": "Explicar qué cambió en el papel del Estado en la economía entre el milagro y el año 2000, y ubicar la crisis de 1982, el TLC y 1994.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=biHjlPdvY4A",
+     "tipo": "video",
+     "titulo": "Diplomado DEH. El neoliberalismo en México. Del mundo bipolar al pensamiento único (XVIII Diplomado, sesión 19)",
+     "autor": "Saúl Escobar Toledo (INAH TV)",
+     "idioma": "es",
+     "minutos": 100,
+     "costo_usd": 0,
+     "por_que": "Agrega: la explicación del giro de 1982 en adelante, el contexto internacional y su efecto en el Estado, que el capítulo 7 narra pero no discute · Autoridad: INAH TV, canal oficial del Instituto Nacional de Antropología e Historia (institución del gobierno de México; oEmbed confirma el canal); entra por ser institucional, no por vistas (716 observadas); ponente Saúl Escobar Toledo; es el curso base de las etapas 2 y 3.",
+     "senales": {
+      "vistas": 716,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-06-26"
+     },
+     "obtenido_con": "q-003",
+     "tramo": "sesión completa, 0:00–1:40:27"
+    }
+   ],
+   "practica": "Haz (~1.5 h): (1) Sin plantilla: decide tú el formato (cuadro, esquema dibujado o texto de unas 200 palabras) y explica qué cambió en el papel del Estado en la economía entre el cardenismo (tu tabla del paso 4), el milagro (tus rasgos del paso 5) y 1982–2000, incluyendo la crisis de 1982, la entrada en vigor del TLC y la rebelión zapatista de 1994. No pegues frases del texto. (2) Publica en el artículo elegido las 3 afirmaciones con referencia del paso 5 (editor visual, con resumen de edición breve y guardar). Comprueba: tu producto nombra al menos 5 cambios, cada uno con año; al menos 3 coinciden con la sección 'Movilización ciudadana y cambio político, 1982-2000' del capítulo 7 (la que ya leíste en el paso 5) y al menos 2 con la sesión de Escobar (con minuto anotado); el TLC aparece con fecha 1 de enero de 1994; la edición aparece en el historial del artículo (anota su URL). Sirve para: es el tramo 1982–2000 de la cronología comentada del paso 8, y la publicación entrega el proyecto a los lectores del artículo; es la tarea del último tercio en la que decides tú cómo organizar la explicación."
+  },
+  {
+   "n": 8,
+   "etapa": 3,
+   "conceptos": [
+    "c13",
+    "c15"
+   ],
+   "objetivo": "Entender cómo se llegó a la alternancia del 2000, comprobar que tu aporte en Wikipedia se sostiene y presentar tu cronología comentada del siglo a otra persona.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=yz7I5Xkc8lI",
+     "tipo": "video",
+     "titulo": "Diplomado DEH. El siglo XXI, ¿transición a la democracia? (XVIII Diplomado, sesión 22)",
+     "autor": "Juan Reyes del Campillo (INAH TV)",
+     "idioma": "es",
+     "minutos": 89,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se pasó de la hegemonía del PRI a la alternancia y qué tan consolidada está la democracia, que el capítulo 7 solo resume en sus últimas páginas · Autoridad: INAH TV, canal oficial del Instituto Nacional de Antropología e Historia (institución del gobierno de México; oEmbed confirma el canal); entra por ser institucional, no por vistas (554 observadas); ponente Juan Reyes del Campillo; es el curso base de las etapas 2 y 3.",
+     "senales": {
+      "vistas": 554,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-07-17"
+     },
+     "obtenido_con": "q-002",
+     "tramo": "sesión completa, 0:00–1:29:08"
+    }
+   ],
+   "practica": "Haz (~1.75 h): (1) Con la sesión, agrega a tu cronología comentada de 1900 a 2000 (tus tablas de los pasos 2, 4, 6 y 7) el tramo 1997–2000 con al menos 2 hitos de la alternancia, cada uno con el minuto de la sesión donde se menciona. (2) Revisa el historial del artículo editado en el paso 7: confirma que tu edición sigue ahí y, si alguien la revirtió o comentó, lee el motivo y responde en la página de discusión del artículo. (3) Presenta en 5 minutos, a una persona o a un pequeño grupo, tu cronología con al menos 5 hitos y la edición publicada. (4) Escribe 5 líneas en tu taller: qué aprendí y qué cambiaría. Comprueba: la edición aparece en el historial al menos 7 días después de publicarla (si fue revertida, queda tu respuesta en la discusión); quien te escuchó contesta 3 preguntas tuyas sobre 3 hitos de tu cronología y acierta al menos 2; los 2 hitos de la alternancia tienen minuto verificable en la sesión; las 5 líneas están publicadas en tu taller. Sirve para: cierra el proyecto (la entrega a los lectores del artículo y a quien escuchó) y la ruta; vuelve a usar lo del paso 1 (el párrafo con fuente) y lo del paso 3 (la plática de 5 minutos)."
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "Cuenta y taller de Wikipedia",
+    "plantilla 'Cita libro'",
+    "crisis del porfiriato"
+   ],
+   "visto_en": [
+    "paso 1 · video 1It24bzcI1Y (Wikimedia Chile), el procedimiento de crear la cuenta y editar con el editor visual",
+    "paso 1 · cap. 5, sección 'La política porfirista' ('Los últimos años')"
+   ]
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "hitos de la Revolución y de 1920–1929",
+    "referencias con 'Cita libro'",
+    "cronología con viñetas del cap. 6"
+   ],
+   "visto_en": [
+    "paso 2 · cap. 6, de 'De la oposición a la lucha armada' a 'El nuevo Estado' y cronología al final",
+    "paso 2 · video 6NB-vxiRUiM (Wikimedia Chile), cómo citar un libro",
+    "paso 1 · taller de Wikipedia"
+   ]
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "tabla de hitos del paso 2",
+    "artículos sociales de la Constitución"
+   ],
+   "visto_en": [
+    "paso 2 · cap. 6, sección 'Virtudes y límites del carrancismo' y cronología",
+    "paso 3 · video 80wgjmXd_5A (mesa sobre la promulgación de la Constitución; el minuto lo localiza quien practica)"
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "PNR 1929 y guerra cristera",
+    "tabla del paso 2",
+    "medidas del cardenismo"
+   ],
+   "visto_en": [
+    "paso 2 · cap. 6, sección 'El nuevo Estado' (PNR, guerra cristera)",
+    "paso 4 · sesión bq49fTn7SFc, de la que la persona anota el minuto"
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "rasgos del crecimiento 1940–1958",
+    "desajustes 1958–1982",
+    "citar capítulos con la plantilla 'Cita libro'",
+    "marcas de falta de referencias en Wikipedia"
+   ],
+   "visto_en": [
+    "paso 5 · cap. 7, secciones 'Estabilidad y crecimiento económico, 1940-1958' y 'Desajustes y la respuesta estatista, 1958-1982'",
+    "paso 2 · video 6NB-vxiRUiM (cómo citar un libro)",
+    "paso 2 · video 6NB-vxiRUiM, citar un libro"
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "desajustes del paso 5",
+    "diseño del PNR de 1929 (paso 2)",
+    "hechos de 1968–1971"
+   ],
+   "visto_en": [
+    "paso 5 · cap. 7, 'Desajustes y la respuesta estatista, 1958-1982'",
+    "paso 2 · cap. 6, 'El nuevo Estado'",
+    "paso 6 · sesión o1IhLqledog"
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "tabla del cardenismo (paso 4)",
+    "rasgos del milagro (paso 5)",
+    "3 afirmaciones con referencia (paso 5)",
+    "editor visual (paso 1)",
+    "crisis de 1982, TLC y rebelión zapatista de 1994",
+    "sesión de Escobar"
+   ],
+   "visto_en": [
+    "paso 5 · cap. 7, 'Movilización ciudadana y cambio político, 1982-2000' (el TLC entró en vigor el 1 de enero de 1994)",
+    "paso 7 · sesión biHjlPdvY4A"
+   ]
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "tablas de los pasos 2, 4, 6 y 7",
+    "edición publicada en el paso 7",
+    "plática de 5 minutos (paso 3)",
+    "alternancia del 2000"
+   ],
+   "visto_en": [
+    "paso 8 · sesión yz7I5Xkc8lI",
+    "pasos 1 y 2 · videos de Wikimedia Chile",
+    "paso 5 · cap. 7, 'Movilización ciudadana y cambio político, 1982-2000'"
+   ]
+  }
+ ],
+ "horas_totales": 23.6,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "Nueva historia mínima de México Colmex capítulo La Revolución mexicana, el Estado posrevolucionario",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.nhmdemexico.colmex.mx/cap-6.php",
+    "https://www.nhmdemexico.colmex.mx/cap-7.php",
+    "https://www.nhmdemexico.colmex.mx/cap-5.php",
+    "https://www.nhmdemexico.colmex.mx/cap-4.php",
+    "https://www.nhmdemexico.colmex.mx/cap-3.php",
+    "https://www.nhmdemexico.colmex.mx/cap-1.php",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12014137/",
+    "https://arxiv.org/pdf/1905.03339",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11654735/"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "Diplomado de historia de México siglo XX y XXI sesiones cardenismo milagro mexicano 1968 transición democrática",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=o1IhLqledog",
+    "https://www.youtube.com/watch?v=bt6h-_61XwM",
+    "https://www.youtube.com/watch?v=yz7I5Xkc8lI",
+    "https://www.youtube.com/watch?v=bq49fTn7SFc",
+    "https://www.youtube.com/watch?v=uB7HIKXq_FE",
+    "https://www.youtube.com/watch?v=74T1JaZZMoM",
+    "https://www.youtube.com/watch?v=OhV_gvkwH2U",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=9BH3Gw63ax4",
+    "https://www.youtube.com/watch?v=BfajbZnPeV0",
+    "https://www.youtube.com/watch?v=rJTZu7KnKu8"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "Diplomado DEH INAH Salinas neoliberalismo EZLN 1994 crisis política México conferencia",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=D5eYvIWfk1w",
+    "https://www.youtube.com/watch?v=biHjlPdvY4A",
+    "https://www.youtube.com/watch?v=BfajbZnPeV0",
+    "https://www.youtube.com/watch?v=_azSGVilCng",
+    "https://www.youtube.com/watch?v=_TS8hhvbpVg",
+    "https://www.youtube.com/watch?v=GibAgniADLs",
+    "https://www.youtube.com/watch?v=YGNgIkDnmPQ",
+    "https://www.youtube.com/watch?v=qUYXbbfx83c",
+    "https://www.youtube.com/watch?v=Ord0zqdzbS0"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "tutorial cómo editar Wikipedia en español primeros pasos agregar referencias editor visual",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=1It24bzcI1Y",
+    "https://www.youtube.com/watch?v=u577WkW2TVY",
+    "https://www.youtube.com/watch?v=YirS23swFK0",
+    "https://www.youtube.com/playlist?list=PLShfeH51q5ECw9tXDectuu3n-dN9THPed",
+    "https://www.youtube.com/watch?v=OlNwS94ogs4",
+    "https://www.youtube.com/watch?v=HPExEinKZFE",
+    "https://www.youtube.com/watch?v=xsUqqs_yBjk",
+    "https://www.youtube.com/watch?v=WfrXu5uSN88",
+    "https://www.youtube.com/watch?v=6NB-vxiRUiM",
+    "https://www.youtube.com/watch?v=xTADiNLFQcE"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "Wikipedia en español tutorial cómo editar un artículo primeros pasos referencias",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Ayuda:C%C3%B3mo_se_edita_una_p%C3%A1gina",
+    "https://es.wikipedia.org/wiki/Ayuda:Tutorial_(referencias)",
+    "https://es.wikipedia.org/wiki/Plantilla:Gu%C3%ADa_para_editatones",
+    "https://es.wikipedia.org/wiki/Ayuda:Preguntas_frecuentes/Edici%C3%B3n",
+    "https://es.wikipedia.org/wiki/Wikipedia:Asistente_para_la_creaci%C3%B3n_de_art%C3%ADculos/Versi%C3%B3n_accesible",
+    "https://es.wikipedia.org/wiki/Wikipedia:Asistente_para_la_creaci%C3%B3n_de_art%C3%ADculos/Ayuda_wiki",
+    "https://es.wikipedia.org/wiki/Wikipedia:S%C3%A9_valiente_al_editar_p%C3%A1ginas",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:Medell%C3%ADn/Tutorial",
+    "https://es.wikipedia.org/wiki/Wikipedia:Asistente_para_la_creaci%C3%B3n_de_art%C3%ADculos/Gu%C3%ADa_r%C3%A1pida",
+    "https://es.wikipedia.org/wiki/Wikipedia:Correcci%C3%B3n_b%C3%A1sica_de_textos"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "Wikiproyecto México historia de México Wikipedia en español artículos por mejorar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Wikiproyecto:M%C3%A9xico",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:M%C3%A9xico/Bicentenario_2010",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:Historia_militar/M%C3%A9xico",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:Estado_de_M%C3%A9xico",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:Presidencia_de_M%C3%A9xico",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:M%C3%A9xico/P%C3%A1ginas_relacionadas",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:Fuerzas_armadas/Fuerzas_armadas_de_M%C3%A9xico",
+    "https://es.wikipedia.org/wiki/Wikipedia:Caf%C3%A9/Portal/Archivo/Propuestas/2010/04",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:Colima",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:M%C3%A9xico/Solicitados"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "Constitución de 1917 historia explicación Garciadiego conferencia artículo 27 123 Congreso Constituyente Querétaro",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=SzzVBGLKwv8",
+    "https://www.youtube.com/watch?v=vtKWXLNFTgY",
+    "https://www.youtube.com/watch?v=NYtBzvgADFo",
+    "https://www.youtube.com/watch?v=80wgjmXd_5A",
+    "https://www.youtube.com/watch?v=xBoimNheGHw",
+    "https://www.youtube.com/watch?v=rBqM70q8YjY",
+    "https://www.youtube.com/watch?v=uOvTKU-Lchs",
+    "https://www.youtube.com/watch?v=rHHhWAKJa24",
+    "https://www.youtube.com/watch?v=nvX6BrYkm_Q",
+    "https://www.youtube.com/watch?v=5Eim36tNaB8"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "https://es.wikipedia.org/wiki/Wikiproyecto:M%C3%A9xico",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-008",
+   "consulta": "https://es.wikipedia.org/wiki/Ayuda:Tutorial_(referencias)",
+   "herramienta": "web_fetch",
+   "resultados": []
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 22,
+  "usd": null,
+  "segundos": null,
+  "fetches": 75
+ }
+}

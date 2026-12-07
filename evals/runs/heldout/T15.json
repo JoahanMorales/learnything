@@ -1,0 +1,1215 @@
+{
+ "tema_id": "T15",
+ "generador": "agente-heldout (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Primer resultado visible: paso 1, el caso de Lalo a las 0.7 h (0.2 h de lectura y 0.5 h del caso) y la hoja 1 de la carpeta a las 2.4 h, el 14 % de las horas totales. Horas: total 16.49 h contra 18 pedidas (92 %); estudio 4.09 h (25 %). En la guía de gob.mx medí las 8 páginas de cuaderno a 1.5 min cada una (tabla de diapositivas) y lo dejé como minutos_estimado; lo demás, por palabras (÷ 200 prosa, ÷ 100 texto con cifras). El paso 2 dura unas 6.3 h por una sola razón: la regla de no repetir direcciones obliga a que el manual de la UNCTAD vaya en un solo paso; la lectura va hasta el Módulo 2 en una sesión y el resto en otra, y los ejercicios 1.1 y 2.1 al final. Sin credencial: busqué una constancia gratuita (q-007, q-013, q-029, q-032, q-033). Capacítate para el empleo tiene «Contabilidad empresarial»; la nota de la Fundación Carlos Slim de agosto de 2022 (q-033) dice que es gratuita y da certificado, pero no dice las horas, pide «principios de contabilidad» como requisito y la página oficial del curso (q-032) no cargó (solo mostró el encabezado). No pude leer su costo y duración en la página oficial, así que no entra. Fuentes que abrí y descarté: el libro de LibreTexts en español (traducción automática, sin las tablas), el libro de la UNAM Cuautitlán (por encima del nivel, usa NIF), el libro de la Universidad del Azuay (Ecuador, sin respuestas) y la guía del SAT «ISR simplificado de confianza, personas físicas» de diciembre de 2024 (la leí completa, pero su servidor wwwmat.sat.gob.mx falla la compuerta G2 con Python: «dh key too small»); la cambié por el manual de Prodecon en gob.mx, que tiene la tabla mensual pero no el detalle de ingresos cobrados. Piso de estudio: no llega al 25 %: son 25 % (aviso de r4_fields); no bajé las horas de práctica para alcanzarlo ni repetí partes ya explicadas. Autoridad según el script de auto-chequeo (judge_evidence): 3 de 6 recursos (50 %) quedan «sin señal» porque su lista de dominios institucionales no incluye unctad.org (organismo de la ONU, libro base de la ruta) ni nafin.com (banca de desarrollo del gobierno federal, 2 lecciones del mismo curso base de las etapas 3 y 4); cada `por_que` trae el hecho que la respalda (© de la UNCTAD en la pág. i; pie «Copyright © Nacional Financiera» en la lección). No los reemplacé porque no encontré otro recurso en español con ejercicios resueltos; es una brecha real contra el umbral del brief. Conteo de fetches: 10 WebFetch + 30 descargas de PDF con curl + 6 páginas de LibreTexts leídas con un script (urllib) = 46; no cuento unas 35 consultas de metadatos de YouTube (viewCount, duración, descripción) hechas con urllib ni las lecturas con pdftotext/pypdf de los PDF ya descargados. Las 24 búsquedas son los WebSearch (en el log quedan q-001 a q-034 con los 10 WebFetch). Quité un video sobre cargo y abono (Contador Contado) porque repite el manual de la UNCTAD. Formatos: solo el manual de la UNCTAD y el de Prodecon son libros de verdad; la guía de gob.mx es un cuaderno de trabajo en PDF que dejé como «libro» porque el esquema solo admite curso, libro o video. Las dos lecciones de NAFIN son lecciones sueltas del curso Fundamentos de negocio (Contabilidad). No comprobé: que la tabla de tasas del RESICO del manual de agosto de 2023 siga igual en 2026 (la búsqueda q-010 devolvió anexos de la RMF 2026 que no abrí); ni el contenido minuto a minuto del video de punto de equilibrio (solo su descripción y su índice de capítulos); ni que la pág. 46 del PDF de Prodecon se vea igual desde otro lector. Pasos cuya comprobación no es una página: 1 y 3 son autocontenidas con cifras calculadas con Python y el 5 es una persona. El 2 (UNCTAD) y el 4 (Prodecon) abren la página: los PDF se descargaron y leyeron hoy con pdftotext y pypdf. Los casos de Lalo, Mary y Rosa tienen cifras inventadas para la práctica; las de Cristina Duque y Muebles AnaSofi son del manual, en unidades monetarias. El último tercio (pasos 4 y 5) tiene una tarea sin plantilla: el presupuesto del paso 5. Esto es una estimación para aprender, no asesoría fiscal ni contable. Fuente local: gob.mx, NAFIN y Prodecon para México; la UNCTAD es internacional. La guía de gob.mx es de 2018 y las lecciones de NAFIN de 2004: no hay tecnología que caduque en lo que enseñan, pero las tasas y reglas fiscales sí cambian.",
+ "meta": {
+  "objetivo_final": "Llevar las cuentas de un negocio pequeño: registrar entradas y salidas, armar su situación financiera y su estado de resultados, calcular su punto de equilibrio y su ISR mensual estimado en RESICO, y presupuestar tres meses.",
+  "evidencia_final": "Una carpeta de 6 hojas con las cifras de un negocio, que una persona de confianza leyó sola y de la que contestó bien tres preguntas escritas de antemano."
+ },
+ "proyecto": {
+  "titulo": "La carpeta de cuentas de mi negocio",
+  "entregable": "Una carpeta de 6 hojas (papel u hoja de cálculo) con las cifras de un negocio: 1 registro de 2 semanas de entradas y salidas con flujo de efectivo, 2 situación financiera y estado de resultados con razones, 3 punto de equilibrio con una decisión, 4 ISR mensual estimado en RESICO, 5 presupuesto de 3 meses con columna real, 6 reflexión de 5 líneas.",
+  "destinatario": "El dueño o la dueña del negocio (tú, o un familiar que te preste sus cifras) y una persona de confianza que lee la carpeta sola en el paso 5.",
+  "pasos": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "verificado": "2026-12-05: el destino es privado, no hay sitio de publicación que abrir. Leí hoy en el PDF de gob.mx de la guía del paso 1 (págs. 26 a 33) las tablas vacías de registro y de flujo que sirven de plantilla, en el manual de la UNCTAD (págs. 17, 40, 43, 44, 106 y 110) los ejercicios resueltos contra los que se compara el paso 2 y en el manual de Prodecon (pág. 46) la tabla de tasas del paso 4.",
+  "destino": {
+   "publico": false,
+   "por_que_no": "La carpeta lleva ventas, costos, deudas y el nivel de ingresos de una persona real; publicarla expone esos datos y, si el negocio es de un familiar, datos de un tercero. La única parte sin datos privados es la plantilla vacía de registro y flujo, y el gobierno ya la publica en la guía del paso 1 (págs. 29 a 33), así que publicarla de nuevo no le sirve a nadie."
+  },
+  "eleccion": "El alumno elige el negocio: uno que ya vende (el suyo o el de un familiar con su permiso, con cifras reales de 2 semanas) o uno por abrir (una semana típica estimada con 3 precios reales consultados a proveedores, marcada como estimada). En el paso 3 elige una de tres decisiones: subir el precio, bajar un costo variable o recortar un gasto fijo."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Saber si el negocio gana o pierde",
+   "pasos": [
+    1
+   ],
+   "recurso_columna": "Guía para hacer crecer mi negocio (gob.mx)"
+  },
+  {
+   "n": 2,
+   "titulo": "Llevar las cuentas y leer los estados",
+   "pasos": [
+    2
+   ],
+   "recurso_columna": "Manual de capacitación en contabilidad para micro, pequeñas y medianas empresas (UNCTAD)"
+  },
+  {
+   "n": 3,
+   "titulo": "Decidir con las cuentas: equilibrio e impuesto",
+   "pasos": [
+    3,
+    4
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 4,
+   "titulo": "Presupuestar y entregar",
+   "pasos": [
+    5
+   ],
+   "recurso_columna": "Curso Fundamentos de negocio, Contabilidad (NAFIN)"
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Entradas, salidas y ganancia del negocio, sin mezclar lo personal",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Registrar entradas y salidas de una semana y calcular saldo",
+    "Separar lo personal de lo del negocio y asignarte un sueldo"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Costos y gastos",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Clasificar una salida como costo o gasto con la definición de la guía"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Flujo de efectivo semanal",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Llevar el efectivo final de una semana como efectivo inicial de la siguiente"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Ecuación contable, estado de situación financiera y partida doble",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Clasificar lo que tiene y debe un negocio y calcular el patrimonio",
+    "Registrar transacciones en el libro mayor y comprobar la balanza"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Estado de resultados, inventarios y costo de ventas",
+   "prerrequisitos": [
+    "c2",
+    "c4"
+   ],
+   "objetivos": [
+    "Calcular el costo de ventas con inventario inicial, compras e inventario final",
+    "Armar el estado de resultados de un periodo"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Razones financieras básicas",
+   "prerrequisitos": [
+    "c4",
+    "c5"
+   ],
+   "objetivos": [
+    "Calcular razón corriente, prueba del ácido, márgenes y rotación de inventarios",
+    "Leer una cifra como porcentaje de las ventas"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Costos y gastos fijos y variables",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Clasificar cada salida como fija o variable con un criterio"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Contribución marginal y punto de equilibrio",
+   "prerrequisitos": [
+    "c5",
+    "c7"
+   ],
+   "objetivos": [
+    "Calcular el punto de equilibrio en unidades y en pesos",
+    "Calcular las ventas necesarias para una utilidad deseada"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Quién puede tributar en RESICO y qué ingreso es la base",
+   "prerrequisitos": [
+    "c3",
+    "c4"
+   ],
+   "objetivos": [
+    "Decidir con los límites del manual si una persona física puede tributar en RESICO",
+    "Usar el ingreso del mes, sin restar gastos, como base"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "ISR mensual de una persona física en RESICO",
+   "prerrequisitos": [
+    "c10"
+   ],
+   "objetivos": [
+    "Aplicar la tasa del renglón de la tabla al ingreso del mes",
+    "Calcular la retención de 1.25 % de un cliente persona moral"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Presupuesto de un negocio",
+   "prerrequisitos": [
+    "c3",
+    "c8"
+   ],
+   "objetivos": [
+    "Estimar ventas, salidas y efectivo de los próximos meses con supuestos escritos"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Comparar lo planeado con lo real y comunicar las cuentas",
+   "prerrequisitos": [
+    "c6",
+    "c11"
+   ],
+   "objetivos": [
+    "Dejar una columna real para comparar con el presupuesto",
+    "Lograr que otra persona lea las cuentas sin ayuda"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Separar las finanzas personales de las del negocio",
+   "paso": 1
+  },
+  {
+   "subtema": "Registro de entradas y salidas, ganancia o pérdida",
+   "paso": 1
+  },
+  {
+   "subtema": "Costos y gastos",
+   "paso": 1
+  },
+  {
+   "subtema": "Flujo de efectivo semanal",
+   "paso": 1
+  },
+  {
+   "subtema": "Ecuación contable y estado de situación financiera",
+   "paso": 2
+  },
+  {
+   "subtema": "Partida doble, libro mayor y balanza de comprobación",
+   "paso": 2
+  },
+  {
+   "subtema": "Estado de resultados, inventarios y costo de ventas",
+   "paso": 2
+  },
+  {
+   "subtema": "Razones financieras básicas: liquidez, rentabilidad y rotación",
+   "paso": 2
+  },
+  {
+   "subtema": "Costos fijos y variables y contribución marginal",
+   "paso": 3
+  },
+  {
+   "subtema": "Punto de equilibrio",
+   "paso": 3
+  },
+  {
+   "subtema": "Quién puede tributar en RESICO y su impuesto mensual con la tabla",
+   "paso": 4
+  },
+  {
+   "subtema": "Presupuesto y comparación con lo real",
+   "paso": 5
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "objetivo": "Saber si tu negocio gana o pierde en una semana: registrar entradas y salidas sin mezclar lo personal, distinguir costos de gastos y llevar el efectivo de una semana a la siguiente.",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/320350/GuiaParaHacerCrecerMiNegocio.pdf",
+     "tipo": "libro",
+     "titulo": "Guía para hacer crecer mi negocio (cuaderno de trabajo): registro de entradas y salidas y flujo de efectivo",
+     "autor": "Publicación en gob.mx (cuaderno de trabajo con ejemplos de una tienda de abarrotes)",
+     "idioma": "es",
+     "minutos": 12.0,
+     "minutos_estimado": true,
+     "costo_usd": 0,
+     "tramo": "págs. 26 a 33 (¿Cómo registro las entradas y salidas de dinero en mi negocio? y flujo de efectivo); 8 páginas de cuaderno medidas a 1.5 min cada una",
+     "por_que": "Agrega: las tablas vacías de registro de entradas y salidas y de flujo de efectivo, con el ejemplo de una tienda de abarrotes (ganancia $320) y de una tortillería (pérdida $1,270), y la regla de separar lo personal de lo del negocio · Autoridad: PDF alojado en el dominio gob.mx (visto en su dirección) y su pág. 4 cita cuestionarios del PRONAFIM como fuente (visto en la misma guía). Publicado en 2018 según los metadatos del PDF; contabilidad básica, sin tecnología que caduque.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018 (metadatos del PDF)"
+     },
+     "obtenido_con": "q-014"
+    }
+   ],
+   "practica": "Haz (~2.2 h): (1) (~0.5 h) Caso de Lalo, que vende jugos en un puesto. Sus ventas de la semana: lunes $900, martes $750, miércoles $820, jueves $1,100, viernes $1,250 y sábado $1,480. Salidas del negocio: fruta $2,150, vasos y bolsas $380, luz del puesto $250, lona de publicidad $600 y un sueldo de $1,500 que Lalo se asigna. Aparte, sacó $1,200 de la caja para la colegiatura de su hijo. Sin abrir la guía, arma su registro de entradas y salidas, calcula entradas, salidas del negocio y ganancia, y marca cada salida del negocio como costo o como gasto con las definiciones de la pág. 26. (2) (~1.7 h) Tu proyecto, versión 1: elige el negocio de tu carpeta (el tuyo, el de un familiar que te preste sus cifras o uno por abrir) y llena, con sus cifras de las últimas 2 semanas (notas, recibos, transferencias, mensajes de pedidos), las tablas SEMANA 1 y SEMANA 2 y el flujo de efectivo de las págs. 29 a 33 de la guía, copiadas en papel o en una hoja de cálculo; si el negocio aún no vende, usa una semana típica estimada con 3 precios reales que le consultes a proveedores y márcala como estimada. Comprueba: Lalo da entradas $6,300, salidas del negocio $4,880 (costos $2,780: fruta, vasos y bolsas, luz; gastos $2,100: publicidad y sueldo) y ganancia $1,420; si hubieras restado también la colegiatura te saldría $220, y esa diferencia es lo que pasa cuando se mezcla lo personal con el negocio. En tu carpeta, cada semana cumple entradas − salidas = saldo y el efectivo final de la semana 1 es el efectivo de la semana anterior de la semana 2; si no cuadra, te falta o te sobra una salida. Sirve para: es la hoja 1 de tu carpeta de cuentas y la base de las cifras que usarás en los pasos 2 a 5.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python (calc2.py): entradas 900+750+820+1,100+1,250+1,480 = 6,300; costos 2,150+380+250 = 2,780; gastos 600+1,500 = 2,100; ganancia 6,300−4,880 = 1,420; menos 1,200 de colegiatura = 220"
+   },
+   "horas": {
+    "estudio": 0.2,
+    "practica": 2.2
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 2,
+   "conceptos": [
+    "c4",
+    "c5",
+    "c6"
+   ],
+   "objetivo": "Llevar las cuentas con partida doble y leer los dos estados que importan: la situación financiera (lo que tienes y lo que debes) y el estado de resultados, con sus razones básicas.",
+   "recursos": [
+    {
+     "url": "https://unctad.org/system/files/official-document/diaeinf2021d6_es.pdf",
+     "tipo": "libro",
+     "titulo": "Manual de capacitación en contabilidad para las micro, pequeñas y medianas empresas",
+     "autor": "UNCTAD (Conferencia de las Naciones Unidas sobre Comercio y Desarrollo)",
+     "idioma": "es",
+     "minutos": 203,
+     "costo_usd": 0,
+     "tramo": "págs. 1 a 3 y 5 a 16 (Módulo 1 sin 1.4), 23 a 39 (Módulo 2), 51 a 58 y 60 a 66 (cuentas por cobrar, inventarios, propiedad y equipo, pasivos, impuestos, patrimonio e ingresos del Módulo 3) y 80 a 93 (análisis vertical, horizontal y razones del Módulo 4); la numeración es la impresa. Los Ejercicios 1.1 y 2.1 (págs. 17 y 40) son la práctica. Minutos: prosa ÷ 200 y texto con cifras ÷ 100",
+     "por_que": "Agrega: ecuación contable, estado de situación financiera, libro mayor, balanza de comprobación, estado de resultados con costo de ventas y razones financieras, con ejercicios resueltos al final · Autoridad: © 2022 Conferencia de las Naciones Unidas sobre Comercio y Desarrollo (visto en la pág. i del PDF); el texto en español lo tradujo José María Palacio García y no tuvo revisión editorial (dicho en la misma página). Las cantidades están en «unidades monetarias», sin país.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022"
+     },
+     "obtenido_con": "q-022"
+    }
+   ],
+   "practica": "Haz (~2.9 h): (1) (~0.4 h) Ejercicio 1.1 (pág. 17 del manual): con la lista de Cristina Duque arma su estado de situación financiera, separando cada partida en corriente o no corriente como en 2.3 a 2.5 (págs. 24 a 26) y calculando el patrimonio por diferencia. (2) (~1.6 h) Ejercicio 2.1 (pág. 40, Muebles AnaSofi): registra las transacciones en el libro mayor con cuentas T y en el libro diario las que no pasan por el banco, haz la balanza de comprobación, el estado de resultados de enero y el estado de situación financiera al 31 de enero, siguiendo la mecánica de los ejemplos ilustrativos 2.1 a 2.3 (págs. 28 a 35) pero con tus propios renglones, y no pases a la pág. 41, donde viene la solución, hasta terminar. (3) (~0.3 h) Con tus resultados del Ejercicio 2.1 calcula con las fórmulas de las págs. 83 a 91 el costo de ventas como % de las ventas (método vertical), la razón corriente, la prueba del ácido, el margen bruto, el margen neto y la rotación de inventarios con su equivalente en días. (4) (~0.6 h) Tu proyecto: con la hoja 1 y tus datos reales lista lo que el negocio tiene y lo que debe hoy y arma su estado de situación financiera inicial con el patrimonio por diferencia; luego arma el estado de resultados de tus 2 semanas con la estructura del manual (ventas, costo de ventas, gastos). Comprueba: compara con las soluciones del propio PDF en https://unctad.org/system/files/official-document/diaeinf2021d6_es.pdf el Ejercicio 1.1 (pág. 106: total activos 10,970 y patrimonio 3,370) y el Ejercicio 2.1 (págs. 43, 44 y 110: ventas 38,000, costo de ventas 17,000, utilidad del mes 14,580, total activos 77,580, patrimonio al 31 de enero 62,580 y balanza 113,500 contra 113,500). Tus razones deben salir: costo de ventas 44.7 % de las ventas, razón corriente 3.21, prueba del ácido 2.77, margen bruto 55.3 %, margen neto 38.4 % y rotación de inventarios 2.06 veces (14.6 días). En tu proyecto, activos = pasivos + patrimonio al centavo. Sirve para: son las hojas 2 y 3 de tu carpeta (situación financiera y estado de resultados con sus razones) y la base del presupuesto del paso 5.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://unctad.org/system/files/official-document/diaeinf2021d6_es.pdf",
+    "obtenido_con": "q-022",
+    "abierta_con": "pdf",
+    "sin_cuenta": true,
+    "vio": "pág. 106: «Saldo al 31 de diciembre 20X2 3,370(a)» y «TOTAL ACTIVOS 10,970»; pág. 43: «Utilidad del mes 14,580»; pág. 44: «Total activos 77,580» y «Patrimonio al 31 de enero de 20X6 62,580»; pág. 110: balanza «113,500 113,500»",
+    "origen": "copiado de https://unctad.org/system/files/official-document/diaeinf2021d6_es.pdf (págs. 43, 44, 106 y 110, leídas hoy con pdftotext); las razones y porcentajes, calculados con Python (calc2.py)"
+   },
+   "horas": {
+    "estudio": 3.39,
+    "practica": 2.9
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 3,
+   "conceptos": [
+    "c7",
+    "c8"
+   ],
+   "objetivo": "Saber cuánto tienes que vender para no perder: separar costos fijos y variables, calcular el punto de equilibrio y usarlo para decidir.",
+   "recursos": [
+    {
+     "url": "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad2_3.pdf",
+     "tipo": "curso",
+     "titulo": "Fundamentos de negocio · Contabilidad: Cuánto cuesta lo que produces y vendes · Punto de equilibrio",
+     "autor": "Nacional Financiera (NAFIN)",
+     "idioma": "es",
+     "minutos": 3.3,
+     "costo_usd": 0,
+     "tramo": "desde el encabezado «Costos y gastos fijos» (final de la pág. 1) hasta la pág. 3; la distinción costo y gasto de la pág. 1 ya la explican la guía del paso 1 y el manual del paso 2",
+     "por_que": "Agrega: costos y gastos fijos y variables, contribución marginal, la división costos fijos ÷ contribución marginal y la versión con utilidad deseada · Autoridad: pie de la lección «Copyright © Nacional Financiera 2004 / info@nafin.gob.mx» (visto en la misma lección). Es de 2004; los conceptos de punto de equilibrio no cambiaron.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2004 (pie de la lección)"
+     },
+     "obtenido_con": "q-030"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=a18EOpX69o0",
+     "tipo": "video",
+     "titulo": "El PUNTO DE EQUILIBRIO, Domina este tema en 9 Minutos",
+     "autor": "Sustraendo h Economia",
+     "idioma": "es",
+     "minutos": 5.85,
+     "costo_usd": 0,
+     "funcion": "demostracion",
+     "tramo": "3:45 a 9:36 (punto de equilibrio en Excel, cómo leerlo, la gráfica y su uso para decidir, según el índice de capítulos de la descripción); de 0:09 a 3:45 (definición y fórmulas) se salta porque la lección de NAFIN ya lo explica",
+     "por_que": "Agrega: el punto de equilibrio armado en una hoja de cálculo y su gráfica, que la lección de NAFIN no trae · Autoridad: 14,135 vistas observadas hoy en la página del video, publicado el 2024-09-24, 9 min 36 s (visto en la página del video). No vi el video: el tramo sale del índice de capítulos de su descripción.",
+     "senales": {
+      "vistas": 14135,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-09-24"
+     },
+     "obtenido_con": "q-020"
+    }
+   ],
+   "practica": "Haz (~2.5 h): (1) (~0.7 h) Caso de Mary, que vende aguas frescas en un puesto: cada vaso se vende en $25 y le cuesta $9 en fruta, vaso e hielo. Cada mes paga renta del puesto $1,800, sueldo de su ayudante $2,400, gas y hielo fijo $600 y licencia y limpieza $600. Sin abrir la lección calcula: la contribución marginal por vaso, el punto de equilibrio en vasos y en pesos, cuántos vasos debe vender para ganar $4,000 al mes, el nuevo punto de equilibrio si sube el precio a $28 y la utilidad de un mes en que vendió 520 vasos. (2) (~1.3 h) Tu proyecto: con la carpeta de los pasos 1 y 2 clasifica cada salida de tu negocio en fija o variable y escribe el criterio de cada una; calcula tu punto de equilibrio mensual en unidades y en pesos (si vendes varios productos, usa el que más vendes y di cuál); dibuja, en hoja de cálculo o a mano, la gráfica de ingresos totales y costos totales de 0 a 2 veces tu equilibrio; compara tu equilibrio con tus ventas de las 2 semanas multiplicadas por 2; y elige una decisión con su cifra nueva: subir el precio, bajar un costo variable o recortar un gasto fijo. (3) (~0.5 h) Enséñale la hoja a una persona que conozca el negocio y pregúntale si algún costo que marcaste como fijo en realidad cambia con las ventas; anota su respuesta y corrige lo que haga falta. Comprueba: Mary da contribución marginal de $16 por vaso, punto de equilibrio 337.5, o sea 338 vasos ($8,437.50 en pesos; $8,450 con los 338 vasos enteros), 588 vasos para ganar $4,000 al mes, 285 vasos de equilibrio con el precio en $28 y utilidad de $2,920 con 520 vasos. En tu proyecto, ingresos − costos variables − costos fijos en tu punto de equilibrio da 0 (con una unidad de margen por el redondeo) y en tu gráfica la línea de ingresos cruza la de costos totales justo en ese punto. Sirve para: es la hoja 4 de tu carpeta y fija la cifra mínima de ventas que usarás en el presupuesto del paso 5.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python (calc2.py): fijos 1,800+2,400+600+600 = 5,400; contribución 25−9 = 16; 5,400/16 = 337.5; 5,400/(16/25) = 8,437.5; (5,400+4,000)/16 = 587.5; 5,400/19 = 284.2; 520×16−5,400 = 2,920"
+   },
+   "horas": {
+    "estudio": 0.2,
+    "practica": 2.5
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 3,
+   "conceptos": [
+    "c9",
+    "c10"
+   ],
+   "objetivo": "Saber si tu negocio podría tributar en el RESICO de personas físicas y estimar su impuesto mensual con la tabla, para ver cuánto pesa frente a tu utilidad.",
+   "recursos": [
+    {
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/855004/El_ABC_personas_contribuyentes.pdf",
+     "tipo": "libro",
+     "titulo": "El ABC para personas contribuyentes. Manual de Orientación Tributaria (2.ª edición)",
+     "autor": "Procuraduría de la Defensa del Contribuyente (Prodecon)",
+     "idioma": "es",
+     "minutos": 12.3,
+     "costo_usd": 0,
+     "tramo": "págs. 21 y 22 (RFC y domicilio fiscal), 32 (constancia de situación fiscal), 40 y 43 a 47 (qué es un régimen, actividades empresariales y profesionales, RIF y RESICO de personas físicas con su tabla mensual); palabras ÷ 200. Se salta el resto: contribuciones, historia, regímenes de personas morales, salarios y otros ingresos",
+     "por_que": "Agrega: qué es el RFC, el régimen de actividades empresariales y el RESICO de personas físicas (quién entra, quién no y la tabla de tasas mensuales con la retención de 1.25 %) · Autoridad: © Procuraduría de la Defensa del Contribuyente, segunda edición, agosto de 2023 (visto en la pág. 3 del PDF); alojado en gob.mx. Es de 2023: las tasas y los límites deben confirmarse en sat.gob.mx.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-08 (pág. 3 del PDF)"
+     },
+     "obtenido_con": "q-025"
+    }
+   ],
+   "practica": "Haz (~2 h): (1) (~0.9 h) Tres personas quieren saber si pueden tributar en el RESICO de personas físicas: Ana vende abarrotes y el año pasado ingresó $1,200,000; Beto es socio de una persona moral y además vende por su cuenta; Carla tiene un taller que el año pasado ingresó $4,000,000. Con las págs. 45 y 47 del manual decide quién sí y quién no, y por qué. Luego, con la tabla para pagos mensuales de la pág. 46, calcula el impuesto de Rosa, diseñadora independiente, en cuatro meses con ingresos de $18,400, $42,000, $76,500 y $120,000 (sin IVA); calcula también cuánto le retendría un cliente que sea persona moral si le paga $20,000 sin IVA, y el impuesto de enero de Muebles AnaSofi (Ejercicio 2.1 del paso 2) si fuera una persona física en RESICO y hubiera cobrado en enero las ventas completas de 38,000, y qué % de su utilidad del mes es ese impuesto. (2) (~1.1 h) Tu proyecto: escribe con las págs. 45 y 47 si tu negocio podría tributar en RESICO y por qué; pasa las ventas de tus 2 semanas del paso 1 a una cifra mensual (multiplica por 2 y di si ese mes es típico), calcula su impuesto mensual con la tabla, compáralo con la utilidad de tu estado de resultados del paso 2 (¿qué % de la utilidad se iría en impuesto?) y con tu punto de equilibrio del paso 3 (¿cuánto impuesto pagarías si apenas llegas al equilibrio?). Comprueba: abre https://www.gob.mx/cms/uploads/attachment/file/855004/El_ABC_personas_contribuyentes.pdf y confirma en la pág. 46 la tasa de cada renglón y la retención. Debes obtener: Ana sí (ingresó menos de $3,500,000, pág. 45); Beto no (los socios de personas morales no pueden, pág. 47); Carla no (el año pasado pasó de $3,500,000, pág. 45); Rosa: enero 1.00 % = $184.00, febrero 1.10 % = $462.00, marzo 1.50 % = $1,147.50 y abril 2.00 % = $2,400.00; retención de la persona moral: 1.25 % de $20,000 = $250.00; Muebles AnaSofi, con las ventas de 38,000 cobradas completas: 38,000 × 1.10 % = $418.00, el 2.9 % de su utilidad de 14,580. En tu proyecto, la tasa que escribiste debe estar en un renglón de esa tabla y el impuesto es ingresos del mes × tasa, sin restar gastos. Es una estimación para aprender, no asesoría fiscal: la tabla es de un manual de agosto de 2023 y antes de inscribirte debes confirmar tasas y requisitos vigentes en sat.gob.mx. Sirve para: es la hoja 5 de tu carpeta y una línea del presupuesto del paso 5.",
+   "chequeo": {
+    "tipo": "dato_conocido",
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/855004/El_ABC_personas_contribuyentes.pdf",
+    "obtenido_con": "q-025",
+    "abierta_con": "pdf",
+    "sin_cuenta": true,
+    "vio": "pág. 46: «Tabla para pagos mensuales Monto Tasa aplicable $25,000.00 1.00% $50,000.00 1.10% $83,333.33 1.50% $208,333.33 2.00% $3,500,000.00 2.50%» y «aplicar la tasa del 1.25% al monto del pago que te realicen, sin considerar el IVA»",
+    "origen": "tasas copiadas de la tabla de la pág. 46; importes calculados con Python (calc2.py): 18,400×1% = 184.00; 42,000×1.1% = 462.00; 76,500×1.5% = 1,147.50; 120,000×2% = 2,400.00; 20,000×1.25% = 250.00; 38,000×1.1% = 418.00; 418/14,580 = 2.9 %"
+   },
+   "horas": {
+    "estudio": 0.21,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 4,
+   "conceptos": [
+    "c11",
+    "c12"
+   ],
+   "objetivo": "Presupuestar tres meses de tu negocio sin plantilla y entregar la carpeta completa a una persona que pueda leerla sola.",
+   "recursos": [
+    {
+     "url": "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad3_1.pdf",
+     "tipo": "curso",
+     "titulo": "Fundamentos de negocio · Contabilidad: El ABC de los presupuestos",
+     "autor": "Nacional Financiera (NAFIN)",
+     "idioma": "es",
+     "minutos": 5.7,
+     "costo_usd": 0,
+     "tramo": "lección completa, 3 páginas",
+     "por_que": "Agrega: qué es un presupuesto, el periodo que cubre, presupuesto maestro, de operación y financiero, y sus ventajas y límites · Autoridad: pie de la lección «Copyright © Nacional Financiera 2004 / info@nafin.gob.mx» (visto en la misma lección).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2004 (pie de la lección)"
+     },
+     "obtenido_con": "q-031"
+    }
+   ],
+   "practica": "Haz (~2.8 h): (1) (~1.5 h) Sin plantilla ni ejemplo, diseña tú el presupuesto de tu negocio para los próximos 3 meses: decide las columnas, el supuesto de ventas de cada mes y por qué, y qué salidas fijas, variables e impuesto incluyes, partiendo de tus 2 semanas del paso 1, tu punto de equilibrio del paso 3 y tu ISR estimado del paso 4; agrega una columna «real» vacía para llenarla al cerrar cada mes y el efectivo inicial y final de cada mes con la lógica del flujo de efectivo del paso 1. Antes de entregarlo, escribe en un papel y guárdalo tus tres respuestas: tu saldo de las 2 semanas del paso 1, tu punto de equilibrio del paso 3 y el mes de tu presupuesto con menos efectivo final. (2) (~0.6 h) Arma la carpeta de 6 hojas: 1 registro y flujo (paso 1), 2 situación financiera y estado de resultados con sus razones (paso 2), 3 punto de equilibrio (paso 3), 4 ISR estimado (paso 4), 5 presupuesto, 6 reflexión de 5 líneas: qué aprendiste, qué cifra te sorprendió, qué cambiarías en el negocio este mes y cómo llevarás las cuentas la próxima vez. (3) (~0.7 h) Entrega: reúnete 30 a 45 min con una persona de confianza (o con el dueño del negocio, si no eres tú), entrégale la carpeta sin explicarla y pídele que conteste por escrito, mirando solo la carpeta: ¿ganó o perdió el negocio en las 2 semanas y cuánto?, ¿cuánto hay que vender al mes para no perder?, ¿en qué mes del presupuesto queda menos efectivo? Comprueba: la persona acierta las tres respuestas que tú escribiste en el papel sin que le expliques nada; en la que falle, reescribe esa hoja hasta que alguien más pueda contestar solo y anota qué cambiaste. Sirve para: es la entrega final de tu carpeta al dueño del negocio y a quien la revisa, con el presupuesto como hoja 5 y tu reflexión como hoja 6.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.09,
+    "practica": 2.8
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "separar salidas personales y del negocio",
+    "costo frente a gasto",
+    "tabla de entradas y salidas y saldo",
+    "flujo de efectivo con efectivo de la semana anterior"
+   ],
+   "visto_en": [
+    "paso 1 · gob.mx, págs. 26 (puntos 2 y 3), 27 a 28 (ejemplos), 29 a 30 (tablas SEMANA 1 y 2) y 31 a 33 (flujo)"
+   ],
+   "pide": "El caso de Lalo solo suma y resta (inventado, con las definiciones de la pág. 26); la práctica copia las tablas de las págs. 29, 30 y 33, que abrí hoy en el PDF. No pide cuentas ni herramientas fuera del recurso."
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "activos corrientes y no corrientes, pasivos, patrimonio",
+    "ecuación contable",
+    "cuentas T, libro diario y libro mayor",
+    "transferencias electrónicas, retiros y depreciación",
+    "cuentas por cobrar e inventarios con costo de ventas",
+    "análisis vertical y razones: razón corriente, prueba del ácido, margen bruto y neto, rotación de inventarios"
+   ],
+   "visto_en": [
+    "paso 2 · UNCTAD 2.3 a 2.5 (págs. 24 a 26)",
+    "2.6 y 2.6.2 (págs. 27 y 28)",
+    "ejemplos 2.1 a 2.3 (págs. 28 a 35)",
+    "2.7.2 a 2.7.4 (págs. 37 y 38)",
+    "3.2.2, 3.2.4 y 3.2.5 (págs. 51 a 58)",
+    "ejemplos 1.1 y 1.2 del costo de ventas (págs. 8 a 13)",
+    "4.1.2 a 4.1.3 (págs. 83 a 91)",
+    "paso 1 · registro de 2 semanas para la parte del proyecto"
+   ],
+   "pide": "Ejercicio 1.1 (pág. 17): 7 partidas de Cristina Duque, estado de situación financiera y patrimonio. Ejercicio 2.1 (pág. 40): 8 transacciones de enero, mayor y diario, balanza de comprobación, estado de resultados y situación financiera, ignorando el asiento de cierre. Los abrí hoy: usan solo lo del tramo (compra con crédito, retiros, depreciación de una furgoneta a 5 años, clientes que deben, inventario final). No uso el Ejercicio 2.2 ni el 1.2."
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "costos y gastos fijos y variables",
+    "contribución marginal",
+    "punto de equilibrio en unidades y en pesos, y con utilidad deseada",
+    "hoja de cálculo para la gráfica",
+    "estado de resultados del paso 2"
+   ],
+   "visto_en": [
+    "paso 3 · NAFIN 2_3, desde «Costos y gastos fijos» hasta la fórmula con utilidad deseada (págs. 2 y 3)",
+    "paso 3 · video de punto de equilibrio, 3:45 a 9:36 (índice de la descripción)",
+    "paso 2 · estado de resultados (UNCTAD, págs. 6 a 13 y 43)"
+   ],
+   "pide": "El caso de Mary solo usa suma, resta, multiplicación y división con los datos escritos en la práctica. La gráfica pide una hoja de cálculo o papel; no hay recurso que enseñe una hoja de cálculo, el video solo lo muestra en su tramo, y por eso la gráfica se acepta a mano."
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "RFC y régimen fiscal",
+    "límite de ingresos y quién no puede tributar en RESICO",
+    "tabla de tasas mensuales por monto",
+    "retención de 1.25 % de personas morales",
+    "utilidad del estado de resultados y punto de equilibrio"
+   ],
+   "visto_en": [
+    "paso 4 · Prodecon, págs. 21 y 22, 40, 43 a 47",
+    "paso 2 · estado de resultados y Ejercicio 2.1 (UNCTAD, págs. 43 y 44)",
+    "paso 3 · punto de equilibrio de la carpeta"
+   ],
+   "pide": "No pide entrar al portal del SAT ni crear cuenta o firma electrónica: solo la tabla de la pág. 46. «Sin considerar deducciones» está en la pág. 46: «El cálculo mensual y anual del impuesto se realizara considerando el monto total de los ingresos obtenidos en el periodo mensual o en el ejercicio sin considerar deducciones, incluidas las de tipo personal»."
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "presupuesto de ventas, de operación y financiero",
+    "supuestos escritos",
+    "flujo de efectivo",
+    "punto de equilibrio y ISR estimado",
+    "una persona que lea la carpeta"
+   ],
+   "visto_en": [
+    "paso 5 · NAFIN 3_1 (págs. 1 a 3)",
+    "paso 1 · flujo de efectivo (gob.mx, págs. 31 a 33)",
+    "paso 3 · punto de equilibrio",
+    "paso 4 · ISR mensual"
+   ],
+   "pide": "El presupuesto se diseña sin plantilla: la lección da la idea (presupuesto de ventas, de operación y financiero) pero no una tabla; la práctica pide decidir las columnas y escribir el supuesto de ventas. Conseguir a la persona y hacer la sesión está contado en la práctica (30 a 45 min)."
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "Guía gob.mx págs. 26 a 33",
+   "ideas": [
+    "registro de entradas y salidas",
+    "separar lo personal",
+    "costo frente a gasto",
+    "flujo de efectivo semanal"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: es el primer recurso"
+  },
+  {
+   "paso": 2,
+   "recurso": "Manual UNCTAD",
+   "ideas": [
+    "qué es la contabilidad y sus usuarios (1.1 a 1.3)",
+    "estado de situación financiera y de resultados (1.5 a 1.6)",
+    "hoja de trabajo (1.7)",
+    "ecuación contable, cuentas, libro mayor (2.1 a 2.6)",
+    "depreciación y retiros (2.7)",
+    "cuentas por cobrar e inventarios (3.2.2 y 3.2.4)",
+    "pasivos, impuestos y patrimonio (3.3 y 3.4)",
+    "reconocimiento de ingresos (3.5.1)",
+    "análisis y razones (4.1)"
+   ],
+   "ya_explicadas": [
+    "separar lo personal de lo del negocio (1.4, pág. 4): lo explica la pág. 26 de la guía del paso 1",
+    "registrar entradas y salidas y calcular la ganancia (1.6, parcial): lo hizo el paso 1"
+   ],
+   "accion": "tramo recortado: se salta 1.4 (pág. 4) y se saltan las págs. 17 a 22 (ejercicios 1.1 a 1.3 salvo el 1.1 que es la práctica) y 40 a 49 (ejercicios de Módulo 2 salvo el 2.1); 1.6 queda porque introduce el estado de situación financiera y el de resultados, que el paso 1 no explicó"
+  },
+  {
+   "paso": 3,
+   "recurso": "NAFIN lección 2_3 (punto de equilibrio)",
+   "ideas": [
+    "costos y gastos fijos y variables",
+    "contribución marginal",
+    "punto de equilibrio en pesos y en unidades",
+    "punto de equilibrio con utilidad deseada"
+   ],
+   "ya_explicadas": [
+    "costo frente a gasto, y costo de ventas en la empresa comercial (pág. 1 de la lección): ya en la guía del paso 1 (pág. 26) y el manual del paso 2 (págs. 6 a 13)"
+   ],
+   "accion": "tramo recortado a partir de «Costos y gastos fijos» para saltar esa parte"
+  },
+  {
+   "paso": 3,
+   "recurso": "Video El punto de equilibrio en 9 minutos",
+   "ideas": [
+    "definición y fórmulas (0:09 a 3:45)",
+    "punto de equilibrio en Excel (3:45)",
+    "cómo leerlo (5:12)",
+    "la gráfica (6:57)",
+    "decisiones (8:23)"
+   ],
+   "ya_explicadas": [
+    "definición y fórmulas en unidades y en pesos: ya en la lección de NAFIN"
+   ],
+   "accion": "tramo recortado a 3:45 a 9:36; según el índice de la descripción, no vi el video"
+  },
+  {
+   "paso": 4,
+   "recurso": "Prodecon, El ABC para personas contribuyentes (págs. 21, 22, 32, 40, 43 a 47)",
+   "ideas": [
+    "RFC y domicilio fiscal",
+    "constancia de situación fiscal",
+    "qué es un régimen fiscal",
+    "actividades empresariales y profesionales",
+    "RIF",
+    "RESICO de personas físicas: quién entra, tabla mensual, retención de 1.25 %"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: no repite nada de los pasos 1 a 3; se dejan fuera las págs. 1 a 20, 23 a 31, 33 a 39, 41, 42 y 48 en adelante porque no sirven a la práctica"
+  },
+  {
+   "paso": 5,
+   "recurso": "NAFIN lección 3_1 (ABC de los presupuestos)",
+   "ideas": [
+    "qué es un presupuesto",
+    "periodo",
+    "presupuesto maestro, de operación y financiero",
+    "ventajas y límites"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: el manual de la UNCTAD tiene 4.2.1 Presupuestos (págs. 94 a 96) pero no está en el tramo del paso 2, justamente para no repetir"
+  }
+ ],
+ "horas_totales": 16.49,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "contabilidad básica para emprendedores curso gratis ecuación contable activo pasivo capital",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://platzi.com/cursos/financiera-startups/principio-financiero-usos-y-fuentes/",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Negocios/Emprendimiento/Libro%3A_Emprendimiento_(OpenStax)/09%3A_Finanzas_y_Contabilidad_Emprendedoras/9.03%3A_Conceptos_b%C3%A1sicos_de_contabilidad_para_emprendedores",
+    "https://edutin.com/sh-11277",
+    "https://www.mygreatlearning.com/academy/learn-for-free/courses/introduccion-a-la-contabilidad-financiera",
+    "https://cursa.app/es/contabilidad",
+    "https://opencourser.com/course/1l2d3g/introduccion-a-la-contabilidad-comienza-tu-emprendimiento",
+    "https://alison.com/es/curso/introduccion-a-la-contabilidad-empresarial",
+    "https://edutin.com/curso-de-Contabilidad-basica-2308",
+    "https://www.skillshare.com/classes/Accounting-in-Only-ONE-Hour-Learn-all-3-Financials-Cash-Flow-Balance-Sheet-Income-Statement/23702470",
+    "https://alison.com/es/curso/contabilidad-basica",
+    "https://alison.com/es/curso/principios-basicos-de-contabilidad",
+    "https://www.guru99.com/es/accounting.html",
+    "https://cursa.app/es/curso-gratis/contabilidad-basico-jac",
+    "https://www.goconqr.com/es/curso/94400/contabilidad-basica",
+    "https://cursa.app/es/curso-gratis/contabilidad-basica-para-principiantes-egdi"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "OpenStax Principios de contabilidad volumen 1 contabilidad financiera español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/details/books/principles-financial-accounting",
+    "https://openstax.org/books/principles-financial-accounting/pages/index",
+    "https://openstax.org/books/principles-financial-accounting/pages/preface",
+    "https://openstax.org/books/principles-financial-accounting/pages/1-why-it-matters",
+    "https://openstax.org/books/principles-financial-accounting/pages/1-multiple-choice",
+    "https://openstax.org/books/principles-financial-accounting/pages/7-key-terms",
+    "https://openstax.org/books/principles-financial-accounting/pages/chapter-3",
+    "https://openstax.org/books/principles-financial-accounting/pages/3-exercise-set-a",
+    "https://openstax.org/books/principles-financial-accounting/pages/13-key-terms",
+    "https://openstax.org/books/principles-financial-accounting/pages/3-key-terms"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "contabilidad básica desde cero partida doble cargos y abonos libro diario libro mayor",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=aAR3h3H-SKo",
+    "https://www.youtube.com/watch?v=XfoHLDoq5q0",
+    "https://www.youtube.com/playlist?list=PLskJ0PdP0U_lzeilylLDrIMJGT7e19QdY",
+    "https://www.youtube.com/watch?v=viDFv-2-9Js",
+    "https://www.youtube.com/watch?v=Z4J6RWBUckg",
+    "https://www.youtube.com/watch?v=Q__ZRAHosgo",
+    "https://www.youtube.com/watch?v=_uB8bvzX1ww",
+    "https://www.youtube.com/watch?v=tMR0oTHeuP4",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=I1B2UFKfhS0",
+    "https://www.youtube.com/watch?v=esorTE4PILE"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "https://espanol.libretexts.org/Bookshelves/Negocio/Negocios/Emprendimiento/Libro%3A_Emprendimiento_(OpenStax)/09%3A_Finanzas_y_Contabilidad_Emprendedoras/9.03%3A_Conceptos_b%C3%A1sicos_de_contabilidad_para_emprendedores",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Negocios/Emprendimiento/Libro%3A_Emprendimiento_(OpenStax"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "libretexts español Principios de contabilidad financiera libro estados financieros transacciones",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://espanol.libretexts.org/Negocio/Contabilidad/Libro:_Contabilidad_Financiera_(Lumen)/02:_Principios_y_pr%C3%A1cticas_contables/2.05:_Estados_Financieros",
+    "https://espanol.libretexts.org/Negocio/Contabilidad/Libro:_Principios_de_Contabilidad_Financiera_(Jonick)/01:_Ciclo_Contable_para_el_Negocio_de_Servicios_-_Base_de_Efectivo/1.04:_Estados_Financieros",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_(OpenStax)/03%3A_An%C3%A1lisis_y_Registro_de_Transacciones/3.06%3A_Preparar_un_saldo_de_prueba/3.6.00%3A_Resumen",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Finanzas/Finanzas_Individuales/03:_Estados_Financieros/3.02:_Cuentas_y_Estados_Financieros",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Negocios/Negocio_Introductorio/Libro%3A_Introduccion_a_los_Negocios_(OpenStax)/14%3A_Uso_de_la_informaci%C3%B3n_financiera_y_la_contabilidad/14.04%3A_Procedimientos_b%C3%A1sicos_de_contabilidad",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Principios_de_Contabilidad_Financiera_(Jonick)/01%3A_Ciclo_Contable_para_el_Negocio_de_Servicios_-_Base_de_Efectivo/1.03%3A_La_Mec%C3%A1nica_del_Proceso_Contable",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Negocios/Negocio_Introductorio/Libro%3A_Introduccion_a_los_Negocios_(Lumen)/16%3A_Contabilidad_y_Finanzas/16.03%3A_Estados_Financieros_Clave",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Negocios/Negocio_Introductorio/Libro%3A_Introduccion_a_los_Negocios_(Lumen)/16%3A_Contabilidad_y_Finanzas/16.07%3A_Armarlo-_Contabilidad_y_Finanzas",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_(Lumen)/16%3A_Inversi%C3%B3n_en_Acciones/16.04%3A_Estados_Financieros_Consolidados",
+    "https://espanol.libretexts.org/Negocio/Contabilidad/Libro:_La_contabilidad_en_el_mundo_de_las_finanzas/04:_%C2%BFC%C3%B3mo_acumula_y_organiza_una_organizaci%C3%B3n_la_informaci%C3%B3n_necesaria_para_elaborar_estados_financieros%3F/4.01:_El_papel_esencial_del_an%C3%A1lisis_de_transacciones"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "contabilidad básica apuntes universidad libro PDF ejercicios resueltos balance general estado de resultados UNAM Facultad de Contaduría",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ru.cuautitlan.unam.mx/retrieve/cba86b00-1c27-42a6-8586-5301d3519e33",
+    "https://www.economia.unam.mx/suayed/20271/Dosificacion1/0212-9121.pdf",
+    "https://planes-trabajo.fca.unam.mx/pdf/2132/8151/ED",
+    "https://www.economia.unam.mx/suayed/20271/Dosificacion1/0212-9123.pdf",
+    "https://planes-trabajo.fca.unam.mx/pdf/2132/8172/ED",
+    "https://planes-trabajo.fca.unam.mx/pdf/2123/8121/ED",
+    "https://planes-trabajo.fca.unam.mx/pdf/2123/8124/ED",
+    "https://www.economia.unam.mx/suayed/20271/Dosificacion1/0212-9122.pdf",
+    "https://planes-trabajo.fca.unam.mx/pdf/2223/9202/SA",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000028155/3/0028155.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000035966/3/0035966.pdf",
+    "https://www.cuautitlan.unam.mx/licenciaturas/informatica/descargas/semestre2/contabilidad.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000332632/3/0332632.pdf",
+    "https://planes-trabajo.fca.unam.mx/pdf/1158/9102/SA",
+    "https://www.economia.unam.mx/suayed/20271/Dosificacion1/0212-9125.pdf",
+    "https://planes-trabajo.fca.unam.mx/pdf/1243/9251/SA",
+    "https://planes-trabajo.fca.unam.mx/pdf/2123/9101/SA?plan=2024",
+    "https://planes-trabajo.fca.unam.mx/pdf/2132/8152/ED?plan=2024",
+    "https://dgire.unam.mx/images/planes/lic/48/1165.pdf"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "MOOC introducción a la contabilidad gratuito universidad lecciones sin registro español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://alison.com/es/continuar/cursos/2535",
+    "https://alison.com/es/curso/introduccion-a-la-contabilidad-y-metodos-contables",
+    "https://alison.com/es/curso/introduccion-a-la-contabilidad-financiera",
+    "https://alison.com/es/curso/introduccion-a-la-contabilidad-empresarial",
+    "https://edx.org/es/course/fundamentos-de-informacion-financiera-y-contable",
+    "https://www.edx.org/es/es/aprende/contaduria",
+    "https://alison.com/es/curso/educacion-gerencial-contabilidad",
+    "https://www.coursera.org/lecture/contabilidad-financiera/7-algunos-ejemplos-seguros-pagados-por-anticipado-intereses-devengados-y-G5bIS",
+    "https://alison.com/es/continuar/cursos/599",
+    "https://www.coursera.org/fr-FR/learn/contabilidad-emprendimiento",
+    "https://www.coursera.org/lecture/contabilidad-financiera/2-resumen-de-la-semana-2-BFAKH",
+    "https://www.mooc-list.com/course/contabilidad-para-no-contadores-coursera",
+    "https://www.coursera.org/learn/contabilidad-financiera/paidmedia",
+    "https://alison.com/es/curso/gestion-educacion-contabilidad",
+    "https://alison.com/es/curso/educacion-en-gestion-contabilidad",
+    "https://hotmart.com/es/marketplace/productos/introduccion-a-la-contabilidad-fundamentos-para-jovenes-y-adultos/B100588770T",
+    "https://dev8.alison.com/es/curso/introduccion-a-la-contabilidad-de-caja",
+    "https://alison.com/es/curso/introduccion-a-los-conceptos-de-contabilidad-financiera-para-la-toma-de-decisiones",
+    "https://alison.com/es/curso/contabilidad-basica"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "libro Contabilidad Financiera OpenStax LibreTexts español Capítulo 2 Introducción a los estados financieros Capítulo 3 Análisis y registro de transacciones",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://espanol.libretexts.org/Negocio/Contabilidad/Libro:_Contabilidad_Financiera_(OpenStax)/02:_Introducci%C3%B3n_a_los_Estados_Financieros",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_(OpenStax)/02%3A_Introducci%C3%B3n_a_los_Estados_Financieros/2.00%3A_Preludio_a_los_Estados_Financieros",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_(OpenStax)/02%3A_Introducci%C3%B3n_a_los_Estados_Financieros/2.04%3A_Resumen",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_(OpenStax)/02%3A_Introducci%C3%B3n_a_los_Estados_Financieros/2.01%3A_Describir_el_estado_de_resultados%2C_el_estado_de_patrimonio_neto_del_propietario%2C_el_balance_general_y_el_estado_de_flujos_de_efectivo%2C_y_c%C3%B3mo_se_interrelacionan",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro:_Contabilidad_Financiera_(OpenStax)/02:_Introducci%C3%B3n_a_los_Estados_Financieros/2.03:_Preparar_un_Estado_de_Resultados,_Estado_de_Patrimonio_del_Propietario_y_Balance_General",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro:_Contabilidad_Financiera_(OpenStax)",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_(OpenStax)/02%3A_Introducci%C3%B3n_a_los_Estados_Financieros/2.05%3A_Preguntas_de_pr%C3%A1ctica",
+    "https://espanol.libretexts.org/Negocio/Contabilidad/Libro:_Contabilidad_Financiera_(Lumen)/02:_Principios_y_pr%C3%A1cticas_contables/2.05:_Estados_Financieros",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_(Lumen)/02%3A_Principios_y_pr%C3%A1cticas_contables/2.08%3A_Ejercicios-_Unidad_2"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "curso completo contabilidad básica playlist universidad clase 1 qué es la contabilidad activo pasivo patrimonio",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=iBYKUwOvQnc",
+    "https://www.youtube.com/watch?v=RjUGi6ECSc4&vl=es",
+    "https://www.youtube.com/watch?v=KRgnxIMBETw",
+    "https://www.youtube.com/watch?v=OWnBrJ7cYi0",
+    "https://www.youtube.com/watch?v=1JWiUfc16K8",
+    "https://www.youtube.com/watch?v=xaoeoWdMMVM",
+    "https://www.youtube.com/watch?v=oTLf4wtpYyw",
+    "https://www.youtube.com/watch?v=4vjNTXzZ8BQ",
+    "https://www.youtube.com/watch?v=sANzL9dO7pw",
+    "https://www.youtube.com/watch?v=RzUYFut3tl0"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "RESICO régimen simplificado de confianza personas físicas ingresos hasta 3.5 millones tasas SAT",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.gob.mx/sat/prensa/requisitos-y-obligaciones-para-personas-fisicas-que-busquen-permanecer-en-el-resico-003-2024",
+    "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf",
+    "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-1-RMF-2026_DOF-28122025.pdf",
+    "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-2-RMF-2026_DOF-28122025.pdf",
+    "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo_29_RMF2026-09012026.pdf",
+    "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rfa/rfa/RFA2026_17022026.pdf",
+    "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Primera-Modificacion-Anexo-2-DOF-17072026.pdf",
+    "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo_3_RMF2026-09012026.pdf",
+    "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo_24_RMF2026-13012026.pdf",
+    "https://dof.gob.mx/2025/SHCP/SHCP_281225_02.pdf"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro:_Contabilidad_Financiera_(OpenStax)",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/00%3A_Materia_Frontal",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/01%3A_Papel_de_la_Contabilidad_en_la_Sociedad",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/02%3A_Introducci%C3%B3n_a_los_Estados_Financieros",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/03%3A_An%C3%A1lisis_y_Registro_de_Transacciones",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/04%3A_El_Proceso_de_Ajuste",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/05%3A_Completar_el_Ciclo_Contable",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/06%3A_Transacciones_de_Merchandising",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/07%3A_Sistemas_de_Informaci%C3%B3n_Contable",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/08%3A_Fraude%2C_Controles_Internos_y_Efectivo",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/09%3A_Contabilidad_de_Cuentas_por_Cobrar",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/10%3A_Inventario",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/11%3A_Activos_a_largo_plazo",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/12%3A_Pasivos_corrientes",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/13%3A_Pasivos_a_largo_plazo",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/14%3A_Contabilidad_Corporativa",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/15%3A_Contabilidad_de_Asociaciones",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/16%3A_Estado_de_Flujos_de_Efectivo",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/zz%3A_Volver_Materia"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_(OpenStax)/02%3A_Introducci%C3%B3n_a_los_Estados_Financieros/2.05%3A_Preguntas_de_pr%C3%A1ctica",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-013",
+   "consulta": "Capacítate para el empleo curso contabilidad básica emprendedores contabilidad para tu negocio",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://capacitateparaelempleo.org/cursos/view/167",
+    "https://fundacioncarlosslim.org/capacitate-para-el-empleo-ofrece-el-curso-contabilidad-empresarial/",
+    "https://fundacioncarlosslim.org/curso-gratis-aprende-las-bases-de-la-contabilidad-que-se-aplican-en-una-empresa/",
+    "https://fundacioncarlosslim.org/capacitate-para-el-empleo-ofrece-el-curso-auxiliar-contable/",
+    "https://fundacioncarlosslim.org/contabilidad-empresarial-capacitate-empleo/",
+    "https://fundacioncarlosslim.org/conoce-los-cursos-sobre-administracion-y-finanzas-de-la-plataforma-capacitate-para-el-empleo/",
+    "https://fundacioncarlosslim.org/capacitate-empleo-contabilidad-empresarial/",
+    "https://fundacioncarlosslim.org/empleo/",
+    "https://fundacioncarlosslim.org/capacitate-empleo-calcular-inversion/",
+    "https://fundacioncarlosslim.org/conoce-los-mas-de-125-cursos-gratuitos-que-ofrece-capacitate-para-el-empleo/"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "estado de resultados y balance general para pequeños negocios emprendedores guía gratuita México utilidad ingresos egresos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Finanzas/finanzas1_1.pdf",
+    "https://sifide.gob.mx/transparencia/hv/pim/2019/Manualdenegocios.pdf",
+    "https://www.sat.gob.mx/minisitio/DeclaracionAnual/Empresas/documentos/GuiaLlenado_EstadosFinancieros.pdf",
+    "http://www.contactopyme.gob.mx/guiasempresariales/guias.asp?g=8&s=10&sg=48",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad1_3.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/320350/GuiaParaHacerCrecerMiNegocio.pdf",
+    "https://www.zapopan.gob.mx/wp-content/uploads/2012/12/Manual-del-emprendedor.pdf",
+    "https://cedemun.michoacan.gob.mx/wp-content/uploads/2018/03/Gu%C3%ADa-para-Elaboraci%C3%B3n-de-Plan-de-Negocio.pdf",
+    "https://practicas.siatlaxcala.gob.mx/app/profitable-businesses-mexico-guide.html",
+    "http://ime.edomex.gob.mx/desarrollo-un-plan-negocio"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "punto de equilibrio costos fijos variables margen de contribución ejemplo resuelto libro contabilidad administrativa",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Gerencial_(OpenStax)/03%3A_An%C3%A1lisis_de_costo-volumen-beneficio/3.03%3A_Calcular_un_punto_de_equilibrio_en_unidades_y_d%C3%B3lares",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Negocios/Negocio_Introductorio/Libro%3A_Introduccion_a_los_Negocios_(Lumen)/16%3A_Contabilidad_y_Finanzas/16.04%3A_El_punto_de_equilibrio",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Principios_de_Contabilidad_Gerencial_(Jonick)/05%3A_An%C3%A1lisis_de_ganancias_de_volumen_de_costos/5.03%3A_Punto_de_equilibrio",
+    "https://espanol.libretexts.org/Negocio/Contabilidad/Libro:_Contabilidad_Gerencial_(Lumen)/05:_Comportamiento_de_costos_y_an%C3%A1lisis_costo-volumen-beneficio/5.07:_Punto_de_ruptura_%E2%80%94_par_para_un_solo_producto",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Gerencial_(Lumen)/05%3A_Comportamiento_de_costos_y_an%C3%A1lisis_costo-volumen-beneficio/5.08%3A_Punto_de_equilibrio_para_m%C3%BAltiples_productos",
+    "https://espanol.libretexts.org/Bookshelves/Vocacional/Produccion_de_alimentos_servicio_y_artes_culinarias/Introducci%C3%B3n_a_la_Producci%C3%B3n_y_Servicio_de_Alimentos_(Egan)/05%3A_Planeaci%C3%B3n_para_Negocios_Rentables/5.01%3A_An%C3%A1lisis_de_costo-volumen_de_ganancias_(CVP)_y_punto_de_equilibrio",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Negocios/Emprendimiento/Libro:_Emprendimiento_(OpenStax)/09:_Finanzas_y_Contabilidad_Emprendedoras/9.04:_Desarrollo_de_estados_financieros_y_proyecciones_de_startups",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Gerencial/06%3A_%C2%BFSe_utiliza_el_an%C3%A1lisis_costo-volumen-beneficio_para_la_toma_de_decisiones/6.03%3A_An%C3%A1lisis_de_costo-volumen-beneficio_para_empresas_de_m%C3%BAltiples_productos_y_servicios",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Negocios/Negocio_Introductorio/Libro:_Explorando_negocios/10:_Dise%C3%B1o_y_Desarrollo_de_Productos/10.06:_An%C3%A1lisis_de_punto_de_equilibrio",
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Principios_de_Contabilidad_Gerencial_(Jonick)/05%3A_An%C3%A1lisis_de_ganancias_de_volumen_de_costos/5.02%3A_An%C3%A1lisis_de_ganancias_por_volumen_de_costos_(CVP)"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad1_3.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-017",
+   "consulta": "Nafin capacitación Fundamentos de negocio Contabilidad módulos curso en línea gratuito emprendedores",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.nafin.com/portalnf/content/herramientas-negocio/fundamentos_negocio.html",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad1_1.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad1_2.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad1_3.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad4_2.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad1_4.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad3_2.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad5_1.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad4_3.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad1_6.pdf"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "TUTO CONTABLE Curso de CONTABILIDAD BÁSICA PARA PRINCIPIANTES VIDEO partida doble cuentas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=PySbjqcTuI0",
+    "https://www.youtube.com/watch?v=GKQ55jZpUgI",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=uraMP48t0us",
+    "https://www.youtube.com/watch?v=mTgCWSxWLZU&vl=es-419",
+    "https://www.youtube.com/watch?v=tgTXgCAnAqo",
+    "https://youtube.com/watch?pp=0gcJCccJAYcqIYzv&v=mTgCWSxWLZU",
+    "https://www.youtube.com/playlist?list=PL0hESrFXSaJKCGdLvlemcao7nSmXJ2uJ9",
+    "https://www.youtube.com/watch?v=HHOVUFtmLOg",
+    "https://www.youtube.com/watch?v=KeFBeii2b3I",
+    "https://www.youtube.com/watch?v=kdO09Ql9jiQ&vl=es-419"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "estado de resultados y balance general para emprendedores pequeño negocio ejemplo paso a paso utilidad neta flujo de efectivo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=VQOoXuTRFEk",
+    "https://www.youtube.com/watch?v=LPGIgRqMpOs&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=PaeOxjVmmUw",
+    "https://www.youtube.com/watch?v=w2jzWyA4udM",
+    "https://www.youtube.com/watch?v=uL1KOT6WBvU",
+    "https://youtube.com/watch?pp=0gcJCfcAhR29_xXO&v=uY14GWA8yUE",
+    "https://www.youtube.com/watch?v=zOcAJii5gUw",
+    "https://www.youtube.com/watch?v=EthHHYk2Y9g",
+    "https://youtube.com/watch?pp=ygUPI2VzdGFkb2NvbnRhYmxl&v=uL1KOT6WBvU",
+    "https://www.youtube.com/watch?v=HcWMol70P3w"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "punto de equilibrio para emprendedores cómo calcularlo costos fijos variables ejemplo negocio",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=TOvvUVrCrhU",
+    "https://www.youtube.com/watch?v=a18EOpX69o0",
+    "https://www.youtube.com/watch?v=EMsWnLyD2p8",
+    "https://www.youtube.com/watch?v=344w1b_lWsY",
+    "https://www.youtube.com/watch?v=mkUWW0_bBPM",
+    "https://www.youtube.com/watch?v=JRQ37H3nwjc",
+    "https://www.youtube.com/watch?v=UVAvFHJ9FYM",
+    "https://www.youtube.com/watch?v=mk73hw3Z2uA",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=BQwD6DDWR3g",
+    "https://www.youtube.com/watch?v=kqx2UgHkdQI"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_%28OpenStax%29/03%3A_An%C3%A1lisis_y_Registro_de_Transacciones",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://espanol.libretexts.org/Bookshelves/Negocio/Contabilidad/Libro%3A_Contabilidad_Financiera_(OpenStax"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "libro acceso abierto contabilidad básica microempresas emprendedores PDF universidad capítulos ejercicios con solución",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://repository.unad.edu.co/jspui/bitstream/10596/64241/1/Mcgiraldog.pdf",
+    "https://www.crehana.com/blog/negocios/mejores-libros-contabilidad/",
+    "https://www.crehana.com/mx/blog/negocios/mejores-libros-contabilidad",
+    "https://www.perlego.com/es/book/2729567/contabilidad-general-enfoque-niif-para-pymes-pdf",
+    "https://www.crehana.com/pe/blog/negocios/mejores-libros-contabilidad",
+    "https://www.merca20.com/?p=591840",
+    "https://cfevirtual.camarasal.com/mod/resource/view.php?id=11",
+    "https://unctad.org/system/files/official-document/diaeinf2021d6_es.pdf",
+    "https://www.planetadelibros.com/libro-necesito-un-contador-contabilidad-basica-para-emprendedores/416270",
+    "https://www.perlego.com/es/book/2729527/proyecto-y-viabilidad-del-negocio-o-microempresa-planificacin-e-iniciativa-emprendedora-en-pequeos-negocios-planificacin-e-iniciativa-emprendedora-en-pequeos-negocios-o-microempresas-pdf",
+    "https://publicaciones.uazuay.edu.ec/index.php/ceuazuay/catalog/download/394/852/1457?inline=1",
+    "https://hotmart.com/es/marketplace/productos/contabilidad-inicial-sin-complicaciones-guia-practica-para-emprendedores-que-quieren-entender-y-controlar-su-negocio/R104495307H",
+    "https://core.ac.uk/download/463978566.pdf",
+    "https://repositorio.comillas.edu/items/42c0d0b7-88df-4433-985f-c2cd7681c3c8",
+    "https://hotmart.com/es/marketplace/productos/contabilidad-desde-cero-para-principiantes/V105512295N",
+    "https://biblioteca.izt.uam.mx/vufind/Record/ELB49356?lng=en",
+    "https://www.perlego.com/es/book/2729392/plan-de-cuentas-contextualizado-bajo-nif-grupo-3-prcticas-de-gobernanza-contable-en-microempresas-tesauro-y-taxonoma-prcticas-de-gobernanza-contable-en-microempresas-pdf",
+    "https://www.perlego.com/es/book/3271802/contabilidad-para-no-contadores-una-forma-rpida-y-sencilla-de-entender-la-contabilidad-2da-edicin-pdf"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "manual contabilidad para pequeños negocios no contadores registro de ingresos y gastos utilidad guía gobierno México PDF",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.scu.edu/mobiespanol/cursos/iniciar-un-negocio/la-contabilidad-y-el-flujo-de-caja/",
+    "https://cfevirtual.camarasal.com/mod/resource/view.php?id=11",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000688609/3/0688609.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad1_4.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000352354/3/0352354.pdf",
+    "https://www.chase.com/es/business/knowledge-center/manage/financial-reporting-a-quick-start",
+    "https://www.chase.com/es/business/knowledge-center/manage/small-business-bookkeeping-101",
+    "https://thecfoclub.com/es/finanzas-operativas/contabilidad-pequenas-empresas/",
+    "https://www.utch.edu.mx/wp-content/uploads/2019/08/MANUAL-INTRODUCCIÓN-A-LA-CONTABILIDAD.pdf",
+    "https://blog.alegra.com/mexico/control-de-ingresos-y-gastos-para-declarar-sat/",
+    "https://bibmacro-descubridor.dgb.unam.mx/Record/20.500.14330-TES01000256851?lng=en",
+    "https://www.uaeh.edu.mx/docencia/P_Lectura/Ciudad Sahagun/asignatura/Normas_financieras/manual_de_contabilidad_basica.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000332632/3/0332632.pdf",
+    "https://www.pnc.com/insights/es/small-business/manage-business-finances/the-basics-of-small-business-bookkeeping.html",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000006111/3/0006111.pdf",
+    "https://www.cucea.udg.mx/sites/default/files/publicaciones/documentos/contabilidad3.pdf",
+    "https://unctad.org/system/files/official-document/diaeinf2021d6_es.pdf",
+    "https://es.scribd.com/document/314242128/Proceso-Contable"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "https://www.nafin.com/portalnf/content/herramientas-negocio/fundamentos_negocio.html",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-025",
+   "consulta": "RESICO personas físicas tasa ISR mensual 1.00% 1.10% 1.50% 2.00% 2.50% ingresos mensuales hasta 25,000 tabla",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://bancampeche.gob.mx/wp-content/uploads/2023/02/RESICO%202023-EN%20L%C3%8DNEA.pdf",
+    "https://finanzas.tamaulipas.gob.mx/uploads/2022/10/RIF/RESUMEN_SIMPLIFICADO.pdf",
+    "https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461176378829&ssbinary=true",
+    "https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461173726046&ssbinary=true",
+    "https://www.gob.mx/cms/uploads/attachment/file/855004/El_ABC_personas_contribuyentes.pdf",
+    "https://pub.indetec.gob.mx/delivery?path=%2Fbiblioteca%2FBoletin_Tributario%2FBoletin_Tributario_Num_32.pdf&sl=3&srv=0",
+    "https://www.orfis.gob.mx/wp-content/uploads/2023/09/curso-rentenciones-asimilados-y-resico-1.pdf",
+    "https://www.gob.mx/sat/prensa/requisitos-y-obligaciones-para-personas-fisicas-que-busquen-permanecer-en-el-resico-003-2024",
+    "http://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+    "https://www.congresooaxaca.gob.mx/docs65.congresooaxaca.gob.mx/centros_estudios/CEEFP/estudiosCEEFP/CPC_Ana_Laura_Morales.pdf"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "Régimen Simplificado de Confianza personas físicas qué es quién puede tributar cómo calcular pago mensual SAT guía",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461176378829&ssbinary=true",
+    "https://finanzas.tamaulipas.gob.mx/uploads/2022/10/RIF/RESUMEN_SIMPLIFICADO.pdf",
+    "https://wwwmat.sat.gob.mx/consulta/09788/emprendedor,-conoce-los-regimenes-fiscales-de-las-personas-fisicas",
+    "https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461175253047&ssbinary=true",
+    "https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461175253033&ssbinary=true",
+    "http://omawww.sat.gob.mx/declaracionanual2024/paginas/declaracion2024personas/documentos/Guia_RESICO.pdf",
+    "https://wwwmatnp.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1705376354254&ssbinary=true",
+    "https://www.gob.mx/sat/prensa/el-sat-presenta-el-minisitio-del-regimen-simplificado-de-confianza-para-que-los-contribuyentes-aclaren-dudasyobtenganmasinformacion-05-2022?tab=",
+    "https://wwwmat.sat.gob.mx/declaracion/53359/simulador-de-declaraciones-de-pagos-mensuales-y-definitivos",
+    "https://www.gob.mx/cms/uploads/attachment/file/855004/El_ABC_personas_contribuyentes.pdf"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "https://wwwmat.sat.gob.mx/consulta/09788/emprendedor,-conoce-los-regimenes-fiscales-de-las-personas-fisicas",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-028",
+   "consulta": "https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461176378829&ssbinary=true",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-029",
+   "consulta": "constancia gratuita contabilidad básica emprendedores curso certificado gratis México Capacítate para el empleo contabilidad empresarial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://cenapyme.fca.unam.mx/docs/capacitacion/LGCurso26.pdf",
+    "https://masam.cuautitlan.unam.mx/dec/temarios/temario_curso_gestión_financiera.pdf",
+    "https://www.cofide.mx/vod/videocursos-cofide-1351?hsLang=es-mx",
+    "https://cenapyme.fca.unam.mx/docs/capacitacion/LGCurso35.pdf",
+    "https://www.g-talent.net/blogs/centro-de-ensenanza/cursos-gratis-empleo-mexico-2026-sne-guia",
+    "https://fca.unam.mx/docs/avisos/curso_talento_emprendedor.pdf",
+    "https://www.dedinero.com.mx/todo-es-dinero/curso-gratuito-de-auxiliar-contable-de-la-fundacion-carlos-slim/?outputType=amp",
+    "https://paginas.udec.edu.mx/uploads_market/cursos/992/CURSO_CONTABILIDAD_PARA_NO_CONTADORES.pdf",
+    "https://www.dedinero.com.mx/todo-es-dinero/curso-gratuito-de-auxiliar-contable-de-la-fundacion-carlos-slim/",
+    "https://cenapyme.fca.unam.mx/docs/capacitacion/LGCurso31.pdf",
+    "https://cenapyme.fca.unam.mx/docs/capacitacion/E_CGLG6_2209.pdf",
+    "https://edx.org/es/course/fundamentos-de-informacion-financiera-y-contable",
+    "https://www.luznoticias.mx/2026-07-16/mexico/capacitate-para-el-empleo-descubre-los-cursos-2026-en-la-plataforma-de-carlos-slim/297242",
+    "https://cenapyme.fca.unam.mx/docs/capacitacion/LGCG1.pdf",
+    "https://edutin.com/curso-de-Contabilidad-basica-2308",
+    "https://www.cofide.mx/vod/videocursos-codife-962",
+    "https://coursera.org/lecture/contabilidad/bienvenida-emBed"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "Nafin Fundamentos de negocio Contabilidad Punto de equilibrio costos fijos variables contribución marginal",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad2_3.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad1_2.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Mercadotecnia/mercadotecnia2_5.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad3_2.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Finanzas/finanzas3_4.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad1_3.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad1_5.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad1_1.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Finanzas/finanzas1_3.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Administracin/administracion1_1.pdf"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "Nafin Fundamentos de negocio Contabilidad El ABC de los presupuestos presupuesto maestro presupuesto de ventas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad3_1.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad2_1.pdf",
+    "https://www.nafin.com/portalnf/content/herramientas-negocio/fundamentos_negocio.html",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad3_3.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad3_2.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad5_1.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad2_3.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Contabilidad/contabilidad1_3.pdf",
+    "https://www.nafin.com/portalnf/files/secciones/capacitacion_asitencia/pdf/Fundamentos%20de%20negocio/Administracin/administracion1_1.pdf",
+    "https://www.nafin.com/portalnf/content/herramientas-negocio/"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "https://capacitateparaelempleo.org/cursos/view/167",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-033",
+   "consulta": "https://fundacioncarlosslim.org/capacitate-para-el-empleo-ofrece-el-curso-contabilidad-empresarial/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-034",
+   "consulta": "Guía de llenado declaración ISR simplificado de confianza personas físicas pagos mensuales Diciembre 2024 sat.gob.mx",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461176378829&ssbinary=true",
+    "https://wwwmat.sat.gob.mx/declaracion/53359/simulador-de-declaraciones-de-pagos-mensuales-y-definitivos",
+    "https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461175253047&ssbinary=true",
+    "https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461175253033&ssbinary=true",
+    "https://wwwmat.sat.gob.mx/declaracion/46610/simulador-de-declaraciones-de-pagos-provisionales-y-definitivos",
+    "https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461176288979&ssbinary=true",
+    "https://wwwmat.sat.gob.mx/personas/declaraciones",
+    "https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461176279038&ssbinary=true",
+    "https://wwwmatnp.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1705376354254&ssbinary=true",
+    "http://omawww.sat.gob.mx/declaracionanual2024/paginas/declaracion2024personas/documentos/Guia_RESICO.pdf"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 24,
+  "usd": null,
+  "segundos": null,
+  "fetches": 46
+ }
+}

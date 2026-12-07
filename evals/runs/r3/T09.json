@@ -1,0 +1,2343 @@
+{
+ "tema_id": "T09",
+ "generador": "agente-r3 (claude-sonnet-5-5 subagente, playbook v3)",
+ "notas": "Diseño hacia atrás: el proyecto (rediseñar y probar con personas el flujo principal de un producto digital de alguien que el alumno conoce) manda los 18 pasos. Primer resultado visible: paso 2 (primera pantalla en Figma), a ~5.3 h acumuladas de 47.9 h (11 %). Apoyo que se retira: los pasos 1 a 7 son guiados o con estructura dada; 8 a 12 son parciales; 13 (todas las pantallas sin plantilla), 17 (caso de estudio sin plantilla) y 16 (repite las heurísticas del paso 3, 13 pasos atrás) van sin guía. Elección real: producto web o app móvil y flujo (paso 1); formato del caso (paso 17). Momento social: entrevistas, pruebas con 3 y 2 personas, y crítica en el foro de Open Source Design (paso 18). Horas: ritmo pedido 6 h/sem × 10 sem = 60 h; la ruta suma 47.9 h (20 % menos, dentro de G7): para llegar al piso de contenido de 25 % de la regla 28 acorté las prácticas en lugar de añadir videos de baja autoridad; las entrevistas y pruebas con personas exigen tiempo de calendario aparte, que cabe en las ~2 semanas restantes de las 10. Contenido: 11.9 h de recursos = 24.8 % de las horas (712 min; los minutos del libro de Krug y del libro de IDEO.org son estimados). Formatos: solo curso, video y libro; por eso las páginas de artículos (NN/g, Design Kit, WebAIM, Open Source Design) no entran como recursos: el libro de IDEO.org (Field Guide) y el curso web.dev cubren esa parte, y la página 'how to join' de Open Source Design solo aparece como sitio del proyecto. Libro de pago: Krug, eBook 34.39 USD en la página de Peachpit (único gasto de la ruta, de 60 USD). Idiomas: 22 de 28 recursos en español. Vigencia: 8 recursos de 2017 a 2020 y el libro de Krug (2013) llevan en su por_que la razón (método sin herramienta o la edición más reciente). Credenciales: ninguna. Busqué constancias gratuitas: Capacítate para el empleo (Fundación Carlos Slim) tiene 'Diseñador de experiencia de usuario (UX)' de 51 h y 'Evaluador de experiencia de usuario (UX)' de 24 h, en español; la página del curso no dice el costo de la constancia ni qué exige, el curso pide iniciar sesión y las horas no caben en la ruta. Google UX Design Certificate (Coursera): lo encontré en la búsqueda q-002, pero no verifiqué su precio actual ni su duración en esta corrida; es un programa de varios meses de pago por suscripción, que por su extensión no cabe en 60 h (dato sin verificar). Alison, Coderhouse y Santander Open Academy: sin curso de UX gratuito, vigente y en español con constancia verificada. Ninguna prueba lo que la ruta enseña dentro del tiempo y del presupuesto. No pude verificar: el PDF en español del IDEO Field Guide (la página lista el idioma, no abrí el archivo), el contenido de las lecciones y de los videos más allá de sus títulos y metadatos, y los capítulos exactos y el número de páginas del libro de Krug más allá del índice de la editorial. Fuentes que fallaron: unosd.un.org (403) para el PDF de IDEO, un video de jonmircha ya retirado (K4U0wdkmO2Y) y las páginas de Capacítate para el empleo, que no se leen sin JavaScript (las leí con el navegador).",
+ "meta": {
+  "objetivo_final": "Rediseñar un flujo digital de una persona u organización real: investigar con usuarios, hacer wireframes y un prototipo clicable de alta fidelidad en Figma, probarlo con 3 personas, corregirlo y presentarlo como caso de estudio.",
+  "evidencia_final": "Un prototipo clicable de Figma con enlace de presentación, un caso de estudio de 6 a 8 secciones con evidencia de dos rondas de pruebas de usabilidad (3 y 2 personas), entregado a una persona real y publicado en el foro de Open Source Design para recibir crítica."
+ },
+ "proyecto": {
+  "titulo": "Mejora de un flujo digital de alguien que conoces, probada con usuarios",
+  "entregable": "Prototipo clicable en Figma del flujo principal de un producto digital (web o app) de una persona u organización cercana, más un caso de estudio con diagnóstico, entrevistas, wireframes, diseño visual, 2 rondas de pruebas de usabilidad y una reflexión.",
+  "destinatario": "La persona dueña o encargada de un negocio de barrio, club, asociación o grupo que el alumno conoce (una persona concreta, no un sitio público); y la comunidad de Open Source Design, que recibe el caso para dar crítica.",
+  "pasos": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "sitio_url": "https://opensourcedesign.net/resources/how-to-join/",
+  "obtenido_con": "q-043",
+  "verificado": "2026-12-03: abrí opensourcedesign.net (activo: hilos del foro fechados 2 y 3 dic 2026, 17 ofertas de diseño abiertas, llamada mensual el primer miércoles) y su página 'how to join': 'no hay requisitos formales' más que seguir el código de conducta, sin requisito de experiencia, 'la creación de cuenta no está restringida' en discourse.opensourcedesign.net, sin cuota ni convocatoria con fecha límite. El destinatario principal es una persona que el alumno conoce, por eso no hay otro sitio: este es solo el lugar donde se pide crítica.",
+  "eleccion": "El alumno elige el producto (web o app móvil) y el flujo (pedir, inscribirse, consultar horarios) en el paso 1, y en el paso 17 el formato del caso (páginas de Figma o PDF)."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Entender el problema y ver algo funcionando",
+   "pasos": [
+    1,
+    2,
+    3
+   ],
+   "recurso_columna": "Curso Diseño UX/UI de jonmircha (lección 3 de 40) para el vocabulario; los demás pasos usan videos sueltos porque no hay un curso gratuito en español que cubra Figma básico y heurísticas juntos"
+  },
+  {
+   "n": 2,
+   "titulo": "Investigar con personas y estructurar",
+   "pasos": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "recurso_columna": "Curso Diseño UX/UI de jonmircha (lección 7) y The Field Guide to Human-Centered Design (IDEO.org), tramo del paso 5"
+  },
+  {
+   "n": 3,
+   "titulo": "Interfaz: del gris al producto",
+   "pasos": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "recurso_columna": "Cursos de jonmircha (Proceso UX/UI, lecciones 2 y 4; Figma para UX/UI, lección 16) y web.dev Learn Accessibility (módulos Color and contrast y Design and user experience)"
+  },
+  {
+   "n": 4,
+   "titulo": "Probar, mejorar y entregar",
+   "pasos": [
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "recurso_columna": "Don't Make Me Think, Revisited (Steve Krug), caps. 9 al 13, y el video de pruebas de usabilidad de Andrea Mons"
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "UX frente a UI y proceso de diseño centrado en el usuario",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Distinguir un problema de experiencia de uno de interfaz",
+    "Nombrar las fases del proceso"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Figma básico: marcos, texto y formas",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Dibujar una pantalla móvil con marcos, texto, formas y un botón"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Heurísticas de usabilidad y evaluación heurística",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Aplicar las 10 heurísticas a pantallas reales y calificar la gravedad"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Entrevistas con usuarios",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Escribir preguntas abiertas sin sugerir la respuesta",
+    "Conducir una entrevista de 20 minutos"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Síntesis de investigación: temas, ideas centrales y preguntas de diseño",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Agrupar citas en temas",
+    "Formular una pregunta '¿cómo podríamos…?'"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Arquitectura de información y flujos de usuario",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Hacer una clasificación con tarjetas",
+    "Dibujar el flujo de una tarea"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Wireframes de baja fidelidad",
+   "prerrequisitos": [
+    "c2",
+    "c6"
+   ],
+   "objetivos": [
+    "Dibujar la estructura de las pantallas sin color"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Jerarquía visual, rejilla y layout",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Ordenar una pantalla con una rejilla y tres niveles de texto"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Color y paleta de interfaz",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Armar una paleta con tonos, neutros y estados"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Contraste y accesibilidad visual",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Medir contraste y corregir pares que no cumplen 4.5:1"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Tipografía y estilos de texto",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Definir 5 estilos de texto reutilizables"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Componentes, variantes y auto layout",
+   "prerrequisitos": [
+    "c9",
+    "c11"
+   ],
+   "objetivos": [
+    "Crear componentes con variantes y reconstruir pantallas con instancias"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Sistema de diseño mínimo",
+   "prerrequisitos": [
+    "c12"
+   ],
+   "objetivos": [
+    "Organizar componentes por niveles y diseñar pantallas con ellos"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Prototipo interactivo",
+   "prerrequisitos": [
+    "c13"
+   ],
+   "objetivos": [
+    "Conectar pantallas en un prototipo que otra persona completa sola"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Pruebas de usabilidad: planear y moderar",
+   "prerrequisitos": [
+    "c14"
+   ],
+   "objetivos": [
+    "Escribir guion y tareas sin pistas",
+    "Moderar 3 sesiones"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Priorizar hallazgos e iterar",
+   "prerrequisitos": [
+    "c15",
+    "c3"
+   ],
+   "objetivos": [
+    "Elegir los 3 problemas más graves y comprobar la mejora"
+   ]
+  },
+  {
+   "id": "c17",
+   "titulo": "Caso de estudio",
+   "prerrequisitos": [
+    "c16"
+   ],
+   "objetivos": [
+    "Contar el proyecto con evidencia"
+   ]
+  },
+  {
+   "id": "c18",
+   "titulo": "Entrega, crítica de una comunidad y reflexión",
+   "prerrequisitos": [
+    "c17"
+   ],
+   "objetivos": [
+    "Presentar al destinatario y pedir crítica externa"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "UX frente a UI y proceso centrado en el usuario",
+   "paso": 1
+  },
+  {
+   "subtema": "Herramienta de diseño: marcos, texto y formas",
+   "paso": 2
+  },
+  {
+   "subtema": "Heurísticas de usabilidad y evaluación heurística",
+   "paso": 3
+  },
+  {
+   "subtema": "Entrevistas con usuarios",
+   "paso": 4
+  },
+  {
+   "subtema": "Síntesis: temas, ideas centrales y preguntas de diseño",
+   "paso": 5
+  },
+  {
+   "subtema": "Arquitectura de información y flujos de usuario",
+   "paso": 6
+  },
+  {
+   "subtema": "Wireframes de baja fidelidad",
+   "paso": 7
+  },
+  {
+   "subtema": "Jerarquía visual, rejilla y layout",
+   "paso": 8
+  },
+  {
+   "subtema": "Color y paleta",
+   "paso": 9
+  },
+  {
+   "subtema": "Contraste y accesibilidad visual",
+   "paso": 10
+  },
+  {
+   "subtema": "Tipografía",
+   "paso": 11
+  },
+  {
+   "subtema": "Componentes, auto layout y sistema de diseño mínimo",
+   "paso": 12
+  },
+  {
+   "subtema": "Prototipo interactivo",
+   "paso": 14
+  },
+  {
+   "subtema": "Pruebas de usabilidad e iteración con evidencia",
+   "paso": 15
+  },
+  {
+   "subtema": "Caso de estudio y presentación",
+   "paso": 17
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Distinguir lo que es UX y lo que es UI en un producto digital real y elegir el producto y la persona del proyecto.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=8oA-wRL7R3c",
+     "tipo": "curso",
+     "titulo": "UX vs UI: diferencias, relación y contexto | Curso Diseño UX/UI (3/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 41,
+     "costo_usd": 0,
+     "por_que": "Agrega: la definición de UX y de UI y cómo se relacionan, con ejemplos en español, que es el vocabulario de todos los pasos siguientes · Autoridad: jonmircha, educador de programación y diseño con canal grande en español (México); 10,851 vistas observadas; lección 3 de un curso de 40 (2025) que es la base declarada de las etapas 1 y 3.",
+     "senales": {
+      "vistas": 10851,
+      "likes": 486,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-07-14"
+     },
+     "obtenido_con": "q-026",
+     "tramo": "lección 3 de 40"
+    }
+   ],
+   "practica": "Haz (~1.5 h): elige una persona u organización que conozcas (un negocio de barrio, un club, una asociación, un grupo escolar) que tenga o necesite una página web, una app o un formulario digital, y habla 15 minutos con ella: qué tarea hace la gente ahí (pedir, inscribirse, ver horarios) y dónde se atora. Escribe un resumen de 6 líneas con 4 campos: persona, tarea principal, producto actual, frustración más grande. Después lista 6 quejas reales que oíste y clasifica cada una como problema de UX o de UI con una frase de por qué, sin mirar el video. Elección tuya: producto web o app móvil (decide ahora y úsalo en todo el proyecto). Comprueba: el resumen tiene las 6 líneas y los 4 campos; las 6 quejas llevan etiqueta UX o UI con su frase; y la persona lee tu frase de la frustración más grande y responde 'sí, eso es' o te dice qué cambiar (la respuesta de una persona real). No uses nombres ni datos personales de terceros en lo que escribas. Sirve para: define el destinatario y el flujo del proyecto; todas las prácticas siguientes parten de este resumen."
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Dibujar en Figma la primera pantalla móvil del producto del proyecto.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=q6WPfjTU_B0",
+     "tipo": "video",
+     "titulo": "Curso intensivo de Diseño UX/UI para principiantes en 2025: Aprende FIGMA Y DISEÑO WEB",
+     "autor": "Igna UX",
+     "idioma": "es",
+     "minutos": 39,
+     "costo_usd": 0,
+     "por_que": "Agrega: recorre la interfaz de Figma y construye una primera pantalla desde cero con marcos, texto y formas, que es lo mínimo para empezar a dibujar tu proyecto · Autoridad: 37,533 vistas y 1,414 likes observados; publicado en 2025 con la interfaz vigente.",
+     "senales": {
+      "vistas": 37533,
+      "likes": 1414,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-02-22"
+     },
+     "obtenido_con": "q-001"
+    }
+   ],
+   "practica": "Haz (~2.5 h): crea una cuenta gratuita de Figma y, sin el video abierto, dibuja la pantalla principal móvil (marco de 390×844) del producto de tu resumen del paso 1: un título, una frase de ayuda, 3 elementos de lista o tarjetas con texto real de esa persona y un botón principal. Guía: sigue la estructura del video (marco, rectángulos, texto, botón) pero con el contenido de tu caso. Comprueba: la pantalla cumple esta lista: un marco de 390×844, mínimo 8 capas con nombre propio, texto de al menos 16 px, un solo botón principal, y se exporta como PNG; después muéstrala 5 segundos a la persona del paso 1, tápala y pídele que diga para qué sirve: si lo dice sin ayuda (respuesta de una persona), esta es la versión v0. Sirve para: es la primera versión visible del proyecto y la base de los wireframes del paso 7."
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Evaluar un producto con las 10 heurísticas de usabilidad y detectar problemas reales.",
+   "recursos": [
+    {
+     "url": "https://m.youtube.com/watch?pp=ygUTI21lam9yYWRldXNhYmlsaWRhZA%3D%3D&v=yZm60-Ra0hk",
+     "tipo": "video",
+     "titulo": "Las 10 heurísticas de usabilidad de Jakob Nielsen (con ejemplos)",
+     "autor": "Nadia Cavalleri",
+     "idioma": "es",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: las 10 heurísticas de Nielsen explicadas en español con ejemplos de interfaces reales, para convertirlas en tu lista de revisión · Autoridad: 20,895 vistas y 1,117 likes observados; la fuente original es Nielsen Norman Group; publicado en 2021: las heurísticas no dependen de ninguna herramienta, por eso sigue vigente.",
+     "senales": {
+      "vistas": 20895,
+      "likes": 1117,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-02-10"
+     },
+     "obtenido_con": "q-019"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=_4xs1n4wCEg",
+     "tipo": "video",
+     "titulo": "10 Reglas de Usabilidad para Crear Mejores Apps y Productos / Tips de Diseño UX/UI",
+     "autor": "Victor | UNDR Design",
+     "idioma": "es",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: la demostración de las mismas reglas aplicadas a pantallas de apps móviles, que es el tipo de producto de tu proyecto, para ver cómo se detecta cada una · Autoridad: 12,405 vistas y 752 likes observados; publicado en 2020: las reglas de usabilidad no dependen de ninguna herramienta.",
+     "senales": {
+      "vistas": 12405,
+      "likes": 752,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-06-15"
+     },
+     "obtenido_con": "q-019",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2 h): con la lista de las 10 heurísticas que armes tú a partir del video, evalúa 3 pantallas del producto actual de la persona del paso 1 (o de los productos que ella nombre si aún no tiene uno): para cada pantalla anota por cada heurística al menos un problema o 'sin problema', con una captura. Elige los 5 problemas más graves y califica cada uno de 1 a 3 (1 = molesta, 3 = impide la tarea). Comprueba: tu tabla tiene 3 pantallas × 10 heurísticas completas, cada problema cita el número de la heurística y la captura, y la persona del paso 1 confirma al menos 3 de tus 5 problemas ('sí, me ha pasado') o te dice cuáles no reconoce (respuesta de una persona). Sirve para: es el diagnóstico, sección 1 del caso de estudio, y la lista que repetirás en el paso 16 con tu prototipo."
+  },
+  {
+   "n": 4,
+   "etapa": 2,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Preparar y conducir entrevistas con usuarios para entender cómo hacen la tarea hoy.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=uTzQEfPr7L0",
+     "tipo": "video",
+     "titulo": "Tips para hacer entrevistas en User Research",
+     "autor": "Platzi Creators",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo formular preguntas abiertas sobre experiencias pasadas, evitar preguntas que sugieren la respuesta y escuchar, que es lo que usarás en tus 3 entrevistas · Autoridad: canal de Platzi, plataforma educativa en español; 12,831 vistas y 266 likes observados; publicado en 2018: se usa pese a su antigüedad porque la técnica de entrevistar no depende de ninguna herramienta y no encontré alternativa en español con más señales.",
+     "senales": {
+      "vistas": 12831,
+      "likes": 266,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018-03-21"
+     },
+     "obtenido_con": "q-018"
+    }
+   ],
+   "practica": "Haz (~2.5 h): escribe un guion de 8 preguntas abiertas sobre la última vez que alguien hizo la tarea de tu resumen (paso 1); entrevista a 3 personas adultas que usen ese tipo de producto, 20 minutos cada una, con su permiso y sin guardar nombres ni grabar sin su consentimiento; anota al menos 10 citas literales en total. Comprueba: el guion tiene 8 preguntas y ninguna empieza con '¿te gustaría…?' ni sugiere la respuesta; hay 3 entrevistas con al menos 3 citas cada una; y una persona que no participó lee tus preguntas y no marca ninguna como 'te dice qué contestar' (respuesta de una persona). Sirve para: es el material de la sección 2 del caso de estudio y la entrada del paso 5."
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Convertir las citas de las entrevistas en temas, ideas centrales y una pregunta de diseño.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=ubEWCL6nsWY",
+     "tipo": "curso",
+     "titulo": "Metodologías UX: Design Thinking y User Centered Design | Curso Diseño UX/UI (7/40)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 23,
+     "costo_usd": 0,
+     "por_que": "Agrega: el ciclo de diseño centrado en el usuario (investigar, definir, idear, probar) que da el orden a los pasos 4 a 17 · Autoridad: jonmircha, lección 7 de 40 del curso base; Sin alternativa con autoridad: 4,395 vistas observadas, bajo el umbral de 5,000 porque es de julio de 2025 y no hallé otra lección en español del tema.",
+     "senales": {
+      "vistas": 4395,
+      "likes": 199,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-07-23"
+     },
+     "obtenido_con": "q-026",
+     "tramo": "lección 7 de 40"
+    },
+    {
+     "url": "https://www.designkit.org/resources/1.html",
+     "tipo": "libro",
+     "titulo": "The Field Guide to Human-Centered Design",
+     "autor": "IDEO.org",
+     "idioma": "en",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: pasos guiados con ejemplo para agrupar citas en temas (Find Themes), escribir ideas centrales sin solución (Create Insight Statements) y formular '¿cómo podríamos…?' (How Might We); la página de descarga ofrece también edición en español · Autoridad: IDEO.org, organización de diseño; libro gratuito en PDF con 4.17 en Goodreads y unas 367 calificaciones; los métodos coinciden con las páginas públicas del Design Kit.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.17,
+      "resenas": 367,
+      "publicado": null
+     },
+     "obtenido_con": "q-015",
+     "tramo": "métodos Find Themes, Create Insight Statements y How Might We (fase de ideación)",
+     "funcion": "laboratorio",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~1.5 h): con las citas del paso 4 en notas adhesivas (papel o digitales) agrúpalas en 3 a 5 temas, escribe una idea central por tema con la forma 'las personas necesitan ... porque ...' sin proponer solución, y redacta 2 preguntas '¿cómo podríamos…?'. Comprueba: cada tema tiene al menos 3 citas literales; ninguna idea central menciona una pantalla, botón o función; y una de las personas entrevistadas elige cuál de tus 2 preguntas le importa más y por qué (respuesta de una persona). Sirve para: es el planteamiento del problema (sección 2 del caso) y define qué flujo rediseñas en el paso 6; usa el resumen del paso 1, los problemas del paso 3 y las citas del paso 4."
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Organizar la información del producto y dibujar el flujo de la tarea principal.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=-icR4aA7j84",
+     "tipo": "video",
+     "titulo": "Técnica de Card Sorting",
+     "autor": "UXTips",
+     "idioma": "es",
+     "minutos": 6,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo hacer una clasificación con tarjetas para que las secciones salgan de cómo piensa la gente y no de cómo piensas tú · Autoridad: 43,465 vistas y 1,248 likes observados; publicado en 2017: la técnica no depende de herramientas y no hallé otra en español con señales similares.",
+     "senales": {
+      "vistas": 43465,
+      "likes": 1248,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-10-16"
+     },
+     "obtenido_con": "q-037"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=5gkieapY8QQ",
+     "tipo": "video",
+     "titulo": "Como crear un diagrama de flujo de usuarios en Figma - Tutorial español 2023",
+     "autor": "Templune by Diego Velázquez",
+     "idioma": "es",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: la demostración de cómo dibujar el flujo de usuario (inicio, decisiones, fin) con cajas y flechas en Figma, idea distinta de la clasificación con tarjetas · Autoridad: 16,047 vistas y 286 likes observados; publicado en 2023.",
+     "senales": {
+      "vistas": 16047,
+      "likes": 286,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-01-03"
+     },
+     "obtenido_con": "q-046",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2 h): lista 15 a 20 contenidos o acciones del producto (por ejemplo: horario, precios, pedir, contacto), haz una clasificación con tarjetas de papel con 2 personas (cada una agrupa y nombra los grupos), arma un mapa de navegación de 5 secciones como máximo y dibuja en Figma el flujo de la tarea principal de tu pregunta del paso 5 (máximo 8 pantallas, un camino sin errores y una bifurcación de error). Comprueba: todas las tarjetas quedaron ubicadas en alguna sección; el flujo tiene un inicio, un fin y al menos una decisión; y la persona del paso 1 recorre tu flujo con el dedo, sin que se lo expliques, y llega al fin (respuesta de una persona). Sirve para: es la estructura del prototipo; los wireframes del paso 7 dibujan exactamente estas pantallas."
+  },
+  {
+   "n": 7,
+   "etapa": 2,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Dibujar wireframes de baja fidelidad del flujo y probarlos rápido con personas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=K79icjeOcn8",
+     "tipo": "video",
+     "titulo": "Guía de Wireframing Para Principiantes",
+     "autor": "Envato",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué lleva un wireframe y qué se deja fuera (color, imágenes finales) para decidir estructura antes de decorar · Autoridad: canal de Envato, empresa de recursos de diseño; 44,445 vistas y 897 likes observados; publicado en 2020: el concepto de wireframe no depende de la herramienta.",
+     "senales": {
+      "vistas": 44445,
+      "likes": 897,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-09-13"
+     },
+     "obtenido_con": "q-036"
+    }
+   ],
+   "practica": "Haz (~2 h): con lo que aprendiste en Figma en el paso 2, dibuja en grises (sin color ni fotos) los wireframes de las pantallas de tu flujo del paso 6 en marcos de 390 px; cada pantalla con título y una acción principal. Decide tú cómo organizar cada pantalla (sin plantilla). Comprueba: cada pantalla del flujo tiene su wireframe; cada una muestra un título y una sola acción principal; no hay color; y 2 personas de las que entrevistaste en el paso 4 señalan con el dedo dónde tocarían para completar la tarea y aciertan en al menos 4 de 5 pantallas (prueba rápida en papel, respuesta de personas). Sirve para: es la versión v1 de estructura (sección 3 del caso de estudio) y la base de las pantallas con diseño visual de los pasos 8 a 13."
+  },
+  {
+   "n": 8,
+   "etapa": 3,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Aplicar jerarquía visual y una rejilla de layout a los wireframes.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=_F4MTXXydWA",
+     "tipo": "video",
+     "titulo": "JERARQUÍA VISUAL: qué es y cómo aplicarla en diseño gráfico + ejemplos",
+     "autor": "Hey Jaime",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega: los recursos con los que se ordena la mirada (tamaño, contraste, posición, espacio) para decidir qué se ve primero · Autoridad: 162,347 vistas y 10,525 likes observados; publicado en 2023.",
+     "senales": {
+      "vistas": 162347,
+      "likes": 10525,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-03-15"
+     },
+     "obtenido_con": "q-032"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=E7IkVG6miOw",
+     "tipo": "curso",
+     "titulo": "Wireframes con grids, Auto Layout y Constraints | Curso Proceso UX/UI de Diseño a Código (4)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 50,
+     "costo_usd": 0,
+     "por_que": "Agrega: la demostración de cómo se arma en Figma una rejilla de columnas y el auto layout con restricciones, que usarás para ordenar tus pantallas; es de 2020 y se mantiene: las rejillas, el auto layout y las restricciones siguen igual en Figma y la serie 2025 del mismo autor repite el tema con menos vistas · Autoridad: jonmircha, curso base; 20,510 vistas y 952 likes observados.",
+     "senales": {
+      "vistas": 20510,
+      "likes": 952,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-10-28"
+     },
+     "obtenido_con": "q-025",
+     "tramo": "lección 4",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2 h): toma 2 wireframes del paso 7 y rehazlos con una rejilla de 4 columnas con márgenes de 16 px y tres niveles de tamaño de texto (título, subtítulo, cuerpo); decide tú la composición. Comprueba: la rejilla de 4 columnas se ve en el marco; hay exactamente 3 tamaños de texto; todos los elementos están alineados a la rejilla; y una persona mira cada pantalla 3 segundos con los ojos entrecerrados y señala primero el elemento que tú marcaste como principal (respuesta de una persona). Sirve para: son las pantallas base de los pasos 9 a 13 y corrigen los problemas de jerarquía que anotaste en el paso 3."
+  },
+  {
+   "n": 9,
+   "etapa": 3,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Elegir una paleta de color y aplicarla a las pantallas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=7Sc-WkcQKj4",
+     "tipo": "video",
+     "titulo": "TEORÍA del COLOR en el DISEÑO GRÁFICO",
+     "autor": "Hey Jaime",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se relacionan los colores y qué paletas funcionan juntas, base para elegir un color de marca · Autoridad: 160,808 vistas y 8,699 likes observados; publicado en 2020: la teoría del color no cambia con las herramientas.",
+     "senales": {
+      "vistas": 160808,
+      "likes": 8699,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-12-17"
+     },
+     "obtenido_con": "q-032"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=yYwEnLYT55c",
+     "tipo": "video",
+     "titulo": "How I make UI color palettes",
+     "autor": "UX Tools",
+     "idioma": "en",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: la demostración de cómo se arma una paleta de interfaz (tonos del color principal, neutros, estados) y no solo una paleta decorativa · Autoridad: canal UX Tools, 574,308 vistas y 26,977 likes observados; publicado en 2022.",
+     "senales": {
+      "vistas": 574308,
+      "likes": 26977,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-12-14"
+     },
+     "obtenido_con": "q-032",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.5 h): crea la paleta de tu proyecto en Figma (un color de marca con 5 tonos, 3 neutros, un color de error y uno de éxito, con sus códigos hex) y aplícala a las 2 pantallas del paso 8. Comprueba: la paleta tiene un solo matiz de marca más neutros y los 2 colores de estado; cada color tiene su código hex anotado; las 2 pantallas usan solo colores de la paleta (al seleccionar cualquier color, está en la paleta); y la persona del paso 1 dice cuál botón es el principal sin que se lo indiques (respuesta de una persona). Sirve para: es el color de todo el prototipo; el paso 10 verifica su contraste."
+  },
+  {
+   "n": 10,
+   "etapa": 3,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Comprobar y corregir el contraste de color para que el texto se lea.",
+   "recursos": [
+    {
+     "url": "https://web.dev/learn/accessibility/color-contrast",
+     "tipo": "curso",
+     "titulo": "Color and contrast (Learn Accessibility)",
+     "autor": "web.dev (Google), Carie Fisher",
+     "idioma": "en",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: la regla de contraste (4.5:1 para texto normal, 3:1 para texto grande y para íconos esenciales) y las herramientas para medirlo, como el selector de color de Chrome DevTools · Autoridad: web.dev, sitio de Google para desarrolladores; curso Learn Accessibility.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-039",
+     "tramo": "módulo Color and contrast"
+    },
+    {
+     "url": "https://web.dev/learn/accessibility/design-ux",
+     "tipo": "curso",
+     "titulo": "Design and user experience (Learn Accessibility)",
+     "autor": "web.dev (Google), Carie Fisher",
+     "idioma": "en",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: estados de botones y enlaces (reposo, foco, deshabilitado), tamaño de las áreas táctiles y otras decisiones de diseño accesible que el módulo de contraste no cubre · Autoridad: web.dev, sitio de Google para desarrolladores.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-039",
+     "tramo": "módulo Design and user experience",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.5 h): mide el contraste de al menos 8 pares de texto y fondo de tus 2 pantallas (títulos, cuerpo, texto del botón, texto en gris) con una herramienta de las que nombra el módulo (por ejemplo, el selector de color de Chrome DevTools o Color Contrast Analyzer) y corrige los pares que no cumplan. Dibuja también los estados del botón principal (reposo, foco y deshabilitado). Comprueba: la herramienta marca 4.5:1 o más en los 8 pares de texto normal (3:1 en texto de 24 px o más) y anotaste cada número; el botón tiene sus 3 estados dibujados. Sirve para: deja la paleta del paso 9 lista y accesible; el paso 13 vuelve a pedir esta comprobación en pantallas nuevas."
+  },
+  {
+   "n": 11,
+   "etapa": 3,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Elegir tipografía y definir estilos de texto reutilizables.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=-HUPKHmp_Y0",
+     "tipo": "video",
+     "titulo": "Typography in UI Design | Visual Hierarchy and Readability Explained",
+     "autor": "College Wallah",
+     "idioma": "en",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: tamaños, pesos, interlineado y largo de línea para que el texto de una interfaz se lea y tenga jerarquía · Autoridad: 10,199 vistas y 253 likes observados; publicado en 2025.",
+     "senales": {
+      "vistas": 10199,
+      "likes": 253,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-09-23"
+     },
+     "obtenido_con": "q-032"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=iS-Pos4XOh8",
+     "tipo": "curso",
+     "titulo": "Estilos de texto y color: nombres, carpetas y degradados | Curso Figma para UX/UI (16/24)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 28,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se guardan los estilos de texto y de color en Figma con nombres y carpetas para reutilizarlos en todas las pantallas · Autoridad: Sin alternativa con autoridad: 1,044 vistas observadas porque es de diciembre de 2025; es del autor del curso base y muestra la interfaz de Figma vigente.",
+     "senales": {
+      "vistas": 1044,
+      "likes": 46,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-12-10"
+     },
+     "obtenido_con": "q-048",
+     "tramo": "lección 16 de 24",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~1.5 h): define en Figma 5 estilos de texto con nombre (título, subtítulo, cuerpo, etiqueta, botón) y los estilos de color de tu paleta del paso 9; reaplícalos a las 2 pantallas. Comprueba: existen 5 estilos de texto con nombre y no más de 2 familias tipográficas; el cuerpo es de 16 px o más con interlineado de 1.4 o más; cada texto de las 2 pantallas usa un estilo (al seleccionarlo aparece el estilo) y los pares siguen en 4.5:1. Sirve para: son los estilos que usarás en los componentes del paso 12 y en el sistema del paso 13."
+  },
+  {
+   "n": 12,
+   "etapa": 3,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Crear componentes con variantes y auto layout y reconstruir pantallas con instancias.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=wLqso7-z2EE",
+     "tipo": "video",
+     "titulo": "Figma Auto layout + Propiedades de Componentes",
+     "autor": "Oti Gutierrez",
+     "idioma": "es",
+     "minutos": 17,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se combinan auto layout y propiedades de componentes (texto, ícono, mostrar u ocultar) para que una tarjeta cambie de contenido sin romperse; no repite el auto layout básico del paso 8 · Autoridad: 8,181 vistas y 264 likes observados; publicado en 2022, la mecánica de componentes se mantiene en la interfaz vigente.",
+     "senales": {
+      "vistas": 8181,
+      "likes": 264,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-10-11"
+     },
+     "obtenido_con": "q-035"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=xteJlhcCzzA",
+     "tipo": "video",
+     "titulo": "TUTORIAL FIGMA: Cómo crear BOTONES con VARIANTES",
+     "autor": "Juanpol DI",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: la demostración de variantes (primario, secundario, deshabilitado) con el botón, el componente que más usarás · Autoridad: 28,295 vistas y 498 likes observados; publicado en 2023.",
+     "senales": {
+      "vistas": 28295,
+      "likes": 498,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-03-20"
+     },
+     "obtenido_con": "q-035",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2 h): crea 3 componentes (botón con variantes primario, secundario y deshabilitado; tarjeta; campo de texto) con auto layout, usando tus estilos de los pasos 9 a 11, y reconstruye las 2 pantallas del paso 8 solo con instancias. Comprueba: hay 3 componentes con variantes en el panel de componentes; las 2 pantallas no tienen elementos sueltos duplicados (todos son instancias); y al cambiar el color del botón principal en el componente se actualizan al menos 4 instancias. Sirve para: es la base para diseñar rápido las pantallas restantes del paso 13 y mantener consistencia en el prototipo."
+  },
+  {
+   "n": 13,
+   "etapa": 3,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Ordenar los componentes en un sistema mínimo y diseñar el resto de las pantallas sin plantilla.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=6L5ukdDLOx8",
+     "tipo": "curso",
+     "titulo": "Atomic Design: átomos, moléculas y organismos | Curso Proceso UX/UI de Diseño a Código (2)",
+     "autor": "jonmircha",
+     "idioma": "es",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: la idea de ordenar el sistema en átomos, moléculas y organismos, con la guía de estilos y los componentes de un proyecto real; es de 2020 y la idea de organizar componentes en niveles no depende de la versión de Figma · Autoridad: jonmircha, curso base; 16,306 vistas y 1,008 likes observados.",
+     "senales": {
+      "vistas": 16306,
+      "likes": 1008,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-10-26"
+     },
+     "obtenido_con": "q-026",
+     "tramo": "lección 2"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=8AMhE3F-I_c",
+     "tipo": "video",
+     "titulo": "Tutorial de FIGMA: cómo diseñar una página web",
+     "autor": "Juanpol DI",
+     "idioma": "es",
+     "minutos": 105,
+     "costo_usd": 0,
+     "por_que": "Agrega: la demostración de principio a fin de cómo se compone una página completa con estilos y componentes, como modelo para decidir tú la composición de tus pantallas · Autoridad: 7,510 vistas y 89 likes observados; publicado en octubre de 2024 con la interfaz vigente; se puede ver por partes.",
+     "senales": {
+      "vistas": 7510,
+      "likes": 89,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-10-23"
+     },
+     "obtenido_con": "q-001",
+     "tramo": "video completo (105 min)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.5 h): organiza tus componentes y estilos en niveles (átomos: botón, campo; moléculas: tarjeta; organismos: encabezado) y diseña tú, sin plantilla y decidiendo la composición, todas las pantallas restantes de tu flujo del paso 6 en alta fidelidad con tus componentes. Comprueba: todas las pantallas del flujo están en alta fidelidad; al menos el 90 % de sus elementos son instancias; usan solo los 5 estilos de texto; y mides con la herramienta del paso 10 al menos 4 pares nuevos de texto y fondo y cumplen 4.5:1. Sirve para: es el diseño completo que se vuelve prototipo en el paso 14; reúne lo de los pasos 6 a 12."
+  },
+  {
+   "n": 14,
+   "etapa": 4,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Convertir las pantallas en un prototipo clicable y comprobar que otra persona lo completa sola.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=9Yz0ewJ6TNM",
+     "tipo": "video",
+     "titulo": "Aprendre a crear un prototipo interactivo con Figma",
+     "autor": "Creatividad en Blanco",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo conectar pantallas y elegir disparador y transición para que Figma se comporte como una app · Autoridad: 26,364 vistas y 440 likes observados; publicado en 2022.",
+     "senales": {
+      "vistas": 26364,
+      "likes": 440,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-03-30"
+     },
+     "obtenido_con": "q-035"
+    }
+   ],
+   "practica": "Haz (~1.5 h): conecta las pantallas del paso 13 en un prototipo con el camino sin errores y una bifurcación de error, con una transición coherente y una presentación que abra en la primera pantalla. Comprueba: abres el enlace de presentación en el celular de otra persona (que no haya visto el diseño) y completa la tarea principal sin tu ayuda en 2 minutos o menos (respuesta de una persona y enlace que responde). Sirve para: es el objeto que se prueba en el paso 15 y el entregable principal para el destinatario del proyecto."
+  },
+  {
+   "n": 15,
+   "etapa": 4,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Planear y conducir pruebas de usabilidad con 3 personas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=xVd7Qiq0-AM",
+     "tipo": "video",
+     "titulo": "Pruebas de usabilidad con usuarios",
+     "autor": "Andrea Mons",
+     "idioma": "es",
+     "minutos": 61,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se escribe el guion, se redactan tareas sin pistas, se modera pidiendo pensar en voz alta y se registran los resultados, en español y paso a paso · Autoridad: 7,307 vistas y 177 likes observados; publicado en 2022.",
+     "senales": {
+      "vistas": 7307,
+      "likes": 177,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-07-09"
+     },
+     "obtenido_con": "q-034",
+     "tramo": "video completo (61 min)"
+    }
+   ],
+   "practica": "Haz (~3 h): escribe el guion de la prueba (saludo que aclara que se prueba el diseño y no a la persona, 3 tareas sin palabras que aparezcan en los botones, preguntas finales), haz una prueba piloto con 1 persona y luego 3 sesiones de 20 minutos con personas adultas que no hayan visto el prototipo, con su permiso y sin guardar nombres. Anota en una tabla por persona y tarea: si lo logró sin ayuda, con ayuda o no, cuánto tardó y una cita. Comprueba: la tabla 3 personas × 3 tareas está completa; ninguna tarea contiene una palabra exacta de un botón; identificaste al menos 1 problema que se repite en 2 o más personas (resultado de personas reales). Sirve para: son los hallazgos de la sección 4 del caso de estudio y lo que se corrige en el paso 16."
+  },
+  {
+   "n": 16,
+   "etapa": 4,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Priorizar los problemas, corregir el prototipo y comprobar la mejora.",
+   "recursos": [
+    {
+     "url": "https://www.peachpit.com/store/dont-make-me-think-revisited-a-common-sense-approach-9780321965516",
+     "tipo": "libro",
+     "titulo": "Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability (3.ª ed.)",
+     "autor": "Steve Krug",
+     "idioma": "en",
+     "minutos": 100,
+     "costo_usd": 34.39,
+     "por_que": "Agrega: cómo hacer pruebas baratas y regulares, cómo decidir qué arreglar primero (lo más grave y lo más fácil) y los capítulos sobre móvil, cortesía y accesibilidad; la edición es de 2013 y la 4.ª aún no sale: se usa porque los principios de prueba no cambian y es el libro de referencia de la disciplina · Autoridad: Peachpit/New Riders, editorial de Pearson; calificación 4.24 en Goodreads con unas 28,095 calificaciones (la cifra más baja entre las copias de la página que vi); el eBook cuesta 34.39 USD en la página de la editorial (leído hoy).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.24,
+      "resenas": 28095,
+      "publicado": "2013-12-27"
+     },
+     "obtenido_con": "q-014",
+     "tramo": "caps. 9 al 13 (pruebas de usabilidad baratas, móvil, cortesía, accesibilidad y guía para seguir mejorando)",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~2.5 h): con la tabla del paso 15 elige los 3 problemas más graves, corrige el prototipo (v2) y vuelve a hacer las mismas 3 tareas con 2 personas nuevas; además repite tu evaluación de las 10 heurísticas del paso 3 sobre tu prototipo v2. Comprueba: la proporción de tareas completadas sin ayuda en la prueba 2 es mayor o igual que en la prueba 1 (por ejemplo, de 5 de 9 a 5 de 6 o más); los 3 problemas corregidos aparecen resueltos en la tabla; y tu evaluación del paso 3 sobre v2 tiene menos problemas de gravedad 3 que la del producto original. Sirve para: es la sección 5 del caso de estudio (iteración con evidencia) y la versión final que se entrega."
+  },
+  {
+   "n": 17,
+   "etapa": 4,
+   "conceptos": [
+    "c17"
+   ],
+   "objetivo": "Escribir el caso de estudio del proyecto con evidencia, sin plantilla.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=oOdpOMu7PnA",
+     "tipo": "video",
+     "titulo": "Escribe tu CASO de ESTUDIO para SOBRESALIR en tu portafolio con estos tips",
+     "autor": "Grecia Omana",
+     "idioma": "es",
+     "minutos": 67,
+     "costo_usd": 0,
+     "por_que": "Agrega: la estructura de un caso (problema, proceso, decisiones, resultados) y cómo mostrar evidencia, en español · Autoridad: 5,812 vistas y 333 likes observados; publicado en 2022.",
+     "senales": {
+      "vistas": 5812,
+      "likes": 333,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-10-20"
+     },
+     "obtenido_con": "q-038",
+     "tramo": "video completo (67 min)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=dgIkFifIX-E",
+     "tipo": "video",
+     "titulo": "Cómo hacer tu portafolio en FIGMA | Tips y proceso para case studies",
+     "autor": "Grecia Omana",
+     "idioma": "es",
+     "minutos": 15,
+     "costo_usd": 0,
+     "por_que": "Agrega: la demostración de armar las páginas del caso dentro de Figma con imágenes y texto ordenados · Autoridad: 20,732 vistas y 739 likes observados; publicado en 2023.",
+     "senales": {
+      "vistas": 20732,
+      "likes": 739,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-03-23"
+     },
+     "obtenido_con": "q-038",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.5 h): escribe sin plantilla el caso de estudio del proyecto (6 a 8 secciones: contexto, diagnóstico del paso 3, investigación del paso 4, problema del paso 5, diseño de los pasos 6 a 13, pruebas de los pasos 15 y 16, resultado) con capturas y un antes y después. Comprueba: tiene al menos 6 secciones; cada decisión de diseño cita una evidencia (una cita de usuario o un resultado de prueba); incluye un antes y un después con capturas; y una persona que no conoce el proyecto lo lee en 3 minutos y te explica con sus palabras el problema y la solución (respuesta de una persona). Sirve para: es el documento que entregas al destinatario y publicas en el paso 18."
+  },
+  {
+   "n": 18,
+   "etapa": 4,
+   "conceptos": [
+    "c18"
+   ],
+   "objetivo": "Entregar el prototipo y el caso al destinatario, pedir crítica a una comunidad y reflexionar.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=ejyKTB1aZGY",
+     "tipo": "video",
+     "titulo": "Cómo crear tu primer portafolio UX SIN experiencia + Mi primer caso de estudio",
+     "autor": "Grecia Omana",
+     "idioma": "es",
+     "minutos": 11,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo presentar un primer caso a otras personas cuando no se tiene experiencia, para preparar la entrega y la publicación · Autoridad: 31,508 vistas y 1,686 likes observados; publicado en 2022.",
+     "senales": {
+      "vistas": 31508,
+      "likes": 1686,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-01-31"
+     },
+     "obtenido_con": "q-038"
+    }
+   ],
+   "practica": "Haz (~1.5 h): presenta en 15 minutos el prototipo y el caso a la persona del paso 1 y deja que haga la tarea principal sin ayuda; crea una cuenta en el foro de Open Source Design, publica un hilo con tu caso (sin datos de terceros) pidiendo una crítica concreta y escribe una reflexión de 10 líneas: qué aprendí y qué cambiaría. Comprueba: la persona completa la tarea en el prototipo sin ayuda y te dice qué cambiaría y si lo usaría (respuesta de una persona); el hilo es visible en una URL pública del foro; la reflexión nombra 3 aprendizajes y 2 cambios. Sirve para: cierra el proyecto con la entrega al destinatario y una crítica externa, además de la reflexión."
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 2,
+   "usa": [
+    "marco, texto, rectángulos, botón en Figma",
+    "resumen del producto del paso 1"
+   ],
+   "visto_en": [
+    "paso 2 · Igna UX, video completo (recorre la interfaz y arma una pantalla)",
+    "paso 1 · práctica"
+   ]
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "las 10 heurísticas",
+    "capturas de pantallas del producto del paso 1"
+   ],
+   "visto_en": [
+    "paso 3 · Nadia Cavalleri, video completo y Victor | UNDR Design, video completo",
+    "paso 1 · práctica"
+   ]
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "preguntas abiertas y sin sugerir respuesta",
+    "resumen del paso 1"
+   ],
+   "visto_en": [
+    "paso 4 · Platzi Creators, video completo (10 min)",
+    "paso 1 · práctica"
+   ]
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "citas del paso 4",
+    "agrupar en temas, ideas centrales y '¿cómo podríamos…?'"
+   ],
+   "visto_en": [
+    "paso 5 · IDEO Field Guide, tramo Find Themes, Create Insight Statements, How Might We",
+    "paso 5 · jonmircha lección 7, ciclo del diseño centrado en el usuario"
+   ]
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "clasificación con tarjetas",
+    "diagrama de flujo en Figma",
+    "pregunta del paso 5"
+   ],
+   "visto_en": [
+    "paso 6 · UXTips, video completo",
+    "paso 6 · Templune, video completo",
+    "paso 2 · práctica (Figma básico)"
+   ]
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "wireframe",
+    "marcos de 390 px en Figma",
+    "flujo del paso 6"
+   ],
+   "visto_en": [
+    "paso 7 · Envato, video completo",
+    "paso 2 · Igna UX (marcos y formas)",
+    "paso 6 · práctica"
+   ]
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "rejilla de columnas y auto layout",
+    "jerarquía de tamaño",
+    "wireframes del paso 7"
+   ],
+   "visto_en": [
+    "paso 8 · jonmircha lección 4 (rejillas, auto layout, constraints)",
+    "paso 8 · Hey Jaime, video completo"
+   ]
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "paleta con tonos, neutros y estados",
+    "pantallas del paso 8"
+   ],
+   "visto_en": [
+    "paso 9 · Hey Jaime (teoría del color) y UX Tools (paleta de interfaz)"
+   ]
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "razón de contraste 4.5:1 y 3:1",
+    "herramienta de medición (selector de color de Chrome DevTools o Color Contrast Analyzer)",
+    "estados del botón"
+   ],
+   "visto_en": [
+    "paso 10 · web.dev, módulo Color and contrast, sección 'Calculate color contrast'",
+    "paso 10 · web.dev, módulo Design and user experience"
+   ]
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "estilos de texto y de color en Figma",
+    "paleta del paso 9",
+    "contraste del paso 10"
+   ],
+   "visto_en": [
+    "paso 11 · College Wallah, video completo",
+    "paso 11 · jonmircha lección 16 (estilos)"
+   ]
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "componentes con variantes y auto layout",
+    "estilos de los pasos 9 a 11"
+   ],
+   "visto_en": [
+    "paso 12 · Oti Gutierrez y Juanpol DI",
+    "paso 8 · jonmircha lección 4 (auto layout básico)"
+   ]
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "niveles átomos a organismos",
+    "componentes del paso 12",
+    "medición de contraste"
+   ],
+   "visto_en": [
+    "paso 13 · jonmircha lección 2 (Atomic Design) y Juanpol DI (página completa en Figma)",
+    "paso 10 · web.dev, módulo Color and contrast"
+   ]
+  },
+  {
+   "paso": 14,
+   "usa": [
+    "conexiones, disparador, acción y transición en Figma",
+    "pantallas del paso 13"
+   ],
+   "visto_en": [
+    "paso 14 · Creatividad en Blanco, video completo"
+   ]
+  },
+  {
+   "paso": 15,
+   "usa": [
+    "guion de prueba, tareas sin pistas y registro de resultados",
+    "prototipo del paso 14"
+   ],
+   "visto_en": [
+    "paso 15 · Andrea Mons, video completo (61 min)"
+   ]
+  },
+  {
+   "paso": 16,
+   "usa": [
+    "priorizar problemas",
+    "evaluación de heurísticas del paso 3",
+    "tabla del paso 15"
+   ],
+   "visto_en": [
+    "paso 16 · Krug, caps. 9 al 13",
+    "paso 3 · Nadia Cavalleri, las 10 heurísticas"
+   ]
+  },
+  {
+   "paso": 17,
+   "usa": [
+    "estructura de un caso de estudio",
+    "evidencia de los pasos 3, 4, 5, 15 y 16"
+   ],
+   "visto_en": [
+    "paso 17 · Grecia Omana, videos completos",
+    "pasos 3 a 16 · prácticas"
+   ]
+  },
+  {
+   "paso": 18,
+   "usa": [
+    "presentar un primer caso",
+    "cuenta en el foro de Open Source Design (no requiere experiencia: página how-to-join)",
+    "caso del paso 17"
+   ],
+   "visto_en": [
+    "paso 18 · Grecia Omana, video completo",
+    "proyecto.verificado · opensourcedesign.net/resources/how-to-join"
+   ]
+  }
+ ],
+ "horas_totales": 47.9,
+ "costo_total_usd": 34.39,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "curso diseño UX UI desde cero gratis español Figma",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLmZz71GEibBwEeo6DvdKs6FtE9r7CqYz6",
+    "https://www.youtube.com/playlist?list=PLnJN5oMsz4FZ0w5-fYF3dvJ_T6HVOyDd8",
+    "https://www.youtube.com/playlist?list=PLRbmnqUTnl8OPnSoeI8yznD9ML_83DaE3",
+    "https://www.youtube.com/watch?v=PRoNtxDkpV4",
+    "https://www.youtube.com/watch?v=8AMhE3F-I_c",
+    "https://www.youtube.com/watch?v=q6WPfjTU_B0",
+    "https://www.youtube.com/watch?v=BL8hfpwyEOQ",
+    "https://www.youtube.com/playlist?list=PLAuhtuZXN8i9UkYbDHBOAKusxpWvSrbjD",
+    "https://www.youtube.com/watch?v=tl1GP3U_ux0",
+    "https://www.youtube.com/watch?v=3zzlZs3VcyU"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "Google UX Design Professional Certificate Coursera Spanish foundations of user experience design",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://blog.coursera.org/?p=59755",
+    "https://www.coursera.org/professional-certificates/google-ux-design?trk_ref=caCareerCard",
+    "https://www.coursera.org/professional-certificates/google-ux-design?gclsrc=aw.ds",
+    "https://www-cloudfront-alias.coursera.org/google-certificates/certificado-diseno-de-experiencia-del-usuario-ux",
+    "https://www-cloudfront-alias.coursera.org/professional-certificates/diseno-de-experiencia-del-usuario-ux-de-google",
+    "https://www.coursera.org/professional-certificates/google-ux-design?year=2020",
+    "https://www.coursera.org/professional-certificates/google-ux-design?authMode=signup",
+    "https://blog.coursera.org/three-entry-level-certificates-from-google-now-available-in-spanish",
+    "https://www.coursera.org/google-certificates/ux-design-certificate",
+    "https://www.coursera.org/programs/instituto-universitario-del-sureste-on-coursera-cqlrv/professional-certificates/google-ux-design",
+    "https://www.coursera.org/specializations/google-ux-design",
+    "https://www.coursera.org/professional-certificates/google-ux-design?xs=o84nq3",
+    "https://www.coursera.org/professional-certificates/google-ux-design?BBPage=1",
+    "https://www.coursera.org/enroll/google-ux-design/paidmedia",
+    "https://www.coursera.org/programs/phd-e7o5v/professional-certificates/google-ux-design",
+    "https://www.coursera.org/professional-certificates/google-ux-design?a=WVGE6EWG",
+    "https://www.coursera.org/professional-certificates/google-ux-design?europe=1",
+    "https://www.coursera.org/specializations/google-ux-design-de"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "IDEO.org Field Guide to Human-Centered Design Guía de campo diseño centrado en las personas español PDF",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://unosd.un.org/sites/unosd.un.org/files/ideo_field_guide_to_human-centered_design.pdf",
+    "https://salesforce.planning.org/knowledgebase/resource/9272781",
+    "https://mycourses.aalto.fi/mod/resource/view.php?id=408178",
+    "https://issuu.com/bepperiva/docs/ideo_field_guide_to_human_centered_",
+    "https://www.slideshare.net/projectoxygen/ideo-field-guide-to-human-centered-design",
+    "https://alnap.org/help-library/resources/the-field-guide-to-human-centered-design/",
+    "https://www.designkit.org/resources/1.html",
+    "https://www.slideshare.net/slideshow/field-guide-to-humancentered-design-a-practical-handbook-for-innovative-solutions/264901908",
+    "https://recit.csspo.gouv.qc.ca/wp-content/uploads/2023/05/Field-Guide-to-Human-Centered-Design_IDEOorg_FR.pdf",
+    "https://www.unhcr.org/innovation/wp-content/uploads/2015/06/IDEO_HCD_ToolKit.pdf",
+    "https://nextbillion.net/the-field-guide-to-human-centered-design/",
+    "https://adu.unibo.it/pack/en/bibliography/the-field-guide-to-human-centered-design:-design-kit",
+    "https://sswm.info/node/10780",
+    "https://thecompassforsbc.org/sbcc-tools/field-guide-human-centered-design",
+    "https://www.ideo.com/post/designkit"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "jonmircha curso UX UI diseño de interfaces gratis lecciones",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://cursos.argentina.gob.ar/pluginfile.php/491560/course/summary/Programa_UI.pdf",
+    "https://www.skillshare.com/es/classes/introduccion-al-diseno-ux-principios-de-usabilidad-para-disenadores-ux-ui-ejercicio-de-wireframe-de-figma/396090048",
+    "https://www.skillshare.com/es/classes/introduccion-al-diseno-de-la-interfaz-de-usuario-principios-de-diseno-de-la-interfaz-de-usuario-para-disenadores-de-ux-ui-ejercicio-de-diseno-en-figma/1581966365",
+    "https://cursa.app/es/curso-gratis/disenar-proyectos-usando-figma-deaj",
+    "https://WWW.COURSERA.ORG/learn/principles-of-ux-ui-design-es",
+    "https://www.guru99.com/es/best-ui-ux-design-courses.html",
+    "https://platzi.com/cursos/basico-ui",
+    "https://cursa.app/es/curso-gratis/diseno-ui-bdfh",
+    "https://www.skillshare.com/es/classes/ux-para-principiantes-crea-experiencias-encantadoras-aprendiendo-los-conceptos-basicos/617389039",
+    "https://platzi.com/cursos/diseno-interfaces-ux/",
+    "https://platzi.com/blog/como-iniciar-tu-camino-en-ui-design-ruta-recomendada/",
+    "https://ed.team/u/learningthings/curso/ui-design",
+    "https://cursa.app/curso-ux-experiencia-de-usuario-es-online-gratis",
+    "https://platzi.com/cursos/basico-ui/opiniones/",
+    "https://www.skillshare.com/es/classes/aprende-a-usar-figma-conceptos-basicos-sobre-el-diseno-de-interfaz-de-usuario-diseno-ui-ux/975237270",
+    "https://alison.com/es/curso/introduccion-al-diseno-ui-ux",
+    "https://www.skillshare.com/es/classes/pasar-del-diseno-grafico-a-ui-ux-disena-una-aplicacion-movil-desde-cero/535498598",
+    "https://platzi.com/ux-marketer/"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "Nielsen Norman Group 10 usability heuristics for user interface design",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://nngroup.com/articles/?apage=44&f=uiyuan.com&page=116&vpage=10",
+    "https://media.nngroup.com/media/articles/attachments/Heuristic_Evaluation_Workbook_1_Fillable.pdf",
+    "https://www.nngroup.com/articles/ten-usability-heuristics/",
+    "https://www.nngroup.com/articles/usability-heuristics-complex-applications/",
+    "https://www.nngroup.com/videos/usability-heuristic-consistency-standards/"
+   ],
+   "allowed_domains": [
+    "nngroup.com"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "libro gratuito diseño de interacción usabilidad experiencia de usuario universidad texto abierto",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://fim.uas.edu.mx/Software/Temarios/plan2022/Semestre-VI/Dise%C3%B1o_Experiencia_Usuario_Plan_22.pdf",
+    "https://plataformaeducativauds.com.mx/assets/biblioteca/7ecb1e552cb657f3c46dc38f293ffebe.pdf",
+    "https://www.uoc.edu/es/estudios/formacion-continua/asignatura-diseno-interaccion",
+    "https://api.um.es/aulavirtual/historico-guias-docente-api/public/2/getpdf/E/68947",
+    "https://es.scribd.com/document/994330895/LIBRO-UX",
+    "https://universidadviu.com/sites/universidadviu.com/files/media_files/32GCOM%20Dise%C3%B1o%20y%20programaci%C3%B3n%20web.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000744384/3/0744384.pdf",
+    "https://openaccess.uoc.edu/bitstream/10609/76105/1/Introducci%c3%b3n%20a%20la%20interacci%c3%b3n%20persona%20ordenador_M%c3%b3dulo%201_Introducci%c3%b3n%20a%20la%20interacci%c3%b3n%20persona-ordenador.pdf",
+    "https://ftp.isdi.co.cu/Biblioteca/BIBLIOTECA%20UNIVERSITARIA%20DEL%20ISDI/COLECCION%20DE%20LIBROS%20ELECTRONICOS/LE-1666/LE-1666.pdf",
+    "https://openaccess.uoc.edu/bitstream/10609/12922/7/Usabilidad_M%c3%b3dulo1_%20Introducci%c3%b3n%20a%20la%20usabilidad%20y%20su%20evaluaci%c3%b3n.pdf",
+    "https://es.scribd.com/document/820170633/ipo3",
+    "https://etsiinf.upm.es/docs/estudios/grado/1103_Guia%20IPO%20-%20curso%202010-2011%20-%20semestre%20sept-enero.pdf",
+    "https://oer.lib.polyu.edu.hk/concern/works/vx021f21m?locale=en",
+    "https://diseno.uc.cl/memorias/pdf/memoria_dno_uc_2017_2_MORALES_AVILA_C.pdf",
+    "https://utetchojoa.sonora.gob.mx/images/ing/idgs/7mo/4-experiencia_de_usuario.pdf",
+    "https://cursa.app/es/libro-electronico-gratis/conocimientos-basicos-y-avanzados-de-ux-ui-experiencia-de-usuario",
+    "https://fi.upm.es/docs/estudios/grado/1593_Guia Docente Interaccion Persona Ordenador 5 Semestre 2012-2013.pdf",
+    "https://www.upm.es//comun_gauss/publico/guias/2014-15/2S/GA_10IF_105000159_2S_2014-15.pdf",
+    "https://revista.aipo.es/index.php/INTERACCION/issue/download/2/10"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "Domestika curso introducción diseño UX UI aplicaciones móviles",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.domestika.org/en/courses/376-design-a-mobile-app",
+    "https://www.domestika.org/en/courses/1365-introduction-to-ui-design",
+    "https://www.domestika.org/es/courses/376-diseno-de-una-aplicacion-movil/units/1841-introduccion/lessons/6967-presentacion",
+    "https://www.domestika.org/es/courses/area/125-diseno-mobile",
+    "https://www.domestika.org/en/courses/376-design-a-mobile-app/course",
+    "https://www.domestika.org/en/courses/area/125-mobile-design",
+    "https://www.domestika.org/en/courses/1235-introduction-to-ux-design/final_project_lessons",
+    "https://www.domestika.org/en/courses/1235-introduction-to-ux-design",
+    "https://www.domestika.org/en/courses/area/125-mobile-design?_pxhc=1635685200138&page=2",
+    "https://www.domestika.org/en/courses/1365-introduction-to-ui-design/final_project_lessons"
+   ],
+   "allowed_domains": [
+    "domestika.org"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "Figma Learn Figma Design school beginner lessons help center design basics",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/categories/360002051613-Get-started",
+    "https://help.figma.com/hc/en-us/sections/23691657321239-Courses-and-collections",
+    "https://help.figma.com/hc/en-us/sections/14548397990423-Introduction-to-design-systems",
+    "https://help.figma.com/hc/en-us/categories/360002051613-Learn-Figma",
+    "https://www.figma.com/blog/how-figma-helps-you-learn-figma/",
+    "https://help.figma.com/hc/en-us/articles/14552901442839-Overview-Introduction-to-design-systems",
+    "https://www.figma.com/resource-library/k-12-design-basics/",
+    "https://forum.figma.com/product-updates-3/new-course-figma-design-for-beginners-40069",
+    "https://www.figma.com/community/file/1374466287715065036/how-to-use-figma-for-beginners",
+    "https://www.figma.com/resource-library/app-design-high-school-classrooms/"
+   ],
+   "allowed_domains": [
+    "help.figma.com",
+    "figma.com"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "web.dev Learn Accessibility course",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://web.dev/learn/accessibility",
+    "https://web.dev/accessibility",
+    "https://web.dev/learn/accessibility/welcome",
+    "https://web.dev/blog/learn-accessibility-available",
+    "https://web.dev/blog/introducing-learn-accessibility",
+    "https://web.dev/learn/accessibility/more-html",
+    "https://web.dev/articles/how-to-review?amp=",
+    "https://web.dev/blog/accessibility-week-2022",
+    "https://web.dev/learn/accessibility/why/",
+    "https://web.dev/articles/a11y-tips-for-web-dev"
+   ],
+   "allowed_domains": [
+    "web.dev"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "Figma Design for beginners course lesson auto layout components prototyping portfolio website",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025",
+    "https://help.figma.com/hc/en-us/sections/30880632542743-Figma-Design-for-beginners",
+    "https://help.figma.com/hc/en-us/articles/31010075634967-FD4B-Assemble-your-portfolio-pages",
+    "https://help.figma.com/hc/en-us/articles/14552901442839-Overview-Introduction-to-design-systems",
+    "https://help.figma.com/hc/en-us/sections/23691657321239-Courses-and-collections",
+    "https://help.figma.com/hc/en-us/articles/15297425105303-Explore-design-files",
+    "https://help.figma.com/hc/en-us/articles/39635555294743-Components-collection-Components-fundamentals",
+    "https://help.figma.com/hc/en-us/articles/30987538800023-FD4B-Create-the-card-and-container-system",
+    "https://help.figma.com/hc/en-us/articles/35895608840599-Figma-Sites-collection-Figma-Sites-collection-overview",
+    "https://help.figma.com/hc/en-us/articles/14078912322199-Create-a-simple-button-component"
+   ],
+   "allowed_domains": [
+    "help.figma.com"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "FD4B Figma Design for beginners lesson: shapes text frames; prototype; add interactions",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/articles/31010011820311-FD4B-Prototyping-fundamentals",
+    "https://help.figma.com/hc/en-us/articles/31130266267287-FD4B-Combine-shapes-using-boolean-operations",
+    "https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025",
+    "https://help.figma.com/hc/en-us/articles/30928855233175-FD4B-Create-your-avatar-using-shapes-and-fills",
+    "https://help.figma.com/hc/en-us/articles/30974070391191-FD4B-Create-a-frame-using-frame-presets",
+    "https://help.figma.com/hc/en-us/articles/31012379669783-FD4B-Set-page-scrolling-behavior-and-customize-animations",
+    "https://help.figma.com/hc/en-us/articles/31351261703063-FD4B-Auto-layout-fundamentals",
+    "https://help.figma.com/hc/en-us/articles/31130329934231-FD4B-Create-the-skills-list",
+    "https://help.figma.com/hc/en-us/articles/30979234412567-FD4B-Create-the-image-and-the-hero",
+    "https://help.figma.com/hc/en-us/articles/13666942319127-Create-a-basic-wireframe-and-prototype"
+   ],
+   "allowed_domains": [
+    "help.figma.com"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "FD4B first steps in Figma create your first frame layers canvas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/articles/360041539473-Frames-in-Figma-Design",
+    "https://help.figma.com/hc/en-us/articles/13666942319127-Create-a-basic-wireframe-and-prototype",
+    "https://help.figma.com/hc/en-us/articles/30974070391191-FD4B-Create-a-frame-using-frame-presets",
+    "https://help.figma.com/hc/en-us/articles/16118297069463-Create-a-photo-gallery-prototype",
+    "https://help.figma.com/hc/en-us/articles/23955143044247-Use-First-Draft-with-Figma-AI",
+    "https://help.figma.com/hc/en-us/articles/360039832054-Frames-and-Groups",
+    "https://help.figma.com/hc/en-us/articles/13502530301207-Make-a-custom-profile-card",
+    "https://help.figma.com/hc/en-us/articles/13543867954711-Create-an-illustration-in-Figma-Design",
+    "https://help.figma.com/hc/en-us/articles/31441443713047-Combine-vertical-horizontal-and-grid-auto-layout-flows",
+    "https://help.figma.com/hc/en-us/articles/18770195788951-Create-a-reusable-icon-grid"
+   ],
+   "allowed_domains": [
+    "help.figma.com"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "\"No me hagas pensar\" Steve Krug Anaya Multimedia libro precio",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.estantevirtual.com.br/livro/no-me-hagas-pensar-actualizacion-2-ed-0FV-0556-000-BK",
+    "https://www.lecturalia.com/libro/49339/no-me-hagas-pensar",
+    "https://drmario.substack.com/p/book-review-dont-make-me-think-revisited",
+    "https://www.lecturalia.com/libro/49340/haz-facil-lo-imposible-la-guia-para-detectar-y-determinar-los-problemas-de-usabilidad",
+    "https://ftp.isdi.co.cu/Biblioteca/BIBLIOTECA%20UNIVERSITARIA%20DEL%20ISDI/COLECCION%20DE%20LIBROS%20ELECTRONICOS/LE-0634/LE-0634.pdf",
+    "https://www.goodreads.com/user_status/book/7620248",
+    "https://www.elcorteingles.es/anaya-multimedia/libros/informatica/",
+    "https://www.webreactiva.com/audios/resumen-libro-no-me-hagas-pensar",
+    "https://search.worldcat.org/es/title/rocket-surgery-made-easy-the-do-it-yourself-guide-to-finding-and-fixing-usability-problems/oclc/499491845",
+    "https://www.buscalibre.cl/amp/libro-don-t-make-me-think-revisited-a-common-sense-approach-to-web-usability-3rd-edition-voices-that-matter/9780321965516/p/40832319",
+    "https://www.ebay.es/p/167594211",
+    "https://blog.uxtweak.com/es/libros-de-ux-y-libros-de-diseno-de-ux/",
+    "https://www.ebay.es/p/86750479",
+    "https://www.librarything.es/work/14525545/150213723",
+    "https://en.wikipedia.org/wiki/Steve_Krug",
+    "https://en.wikipedia.org/wiki/Don%27t_Make_Me_Think",
+    "https://blogs.ua.es/pi/tag/s-krug/",
+    "https://buscador.unsam.edu.ar/Record/10675?lng=en"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "Steve Krug Don't Make Me Think Revisited Peachpit pearson book price chapters",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://peachpit.com/title/0321965515",
+    "https://www.informit.com/store/dont-make-me-think-revisited-a-common-sense-approach-to-9780321965516",
+    "https://eclass.uth.gr/modules/document/file.php/PRE_P_122/Krug%2C%20Steve%20-%20Don%27t%20make%20me%20think%2C%20revisited%20%282013%29.pdf",
+    "https://www-stg.peachpit.com/store/dont-make-me-think-revisited-a-common-sense-approach-9780133597288",
+    "https://oreilly.com/library/view/dont-make-me/9780133597271",
+    "https://www.peachpit.com/store/dont-make-me-think-rev-4-a-common-sense-approach-to-9780135958728",
+    "https://edisciplinas.usp.br/mod/resource/view.php?id=4918044",
+    "https://www.pearson.com/store/isbn-redirect/9780321965516?pgm=true",
+    "https://www.peachpit.com/store/dont-make-me-think-revisited-a-common-sense-approach-9780133597288",
+    "https://archive.org/details/dontmakemethinkr0000krug",
+    "https://www.ciscopress.com/content/images/9780321965516/samplepages/0321965515.pdf",
+    "https://www.pearson.com/en-ca/subject-catalog/p/don-t-make-me-think-revisited-a-common-sense-approach-to-web-usability/P200000000385/9780133597264",
+    "https://www.informit.com/store/dont-make-me-think-rev-4-a-common-sense-approach-to-9780135958728",
+    "https://www.pearson.com/store/en-ca/p/don-t-make-me-think-revisited-a-common-sense-approach-to-web-usability/P200000000385",
+    "https://oreilly.com/library/view/dont-make-me/0321344758",
+    "https://www.peachpit.com/store/dont-make-me-think-a-common-sense-approach-to-web-usability-9780321344755",
+    "https://www.peachpit.com/store/dont-make-me-think-revisited-a-common-sense-approach-9780321965516",
+    "https://pearson.com/store/en-us/pearsonplus/p/search/9780137460434"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "designkit.org Field Guide to Human-Centered Design download free español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.ideo.org/perspective/the-field-guide-to-human-centered-design",
+    "https://www.designkit.org/resources/1.html",
+    "https://www.ideo.org/tools",
+    "https://www.designkit.org/resources.html",
+    "https://www.designkit.org/resources/7.html",
+    "https://designkit.org/?amp=&amp=",
+    "https://www.designkit.org/stories/154.html",
+    "http://www.designkit.org/resources/5.html",
+    "https://www.designkit.org/human-centered-design.html",
+    "https://www.ideo.org/perspective/ideo-org-turns-five"
+   ],
+   "allowed_domains": [
+    "designkit.org",
+    "ideo.org"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "Guía de campo del diseño centrado en las personas IDEO.org PDF español métodos entrevista inspiración ideación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://unosd.un.org/sites/unosd.un.org/files/ideo_field_guide_to_human-centered_design.pdf",
+    "https://portal.tcu.gov.br/data/files/11/67/A6/09/B0A1F6107AD96FE6F18818A8/Design_servico_publico_espanhol.pdf",
+    "https://virtual.ucaldas.edu.co/mod/resource/view.php?id=109936",
+    "https://www.slideshare.net/projectoxygen/ideo-field-guide-to-human-centered-design",
+    "https://www.ndi.org/sites/default/files/CoAct_ParticipantGuide_SPANISH.pdf",
+    "https://issuu.com/bepperiva/docs/ideo_field_guide_to_human_centered_",
+    "https://cerlalc.org/wp-content/uploads/2019/02/55_Pensamiento_de_dise%c3%b1o_en_un_d%c3%ada.pdf",
+    "https://mycourses.aalto.fi/mod/resource/view.php?id=408178",
+    "https://www.ndi.org/sites/default/files/CoAct_FacilitatorGuide_SPANISH.pdf",
+    "https://disenoysociedadojs.xoc.uam.mx/index.php/disenoysociedad/article/download/638/615",
+    "https://disenoysociedadojs.xoc.uam.mx/index.php/disenoysociedad/article/download/675/651/853",
+    "https://www.ndi.org/sites/default/files/Co_Act%20Toolkit%20%281%29%20%281%29.pdf",
+    "https://web.dev/articles/ux-basics?hl=es",
+    "https://es.scribd.com/document/1069167314/tema3",
+    "https://innovacioneducativa.upm.es/sites/default/files/guias/Guia-DesignThinKing.pdf",
+    "https://ijnet.org/fr/node/9423",
+    "https://nextbillion.net/the-field-guide-to-human-centered-design/"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "qué es UX y UI diferencia proceso de diseño centrado en el usuario explicación principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/shorts/kqwbEkCsCts",
+    "https://www.youtube.com/watch?v=mnXrTkrV4ZE",
+    "https://www.youtube.com/watch?v=34fbp-5lvXw",
+    "https://www.youtube.com/watch?v=4Sk9m91Yuzo",
+    "https://www.youtube.com/watch?v=2Kd0rzp6Fwc",
+    "https://www.youtube.com/watch?v=VjcN3R7IrbM",
+    "https://www.youtube.com/watch?v=9ImG3ncxr9k",
+    "https://www.youtube.com/watch?v=gOcD5QWgOa8",
+    "https://www.youtube.com/playlist?list=PL_-j_Nxetw-HJ_smqfsbZ6y0IvsEkyg3l",
+    "https://www.youtube.com/watch?v=2mGeZBL6Vbg"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "cómo hacer entrevistas a usuarios UX research guía preguntas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=H_SjVyKNXHE",
+    "https://www.youtube.com/watch?v=uTzQEfPr7L0",
+    "https://www.youtube.com/watch?v=aPlN3IN1dM4",
+    "https://www.youtube.com/watch?v=auQCdrRfYas",
+    "https://m.youtube.com/watch?v=2tDgbyfLWhI",
+    "https://www.youtube.com/watch?v=SoEsvZ_edX4",
+    "https://www.youtube.com/watch?v=exyHMFVrZCg",
+    "https://www.youtube.com/watch?v=jPKXL8qE7ZA",
+    "https://youtube.com/watch?ucbcb=1&v=auQCdrRfYas",
+    "https://www.youtube.com/watch?v=HEZSa8MgYFc"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "heurísticas de usabilidad de Nielsen explicadas ejemplos evaluación heurística",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=1gBV5PmiQz4",
+    "https://m.youtube.com/watch?v=95HRpTguD0Q",
+    "https://m.youtube.com/watch?pp=ygUTI21lam9yYWRldXNhYmlsaWRhZA%3D%3D&v=yZm60-Ra0hk",
+    "https://youtube.com/watch?pp=ygUPI2h1cmlzdGljbWV0aG9k&v=sIP71g8ueK0",
+    "https://www.youtube.com/watch?v=2Su0luVpvuM",
+    "https://www.youtube.com/watch?v=T4DCKzZAHic&xstg=CAMSBhUDzO3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=ETGtsleVOpE",
+    "https://www.youtube.com/watch?v=_4xs1n4wCEg",
+    "https://www.youtube.com/watch?v=J3QpLdX0E68",
+    "https://m.youtube.com/watch?v=qqPTAYzpKEc"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "wireframes baja fidelidad cómo hacer wireframes Figma flujo de usuario",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=pFof0FRtK6A&pp=0gcJCfwAo7VqN5tD",
+    "https://m.youtube.com/shorts/RUlrTx7m_S8?cbrd=1",
+    "https://www.youtube.com/watch?v=UJ6M7LZjKv0&pp=0gcJCfwAo7VqN5tD",
+    "https://www.youtube.com/watch?v=DLXgLazAYG0",
+    "https://www.youtube.com/watch?v=VnShL1zFxRg",
+    "https://www.youtube.com/watch?v=PimMRq1SFqk",
+    "https://www.youtube.com/watch?v=RUlrTx7m_S8",
+    "https://www.youtube.com/watch?v=26-oWx89uXU",
+    "https://www.youtube.com/watch?v=gPs6ENp8VOw",
+    "https://www.youtube.com/watch?v=4isChaz3MAg"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "Estudiando UX curso gratis UX research wireframes prototipo playlist",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLHQM7x6Opn3wcNh_NBc8D779yQuLHHbm4",
+    "https://www.youtube.com/watch?v=EXc3Mg2q05M",
+    "https://www.youtube.com/playlist?list=PLwgL9IEA0PxXwYSLBFSEuxZigG07_iet-",
+    "https://www.youtube.com/@espacioux/videos",
+    "https://www.youtube.com/playlist?list=PLCq_lSEv5Kp4p0gLwIIiqLy5zj9prbw2r",
+    "https://www.youtube.com/playlist?list=PL4GEkVtNYGlLCfJas0qhKIhZVFMz1CWcC",
+    "https://www.youtube.com/playlist?list=PLKCK25AIL0I-NKmXbkXD1Hj3oUpgtUgA9",
+    "https://www.youtube.com/playlist?list=PLlHtucAD9KT3wgeeVqILeW-0rYoQgR1Rh",
+    "https://www.youtube.com/watch?v=lAffEr9a_e0",
+    "https://www.youtube.com/watch?v=tuDsT0sWJ3g"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "Figma curso español Carlos Damián UX UI diseño de app móvil proyecto completo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=iFx2jJH5SB8",
+    "https://www.youtube.com/watch?v=FBDVzr0peO4",
+    "https://www.youtube.com/watch?v=uFRKnRRaJjQ",
+    "https://www.youtube.com/playlist?list=PLnJN5oMsz4FZ0w5-fYF3dvJ_T6HVOyDd8",
+    "https://www.youtube.com/watch?v=lMadZH4AgT4",
+    "https://www.youtube.com/playlist?list=PLFgaQL-UJJiWAquDzO8Hyel-wUD7Hnszt",
+    "https://www.youtube.com/playlist?list=PLRbmnqUTnl8OPnSoeI8yznD9ML_83DaE3",
+    "https://www.youtube.com/playlist?list=PLvq-jIkSeTUbpfewvbKLhHctdkgadAy-K",
+    "https://www.youtube.com/playlist?list=PLFW6ct83_wC-2m1zPcJr6NBaH-7WVC87G",
+    "https://www.youtube.com/watch?v=xL0YDvYLIcs"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "UX research curso completo en español investigación de usuarios personas user journey",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=NfTsZPUi7gE",
+    "https://www.youtube.com/watch?v=XuXqJb7aZpM",
+    "https://www.youtube.com/watch?v=g0ff3ASyBm4",
+    "https://www.youtube.com/watch?v=nqEp8b71Hds",
+    "https://www.youtube.com/watch?v=VuY4ueGA8c4",
+    "https://www.youtube.com/watch?v=8Kwn7ooRl8k",
+    "https://www.youtube.com/watch?v=aeAtFQDWOAM",
+    "https://www.youtube.com/watch?v=Mb10iXs9V7M",
+    "https://www.youtube.com/watch?v=E__UQ2QD-6o",
+    "https://www.youtube.com/watch?v=NZavCTIP2OE"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "\"Curso de Figma desde Cero\" Clase 2 Clase 3 Clase 4 Estudiando UX",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PL_w-MwAtNZROouWiq63eekjGTn7nLxA9u",
+    "https://www.youtube.com/playlist?list=PLXBlGbM9Q1iQKjHEUEXWF4-SkCJ8JWCU7",
+    "https://youtube.com/watch?pp=0gcJCfcAhR29_xXO&v=SqO_-olNvnU",
+    "https://www.youtube.com/watch?v=Wh1jo_XGES0",
+    "https://www.youtube.com/watch?v=vci0ODI1Ias",
+    "https://www.youtube.com/watch?v=KC00B8rnxq8",
+    "https://www.youtube.com/watch?v=Xu5qjTerx-4",
+    "https://www.youtube.com/watch?v=3zzlZs3VcyU",
+    "https://www.youtube.com/watch?v=ZQLRHrv7eRI"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "Igna UX curso UX UI diseño wireframes prototipo Figma investigación usuarios",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=-1YPBRypDrk",
+    "https://www.youtube.com/watch?v=mkrknuiSOF0",
+    "https://www.youtube.com/watch?v=XCIeljTsCVI",
+    "https://www.youtube.com/@espacioux/videos",
+    "https://www.youtube.com/watch?v=E7IkVG6miOw",
+    "https://www.youtube.com/watch?v=FBDVzr0peO4",
+    "https://www.youtube.com/watch?v=O7jXn04UTGA",
+    "https://www.youtube.com/watch?v=S1YmXhkGr6M",
+    "https://www.youtube.com/playlist?list=PLvq-jIkSeTUbpfewvbKLhHctdkgadAy-K",
+    "https://www.youtube.com/watch?v=BOH8VJQreRM&vl=es-419"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "Curso Proceso UX/UI de Diseño a Código jonmircha lección",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=E7IkVG6miOw",
+    "https://www.youtube.com/watch?v=6L5ukdDLOx8",
+    "https://www.youtube.com/watch?v=i0VOg8mZ_pw&vl=es-419",
+    "https://www.youtube.com/watch?v=i0VOg8mZ_pw",
+    "https://www.youtube.com/watch?v=f4OThGSCodA",
+    "https://www.youtube.com/watch?v=4WluMTM2oss&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=ubEWCL6nsWY",
+    "https://www.youtube.com/watch?v=YGa9hHz2TEQ",
+    "https://www.youtube.com/watch?v=uZPof5Z5ceA",
+    "https://www.youtube.com/watch?v=8oA-wRL7R3c"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "Figma para UX/UI jonmircha lección tipografía color layout componentes auto layout",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Dle3FiOlLTs&vl=es-419",
+    "https://www.youtube.com/watch?v=3PzCGlMdGDE&vl=es-419",
+    "https://www.youtube.com/watch?v=K8iChI-RwLc",
+    "https://www.youtube.com/watch?v=WZDPIl5Qm3o",
+    "https://www.youtube.com/watch?v=XD5i8DholO8",
+    "https://www.youtube.com/watch?v=-1YPBRypDrk&vl=es-419",
+    "https://www.youtube.com/watch?v=eXhOyBa8src",
+    "https://www.youtube.com/watch?v=E7IkVG6miOw",
+    "https://www.youtube.com/watch?v=BOH8VJQreRM&vl=es-419",
+    "https://www.youtube.com/watch?v=Ec1f1-PblTY&vl=es-419"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "curso gratuito certificado diseño UX experiencia de usuario constancia gratis México",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://alison.com/es/curso/una-guia-completa-para-el-diseno-de-la-experiencia-de-usuario",
+    "https://alison.com/es/curso/fundamentos-del-diseno-de-la-experiencia-de-usuario",
+    "https://uv.mx/informatic/files/2024/09/DISENO-UX-1.pdf",
+    "https://suayed.fad.unam.mx/wp-content/uploads/2024/05/diseno_UX.pdf",
+    "https://uvm.mx/storage/app/media/plan_estudios/bootcamp-aula-virtual/nuevos-bootcamps/ux-ui.pdf",
+    "https://www.coderhouse.com/mx/coderpro/workshops/curso-de-ux",
+    "https://alison.com/es/curso/introduccion-al-diseno-ui-ux",
+    "https://alison.com/es/curso/diploma-en-diseno-de-experiencia-de-usuario-para-la-web-con-adobe-xd",
+    "https://www.coderhouse.com/mx/coderpro/workshops/introduccion-al-diseno-centrado-en-el-usuario-dcu-y-uxui",
+    "https://alison.com/es/etiquetar/lux",
+    "https://alison.com/es/curso/lograr-las-entrevistas-de-ux-y-crear-una-carrera-de-diseno-de-ux-viable",
+    "https://www.coderhouse.com/mx/cursos/ux-ui-online",
+    "https://www.coderhouse.com/mx/coderpro/workshops/diseno-uxui-para-productos-digitales",
+    "https://cursos.argentina.gob.ar/pluginfile.php/491560/course/summary/Programa_UI.pdf",
+    "https://www.coderhouse.com/mx/coderpro/workshops/avanzando-en-uxui-de-la-teoria-a-la-practica"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "Santander Open Academy diseño UX UI curso gratuito certificado",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.santanderopenacademy.com/en/sites/courses.html",
+    "https://assets.santanderopenacademy.com/uploaded/programs/8ecb0bfc-8c46-4a3e-8a04-ca84398163da",
+    "https://assets.santanderopenacademy.com/uploaded/programs/8387d794-7847-4863-b633-37adc9e84546",
+    "https://www.santanderopenacademy.com/en/unlockingyourpotential.html",
+    "https://www.santanderopenacademy.com/en/sites/courses/tech.html",
+    "https://www.santanderopenacademy.com/en/sites/courses/skills.html",
+    "https://assets.santanderopenacademy.com/uploaded/programs/00654578-79dc-4d44-bb86-e76396250786",
+    "https://app.santanderopenacademy.com/en/program/coursera-professional-certifications",
+    "https://www.santanderopenacademy.com/en/faq.html",
+    "https://www.santanderopenacademy.com/en/sites/courses/skills/business_marketing_strategy.html"
+   ],
+   "allowed_domains": [
+    "santanderopenacademy.com"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "Domestika Introducción al diseño UI Christian Vizcarra precio opiniones",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.domestika.org/en/courses/1365-introduction-to-ui-design",
+    "https://www.domestika.org/en/courses/1365-introduction-to-ui-design/course",
+    "https://www.domestika.org/en/courses/1365-introduction-to-ui-design/projects",
+    "https://www.domestika.org/en/courses/1365-introduction-to-ui-design/final_project_lessons",
+    "https://www.domestika.org/en/courses/1365-introduction-to-ui-design/reviews",
+    "https://www.domestika.org/en/courses/1365-introduction-to-ui-design?ad_id=1492994&affiliate_id=2430940&afsrc=1&irclickid=2efxcUw8rxyZUU-0IUVrP07fUkuUtM2ueRbsww0&irgwc=1&program_id=17608",
+    "https://www.domestika.org/en/christvizcarra",
+    "https://www.domestika.org/en/courses/376-design-a-mobile-app/christvizcarra?exp_set=1",
+    "https://www.domestika.org/en/courses/376-design-a-mobile-app",
+    "https://www.domestika.org/en/courses/area/168-app-design"
+   ],
+   "allowed_domains": [
+    "domestika.org"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "Capacítate para el empleo curso diseño UX UI interfaces usuario gratuito",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://capacitateparaelempleo.org/cursos/view/132",
+    "https://aprende.org/cursos/view/112",
+    "https://capacitateparaelempleo.org/categorias/view/7",
+    "https://aprende.org/area/capacitate"
+   ],
+   "allowed_domains": [
+    "capacitateparaelempleo.org",
+    "aprende.org",
+    "saberes.gob.mx"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "tipografía y color en diseño de interfaces UI paleta de colores jerarquía visual contraste tutorial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=G5Wjrbu_18M",
+    "https://www.youtube.com/watch?v=-HUPKHmp_Y0",
+    "https://www.youtube.com/watch?v=wuZuvhF4u6U",
+    "https://www.youtube.com/watch?v=_X4uNWK4tUU",
+    "https://www.youtube.com/watch?v=yYwEnLYT55c",
+    "https://www.youtube.com/playlist?list=PLl0Umi92CQzXzdGkynmhh-ZjpoZW1f1Mm",
+    "https://www.youtube.com/watch?v=spyPKRE9Ers",
+    "https://www.youtube.com/watch?v=7Sc-WkcQKj4",
+    "https://www.youtube.com/watch?v=_F4MTXXydWA",
+    "https://www.youtube.com/watch?v=uWgNX2iEC50"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "accesibilidad web para diseñadores contraste de color WCAG diseño UI español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=hhjB4V_ySWo",
+    "https://www.youtube.com/watch?v=1AcLRO3OjwI",
+    "https://www.youtube.com/watch?v=34MjM67qOPM",
+    "https://www.youtube.com/embed/wwNoD0Fj3KU",
+    "https://www.youtube.com/watch?v=fptgpQTPcMk",
+    "https://www.youtube.com/watch?v=vWKnG0A_Gmk",
+    "https://www.youtube.com/watch?v=D8TPUqbhRmA",
+    "https://www.youtube.com/watch?v=NmyUB1LodOo",
+    "https://www.youtube.com/watch?v=zmnjQ8t4wg8",
+    "https://www.youtube.com/watch?v=KyeI5Zu1uTU"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "prueba de usabilidad cómo hacer test con usuarios 5 usuarios guion tareas español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=xVd7Qiq0-AM",
+    "https://www.youtube.com/watch?v=eDf_xZTwauE",
+    "https://www.youtube.com/watch?v=CwJDXcbJBE0",
+    "https://youtube.com/watch?pp=ygUKI2RlZXB1eHRyaQ%3D%3D&v=RhgUirqki50",
+    "https://www.youtube.com/watch?v=U23Bz5_eHII",
+    "https://www.youtube.com/watch?v=w_whwDMEuqA",
+    "https://www.youtube.com/watch?v=vz_FXvSgQ9w",
+    "https://www.youtube.com/watch?v=aLZNQro8YVI",
+    "https://www.youtube.com/watch?v=zv7vxP7--LI",
+    "https://www.youtube.com/watch?v=mm_zbN-5ZFg"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "Figma tutorial prototipado interactivo español principiantes componentes variantes auto layout",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=536PMDkvNKk",
+    "https://www.youtube.com/watch?v=RAMXc28Y_ZA",
+    "https://www.youtube.com/watch?v=wLqso7-z2EE",
+    "https://www.youtube.com/watch?v=qmv13e7wvm0",
+    "https://www.youtube.com/watch?v=9Yz0ewJ6TNM",
+    "https://www.youtube.com/watch?v=Wpz82kEsrd4",
+    "https://www.youtube.com/watch?v=FhNv50hvwbE",
+    "https://www.youtube.com/watch?v=xteJlhcCzzA",
+    "https://www.youtube.com/watch?v=DfwuRj5VPFc",
+    "https://www.youtube.com/watch?v=F7QzyU_IUhI"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "Espacio UX wireframes en UX guía definitiva qué son y cómo crearlos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=GOBUsO7kV00",
+    "https://www.youtube.com/@espacioux/videos",
+    "https://www.youtube.com/watch?v=bE9Jh4dSthY",
+    "https://www.youtube.com/watch?v=TxoVkS4ewK8",
+    "https://www.youtube.com/watch?v=CskJV6pBthM",
+    "https://www.youtube.com/watch?v=SWVGimpyY1M",
+    "https://www.youtube.com/watch?v=QzV2RT5-oC0",
+    "https://www.youtube.com/watch?v=STlEdjqN4dI",
+    "https://www.youtube.com/watch?v=qkQ0nva0_Pw",
+    "https://www.youtube.com/watch?v=K79icjeOcn8"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "user flow flujo de usuario arquitectura de la información card sorting cómo hacer UX tutorial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://youtube.com/watch?pp=ygUJI3RyZWV0ZXN0&v=ELa5t85eCy0",
+    "https://www.youtube.com/watch?v=-icR4aA7j84",
+    "https://www.youtube.com/watch?v=9ux5OMaO7Bk",
+    "https://www.youtube.com/watch?v=lFx9_hkndCc"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "cómo hacer un caso de estudio UX portafolio diseño de producto digital estructura",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ejyKTB1aZGY",
+    "https://www.youtube.com/watch?v=dgIkFifIX-E",
+    "https://www.youtube.com/watch?v=oOdpOMu7PnA",
+    "https://www.youtube.com/shorts/rX9wn5MLcbM",
+    "https://www.youtube.com/watch?v=jt1WroGHvBs",
+    "https://www.youtube.com/watch?v=g0iALvuuUY4",
+    "https://www.youtube.com/watch?v=UKLVtXfXjUA",
+    "https://www.youtube.com/watch?v=k0KBgKcrgwY",
+    "https://www.youtube.com/watch?v=fAOkZ8sjQ9c",
+    "https://www.youtube.com/watch?v=bgZb0o4dniI"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "web.dev learn accessibility color and contrast typography design patterns module",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://web.dev/learn/accessibility/color-contrast",
+    "https://web.dev/articles/color-and-contrast-accessibility",
+    "https://web.dev/learn/design/accessibility",
+    "https://web.dev/learn/accessibility",
+    "https://web.dev/learn/accessibility/test-automated",
+    "https://web.dev/learn/accessibility/test-manual",
+    "https://web.dev/learn/quizzes/accessibility",
+    "https://web.dev/discover",
+    "https://web.dev/shows/designing-in-the-browser/sEDnmNtEaqQ",
+    "https://web.dev/learn/accessibility/design-ux"
+   ],
+   "allowed_domains": [
+    "web.dev"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "designkit.org methods Interview Find Themes Create Insight Statements How Might We Rapid Prototyping",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.designkit.org/methods",
+    "https://www.designkit.org/methods.html",
+    "https://www.designkit.org/methods/create-insight-statements.html",
+    "https://www.designkit.org/methods/how-might-we.html",
+    "https://www.designkit.org/methods/find-themes.html",
+    "https://www.designkit.org/methods/collaborative-synthesis.html",
+    "https://www.designkit.org/methods/create-a-concept.html",
+    "https://www.designkit.org/case-studies/1.html",
+    "https://www.designkit.org/methods/design-principles.html",
+    "https://www.designkit.org/methods/extremes-and-mainstreams.html"
+   ],
+   "allowed_domains": [
+    "designkit.org"
+   ]
+  },
+  {
+   "id": "q-041",
+   "consulta": "Design Kit method Interview conversation starters the five whys designkit",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.designkit.org/methods/the-five-whys.html",
+    "https://www.designkit.org/methods.html",
+    "https://www.designkit.org/methods/conversation-starters.html",
+    "http://www.designkit.org/stories/35.html",
+    "https://designkit.org/?amp=&amp="
+   ],
+   "allowed_domains": [
+    "designkit.org"
+   ]
+  },
+  {
+   "id": "q-042",
+   "consulta": "Design Kit method Journey Map Storyboard Get Feedback Build and Run Prototypes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.designkit.org/methods/journey-map.html",
+    "https://www.designkit.org/methods.html",
+    "https://www.designkit.org/methods/methods-pdf/Prototyping-Plan-Template.pdf",
+    "https://designkit.org/?amp=&amp=",
+    "http://www.designkit.org/resources/9.html"
+   ],
+   "allowed_domains": [
+    "designkit.org"
+   ]
+  },
+  {
+   "id": "q-043",
+   "consulta": "Open Source Design community forum share your design work feedback beginners opensourcedesign.net",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.github.com/BitcoinDesign/Meta/discussions/57",
+    "https://discourse.opensourcedesign.net/t/welcome-to-the-open-source-design-forum/8",
+    "https://opensourcedesign.net/",
+    "https://open-source-design-prototype.netlify.app",
+    "https://sketch.com/blog/forum-reviews",
+    "https://openrefine.org/docs/technical-reference/feedback-and-prioritization",
+    "https://opensourcedesign.net/resources/",
+    "https://friends.figma.com/forum/how-to-contribute-to-open-source-as-a-designer-1741/",
+    "https://www.figma.com/blog/our-new-online-community/",
+    "https://opensourcedesign.net/resources/how-to-join/",
+    "https://design.forem.com/tags",
+    "https://teamtreehouse.com/community/best-forum-for-design-critiques",
+    "https://docs.google.com/document/d/1XBsfdL3fuCXwdjCs9rzTa1B9-DAommqQ37VMP0DglFE/export?format=pdf",
+    "https://forum.onshape.com/discussion/comment/112803",
+    "https://github.com/opensourcedesign/opensourcedesign.github.io/blob/master/_posts/2020-08-13-beginners-guide-to-open-source-design-by-Victory-Brown.md",
+    "https://community.adobe.com/questions-671/design-critique-832632",
+    "https://www.creativebloq.com/graphic-design/get-and-give-design-feedback-forrst-10134866"
+   ]
+  },
+  {
+   "id": "q-044",
+   "consulta": "WebAIM contrast checker",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://webaim.org/resources/contrastchecker/",
+    "https://webaim.org/articles/contrast/evaluating",
+    "https://webaim.org/blog/webaim-color-contrast-checker/",
+    "https://webaim.org/resources/contrastchecker/bookmarklet",
+    "https://webaim.org/blog/contrast-how-hard-can-it-be/",
+    "https://webaim.org/articles/evaluationguide/",
+    "https://webaim.org/resources/",
+    "https://webaim.org/articles/mobile/",
+    "https://webaim.org/blog/wcag-2-0-and-link-colors/",
+    "https://webaim.org/resources/evalquickref/"
+   ],
+   "allowed_domains": [
+    "webaim.org"
+   ]
+  },
+  {
+   "id": "q-045",
+   "consulta": "Material Design 3 typography type scale and layout canonical layouts guidelines",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m3.material.io/styles/typography/type-scale-tokens",
+    "https://m3.material.io/foundations/adaptive-design/canonical-layouts",
+    "https://m3.material.io/foundations/layout/layout-overview/overview",
+    "https://m3.material.io/styles",
+    "https://m3.material.io/foundations/writing/text-resizing",
+    "https://m3.material.io/blog/material-3-compose-stable",
+    "https://m3.material.io/blog/building-with-m3-expressive",
+    "https://m3.material.io/get-started",
+    "https://m3.material.io/foundations/layout/applying-layout",
+    "https://m3.material.io/blog/google-io-2024/"
+   ],
+   "allowed_domains": [
+    "m3.material.io"
+   ]
+  },
+  {
+   "id": "q-046",
+   "consulta": "user flow qué es diagrama de flujo de usuario cómo crearlo UX ejemplo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=MWwdrA6Ss80",
+    "https://www.youtube.com/watch?v=V6nN3jJMbJY",
+    "https://m.youtube.com/watch?pp=ygUOI3VzZXJmbG93Y2hhcnQ%3D&v=V6nN3jJMbJY",
+    "https://www.youtube.com/watch?v=cvYhuowazh0",
+    "https://www.youtube.com/watch?v=wLqjwTN16oM",
+    "https://www.youtube.com/watch?v=GxvRzl8agK8",
+    "https://www.youtube.com/watch?v=Yx7mzrSDuwk",
+    "https://www.youtube.com/watch?v=5gkieapY8QQ",
+    "https://www.youtube.com/watch?v=9rZj2cjcevw",
+    "https://www.youtube.com/watch?v=ml-KcdjJ3hk"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-047",
+   "consulta": "Nielsen Norman Group usability testing 101 how to run usability test",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.nngroup.com/articles/usability-testing-101/",
+    "https://www.nngroup.com/articles/usability-101-introduction-to-usability/",
+    "https://www.nngroup.com/articles/qual-usability-testing-study-guide/",
+    "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/",
+    "https://www.nngroup.com/videos/remote-usability-test-part-1/",
+    "https://www.nngroup.com/articles/unmoderated-usability-testing/",
+    "https://www.nngroup.com/articles/usability-test-checklist/",
+    "https://www.nngroup.com/articles/",
+    "https://www.nngroup.com/articles/testing-content-websites/",
+    "https://www.nngroup.com/articles/usability-checklist/"
+   ],
+   "allowed_domains": [
+    "nngroup.com"
+   ]
+  },
+  {
+   "id": "q-048",
+   "consulta": "Figma para UX/UI jonmircha 4. Tipografía y texto estilos de texto",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=FjXrLNg4Z1s",
+    "https://www.youtube.com/watch?v=Z4gl9GEAhTA",
+    "https://www.youtube.com/watch?v=iS-Pos4XOh8",
+    "https://www.youtube.com/watch?v=K4U0wdkmO2Y",
+    "https://www.youtube.com/watch?v=AtUOP4AmvAY",
+    "https://www.youtube.com/watch?v=pAkimcRetpI",
+    "https://www.youtube.com/watch?v=-7nt67h-Ojc",
+    "https://www.youtube.com/watch?v=KuqIBiin3Ys",
+    "https://www.youtube.com/watch?v=xtVFxfaG1CA",
+    "https://www.youtube.com/watch?v=P4yzSlXIJLI"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-049",
+   "consulta": "tipografía para diseño UI interfaces escala tipográfica tamaños legibilidad curso español diseño de interfaces",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Ec4KZluYkcw&vl=en-US",
+    "https://www.youtube.com/watch?v=KonbB3iCdzo",
+    "https://www.youtube.com/watch?v=a1fay1t3Hlo",
+    "https://arxiv.org/pdf/2305.05635",
+    "https://clinicaltrials.gov/study/NCT05958888",
+    "https://arxiv.org/pdf/2202.10631",
+    "https://arxiv.org/pdf/2407.17681",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6399319/",
+    "https://www.biorxiv.org/content/10.1101/2020.09.04.283119.full.pdf"
+   ],
+   "allowed_domains": [
+    "youtube.com"
+   ]
+  },
+  {
+   "id": "q-050",
+   "consulta": "Don't Make Me Think, Revisited Steve Krug goodreads rating ratings reviews",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.goodreads.com/en/book/show/18197267-don-t-make-me-think-revisited",
+    "https://www.goodreads.com/book/show/36927620-don-t-make-me-think-revisited",
+    "https://www.goodreads.com/book/show/20433135-don-t-make-me-think-revisited",
+    "https://www.goodreads.com/book/show/18197267-don-t-make-me-think-revisited?from_search=true&amp=&from_srp=true&amp=&qid=LmwYNDscTt&amp=&rank=1",
+    "https://www.goodreads.com/book/show/18197267-don-t-make-me-think-revisited?ac=1&amp=&from_search=true",
+    "https://www.goodreads.com/book/show/18197267-don-t-make-me-think-revisited?ac=1&amp=&from_search=true&amp=&qid=YmzFSZvUay&amp=&rank=1",
+    "https://www.goodreads.com/ar/book/show/18197267",
+    "https://www.goodreads.com/fa/book/show/20494300-don-t-make-me-think-revisited",
+    "https://www.goodreads.com/book/show/26838445-don-t-make-me-think-revisited?from_choice=false&from_home_module=false",
+    "https://www.goodreads.com/work/editions/561281-don-t-make-me-think-a-common-sense-approach-to-web-usability"
+   ],
+   "allowed_domains": [
+    "goodreads.com"
+   ]
+  },
+  {
+   "id": "q-051",
+   "consulta": "The Field Guide to Human-Centered Design IDEO.org goodreads rating ratings reviews",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.goodreads.com/book/show/25061521-the-field-guide-to-human-centered-design",
+    "https://www.goodreads.com/book/show/26835330",
+    "https://www.goodreads.com/book/show/26835330-the-field-guide-to-human-centered-design",
+    "https://www.goodreads.com/book/show/45731046-kit-de-ferramentas-do-human-centered-design-research",
+    "https://www.goodreads.com/author/list/316530.IDEO",
+    "https://www.goodreads.com/shelf/show/human-centred-design",
+    "https://www.goodreads.com/book/similar/44744611-the-field-guide-to-human-centered-design",
+    "https://www.goodreads.com/shelf/show/human-centered-design",
+    "https://www.goodreads.com/list/show/103156.Design_Thinking_Reads",
+    "https://www.goodreads.com/book/show/27799013-hcd"
+   ],
+   "allowed_domains": [
+    "goodreads.com"
+   ]
+  },
+  {
+   "id": "q-052",
+   "consulta": "https://opensourcedesign.net/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-053",
+   "consulta": "https://opensourcedesign.net/resources/how-to-join/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://meet.jit.si/opensourcedesign"
+   ]
+  },
+  {
+   "id": "q-054",
+   "consulta": "https://discourse.opensourcedesign.net/t/welcome-to-the-open-source-design-forum/8",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-055",
+   "consulta": "https://www.peachpit.com/store/dont-make-me-think-revisited-a-common-sense-approach-9780321965516",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-056",
+   "consulta": "https://www.designkit.org/resources/1.html",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-057",
+   "consulta": "https://web.dev/learn/accessibility/color-contrast",
+   "herramienta": "web_fetch",
+   "resultados": []
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 51,
+  "usd": null,
+  "segundos": null,
+  "fetches": 165
+ }
+}

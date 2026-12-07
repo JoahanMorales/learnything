@@ -1,0 +1,2198 @@
+{
+ "tema_id": "T07",
+ "generador": "agente-r4 (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Ruta de 9 pasos y 22,6 h de 24 pedidas (94 %), con estudio 25 %. Cobertura: el temario fijado (Química IV del CCH, 64 h oficiales) se cubre al 100 % en el mapa (74 subtemas copiados del texto), con menos profundidad por subtema que el curso presencial; excepción declarada: «Polímeros naturales modificados» (paso 9) solo aparece como encabezado de tema en la actividad 32 de la guía del CCH y ningún recurso de la ruta lo explica, ni tampoco los polímeros conductores del anexo 3 de esa guía, que el tramo no incluye; no hay experimentos de laboratorio ni fotos del pizarrón que procesar. Primer resultado visible: al terminar el paso 1, a 1,7 h (tabla de fracciones y dibujo de la torre contrastados con el capítulo III); primer resultado público: la zona de pruebas de Wikipedia en el paso 2 (≈4,5 h) y la primera edición real en el paso 3 (≈8 h). Esta edición tarda más del 15 % de las horas; lo visible dentro del 15 % es el paso 1. Proyecto: tres mejoras con referencia a Wikipedia en español; riesgo declarado en las prácticas: otros editores pueden revertirlas (se ve en el historial real de «Esterificación», edición de una IP con etiqueta «Revertido»). El ejemplo abierto de nivel novato es una edición de 2022 con la etiqueta «Tarea para novatos» (añade tres enlaces internos), y es antigua y mínima: no muestra una edición con referencia. Cuenta de Wikipedia: es gratuita y opcional según su página de ayuda («Te recomendamos crear una cuenta e iniciar sesión; sin embargo, no es obligatorio»); la ruta enseña a crearla (15 min contados), la señal de que funcionó es el historial público y no depende de la cuenta. Comprobaciones: 2 respuestas (pasos 2 y 5, ambas contra la clave del capítulo 20 de OpenStax), 1 publicación (paso 3), 2 dato conocido (pasos 1 y 4), 3 autocontenidas (6, 7 y 8) y 1 persona (9). Pasos sin página de comprobación: 6, 7 y 8 (valores calculados con Python, escritos en la práctica) y 9 (persona con respuestas escritas). Orden de las fuentes: la guía del CCH (DGIRE) se usa solo desde el paso 9, donde es el recurso; la página de ejercicios del capítulo 20 de OpenStax se usa desde el paso 3 como práctica del mismo libro de la etapa 2, no como recurso de estudio. Claves con errores encontradas y evitadas: guía del CCH, Unidad 1: reactivo 14 (la clave dice A, «alcanos y aromáticos»; lo correcto es C, «alquenos y alquinos»), 18 (la clave dice A, cetona; el grupo dibujado es un aldehído, C), 3 (clave etanol, dudosa) y 31 (clave «mezcla heterogénea», discutible); OpenStax cap. 20, ejercicio 11 (d) y (e) y 27 (65,2 g contra 74,5 g calculados). Ninguno se cita en las prácticas. Desviaciones al número de recursos por paso, declaradas: paso 1 con 3 (dos capítulos de Chow para dos ideas y un video de demostración que cita el programa), paso 3 con 3 (hidrocarburos, petroquímicos y el tutorial de referencias que la edición exige) y paso 4 con 3 (10.1, 20.2 y 7.6 para fuerzas, alcoholes y polaridad). Vigencia: Chow Pangtay es de 1987 y el boletín de la UNAM de 2002; se conservan porque la química que describen no cambia y son fuentes citadas por la bibliografía del programa; el video del CIER-Sur es de 2017. Las cifras de Chow para las fracciones (kerosina 174 a 288 °C) difieren de las del artículo «Destilación fraccionada» de Wikipedia (queroseno 200 a 300 °C): la práctica cita a Chow con su capítulo y la edición lo dice así. Fuentes abiertas hoy con curl (cifra aproximada de descargas en costo_generacion: estimada contando comandos de la transcripción, no exacta) o pdftotext porque WebFetch resume: OpenStax, Chow, guía del CCH (la clave sale en dos columnas y se leyó en texto «raw»), fascículo FQ. portalacademico.cch.unam.mx no responde a curl (HTTP 000) pero sí a WebFetch y al comprobador. Credenciales: ninguna. Se abrió el curso de UNAM en Coursera (q-025): la página dice que el certificado se compra y no mostró precio; un resultado de búsqueda (q-024) dice que quien tiene correo unam.mx puede obtener un certificado verificado gratis en mooc.unam.mx, sin confirmar la condición en la página del curso; sin ese correo no cabe en presupuesto 0, así que no se incluye. Seguridad: ningún paso pide manipular sustancias; la guía del CCH tiene experimentos que no se piden.",
+ "temario_fuente": "https://www.cch.unam.mx/sites/default/files/Qu%C3%ADmica%20III-IV.pdf",
+ "meta": {
+  "objetivo_final": "Explicar con química y sin apuntes cómo el petróleo se separa y se transforma en hidrocarburos, alcoholes, ésteres, amidas y polímeros; predecir propiedades y reacciones de compuestos del carbono sencillos con la nomenclatura IUPAC, y publicar tres mejoras con fuente en Wikipedia en español sobre refinación del petróleo, esterificación y códigos de reciclaje de plásticos.",
+  "evidencia_final": "Tres ediciones tuyas visibles en el historial público de tres artículos de Wikipedia en español (se abren sin cuenta en una ventana privada), un cuaderno con los ejercicios resueltos y calificados contra las claves publicadas del libro y de la guía del CCH, y una reflexión escrita de cinco líneas."
+ },
+ "proyecto": {
+  "titulo": "Tres mejoras con fuente a Wikipedia en español: refinación del petróleo, esterificación y códigos de reciclaje de plásticos",
+  "entregable": "Tres ediciones publicadas, cada una con su referencia y su resumen de edición: (1) tabla de fracciones del crudo con intervalo de átomos de carbono y de ebullición en «Refinación del petróleo»; (2) un ejemplo resuelto de esterificación (ácido etanoico + etanol) en «Esterificación»; (3) una columna o párrafo con el tipo de polimerización de cada código 1 a 6 en «Código identificador de resina».",
+  "destinatario": "Quien consulte esos artículos en Wikipedia en español (estudiantes de bachillerato y público general); la tercera edición la revisa además una persona real (compañero o profesor de Química) antes de publicarla.",
+  "pasos": [
+   2,
+   3,
+   5,
+   9
+  ],
+  "sitio_url": "https://es.wikipedia.org/wiki/Refinaci%C3%B3n_del_petr%C3%B3leo",
+  "obtenido_con": "q-048",
+  "verificado": "2026-12-04: el artículo carga sin cuenta, tiene 5 afirmaciones marcadas «[cita requerida]» y no da intervalos de carbono ni de ebullición de las fracciones (leído en la página); la página de ayuda dice que editar no exige registro, aunque recomienda crear una cuenta; una edición puede ser revertida por otros editores (se ve en el historial de «Esterificación»).",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://es.wikipedia.org/wiki/Ayuda:Tutorial_(edici%C3%B3n)",
+   "url_ejemplo": "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=143849625",
+   "vio": "Tutorial: «Haz clic en editar en la parte superior de la página para editar un artículo.» Ejemplo abierto hoy: edición de Redlarva (226 ediciones), «Revisión del 10:52 29 may 2022», con resumen «Función de sugerencias de enlaces: 3 enlaces añadidos.» y etiquetas «Edición visual» y «Tarea para novatos», publicada en el artículo «Esterificación»; el historial del mismo artículo muestra además ediciones con la etiqueta «Revertido»: un aporte nuevo puede quedar o ser deshecho.",
+   "por_que_no": null
+  },
+  "eleccion": "En el paso 9 eliges la tercera mejora: la columna «tipo de polimerización» en el artículo de códigos de resina, o una corrección con fuente a otro artículo de polímeros que tú encuentres con una afirmación sin referencia; y eliges tres envases propios para analizar."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "El petróleo y el átomo de carbono",
+   "pasos": [
+    1,
+    2
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 2,
+   "titulo": "Hidrocarburos, petroquímicos básicos y fuerzas entre moléculas",
+   "pasos": [
+    3,
+    4
+   ],
+   "recurso_columna": "OpenStax, Química 2ed (Rice University), capítulos 7, 10 y 20, por secciones"
+  },
+  {
+   "n": 3,
+   "titulo": "Grupos funcionales, condensación e impacto ambiental",
+   "pasos": [
+    5,
+    6
+   ],
+   "recurso_columna": "OpenStax, Química 2ed, secciones 20.3 y 20.4"
+  },
+  {
+   "n": 4,
+   "titulo": "Polímeros: estructura, síntesis, propiedades y reciclaje",
+   "pasos": [
+    7,
+    8,
+    9
+   ],
+   "recurso_columna": "Guía de Química IV, CCH Azcapotzalco (examen extraordinario, DGIRE-UNAM), Unidad 2, por actividades"
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Petróleo como mezcla de hidrocarburos",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar por qué el petróleo es una mezcla y no un compuesto",
+    "Distinguir petróleo ligero y pesado por su composición"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Destilación fraccionada",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Relacionar número de carbonos, masa molecular y punto de ebullición",
+    "Ubicar las fracciones (gas, gasolina, kerosina, gasóleo, residuo) en la torre"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Átomo de carbono: tetravalencia, concatenación y enlaces múltiples",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar por qué el carbono forma tantos compuestos",
+    "Distinguir enlaces sencillo, doble y triple"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Geometría molecular (TRPECV)",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Asignar geometría tetraédrica, trigonal plana o lineal a cada carbono"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Hidrocarburos y nomenclatura IUPAC",
+   "prerrequisitos": [
+    "c3",
+    "c4"
+   ],
+   "objetivos": [
+    "Nombrar y dibujar alcanos, alquenos, alquinos y aromáticos sencillos"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Isomería estructural y geométrica",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Distinguir isómeros de cadena, posición, función y cis-trans"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Petroquímicos básicos y cadenas productivas",
+   "prerrequisitos": [
+    "c2",
+    "c5"
+   ],
+   "objetivos": [
+    "Nombrar metano, etileno, propileno, butilenos y aromáticos como materias primas"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Fuerzas intermoleculares y propiedades físicas",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Predecir orden de puntos de ebullición con dispersión, dipolo-dipolo y puente de hidrógeno"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Grupos funcionales con oxígeno y nitrógeno",
+   "prerrequisitos": [
+    "c5",
+    "c8"
+   ],
+   "objetivos": [
+    "Identificar hidroxilo, carbonilo, carboxilo, éster, amina y amida"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Reacciones de hidrocarburos: adición, sustitución, eliminación, oxidación y combustión",
+   "prerrequisitos": [
+    "c5",
+    "c9"
+   ],
+   "objetivos": [
+    "Escribir y balancear las reacciones con fórmulas condensadas"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Reacciones de condensación: ésteres y amidas",
+   "prerrequisitos": [
+    "c9",
+    "c10"
+   ],
+   "objetivos": [
+    "Predecir el éster o la amida y el agua que se forman"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Impacto ambiental del petróleo y su mitigación",
+   "prerrequisitos": [
+    "c2",
+    "c10"
+   ],
+   "objetivos": [
+    "Clasificar impactos en suelo, agua y aire y explicar la biorremediación"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Polímeros: origen, estructura y clasificación",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Clasificar polímeros por origen, cadena y monómero; distinguir homopolímero y copolímero"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Polimerización por adición y por condensación",
+   "prerrequisitos": [
+    "c10",
+    "c11",
+    "c13"
+   ],
+   "objetivos": [
+    "Escribir la unidad repetitiva y calcular masas de monómeros, polímero y agua"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Fuerzas, enlaces y propiedades de los polímeros (peptídico y glucosídico)",
+   "prerrequisitos": [
+    "c8",
+    "c14"
+   ],
+   "objetivos": [
+    "Relacionar flexibilidad, resistencia y plasticidad con las fuerzas entre cadenas"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Nuevos materiales, reciclado y códigos de resinas",
+   "prerrequisitos": [
+    "c15"
+   ],
+   "objetivos": [
+    "Leer un código de resina y decir qué polímero es y cómo se obtiene"
+   ]
+  },
+  {
+   "id": "c17",
+   "titulo": "Editar y citar en Wikipedia en español",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Crear cuenta, practicar en la zona de pruebas, publicar con resumen y referencia"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Petróleo • Importancia • Productos intermediarios y derivados",
+   "paso": 1
+  },
+  {
+   "subtema": "Petróleo como mezcla",
+   "paso": 1
+  },
+  {
+   "subtema": "Mezcla",
+   "paso": 1
+  },
+  {
+   "subtema": "Compuesto",
+   "paso": 1
+  },
+  {
+   "subtema": "Destilación fraccionada • Relación entre punto de ebullición- número de carbonos- masa molecular de hidrocarburos.",
+   "paso": 1
+  },
+  {
+   "subtema": "Industria petroquímica • Cadenas productivas • Productos",
+   "paso": 3
+  },
+  {
+   "subtema": "Nomenclatura IUPAC de hidrocarburos",
+   "paso": 3
+  },
+  {
+   "subtema": "Características del átomo",
+   "paso": 2
+  },
+  {
+   "subtema": "• Tetravalencia • Concatenación • Enlaces sencillo, doble",
+   "paso": 2
+  },
+  {
+   "subtema": "Propiedades periódicas",
+   "paso": 2
+  },
+  {
+   "subtema": "• Radio atómico • Electronegatividad",
+   "paso": 2
+  },
+  {
+   "subtema": "Teoría de la repulsión de pares de electrones de la capa de valencia",
+   "paso": 2
+  },
+  {
+   "subtema": "Geometría de las moléculas • Tetraédrica. • Trigonal plana. • Lineal.",
+   "paso": 2
+  },
+  {
+   "subtema": "Reactividad de alcanos, alquenos, alquinos y aromáticos",
+   "paso": 3
+  },
+  {
+   "subtema": "Isomería • Estructural (de cadena, posición, función) • Geométrica (cis y trans)",
+   "paso": 3
+  },
+  {
+   "subtema": "Propiedades de hidrocarburos • Polaridad. • Solubilidad en agua. • Puntos de ebullición.",
+   "paso": 4
+  },
+  {
+   "subtema": "Fuerzas intermoleculares • De dispersión de London",
+   "paso": 4
+  },
+  {
+   "subtema": "Adición y eliminación",
+   "paso": 3
+  },
+  {
+   "subtema": "Reactividad de los dobles y triples enlaces",
+   "paso": 3
+  },
+  {
+   "subtema": "Propiedades físicas de algunos compuestos polares (con oxígeno o halógeno)",
+   "paso": 4
+  },
+  {
+   "subtema": "• Solubilidad y puntos de ebullición",
+   "paso": 4
+  },
+  {
+   "subtema": "• Grupo funcional − Hidroxilo − Carbonilo (aldehído, cetona y carboxilo) − Halogenuro",
+   "paso": 5
+  },
+  {
+   "subtema": "• Enlace de hidrógeno.",
+   "paso": 4
+  },
+  {
+   "subtema": "• Fuerzas de Van der Waals.",
+   "paso": 4
+  },
+  {
+   "subtema": "• Adición y sustitución para producir halogenuros y alcoholes",
+   "paso": 3
+  },
+  {
+   "subtema": "• Oxidación de hidrocarburos para obtener alcoholes, aldehídos, cetonas y ácidos carboxílicos",
+   "paso": 5
+  },
+  {
+   "subtema": "• Combustión",
+   "paso": 3
+  },
+  {
+   "subtema": "Reactividad de grupos funcionales • Hidroxilo • Carbonilo • Carboxilo",
+   "paso": 5
+  },
+  {
+   "subtema": "Importancia de aminas, amidas y ésteres",
+   "paso": 5
+  },
+  {
+   "subtema": "• Ácidos carboxílicos y sus derivados",
+   "paso": 5
+  },
+  {
+   "subtema": "• Aminas",
+   "paso": 5
+  },
+  {
+   "subtema": "• Amidas",
+   "paso": 5
+  },
+  {
+   "subtema": "• Ésteres",
+   "paso": 5
+  },
+  {
+   "subtema": "• Reacción de condensación para obtener amidas",
+   "paso": 5
+  },
+  {
+   "subtema": "• Reacción de condensación para obtener ésteres",
+   "paso": 5
+  },
+  {
+   "subtema": "• Obtención de ésteres a partir de un ácido carboxílico y un alcohol.",
+   "paso": 5
+  },
+  {
+   "subtema": "• Obtención de amidas a partir de un ácido carboxílico y una amina.",
+   "paso": 5
+  },
+  {
+   "subtema": "Impacto ambiental provocado por la extracción y transformación del petróleo.",
+   "paso": 6
+  },
+  {
+   "subtema": "• Derrames y consecuencias",
+   "paso": 6
+  },
+  {
+   "subtema": "• Contaminación por gases",
+   "paso": 6
+  },
+  {
+   "subtema": "Aportaciones de la química en la minimización de los impactos ambientales.",
+   "paso": 6
+  },
+  {
+   "subtema": "- Biorremediación para recuperar suelos",
+   "paso": 6
+  },
+  {
+   "subtema": "• Clasificación: − por su origen (naturales y sintéticos)",
+   "paso": 7
+  },
+  {
+   "subtema": "• Aplicaciones",
+   "paso": 7
+  },
+  {
+   "subtema": "Propiedades físicas",
+   "paso": 7
+  },
+  {
+   "subtema": "• Por tipo de cadena (lineal,",
+   "paso": 7
+  },
+  {
+   "subtema": "Polímeros de adición y condensación • Reactividad de los dobles enlaces y de otros grupos funcionales de los monómeros • Polímeros de adición • Polímeros de condensación",
+   "paso": 8
+  },
+  {
+   "subtema": "• Polimerización por adición",
+   "paso": 8
+  },
+  {
+   "subtema": "• Homopolímeros",
+   "paso": 8
+  },
+  {
+   "subtema": "• Copolímeros",
+   "paso": 8
+  },
+  {
+   "subtema": "• Condiciones de reacción",
+   "paso": 8
+  },
+  {
+   "subtema": "• Fuerzas de London",
+   "paso": 9
+  },
+  {
+   "subtema": "• Dipolo-Dipolo",
+   "paso": 9
+  },
+  {
+   "subtema": "• Puente de hidrógeno",
+   "paso": 9
+  },
+  {
+   "subtema": "Propiedades de los polímeros • Resistencia mecánica • Plasticidad",
+   "paso": 9
+  },
+  {
+   "subtema": "• Flexibilidad",
+   "paso": 9
+  },
+  {
+   "subtema": "• Resistencia al calor",
+   "paso": 9
+  },
+  {
+   "subtema": "Importancia de los tipos de enlaces en las cadenas de polímeros • Covalente • Peptídico • Glucosídico",
+   "paso": 9
+  },
+  {
+   "subtema": "Nuevos materiales poliméricos",
+   "paso": 9
+  },
+  {
+   "subtema": "• Polímeros biodegradables",
+   "paso": 9
+  },
+  {
+   "subtema": "• Materiales con memoria",
+   "paso": 9
+  },
+  {
+   "subtema": "• Reciclado de polímeros",
+   "paso": 9
+  },
+  {
+   "subtema": "• Propiedades de isómeros estructurales y geométricos",
+   "paso": 3
+  },
+  {
+   "subtema": "Reacciones de obtención",
+   "paso": 3
+  },
+  {
+   "subtema": "Polaridad",
+   "paso": 4
+  },
+  {
+   "subtema": "• Relación con la electronegatividad",
+   "paso": 4
+  },
+  {
+   "subtema": "Relación estructurapropiedades",
+   "paso": 4
+  },
+  {
+   "subtema": "Reacciones condensación",
+   "paso": 5
+  },
+  {
+   "subtema": "• Relación",
+   "paso": 7
+  },
+  {
+   "subtema": "Diferencias entre la polimerización por adición y condensación",
+   "paso": 8
+  },
+  {
+   "subtema": "• Polímeros naturales modificados",
+   "paso": 9
+  },
+  {
+   "subtema": "socioeconómico y ambiental",
+   "paso": 9
+  },
+  {
+   "subtema": "Uso sustentable de los",
+   "paso": 9
+  },
+  {
+   "subtema": "• Identificación de polímeros",
+   "paso": 9
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c2"
+   ],
+   "objetivo": "Explicar por qué el petróleo es una mezcla de hidrocarburos que se separa por destilación fraccionada, y ubicar cada fracción en la torre según su número de carbonos y su punto de ebullición.",
+   "recursos": [
+    {
+     "url": "https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_8.html?sa=X&ved=0ahUKEwiByvqd4sTPAhUFk5AKHSODAMAQ9QEIGDAA",
+     "tipo": "articulo",
+     "titulo": "Petroquímica y sociedad, II. El origen y composición del petróleo",
+     "autor": "Susana Chow Pangtay",
+     "idioma": "es",
+     "minutos": 2.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: de qué moléculas está hecha la mezcla (hidrocarburos de 1 a más de 20 carbonos, 83 a 86 % de carbono, trazas de azufre y metales) y por qué el crudo no se usa tal cual (el insumo de A1 y A2). · Autoridad: libro de la colección «La ciencia para todos» del Fondo de Cultura Económica, que el temario del CCH y la guía del CCH Azcapotzalco citan como «Chow Pangtay, S. (1987). Petroquímica y sociedad» (visto en la guía https://dgire.unam.mx/images/guiasexam/1607.pdf, página de referencias). Vigencia: de 1987; se conserva porque la composición del petróleo y la destilación no cambian y es la fuente en español de la bibliografía oficial; sus cifras se contrastan con otra fuente en las notas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "1987"
+     },
+     "obtenido_con": "q-018",
+     "tramo": "solo la sección «¿Qué es el petróleo?» del capítulo II (se omite la parte sobre las teorías del origen del petróleo, que no pide el temario y mezcla argumentos no científicos)"
+    },
+    {
+     "url": "https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_9.html",
+     "tipo": "articulo",
+     "titulo": "Petroquímica y sociedad, III. Separación del petróleo en sus fracciones",
+     "autor": "Susana Chow Pangtay",
+     "idioma": "es",
+     "minutos": 5.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo y en qué orden se separa en la torre cada fracción, con átomos de carbono e intervalos de ebullición (el insumo de A3); no repite el capítulo II, que no habla de la separación. · Autoridad: el mismo libro del Fondo de Cultura Económica citado por el temario del CCH (visto en la guía del CCH, página de referencias). Vigencia: ver el recurso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "1987"
+     },
+     "obtenido_con": "q-018",
+     "tramo": "capítulo III completo"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=wTRGiQU-NNM",
+     "tipo": "video",
+     "titulo": "Destilación fraccionada de petróleo",
+     "autor": "Centro de Innovación Educativa Regional-Sur",
+     "idioma": "es",
+     "minutos": 3.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: ver la torre de destilación en funcionamiento (demostración del mismo proceso que describe el capítulo III, sin explicar nada nuevo; A3 sugiere un video). · Autoridad: canal del Centro de Innovación Educativa Regional-Sur, que el temario del CCH lista como «Centro de Innovación Educativa Regional-Sur. (2017). Destilación fraccionada de petróleo [Vídeo]» (visto en el temario fijado, bibliografía complementaria); 395 470 vistas y 6 773 likes observados el 2026-12-04. Vigencia: de 2017; se conserva porque la destilación fraccionada no cambia y es el video que cita el programa.",
+     "senales": {
+      "vistas": 395470,
+      "likes": 6773,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-05-23"
+     },
+     "obtenido_con": "q-010",
+     "tramo": "video completo (3:55)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.5 h): sin tener los capítulos abiertos, (a) dibuja en tu cuaderno una torre de fraccionamiento y ubica de arriba hacia abajo estos cinco hidrocarburos: etano C2H6, propano C3H8, octano C8H18, dodecano C12H26 y hexadecano C16H34; junto a cada uno escribe la fracción a la que pertenece (gases incondensables o gas natural, gas LP, gasolina virgen, kerosina o gasóleo), su intervalo de átomos de carbono y, en una frase, por qué sale en ese nivel de la torre (0.8 h); (b) en 5 líneas explica por qué el petróleo es una mezcla y no un compuesto, con dos evidencias de la sección «¿Qué es el petróleo?» (0.3 h); (c) pasa a limpio una tabla de tres columnas (fracción, átomos de carbono, intervalo de ebullición) con las cifras que da el capítulo III y escribe debajo la cita completa del capítulo (autor, título, capítulo y dirección): la publicarás en el paso 3 (0.4 h). Comprueba: abre https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_9.html y compara tu tabla con el texto: gasolina virgen de 4 a 9 átomos de carbono, kerosina de 10 a 14 (174 a 288 °C), gasóleo de 15 a 18 (250 a 310 °C), gas LP formado por propano (3 átomos de carbono) y butano, y el etano dentro de los gases incondensables del gas natural; para seguir necesitas 4 de las 5 filas en la fracción correcta (una fila en otra fracción es un error). Sirve para: es la tabla que publicarás en el paso 3 en el artículo «Refinación del petróleo» (primer resultado visible de la ruta) y la base de la relación carbonos-ebullición que usan los pasos 3, 4 y 8.",
+   "chequeo": {
+    "tipo": "dato_conocido",
+    "url": "https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_9.html",
+    "obtenido_con": "q-018",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "La fracción que contiene de 10 a 14 átomos de carbono tiene una temperatura de ebullición de 174 a 288 °C, que corresponde a la fracción denominada kerosina",
+    "origen": "copiado de https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_9.html"
+   },
+   "horas": {
+    "estudio": 0.2,
+    "practica": 1.5
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c3",
+    "c4",
+    "c17"
+   ],
+   "objetivo": "Explicar por qué el carbono forma tantos compuestos, asignar la geometría de cada carbono (tetraédrica, trigonal plana o lineal) y publicar una primera prueba de edición en la zona de pruebas de Wikipedia.",
+   "recursos": [
+    {
+     "url": "https://portalacademico.cch.unam.mx/sites/default/files/2023-05/AZC_QUIMICA_IV_U1yU2.pdf",
+     "tipo": "articulo",
+     "titulo": "Química IV, Unidades 1 y 2 (Portal Académico del CCH)",
+     "autor": "CCH-UNAM (Portal Académico)",
+     "idioma": "es",
+     "minutos": 43.0,
+     "costo_usd": 0,
+     "por_que": "Agrega: capacidad del carbono para formar cuatro enlaces, concatenación, enlaces sencillo, doble y triple, radio atómico, electronegatividad, modelo de orbitales y geometría molecular con TRPECV, justo lo que pide el temario (A5 y A6); el paso 1 no habla del átomo. · Autoridad: documento alojado en el dominio portalacademico.cch.unam.mx del CCH-UNAM, titulado «AZC QUIMICA IV U1yU2» en el resultado de búsqueda q-007, cuyo texto sigue las unidades del programa de Química IV (visto en su índice, páginas 2 y 3 del PDF). Vigencia: archivo subido en 2023-05 (por la ruta de la dirección).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-05"
+     },
+     "obtenido_con": "q-007",
+     "tramo": "Tema 4 completo: «¿Por qué existe una gran cantidad de compuestos del carbono?» (hojas 34 a 50 de la guía, páginas 36 a 52 del PDF)"
+    },
+    {
+     "url": "https://es.wikipedia.org/wiki/Ayuda:Tutorial_(edici%C3%B3n)",
+     "tipo": "articulo",
+     "titulo": "Ayuda:Tutorial (edición)",
+     "autor": "Wikipedia en español (comunidad de editores)",
+     "idioma": "es",
+     "minutos": 3.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se edita, se previsualiza y se resume una edición; sin esto no se puede hacer la parte 2 de la práctica (A. del proyecto). · Autoridad: página de ayuda oficial de es.wikipedia.org, de la Fundación Wikimedia (visto en la propia página, pie «Wikipedia® es una marca registrada de la Fundación Wikimedia»).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-014",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2.0 h): (a) 0.9 h: sin los apuntes, para cada uno de estos cuatro compuestos: CH3CH(OH)CH3, CH3COCH3, CH3COOH y CH3CH2CH2CH(CH3)CH=CH2, dibuja la fórmula desarrollada, cuenta las regiones de enlace que rodean a cada carbono (un doble o triple enlace cuenta como una región) y escribe, carbono por carbono, su geometría (tetraédrica, trigonal plana o lineal) con su ángulo de enlace y si sus enlaces son sencillos, dobles o triples; (b) 1.1 h: crea tu cuenta en Wikipedia en español con el enlace «Crear una cuenta» de la esquina superior (~15 min; usa un nombre de usuario que no sea tu nombre real y una contraseña que no uses en otro sitio), abre una de las zonas libres de https://es.wikipedia.org/wiki/Wikipedia:Zona_de_pruebas , escribe una nota de 5 líneas sobre la geometría del metano con un título de sección (==Metano==), pulsa «Mostrar previsualización», corrige, guarda la página y abre su historial en una ventana privada (~50 min con la primera publicación). Comprueba: abre https://openstax.org/books/qu%C3%ADmica-2ed/pages/capitulo-20 y busca la respuesta del ejercicio 47: (a) todos los carbonos tetraédricos; (b) extremos tetraédricos y carbono central trigonal plano; (d) metilo tetraédrico y carbono ácido trigonal plano; (e) todos tetraédricos salvo los dos del doble enlace, trigonal planos; cada carbono con la geometría equivocada es un error y puedes fallar hasta uno de los quince carbonos. Para la zona de pruebas, en la ventana privada debes ver tu nota con el título de sección y, en el historial, una línea con tu nombre de usuario y la hora; si no aparece, no se guardó (la zona se limpia sola tras una hora sin cambios, así que revísalo enseguida). Sirve para: (a) la geometría con la que explicas las fuerzas del paso 4 y los grupos funcionales del paso 5; (b) tu cuenta y tu práctica de edición para el artículo real del paso 3 (proyecto, parte 1 de 4).",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/capitulo-20",
+    "obtenido_con": "q-001",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "todos los carbonos son tetraédricos; (b) CH 3 C O CH 3 : CH 3 C O CH 3 : los carbonos de los extremos son tetraédricos y el carbono central es trigonal plano",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.78,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 2,
+   "conceptos": [
+    "c5",
+    "c6",
+    "c7",
+    "c10",
+    "c17"
+   ],
+   "objetivo": "Nombrar y dibujar alcanos, alquenos y alquinos, distinguir isómeros estructurales y geométricos, escribir adición y combustión, ubicar el etileno como petroquímico básico y publicar tu primera edición con referencia.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-1-hidrocarburos",
+     "tipo": "articulo",
+     "titulo": "Química 2ed, 20.1 Hidrocarburos",
+     "autor": "Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson (OpenStax)",
+     "idioma": "es",
+     "minutos": 54.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: nomenclatura IUPAC de alcanos, alquenos, alquinos y aromáticos, isómeros estructurales y cis-trans, adición, sustitución y combustión (A4, A7, A8, A13); el paso 2 solo dio geometría y enlaces. · Autoridad: libro de texto abierto de OpenStax, Rice University, en español; autores y editorial vistos en la sección «Información sobre citas» de https://openstax.org/books/qu%C3%ADmica-2ed/pages/capitulo-20 ; fecha de publicación 2 jun 2022.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-06-02"
+     },
+     "obtenido_con": "q-001",
+     "tramo": "sección 20.1 completa"
+    },
+    {
+     "url": "http://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_13.html",
+     "tipo": "articulo",
+     "titulo": "Petroquímica y sociedad, VII. Producción de hidrocarburos básicos",
+     "autor": "Susana Chow Pangtay",
+     "idioma": "es",
+     "minutos": 3.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se obtienen el etileno, el propileno y los aromáticos (los petroquímicos básicos, A4) y que México produce su etileno desintegrando etano, justo el cálculo del ejercicio 29. · Autoridad: libro del Fondo de Cultura Económica citado por el temario del CCH (ver paso 1). Vigencia: de 1987, se declara; es la fuente en español de la bibliografía oficial.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "1987"
+     },
+     "obtenido_con": "q-018",
+     "tramo": "«Obtención de olefinas» y «Obtención de hidrocarburos aromáticos» (se omiten negro de humo y azufre)"
+    },
+    {
+     "url": "https://es.wikipedia.org/wiki/Ayuda:Tutorial_(referencias)",
+     "tipo": "articulo",
+     "titulo": "Ayuda:Tutorial (referencias)",
+     "autor": "Wikipedia en español (comunidad de editores)",
+     "idioma": "es",
+     "minutos": 7.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo poner una referencia entre etiquetas ref, requisito de la edición de la parte B; el tutorial del paso 2 no lo cubre. · Autoridad: página de ayuda oficial de es.wikipedia.org (ver paso 2).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-027",
+     "funcion": "laboratorio"
+    }
+   ],
+   "practica": "Haz (~2.4 h): (a) 1.2 h: sin abrir las secciones, resuelve de https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-ejercicios los ejercicios 9 (a), (c) y (e); 11 (a), (b) y (g); 25 (b) y 29: fórmula molecular del hexano, del cis-3-hexeno y del 3-hexino; nombre IUPAC de CH3CH2CBr2CH3, (CH3)3CCl y (CH3)2CHCH2CH=CH2; la combustión balanceada del pentano; y los kg de etileno que da la desintegración C2H6 → C2H4 + H2 de 1,000 × 10^3 kg de etano con 100 % de rendimiento; (b) 1.2 h: tu primera edición real: en https://es.wikipedia.org/wiki/Refinaci%C3%B3n_del_petr%C3%B3leo pulsa «editar», añade una sección «Fracciones del crudo» con la tabla del paso 1 y una referencia al capítulo III de Chow Pangtay con su dirección entre etiquetas ref (como enseña el tutorial de referencias), escribe el resumen de edición, previsualiza y publica. Riesgo: otro editor puede revertirla, y algunas páginas están protegidas contra cuentas nuevas (si en lugar de «editar» ves «ver código fuente», elige otra de las «Páginas para mejorar» de https://es.wikipedia.org/wiki/Portal:Qu%C3%ADmica ); si te revierten, lee el motivo en el historial y corrige o responde en la página de discusión: no es un fallo tuyo del ejercicio. Comprueba: abre en una ventana privada https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=143849625 para ver cómo luce una edición publicada (autor, resumen, etiquetas) y después abre tu propia diferencia desde el historial del artículo: debe mostrar tu nombre de usuario, tu resumen, tu tabla en las líneas agregadas y la referencia; tus respuestas del cuaderno contra la clave de https://openstax.org/books/qu%C3%ADmica-2ed/pages/capitulo-20 : 9 → C6H14, C6H12 y C6H10; 11 → 2,2-dibromobutano, 2-cloro-2-metilpropano y 4-metil-1-penteno; 25 (b) → CH3CH2CH2CH2CH3 + 8 O2 → 5 CO2 + 6 H2O; 29 → unos 933 kg (la clave da 9,328 × 10^2 kg; la diferencia es de masas atómicas); 6 de 8 correctos para seguir. Sirve para: es la primera mejora publicada del proyecto (parte 2 de 4) y la nomenclatura y las reacciones que usan los pasos 4, 5, 6 y 8.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=143849625",
+    "obtenido_con": "q-030",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Redlarva ( discusión · contribs. ) 226 ediciones Función de sugerencias de enlaces: 3 enlaces añadidos. Etiquetas : Edición visual Tarea para novatos Sugerencia: añadir enlaces (revisión del 10:52 del 29 may 2022; agregó tres enlaces internos sin cambiar el texto)",
+    "origen": "9, 11, 25 y 29: copiado de https://openstax.org/books/qu%C3%ADmica-2ed/pages/capitulo-20; 29: calculado con Python (1000 × 28,054 ÷ 30,07 = 933)"
+   },
+   "horas": {
+    "estudio": 1.1,
+    "practica": 2.4
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 2,
+   "conceptos": [
+    "c8",
+    "c9"
+   ],
+   "objetivo": "Predecir el orden de los puntos de ebullición de hidrocarburos, alcoholes y éteres con las fuerzas de dispersión, dipolo-dipolo y puente de hidrógeno.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/10-1-fuerzas-intermoleculares",
+     "tipo": "articulo",
+     "titulo": "Química 2ed, 10.1 Fuerzas intermoleculares",
+     "autor": "Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson (OpenStax)",
+     "idioma": "es",
+     "minutos": 48.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: fuerzas de London, dipolo-dipolo y enlace de hidrógeno con ejemplos de puntos de ebullición de hidrocarburos y alcoholes (A9 y A12); el paso 2 no habla de fuerzas. · Autoridad: OpenStax, Rice University (ver paso 3).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-06-02"
+     },
+     "obtenido_con": "q-005",
+     "tramo": "sección 10.1 completa"
+    },
+    {
+     "url": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-2-alcoholes-y-eteres",
+     "tipo": "articulo",
+     "titulo": "Química 2ed, 20.2 Alcoholes y éteres",
+     "autor": "Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson (OpenStax)",
+     "idioma": "es",
+     "minutos": 17.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: el grupo hidroxilo y el grupo éter, su nomenclatura y la deshidratación del etanol a eteno (A11 y A10); no repite la 10.1, que solo usa el etanol como ejemplo de enlace de hidrógeno. · Autoridad: OpenStax, Rice University (ver paso 3).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-06-02"
+     },
+     "obtenido_con": "q-005",
+     "tramo": "sección 20.2 completa"
+    },
+    {
+     "url": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/7-6-estructura-molecular-y-polaridad",
+     "tipo": "articulo",
+     "titulo": "Química 2ed, 7.6 Estructura molecular y polaridad",
+     "autor": "Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson (OpenStax)",
+     "idioma": "es",
+     "minutos": 14.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: cuándo una molécula con enlaces polares es polar o no según su geometría (polaridad que pide A9), apoyado en la geometría del paso 2; no repite la geometría, por eso el tramo empieza en «Polaridad molecular». · Autoridad: OpenStax, Rice University (ver paso 3).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-06-02"
+     },
+     "obtenido_con": "q-005",
+     "tramo": "desde «Polaridad molecular» hasta el final de la sección 7.6"
+    }
+   ],
+   "practica": "Haz (~1.7 h): (a) 0.9 h: sin abrir la sección 10.1, ordena de menor a mayor punto de ebullición el n-pentano, el isopentano (2-metilbutano) y el neopentano (2,2-dimetilpropano) y explica el orden con la forma de la molécula y la fuerza de dispersión; predice el punto de ebullición de la metilamina CH3NH2 como un intervalo en °C (el etano, CH3CH3, hierve a −89 °C) y nombra la fuerza dominante de cada una; di además cuáles de estas moléculas son polares: CH4, CH3Cl, CCl4, CH3OH y CO2; (b) 0.8 h: resuelve los ejercicios 31 (a) a (e) y 35 de https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-ejercicios (fórmula y nombre del etanol, metanol, etilenglicol, 2-propanol y glicerina; isómeros de C2H6O2 con su grupo funcional). Comprueba: en https://openstax.org/books/qu%C3%ADmica-2ed/pages/10-1-fuerzas-intermoleculares los valores publicados son n-pentano 36 °C, isopentano 27 °C y neopentano 9,5 °C, y para la metilamina un punto de fusión de −93 °C y uno de ebullición de −6 °C: tu orden debe ser neopentano, isopentano, n-pentano; polares solo CH3Cl y CH3OH (CH4, CCl4 y CO2 son simétricas y no polares; razonado con las geometrías del paso 2); y −6 °C debe caer dentro de tu intervalo y por encima de −89 °C; si no, repasa el enlace de hidrógeno. Las respuestas de 31 y 35 están en https://openstax.org/books/qu%C3%ADmica-2ed/pages/capitulo-20 : 31 etanol CH3CH2OH, metanol CH3OH, etilenglicol (etanodiol) HOCH2CH2OH, 2-propanol CH3CH(OH)CH3, glicerina HOCH2CH(OH)CH2OH; 35 HOCH2CH2OH y CH3OCH2OH. Sirve para: explicar con fuerzas las propiedades que el paso 5 pide para alcoholes, ésteres y amidas, y la resistencia de los polímeros del paso 9; con los isómeros del paso 3.",
+   "chequeo": {
+    "tipo": "dato_conocido",
+    "url": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/10-1-fuerzas-intermoleculares",
+    "obtenido_con": "q-005",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "los puntos de ebullición de los isómeros n-pentano , isopentano y neopentano (mostrados en Figura 10.7 ) son 36 °C, 27 °C y 9,5 °C, respectivamente",
+    "origen": "copiado de https://openstax.org/books/qu%C3%ADmica-2ed/pages/10-1-fuerzas-intermoleculares"
+   },
+   "horas": {
+    "estudio": 1.34,
+    "practica": 1.7
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 3,
+   "conceptos": [
+    "c9",
+    "c10",
+    "c11"
+   ],
+   "objetivo": "Reconocer alcoholes, aldehídos, cetonas, ácidos, ésteres, aminas y amidas; seguir la oxidación del carbono; escribir las condensaciones que dan ésteres y amidas y publicar un ejemplo con fuente.",
+   "recursos": [
+    {
+     "url": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-3-aldehidos-cetonas-acidos-carboxilicos-y-esteres",
+     "tipo": "articulo",
+     "titulo": "Química 2ed, 20.3 Aldehídos, cetonas, ácidos carboxílicos y ésteres",
+     "autor": "Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson (OpenStax)",
+     "idioma": "es",
+     "minutos": 23.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: grupo carbonilo y carboxilo, la oxidación como cambio de número de oxidación del carbono y la formación de ésteres (A13, A14, A15); el paso 4 solo vio hidroxilo y éter. · Autoridad: OpenStax, Rice University (ver paso 3).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-06-02"
+     },
+     "obtenido_con": "q-005",
+     "tramo": "sección 20.3 completa"
+    },
+    {
+     "url": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-4-aminas-y-amidas",
+     "tipo": "articulo",
+     "titulo": "Química 2ed, 20.4 Aminas y amidas",
+     "autor": "Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson (OpenStax)",
+     "idioma": "es",
+     "minutos": 27.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: aminas, amidas y el enlace peptídico como condensación con pérdida de agua (A15 y A16); no repite 20.3, que no trata el nitrógeno. · Autoridad: OpenStax, Rice University (ver paso 3).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-06-02"
+     },
+     "obtenido_con": "q-005",
+     "tramo": "sección 20.4 completa"
+    }
+   ],
+   "practica": "Haz (~2.3 h): (a) 1.0 h: sin abrir 20.3 ni 20.4, (i) calcula el número de oxidación del carbono 1 (el carbono del extremo donde cambia el grupo: CH3, CH2OH, CHO y COOH) del etano CH3–CH3, el etanol CH3CH2OH, el etanal CH3CHO y el ácido etanoico CH3COOH contando enlaces (cada enlace C–H resta 1, cada enlace del carbono con un oxígeno suma 1 y el enlace C–C vale 0; un doble enlace C=O cuenta dos) y di qué grupo funcional hay en cada uno; (ii) escribe con fórmulas condensadas y nombre la condensación del ácido etanoico con 1-propanol (éster más agua) y (iii) la del ácido etanoico con metilamina (amida más agua), marcando el grupo funcional de cada producto; (b) 0.5 h: resuelve de https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-ejercicios los ejercicios 43 (por qué no existe una cetona de solo dos carbonos), 45 (en qué se parecen y en qué se diferencian un ácido graso saturado y uno insaturado), 51 (a) (1-butanol con ácido acético, solo con fórmulas condensadas) y 59 (metilamina en una solución de HCl, como ion H3O+, solo con fórmulas condensadas); (c) 0.8 h: segunda edición del proyecto: en https://es.wikipedia.org/wiki/Esterificaci%C3%B3n agrega, en la parte de producción de ésteres, un ejemplo resuelto CH3COOH + CH3CH2OH → CH3COOCH2CH3 + H2O con el nombre de cada compuesto y una referencia a https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-3-aldehidos-cetonas-acidos-carboxilicos-y-esteres (esa sección dice que el acetato de etilo se forma cuando el ácido acético reacciona con el etanol; no afirmes nada más); previsualiza, resume y publica. Riesgo: pueden revertirla. Comprueba: abre https://openstax.org/books/qu%C3%ADmica-2ed/pages/capitulo-20 y busca los ejercicios 43, 45, 51 y 59: 43, una cetona lleva el carbonilo unido a otros dos carbonos, así que necesita mínimo tres; 45, ambos son ácidos carboxílicos con –COOH y el insaturado tiene dobles o triples enlaces en la cadena; 51 (a), CH3CH2CH2CH2OH + CH3C(O)OH → CH3C(O)OCH2CH2CH2CH3 + H2O; 59, CH3NH2 + H3O+ → CH3NH3+ + H2O; tu cálculo (i) debe dar −3, −1, +1 y +3, con grupos funcionales: ninguno (alcano), alcohol, aldehído y ácido carboxílico; (ii) CH3COOCH2CH2CH3 + H2O y (iii) CH3CONHCH3 + H2O; 6 de las 7 respuestas ((i), (ii), (iii), 43, 45, 51 (a) y 59) correctas para seguir; tu edición debe verse en el historial del artículo en una ventana privada con tu resumen y la referencia. Sirve para: es la parte 3 de 4 del proyecto y la condensación que vuelve en los polímeros del paso 8.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/capitulo-20",
+    "obtenido_con": "q-001",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Clave del capítulo 20 de OpenStax: 43 «Una cetona contiene un grupo unido a dos átomos de carbono adicionales; por lo tanto, tiene que haber un mínimo de tres átomos de carbono.»; 51 «(a) CH 3 CH 2 CH 2 CH 2 OH + CH 3 C ( O ) OH ⟶ CH 3 C ( O ) OCH 2 CH 2 CH 2 CH 3 + H 2 O»; 59 «CH 3 NH 2 + H 3 O + ⟶ CH 3 NH 3 + + H 2 O»",
+    "origen": "números de oxidación calculados con Python hoy con la regla de la práctica, nox = −(enlaces C–H) + (enlaces con O o N) y C–C = 0: etano 3 enlaces C–H → −3; etanol 2 C–H y 1 C–O → −1; etanal 1 C–H y 2 C–O → +1; ácido etanoico 0 C–H y 3 C–O → +3; el resto copiado de https://openstax.org/books/qu%C3%ADmica-2ed/pages/capitulo-20"
+   },
+   "horas": {
+    "estudio": 0.85,
+    "practica": 2.3
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 3,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Clasificar los impactos del petróleo en suelo, agua y aire, calcular el CO2 de una combustión y explicar cómo la biorremediación recupera un suelo.",
+   "recursos": [
+    {
+     "url": "https://www.aire.cdmx.gob.mx/descargas/publicaciones/lluvia-acida.pdf",
+     "tipo": "articulo",
+     "titulo": "Lluvia ácida en la Zona Metropolitana de la Ciudad de México",
+     "autor": "Sistema de Monitoreo Atmosférico, SEDEMA CDMX",
+     "idioma": "es",
+     "minutos": 5.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo el SO2 y los NOx de la combustión forman ácidos, el pH de 5,6 que separa lluvia normal de ácida y de dónde vienen esos gases en la ciudad (A17, contaminación por gases); el paso 3 solo dio la combustión. · Autoridad: publicación de la Secretaría del Medio Ambiente de la Ciudad de México, alojada en aire.cdmx.gob.mx (visto en el dominio y en el texto «Sistema de Monitoreo Atmosférico (SIMAT)»).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-039",
+     "tramo": "documento completo"
+    },
+    {
+     "url": "https://www.dgcs.unam.mx/boletin/bdboletin/2002/2002_0712h.html",
+     "tipo": "articulo",
+     "titulo": "Nueva técnica para recuperar hidrocarburos de terrenos contaminados (boletín UNAM-DGCS-0712)",
+     "autor": "Dirección General de Comunicación Social, UNAM",
+     "idioma": "es",
+     "minutos": 3.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: un caso real mexicano de derrame en suelo y su limpieza por biorremediación (A17, derrames y biorremediación), que el texto de la SEDEMA no cubre. · Autoridad: boletín de la UNAM del 8 de agosto de 2002 (visto en la página, «Boletín UNAM-DGCS-0712»). Vigencia: de 2002; se conserva como caso documentado y certificado por Profepa, la técnica descrita no depende del año.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2002-08-08"
+     },
+     "obtenido_con": "q-034",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~1.6 h): (a) 0.6 h: sin abrir los textos, escribe balanceada la combustión completa del octano C8H18 con coeficientes enteros y calcula con masas molares de dos decimales cuántos kg de CO2 salen de quemar 1,00 kg de octano; (b) 0.5 h: clasifica cada situación en suelo, agua o aire (puede ser más de uno): 1) fuga de gasolina de un tanque enterrado en una estación de servicio, 2) SO2 de la chimenea de una fábrica, 3) derrame de crudo en un río, 4) NOx de microbuses y taxis, 5) hidrocarburos en el subsuelo del pantano junto a una refinería, 6) lluvia con pH 4,8 que daña un monumento: di si es lluvia ácida y con qué dato del texto; (c) 0.5 h: en 6 líneas explica cómo la biorremediación limpia un suelo con hidrocarburos, en qué se convierten los hidrocarburos y escribe una pregunta que le harías a la ingeniera que la aplicó. Comprueba: 2 C8H18 + 25 O2 → 16 CO2 + 18 H2O; 1,00 kg de octano produce 3,08 kg de CO2 (calculado con Python: 8 × 44,01 ÷ 114,23); clasificación esperada: 1 suelo (llega al subsuelo y a veces a los mantos acuíferos), 2 aire, 3 agua, 4 aire, 5 suelo (subsuelo), 6 sí es lluvia ácida porque 4,8 está por debajo de 5,6, el pH de la lluvia normal; 5 de 6 clasificaciones y el CO2 correcto para seguir. Sirve para: es el análisis de impacto que pide el temario (A17) y vuelve en el paso 9 cuando el plástico se tira o se recicla; usa la combustión del paso 3 y los petroquímicos del paso 1.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Sin página que abrir: la respuesta esperada está escrita en la práctica. Dato leído en la SEDEMA: «Se considera lluvia ácida cuando el pH cae por debajo de 5.6».",
+    "origen": "calculado con Python: 8 × 44,009 ÷ 114,232 = 3,08 kg de CO2 por kg de octano; clasificación y 5,6 copiados de https://www.aire.cdmx.gob.mx/descargas/publicaciones/lluvia-acida.pdf y https://www.dgcs.unam.mx/boletin/bdboletin/2002/2002_0712h.html"
+   },
+   "horas": {
+    "estudio": 0.16,
+    "practica": 1.6
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 4,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Clasificar un polímero por origen, cadena y monómero, escribir su unidad repetitiva y estimar cuántas unidades tiene una cadena a partir de su masa molar.",
+   "recursos": [
+    {
+     "url": "https://librosoa.unam.mx/bitstream/handle/123456789/3413/FASCICULO-Polimeros-Digital.pdf?sequence=1",
+     "tipo": "articulo",
+     "titulo": "Fascículo: Polímeros",
+     "autor": "Facultad de Química, UNAM",
+     "idioma": "es",
+     "minutos": 11.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es un polímero, monómero, polimerización, clasificación por origen, cadena y homopolímero o copolímero, con vulcanización como caso (A1 a A5 de la unidad 2); en el paso 3 solo viste el etileno como molécula. · Autoridad: fascículo de la Facultad de Química de la UNAM (rótulo «FACULTAD DE QUÍMICA•UNAM» y «Publicación autorizada por el Comité Editorial de la Facultad de Química», vistos en el PDF); metadatos del archivo: modificado el 6 de mayo de 2022.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-05-06"
+     },
+     "obtenido_con": "q-035",
+     "tramo": "documento completo"
+    },
+    {
+     "url": "https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_16.html",
+     "tipo": "articulo",
+     "titulo": "Petroquímica y sociedad, X. Polímeros derivados del petróleo",
+     "autor": "Susana Chow Pangtay",
+     "idioma": "es",
+     "minutos": 18.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: de qué petroquímicos básicos sale cada resina (polietileno, polipropileno, PVC, poliestireno), sus usos y la diferencia entre termoplásticos y termoestables, que el fascículo solo menciona; ata los polímeros con el paso 1 y el paso 3. · Autoridad: libro del Fondo de Cultura Económica citado por el temario del CCH (ver paso 1). Vigencia: de 1987, se declara; los polímeros y monómeros que describe no han cambiado.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "1987"
+     },
+     "obtenido_con": "q-019",
+     "tramo": "capítulo X completo"
+    }
+   ],
+   "practica": "Haz (~1.5 h): (a) 0.9 h: sin abrir los textos, para el polietileno (monómero etileno C2H4), el PVC (cloruro de vinilo C2H3Cl) y el poliestireno (estireno C8H8) dibuja tres unidades repetitivas de cada uno, clasifica el polímero por origen (natural o sintético) y como homopolímero o copolímero y, para el polietileno, di si su cadena es lineal o ramificada en sus dos versiones, de baja y de alta densidad, y escribe la masa molar de su unidad repetitiva con dos decimales; (b) 0.6 h: calcula cuántas unidades n tiene una cadena de polietileno de 200 000 y de 500 000 g/mol, y una de PVC de 100 000 g/mol; en una línea anota si esos n caben en el «entre 10 mil y 100 mil» que da el fascículo. Comprueba: valores calculados con Python con C 12,011, H 1,008 y Cl 35,45: unidad del polietileno 28,05 g/mol, del PVC 62,50 g/mol y del poliestireno 104,15 g/mol; n del polietileno = 7 129 para 200 000 g/mol y 17 823 para 500 000 g/mol; n del PVC = 1 600; los tres son polímeros sintéticos y homopolímeros (un solo monómero); el polietileno de baja densidad (LDPE) es ramificado y el de alta densidad (HDPE) es lineal, según el capítulo X; el n de 7 129 queda fuera de «entre 10 mil y 100 mil» y el de 17 823 queda dentro: ese intervalo de n equivale a masas de 280 540 a 2 805 400 g/mol (10 000 × 28,054 y 100 000 × 28,054, calculado con Python); si tu n no coincide con estos, revisa la masa de la unidad. Sirve para: es la tabla de monómeros y unidades repetitivas que usan los pasos 8 y 9 y el cálculo de masas del proyecto.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Sin página que abrir: los valores esperados están escritos en la práctica. Leído en el fascículo: «el valor de n fluctúa entre 10 mil y 100 mil».",
+    "origen": "calculado con Python con masas C 12,011, H 1,008, Cl 35,45: 28,054; 62,496; 104,152 g/mol; n = 200 000 ÷ 28,054 = 7 129; 500 000 ÷ 28,054 = 17 823; 100 000 ÷ 62,496 = 1 600; 10 000 × 28,054 = 280 540 y 100 000 × 28,054 = 2 805 400 g/mol"
+   },
+   "horas": {
+    "estudio": 0.51,
+    "practica": 1.5
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 4,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Escribir la polimerización por adición y por condensación de un monómero dado y calcular las masas de polímero y de agua que resultan.",
+   "recursos": [
+    {
+     "url": "https://youtube.com/watch?pp=ygUOI3BvbGltZXJhY2nDs24%3D&v=MQBu623YhJs",
+     "tipo": "video",
+     "titulo": "Reacciones de polimerización - Polímeros de adición",
+     "autor": "ceroentropia",
+     "idioma": "es",
+     "minutos": 4.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: la polimerización por adición, de la que la descripción del video dice «se consiguen polímeros sintéticos como el PVC o el teflón» (A5 de la unidad 2); el paso 7 solo clasificó polímeros, no explicó la reacción. · Autoridad: 44 414 vistas y 719 likes observados el 2026-12-04 en la página del video, canal no institucional.",
+     "senales": {
+      "vistas": 44414,
+      "likes": 719,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-03-21"
+     },
+     "obtenido_con": "q-009",
+     "tramo": "video completo (4:30)"
+    },
+    {
+     "url": "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=UuFALT4K3HI",
+     "tipo": "video",
+     "titulo": "Reacciones de polimerización - Polímeros de condensación",
+     "autor": "ceroentropia",
+     "idioma": "es",
+     "minutos": 9.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: la polimerización por condensación, de la que la descripción del video dice «se consiguen tanto polímeros sintéticos como biodegradables, como por ejemplo el nylon, el kevlar o las proteínas»; no repite el video de adición, que trata otro mecanismo. · Autoridad: 33 477 vistas y 557 likes observados el 2026-12-04 en la página del video, mismo canal.",
+     "senales": {
+      "vistas": 33477,
+      "likes": 557,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-03-25"
+     },
+     "obtenido_con": "q-009",
+     "tramo": "video completo (9:46)"
+    }
+   ],
+   "practica": "Haz (~1.2 h): (a) 0.5 h: sin ver los videos, escribe la polimerización por adición del propeno CH2=CH–CH3 (tres unidades, unidad repetitiva y nombre del polímero) y di qué debe tener un monómero para polimerizar por adición; (b) 0.7 h: el nailon 6,6 se obtiene por condensación de hexametilendiamina H2N(CH2)6NH2 y ácido adípico HOOC(CH2)4COOH; escribe su unidad repetitiva y calcula, para 1 000 g de la mezcla estequiométrica de los dos monómeros, cuántos g de polímero y cuántos g de agua salen. Comprueba (sin página, valores escritos aquí): unidad repetitiva C12H22N2O2 de 226,32 g/mol; la mezcla estequiométrica es 116,21 g de diamina más 146,14 g de ácido, 262,35 g, y por cada 262,35 g se pierden 36,03 g de agua (dos moléculas de agua por unidad); 1 000 g de mezcla dan 862,7 g de polímero y 137,3 g de agua (calculado con Python con C 12,011, H 1,008, N 14,007 y O 15,999); el polipropileno tiene la unidad –CH2–CH(CH3)– y el monómero debe tener un doble enlace; si tu polímero y tu agua suman 1 000 g y coinciden con esos valores (±0,5 g), sigues; si no, revisa cuántas moléculas de agua pierde cada unión amida. Sirve para: es la síntesis que el paso 9 pone a prueba con los códigos de reciclaje de tus envases; usa la condensación del paso 5 (agua que sale) y los dobles enlaces del paso 3.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Sin página que abrir: los valores esperados están escritos en la práctica. Leído en la descripción del video de adición: «se consiguen polímeros sintéticos como el PVC o el teflón».",
+    "origen": "calculado con Python con C 12,011, H 1,008, N 14,007, O 15,999: diamina 116,21; ácido 146,14; unidad C12H22N2O2 226,32; mezcla 262,35; 1 000 × 226,32 ÷ 262,35 = 862,7 g de polímero; 1 000 × 36,03 ÷ 262,35 = 137,3 g de agua"
+   },
+   "horas": {
+    "estudio": 0.3,
+    "practica": 1.2
+   }
+  },
+  {
+   "n": 9,
+   "etapa": 4,
+   "conceptos": [
+    "c15",
+    "c16",
+    "c17"
+   ],
+   "objetivo": "Relacionar fuerzas y enlaces entre cadenas con las propiedades de un polímero, leer un código de resina y publicar tu tercera mejora de Wikipedia, mostrándola a una persona y reflexionando sobre ella.",
+   "recursos": [
+    {
+     "url": "https://dgire.unam.mx/images/guiasexam/1607.pdf",
+     "tipo": "articulo",
+     "titulo": "Guía para el examen extraordinario de Química IV (Unidad 2)",
+     "autor": "CCH-UNAM, Plantel Azcapotzalco (coordinación: María del Rosario Olguín González)",
+     "idioma": "es",
+     "minutos": 27.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: fuerzas intermoleculares en polímeros, enlaces peptídico y glucosídico, polímeros biodegradables y con memoria, y códigos de identificación para reciclar (A7 a A10 de la unidad 2); en pasos previos solo se vio la síntesis. · Autoridad: guía del CCH-UNAM, Plantel Azcapotzalco, versión 2019, alojada en dgire.unam.mx (visto en su portada: «UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO, COLEGIO DE CIENCIAS Y HUMANIDADES, PLANTEL AZCAPOTZALCO»).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019"
+     },
+     "obtenido_con": "q-007",
+     "tramo": "actividades 27 a 29, 32 y 33 (páginas 84 a 96 y 101 a 105 del PDF); se omiten las actividades 30 y 31, que repiten la síntesis del paso 8; el cuestionario de la Unidad 2 (páginas 106 a 108 y clave en la 111) se usa solo como práctica"
+    }
+   ],
+   "practica": "Haz (~2.7 h): tarea final, sin plantilla: (a) 0.3 h: contesta los reactivos 14, 17, 18, 21, 22, 23 y 26 de la Unidad 2 (páginas 106 a 108) de https://dgire.unam.mx/images/guiasexam/1607.pdf ; (b) 0.8 h: elige tres envases de tu casa que lleven código de resina (1 a 6) y, sin consultar el material, escribe de cada uno el polímero, el monómero, si se obtuvo por adición o por condensación, qué fuerzas dominan entre sus cadenas (London, dipolo-dipolo o puente de hidrógeno) y qué propiedad del envase explican (flexibilidad, plasticidad o resistencia); (c) 0.8 h: tercera edición del proyecto, a tu manera: en https://es.wikipedia.org/wiki/C%C3%B3digo_identificador_de_resina agrega una columna o un párrafo con el tipo de polimerización de los códigos 1 a 6, con referencia a la guía del CCH (https://dgire.unam.mx/images/guiasexam/1607.pdf ); tú decides formato y redacción, sin repetir lo que la tabla ya dice, y puedes cambiar este artículo por otro de polímeros con una afirmación sin referencia que encuentres; (d) 0.6 h: muestra tus tres ediciones (pasos 3, 5 y esta) a un compañero o profesor de Química (30 a 45 min con la persona) y hazle, sin darle las respuestas, las tres preguntas de abajo; (e) 0.2 h: escribe 5 líneas de reflexión (qué aprendí, qué cambiaría) debajo de tu cuaderno y junto a la entrega. Comprueba: la clave de esa guía (página 111 del PDF) da para la Unidad 2: 14 D, 17 B, 18 D, 21 A, 22 C, 23 A y 26 A; 6 de 7 correctas para seguir. Comprueba también (la persona contesta de memoria): ¿el PET, código 1, se obtiene por adición o por condensación? Condensación. ¿Y el PVC, código 3? Adición, a partir de cloruro de vinilo, que tiene un doble enlace. ¿Qué fuerza predomina entre las cadenas de polietileno (códigos 2 y 4)? Dispersión de London, porque son no polares; 3 de 3 aciertos, o corriges tu columna antes de dejarla publicada; además, abre tu diferencia en una ventana privada: debe verse tu resumen, la referencia y la tabla con tu aporte. Riesgo: pueden revertirla; si ocurre, escribe en la entrega qué te dijeron. Sirve para: es la entrega final del proyecto (parte 4 de 4) a quien lea esos artículos, e integra la tabla de fracciones (paso 1), las fuerzas (paso 4), los grupos funcionales (paso 5) y la síntesis (paso 8).",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Sin página: la persona contesta tres preguntas con respuesta escrita en la práctica. Las respuestas se apoyan en la guía del CCH leída hoy (Unidad 2): reactivo 14, clave D, «Nylon, PET, Poliéster» como polímeros de condensación; reactivo 21, clave A, «Polipropileno, poliestireno, PVC» como polímeros de adición; reactivo 7, clave A, «Polietileno y poliestireno» como polímeros no polares.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.47,
+    "practica": 2.7
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "fórmulas CxHy y estados de agregación",
+    "leer cifras de una tabla",
+    "idea de punto de ebullición"
+   ],
+   "visto_en": [
+    "nivel pedido: química general",
+    "paso 1 · Chow cap. III (texto sobre gasolina virgen, kerosina y gasóleo) y sección «¿Qué es el petróleo?» del cap. II"
+   ],
+   "pide": "La práctica pide ubicar etano, butano, octano, dodecano y hexadecano; la tabla (4–9, 10–14 y 15–18 átomos de carbono; 174–288 y 250–310 °C) se leyó hoy en el cap. III. No usa IUPAC."
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "estructura de Lewis y electronegatividad",
+    "contar regiones de enlace alrededor de un carbono",
+    "crear cuenta y publicar en Wikipedia"
+   ],
+   "visto_en": [
+    "nivel pedido: Lewis y electronegatividad",
+    "paso 2 · guía AZC, Tema 4, hoja 47 (TRPECV: 4 orbitales moleculares tetraedro, 3 plana, 2 línea) y hoja 48 (eteno, etino)",
+    "paso 2 · Ayuda:Tutorial (edición): editar, Mostrar previsualización, resumen; la cuenta se crea con el enlace «Crear una cuenta» visible en la cabecera de esa página (15 min contados)"
+   ],
+   "pide": "Ejercicio 47 de OpenStax (a, b, d, e): propanol, acetona, ácido acético y 3-metil-1-hexeno; se dan sus fórmulas en la práctica, porque los nombres se enseñan en el paso 3. El carbono carbonílico se resuelve con la misma regla de regiones de la hoja 47."
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "nomenclatura IUPAC de alcanos, alquenos y alquinos",
+    "combustión y adición",
+    "estequiometría con rendimiento",
+    "etiquetas ref y resumen de edición"
+   ],
+   "visto_en": [
+    "paso 3 · OpenStax 20.1 (nomenclatura, isómeros, reacciones)",
+    "paso 3 · Chow cap. VII (etano a etileno en México) y OpenStax 20.1",
+    "nivel pedido: estequiometría (química general)",
+    "paso 3 · Ayuda:Tutorial (referencias), línea «Puedes crear una nota al pie de página con wikitexto, agregando etiquetas ref alrededor de tu fuente»; paso 2 · edición y previsualización"
+   ],
+   "pide": "Ejercicios 9, 11, 25 y 29 de la página de ejercicios del capítulo 20 (https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-ejercicios, parte del mismo libro de la etapa 2, página hermana de la sección 20.1; no es un recurso de estudio): 9 pide fórmulas de hexano, cis-3-hexeno y 3-hexino; 11 pide nombres de CH3CH2CBr2CH3, (CH3)3CCl y (CH3)2CHCH2CH=CH2; 25 (b) es la combustión del pentano; 29 es estequiometría de C2H6 → C2H4 + H2. La tabla del paso 1 se usa en la edición."
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "fuerzas de London, dipolo-dipolo y enlace de hidrógeno",
+    "isómeros de C5H12",
+    "nomenclatura de alcoholes y éteres",
+    "polaridad molecular según geometría"
+   ],
+   "visto_en": [
+    "paso 4 · OpenStax 10.1",
+    "paso 3 · OpenStax 20.1 (isómeros)",
+    "paso 4 · OpenStax 20.2",
+    "paso 2 · AZC hoja 47 (geometría) y paso 4 · OpenStax 7.6, «Polaridad molecular»"
+   ],
+   "pide": "Ejercicios 31 (a–e) y 35: fórmulas y nombres de etanol, metanol, etilenglicol, 2-propanol y glicerina, e isómeros de C2H6O2. La predicción de la metilamina se resuelve con el enlace N–H de 10.1."
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "número de oxidación",
+    "oxidación de alcohol a aldehído y a ácido",
+    "condensación de ácido y alcohol o amina",
+    "citar una sección de libro en Wikipedia"
+   ],
+   "visto_en": [
+    "paso 5 · OpenStax 20.3 (oxidación de alcoholes y aldehídos como cambio del carbono; la regla de conteo de enlaces se da en la propia práctica)",
+    "paso 5 · OpenStax 20.3 (acetato de etilo desde ácido acético y etanol) y 20.4 (condensación de aminoácidos con enlace peptídico)",
+    "paso 3 · tutorial de referencias; paso 2 · edición"
+   ],
+   "pide": "Número de oxidación del carbono 1 en etano, etanol, etanal y ácido etanoico (la regla de conteo se escribe en la práctica; la serie no es la del ejemplo del libro); condensaciones con 1-propanol y metilamina; ejercicios 43, 45, 51 (a) y 59 de la página de ejercicios del capítulo 20 (parte del libro de la etapa 2): usan solo lo de los pasos 3 a 5."
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "combustión balanceada",
+    "masas molares",
+    "pH",
+    "clasificación suelo, agua, aire"
+   ],
+   "visto_en": [
+    "paso 3 · combustión del pentano (ejercicio 25 b)",
+    "nivel pedido: masas molares y pH",
+    "paso 6 · SEDEMA (pH 5,6) y boletín de la UNAM"
+   ],
+   "pide": "Situaciones 1 a 6 y el cálculo de CO2 por kg de octano; ninguna pide lo que no se enseñó."
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "monómero y unidad repetitiva",
+    "masa molar",
+    "clasificación de polímeros"
+   ],
+   "visto_en": [
+    "paso 7 · fascículo de la Facultad de Química (monómero, polimerización, homopolímero y copolímero, lineal, ramificada, reticulado)",
+    "paso 3 · fórmulas de etileno; paso 1 · petroquímicos"
+   ],
+   "pide": "Dibujar tres unidades de PE, PVC y PS y calcular n a partir de 200 000, 500 000 y 100 000 g/mol; las fórmulas de los monómeros se dan en la práctica."
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "doble enlace que se abre",
+    "condensación con pérdida de agua",
+    "estequiometría de masas"
+   ],
+   "visto_en": [
+    "paso 3 · adición a dobles enlaces (20.1)",
+    "paso 5 · condensación (20.3 y 20.4)",
+    "paso 8 · videos de adición y condensación (descripción del canal)"
+   ],
+   "pide": "El propeno y el nailon 6,6 con sus dos monómeros dados; la unidad repetitiva del nailon se deduce de la amida del paso 5. Todos los valores esperados están escritos en la práctica."
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "fuerzas entre cadenas",
+    "propiedades de polímeros",
+    "códigos de resina",
+    "edición con referencia"
+   ],
+   "visto_en": [
+    "paso 4 · fuerzas",
+    "paso 9 · guía del CCH, actividades 27 a 29, 32 y 33",
+    "paso 8 · tipo de polimerización",
+    "pasos 2, 3 y 5 · edición y referencias"
+   ],
+   "pide": "Reactivos 14, 17, 18, 21, 22, 23 y 26 de la Unidad 2 de la guía del CCH (abiertos hoy; la guía es el recurso de este paso); elegir tres envases con código, decir el tipo de polimerización y la fuerza dominante; tercera edición en el artículo de códigos de resina."
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "Chow II (sección «¿Qué es el petróleo?»)",
+   "ideas": [
+    "petróleo como mezcla de hidrocarburos",
+    "gaseosos, líquidos y sólidos según carbonos",
+    "83–86 % C",
+    "azufre y metales"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a la sección «¿Qué es el petróleo?»: se saltó el origen del petróleo"
+  },
+  {
+   "paso": 1,
+   "recurso": "Chow III",
+   "ideas": [
+    "torre de fraccionamiento",
+    "fracciones y su número de carbonos",
+    "destilación al vacío"
+   ],
+   "ya_explicadas": [
+    "gaseosos/líquidos según carbonos (cap. II, de forma general)"
+   ],
+   "accion": "ninguna: el cap. III detalla intervalos que el II solo menciona"
+  },
+  {
+   "paso": 1,
+   "recurso": "Video CIER-Sur",
+   "ideas": [
+    "destilación fraccionada vista en una torre"
+   ],
+   "ya_explicadas": [
+    "lo mismo que Chow III"
+   ],
+   "accion": "ninguna: declarado como demostración, sin ideas nuevas; sin tramo recortado"
+  },
+  {
+   "paso": 2,
+   "recurso": "AZC Tema 4",
+   "ideas": [
+    "tetravalencia",
+    "concatenación",
+    "enlaces múltiples",
+    "electronegatividad",
+    "TRPECV y geometría",
+    "isómeros de hidrocarburos"
+   ],
+   "ya_explicadas": [
+    "isómeros: se volverán a ver en OpenStax 20.1"
+   ],
+   "accion": "tramo fijado al Tema 4; la parte de isomería se mantiene en AZC y en el paso 3 solo se usa para nombrar isómeros: se acepta un traslape corto"
+  },
+  {
+   "paso": 2,
+   "recurso": "Ayuda:Tutorial (edición)",
+   "ideas": [
+    "editar",
+    "previsualizar",
+    "resumen de edición"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 3,
+   "recurso": "OpenStax 20.1",
+   "ideas": [
+    "alcanos, alquenos, alquinos y aromáticos",
+    "nomenclatura IUPAC",
+    "isómeros estructurales y geométricos",
+    "adición, sustitución y combustión"
+   ],
+   "ya_explicadas": [
+    "isomería ya aparece en la guía AZC del paso 2"
+   ],
+   "accion": "ninguna: se acepta y se declara; la práctica del paso 3 no pide isomería"
+  },
+  {
+   "paso": 3,
+   "recurso": "Chow VII",
+   "ideas": [
+    "obtención de olefinas por desintegración",
+    "aromáticos"
+   ],
+   "ya_explicadas": [
+    "destilación (cap. III) solo como contexto"
+   ],
+   "accion": "tramo recortado a olefinas y aromáticos"
+  },
+  {
+   "paso": 3,
+   "recurso": "Ayuda:Tutorial (referencias)",
+   "ideas": [
+    "notas al pie con etiquetas ref"
+   ],
+   "ya_explicadas": [
+    "editar (paso 2)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 4,
+   "recurso": "OpenStax 10.1",
+   "ideas": [
+    "London",
+    "dipolo-dipolo",
+    "enlace de hidrógeno",
+    "puntos de ebullición"
+   ],
+   "ya_explicadas": [
+    "destilación y carbono-ebullición (paso 1) solo como contexto"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 4,
+   "recurso": "OpenStax 20.2",
+   "ideas": [
+    "alcoholes",
+    "éteres",
+    "hidratación de alquenos",
+    "deshidratación"
+   ],
+   "ya_explicadas": [
+    "enlace de hidrógeno del etanol (10.1)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 4,
+   "recurso": "OpenStax 7.6",
+   "ideas": [
+    "momento dipolar",
+    "polaridad molecular"
+   ],
+   "ya_explicadas": [
+    "geometría (paso 2)"
+   ],
+   "accion": "tramo recortado: empieza en «Polaridad molecular» para saltar la geometría"
+  },
+  {
+   "paso": 5,
+   "recurso": "OpenStax 20.3",
+   "ideas": [
+    "aldehídos y cetonas",
+    "ácidos carboxílicos",
+    "ésteres",
+    "oxidación"
+   ],
+   "ya_explicadas": [
+    "alcohol e hidroxilo (20.2)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 5,
+   "recurso": "OpenStax 20.4",
+   "ideas": [
+    "aminas",
+    "amidas",
+    "enlace peptídico"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 6,
+   "recurso": "SEDEMA lluvia ácida",
+   "ideas": [
+    "formación de ácidos con SO2 y NOx",
+    "pH 5,6",
+    "fuentes"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 6,
+   "recurso": "Boletín DGCS",
+   "ideas": [
+    "derrame en suelo",
+    "biorremediación"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 7,
+   "recurso": "Fascículo Polímeros",
+   "ideas": [
+    "monómero y polímero",
+    "clasificación",
+    "vulcanización",
+    "homopolímero y copolímero"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 7,
+   "recurso": "Chow X",
+   "ideas": [
+    "resinas por petroquímico",
+    "termoplásticos y termoestables",
+    "usos"
+   ],
+   "ya_explicadas": [
+    "definición de polímero (fascículo)"
+   ],
+   "accion": "ninguna: la definición ya vista no se pide de nuevo"
+  },
+  {
+   "paso": 8,
+   "recurso": "ceroentropia adición",
+   "ideas": [
+    "polimerización por adición"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 8,
+   "recurso": "ceroentropia condensación",
+   "ideas": [
+    "polimerización por condensación"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: otro mecanismo"
+  },
+  {
+   "paso": 9,
+   "recurso": "Guía CCH (Unidad 2)",
+   "ideas": [
+    "fuerzas en polímeros",
+    "peptídico y glucosídico",
+    "biodegradables y con memoria",
+    "códigos de reciclaje"
+   ],
+   "ya_explicadas": [
+    "adición y condensación (actividades 30 y 31)"
+   ],
+   "accion": "tramo recortado: se omiten las actividades 30 y 31"
+  }
+ ],
+ "horas_totales": 22.61,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "OpenStax Química 2ed capítulo Química orgánica hidrocarburos alcanos alquenos alquinos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-1-hidrocarburos",
+    "https://openstax.org/books/qu%C3%ADmica-comenzando-%C3%A1tomos-2ed/pages/21-resumen",
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-introduccion",
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-ejercicios",
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/indice",
+    "https://openstax.org/books/qu%C3%ADmica-comenzando-%C3%A1tomos-2ed/pages/21-introduccion",
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/capitulo-20",
+    "https://openstax.org/books/qu%C3%ADmica-comenzando-%C3%A1tomos-2ed/pages/capitulo-21",
+    "https://openstax.org/books/chemistry-2e/pages/20-summary",
+    "https://openstax.org/books/chemistry-2e/pages/20-introduction"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "hidrocarburos alcanos alquenos alquinos nomenclatura IUPAC ejercicios resueltos química orgánica bachillerato",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://roderic.uv.es/bitstreams/40711b53-db85-4839-a8df-bc0e4d102021/download",
+    "https://learn.mheducation.com/rs/303-FKF-702/images/CAPITULO%20MUESTRA-QUIMICA%20ORGANICA.pdf",
+    "https://www3.gobiernodecanarias.org/medusa/ecoblog/mramrodp/?p=3221",
+    "https://moodle.unach.edu.ec/pluginfile.php/4378683/mod_resource/content/2/EJERCICIOS%20REPASO_QU%C3%8DMICA%20ORG%C3%81NICA.pdf",
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-ejercicios",
+    "https://roderic.uv.es/bitstreams/89886ca3-6a43-497c-88e3-d1dfaa8cc9c3/download",
+    "https://www.academia.edu/26230125/ALCANOS"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/capitulo-20",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-ejercicios",
+    "https://openstax.org/books/química-2ed/pages/1-introduccion",
+    "https://openstax.org/books/química-2ed/pages/capitulo-20",
+    "https://he.kendallhunt.com/product/openstax-quimica-2e-softcover?utm_source=openstax&utm_medium=website&utm_campaign=rex-page",
+    "https://openstax.org/accessibility-statement",
+    "https://openstax.org/r/content-reuse-request",
+    "https://www.lib.ncsu.edu/citationbuilder/#/default/default",
+    "http://creativecommons.org/licenses/by/4.0/",
+    "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "https://help.openstax.org/s/",
+    "https://status.openstax.org/",
+    "http://www2.openstax.org/l/218812/2016-10-04/lvk",
+    "https://www.facebook.com/openstax",
+    "https://twitter.com/openstax",
+    "https://www.linkedin.com/company/openstax",
+    "https://www.instagram.com/openstax/",
+    "http://www.rice.edu"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-ejercicios",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/capitulo-20"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "https://openstax.org/books/qu%C3%ADmica-2ed/pages/indice",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/7-6-estructura-molecular-y-polaridad",
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/10-1-fuerzas-intermoleculares",
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-1-hidrocarburos",
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-2-alcoholes-y-eteres",
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-3-aldehidos-cetonas-acidos-carboxilicos-y-esteres",
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-4-aminas-y-amidas",
+    "https://openstax.org`:"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "destilación fraccionada del petróleo refinería fracciones punto de ebullición número de carbonos video",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=QahPYE8Kddw",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=1utTdNk-m6w",
+    "https://www.youtube.com/watch?v=wlKWrNqintg",
+    "https://www.youtube.com/watch?v=Gqgre6YgXko",
+    "https://www.youtube.com/watch?v=gb_VU0gP4RY",
+    "https://www.youtube.com/watch?v=mXwo8p8A8Ws",
+    "https://www.youtube.com/shorts/E0jAoxt9MuE",
+    "https://www.youtube.com/watch?v=G274KhUNkuE",
+    "https://www.youtube.com/watch?v=x1D6QFNR_G8",
+    "https://www.youtube.com/watch?v=0ukz2Emr3sM"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "objetos.unam.mx química hidrocarburos petróleo objeto de aprendizaje",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://portalacademico.cch.unam.mx/sites/default/files/2023-05/AZC_QUIMICA_IV_U1yU2.pdf",
+    "https://dgire.unam.mx/images/guiasexam/1607.pdf",
+    "https://dgire.unam.mx/images/planes/cch/1607.pdf",
+    "https://journals.unam.mx/index.php/req/article/download/52941/47091/149458",
+    "https://www.cch-naucalpan.unam.mx/guias/quimica/quimica_4.pdf",
+    "https://www.uaeh.edu.mx/scige/boletin/prepa3/n2/m11.html?platform=hootsuite",
+    "https://upiia.quimica.unam.mx/wp-content/uploads/2018/04/MODULOS-DIPLOMADO-2015.pdf",
+    "https://www.cuautitlan.unam.mx/licenciaturas/ing_quimica/descargas/paquete_terminal_ambiental_petroquimica/1080_petroquimica2.pdf"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "petroquímicos básicos México metano etileno propileno butilenos aromáticos cadenas productivas Pemex",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.scribd.com/document/978759843/Document",
+    "https://www.repositoriodigital.ipn.mx/bitstream/123456789/12705/1/TESIS%20FINAL%20Dic2011.pdf",
+    "https://www.asf.gob.mx/trans/informes/ir2017c/Documentos/Auditorias/2017_0493_d.pdf",
+    "https://www.spglobal.com/energy/en/news-research/latest-news/chemicals/030625-feedstock-supply-and-past-experiences-challenge-pemexs-petrochemical-aspirations",
+    "https://expansion.mx/opinion/2026/02/13/petroquimica-la-industria-que-dejamos-caer-y-que-sheinbaum-busca-reactivar"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "polimerización por adición y condensación polímeros explicación química español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=4BThL3PmW70",
+    "https://www.youtube.com/watch?v=hjOmPmYZdZU",
+    "https://youtube.com/watch?pp=ygUOI3BvbGltZXJhY2nDs24%3D&v=MQBu623YhJs",
+    "https://www.youtube.com/watch?v=iTINgfDte7s",
+    "https://www.youtube.com/watch?v=abL5IS2i4w8",
+    "https://www.youtube.com/watch?v=GtqQqiccit8",
+    "https://www.youtube.com/watch?v=lKZmQAJFnT0",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=UuFALT4K3HI",
+    "https://www.youtube.com/watch?v=4bL7K7fyo-o",
+    "https://www.youtube.com/watch?v=ejsiFBtUHOk"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "refinación del petróleo destilación fraccionada Instituto Mexicano del Petróleo UNAM video",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=wTRGiQU-NNM",
+    "https://www.youtube.com/watch?v=rjD3DYLj9Aw",
+    "https://www.youtube.com/watch?v=1utTdNk-m6w",
+    "https://www.youtube.com/watch?v=uWpBiObLi7A",
+    "https://www.youtube.com/watch?v=mXwo8p8A8Ws",
+    "https://www.youtube.com/watch?v=QahPYE8Kddw",
+    "https://www.youtube.com/shorts/s8206hzFWoA",
+    "https://www.youtube.com/watch?v=uwifbvzudzw",
+    "https://www.youtube.com/watch?v=Ssw5oHWEbhc",
+    "https://www.youtube.com/watch?v=jpoth3KM8LE"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "Khan Academy en Español química orgánica isomería estructural isómeros cis trans",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=-5LpyoM81pI",
+    "https://www.youtube.com/watch?v=JjtzMQDdyuM",
+    "https://www.youtube.com/watch?v=z8M4EciPpYI",
+    "https://www.youtube.com/watch?v=sIpdFiEHMXY",
+    "https://www.youtube.com/watch?v=yY_bS1jMnko",
+    "https://www.youtube.com/watch?v=RBbJKOOZ6FY",
+    "https://www.youtube.com/watch?v=rjjkIJQY2e4",
+    "https://www.youtube.com/watch?v=ms07Yx4CEI0",
+    "https://www.youtube.com/watch?v=f9oTNzgwgx8",
+    "https://www.youtube.com/@readysetorgo"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "polímeros de adición y de condensación monómeros ejercicios con respuestas polietileno nylon PET poliuretano apuntes universidad",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dgire.unam.mx/images/guiasexam/1607.pdf",
+    "https://es.scribd.com/document/969837356/Polymers",
+    "https://www.todamateria.com.br/exercicios-sobre-polimeros-com-respostas-explicadas/",
+    "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/quim/quim2/quimicII/504f4cc38d4d45524f53.pdf",
+    "https://riunet.upv.es/bitstream/10251/203586/1/BalartMorenoGomez%20-%20Reacciones%20de%20polimerizacion.pdf",
+    "https://revistas.unam.mx/index.php/req/article/download/87808/79424/281584",
+    "https://www.qmul.ac.uk/sbcs/iupac/BriefGuide/Translations/BGPolyTermSpanish.pdf"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "código de identificación de resina reciclaje plásticos PET 1 HDPE 2 PVC 3 LDPE 4 PP 5 PS 6 tabla",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.unotv.com/reportajes-especiales/clasificacion-de-los-plasticos-para-facilitar-el-reciclaje/",
+    "https://www.siouxfalls.gov/government/sustainability/sustainability_glossary/ric",
+    "https://www.comunidad.madrid/node/75726",
+    "https://www.comunidad.madrid/servicios/consumo/simbolos-envases-plasticos-su-significado-utilidad",
+    "https://www.greenpeace.org/mexico/?p=2920",
+    "https://www.energy.gov/sites/default/files/2021-12/ES_ConsumerGuide_RecyclingCodes.pdf",
+    "https://www.greenpeace.org/mexico/blog/2920/como-saber-si-el-plastico-que-compro-se-recicla-o-no/",
+    "https://www.ecoticias.com/residuos-reciclaje/el-significado-de-los-triangulos-de-los-envases-de-plastico-y-por-que-es-tan-importante-saber-leerlo",
+    "https://arlingtontx.gov/city_hall/departments/garbage_recycling/recycling_information/plastics/resin_codes",
+    "https://www.wikiwand.com/en/articles/Resin_identification_code",
+    "https://quimicos.minambiente.gov.co/wp-content/uploads/2022/03/2022-03-22-Directrices_Tecnicas_Plasticos.pdf"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "Wikipedia en español tutorial cómo editar una página primera edición referencias principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Ayuda:C%C3%B3mo_se_edita_una_p%C3%A1gina",
+    "https://es.wikipedia.org/wiki/Ayuda:Tutorial_(edici%C3%B3n)",
+    "https://es.wikipedia.org/wiki/Ayuda:Preguntas_frecuentes/Edici%C3%B3n",
+    "https://es.wikipedia.org/wiki/Ayuda:Introducci%C3%B3n",
+    "https://es.wikipedia.org/wiki/Wikipedia:Bienvenidos",
+    "https://es.wikipedia.org/wiki/Wikipedia:Correcci%C3%B3n_b%C3%A1sica_de_textos",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:Wikipedia/Ayuda",
+    "https://es.wikipedia.org/wiki/Wikipedia:Editor_Visual/Gu%C3%ADa_del_usuario"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "Wikiproyecto Química Wikipedia en español artículos esbozos compuestos orgánicos por mejorar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Wikiproyecto:Qu%C3%ADmica",
+    "https://es.wikipedia.org/wiki/Portal:Qu%C3%ADmica",
+    "https://es.wikipedia.org/wiki/Wikipedia:Contenido_por_wikiproyecto/Qu%C3%ADmica/Detalles",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:Qu%C3%ADmica/Compuestos_qu%C3%ADmicos",
+    "https://es.wikipedia.org/wiki/Categor%C3%ADa:Wikiproyecto:Qu%C3%ADmica",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:Mejora_de_art%C3%ADculos_esenciales/art%C3%ADculos",
+    "https://es.wikipedia.org/wiki/Wikiproyecto:Mejora_de_art%C3%ADculos_esenciales/mejorar",
+    "https://es.wikipedia.org/wiki/Categor%C3%ADa:Qu%C3%ADmica_org%C3%A1nica"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "Chow Pangtay Petroquímica y sociedad La ciencia para todos Fondo de Cultura Económica bibliotecadigital.ilce.edu.mx",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_22.html",
+    "https://journals.unam.mx/index.php/req/article/download/66965/58861/194732",
+    "https://probdes.iiec.unam.mx/index.php/pde/article/download/29223/27169/60562",
+    "https://core.ac.uk/download/322916992.pdf"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "Pemex refinación destilación atmosférica fracciones gasolina turbosina diésel qué es el petróleo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ebdi.pemex.com/bdi/docs/Diccio_marzo2006-4.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/6977/Refinacion_Web.pdf",
+    "https://ru.dgb.unam.mx/server/api/core/bitstreams/a946b7e6-3aef-407e-82e9-1535c5457fd2/content",
+    "https://www.pemex.com/ri/finanzas/Reporte%20de%20Resultados%20no%20Dictaminados/Reporte%204T25.pdf"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "Petroquímica y sociedad Chow Pangtay \"III. SEPARACIÓN DEL PETRÓLEO EN SUS FRACCIONES\" destilación fraccionada",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/petroqui.html",
+    "https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_9.html",
+    "http://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_13.html",
+    "https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_8.html?sa=X&ved=0ahUKEwiByvqd4sTPAhUFk5AKHSODAMAQ9QEIGDAA",
+    "http://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_22.html"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "Petroquímica y sociedad X. POLÍMEROS DERIVADOS DEL PETRÓLEO polietileno polipropileno poliestireno PVC",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_16.html",
+    "https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_15.html",
+    "https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_17.html",
+    "http://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_13.html",
+    "https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_18.html",
+    "http://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_12"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "curso gratuito química orgánica español constancia gratuita certificado MéxicoX UNAM abierta",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www-cloudfront-alias.coursera.org/learn/qimica-carbono",
+    "https://www.cch.unam.mx/sites/default/files/MOOC_UNAM_CCH.pdf",
+    "https://edx.org/es/learn/organic-chemistry/universidad-autonoma-de-madrid-la-quimica-organica-un-mundo-a-tu-alcance",
+    "https://www.coursera.org/learn/quimica-en-mi-casa"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "https://portalacademico.cch.unam.mx/sites/default/files/2023-05/AZC_QUIMICA_IV_U1yU2.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-022",
+   "consulta": "https://dgire.unam.mx/images/guiasexam/1607.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-023",
+   "consulta": "https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/sec_22.html",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-024",
+   "consulta": "https://bibliotecadigital.ilce.edu.mx/sites/ciencia/volumen1/ciencia2/39/html/petroqui.html",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://bibliotecadigital.ilce.edu.mx/"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "https://www-cloudfront-alias.coursera.org/learn/qimica-carbono",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-026",
+   "consulta": "https://es.wikipedia.org/wiki/Portal:Qu%C3%ADmica",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Esterificaci%C3%B3n"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "https://es.wikipedia.org/wiki/Ayuda:Tutorial_(edici%C3%B3n)",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Wikipedia:Zona_de_pruebas",
+    "https://es.wikipedia.org/wiki/Ayuda:Tutorial_(referencias)",
+    "https://es.wikipedia.org/wiki/Wikipedia:Mostrar_previsualizaci%C3%B3n",
+    "https://es.wikipedia.org/wiki/Wikipedia:Mostrar_previsualización",
+    "https://es.wikipedia.org/wiki/Ayuda:Tutorial_(referencias",
+    "https://es.wikipedia.org/wiki/Wikipedia:Zona_de_pruebas/6"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "https://es.wikipedia.org/wiki/Esterificaci%C3%B3n",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-029",
+   "consulta": "https://es.wikipedia.org/wiki/Ayuda:Tutorial_(referencias)",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Wikipedia:Fuentes_fiables",
+    "https://es.wikipedia.org/wiki/Wikipedia:Verificabilidad",
+    "https://es.wikipedia.org/wiki/Wikipedia:PLAGIO",
+    "https://es.wikipedia.org/wiki/Ayuda:C%C3%B3mo_referenciar",
+    "http://www.nytimes.com/article_name.html",
+    "https://es.wikipedia.org/wiki/Wikipedia:Wikipedia_no_es_una_fuente_primaria#Fuentes_primarias,_secundarias_y_terciarias",
+    "https://es.wikipedia.org/wiki/Ayuda:Cómo_referenciar"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&action=history&limit=30",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=162561447",
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=162561422",
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=143849625",
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=147747600",
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=147747603",
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=162561417",
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=151230843",
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=151226750",
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=118722694",
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=114876829",
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=114876827",
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=113047843",
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=106644030",
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=103092537",
+    "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=103092522"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "https://es.wikipedia.org/wiki/Destilaci%C3%B3n_fraccionada",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-032",
+   "consulta": "https://es.wikipedia.org/wiki/Refinaci%C3%B3n_del_petr%C3%B3leo",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-033",
+   "consulta": "https://www.cch.unam.mx/sites/default/files/Qu%C3%ADmica%20III-IV.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-034",
+   "consulta": "derrames de hidrocarburos contaminación suelo agua aire industria petrolera México biorremediación Semarnat Profepa",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://lapem.cfe.gob.mx/normas/pdfs/c/SPA00-60.pdf",
+    "https://www.profepa.gob.mx/innovaportal/file/6646/1/nom-138-semarnat.ssa1-2012.pdf",
+    "https://www.gob.mx/cms/uploads/attachment/file/387622/Programa_Nacional_Remediacion_Sitios_Contaminados.pdf",
+    "https://www.profepa.gob.mx/innovaportal/v/4426/1/mx.wap/la_remediacion_total_del_sitio_afectado_por_el_derrame_en_veracruz_prioridad_de_la_profepa.html",
+    "https://biblioteca.semarnat.gob.mx/janium/Documentos/Ciga/Libros2011/372.pdf",
+    "https://ru.dgb.unam.mx/server/api/core/bitstreams/06ca619a-dca8-40ef-ab5a-8797e46ae03a/content",
+    "https://www.dgcs.unam.mx/boletin/bdboletin/2002/2002_0712h.html",
+    "http://www.profepa.gob.mx/innovaportal/v/5182/1/mx.wap/obligara_profepa_a_exportadora_de_sal_a_remediar_contaminacion_de_suelo.html",
+    "https://biblioteca.semarnat.gob.mx/janium/Documentos/Ciga/Libros2011/CD000953.pdf",
+    "https://www1.cenapred.unam.mx/COORDINACION_ADMINISTRATIVA/SANI/CI/2023/1er%20trimestre/17/COMPLEMENTO%201ER,%20TRIM%202023/AUDITOR%C3%8DA/4/4%20DAGR/01%20Riesgos%20Sanitario-Ecol%C3%B3gicos/BIORREMEDIACI%C3%93N%20DE%20SUELOS%20CONTAMINADOS%20CON%20HIDROCARBUROS.pdf"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "termoplásticos termoestables elastómeros homopolímeros copolímeros polímeros estructura propiedades Educación Química UNAM",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.enesjuriquilla.unam.mx/wp-content/uploads/licenciaturas/tecnologias/5_sem/5_sem_1CIM_MaterialesPolimericos.pdf",
+    "https://quimica.unam.mx/wp-content/uploads/2022/02/0032-Polimeros-CCQ.pdf",
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000186481/3/0186481.pdf",
+    "https://ocw.unican.es/pluginfile.php/2225/course/section/2110/leccion_16.pdf",
+    "https://www.cuautitlan.unam.mx/licenciaturas/ing_quimica/descargas/paquetes_terminales/polimeros/polimeros_caracterizacion.pdf",
+    "https://www.yoquieroaprobar.es/_pdf/14817.pdf",
+    "https://www.cuautitlan.unam.mx/licenciaturas/ing_quimica/descargas/paquete_terminal_analitica_industrial/1086_polimeros.pdf",
+    "https://librosoa.unam.mx/bitstream/handle/123456789/3413/FASCICULO-Polimeros-Digital.pdf?sequence=1",
+    "https://ocw.uc3m.es/pluginfile.php/589/mod_page/content/16/Tema_6_Materiales_metalicos_ceramicos_y_polimeros_III.pdf",
+    "https://openjicareport.jica.go.jp/pdf/12181954_01.pdf"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "enlace glucosídico enlace peptídico carbohidratos proteínas polímeros naturales monosacáridos aminoácidos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/organic-chemistry/pages/26-4-peptides-and-proteins",
+    "https://openstax.org/books/organic-chemistry/pages/25-9-polysaccharides-and-their-synthesis",
+    "https://openstax.org/books/biology-2e/pages/3-chapter-summary",
+    "https://openstax.org/books/biology-ap-courses/pages/3-2-carbohydrates",
+    "https://openstax.org/books/biology/pages/3-chapter-summary",
+    "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates",
+    "https://openstax.org/books/microbiology/pages/7-2-carbohydrates",
+    "https://openstax.org/books/microbiology/pages/7-summary",
+    "https://openstax.org/books/biology/pages/3-2-carbohydrates",
+    "https://openstax.org/books/qu%C3%ADmica-2ed/pages/20-4-aminas-y-amidas"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "https://librosoa.unam.mx/bitstream/handle/123456789/3413/FASCICULO-Polimeros-Digital.pdf?sequence=1",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-038",
+   "consulta": "Biología 2ed carbohidratos enlace glicosídico monosacáridos disacáridos polisacáridos celulosa almidón glucógeno",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://openstax.org/books/biology-ap-courses/pages/3-2-carbohydrates",
+    "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates",
+    "https://openstax.org/books/organic-chemistry/pages/25-9-polysaccharides-and-their-synthesis",
+    "https://openstax.org/books/biology/pages/3-2-carbohydrates",
+    "https://openstax.org/books/microbiology/pages/7-2-carbohydrates",
+    "https://openstax.org/books/organic-chemistry/pages/25-1-classification-of-carbohydrates",
+    "https://openstax.org/books/organic-chemistry/pages/25-why-this-chapter",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/2-5-organic-compounds-essential-to-human-functioning",
+    "https://openstax.org/books/nutrition/pages/2-1-carbohydrates",
+    "https://openstax.org/books/chemistry-atoms-first/pages/21-2-alcohols-and-ethers"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "emisiones de gases refinerías petroquímica dióxido de azufre óxidos de nitrógeno contaminación atmosférica México lluvia ácida combustión hidrocarburos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ru.dgb.unam.mx/server/api/core/bitstreams/5fc2e6cf-3e57-4f66-9582-695ea22b2fde/content",
+    "https://tesiunamdocumentos.dgb.unam.mx/ptb2011/junio/0669950/0669950_A1.pdf",
+    "https://gaceta.diputados.gob.mx/Gaceta/65/2024/feb/20240228-II-2.html",
+    "http://www.cuadernospoliticos.unam.mx/cuadernos/contenido/CP.45/45.7.JuliaCarabiasyAnaHerrera.pdf",
+    "https://www.aire.cdmx.gob.mx/default.php?opc=%27Y6BhnmKkYg%3D%3D%27",
+    "http://www.aire.cdmx.gob.mx/descargas/noticias/lluvia-acida.pdf",
+    "https://www.aire.cdmx.gob.mx/descargas/publicaciones/lluvia-acida.pdf",
+    "http://www.ordenjuridico.gob.mx/Federal/PE/APF/APC/SEMARNAT/Normas/Oficiales/2006/03042006(1",
+    "https://ru.dgb.unam.mx/server/api/core/bitstreams/fe8b21d0-6ed0-4f3e-998d-0a92ff9668fc/content",
+    "https://tesiunamdocumentos.dgb.unam.mx/ptd2009/agosto/0646533/0646533.pdf"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "Ley General del Equilibrio Ecológico y la Protección al Ambiente LGEEPA qué es objeto prevención contaminación suelo hidrocarburos",
+   "herramienta": "web_search",
+   "resultados": [
+    "http://www.diputados.gob.mx/LeyesBiblio/pdf/LGEEPA.pdf",
+    "https://conanp.gob.mx/conanp/dominios/chichinautzin/que_hacemos/LGEEPA.pdf",
+    "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LGEEPA_MAAA_311014.pdf",
+    "http://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LGEEPA_MPCCA_311014.doc",
+    "https://www.gob.mx/cms/uploads/attachment/file/40809/2015_lgeepa.pdf",
+    "https://transparencia.villahermosa.gob.mx/doctos/files/2025/juridico/4/LGEEPA.pdf",
+    "https://www.diputados.gob.mx/LeyesBiblio/doc/LGEEPA.doc",
+    "https://www.profepa.gob.mx/innovaportal/file/429/1/3LGEEPA.pdf",
+    "https://www.zapopan.gob.mx/wp-content/uploads/2015/03/Reg_LGEEPA_MPCCA.pdf",
+    "http://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LGEEPA_MRETC_311014.doc"
+   ]
+  },
+  {
+   "id": "q-041",
+   "consulta": "Objeto de aprendizaje Carbono átomo de carbono cuatro enlaces tetravalencia portalacademico.cch.unam.mx Química",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/quim/quim2/quimIIvallejo/mtodo_de_aprendizaje_a52.html",
+    "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/quim/quim2/quimicaII/propiedades_carbono.pdf",
+    "https://portalacademico.cch.unam.mx/materiales/al/Guias_extras/Experimentales/qui4_sur.pdf",
+    "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/quim/quim2/quimicII/apertura15.html",
+    "https://e1.portalacademico.cch.unam.mx/alumno/quimica2/u2/carbono_alimentos/actividad_final",
+    "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/quim/quim2/quimIIvallejo/COMPUESTOS_DE_CARBONO_1.pdf",
+    "https://e1.portalacademico.cch.unam.mx/alumno/quimica2/u2/carbono_alimentos/ejercicio4",
+    "https://portalacademico.cch.unam.mx/materiales/al/Guias_extras/Experimentales/qui2_nau.pdf",
+    "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/quim/quim2/quimIIvallejo/paquete_7_propiedades_generales_del_carbono.html",
+    "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/quim/quim2/quimicII/desarrollo15.html"
+   ]
+  },
+  {
+   "id": "q-042",
+   "consulta": "carbono tetravalencia concatenación geometría molecular tetraédrica trigonal plana lineal TRPECV metano eteno etino",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=kOGpgPnQ2r4",
+    "https://www.youtube.com/watch?v=RC-oErXsM_0",
+    "https://www.youtube.com/watch?v=yyETY2ARd3g",
+    "https://www.youtube.com/watch?v=F0ybecE2I60",
+    "https://www.youtube.com/watch?v=rzGVas6irUg",
+    "https://youtube.com/watch?pp=ygUNI3BvbGFyaWRhZGNvMg%3D%3D&v=ZN99I0PFup0",
+    "https://www.youtube.com/watch?v=vtOmQt-PDdE&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=NvcaVW9SzkI",
+    "https://www.youtube.com/watch?v=5qWLl7x5O1c",
+    "https://www.youtube.com/watch?v=TsrLX09fbvM"
+   ]
+  },
+  {
+   "id": "q-043",
+   "consulta": "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/quim/quim2/quimicaII/propiedades_carbono.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-044",
+   "consulta": "https://es.wikipedia.org/wiki/Ayuda:C%C3%B3mo_se_edita_una_p%C3%A1gina",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-045",
+   "consulta": "https://www.aire.cdmx.gob.mx/descargas/publicaciones/lluvia-acida.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-046",
+   "consulta": "https://www.dgcs.unam.mx/boletin/bdboletin/2002/2002_0712h.html",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-047",
+   "consulta": "https://es.wikipedia.org/wiki/Ayuda:Introducci%C3%B3n",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Ayuda:Introducción_a_Wikipedia",
+    "https://es.wikipedia.org/wiki/Ayuda:Introducción_a_la_edición_con_Editor_Visual/1",
+    "https://es.wikipedia.org/wiki/Ayuda:Introducción_a_las_referencias_con_Editor_Visual/1",
+    "https://es.wikipedia.org/wiki/Ayuda:Introducción_a_las_imágenes_con_Editor_Visual/1",
+    "https://es.wikipedia.org/wiki/Ayuda:Introducción_a_las_tablas_con_Editor_Visual/1",
+    "https://es.wikipedia.org/wiki/Ayuda:Introducción_a_la_edición_con_wikitexto/1",
+    "https://es.wikipedia.org/wiki/Ayuda:Introducción_a_las_referencias_con_wikitexto/1",
+    "https://es.wikipedia.org/wiki/Ayuda:Introducción_a_las_imágenes_con_wikitexto/1",
+    "https://es.wikipedia.org/wiki/Ayuda:Introducción_a_las_tablas_con_wikitexto/1",
+    "https://es.wikipedia.org/wiki/Ayuda:Introducción_a_las_páginas_de_discusión/1",
+    "https://es.wikipedia.org/wiki/Ayuda:Introducción_a_la_navegación/1",
+    "https://es.wikipedia.org/wiki/Ayuda:Introducción_a_las_políticas/1",
+    "https://es.wikipedia.org/wiki/Ayuda:Introducción/Videos"
+   ]
+  },
+  {
+   "id": "q-048",
+   "consulta": "Refinación del petróleo Wikipedia la enciclopedia libre",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Refinaci%C3%B3n_del_petr%C3%B3leo",
+    "https://es.wikipedia.org/wiki/Refineria_de_petr%C3%B3leo",
+    "https://es.wikipedia.org/wiki/Refinaci%C3%B3n",
+    "https://es.wikipedia.org/w/index.php?title=Refiner%C3%ADa&oldformat=true",
+    "https://es.wikipedia.org/?title=Petr%C3%B3leo",
+    "https://es.wikipedia.org/wiki/Qu%C3%ADmica_del_petr%C3%B3leo",
+    "https://es.wikipedia.org/wiki/Petroqu%C3%ADmicos",
+    "https://es.wikipedia.org/wiki/Industria_del_petr%C3%B3leo",
+    "https://es.wikipedia.org/wiki/Petrochemical_industry",
+    "https://es.wikipedia.org/wiki/Destilaci%C3%B3n_al_vac%C3%ADo"
+   ]
+  },
+  {
+   "id": "q-049",
+   "consulta": "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=162561447",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-050",
+   "consulta": "Código de identificación de resinas plásticos reciclaje PET HDPE PVC Wikipedia",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/C%C3%B3digo_identificador_de_resina",
+    "https://es.wikipedia.org/wiki/Pl%C3%A1stico",
+    "https://es.wikipedia.org/wiki/Reciclado_de_pl%C3%A1stico",
+    "https://es.wikipedia.org/wiki/Reciclado",
+    "https://es.wikipedia.org/wiki/Polietileno_de_alta_densidad",
+    "https://es.wikipedia.org/wiki/Archivo:Plastic-recyc-02.svg",
+    "https://es.wikipedia.org/wiki/Archivo:Plastic-recyc-04.svg",
+    "https://es.wikipedia.org/wiki/Botella_de_plastico",
+    "https://es.wikipedia.org/wiki/Archivo:Plastic-recyc-07.svg",
+    "https://es.wikipedia.org/wiki/S%C3%ADmbolo_del_reciclaje"
+   ]
+  },
+  {
+   "id": "q-051",
+   "consulta": "https://es.wikipedia.org/wiki/Wikipedia:Zona_de_pruebas",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-052",
+   "consulta": "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=147747600",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-053",
+   "consulta": "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=143849625",
+   "herramienta": "web_fetch",
+   "resultados": []
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 27,
+  "usd": null,
+  "segundos": null,
+  "fetches": 136
+ }
+}

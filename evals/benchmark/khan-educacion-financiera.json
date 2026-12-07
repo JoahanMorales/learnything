@@ -1,0 +1,652 @@
+{
+ "tema_id": "B10",
+ "nombre": "Khan Academy: Financial Literacy (Educación financiera)",
+ "tipo_benchmark": "referencia",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "joven o adulto sin conocimientos de finanzas personales; contenido centrado en Estados Unidos",
+  "idiomas": [
+   "en"
+  ],
+  "ritmo": "a tu propio ritmo; el sitio no declara horas",
+  "presupuesto_usd": 0,
+  "meta": "manejar sus finanzas personales: presupuesto, crédito, deudas, seguros, inversión, impuestos"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://www.khanacademy.org/college-careers-more/financial-literacy (en el navegador)"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §17"
+ },
+ "notas": [
+  "16 unidades, 122 habilidades. Nombres de habilidades, cuestionarios y pruebas de unidad leídos en la tabla de dominio de la página del curso.",
+  "Contenido de EE. UU. (reportes de crédito, IRA, formularios W-2). La versión en español es parcial (investigación §17).",
+  "El sitio no declara horas ni minutos: null. No hay proyectos ni certificado."
+ ],
+ "meta": {
+  "objetivo_final": "Tomar decisiones informadas de presupuesto, crédito, seguros, inversión e impuestos.",
+  "evidencia_final": "Nivel de dominio por habilidad en la plataforma; no hay entregable."
+ },
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Unidad 1: Welcome to Financial Literacy",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Conocer el curso."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Unidad 2: Budgeting and saving",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Armar y equilibrar un presupuesto, comparar precios por unidad y planear un fondo de emergencia."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Unidad 3: Consumer credit",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entender el puntaje y el reporte de crédito, las tarjetas de crédito y otros medios de pago."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Unidad 4: Financial goals",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Fijar metas financieras SMART y calcular el patrimonio neto."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Unidad 5: Loans and debt",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comparar fuentes y tipos de crédito, entender la APR y planear el pago de deudas."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Unidad 6: Insurance",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entender y comparar seguros de salud, vida, propiedad y auto, y nociones de planeación patrimonial."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Unidad 7: Investments and retirement",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entender inversiones, compra de acciones y cuentas de retiro."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Unidad 8: Scams & fraud",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Reconocer robo de identidad y estafas y saber qué hacer después."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Unidad 9: Careers and education",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comparar el costo y el retorno de opciones educativas y cómo pagarlas."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Unidad 10: Taxes and tax forms",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entender impuestos personales, formularios (W-2, 1098, 1099) y cómo presentar una declaración."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Unidad 11: Employment",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Calcular pago y compensación total y entender deducciones de nómina y desempleo."
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Unidad 12: Banking",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Abrir y manejar cuentas bancarias y entender interés compuesto e inflación."
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Unidad 13: Car buying",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comparar comprar, financiar o arrendar un auto y sus costos."
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Unidad 14: Housing",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comparar rentar y comprar vivienda, leer un contrato de renta y calcular una hipoteca."
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Unidad 15: Teacher resources",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Recursos para docentes."
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Unidad 16: Additional resources",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Recursos adicionales."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Unidad 1: Welcome to Financial Literacy",
+   "objetivo": "Conocer el curso.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-1",
+     "tipo": "curso",
+     "titulo": "Unit 1: Welcome to Financial Literacy",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Bienvenida.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página dice que esta unidad no incluye ejercicios.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Unidad 2: Budgeting and saving",
+   "objetivo": "Armar y equilibrar un presupuesto, comparar precios por unidad y planear un fondo de emergencia.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-2",
+     "tipo": "curso",
+     "titulo": "Unit 2: Budgeting and saving",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Primer tema: presupuesto y ahorro.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (armar un presupuesto, equilibrarlo, precio por unidad, gastos planeados, fondo de emergencia, pagarte primero), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Unidad 3: Consumer credit",
+   "objetivo": "Entender el puntaje y el reporte de crédito, las tarjetas de crédito y otros medios de pago.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-3",
+     "tipo": "curso",
+     "titulo": "Unit 3: Consumer credit",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Crédito al consumo, después del presupuesto.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. puntaje de crédito, analizar tu reporte de crédito, estados de cuenta de tarjeta, medios de pago, llenar y endosar cheques), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Unidad 4: Financial goals",
+   "objetivo": "Fijar metas financieras SMART y calcular el patrimonio neto.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-4",
+     "tipo": "curso",
+     "titulo": "Unit 4: Financial goals",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Metas personales.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (personalidad financiera, donaciones, metas SMART, metas de corto, mediano y largo plazo, patrimonio neto), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Unidad 5: Loans and debt",
+   "objetivo": "Comparar fuentes y tipos de crédito, entender la APR y planear el pago de deudas.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-5",
+     "tipo": "curso",
+     "titulo": "Unit 5: Loans and debt",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Profundiza el crédito de la unidad 3.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. requisitos de préstamos, préstamos abusivos, APR, tipos de tasa, pago y consolidación de deudas, bancarrota), 4 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "titulo": "Unidad 6: Insurance",
+   "objetivo": "Entender y comparar seguros de salud, vida, propiedad y auto, y nociones de planeación patrimonial.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-6",
+     "tipo": "curso",
+     "titulo": "Unit 6: Insurance",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Riesgo y seguros.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. contratos de seguro, planes de salud (HMO, PPO, EPO, HSA), comparar costos, seguros de vida y de auto, testamento vital), 5 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "titulo": "Unidad 7: Investments and retirement",
+   "objetivo": "Entender inversiones, compra de acciones y cuentas de retiro.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-7",
+     "tipo": "curso",
+     "titulo": "Unit 7: Investments and retirement",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Inversión y retiro.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. mercados e instituciones financieras, comprar acciones, Social Security, IRA, planes de retiro del empleador, anualidades), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "titulo": "Unidad 8: Scams & fraud",
+   "objetivo": "Reconocer robo de identidad y estafas y saber qué hacer después.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-8",
+     "tipo": "curso",
+     "titulo": "Unit 8: Scams & fraud",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Protección del consumidor.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (robo de identidad, señales de estafa, qué hacer después, contratos, agencias de protección al consumidor), 3 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "titulo": "Unidad 9: Careers and education",
+   "objetivo": "Comparar el costo y el retorno de opciones educativas y cómo pagarlas.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-9",
+     "tipo": "curso",
+     "titulo": "Unit 9: Careers and education",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Educación como inversión.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (inversión educativa, costo de la educación, comparar opciones, pagar la educación), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "titulo": "Unidad 10: Taxes and tax forms",
+   "objetivo": "Entender impuestos personales, formularios (W-2, 1098, 1099) y cómo presentar una declaración.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-10",
+     "tipo": "curso",
+     "titulo": "Unit 10: Taxes and tax forms",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Impuestos (sistema de EE. UU.).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. formularios W-2, 1098 y 1099, tramos de impuestos, deducciones y créditos, presentar la declaración), 4 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "titulo": "Unidad 11: Employment",
+   "objetivo": "Calcular pago y compensación total y entender deducciones de nómina y desempleo.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-11",
+     "tipo": "curso",
+     "titulo": "Unit 11: Employment",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Empleo e ingresos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. pago por hora, semana, mes y año, prestaciones, compensación total, formularios de contratación, deducciones), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c12"
+   ],
+   "titulo": "Unidad 12: Banking",
+   "objetivo": "Abrir y manejar cuentas bancarias y entender interés compuesto e inflación.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-12",
+     "tipo": "curso",
+     "titulo": "Unit 12: Banking",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Bancos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. instituciones bancarias, abrir y manejar cuentas, crecimiento compuesto, efectos de tasas e inflación), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c13"
+   ],
+   "titulo": "Unidad 13: Car buying",
+   "objetivo": "Comparar comprar, financiar o arrendar un auto y sus costos.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-13",
+     "tipo": "curso",
+     "titulo": "Unit 13: Car buying",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Decisión de compra grande.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (comprar y financiar un auto, arrendar o comprar, costos adicionales, garantías, estrategias de los vendedores), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c14"
+   ],
+   "titulo": "Unidad 14: Housing",
+   "objetivo": "Comparar rentar y comprar vivienda, leer un contrato de renta y calcular una hipoteca.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-14",
+     "tipo": "curso",
+     "titulo": "Unit 14: Housing",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Vivienda.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. comparar costos de vivienda, analizar un anuncio de casa, leer un contrato de arrendamiento, calcular pagos de hipoteca), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c15"
+   ],
+   "titulo": "Unidad 15: Teacher resources",
+   "objetivo": "Recursos para docentes.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-15",
+     "tipo": "curso",
+     "titulo": "Unit 15: Teacher resources",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Material para maestros, no para el alumno.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página dice que esta unidad no incluye ejercicios.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 16,
+   "conceptos": [
+    "c16"
+   ],
+   "titulo": "Unidad 16: Additional resources",
+   "objetivo": "Recursos adicionales.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/college-careers-more/financial-literacy#unit-16",
+     "tipo": "curso",
+     "titulo": "Unit 16: Additional resources",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Material extra.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página dice que los ejercicios de esta unidad no cuentan para el dominio del curso. Después está el «Course challenge», una prueba de todas las habilidades del curso.",
+   "horas_declaradas": null
+  }
+ ],
+ "horas_totales": null,
+ "costo_total_usd": 0,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}

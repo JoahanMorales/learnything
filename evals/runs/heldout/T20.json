@@ -1,0 +1,2567 @@
+{
+ "tema_id": "T20",
+ "generador": "agente-heldout (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Primer resultado visible: paso 1, a 1.62 h de 11.86 (13.6 %): hoja con los 46 hiragana escritos de memoria. Proyecto desde el paso 2 (repositorio público ya en línea a 1.62-2.7 h). Sin temario fijo: mapa_temario de 12 bloques, todos cubiertos. Credenciales: ninguna. Busqué constancia o examen gratuito de hiragana y katakana: el curso de Reed (OfCourse) dice «Certificate of completion - Free» pero el curso cuesta 'GBP 69' (10 horas, abierto hoy), fuera de tu presupuesto 0; Cursa (cursa.app) y Minato exigen cursos completos que no abrí; el examen JLPT es de pago. No entra ninguna. Cuestionarios con puntuación automática: los de la Universidad de Texas (laits.utexas.edu) muestran «Score (of total)» al pulsar «Check Answers» (los abrí hoy con el navegador y vi 0/25, 0/14 y 0/25 sin responder); necesitan audio. El cuestionario de Tofugu (kana-quiz.tofugu.com) también funciona y muestra «Overall Correct», pero no entró como recurso porque no tiene señal de autoridad medible. No pude usar las claves «こたえ» de JOSHU: son imágenes (leí la página pero no tiene texto). Los quizzes de MIT de katakana dan 404. No vi el contenido de ningún video (solo vistas, fecha, duración, canal y descripción); por eso las sílabas que cubre cada sesión de Hanami salen del título y la descripción. Las sesiones de Hanami S3 y S10 son «Parte 1/2»; la parte 2 no apareció en las búsquedas, y las tablas completas van escritas en las prácticas. Minutos estimados (JOSHU, MIT, guía de GitHub, cuestionarios): palabras ÷ 200 o juicio, marcados con minutos_estimado. Las fotos deben ser pequeñas (menos de 5 MB); una guía de GitHub Enterprise Server (no github.com) habla de 25 MB por archivo desde el navegador; no confirmé el límite en github.com. No se usan datos de terceros; el nombre de pila o apodo es opcional. fetches incluye aproximadamente 110 consultas con curl a páginas de YouTube para vistas, fecha, duración y descripción (metadato, no fuente de URLs).",
+ "meta": {
+  "objetivo_final": "Leer y escribir a mano los 46 hiragana y los 46 katakana básicos, con tenten, maru, sonidos contraídos, っ y vocales largas, y transcribir palabras en español (tu nombre y palabras de México) a katakana.",
+  "evidencia_final": "Un repositorio público de GitHub (kana-mexico) con 5 fotos de tus hojas escritas a mano, un reflexión corta en el último mensaje de confirmación, y una persona que leyó 4 de 5 de tus palabras en katakana."
+ },
+ "proyecto": {
+  "titulo": "Mis kana en GitHub: hojas escritas a mano y palabras de México",
+  "entregable": "Repositorio público kana-mexico con 5 fotos de tus hojas escritas a mano (46 hiragana, tenten y maru, palabras con っ y vocales largas, katakana de México y tu hoja final) y tu reflexión corta en el último mensaje de confirmación",
+  "destinatario": "Cualquier persona que abra la dirección de tu repositorio (una amistad, tu familia o quien empiece japonés)",
+  "pasos": [
+   2,
+   3,
+   6,
+   8,
+   9
+  ],
+  "sitio_url": "https://github.com/signup",
+  "obtenido_con": "q-081",
+  "verificado": "2026-12-05: la guía de GitHub en español dice «Vaya a https://github.com/signup» y pide verificar el correo; no abrí la página de registro ni creé cuenta. La guía para subir archivos dice «Above the list of files, select the Add file dropdown menu and click Upload files». Dos repositorios públicos de estudio de japonés abrieron sin iniciar sesión; no revisé convocatoria porque no hay.",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+   "url_ejemplo": "https://github.com/atesoe/atesoe.github.io",
+   "vio": "Guía: «Above the list of files, select the Add file dropdown menu and click Upload files» y «drag and drop the file or folder, or click choose your files». Ejemplo: repositorio «A list of useful resources for learning Japanese.» con 61 commits, visible sin sesión.",
+   "por_que_no": null
+  },
+  "eleccion": "En el paso 9 eliges qué escribir (tu nombre o un apodo y 4 palabras en español que te gusten) y si el repositorio muestra tu nombre de pila o solo un apodo."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Hiragana básico y primera publicación",
+   "pasos": [
+    1,
+    2,
+    3
+   ],
+   "recurso_columna": "Hiragana: video de Japón con Sora (sonidos) y tablas de JOSHU de la Universidad de Texas en Austin"
+  },
+  {
+   "n": 2,
+   "titulo": "Hiragana con sonidos modificados",
+   "pasos": [
+    4,
+    5,
+    6
+   ],
+   "recurso_columna": "Curso de Japonés de Hanami Dc (sesiones S3, S10 y S7)"
+  },
+  {
+   "n": 3,
+   "titulo": "Katakana",
+   "pasos": [
+    7,
+    8
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 4,
+   "titulo": "Entrega y prueba con otra persona",
+   "pasos": [
+    9
+   ],
+   "recurso_columna": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Sonidos de los 46 hiragana",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Pronunciar cada hiragana de la tabla básica",
+    "Leer una fila al oído"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Reconocer los hiragana (lectura)",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Elegir el hiragana correcto al oír su sonido (22 de 25)"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Escritura a mano de hiragana y orden de trazos",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Escribir de memoria los 46 con 6 errores o menos"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Cuenta y repositorio público",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Tener un repositorio público visible sin sesión"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Subir fotos al repositorio",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Subir un archivo con mensaje de confirmación"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Tenten y maru (dakuten y handakuten)",
+   "prerrequisitos": [
+    "c2",
+    "c3"
+   ],
+   "objetivos": [
+    "Escribir が a ぽ y palabras con ellos"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Sonidos contraídos (yoon)",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Escribir los 33 sonidos contraídos como una sílaba"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Consonante doble っ",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Escribir gakkoo, nippon, kitte"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Vocales largas en hiragana",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Aplicar las reglas o→う, e→い y sus excepciones"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Usos del katakana y diferencia con el hiragana",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Decir cuándo se usa el katakana"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Los 46 katakana básicos",
+   "prerrequisitos": [
+    "c10",
+    "c3"
+   ],
+   "objetivos": [
+    "Leer y escribir los 46 katakana (22 de 25 al oído)"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Katakana con tenten, yoon y ッ",
+   "prerrequisitos": [
+    "c11",
+    "c7",
+    "c8"
+   ],
+   "objetivos": [
+    "Escribir ガ〜ポ, キャ〜ピョ y ッ"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Vocal larga ー y sonidos de extranjerismos (ファ, ティ)",
+   "prerrequisitos": [
+    "c12",
+    "c9"
+   ],
+   "objetivos": [
+    "Escribir tequila, tortilla y fajita en katakana"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Transcribir palabras y nombres a katakana",
+   "prerrequisitos": [
+    "c13"
+   ],
+   "objetivos": [
+    "Transcribir tu nombre y 4 palabras sin plantilla"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Los 46 hiragana básicos: lectura y pronunciación",
+   "paso": 1
+  },
+  {
+   "subtema": "Escritura a mano de hiragana y orden de trazos",
+   "paso": 1
+  },
+  {
+   "subtema": "Reconocimiento de hiragana al oído",
+   "paso": 3
+  },
+  {
+   "subtema": "Tenten y maru (dakuten y handakuten)",
+   "paso": 4
+  },
+  {
+   "subtema": "Sonidos contraídos con ゃ ゅ ょ (yoon)",
+   "paso": 5
+  },
+  {
+   "subtema": "Consonante doble っ",
+   "paso": 6
+  },
+  {
+   "subtema": "Vocales largas en hiragana",
+   "paso": 6
+  },
+  {
+   "subtema": "Usos del katakana y diferencia con el hiragana",
+   "paso": 7
+  },
+  {
+   "subtema": "Los 46 katakana básicos",
+   "paso": 7
+  },
+  {
+   "subtema": "Katakana con tenten, maru y sonidos contraídos",
+   "paso": 8
+  },
+  {
+   "subtema": "Vocal larga ー, consonante doble ッ y sonidos de extranjerismos (ファ, ティ)",
+   "paso": 8
+  },
+  {
+   "subtema": "Transcribir nombres y palabras prestadas a katakana",
+   "paso": 9
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "objetivo": "Pronunciar, reconocer y escribir a mano los 46 hiragana básicos con su orden de trazos.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=BhJSdwRFvLg",
+     "tipo": "video",
+     "titulo": "TODO HIRAGANA COMPLETO !! ¡Aprende a pronunciarlo como nativo! ひらがなの発音 | ESTUDIA JAPONÉS",
+     "autor": "Japón con Sora",
+     "idioma": "es",
+     "minutos": 18.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: el sonido de los 46 hiragana para hispanohablantes, de la a a la n, en un solo video · Autoridad: 305,159 vistas observadas en la página del video, publicado 2021-05-06 (visto en la misma página).",
+     "senales": {
+      "vistas": 305159,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-05-06"
+     },
+     "obtenido_con": "q-042"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=winT1x0gv6s",
+     "tipo": "video",
+     "titulo": "🔴 Paso 1 para LEER y ESCRIBIR en JAPONÉS: Hiragana.",
+     "autor": "BtheMusic Japan",
+     "idioma": "es",
+     "minutos": 11.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: el orden de trazos de cada hiragana, para escribirlo a mano mientras se ve (no lo da el video de pronunciación) · Autoridad: 244,264 vistas observadas; la descripción dice que adapta un video de konnichiwajapon.com (visto en la descripción del video).",
+     "senales": {
+      "vistas": 244264,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2014-04-22"
+     },
+     "obtenido_con": "q-019",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~0.95 h): (1) 25 min: en una hoja, a mano, escribe cada uno de los 46 hiragana de la tabla de abajo 3 veces, con el orden de trazos del segundo video y diciendo su sonido en voz alta. (2) 20 min: en otra hoja anota solo los 46 sonidos en romaji, en el orden que tú quieras (mezcla las filas), tapa la tabla y escribe de memoria el hiragana de cada sonido. (3) 12 min: repite de memoria solo los que fallaste. Tabla (kana y sonido): あ a い i う u え e お o | か ka き ki く ku け ke こ ko | さ sa し shi す su せ se そ so | た ta ち chi つ tsu て te と to | な na に ni ぬ nu ね ne の no | は ha ひ hi ふ fu へ he ほ ho | ま ma み mi む mu め me も mo | や ya ゆ yu よ yo | ら ra り ri る ru れ re ろ ro | わ wa を wo ん n. Comprueba: compara tu hoja de memoria con la tabla; el criterio es 6 errores o menos de 46 (kana mal formado, faltante o con otro sonido); si pasas de 6, repite la parte (3) con los fallados y compara otra vez. Sirve para: es la hoja que fotografías y subes a tu repositorio en el paso 3 y la base de todo lo que sigue.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Criterio escrito en la práctica: 6 errores o menos de 46 al comparar con la tabla de la propia práctica.",
+    "origen": "calculado con un script de Python: tabla estándar de 46 hiragana con romanización Hepburn, contada y revisada (46 pares)"
+   },
+   "horas": {
+    "estudio": 0.67,
+    "practica": 0.95
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Crear tu cuenta gratuita y poner en línea la primera versión de tu repositorio público.",
+   "recursos": [
+    {
+     "url": "https://docs.github.com/es/account-and-profile/how-tos/account-management/creating-an-account-on-github?apiVersion=2022-11-28",
+     "tipo": "articulo",
+     "titulo": "Creación de una cuenta en GitHub",
+     "autor": "GitHub Docs",
+     "idioma": "es",
+     "minutos": 2.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: los pasos para registrarte y la verificación del correo, en español · Autoridad: documentación oficial publicada por GitHub en docs.github.com (visto en la misma página); la guía indica entrar a la página de registro de GitHub.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-078",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=dnxdIzF8p3k",
+     "tipo": "video",
+     "titulo": "Como crear un repositorio en Github",
+     "autor": "Reliquias del Software",
+     "idioma": "es",
+     "minutos": 4.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo crear un repositorio nuevo desde la página de GitHub, en español y en 4.5 min · Autoridad: 12,527 vistas observadas en la página del video, publicado 2023-04-11; la descripción dice que la cuenta es gratuita (visto en la misma página).",
+     "senales": {
+      "vistas": 12527,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-04-11"
+     },
+     "obtenido_con": "q-102",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~0.95 h): (1) 12 min: crea tu cuenta gratuita de GitHub con la guía en español y verifica tu correo. (2) 25 min: crea un repositorio público llamado kana-mexico, con la casilla de README activada y esta descripción escrita con letras latinas: «Mi practica de hiragana y katakana, 12 horas». (3) 20 min: abre la dirección de tu repositorio en una ventana privada del navegador y revisa tu página como la vería otra persona; usa solo un nombre de pila o un apodo, nunca apellidos, correo ni teléfono. Comprueba: en la ventana privada (sin sesión) ves el nombre kana-mexico, la descripción que escribiste y el archivo README.md en la lista; compara con un repositorio de otra persona que estudia japonés, ya publicado y visible sin cuenta, https://github.com/atesoe/atesoe.github.io donde se ven una descripción y una lista de archivos. Riesgo: GitHub puede pedir un código por correo o tardar en verificar la cuenta; eso no depende de ti, espera y repite. Sirve para: es la versión 1 de tu proyecto; en los pasos 3, 6, 8 y 9 le subes fotos de lo que escribes a mano.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://github.com/atesoe/atesoe.github.io",
+    "obtenido_con": "q-075",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«A list of useful resources for learning Japanese.» · «61 Commits» · archivos en la raíz: assets/css, CNAME, README.md, _config.yml, index.html, style.css; se ve sin iniciar sesión."
+   },
+   "horas": {
+    "estudio": 0.13,
+    "practica": 0.95
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c2",
+    "c3",
+    "c5"
+   ],
+   "objetivo": "Fijar los 46 hiragana por sonido y por trazo y publicar tu primera hoja escrita a mano.",
+   "recursos": [
+    {
+     "url": "https://laits.utexas.edu/japanese/joshu/kana/hiragana.php",
+     "tipo": "articulo",
+     "titulo": "JOSHU: Hiragana (tablas interactivas con trazo y audio, hojas de práctica)",
+     "autor": "Naoko Suito, Ph.D. (University of Texas at Austin)",
+     "idioma": "en",
+     "minutos": 20,
+     "costo_usd": 0,
+     "por_que": "Agrega: tablas con el orden de trazos y el audio de cada hiragana, para corregir tu hoja del paso 1 · Autoridad: sitio de la Universidad de Texas en Austin (dominio laits.utexas.edu) mantenido por Naoko Suito, Ph.D. (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-003",
+     "minutos_estimado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=tlu5e0TxSzo",
+     "tipo": "video",
+     "titulo": "How to upload files and folders to GitHub: GitHub for Beginners",
+     "autor": "GitHub",
+     "idioma": "en",
+     "minutos": 0.97,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo subir archivos desde el navegador (método de interfaz, de 00:19 a 01:17 según los capítulos de la descripción) y confirmar el cambio · Autoridad: canal oficial de GitHub, 457,910 vistas observadas, publicado 2024-07-08 (visto en la página del video).",
+     "senales": {
+      "vistas": 457910,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-07-08"
+     },
+     "obtenido_con": "q-114",
+     "tramo": "00:19-01:17: Using GitHub UI to upload files (el resto usa la terminal y no se ve)",
+     "funcion": "demostracion"
+    },
+    {
+     "url": "https://laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_a-n_audio.php",
+     "tipo": "ejercicio",
+     "titulo": "Hiragana Quiz あ〜ん (JOSHU, 25 preguntas de oído)",
+     "autor": "Naoko Suito, Ph.D. (University of Texas at Austin)",
+     "idioma": "en",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: 25 preguntas en las que oyes un sonido y eliges el hiragana, con puntuación al pulsar «Check Answers» · Autoridad: mismo sitio de la Universidad de Texas en Austin; se abre sin cuenta y muestra «Score (of total)» (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-100",
+     "funcion": "ejercicios",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~0.85 h): (1) 16 min: con las tablas de la página de JOSHU corrige en tu hoja del paso 1 los kana mal formados y reescríbelos 3 veces cada uno. (2) 15 min: haz el cuestionario de oído de 25 preguntas; si no llegas a la meta, repasa las filas falladas en las tablas y repite. (3) 20 min: fotografía tu hoja y súbela a tu repositorio con Add file > Upload files, con el mensaje de confirmación «Hoja 1: 46 hiragana» (fotos pequeñas, de menos de 5 MB). Comprueba: en https://laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_a-n_audio.php pulsa «Check Answers» al terminar: la línea «Score (of total)» debe decir 22/25 o más (88 %); además, en una ventana privada tu foto aparece en la lista de archivos de kana-mexico con ese mensaje. Sirve para: segunda versión del proyecto (primera foto publicada) y confirma que ya lees los 46 hiragana de oído.",
+   "chequeo": {
+    "tipo": "autocalificador",
+    "url": "https://laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_a-n_audio.php",
+    "obtenido_con": "q-100",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "Tras pulsar «Check Answers» sin responder: «Score (of answered): 0/0 = 0%» · «Score (of total): 0/25 = 0%» · «You abstained from answering: 25 question[s]»; la página no pide cuenta."
+   },
+   "horas": {
+    "estudio": 0.35,
+    "practica": 0.85
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 2,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Escribir y leer los hiragana con tenten y maru (が a ぽ).",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=7ETE9AwjlsQ",
+     "tipo": "video",
+     "titulo": "Curso de Japonés - S3 - Cambio de Sonido (Tenten) (Maru) | Silabas K y G [Parte 1/2]",
+     "autor": "Hanami Dc",
+     "idioma": "es",
+     "minutos": 10.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo el tenten y el maru cambian el sonido de un hiragana, con las sílabas K y G (la descripción dice que son los «sonidos puros e impuros») · Autoridad: 43,667 vistas observadas, publicado 2014-10-28; la descripción del video lo ubica en el «Curso de Japonés en Hanami Dc de Lernitus.com» (visto en la misma página).",
+     "senales": {
+      "vistas": 43667,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2014-10-28"
+     },
+     "obtenido_con": "q-047"
+    }
+   ],
+   "practica": "Haz (~0.85 h): (1) 20 min: copia 3 veces cada uno la tabla de sonidos con tenten y maru: が ga, ぎ gi, ぐ gu, げ ge, ご go | ざ za, じ ji, ず zu, ぜ ze, ぞ zo | だ da, で de, ど do | ば ba, び bi, ぶ bu, べ be, ぼ bo | ぱ pa, ぴ pi, ぷ pu, ぺ pe, ぽ po (usa じ y ず; ぢ y づ se usan muy poco). (2) 15 min: tapa la tabla y escribe en hiragana estas seis palabras que doy en romaji: ojisan, obasan, okaasan, obaasan, ojiisan, oishii. (3) 16 min: fotografía las dos hojas y súbelas con el mensaje «Hoja 2: tenten y maru». Comprueba: tus seis palabras deben ser exactamente: おじさん, おばさん, おかあさん, おばあさん, おじいさん, おいしい; con 2 errores o más, repite la parte (1) de las filas falladas y vuelve a escribir las seis. Sirve para: tercera foto del proyecto y para leer las palabras del paso 6.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Las seis palabras correctas están escritas en la práctica (おじさん, おばさん, おかあさん, おばあさん, おじいさん, おいしい); criterio: máximo 1 error.",
+    "origen": "copiado de la tabla de palabras de ocw.mit.edu (curso Kana, página «Double Vowels; Double Consonants»), con la romanización reescrita en Hepburn: ozisan→ojisan, oisii→oishii"
+   },
+   "horas": {
+    "estudio": 0.22,
+    "practica": 0.85
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Escribir y leer los sonidos contraídos (きゃ, しゃ, ちゃ...) como una sola sílaba.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Qvokor2qzQ0",
+     "tipo": "video",
+     "titulo": "Curso de Japonés - S10 - Diptongos [Parte 1/2]",
+     "autor": "Hanami Dc",
+     "idioma": "es",
+     "minutos": 14.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se combinan los hiragana con ゃ, ゅ, ょ pequeñas para formar una sílaba (kya, kyu, kyo...) · Autoridad: 8,908 vistas observadas, publicado 2016-01-05; la descripción del video lo ubica en el «Curso de Japonés en Hanami Dc de Lernitus.com» (visto en la misma página).",
+     "senales": {
+      "vistas": 8908,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-01-05"
+     },
+     "obtenido_con": "q-072"
+    },
+    {
+     "url": "https://www.laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_kya_pyo_audio.php",
+     "tipo": "ejercicio",
+     "titulo": "Hiragana Quiz きゃ〜ぴょ (JOSHU, 14 preguntas de oído)",
+     "autor": "Naoko Suito, Ph.D. (University of Texas at Austin)",
+     "idioma": "en",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: 14 preguntas de oído solo con sonidos contraídos, con puntuación automática · Autoridad: sitio de la Universidad de Texas en Austin (laits.utexas.edu); se abre sin cuenta (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-105",
+     "funcion": "ejercicios",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~0.85 h): (1) 25 min: copia 2 veces la tabla de 33 sonidos contraídos, con la segunda letra pequeña y pegada a la primera: きゃ きゅ きょ | しゃ しゅ しょ | ちゃ ちゅ ちょ | にゃ にゅ にょ | ひゃ ひゅ ひょ | みゃ みゅ みょ | りゃ りゅ りょ | ぎゃ ぎゅ ぎょ | じゃ じゅ じょ | びゃ びゅ びょ | ぴゃ ぴゅ ぴょ. (2) 10 min: tapa la tabla y escribe de memoria: kya, sha, cha, nya, hya, mya, rya, gya, ja, bya, pya. (3) 16 min: haz el cuestionario de oído de 14 preguntas y repasa lo que falles. Comprueba: en https://www.laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_kya_pyo_audio.php pulsa «Check Answers»: «Score (of total)» debe decir 12/14 o más (86 %); tus 11 sílabas de memoria deben coincidir con la tabla de arriba (máximo 2 errores). Sirve para: es lo que necesitas para escribir にんぎょ y にんぎょう en el paso 6 y para el katakana キャ del paso 8.",
+   "chequeo": {
+    "tipo": "autocalificador",
+    "url": "https://www.laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_kya_pyo_audio.php",
+    "obtenido_con": "q-105",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "Tras «Check Answers» sin responder: «Score (of total): 0/14 = 0%» · «You abstained from answering: 14 question[s]»; título «Which one is the correct Hiragana? きゃ〜ぴょ»; sin cuenta."
+   },
+   "horas": {
+    "estudio": 0.31,
+    "practica": 0.85
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c8",
+    "c9"
+   ],
+   "objetivo": "Escribir palabras con っ pequeña y vocales largas, y leerlas sin ayuda.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Gh0wPwB6Jfs",
+     "tipo": "video",
+     "titulo": "Curso de Japonés - S7 - Vocales largas | Sílabas H, B y P",
+     "autor": "Hanami Dc",
+     "idioma": "es",
+     "minutos": 27.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se escriben las vocales largas en hiragana (el título también incluye las sílabas H, B y P) · Autoridad: 14,277 vistas observadas, publicado 2014-12-10; la descripción del video lo ubica en el «Curso de Japonés en Hanami Dc de Lernitus.com» (visto en la misma página).",
+     "senales": {
+      "vistas": 14277,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2014-12-10"
+     },
+     "obtenido_con": "q-042"
+    },
+    {
+     "url": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/hiragana-double-vowels-and-double-consonants/",
+     "tipo": "articulo",
+     "titulo": "Hiragana: Double Vowels; Double Consonants (MIT OpenCourseWare, curso Kana)",
+     "autor": "MIT OpenCourseWare (curso Kana RES.21G-01)",
+     "idioma": "en",
+     "minutos": 1.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: la regla de la っ pequeña antes de otra consonante y las excepciones de o→う y e→い, con 16 palabras de ejemplo con romanización · Autoridad: MIT OpenCourseWare, curso Kana (RES.21G-01, Global Studies and Languages, Spring 2010); texto de unas 300 palabras (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2010"
+     },
+     "obtenido_con": "q-032",
+     "funcion": "ejercicios",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~0.85 h): (1) 25 min: sin mirar la página, escribe en hiragana estas diez palabras que doy en romaji con su significado: ohayoo (buenos días), ookii (grande), oneesan (hermana mayor), gakkoo (escuela), nippon (Japón), zasshi (revista), kitte (estampilla), ningyoo (muñeca), ningyo (sirena), shitsurei shimasu (con permiso). (2) 10 min: subraya en tu hoja cada っ pequeña y cada vocal larga y di en voz alta qué regla usaste. (3) 16 min: fotografía la hoja y súbela con el mensaje «Hoja 3: palabras con っ y vocales largas». Comprueba: abre https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/hiragana-double-vowels-and-double-consonants/ solo después de escribir y compara con la tabla de ejemplos: 8 de 10 palabras idénticas es el mínimo; cuenta como error cualquier kana distinto. おおきい y おねえさん son excepciones que esa página marca. Sirve para: cuarta foto del proyecto y la base para leer las palabras de México del paso 8.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/hiragana-double-vowels-and-double-consonants/",
+    "obtenido_con": "q-032",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Tabla de ejemplos: «おおきい ookii big (exception to the double-o rule)» · «がっこう gakkoo school» · «にっぽん nippon Japan» · «おねえさん oneesan older sister (exception to the double-e rule)» · «きって kitte postal stamp»."
+   },
+   "horas": {
+    "estudio": 0.59,
+    "practica": 0.85
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 3,
+   "conceptos": [
+    "c10",
+    "c11"
+   ],
+   "objetivo": "Leer y escribir a mano los 46 katakana básicos y saber para qué se usan.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=lf48YdkVUuE",
+     "tipo": "video",
+     "titulo": "Curso de Japonés - Katakana | Sesión 1 Vocales",
+     "autor": "Hanami Dc",
+     "idioma": "es",
+     "minutos": 14.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: para qué se usa el katakana, en qué se diferencia del hiragana, las cinco vocales y palabras como アメリカ e イタリア (según la descripción del video) · Autoridad: 22,934 vistas observadas, publicado 2016-01-19; la descripción del video lo ubica en el «Curso de Japonés en Hanami Dc de Lernitus.com» (visto en la misma página).",
+     "senales": {
+      "vistas": 22934,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2016-01-19"
+     },
+     "obtenido_con": "q-021"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=fXmhAR1rIJk",
+     "tipo": "video",
+     "titulo": "All Katakana Reading and Writing Practice | Learn Japanese",
+     "autor": "Learn Japanese Channel",
+     "idioma": "en",
+     "minutos": 26.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: los 46 katakana restantes leídos y escritos uno por uno (el video en español solo cubre las vocales) · Autoridad: 1,202,776 vistas observadas, publicado 2023-02-03 (visto en la página del video).",
+     "senales": {
+      "vistas": 1202776,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-02-03"
+     },
+     "obtenido_con": "q-021",
+     "funcion": "demostracion"
+    },
+    {
+     "url": "https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/kq_a-n_audio.php",
+     "tipo": "ejercicio",
+     "titulo": "Katakana Quiz ア〜ン (JOSHU, 25 preguntas de oído)",
+     "autor": "Naoko Suito, Ph.D. (University of Texas at Austin)",
+     "idioma": "en",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: 25 preguntas de oído con los 46 katakana y puntuación automática · Autoridad: sitio de la Universidad de Texas en Austin (laits.utexas.edu); se abre sin cuenta (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-100",
+     "funcion": "ejercicios",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~0.85 h): (1) 25 min: copia 2 veces cada katakana de la tabla de abajo, con el orden de trazos del video en inglés, fijándote en cuáles se parecen a su hiragana. (2) 12 min: tapa la tabla y escribe en katakana estas cuatro palabras que doy en romaji: amerika (Estados Unidos), itaria (Italia), souru (Seúl), karaoke. (3) 14 min: haz el cuestionario de oído de 25 preguntas. Tabla de katakana y sonido: ア a イ i ウ u エ e オ o | カ ka キ ki ク ku ケ ke コ ko | サ sa シ shi ス su セ se ソ so | タ ta チ chi ツ tsu テ te ト to | ナ na ニ ni ヌ nu ネ ne ノ no | ハ ha ヒ hi フ fu ヘ he ホ ho | マ ma ミ mi ム mu メ me モ mo | ヤ ya ユ yu ヨ yo | ラ ra リ ri ル ru レ re ロ ro | ワ wa ヲ wo ン n. Comprueba: en https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/kq_a-n_audio.php pulsa «Check Answers»: «Score (of total)» debe decir 22/25 o más; tus cuatro palabras deben ser アメリカ, イタリア, ソウル, カラオケ (máximo 1 error). Sirve para: es la base de las palabras de México del paso 8.",
+   "chequeo": {
+    "tipo": "autocalificador",
+    "url": "https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/kq_a-n_audio.php",
+    "obtenido_con": "q-100",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "Tras «Check Answers» sin responder: «Score (of total): 0/25 = 0%» · «You abstained from answering: 25 question[s]»; título «Which one is the correct Katakana? ア～ン»; sin cuenta.",
+    "origen": "las cuatro palabras salen de la descripción del video lf48YdkVUuE leída hoy (アメリカ, イタリア, ソウル, カラオケ); la tabla se calculó con un script de Python (46 pares)"
+   },
+   "horas": {
+    "estudio": 0.85,
+    "practica": 0.85
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 3,
+   "conceptos": [
+    "c12",
+    "c13"
+   ],
+   "objetivo": "Escribir katakana con tenten, ー, ッ y sonidos como ファ y ティ, aplicados a palabras de México.",
+   "recursos": [
+    {
+     "url": "https://es.wikipedia.org/wiki/Katakana",
+     "tipo": "articulo",
+     "titulo": "Katakana (Wikipedia, la enciclopedia libre)",
+     "autor": "Wikipedia en español (colaboradores)",
+     "idioma": "es",
+     "minutos": 6.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: tenten, diptongos, vocal larga ー, consonante doble ッ y los sonidos de extranjerismos como ファ y ティ, con la transcripción de rōmaji a katakana · Autoridad: enciclopedia abierta; el artículo tiene sección «Referencias» (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-056",
+     "tramo": "Secciones: Creación de nuevos sonidos mediante nigori; Diptongos; Transcripción de rōmaji a katakana; Nuevos sonidos incorporados al japonés mediante extranjerismos; Diptongos; Consonantes dobles o geminadas; Vocales largas (1,317 palabras medidas)"
+    }
+   ],
+   "practica": "Haz (~0.95 h): (1) 12 min: escribe una vez la tabla de katakana con tenten y maru (ガ〜ポ) y los sonidos contraídos (キャ〜ピョ), con las reglas del artículo. (2) 30 min: escribe en katakana, sin mirar el artículo, ocho palabras de México que doy en romaji y en español, dos veces cada una: takosu (tacos), tekiira (tequila), torutiiya (tortilla, con ティ y ー), mesukaru (mezcal), marugariita (margarita), fahiita (fajita, con ファ), puruke (pulque), mekishiko (México). (3) 15 min: fotografía las dos hojas y súbelas con el mensaje «Hoja 4: katakana de México». Comprueba: cada palabra es el título de su artículo en la Wikipedia en japonés; la primera se abre en https://ja.wikipedia.org/wiki/%E3%82%BF%E3%82%B3%E3%82%B9 y empieza con タコス; las ocho respuestas son タコス, テキーラ, トルティーヤ, メスカル, マルガリータ, ファヒータ, プルケ, メキシコ; 6 de 8 idénticas es el mínimo (cuenta como error cualquier kana distinto o una ー que falte). Sirve para: quinta foto del proyecto y los sonidos que necesitas para escribir tu nombre en el paso 9.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%BF%E3%82%B3%E3%82%B9",
+    "obtenido_con": "q-063",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«タコスまたはタコ（スペイン語単数形：taco）は、メキシコ料理やテクス・メクス料理、ニューメキシコ料理の軽食である。»",
+    "origen": "copiado de la primera frase de ja.wikipedia: タコス, トルティーヤ, テキーラ (título), メスカル, マルガリータ, ファヒータ, プルケ y メキシコ合衆国 (todas leídas hoy)"
+   },
+   "horas": {
+    "estudio": 0.11,
+    "practica": 0.95
+   }
+  },
+  {
+   "n": 9,
+   "etapa": 4,
+   "conceptos": [
+    "c14",
+    "c4"
+   ],
+   "objetivo": "Entregar tu repositorio con tus propias palabras en kana y comprobar que otra persona las lee.",
+   "recursos": [
+    {
+     "url": "https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/kq_3kata_audio.php",
+     "tipo": "ejercicio",
+     "titulo": "Katakana Quiz: palabras de tres katakana (JOSHU, 20 preguntas de oído)",
+     "autor": "Naoko Suito, Ph.D. (University of Texas at Austin)",
+     "idioma": "en",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: 20 preguntas de oído con palabras completas en katakana, no sílabas sueltas, y puntuación automática · Autoridad: sitio de la Universidad de Texas en Austin (laits.utexas.edu); se abre sin cuenta (visto en la misma página).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-106",
+     "minutos_estimado": true
+    }
+   ],
+   "practica": "Haz (~1.5 h): (1) 15 min: sin tabla ni plantilla, decide tú qué escribir: tu nombre de pila o un apodo y 4 palabras en español que te gusten (un platillo, un lugar, una persona), transcritas al sonido japonés en katakana; si hay dudas de transcripción, escribe a mano la versión que tú creas más cercana. (2) 8 min: en la misma hoja agrega en hiragana tres palabras del paso 6 que elijas. (3) 12 min: haz el cuestionario de 20 preguntas con palabras. (4) 20 min: fotografía la hoja y súbela con un mensaje de confirmación que sea tu reflexión corta en letras latinas, por ejemplo «Hoja 5: lo que aprendi y que cambiaria». (5) 35 min: muéstrale la hoja a una persona sin darle el romaji, con la tabla de katakana a la mano, y que lea en voz alta cada palabra; anota cuántas entendió. Comprueba: en https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/kq_3kata_audio.php pulsa «Check Answers»: «Score (of total)» debe decir 16/20 o más; la persona debe reconocer 4 de las 5 palabras; en una ventana privada tu repositorio kana-mexico muestra 5 fotos y tu reflexión, como el repositorio de principiante https://github.com/tanveeriykyk-ux/japanese-study que se abre sin cuenta. Sirve para: es la entrega final del proyecto, que ve cualquier persona que abra la dirección de tu repositorio.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://github.com/tanveeriykyk-ux/japanese-study",
+    "obtenido_con": "q-075",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«A free beginner-friendly website for learning Japanese Hiragana, Katakana, vocabulary, sentences and quizzes.» · «1 Commit» · solo README.md en la raíz; ver el repositorio no requiere iniciar sesión."
+   },
+   "horas": {
+    "estudio": 0.0,
+    "practica": 1.5
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "ninguno: el paso empieza desde cero; solo papel y lápiz"
+   ],
+   "visto_en": [
+    "no aplica"
+   ],
+   "pide": "la práctica pide los 46 hiragana de la tabla escrita en la propia práctica y el orden de trazos del segundo video"
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "cuenta de correo",
+    "navegador",
+    "crear una cuenta",
+    "crear un repositorio público con README",
+    "ventana privada"
+   ],
+   "visto_en": [
+    "paso 2 · guía de cuenta (3 pasos), video de repositorio"
+   ],
+   "pide": "la práctica no pide subir ni editar archivos; la ventana privada es una función estándar del navegador sin recurso; no leí cómo se ve el formulario de creación del repositorio, solo la descripción del video"
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "hoja del paso 1",
+    "foto con el celular",
+    "Add file > Upload files",
+    "mensaje de confirmación",
+    "cuestionario de oído"
+   ],
+   "visto_en": [
+    "paso 1 · hoja",
+    "paso 3 · video de subida de archivos",
+    "paso 3 · JOSHU"
+   ],
+   "pide": "el cuestionario pide oír un sonido y elegir entre 5 opciones; los 25 ítems cubren あ〜ん; el botón «Check Answers» muestra «Score (of total)» (leído hoy en el navegador)"
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "tenten y maru",
+    "tabla de ga a po",
+    "subir fotos"
+   ],
+   "visto_en": [
+    "paso 4 · video Hanami S3",
+    "paso 3 · subida de archivos"
+   ],
+   "pide": "las seis palabras (ojisan, obasan, okaasan, obaasan, ojiisan, oishii) solo usan hiragana básicos, tenten y vocales repetidas, escritas tal como suenan; ya viste todos en los pasos 1 y 4; el video S3 cubre K y G, el resto de la tabla va escrita en la práctica"
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "sonidos contraídos",
+    "ゃ ゅ ょ pequeñas",
+    "cuestionario きゃ〜ぴょ"
+   ],
+   "visto_en": [
+    "paso 5 · video Hanami S10 (parte 1)"
+   ],
+   "pide": "el cuestionario de 14 preguntas es de oído con opciones parecidas; la tabla de 33 va en la práctica porque la parte 2 del video no se encontró"
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "っ pequeña",
+    "vocales largas",
+    "excepciones o→う, e→い",
+    "palabras con yoon (ningyo)"
+   ],
+   "visto_en": [
+    "paso 6 · video Hanami S7 y MIT",
+    "paso 5 · yoon",
+    "paso 4 · tenten"
+   ],
+   "pide": "la tabla de MIT tiene 16 palabras; la práctica usa 10 de ellas; las excepciones おおきい y おねえさん las marca la propia página; la forma «shitsurei shimasu» usa れい y です del MIT, ya sin mayúsculas ni kanji"
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "katakana",
+    "orden de trazos",
+    "cuestionario ア〜ン",
+    "palabras アメリカ, イタリア, ソウル, カラオケ"
+   ],
+   "visto_en": [
+    "paso 7 · Hanami Katakana S1 y video en inglés"
+   ],
+   "pide": "las cuatro palabras no usan tenten, ー ni ッ; ソウル lleva ウ; el cuestionario tiene 25 preguntas de oído"
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "tenten en katakana",
+    "ー",
+    "ッ",
+    "ファ",
+    "ティ",
+    "subir fotos"
+   ],
+   "visto_en": [
+    "paso 8 · artículo de Wikipedia, secciones de nigori, extranjerismos, vocales largas y consonantes dobles",
+    "paso 3 · subida de archivos"
+   ],
+   "pide": "las ocho palabras usan ー (tekiira, torutiiya, marugariita, fahiita), ティ (torutiiya) y ファ (fahiita); el artículo trae esos sonidos en «Nuevos sonidos incorporados al japonés mediante extranjerismos»; タコス abre en ja.wikipedia sin cuenta"
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "transcripción de rōmaji a katakana",
+    "hiragana del paso 6",
+    "cuestionario de palabras",
+    "subir foto con mensaje",
+    "una persona que lea"
+   ],
+   "visto_en": [
+    "paso 8 · Wikipedia",
+    "paso 6 · hiragana",
+    "paso 3 · subida de archivos"
+   ],
+   "pide": "el cuestionario de 20 preguntas es de oído con palabras de tres katakana; la persona no necesita saber japonés porque tiene la tabla de katakana"
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "Sora: hiragana completo",
+   "ideas": [
+    "sonido de los 46 hiragana",
+    "pronunciación para hispanohablantes"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 1,
+   "recurso": "BtheMusic: Paso 1 hiragana",
+   "ideas": [
+    "orden de trazos de cada hiragana"
+   ],
+   "ya_explicadas": [
+    "nombre de cada hiragana (lo vuelve a decir al escribirlo)"
+   ],
+   "accion": "ninguna: el aporte es el trazo, el sonido es solo el nombre de cada kana"
+  },
+  {
+   "paso": 2,
+   "recurso": "Guía de cuenta GitHub (es)",
+   "ideas": [
+    "registro",
+    "verificación del correo"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 2,
+   "recurso": "Como crear un repositorio en Github",
+   "ideas": [
+    "crear un repositorio nuevo"
+   ],
+   "ya_explicadas": [
+    "crear la cuenta (si la menciona, solo de paso)"
+   ],
+   "accion": "ninguna: no vi el video; por la descripción cubre solo el repositorio"
+  },
+  {
+   "paso": 3,
+   "recurso": "JOSHU: Hiragana (tablas)",
+   "ideas": [
+    "trazo y audio de cada hiragana para corregir"
+   ],
+   "ya_explicadas": [
+    "trazo (paso 1)"
+   ],
+   "accion": "ninguna: se usa para corregir con audio, no para enseñar otra vez; si ya escribes bien, sáltate las tablas"
+  },
+  {
+   "paso": 3,
+   "recurso": "GitHub: How to upload files and folders (tramo de interfaz)",
+   "ideas": [
+    "subir archivos e imágenes",
+    "mensaje de confirmación"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 3,
+   "recurso": "JOSHU Hiragana Quiz あ〜ん",
+   "ideas": [
+    "reconocer hiragana al oído"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: es práctica, no explica"
+  },
+  {
+   "paso": 4,
+   "recurso": "Hanami S3 tenten y maru",
+   "ideas": [
+    "efecto del tenten y el maru",
+    "sílabas K y G"
+   ],
+   "ya_explicadas": [
+    "K y G como hiragana base (pasos 1 y 3)"
+   ],
+   "accion": "ninguna: el video es corto (10.7 min) y la parte nueva es el signo; el resto de la tabla se da escrita en la práctica"
+  },
+  {
+   "paso": 5,
+   "recurso": "Hanami S10 diptongos (parte 1)",
+   "ideas": [
+    "sonidos contraídos con ゃ ゅ ょ"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: la parte 2 del video no apareció en las búsquedas; la tabla completa de 33 va escrita en la práctica"
+  },
+  {
+   "paso": 5,
+   "recurso": "JOSHU Hiragana Quiz きゃ〜ぴょ",
+   "ideas": [
+    "reconocer sonidos contraídos al oído"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: es práctica"
+  },
+  {
+   "paso": 6,
+   "recurso": "Hanami S7 vocales largas",
+   "ideas": [
+    "vocales largas",
+    "sílabas H, B y P"
+   ],
+   "ya_explicadas": [
+    "sílabas H (paso 1) y B, P (paso 4)"
+   ],
+   "accion": "ninguna: no pude recortar el tramo porque no vi el video; el título declara H, B y P y es un solapamiento conocido; se eligió porque es el único video en español de vocales largas con vistas suficientes"
+  },
+  {
+   "paso": 6,
+   "recurso": "MIT: Double Vowels; Double Consonants",
+   "ideas": [
+    "っ pequeña",
+    "excepciones de o→う y e→い",
+    "lista de 16 palabras"
+   ],
+   "ya_explicadas": [
+    "vocales largas (video del mismo paso)"
+   ],
+   "accion": "ninguna: aporta la っ, que el video no anuncia, y la lista que sirve de respuestas"
+  },
+  {
+   "paso": 7,
+   "recurso": "Hanami Katakana S1 vocales",
+   "ideas": [
+    "usos del katakana",
+    "diferencia con el hiragana",
+    "cinco vocales"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 7,
+   "recurso": "Learn Japanese Channel: All Katakana",
+   "ideas": [
+    "46 katakana leídos y escritos"
+   ],
+   "ya_explicadas": [
+    "las cinco vocales del video anterior"
+   ],
+   "accion": "ninguna: repite solo 5 de 46 caracteres; no se corta el video completo (26.5 min) porque no vi los minutos"
+  },
+  {
+   "paso": 7,
+   "recurso": "JOSHU Katakana Quiz ア〜ン",
+   "ideas": [
+    "reconocer katakana al oído"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: es práctica"
+  },
+  {
+   "paso": 8,
+   "recurso": "es.wikipedia Katakana (tramo)",
+   "ideas": [
+    "tenten",
+    "diptongos",
+    "ー",
+    "ッ",
+    "ファ y ティ",
+    "transcripción de rōmaji"
+   ],
+   "ya_explicadas": [
+    "tenten y yoon de hiragana (pasos 4 y 5), con otra forma"
+   ],
+   "accion": "tramo recortado a 7 secciones (1,317 palabras); se saltan «Katakana», «Usos», «Lectura», «Escritura» y «Tokushon»"
+  },
+  {
+   "paso": 9,
+   "recurso": "JOSHU Katakana Quiz de palabras",
+   "ideas": [
+    "leer palabras completas en katakana al oído"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: es práctica final"
+  }
+ ],
+ "horas_totales": 11.83,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "aprender hiragana desde cero español curso video",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=_ictT_OjgHI",
+    "https://www.youtube.com/watch?v=k-eAvWGFSw8",
+    "https://www.youtube.com/watch?v=-T9wdh4oLpw",
+    "https://www.youtube.com/playlist?list=PLUHoHA0HB3lEEMFLOh8SUzWaammROaLTJ",
+    "https://www.youtube.com/watch?v=_gsMArd9VBE",
+    "https://www.youtube.com/watch?v=1aA4X68GORk",
+    "https://www.youtube.com/playlist?list=PLsqoQIhNfxGNXg-zUkaJCcch7eTOD3_ii",
+    "https://www.youtube.com/watch?v=PkHn3y0sfR8",
+    "https://www.youtube.com/watch?v=I9K7ZKoTLMg",
+    "https://www.youtube.com/watch?v=24Z8D1TGt5c"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "Learn hiragana guide mnemonics chart stroke order",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.tofugu.com/japanese/hiragana-chart/",
+    "https://www.nippon.com/en/articles/-/12603",
+    "https://www.busuu.com/en/japanese/alphabet/hiragana",
+    "https://www.nippon.com/en/views/b05603/",
+    "https://www.nippon.com/en/views/b05603/hiragana-the-first-building-block-of-written-japanese.html",
+    "https://www.goodreads.com/author_blog_posts/20034617-learn-hiragana-fast-master-the-basics-of-the-most-common-japanese-writi",
+    "https://www.fluentin3months.com/learn-hiragana/",
+    "https://files.tofugu.com/articles/japanese/2022-07-05-learn-hiragana-book-pdf/tofugu-learn-hiragana-book.pdf",
+    "https://www.education.vic.gov.au/languagesonline/japanese/topic_06/resources/hiragana_strokeorder.pdf",
+    "https://blog.lingodeer.com/hiragana-chart/",
+    "https://blog.lingodeer.com/hiragana-chart.md",
+    "https://www.nihongomaster.com/learn-japanese/hiragana-guide",
+    "https://guidetojapanese.org/learn/?p=134",
+    "https://www.fluentin3months.com/hiragana-chart/",
+    "https://sylhare.github.io/japanese/docs/reference/hiragana-chart",
+    "https://preply.com/en/blog/hiragana",
+    "https://iebilab.iim.nycu.edu.tw/yml/J_STORY/Bonus%20-%20Hiragana%20the%20Basics%20of%20Japanese/HIRAGANA%20Booklet.pdf"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "katakana hiragana quiz online no sign up score kana test",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://doquizzes.com/hiragana-quiz/",
+    "https://www.tofugu.com/japanese/tofugu-learn-kana-quiz/",
+    "https://laits.utexas.edu/japanese/joshu/games_students/Kenneth_Le/Kana_Practice/index.html",
+    "https://apps.apple.com/app/id6739919001",
+    "https://app.japanesewithanime.com/hiragana-katakana/quiz",
+    "https://github.com/furudean/type-kana",
+    "https://www.tofugu.com/japanese-learning-resources-database/tofugus-learn-kana-quiz/",
+    "https://chrome.google.com/webstore/detail/ipidfpjpmpcioeaabjejibopbgkdadej",
+    "https://apps.apple.com/us/app/-/id930416852",
+    "https://chrome.google.com/webstore/detail/kana-time/ipidfpjpmpcioeaabjejibopbgkdadej/reviews",
+    "https://laits.utexas.edu/japanese/joshu/kana/katakana.php",
+    "https://www.laits.utexas.edu/japanese/joshu/kana/hiragana.php",
+    "https://www.quizexpo.com/hiragana-quiz/",
+    "https://www.quizexpo.com/?p=48497",
+    "https://www.sporcle.com/games/Galer/kana-test",
+    "https://www.tofugu.com/japanese-learning-resources-database/kanatest/",
+    "https://www.lexilogos.com/keyboard/hiragana_test.htm"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "https://www.laits.utexas.edu/japanese/joshu/kana/hiragana.php",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-005",
+   "consulta": "https://laits.utexas.edu/japanese/joshu/games_students/Kenneth_Le/Kana_Practice/index.html",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-006",
+   "consulta": "https://www.tofugu.com/japanese/tofugu-learn-kana-quiz/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-007",
+   "consulta": "https://kana-quiz.tofugu.com/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-008",
+   "consulta": "https://doquizzes.com/hiragana-quiz/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-009",
+   "consulta": "https://app.japanesewithanime.com/hiragana-katakana/quiz",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-010",
+   "consulta": "aprender katakana desde cero español clase completa",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=vAJHhtulHsE",
+    "https://www.youtube.com/watch?v=ZfKutUBklPU",
+    "https://www.youtube.com/watch?v=hO6Oow6L9cY",
+    "https://www.youtube.com/watch?v=luSUWVCfHiA",
+    "https://www.youtube.com/watch?v=qsdHOvSSTjs",
+    "https://www.youtube.com/watch?v=vPR4-BWmeBc",
+    "https://www.youtube.com/watch?v=8BWK5ZM8h0w",
+    "https://www.youtube.com/playlist?list=PLzfrZ0tkPLmz9PrnaL1kD4IYI_MAixBYx",
+    "https://www.youtube.com/watch?v=fflZplAuy88",
+    "https://www.youtube.com/watch?v=DV8DPSBXTAU"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "NHK WORLD-JAPAN japonés fácil hiragana katakana lección español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://podcasts.apple.com/hk/podcast/easy-japanese-nhk-world-japan/id1482221142",
+    "https://www.zoomjapan.info/?p=7325",
+    "https://zoomjapan.info/wp/?p=7325",
+    "https://itunes.apple.com/us/podcast/spanish-news-nhk-world-radio-japan/id147776851?mt=2&uo=4",
+    "https://www.pref.aichi.jp/uploaded/attachment/412705.pdf",
+    "https://www.alllanguageresources.com/nhk-world/",
+    "https://www.pref.aichi.jp/uploaded/attachment/414469.pdf",
+    "https://www.pref.saitama.lg.jp/documents/148395/ayatomusashi-nichi-2.pdf",
+    "https://zoomjapan.info/wp/2025/02/07/easy-japanese-from-nhk-world-japan/",
+    "https://mylittledejima.com/2017/05/26/nhk-world-easy-japanese/",
+    "https://podcastai.com/shows/e9iz2h-hablemos-en-japones-lecciones-de-conversacion-nhk-world-japan",
+    "https://nhk-fdn.or.jp/int/en/catalog/educational/detail_language/la_easy-japanese.html",
+    "https://www.kicc.jp/application/files/9915/9047/4777/KICC.pdf",
+    "https://revistas.uta.edu.ec/index.php/dide/article/download/646/2146/4721?inline=1",
+    "https://www.musashi.ac.jp/en/education/global/program/spanish.html",
+    "https://podnews.net/podcast/ia5l1",
+    "https://market.tutorialspoint.com/course/curso-intensivo-de-japones-para-principiantes/index.asp"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "Fundación Japón México hiragana katakana material en línea para principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://dialnet.unirioja.es/descarga/articulo/9114358.pdf",
+    "https://fic.uanl.mx/wp-content/uploads/2022/08/Hiragana-KatakanaSistema-de-escritura-del-idioma-japones.pdf",
+    "https://md.jpf.go.jp/userfiles/file/2022/Nihongo/IRODORI%20PDF/02.-%205%20Y_howto_es.pdf",
+    "https://mc.jpf.go.jp/idioma-japones/instrucciones-para-registrarse/",
+    "https://www.expatden.com/es-mx/japon-es-mx/aprender-japones-para-principiantes/",
+    "https://mc.jpf.go.jp/?p=11467",
+    "https://ecosistema.buap.mx/ecoBUAP/bitstreams/1962d64a-571a-40b0-a6d7-cfbdedfa9a14/download",
+    "https://www.nippon.com/es/articles/-/37186",
+    "https://culm.unizar.es/sites/culm/files/users/adminwebuz/guias/japones-a1.pdf",
+    "https://www.moj.go.jp/isa/content/001453581.pdf",
+    "https://gogonihon.com/es/?p=33839",
+    "https://www.japan-experience.com/es/prepara-viaje/saber-mas/japanese-language/hiragana-y-katakana-lo-basico-para-aprender-japones",
+    "https://japonismo.com/blog/guia-para-aprender-japones-y-estudiar-como-autodidacta",
+    "https://outschool.com/es/classes/beginner-japanese-club-all-japanese-hiragana-katakana-in-just-12-weeks-LcDIK7dT",
+    "https://outschool.com/es/classes/japanese-alphabets-practice-katakana-and-hiragana-writing-systems-53y3EH5t",
+    "https://market.tutorialspoint.com/course/curso-intensivo-de-japones-para-principiantes/index.asp",
+    "https://outschool.com/es/classes/beginner-japanese-club-all-japanese-hiragana-katakana-Ln3BxqkI",
+    "https://gogonihon.com/es/blog/recursos-gratuitos-en-japones/"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "https://fic.uanl.mx/wp-content/uploads/2022/08/Hiragana-KatakanaSistema-de-escritura-del-idioma-japones.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-014",
+   "consulta": "https://md.jpf.go.jp/userfiles/file/2022/Nihongo/IRODORI%20PDF/02.-%205%20Y_howto_es.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-015",
+   "consulta": "https://gogonihon.com/es/blog/recursos-gratuitos-en-japones/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-016",
+   "consulta": "https://gogonihon.com/wp-content/uploads/2026/07/hiragana_booklet.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-017",
+   "consulta": "https://www.nippon.com/es/articles/-/37186",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-018",
+   "consulta": "guía de japonés Tae Kim traducción español hiragana katakana",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://guidetojapanese.org/learn/?p=625",
+    "https://www.sites.google.com/view/jap4all",
+    "https://guidetojapanese.org/learn/",
+    "https://guidetojapanese.org/",
+    "https://www.mext.go.jp/a_menu/nihongo_kyoiku/kyoiku/handbook/pdf/sp_zensho.pdf",
+    "https://www.mext.go.jp/a_menu/nihongo_kyoiku/kyoiku/handbook/pdf/sp_03.pdf",
+    "https://www.iberlibro.com/9781495238963/Guide-Japanese-Grammar-approach-learning-1495238962/plp",
+    "https://es.scribd.com/document/809374122/KISO2",
+    "https://skdesu.com/es/tak-kim-gramatica-guia-japones/",
+    "https://guidetojapanese.org/learn/author/tae-kim/page/16",
+    "https://es.scribd.com/document/603307627/Cosas",
+    "https://skdesu.com/en/tak-kim-grammar-guide-japanese/",
+    "https://japonismo.com/blog/guia-para-aprender-japones-y-estudiar-como-autodidacta",
+    "https://www.pref.saitama.lg.jp/documents/148395/ayatomusashi-nichi-2.pdf",
+    "https://www.eumed.net/rev/japon/04/iij.pdf"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "hiragana todas las filas orden de trazos pronunciación español clase japonés para principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=5Pfth6qLiK4",
+    "https://www.youtube.com/watch?v=-Hx_msng2J8",
+    "https://www.youtube.com/watch?v=-dzY-Kj27Z0",
+    "https://www.youtube.com/watch?v=s2YOw6CTlbA",
+    "https://www.youtube.com/watch?v=ZPV5xVi7dfs",
+    "https://www.youtube.com/watch?v=winT1x0gv6s",
+    "https://www.youtube.com/watch?v=Dw5no0B5oYM",
+    "https://www.youtube.com/watch?v=KHdW3LkrfAQ",
+    "https://www.youtube.com/watch?v=moXQq-29b7Q",
+    "https://www.youtube.com/watch?v=FnQM8o3eZxY"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "Japonés con Lily Versión ESPAÑOLA Cómo se escribe Hiragana 1",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLsqoQIhNfxGNXg-zUkaJCcch7eTOD3_ii",
+    "https://www.youtube.com/watch?v=qKKzvogUof4",
+    "https://www.youtube.com/watch?v=-DFBOe-Tdb8",
+    "https://www.youtube.com/watch?v=winT1x0gv6s",
+    "https://www.youtube.com/watch?v=NsFDGn9NxXY",
+    "https://www.youtube.com/watch?v=zVaY7gNNkHI",
+    "https://www.youtube.com/watch?v=oXNkT4nqK-Y",
+    "https://www.youtube.com/watch?v=FOMumWDET4g",
+    "https://www.youtube.com/watch?v=0nO1v9JTx4A",
+    "https://www.youtube.com/shorts/VtfovvAmUME"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "Paso 2 para LEER y ESCRIBIR en JAPONÉS: Katakana",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=FRUQRl0RRG0",
+    "https://www.youtube.com/watch?v=UXd2b2a2ocU",
+    "https://www.youtube.com/watch?v=UxofF5V6FkM",
+    "https://www.youtube.com/watch?v=AgiK0O6sGWM",
+    "https://www.youtube.com/watch?v=fXmhAR1rIJk",
+    "https://www.youtube.com/watch?v=U73euFwlN5g",
+    "https://www.youtube.com/watch?v=9CwDhXnG79Y",
+    "https://www.youtube.com/watch?v=yBuD-1KHqHM",
+    "https://www.youtube.com/watch?v=URtQWQ1BJxY",
+    "https://www.youtube.com/watch?v=lf48YdkVUuE"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "katakana palabras extranjeras ティ ファ ー vocal larga katakana extendido explicación español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=A60_rYcbx6k",
+    "https://www.youtube.com/watch?v=MPe-HeJAchE",
+    "https://www.youtube.com/watch?v=KlHJTKJy3rk",
+    "https://www.youtube.com/watch?v=9MJAPR4CnlY",
+    "https://www.youtube.com/watch?v=e-yy2-s3QOM",
+    "https://www.youtube.com/watch?v=Rlsd1U_SGJY",
+    "https://www.youtube.com/watch?v=Aza2mjFlnY0",
+    "https://www.youtube.com/watch?v=FMA_HcA2N6M",
+    "https://www.youtube.com/watch?v=Yr1lv682ICw",
+    "https://www.youtube.com/watch?v=c_J_h9-0Pb0"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "https://www3.nhk.or.jp/nhkworld/lesson/es/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-024",
+   "consulta": "https://www.tofugu.com/japanese/learn-hiragana/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-025",
+   "consulta": "https://www.tofugu.com/japanese/learn-katakana/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-026",
+   "consulta": "ejercicios de hiragana con respuestas lectura de palabras japonés principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://cursa.app/es/ejercicios/japones-es/habilidades-de-hiragana-para-principiantes",
+    "https://www.nippon.com/es/articles/-/37186",
+    "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/",
+    "https://iebilab.iim.nycu.edu.tw/yml/J_STORY/Bonus%20-%20Hiragana%20the%20Basics%20of%20Japanese/HIRAGANA%20Booklet.pdf",
+    "https://www.nippon.com/es/views/b05603/",
+    "https://cursa.app/es/ejercicios/japones-es",
+    "https://ocw.mit.edu/resources/res-21g-01-kana-spring-2010/hiragana",
+    "https://ling-app.com/spa/?p=1709736",
+    "https://ling-app.com/spa/blog/aprender-hiragana-con-ling/",
+    "https://cursa.app/es/pagina/practica-de-lectura-textos-sencillos",
+    "https://ecosistema.buap.mx/ecoBUAP/bitstreams/1962d64a-571a-40b0-a6d7-cfbdedfa9a14/download",
+    "https://www.mosalingua.com/es/hiragana-japones/",
+    "https://openaccess.uoc.edu/bitstream/10609/69765/4/Japon%c3%a9s%20IV%2c%20introducci%c3%b3n%20a%20la%20lengua%20y%20la%20escritura%20japonesa.pdf",
+    "https://www.pref.saitama.lg.jp/documents/148395/ayatomusashi-nichi-2.pdf",
+    "https://openaccess.uoc.edu/bitstream/10609/79969/1/Japon%c3%a9s%20A1.1.pdf",
+    "https://www.mindomax.com/es/hiragana-es"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "comodigo.com.mx hiragana silabario japonés tabla pronunciación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.mosalingua.com/es/hiragana-japones/",
+    "https://www.mindomax.com/es/hiragana-es",
+    "https://www.nippon.com/es/articles/-/37186",
+    "https://academia-lab.com/enciclopedia/hiragana/",
+    "https://www.nippon.com/es/views/b05603/",
+    "https://ninos.kiddle.co/Hiragana",
+    "https://is.muni.cz/el/phil/podzim2007/RLB126/um/JAPANESE_SYLLABARY_CHART_hiragana.pdf",
+    "https://es.scribd.com/document/12750861/Japanese-Languges-in-English-Table-of-Hiragana",
+    "https://www.us.emb-japan.go.jp/jicc/doc/Library/JICC_Hiragana Chart.pdf",
+    "https://academia-lab.com/enciclopedia/kana/",
+    "https://www.cl.cam.ac.uk/~fms27/goodies/fms-kana.pdf",
+    "https://rubydoc.info/gems/learn-japanese/0.9.1/Hiragana"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "test de katakana en línea gratis español sin registro puntuación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://apps.apple.com/mx/app/kanadrills/id518040286",
+    "https://apps.apple.com/ve/app/kanadrills/id518040286",
+    "https://apps.apple.com/pe/app/kanadrills/id518040286",
+    "https://www.gyanmirai.com/tools/katakana-test",
+    "https://www.tofugu.com/japanese-learning-resources-database/kanatest/",
+    "https://www.sporcle.com/games/Galer/kana-test",
+    "https://www.linguajunkie.com/hiragana-katakana-practice-game-test",
+    "https://apps.apple.com/pt/app/write-katakana/id600495545",
+    "https://community.linuxmint.com/software/view/kanatest",
+    "https://apps.apple.com/hn/app/katakana-memory-hint-idn/id1037727111",
+    "https://marshallyin.com/courses/katakana-course/lessons/katakana-test/",
+    "https://minato-jf.jp/CourseDetail/Index/KC23_KTKS_A100_EN01",
+    "https://minato-jf.jp/CourseDetail/Index/KC25_KTKS_A100_EN01",
+    "https://motoko.itch.io/lets-go-katakana",
+    "https://apps.graphtochart.com/quiz-katakana-seion/",
+    "https://www.thejapanesepage.com/?p=85284",
+    "https://tofugu.com/japanese/tofugu-learn-kana-quiz"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-030",
+   "consulta": "https://www.mindomax.com/es/hiragana-es",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-031",
+   "consulta": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/katakana/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-032",
+   "consulta": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/hiragana-voiced-and-semi-voiced-sounds/",
+    "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/hiragana-consonant-y-vowel-syllabic-n/",
+    "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/hiragana-double-vowels-and-double-consonants/",
+    "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/hiragana-how-to-write-sentences/"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "Hanami Dc Curso de Japonés Hiragana sesión dakuten yoon sonidos contraídos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=OISpOc0FuAA",
+    "https://www.youtube.com/watch?v=_vfYEWUwu3w",
+    "https://www.youtube.com/watch?v=DXAMxXBbLLo&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=qo3s_l5XURs",
+    "https://www.youtube.com/watch?v=f4JqvUz9QOU",
+    "https://www.youtube.com/watch?v=2pXxQF9Fyvs",
+    "https://www.youtube.com/watch?v=Br4qlD8S-nM",
+    "https://www.youtube.com/watch?v=Y-9S6jCOd9Y",
+    "https://www.youtube.com/watch?v=7j8Ccdb55Yc",
+    "https://www.youtube.com/watch?v=b2fLwA5VTp4"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "hiragana dakuten handakuten yoon っ pequeña sonidos combinados explicación japonés español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=OISpOc0FuAA",
+    "https://www.youtube.com/watch?v=2pXxQF9Fyvs",
+    "https://www.youtube.com/watch?v=tx2tu7UGb4I",
+    "https://www.youtube.com/watch?v=vMiABP7z690",
+    "https://www.youtube.com/watch?v=y12O_GNFhjg",
+    "https://www.youtube.com/watch?v=Jk4oVmrHp-A",
+    "https://www.youtube.com/watch?v=f4JqvUz9QOU",
+    "https://www.youtube.com/watch?v=NyeuO_DaPhE",
+    "https://m.youtube.com/watch?v=Y-9S6jCOd9Y",
+    "https://www.youtube.com/watch?v=FvzbsZXmTbA"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "https://es.wikipedia.org/wiki/Hiragana",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-036",
+   "consulta": "https://es.wikipedia.org/wiki/Katakana",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-037",
+   "consulta": "commons.wikimedia.org Category Handwritten katakana own work file",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://commons.wikimedia.org/wiki/File:Katakana_letter_I.svg",
+    "https://commons.wikimedia.org/wiki/File:Katakana_letter_Wo.svg",
+    "https://commons.wikimedia.org/wiki/File:Katakana_obsolete_wu.svg",
+    "https://commons.wikimedia.org/wiki/File:Katakana_letter_Ta.svg",
+    "https://commons.wikimedia.org/wiki/File:Katakana_letter_Hi.svg",
+    "https://commons.wikimedia.org/wiki/File:Katakana_letter_Wi.svg",
+    "https://commons.wikimedia.org/wiki/File:Katakana_letter_Ki.svg",
+    "https://commons.wikimedia.org/wiki/File:Katakana_letter_Ko.svg",
+    "https://commons.wikimedia.org/wiki/File:Katakana_letter_Mi.svg",
+    "https://commons.wikimedia.org/wiki/File:Katakana_digraph_Koto.svg"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "Commons:Subir archivos Asistente de carga Wikimedia Commons guía primeros pasos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://commons.wikimedia.org/wiki/Commons:First_steps/Uploading_files/es",
+    "https://commons.wikimedia.org/wiki/Commons:Primeros_pasos/Formulario_de_subida",
+    "https://commons.wikimedia.org/wiki/Commons:Bienvenido",
+    "https://commons.wikimedia.org/wiki/Commons:Moving_files_to_Commons/es",
+    "https://commons.wikimedia.org/wiki/Commons:Upload_Wizard/es",
+    "https://commons.wikimedia.org/wiki/Commons:Marcas_de_derechos_de_autordeed.es",
+    "https://commons.wikimedia.org/wiki/Commons:Primi_passi/Caricamento_file",
+    "https://commons.wikimedia.org/wiki/User:Magnus_Manske/Commonshelper_interface/Help_es",
+    "https://commons.wikimedia.org/wiki/User:Magnus_Manske/Commonshelper_interface/Help_it",
+    "https://commons.wikimedia.org/wiki/Commons:First_steps/Uploading_files/szl"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "Category:Japanese handwriting Wikimedia Commons hiragana handwritten photo own work",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://commons.wikimedia.org/wiki/Category:Japanese_writing",
+    "https://commons.wikimedia.org/wiki/Category:Hiragana",
+    "https://www.wikipedia.com/wiki/Hiragana",
+    "https://en.wikipedia.com/wiki/Hiragana",
+    "https://download.osmand.net/wiki/Category:Japanese_writing",
+    "https://download.osmand.net/wiki/File:Table_hiragana.svg",
+    "https://snl.no/hiragana",
+    "https://fr.vikidia.org/wiki/Hiraganas",
+    "https://Www.wikipedia.org/wiki/Japanese_script",
+    "https://www.education.vic.gov.au/languagesonline/japanese/topic_06/resources/hiragana_strokeorder.pdf",
+    "https://en.wikibooks.org/wiki/Japanese/Kana",
+    "https://g.co/kg/m/03l9y",
+    "https://github.com/ScaerieTale/no-copyright-hiragana-katakana",
+    "https://wikipedia.com/wiki/Japanese_letter",
+    "https://en.wikipedia.com/wiki/File:Beschrijving_van_Japan_-_ABC_(cropped).jpg",
+    "https://www.britannica.com/topic/hiragana",
+    "https://wikipedia.com/wiki/Category:Japanese_writing_system"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "Wikimedia Commons Category Japanese-language signs in Mexico katakana signboard photo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://en.wikipedia.com/wiki/Japantown",
+    "https://wikiwand.com/en/articles/Japantown",
+    "https://download.osmand.net/wiki/Category:Japanese-language_signs_in_the_United_States",
+    "https://cavac.at/cavacopedia/JapanTown",
+    "https://EN.wikipedia.com/wiki/Japanese_community_of_Mexico_City",
+    "https://ddr.densho.org/ddr-densho-56-213-mezzanine-82444d1497/",
+    "https://ddr.densho.org/ddr-densho-56-213-mezzanine-6d7f43e2dc/",
+    "https://commons.wikipedia.com/wiki/Category:Katakana",
+    "https://download.osmand.net/wiki/File:Embassy_of_Japan_in_Mex._city.JPG",
+    "https://en.Wikipedia.com/wiki/Katakana",
+    "https://Www.Wikipedia.org/wiki/Category:Japan%E2%80%93Mexico_relations",
+    "https://www.dlsu.edu.ph/wp-content/uploads/pdf/research/journals/apssr/2022-september-vol22/ra-6.pdf",
+    "https://mexiconewsdaily.com/japan/6-similarities-mexico-japan",
+    "https://cambridge.org/core/services/aop-cambridge-core/content/view/6D04811ACE6ADBC2F400EDFC6470826D/S0266078424000142a.pdf/english_signage_shaping_tokyos_mosaic_cityscape.pdf",
+    "https://hdu.repo.nii.ac.jp/record/210/files/%E5%A7%AB%E8%B7%AF%E7%8D%A8%E5%8D%94%E5%A4%A7%E5%AD%A6%E5%9B%BD%E9%9A%9B%E8%A8%80%E8%AA%9E%E6%96%87%E5%8C%96%E8%AB%96%E9%9B%86_4_Greisamer.pdf",
+    "https://hiraganatimes.com/?p=1744"
+   ]
+  },
+  {
+   "id": "q-041",
+   "consulta": "Hanami Dc Curso de Japonés Hiragana Sílabas Hiragana serie rosa",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=ZLbBnlbU5vA",
+    "https://www.youtube.com/shorts/7EUm9NaWl1Q",
+    "https://www.youtube.com/shorts/NLV5LzMKDKA",
+    "https://www.youtube.com/shorts/Z5QwI6J-cKc",
+    "https://www.youtube.com/shorts/LAKF94kANnM",
+    "https://www.youtube.com/shorts/ccrQU-mhTq0",
+    "https://www.youtube.com/shorts/5Khs_dbxLNk",
+    "https://www.youtube.com/shorts/6gnF4_SjwU8",
+    "https://www.youtube.com/shorts/xMBlqT9xmeg",
+    "https://www.youtube.com/shorts/wkSRiizogxI"
+   ]
+  },
+  {
+   "id": "q-042",
+   "consulta": "Curso de Japonés Hanami Dc Hiragana Sílabas K S T N H M Y R W Hiragana completo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=ZLbBnlbU5vA",
+    "https://www.youtube.com/shorts/7EUm9NaWl1Q",
+    "https://www.youtube.com/watch?v=bsOXhqkcBh4",
+    "https://www.youtube.com/watch?v=1aA4X68GORk",
+    "https://www.youtube.com/watch?v=5rd0i4yW3hE",
+    "https://www.youtube.com/watch?v=ZWQLNV6nryE",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=BhJSdwRFvLg",
+    "https://www.youtube.com/watch?v=I9K7ZKoTLMg",
+    "https://www.youtube.com/watch?v=Gh0wPwB6Jfs",
+    "https://www.youtube.com/watch?v=s5A6UcgAxEQ"
+   ]
+  },
+  {
+   "id": "q-043",
+   "consulta": "Japón con Sora TODO KATAKANA COMPLETO aprende a pronunciarlo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=PuvURn4bYlo",
+    "https://www.youtube.com/watch?v=fXmhAR1rIJk",
+    "https://www.youtube.com/watch?v=FtlSQ-q5Fbc",
+    "https://www.youtube.com/watch?v=hO6Oow6L9cY",
+    "https://www.youtube.com/watch?v=PGJ7JWSgst0",
+    "https://www.youtube.com/watch?v=DV8DPSBXTAU",
+    "https://www.youtube.com/watch?v=QvjbDHUQcpI",
+    "https://www.youtube.com/watch?v=ix1BhO60Qyk",
+    "https://www.youtube.com/watch?v=EKE3l2Qq338",
+    "https://www.youtube.com/watch?v=thdZT1n_R6Y"
+   ]
+  },
+  {
+   "id": "q-044",
+   "consulta": "palabras en katakana de México tacos tequila chocolate cómo se escriben en japonés",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://themanual.com/?p=109860",
+    "https://themanual.com/food-and-drink/japanese-mexican-food-casa-de-sarasa",
+    "https://autoreserve.com/de/restaurants/hjSS6aw3FXDZAmPUyVed",
+    "https://www.timeout.com/tokyo/restaurants/best-tacos-and-tortillas-in-tokyo",
+    "https://livejapan.com/en/article-a0000464",
+    "https://www.timeout.com/tokyo/restaurants/where-to-eat-mexican-food-in-tokyo",
+    "https://autoreserve.com/en/restaurants/hjSS6aw3FXDZAmPUyVed",
+    "https://autoreserve.com/it/restaurants/hjSS6aw3FXDZAmPUyVed",
+    "https://autoreserve.com/es/restaurants/nrUDjueRx4RMrgVkUWZ2",
+    "https://autoreserve.com/es/restaurants/68JbSgUtUP79YXyfCZoP",
+    "https://autoreserve.com/es/restaurants/3FQUwCXRZSJLMmFtUdPf",
+    "https://autoreserve.com/es/restaurants/u1Mx96CB7qjkmHDkYfP6",
+    "https://livejapan.com/id/article-a0000464/",
+    "https://savvytokyo.com/?p=36683",
+    "https://autoreserve.com/en/restaurants/UX71cAxoPoEj9rggU2F4",
+    "https://www.patrontequila.com/stories/2016-08/mini-pairing-series-tacos.html"
+   ]
+  },
+  {
+   "id": "q-045",
+   "consulta": "Curso de Japonés - S1 - Tipos de escritura Hiragana Katakana Kanji Hanami Dc",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=_c4Nd3haenY",
+    "https://www.youtube.com/watch?v=0nO1v9JTx4A",
+    "https://youtube.com/watch?pp=ygUII2hpcmFnYW4%3D&v=R9QI-2cZa6A",
+    "https://www.youtube.com/watch?v=QuwyeIon0Gg",
+    "https://www.youtube.com/watch?v=R9QI-2cZa6A",
+    "https://www.youtube.com/watch?v=lM_wzUNoTPQ",
+    "https://youtube.com/watch?amp=&amp=&amp=&autoplay=1&rel=0&showinfo=0&v=F9x_qeI3yZs",
+    "https://youtube.com/watch?pp=ygUWI2thbmppa2F0YWthbmFoaXJhZ2FuYQ%3D%3D&v=1aR5uVVkJCU",
+    "https://www.youtube.com/watch?v=bsOXhqkcBh4",
+    "https://www.youtube.com/watch?v=I7FDI9Mo8nc"
+   ]
+  },
+  {
+   "id": "q-046",
+   "consulta": "Curso de Japonés S2 Vocales en Hiragana Primeras palabras",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ksh0dZULU6s",
+    "https://www.youtube.com/watch?v=7_yZhHYaGCw",
+    "https://www.youtube.com/watch?v=95DzMb9DEq0",
+    "https://www.youtube.com/watch?v=mRSl2SJ_TpU",
+    "https://www.youtube.com/watch?v=aIah3f1vdmw",
+    "https://www.youtube.com/watch?v=FIWCzJl6TYw",
+    "https://www.youtube.com/watch?v=dD5dQ9RPnCc",
+    "https://www.youtube.com/watch?v=DPRMpIBk2Ag",
+    "https://www.youtube.com/watch?v=0sHkaHwi1UI",
+    "https://www.youtube.com/watch?v=7IQ-bpHs29Y"
+   ]
+  },
+  {
+   "id": "q-047",
+   "consulta": "Curso de Japonés S3 Cambio de Sonido Tenten Maru Sílabas K y G",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=7ETE9AwjlsQ",
+    "https://m.youtube.com/watch?v=ZLbBnlbU5vA",
+    "https://www.youtube.com/watch?v=EEzkm_WB_Eo",
+    "https://www.youtube.com/watch?v=ywuBjCCoSAI",
+    "https://www.youtube.com/watch?v=VDIP9LIgiOk",
+    "https://www.youtube.com/watch?v=l43jg3E0sEQ",
+    "https://www.youtube.com/watch?v=BkvGlKbpHPY",
+    "https://www.youtube.com/watch?v=UXd2b2a2ocU",
+    "https://www.youtube.com/watch?v=nNiVJEUd-xQ",
+    "https://www.youtube.com/watch?v=xpzpbuFHVVU"
+   ]
+  },
+  {
+   "id": "q-048",
+   "consulta": "Hiragana Wikipedia la enciclopedia libre silabario japonés",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Silabario_japones",
+    "https://es.wikipedia.org/wiki/Escritura_japonesa",
+    "https://es.wikipedia.org/wiki/%E3%81%B2",
+    "https://es.wikipedia.org/wiki/%E3%82%88",
+    "https://es.wikipedia.org/wiki/%E3%81%8B",
+    "https://es.wikipedia.org/wiki/%E3%81%97",
+    "https://es.wikipedia.org/wiki/%E3%83%AD",
+    "https://es.wikipedia.org/wiki/%E3%81%A4",
+    "https://es.wikipedia.org/wiki/%E3%82%8F",
+    "https://es.wikipedia.org/wiki/%E3%83%9B"
+   ]
+  },
+  {
+   "id": "q-049",
+   "consulta": "Katakana Wikipedia la enciclopedia libre silabario extranjerismos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Escritura_japonesa",
+    "https://es.wikipedia.org/wiki/Transliteraci%C3%B3n_en_caracteres_chinos",
+    "https://es.wikipedia.org/wiki/Alfabeto_fon%C3%A9tico_japon%C3%A9s",
+    "https://es.wikipedia.org/wiki/%E3%82%89",
+    "https://es.wikipedia.org/wiki/%E3%81%86",
+    "https://es.wikipedia.org/wiki/Ayuda:Idioma_japon%C3%A9s",
+    "https://es.wikipedia.org/wiki/Ateji",
+    "https://es.wikipedia.org/wiki/%E3%82%90",
+    "https://es.wikipedia.org/wiki/Idiomas_de_Jap%C3%B3n",
+    "https://es.wikipedia.org/wiki/Caracteres_japoneses"
+   ]
+  },
+  {
+   "id": "q-050",
+   "consulta": "Tofugu Learn Hiragana the ultimate guide mnemonics",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.tofugu.com/japanese/learn-hiragana/",
+    "https://www.tofugu.com/japanese/best-hiragana-and-katakana-learning-resources/",
+    "https://www.tofugu.com/japanese/hiragana-mnemonics-chart/",
+    "https://www.tofugu.com/japanese/learn-hiragana-book-pdf/",
+    "https://files.tofugu.com/articles/japanese/2022-07-05-learn-hiragana-book-pdf/tofugu-learn-hiragana-book.pdf",
+    "https://www.tofugu.com/japanese-learning-resources-database/tofugus-learn-hiragana-katakana-books/",
+    "https://www.tofugu.com/japanese/hiragana-chart/",
+    "https://www.tofugu.com/learn-japanese/",
+    "https://files.tofugu.com/articles/japanese/2016-04-05-hiragana-chart/waterford-hiragana-mnemonics-chart.pdf"
+   ]
+  },
+  {
+   "id": "q-051",
+   "consulta": "Tofugu Learn Katakana the ultimate guide",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.tofugu.com/japanese/learn-katakana/",
+    "https://www.tofugu.com/japanese/learn-katakana-book-pdf/",
+    "https://www.tofugu.com/japanese/best-hiragana-and-katakana-learning-resources/",
+    "https://files.tofugu.com/articles/japanese/2022-08-23-learn-katakana-book-pdf/learn-katakana-book-by-tofugu.pdf",
+    "https://www.tofugu.com/japanese-learning-resources-database/tofugus-learn-hiragana-katakana-books/",
+    "https://www.tofugu.com/",
+    "https://www.tofugu.com/japanese/",
+    "https://www.tofugu.com/japanese/katakana-chart/",
+    "https://www.tofugu.com/archive/"
+   ]
+  },
+  {
+   "id": "q-052",
+   "consulta": "https://es.wikipedia.org/wiki/Silabario_japones",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-053",
+   "consulta": "hiragana \"Consonantes dobles o geminadas\" \"Vocales largas\" diptongos nigori silabario",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Ayuda:Idioma_japon%C3%A9s",
+    "https://es.wikipedia.org/wiki/Lengua_japonesa",
+    "https://es.wikipedia.org/wiki/R%C5%8Dmaji",
+    "https://es.wikipedia.org/wiki/Romanizaci%C3%B3n_Hepburn",
+    "https://es.wikipedia.org/wiki/Japon%C3%A9s_antiguo",
+    "https://es.wikipedia.org/wiki/Idioma_let%C3%B3n",
+    "https://es.wikipedia.org/wiki/Lengua_ligur",
+    "https://es.wikipedia.org/wiki/Cantidad_sil%C3%A1bica",
+    "https://es.wikipedia.org/wiki/Kanamoji",
+    "https://es.wikipedia.org/wiki/Alfabeto_coreano"
+   ]
+  },
+  {
+   "id": "q-054",
+   "consulta": "katakana \"Transcripción de rōmaji a katakana\" \"Nuevos sonidos incorporados\" extranjerismos tokushon",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/R%C5%8Dmaji",
+    "https://es.wikipedia.org/wiki/Escritura_japonesa",
+    "https://es.wikipedia.org/wiki/Sistema_Poliv%C3%A1nov",
+    "https://es.wikipedia.org/wiki/%E3%82%93",
+    "https://es.wikipedia.org/wiki/%E3%82%92",
+    "https://es.wikipedia.org/wiki/%E3%81%86",
+    "https://es.wikipedia.org/wiki/%E3%81%82",
+    "https://es.wikipedia.org/wiki/%E3%81%AD",
+    "https://es.wikipedia.org/wiki/Alfabeto_japones",
+    "https://es.wikipedia.org/wiki/Handakuten"
+   ]
+  },
+  {
+   "id": "q-055",
+   "consulta": "https://es.wikipedia.org/wiki/Ayuda:Idioma_japon%C3%A9s",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-056",
+   "consulta": "https://es.wikipedia.org/wiki/Silabario_japones",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://es.wikipedia.org/wiki/Hiragana",
+    "https://es.wikipedia.org/wiki/Katakana",
+    "https://es.wikipedia.org/wiki/Dakuten",
+    "https://es.wikipedia.org/wiki/Sokuon"
+   ]
+  },
+  {
+   "id": "q-057",
+   "consulta": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/hiragana-voiced-and-semi-voiced-sounds/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-058",
+   "consulta": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/hiragana-consonant-y-vowel-syllabic-n/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-059",
+   "consulta": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/hiragana-double-vowels-and-double-consonants/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-060",
+   "consulta": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/hiragana-how-to-write-sentences/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-061",
+   "consulta": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/katakana/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-062",
+   "consulta": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/katakana/katakana-recognition-exercise/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-063",
+   "consulta": "タコス Wikipedia メキシコ料理 トルティーヤ",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ja.wikipedia.org/wiki/%E3%82%BF%E3%82%B3%E3%82%B9",
+    "https://ja.wikipedia.org/wiki/%E3%83%88%E3%83%AB%E3%83%86%E3%82%A3%E3%83%BC%E3%83%A4",
+    "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%82%AD%E3%82%B7%E3%82%B3%E6%96%99%E7%90%86",
+    "https://ja.wikipedia.org/wiki/%E3%82%BF%E3%83%90%E3%82%B9%E3%82%B3%E6%96%99%E7%90%86",
+    "https://ja.wikipedia.org/wiki/%E3%83%86%E3%82%AF%E3%82%B9%E3%83%BB%E3%83%A1%E3%82%AF%E3%82%B9%E6%96%99%E7%90%86",
+    "https://ja.wikipedia.org/wiki/%E3%83%81%E3%83%AA%E3%82%BF%E3%82%B3%E3%82%B9",
+    "https://ja.wikipedia.org/wiki/%E3%83%9E%E3%82%B5",
+    "https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%83%92%E3%83%BC%E3%82%BF",
+    "https://ja.wikipedia.org/wiki/%E3%82%BF%E3%82%B3%E3%83%81%E3%83%A5%E3%83%BC%E3%82%BA%E3%83%87%E3%83%BC",
+    "https://ja.wikipedia.org/wiki/%E3%82%BF%E3%82%B3%E3%83%A9%E3%82%A4%E3%82%B9"
+   ]
+  },
+  {
+   "id": "q-064",
+   "consulta": "テキーラ Wikipedia メキシコ 蒸留酒 アガベ",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ja.wikipedia.org/wiki/%E3%83%86%E3%82%AD%E3%83%BC%E3%83%A9",
+    "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%82%B9%E3%82%AB%E3%83%AB",
+    "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%AC%E3%83%99%E3%82%B7%E3%83%AD%E3%83%83%E3%83%97",
+    "https://ja.wikipedia.org/wiki/%E3%83%AA%E3%83%A5%E3%82%A6%E3%82%BC%E3%83%84%E3%83%A9%E3%83%B3",
+    "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%AC%E3%83%83%E3%83%86",
+    "https://ja.wikipedia.org/wiki/%E3%83%97%E3%83%AB%E3%82%B1",
+    "https://ja.wikipedia.org/wiki/%E3%83%9E%E3%83%AB%E3%82%AC%E3%83%AA%E3%83%BC%E3%82%BF",
+    "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%82%AD%E3%82%B7%E3%82%B3%E6%96%99%E7%90%86",
+    "https://ja.wikipedia.org/wiki/%E3%83%95%E3%83%AC%E3%83%B3%E3%83%81%E3%83%BB%E3%82%AB%E3%82%AF%E3%82%BF%E3%82%B9",
+    "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%82%AD%E3%82%B7%E3%82%B3%E5%90%88%E8%A1%86%E5%9B%BD"
+   ]
+  },
+  {
+   "id": "q-065",
+   "consulta": "free certificate hiragana katakana course completion badge no cost",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.reed.co.uk/courses/languages-japanese-reading-and-writing/95460",
+    "https://alison.com/verify/4a9c165155",
+    "https://alison.com/verify/2d9c7fc5b4",
+    "https://www.reed.co.uk/courses/japanese-language-course-level-1-2-3/210912",
+    "https://www.reed.co.uk/courses/japanese-for-beginners-basic-grammar-and-vocabulary/488666",
+    "https://alison.com/verify/9aa239c515",
+    "https://alison.com/verify/8fb1c019fb",
+    "https://cursa.app/en/free-course/japanese-djg",
+    "https://classcentral.com/subject/hiragana?page=2",
+    "https://www.onlinecoursereport.com/?p=39324",
+    "https://cursa.app/en/free-course/japanese-for-beginners-marugoto-a1-starter-hiragana-introductions-and-food-basics-fedg",
+    "https://cursa.app/en/free-course/basic-japanese-lessons-chcb",
+    "https://cursa.app/en/free-ebook/basic-level-japanese-course",
+    "https://www.udemy.com/course/japanese-from-zero-all-lessons-jlpt-n5/"
+   ]
+  },
+  {
+   "id": "q-066",
+   "consulta": "https://ja.wikipedia.org/wiki/%E3%82%BF%E3%82%B3%E3%82%B9",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-067",
+   "consulta": "https://ja.wikipedia.org/wiki/%E3%83%86%E3%82%AD%E3%83%BC%E3%83%A9",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-068",
+   "consulta": "https://ja.wikipedia.org/wiki/%E3%83%88%E3%83%AB%E3%83%86%E3%82%A3%E3%83%BC%E3%83%A4",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-069",
+   "consulta": "lección hiragana fila か き く け こ cómo se escribe orden de trazos palabras de ejemplo curso japonés gratis",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.mosalingua.com/es/hiragana-japones/",
+    "https://www.nippon.com/es/views/b05603/",
+    "https://www.tofugu.com/japanese/learn-hiragana/",
+    "https://ling-app.com/spa/blog/aprender-hiragana-con-ling/",
+    "https://ling-app.com/spa/?p=1709736",
+    "https://laits.utexas.edu:443/japanese/joshu/kana/hiragana/tables/pdf/a_no_mid.pdf",
+    "https://laits.utexas.edu:443/japanese/joshu/kana/hiragana/tables/pdf/a_po_small_hor.pdf",
+    "https://web.mit.edu/21f.504/www/hiragana.html",
+    "https://files.tofugu.com/articles/japanese/2022-07-05-learn-hiragana-book-pdf/tofugu-learn-hiragana-book.pdf"
+   ]
+  },
+  {
+   "id": "q-070",
+   "consulta": "Japanese For Busy People OR Marugoto OR Irodori hiragana lesson free Japan Foundation Spanish hiragana katakana learn",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.denver.us.emb-japan.go.jp/itpr_en/jfe_learning_en.html",
+    "https://sydney.jpf.go.jp/language/for-learners/free-japanese-learning-resources",
+    "https://sydney.jpf.go.jp/?p=32750",
+    "https://www.jpf.go.jp/e/project/japanese/education/resource/",
+    "https://www.jpf.go.jp/e/project/japanese/education/resource/dl/resource_pamphlet2025e.pdf",
+    "https://www.jpf.go.jp/e/project/japanese/education/resource/index.html",
+    "https://www.be.emb-japan.go.jp/itpr_en/culture_language.html",
+    "https://www.gt.emb-japan.go.jp/eLearning2019.PDF",
+    "https://www.jpf.go.jp/e/project/japanese/teach/tsushin/news/202211.html",
+    "https://www.jpf.go.jp/e/project/japanese/education/resource/dl/resource_list_r7_e.pdf",
+    "https://www.us.emb-japan.go.jp/itpr_en/learn_japanese_language.html",
+    "https://tr.jpf.go.jp/language/resources/student",
+    "https://www.jflalc.org/jle-learners-resources.php",
+    "https://jfmo.org.ph/for_nihongo_teachers/page-1-1/",
+    "https://www.jpf.go.jp/j/project/japanese/education/resource/pr_material/pdf/2204_pr_summary_e.pdf",
+    "https://www.uab.edu/cas/languages/japanese/japanese-language-resources",
+    "https://docs.google.com/document/d/1PPq_XIbLIronN4GZ72U0iCYougsDTK_a23aPfO2QUH4/export?format=pdf",
+    "https://jpf.org.uk/news.view.php?id=376",
+    "https://jfmo.org.ph/for_nihongo_learners/hiragana-katakana-educational-tool/"
+   ]
+  },
+  {
+   "id": "q-071",
+   "consulta": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/resources/mitres_21g_01s10_h8/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-072",
+   "consulta": "Curso de Japonés S10 Diptongos Parte 1 Hiragana Hanami Dc kya kyu kyo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Qvokor2qzQ0",
+    "https://m.youtube.com/watch?v=ZLbBnlbU5vA",
+    "https://www.youtube.com/user/HanamiDc",
+    "https://www.youtube.com/watch?v=AsbU6qyNoa0",
+    "https://www.youtube.com/watch?v=SbMExyuat-A",
+    "https://www.youtube.com/watch?v=YchJzlJekSc",
+    "https://www.youtube.com/watch?v=m41gnmGNBTQ",
+    "https://www.youtube.com/watch?v=TziQlo2MDJ4",
+    "https://www.youtube.com/shorts/masuUOF2riI",
+    "https://www.youtube.com/watch?v=kEK8wOipDrc"
+   ]
+  },
+  {
+   "id": "q-073",
+   "consulta": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-074",
+   "consulta": "File handwritten katakana hiragana practice sheet jpg own work learner Commons",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://commons.wikimedia.org/wiki/File:Japanese_Kana_Mnemonic_Chart.png",
+    "https://commons.wikimedia.org/wiki/File:Kana_table_(pdf).pdf",
+    "https://commons.wikimedia.org/wiki/Category:Unicode_Kana",
+    "https://commons.wikimedia.org/wiki/File:FontTest_Hiragana_Katakana_(TakaoMincho).svg",
+    "https://commons.wikimedia.org/wiki/File:Hiragana-Katakana-Gojuuon.jpg",
+    "https://commons.wikimedia.org/wiki/File:FontTest_Hiragana_Katakana_(IPAMincho).svg",
+    "https://commons.wikimedia.org/wiki/File:Hiragana-Katakana-Romanization.JPG",
+    "https://commons.wikimedia.org/wiki/Katakana",
+    "https://commons.wikimedia.org/wiki/File:Kana_chart_1.png",
+    "https://commons.wikimedia.org/wiki/File:FontTest_Hiragana_Katakana_(VL_Gothic).svg"
+   ]
+  },
+  {
+   "id": "q-075",
+   "consulta": "Japanese katakana vocabulary list github repository beginner notes kana practice README",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://github.com/naghim/Awesome-Japanese-Study-Materials",
+    "https://github.com/topics/katakana?l=html&utf8=%E2%9C%93",
+    "https://gist.github.com/mdzhang/53b362cadebf2785ca43",
+    "https://github.com/atesoe/atesoe.github.io",
+    "https://github.com/tanveeriykyk-ux/japanese-study",
+    "https://github.com/donkuri/japanese-resources",
+    "https://github.com/biggzlar/plain_kana",
+    "https://github.com/Wizcorp/japanese-dev-lingo",
+    "https://github.com/topics/katakana?l=html",
+    "https://github.com/ScaerieTale/no-copyright-hiragana-katakana"
+   ]
+  },
+  {
+   "id": "q-076",
+   "consulta": "https://commons.wikimedia.org/wiki/Commons:First_steps/Uploading_files/es",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-077",
+   "consulta": "https://commons.wikimedia.org/wiki/File:Japanese_Kana_Mnemonic_Chart.png",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-078",
+   "consulta": "GitHub Docs Creating an account on GitHub",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github",
+    "https://docs.github.com/en/get-started/onboarding/getting-started-with-your-github-account",
+    "https://docs.github.com/api/article/body?pathname=%2Fen%2Fget-started%2Fstart-your-journey%2Fcreating-an-account-on-github",
+    "https://docs.github.com/en/enterprise-server@3.20/account-and-profile/how-tos/account-management/creating-an-account-on-github",
+    "https://docs.github.com/es/account-and-profile/how-tos/account-management/creating-an-account-on-github?apiVersion=2022-11-28",
+    "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts",
+    "https://docs.github.com/en/account-and-profile/how-tos/account-management",
+    "https://docs.github.com/en/enterprise-server@3.19/get-started/onboarding/getting-started-with-your-github-account",
+    "https://docs.github.com/en/get-started/start-your-journey/setting-up-your-profile",
+    "https://docs.github.com/en/get-started"
+   ]
+  },
+  {
+   "id": "q-079",
+   "consulta": "GitHub Docs Quickstart for repositories create a repository README",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+    "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github",
+    "https://docs.github.com/get-started/quickstart/hello-world",
+    "https://docs.github.com/en/get-started/start-your-journey/creating-a-repository-for-your-project-on-github",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository",
+    "https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme",
+    "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/quickstart-for-projects",
+    "https://docs.github.com/en/get-started/learning-to-code/getting-started-with-git",
+    "https://docs.github.com/en/pages/quickstart",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories"
+   ]
+  },
+  {
+   "id": "q-080",
+   "consulta": "GitHub Docs Adding a file to a repository upload files drag and drop images",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/en/enterprise-server@3.20/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files",
+    "https://docs.github.com/en/enterprise-server@3.14/repositories/working-with-files/managing-files/adding-a-file-to-a-repository?platform=mac",
+    "https://docs.github.com/en/enterprise/2.15/user/articles/adding-a-file-to-a-repository",
+    "https://docs.github.com/en/enterprise-server@3.4/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/en/enterprise-server@3.3/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/en/repositories/working-with-files/managing-files/moving-a-file-to-a-new-location",
+    "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview",
+    "https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists"
+   ]
+  },
+  {
+   "id": "q-081",
+   "consulta": "https://docs.github.com/es/account-and-profile/how-tos/account-management/creating-an-account-on-github?apiVersion=2022-11-28",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://github.com/signup"
+   ]
+  },
+  {
+   "id": "q-082",
+   "consulta": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-083",
+   "consulta": "https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-084",
+   "consulta": "https://github.com/tanveeriykyk-ux/japanese-study",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-085",
+   "consulta": "https://github.com/atesoe/atesoe.github.io",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-086",
+   "consulta": "https://www.tofugu.com/japanese/hiragana-mnemonics-chart/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-087",
+   "consulta": "https://www.reed.co.uk/courses/languages-japanese-reading-and-writing/95460",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-088",
+   "consulta": "https://ja.wikipedia.org/wiki/%E3%83%9E%E3%83%AB%E3%82%AC%E3%83%AA%E3%83%BC%E3%82%BF",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-089",
+   "consulta": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%83%92%E3%83%BC%E3%82%BF",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-090",
+   "consulta": "https://ja.wikipedia.org/wiki/%E3%83%97%E3%83%AB%E3%82%B1",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-091",
+   "consulta": "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%82%B9%E3%82%AB%E3%83%AB",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-092",
+   "consulta": "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%82%AD%E3%82%B7%E3%82%B3%E5%90%88%E8%A1%86%E5%9B%BD",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-093",
+   "consulta": "Agregar un archivo a un repositorio GitHub Docs cargar archivos arrastrar y soltar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/es/enterprise-cloud@latest/repositories/working-with-files/managing-files/adding-a-file-to-a-repository?platform=mac",
+    "https://docs.github.com/es/enterprise-server@3.19/repositories/working-with-files/managing-files/adding-a-file-to-a-repository?platform=windows",
+    "https://docs.github.com/en/enterprise-server@3.18/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files",
+    "https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files",
+    "https://docs.github.com/en/repositories/working-with-files/managing-files/moving-a-file-to-a-new-location",
+    "https://docs.github.com/en/enterprise-server@3.4/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/en/desktop/adding-and-cloning-repositories/adding-a-repository-from-your-local-computer-to-github-desktop",
+    "https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github"
+   ]
+  },
+  {
+   "id": "q-094",
+   "consulta": "cómo crear cuenta en GitHub, crear repositorio y subir archivos desde la web tutorial principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=RGsTr0t-O30",
+    "https://www.youtube.com/watch?v=G_y6aRT7q5E",
+    "https://www.youtube.com/watch?v=xDYg8-3x1MY",
+    "https://www.youtube.com/watch?v=NBQODMbLN3Q",
+    "https://www.youtube.com/watch?v=cae7EFzd02M",
+    "https://www.youtube.com/watch?v=PLIfMdEcj_8",
+    "https://www.youtube.com/watch?v=c9aDIVi54rw",
+    "https://www.youtube.com/watch?v=ENmu9rRNPJI",
+    "https://www.youtube.com/watch?v=_xHbRmJ38M0",
+    "https://www.youtube.com/watch?v=uTo8_IZDVVk"
+   ]
+  },
+  {
+   "id": "q-095",
+   "consulta": "https://laits.utexas.edu/japanese/joshu/kana/katakana.php",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-096",
+   "consulta": "https://laits.utexas.edu:443/japanese/joshu/kana/hiragana/tables/pdf/a_no_mid.pdf",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-097",
+   "consulta": "https://laits.utexas.edu/japanese/joshu/kana/katakana.php",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-098",
+   "consulta": "https://www.laits.utexas.edu/japanese/joshu/kana/hiragana.php",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-099",
+   "consulta": "JOSHU Hiragana writing practice 1 Roomaji Hiragana answer こたえ hiragana_prac1_answer",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://laits.utexas.edu/japanese/joshu/kana/hiragana.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_506_2_roomaji_hira.php",
+    "https://laits.utexas.edu/japanese/joshu/japanizing/howto_typing_jpn.php",
+    "https://laits.utexas.edu/japanese/joshu/kanji/kanji_yookoso1.php",
+    "https://laits.utexas.edu/japanese/joshu/games_students/Kenneth_Le/Kanji_Practice/",
+    "http://laits.utexas.edu/japanese/joshu/kanji/ijc/ijccompreadquiz/325l/325l_ijcrq_ch13_write.php",
+    "https://laits.utexas.edu/japanese/joshu/kanji/ijc/ijccompreadquiz/325l/325l_ijcrq_ch11_write.php",
+    "https://laits.utexas.edu/japanese/joshu/kanji/ijr/ijrcompreadquiz/320l/320l_ijrrq_ch15_1_write.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/hiragana/tables/table_h1.html",
+    "https://laits.utexas.edu/japanese/joshu/games_students/Kenneth_Le/Kana_Practice/index.html"
+   ]
+  },
+  {
+   "id": "q-100",
+   "consulta": "JOSHU Katakana writing practice ア〜ン answer katakana_prac1_aswer",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://laits.utexas.edu/japanese/joshu/kana/katakana.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/katakana_prac1_aswer.html",
+    "https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/kq_a-n_audio.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/hiragana.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/kq_a-no_audio.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_a-n_audio.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_fc/katakana/katafc_a-po_audio.htm",
+    "https://laits.utexas.edu/japanese/joshu/listen/OP/611D_op2_video.php",
+    "https://laits.utexas.edu/japanese/joshu/japanizing/howto_typing_jpn.php",
+    "https://laits.utexas.edu/japanese/joshu/kana.php"
+   ]
+  },
+  {
+   "id": "q-101",
+   "consulta": "GitHub para principiantes desde el navegador crear repositorio README subir archivos sin instalar nada tutorial en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=RGsTr0t-O30",
+    "https://www.youtube.com/watch?v=eQMcIGVc8N0",
+    "https://www.youtube.com/watch?v=xDYg8-3x1MY",
+    "https://www.youtube.com/watch?v=gZE5sseLfcQ",
+    "https://www.youtube.com/watch?v=V-O1C2P7XRM",
+    "https://www.youtube.com/watch?v=_jlbhZd-BJ8",
+    "https://www.youtube.com/watch?v=-9rTsx6ilvo",
+    "https://www.youtube.com/watch?v=aUbasIfag-E",
+    "https://www.youtube.com/watch?v=UAvJ905nsZ8",
+    "https://www.youtube.com/watch?v=s54N3QuLdKc"
+   ]
+  },
+  {
+   "id": "q-102",
+   "consulta": "Qué es GitHub y cómo crear una cuenta, un repositorio y subir archivos curso gratis GitHub desde cero",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=RGsTr0t-O30",
+    "https://www.youtube.com/watch?v=pp0aC7GvnB0",
+    "https://www.youtube.com/watch?v=dnxdIzF8p3k",
+    "https://www.youtube.com/playlist?list=PLQxX2eiEaqby-qh4raiKfYyb4T7WyHsfW",
+    "https://www.youtube.com/watch?v=G_y6aRT7q5E",
+    "https://www.youtube.com/watch?v=xDYg8-3x1MY",
+    "https://www.youtube.com/watch?v=PLIfMdEcj_8",
+    "https://www.youtube.com/watch?v=v6Sz6_a6Eu0",
+    "https://www.youtube.com/watch?v=cGL8nH9HOoE",
+    "https://www.youtube.com/watch?v=cae7EFzd02M"
+   ]
+  },
+  {
+   "id": "q-103",
+   "consulta": "laits.utexas.edu japanese joshu kana hiragana hira_q hiragana_prac1_answer.html Hiragana practice #1 answers",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://laits.utexas.edu:443/japanese/joshu/kana/hiragana/hira_q/hiragana_prac_1.pdf",
+    "https://laits.utexas.edu:443/japanese/joshu/kana/hiragana/tables/pdf/a_no_mid.pdf",
+    "https://laits.utexas.edu:443/japanese/joshu/kana/hiragana/tables/pdf/a_n_small_ver.pdf",
+    "https://www.laits.utexas.edu/japanese/joshu/kana/hiragana.php",
+    "https://laits.utexas.edu:443/japanese/joshu/kana/hiragana/tables/pdf/ha-n_mid.pdf",
+    "https://laits.utexas.edu:443/japanese/joshu/kana/hiragana/tables/pdf/a_po_small_hor.pdf",
+    "https://laits.utexas.edu:443/japanese/joshu/kana/hiragana/tables/pdf/kya_mid_ver.pdf",
+    "https://laits.utexas.edu/japanese/joshu/games_students/Kenneth_Le/Kana_Practice/index.html",
+    "https://www.laits.utexas.edu/japanese/joshu/kana/katakana.php",
+    "https://utexas.pressbooks.pub/japaneseiworkbook/?p=40",
+    "https://utexas.pressbooks.pub/japaneseiworkbook/?p=217",
+    "https://people.uncw.edu/kanoy/101/hiragana_handout.pdf",
+    "https://www.tuttlepublishing.com/content/docs/9780804841320/PDFs/HiraganaPracticeBook.pdf"
+   ]
+  },
+  {
+   "id": "q-104",
+   "consulta": "https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/katakana_prac1_aswer.html",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-105",
+   "consulta": "Hiragana Quiz きゃ〜ぴょ Click and listen: choose the correct Hiragana character JOSHU",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_506_2_audio.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_a-n_audio.php",
+    "https://www.laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_a-no_audio.php",
+    "https://www.laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_kya_pyo_audio.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_animals_audio.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_animals_audio_hira.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/hiragana.php",
+    "https://laits.utexas.edu/japanese/joshu/kanji/y1/y1compreadquiz/506/506_y1rq_ch1_1.php",
+    "https://laits.utexas.edu/japanese/joshu/conjugation/conquiz/cq_adj_ch5.php",
+    "https://laits.utexas.edu/japanese/joshu/conjugation/conquiz/cq_adj_ch4.php"
+   ]
+  },
+  {
+   "id": "q-106",
+   "consulta": "Katakana Quiz キャ〜ピョ Click and listen: choose the correct Katakana character JOSHU",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/kq_3kata_audio.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/katakana.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/kq_ha-n_audio.php",
+    "http://www.laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/kq_letter_id_multi.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/kq_a-n_audio.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/kq_506_1_audio.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_q/kq_sent_id_only.php",
+    "https://laits.utexas.edu/japanese/joshu/kana/katakana/kata_fc/katakana/katafc_ga-pyo_audio.htm",
+    "https://laits.utexas.edu/japanese/joshu/games_students.php",
+    "https://www.laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_kya_pyo_audio.php"
+   ]
+  },
+  {
+   "id": "q-107",
+   "consulta": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/hiragana-double-vowels-and-double-consonants/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-108",
+   "consulta": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/hiragana-consonant-y-vowel-syllabic-n/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-109",
+   "consulta": "https://ocw.mit.edu/courses/res-21g-01-kana-spring-2010/pages/hiragana/hiragana-voiced-and-semi-voiced-sounds/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-110",
+   "consulta": "https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-111",
+   "consulta": "GitHub Docs editing files in your repository edit README pencil icon web interface commit changes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files",
+    "https://docs.github.com/en/enterprise/2.19/user/github/managing-files-in-a-repository/editing-files-in-your-repository",
+    "https://docs.github.com/en/enterprise-server@3.21/repositories/working-with-files/managing-files/editing-files",
+    "https://docs.github.com/en/enterprise-server@3.18/repositories/working-with-files/managing-files/editing-files",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories?tool=webui",
+    "https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files",
+    "https://docs.github.com/en/codespaces/the-githubdev-web-based-editor",
+    "https://docs.github.com/en/repositories/working-with-files/managing-files/renaming-a-file",
+    "https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request",
+    "https://docs.github.com/en/enterprise-server@3.2/repositories/working-with-files/managing-files/editing-files"
+   ]
+  },
+  {
+   "id": "q-112",
+   "consulta": "cómo subir archivos o fotos a un repositorio de GitHub desde la web Add file Upload files tutorial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/es/enterprise-server@2.21/github/managing-files-in-a-repository/managing-files-on-github/adding-a-file-to-a-repository",
+    "https://docs.github.com/es/enterprise/2.16/user/articles/adding-a-file-to-a-repository",
+    "https://docs.github.com/es/enterprise-cloud@latest/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/es/enterprise-server@3.18/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/es/github-ae@latest/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/pt/enterprise-server@3.15/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://www.dio.me/es/articles/como-fazer-upload-de-arquivos-no-github-passo-a-passo-simples",
+    "https://docs.github.com/es/enterprise-server@3.20/get-started/start-your-journey/uploading-a-project-to-github",
+    "https://docs.github.com/es/enterprise-server@3.8/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/en/enterprise-server@3.18/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/es/enterprise-server@3.18/repositories/working-with-files/managing-files/creating-new-files",
+    "https://docs.github.com/pt/enterprise-server@3.2/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/pt/enterprise-server@3.4/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/en/enterprise-server@3.0/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://docs.github.com/es/enterprise-server@3.14/get-started/writing-on-github/working-with-advanced-formatting/attaching-files",
+    "https://Help.GitHub.com/en/get-started/start-your-journey/uploading-a-project-to-github"
+   ]
+  },
+  {
+   "id": "q-113",
+   "consulta": "GitHub upload files to repository from browser drag and drop commit changes tutorial youtube",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://docs.github.com/en/enterprise-server@3.17/get-started/start-your-journey/uploading-a-project-to-github",
+    "https://docs.github.com/en/enterprise-server@3.16/get-started/start-your-journey/uploading-a-project-to-github",
+    "https://Help.GitHub.com/en/get-started/start-your-journey/uploading-a-project-to-github",
+    "https://docs.github.com/en/enterprise-server@3.9/get-started/start-your-journey/uploading-a-project-to-github",
+    "https://docs.github.com/en/enterprise-server@3.8/get-started/start-your-journey/uploading-a-project-to-github",
+    "https://openlab.bmcc.cuny.edu/mmp-240-fall-19-stein/?p=577",
+    "https://docs.github.com/zh/enterprise-server@3.9/get-started/start-your-journey/uploading-a-project-to-github",
+    "https://docs.github.com/enterprise/2.6/user/articles/adding-a-file-to-a-repository",
+    "https://docs.github.com/enterprise/2.11/user/articles/adding-a-file-to-a-repository",
+    "https://github.com/github/docs/blob/f47caa7dcaed8b9cceeba6319907bfaf5285db0f/content%2Fget-started%2Fstart-your-journey%2Fuploading-a-project-to-github.md",
+    "https://help.github.com/articles/adding-a-file-to-a-repository",
+    "https://docs.github.com/en/enterprise-server@3.18/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "https://github.blog/developer-skills/github/beginners-guide-to-github-uploading-files-and-folders-to-github/",
+    "https://github.blog/2024-07-08-beginners-guide-to-github-uploading-files-and-folders-to-github/",
+    "https://docs.github.com/en/enterprise/2.17/user/github/managing-files-in-a-repository/adding-a-file-to-a-repository",
+    "https://docs.github.com/en/enterprise/2.18/user/github/managing-files-in-a-repository/adding-a-file-to-a-repository",
+    "https://docs.github.com/pt/enterprise-server@3.3/repositories/working-with-files/managing-files/adding-a-file-to-a-repository"
+   ]
+  },
+  {
+   "id": "q-114",
+   "consulta": "youtube cómo subir archivos a GitHub desde la página web sin instalar nada",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=VJjrrdB_qXw",
+    "https://www.youtube.com/watch?v=Nx9b7wSlbcg",
+    "https://www.youtube.com/watch?v=RGsTr0t-O30",
+    "https://www.youtube.com/watch?v=tlu5e0TxSzo",
+    "https://youtube.com/watch?ntb=1&v=-9rTsx6ilvo",
+    "https://www.youtube.com/watch?v=f1K1JeHtaLk",
+    "https://www.youtube.com/watch?v=9PUtNJftW2s",
+    "https://www.youtube.com/watch?v=iONmj_jvH8s&vl=en",
+    "https://www.youtube.com/watch?v=uEc_xzL_ffY",
+    "https://www.youtube.com/watch?v=SnD0dKrxn0E?version%3D3"
+   ]
+  },
+  {
+   "id": "q-115",
+   "consulta": "youtube how to upload files to GitHub repository using browser upload files",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=-9rTsx6ilvo",
+    "https://www.youtube.com/watch?v=vJLthJqA0N0",
+    "https://www.youtube.com/shorts/9PUtNJftW2s",
+    "https://www.youtube.com/watch?v=uEc_xzL_ffY",
+    "https://www.youtube.com/watch?v=f1K1JeHtaLk",
+    "https://www.youtube.com/watch?v=9PUtNJftW2s",
+    "https://www.youtube.com/watch?v=rxhOlO_rGC8",
+    "https://www.youtube.com/watch?v=iONmj_jvH8s&vl=en",
+    "https://www.youtube.com/watch?v=Q1ngiEb7G7c",
+    "https://www.youtube.com/watch?v=mZ3Typa6JPw"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 58,
+  "usd": null,
+  "segundos": null,
+  "fetches": 167
+ }
+}

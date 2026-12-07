@@ -1,0 +1,910 @@
+{
+ "tema_id": "T04",
+ "generador": "agente-r4 (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Horas: 5.94 de 6 pedidas (99 %), medidas con la tabla del brief (video x1.25, x1.5 si se hace al ritmo del video; cuenta 15 min, primera publicación 25 min, persona 30 min, instalar app 20 min); el tiempo de fotografiar no está en la tabla y es estimado (35-40 min por paso; el paso 5 suma selección y revisión al 100 %, 10 min). Estudio = 1.69 h (28 %) con la tabla; con los minutos crudos de los videos son 1.27 h (21 %, el aviso de check.py): no se subió con más videos porque el tiempo pedido ya está lleno. Primer resultado visible: paso 1, a ~0.6 h (video 0.31 h + ~15 min de disparos) de las 5.94 h, dentro del primer 15 % (0.89 h). El proyecto empieza en el paso 2 (primer cuarto de 5 pasos = hasta el paso 2) con la primera foto ya publicada en Commons. Comprobaciones: 2 con página abierta hoy (paso 2 publicacion: Commons Primeros pasos y el archivo de ejemplo; paso 5 dato_conocido: Commons:Image guidelines, 2 megapíxeles) y 3 autocontenidas (pasos 1, 3 y 4): ninguna página califica fotos tomadas por el alumno, así que el criterio observable va escrito en la práctica; no son comprobaciones de página que no se pudo abrir. El paso 5 suma una persona con respuesta escrita en la descripción de cada foto (se le muestra la foto sola, sin descripción). Las citas de `vio` se verificaron literalmente con curl sobre las tres páginas de Commons; las del asistente de subida (Special:UploadWizard) también. Riesgo: Pepe Horta (paso 4) puede repetir tercios y composición del video anterior. Lo que no pude ver: el contenido de los 7 videos (solo su página: título, descripción, vistas, duración, fecha). Las ideas de cada video salen de su título y descripción, no de verlos; para Pepe Horta (paso 4) y Xaverius (paso 5) no hay índice y no puedo confirmar que no repitan tercios ni que muestren recortar y enderezar en Snapseed. Sin recurso que enseñe: crear la cuenta de Commons (los videos de cuenta de Wikimedia Colombia, Wiki Consultas y Chile están bajo umbral y no se citaron para no pasar de 15 % bajo umbral; la práctica da el paso y cuenta 15 min), instalar Snapseed, limpiar la lente y ampliar al 100 %; son gestos básicos del teléfono y quedan declarados. La cuadrícula de la cámara no se usa porque ningún video con vistas suficientes la enseña. Autoridad: un solo recurso bajo umbral (Wiki Consultas, 2,013 vistas; 1 de 7 = 14 %). Se abrió wikimedia.cl, wikimedia.org.co, la página de Commons de Wikimedia Chile y la de Meta de Wikimedia Colombia y ninguna enlaza un canal de YouTube, así que ningún video de Wikimedia cuenta como institucional. Existe un video de Wikimedia Argentina (8,286 vistas, 2018) que solo vi por la página de una lista de reproducción y que ninguna búsqueda devolvió: no se usó por la regla de procedencia. Vigencia: 6 videos son de 2015 a 2020 (varios con más de 6 años); se mantienen por sus principios (luz, composición, toque de enfoque) y cada por_que dice la razón; el de Snapseed (2019) puede tener una interfaz distinta. Credenciales: ninguna. Busqué constancia gratuita de fotografía móvil: Cursa (curso de 2 h 37 min con certificado gratis solo dentro de su app, solo vi el fragmento de la búsqueda, no abrí la página), el e-learning de la Cámara de Comercio de Bogotá (con fechas y certificación, no abrí la página) y el curso de la Universidad de Guanajuato (abierto: son 3 clases de texto con videos incrustados sin enlace y sin constancia visible). Ninguna prueba lo que la ruta enseña (publicar fotos en Commons) y un curso de 2.6 h más ya no cabe en las 6 h. Riesgos: Commons puede borrar fotos que parezcan personales o con terceros reconocibles; una cuenta nueva puede tener restricciones; el ejemplo publicado no dice el nivel de su autor (solo que subió desde la app móvil de Commons y que carga sin sesión). El mismo paso 2 está en un solo recurso con 2,013 vistas. Búsquedas: 32 WebSearch (varias de verificación de autoridad que no se usaron y por eso no están todas en el log); fetches = ~21 WebFetch + ~83 solicitudes curl a páginas de YouTube para vistas, fecha, duración y descripción (aprox.). Wiki Loves Monuments México 2026 no se usó: no encontré convocatoria de México abierta hoy.",
+ "meta": {
+  "objetivo_final": "Tomar con tu celular fotos nítidas, bien expuestas y bien compuestas de un sujeto cotidiano, editarlas de forma básica y publicarlas con licencia libre en Wikimedia Commons.",
+  "evidencia_final": "Una serie de 5 fotos tuyas publicadas en Wikimedia Commons, cada una en su página pública con título, descripción, categoría y licencia CC BY-SA 4.0, que se abre en una ventana privada sin iniciar sesión."
+ },
+ "proyecto": {
+  "titulo": "Mi serie de 5 fotos de celular en Wikimedia Commons",
+  "entregable": "Cinco fotos propias de un mismo tema de tu entorno (una planta, un platillo local, un oficio sin personas reconocibles), tomadas y editadas con el celular y publicadas en Wikimedia Commons con título, descripción en español, categoría y licencia CC BY-SA 4.0.",
+  "destinatario": "Quien busque imágenes libres de ese tema: editores de Wikipedia, docentes y cualquiera que abra la página sin cuenta; además una persona de tu entorno que las revisa en el paso 5.",
+  "pasos": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "sitio_url": "https://commons.wikimedia.org/wiki/Commons:First_steps/Uploading_files/es",
+  "obtenido_con": "q-007",
+  "verificado": "2026-12-04: la página 'Commons:Primeros pasos/Subir archivos' carga sin iniciar sesión y dice que se necesita una cuenta y que 'Commons no es un repositorio para tus fotos personales'; el archivo de ejemplo carga, es 'Own work', CC BY-SA 4.0, subido el 6 de enero de 2022 desde la app móvil de Commons, sin ningún aviso de borrado en el texto de la página; Special:UploadWizard sin sesión responde 'Login required / Please log in to upload files'. No hay convocatoria que cerrar: es un repositorio abierto. No se sabe el nivel del autor del ejemplo.",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://commons.wikimedia.org/wiki/Commons:First_steps/Uploading_files/es",
+   "url_ejemplo": "https://commons.wikimedia.org/wiki/File:Calle_del_Carmen_del_centro_de_la_Ciudad_de_M%C3%A9xico.jpg",
+   "vio": "Primeros pasos: \"Necesitas una cuenta en Wikipedia o Wikimedia Commons para subir archivos.\" y \"Para subir archivos a Wikimedia Commons, utiliza el Asistente de Cargas\". Ejemplo: \"Original file (4,000 × 3,000 pixels, file size: 4.33 MB\", Source \"Own work\", Author \"Luisalvaz\", \"Attribution-Share Alike 4.0 International\", Category \"Calle del Carmen (Mexico City)\", \"This file was uploaded via Mobile Android App (Commons mobile app)\", 22:40, 6 January 2022.",
+   "por_que_no": null
+  },
+  "eleccion": "El sujeto y el tema de la serie (una planta, un platillo local, una calle sin personas, un objeto de oficio) y cuáles 5 fotos entran; en el paso 5 el alumno decide además qué edita y cómo."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Tomar la primera foto y publicarla",
+   "pasos": [
+    1,
+    2
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 2,
+   "titulo": "Ver la luz y componer",
+   "pasos": [
+    3,
+    4
+   ],
+   "recurso_columna": null
+  },
+  {
+   "n": 3,
+   "titulo": "Pulir y entregar la serie",
+   "pasos": [
+    5
+   ],
+   "recurso_columna": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Sujeción y distancia: acercarte en vez de usar zoom digital",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Sostener el celular con las dos manos y acercarte al sujeto en lugar de ampliar con zoom digital"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Enfoque por toque",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Tocar el sujeto en la pantalla para enfocar y ver el efecto en el detalle"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Exposición por toque y bloqueo de enfoque y exposición",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Fijar enfoque y exposición con el bloqueo",
+    "Evitar que un fondo claro oscurezca el sujeto"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Qué se puede publicar y con qué licencia",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Decidir si una foto es obra propia y publicable con CC BY-SA 4.0",
+    "Reconocer lo que Commons no acepta"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Publicar en Wikimedia Commons",
+   "prerrequisitos": [
+    "c3",
+    "c4"
+   ],
+   "objetivos": [
+    "Crear la cuenta y subir una foto con título, descripción y categoría",
+    "Comprobar la página pública en una ventana privada"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Calidad de la luz: dura y suave",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Distinguir luz dura de luz suave por el borde de la sombra"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Dirección de la luz y contraluz",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Elegir dónde tocar para exponer el sujeto o el fondo en contraluz"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Regla de los tercios y líneas guía",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Ubicar el sujeto en un tercio con espacio libre",
+    "Usar una línea guía que lleve al sujeto"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Encuadre y fondo limpio",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Despejar el fondo moviéndote"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Ángulo, altura y plano",
+   "prerrequisitos": [
+    "c9"
+   ],
+   "objetivos": [
+    "Cambiar la altura de disparo y comparar el efecto"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Edición básica: recortar, enderezar y ajustar la luz",
+   "prerrequisitos": [
+    "c10",
+    "c7"
+   ],
+   "objetivos": [
+    "Editar una foto de celular con Snapseed sin perder calidad"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Criterios de calidad de Commons",
+   "prerrequisitos": [
+    "c5",
+    "c11"
+   ],
+   "objetivos": [
+    "Aplicar los criterios publicados: nitidez, exposición, ruido y al menos 2 megapíxeles"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Mostrar el trabajo y reflexionar",
+   "prerrequisitos": [
+    "c12"
+   ],
+   "objetivos": [
+    "Probar con una persona si las fotos se entienden",
+    "Escribir qué aprendiste y qué cambiarías"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Sujeción del celular y distancia al sujeto sin zoom digital",
+   "paso": 1
+  },
+  {
+   "subtema": "Enfoque por toque",
+   "paso": 1
+  },
+  {
+   "subtema": "Exposición por toque y bloqueo de enfoque y exposición",
+   "paso": 1
+  },
+  {
+   "subtema": "Qué se puede publicar y con qué licencia",
+   "paso": 2
+  },
+  {
+   "subtema": "Publicar en Wikimedia Commons",
+   "paso": 2
+  },
+  {
+   "subtema": "Calidad de la luz: dura y suave",
+   "paso": 3
+  },
+  {
+   "subtema": "Dirección de la luz y contraluz",
+   "paso": 3
+  },
+  {
+   "subtema": "Regla de los tercios y líneas guía",
+   "paso": 4
+  },
+  {
+   "subtema": "Encuadre y fondo limpio",
+   "paso": 4
+  },
+  {
+   "subtema": "Ángulo, altura y plano",
+   "paso": 4
+  },
+  {
+   "subtema": "Edición básica: recortar, enderezar y ajustar la luz",
+   "paso": 5
+  },
+  {
+   "subtema": "Criterios de calidad de una foto publicada",
+   "paso": 5
+  },
+  {
+   "subtema": "Mostrar el trabajo a una persona y reflexionar",
+   "paso": 5
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "objetivo": "Tomar una foto nítida y bien expuesta de un sujeto con textura: fijar enfoque y exposición con un toque, acercarte en lugar de usar zoom digital y comparar tus resultados al 100 %.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=IPAXjN1HeG0",
+     "tipo": "video",
+     "titulo": "Curso de fotografía. 9. Aprende a usar la CÁMARA de tu MÓVIL: trucos, enfocar, disparar",
+     "autor": "aulaClic",
+     "idioma": "es",
+     "minutos": 12.25,
+     "costo_usd": 0,
+     "por_que": "Agrega: enfoque manual, bloqueo del enfoque y de la exposición, HDR, flash, ráfagas y zoom digital en la cámara del móvil (lista de su descripción), que es lo que usa la práctica. · Autoridad: 7,556 vistas observadas en la página del video; su descripción enlaza el curso completo en aulaclic.es, página que se abrió hoy y lo presenta como curso gratuito sin registro. Vigencia: video de diciembre de 2020 (más de 5 años); se mantiene porque el toque para enfocar y el bloqueo de enfoque y exposición no han cambiado en iPhone y Android.",
+     "senales": {
+      "vistas": 7556,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-12-28"
+     },
+     "obtenido_con": "q-001"
+    }
+   ],
+   "practica": "Haz (~40 min): Elige un sujeto de tu álbum con textura que se vea de cerca (una planta con hojas, una fruta o un platillo) y ponlo a 1 m de una ventana con luz de día, con la ventana detrás del sujeto. Sostén el celular con las dos manos y toma 6 fotos acercándote tú, sin zoom digital: 2 tocando la ventana en la pantalla, 2 tocando el sujeto, y 2 tocando el sujeto y manteniendo el dedo hasta que aparezca el bloqueo de enfoque y exposición que muestra el video. Comprueba: amplía cada foto al 100 % en la galería. En las 4 fotos donde tocaste el sujeto se distinguen los detalles finos (las nervaduras de la hoja, los granos de la superficie del platillo); en las 2 donde tocaste la ventana el sujeto sale oscuro, casi silueta, y esos detalles no se distinguen. Si todas se ven iguales, aleja el sujeto de la ventana y repite; si todas salen borrosas, pásale una tela suave a la lente y repite. Sirve para: es tu primera foto terminada (primer resultado visible de la ruta) y la mejor pasa al paso 2 como primera versión de tu álbum.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Criterio escrito en la práctica y observable por quien lo hace: con toque sobre el sujeto se distinguen sus detalles finos al 100 %; con toque sobre la ventana, el sujeto sale oscuro y sin detalle. Si las 6 fotos se ven iguales, la comprobación falla.",
+    "origen": "criterio observable; sin cifras"
+   },
+   "horas": {
+    "estudio": 0.31,
+    "practica": 0.67
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c4",
+    "c5"
+   ],
+   "objetivo": "Crear tu cuenta de Wikimedia Commons y publicar tu primera foto con licencia libre en una página pública que se abre sin iniciar sesión.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=85bsWJ1L6yw",
+     "tipo": "video",
+     "titulo": "Cómo subir imagen a Wikimedia Commons con categorías y geolocalización (para usarla en Wikipedia)",
+     "autor": "Wiki Consultas",
+     "idioma": "es",
+     "minutos": 6.0,
+     "costo_usd": 0,
+     "por_que": "Sin alternativa con autoridad: no hay video en español de la subida con más de 5,000 vistas ni de un canal que una página institucional enlace (se abrieron wikimedia.cl, wikimedia.org.co y las páginas de Commons y Meta de Wikimedia Chile y Colombia y ninguna enlaza un canal). Agrega: el recorrido por el asistente de subida de Commons y cómo poner categorías, que la práctica necesita. · Autoridad: 2,013 vistas observadas en la página del video (publicado 2022-02-19), por debajo del umbral de 5,000; es el único recurso bajo umbral de la ruta. Vigencia: 2022, el asistente de subida sigue en la misma dirección.",
+     "senales": {
+      "vistas": 2013,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-02-19"
+     },
+     "obtenido_con": "q-002"
+    }
+   ],
+   "practica": "Haz (~45 min): 1) En commons.wikimedia.org pulsa Create account (arriba a la derecha) y elige usuario y contraseña (~15 min); la página del asistente avisa 'Please log in to upload files' mientras no hayas entrado. 2) Lee en https://commons.wikimedia.org/wiki/Commons:First_steps/Uploading_files/es qué no se puede subir y decide si tu foto cumple (la página dice que 'todas nuestras imágenes deben tener un uso educativo potencial'; sin personas reconocibles, sin obras de arte ni logotipos). 3) Con el asistente de subida (commons.wikimedia.org/wiki/Special:UploadWizard) sube la mejor foto del paso 1 como se ve en el video: obra propia, licencia CC BY-SA 4.0 (la que recomienda https://commons.wikimedia.org/wiki/Commons:Contribuyendo_con_tu_propio_trabajo ), título que diga qué es y dónde está, descripción en español y al menos una categoría (~25 min). Comprueba: abre en una ventana privada la página de tu archivo (la dirección que muestra el asistente al terminar): debe cargar sin pedir sesión y mostrar 'Own work', tu usuario como autor, 'Attribution-Share Alike 4.0 International' y una categoría, igual que el archivo de ejemplo https://commons.wikimedia.org/wiki/File:Calle_del_Carmen_del_centro_de_la_Ciudad_de_M%C3%A9xico.jpg ; en la línea 'Original file' el ancho por el alto debe dar al menos 2,000,000 píxeles (el ejemplo muestra 4,000 × 3,000 = 12,000,000). Si pide sesión o no aparece, la subida no terminó. Riesgo: otros editores pueden proponer borrarla (la página dice 'Commons no es un repositorio para tus fotos personales') y una cuenta nueva puede tener restricciones; nada de eso depende de ti. Sirve para: es la primera versión de tu álbum, ya puesta donde va a quedar (proyecto, paso 2 de 5).",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://commons.wikimedia.org/wiki/Commons:First_steps/Uploading_files/es",
+    "obtenido_con": "q-007",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "\"Necesitas una cuenta en Wikipedia o Wikimedia Commons para subir archivos.\" · \"Commons no es un repositorio para tus fotos personales\" · \"Introduzca un título para la imagen. Utilice un lenguaje sencillo y descriptivo.\"",
+    "origen": "copiado de https://commons.wikimedia.org/wiki/Commons:First_steps/Uploading_files/es; el ejemplo y su 4,000 × 3,000 = 12,000,000 (calculado con Python) se leyeron en https://commons.wikimedia.org/wiki/File:Calle_del_Carmen_del_centro_de_la_Ciudad_de_M%C3%A9xico.jpg"
+   },
+   "horas": {
+    "estudio": 0.15,
+    "practica": 0.75
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 2,
+   "conceptos": [
+    "c6",
+    "c7"
+   ],
+   "objetivo": "Reconocer luz dura, luz suave y contraluz en tu sujeto y elegir cuál usar, decidiendo con el toque dónde exponer.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=AMwTLCJhvoU",
+     "tipo": "video",
+     "titulo": "Cómo transmitir emociones con la luz: ¿luz suave o luz dura?",
+     "autor": "Santi Xander | Escuela Arte Fotográfico",
+     "idioma": "es",
+     "minutos": 5.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: diferencia entre luz dura y suave y qué efecto tiene cada una sobre el sujeto y sus sombras. · Autoridad: 6,964 vistas observadas en la página del video (publicado 2017-09-20). Vigencia: video de 2017; se mantiene porque la calidad de la luz es un principio óptico que no depende del modelo de celular.",
+     "senales": {
+      "vistas": 6964,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-09-20"
+     },
+     "obtenido_con": "q-004"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=4r8h4yHsntM",
+     "tipo": "video",
+     "titulo": "Siluetas y clave baja con el celular",
+     "autor": "Chaco Ramírez Fotografía",
+     "idioma": "es",
+     "minutos": 13.33,
+     "costo_usd": 0,
+     "por_que": "Agrega: ver hecha con un celular una escena a contraluz, con y sin detalle en el sujeto, que es lo que pide la práctica (otra función que el video 1: demostración, no explicación de la calidad de la luz). · Autoridad: 24,313 vistas observadas en la página del video (publicado 2019-10-28). Vigencia: 2019; se mantiene porque medir con toque sobre el sujeto o sobre el fondo es el mismo gesto del paso 1.",
+     "senales": {
+      "vistas": 24313,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-10-28"
+     },
+     "obtenido_con": "q-003",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~35 min): Con el sujeto de tu álbum y en la misma hora del día toma 4 fotos: (A) luz dura, con el sol directo sobre el sujeto; (B) luz suave, dentro de una sombra grande o con el cielo nublado, sin sol directo; (C) contraluz tocando el sujeto en la pantalla; (D) contraluz tocando el fondo claro (el cielo o la ventana). Usa el toque y el bloqueo del paso 1 y no uses flash. Comprueba: en A la sombra que proyecta el sujeto tiene un borde definido que podrías trazar con el dedo y en B ese borde se difumina o no hay sombra; en C el sujeto se ve con detalle y el fondo claro queda casi blanco; en D el sujeto es una silueta oscura sin detalle. Si A y B se ven iguales, repite B a 2 m dentro de la sombra; si C y D se ven iguales, toca más lejos del sujeto. Sirve para: la foto con mejor luz de estas 4 y de las del paso 1 es candidata a la serie final del paso 5.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Criterio escrito en la práctica y observable: borde de sombra definido en A y difuminado en B; detalle y fondo casi blanco en C; silueta sin detalle en D. Si A=B o C=D, falla.",
+    "origen": "criterio observable; sin cifras"
+   },
+   "horas": {
+    "estudio": 0.4,
+    "practica": 0.58
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 2,
+   "conceptos": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "objetivo": "Componer una foto: ubicar el sujeto en un tercio con espacio libre, usar una línea guía, despejar el fondo moviéndote y cambiar la altura desde la que disparas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=IbLF8Zy9MUM",
+     "tipo": "video",
+     "titulo": "9 consejos de composición fotográfica",
+     "autor": "Taller De Render",
+     "idioma": "es",
+     "minutos": 3.15,
+     "costo_usd": 0,
+     "por_que": "Agrega: la lista de reglas de composición (regla de los tercios, líneas guía, diagonales, encuadre, figura-fondo, llenar el cuadro, patrones, simetría; lista de su descripción). · Autoridad: 64,969 vistas observadas en la página del video (publicado 2015-03-24). Vigencia: 2015; se mantiene porque la composición no depende de la tecnología del celular.",
+     "senales": {
+      "vistas": 64969,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2015-03-24"
+     },
+     "obtenido_con": "q-005"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=nSRPcVk8s0g",
+     "tipo": "video",
+     "titulo": "Curso de fotografía básica. Ángulos, encuadres, planos y composición para celular y réflex",
+     "autor": "Pepe Horta",
+     "idioma": "es",
+     "minutos": 27.53,
+     "costo_usd": 0,
+     "por_que": "Agrega: ejemplos de ángulos, planos y encuadres aplicados a un celular o una cámara (según su descripción), que el video 1 no cubre; funciona como demostración del paso. Sin índice de minutos en su página: se cita completo (27.5 min). · Autoridad: 8,377 vistas observadas en la página del video (publicado 2020-04-14). Vigencia: 2020; se mantiene porque ángulos y planos no cambian con el modelo de celular.",
+     "senales": {
+      "vistas": 8377,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-04-14"
+     },
+     "obtenido_con": "q-001",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~40 min): Con el sujeto de tu álbum y la luz que elegiste en el paso 3, toma 6 fotos: 2 con el sujeto centrado (referencia), 2 con el sujeto sobre una línea de tercios y espacio libre del lado hacia donde mira o crece, 1 con una línea guía (borde de banqueta, rama, fila de macetas) que lleve al sujeto y 1 desde la altura del sujeto en lugar de desde arriba. Despeja el fondo moviéndote tú, sin zoom digital. Comprueba: revisa cada foto contra esta lista y marca las que la cumplen. En las 2 de tercios, el sujeto queda claramente fuera del centro del cuadro (a un tercio de un borde, no en medio) y hay más espacio libre del lado hacia donde mira o crece. En la foto con línea guía, la línea termina en el sujeto (si sale por otro lado, falla). En todas, ningún objeto toca el contorno del sujeto (una rama, un borde de pared) y no hay zonas brillantes ni colores fuertes del tamaño del sujeto en el fondo. Deben cumplirlo al menos 4 de las 6; en las que no, repite una moviéndote para despejar el fondo. Sirve para: es el material del que vas a elegir las 5 fotos de tu serie final (paso 5) y junta la luz del paso 3 con el enfoque del paso 1.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Criterio escrito en la práctica: sujeto fuera del centro con espacio libre hacia donde mira (2 de tercios), línea guía que termina en el sujeto, ningún objeto tocando su contorno ni manchas brillantes en el fondo; deben cumplirlo al menos 4 de 6, con menos falla.",
+    "origen": "criterio observable: 4 de 6"
+   },
+   "horas": {
+    "estudio": 0.64,
+    "practica": 0.67
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 3,
+   "conceptos": [
+    "c11",
+    "c12",
+    "c13"
+   ],
+   "objetivo": "Editar con medida, elegir con un criterio publicado y entregar una serie de 5 fotos propias en Wikimedia Commons, mostrándola a una persona y escribiendo qué aprendiste.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=jX-c92DYCLs",
+     "tipo": "video",
+     "titulo": "Cómo editar con Snapseed | Tutorial en español: edición con móviles iPhone y Android",
+     "autor": "Xaverius Creative",
+     "idioma": "es",
+     "minutos": 7.73,
+     "costo_usd": 0,
+     "por_que": "Agrega: uso de las herramientas de Snapseed (app gratuita para Android e iOS) con una foto de ejemplo; la práctica usa solo recorte, enderezado y ajuste de luz. · Autoridad: 15,553 vistas observadas en la página del video (publicado 2019-02-05). Vigencia: 2019; se mantiene porque las herramientas básicas de Snapseed (recortar, girar, ajustar imagen) no han cambiado de nombre. Su contenido no se pudo ver al generar la ruta: ver notas.",
+     "senales": {
+      "vistas": 15553,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2019-02-05"
+     },
+     "obtenido_con": "q-006"
+    }
+   ],
+   "practica": "Haz (~95 min): Tú decides cómo, sin plantilla. 1) Instala Snapseed (gratis, desde la tienda de tu celular; ~20 min con el primer arranque). 2) De todas tus fotos de los pasos 1 a 4 elige las 5 mejores con el criterio de https://commons.wikimedia.org/wiki/Commons:Image_guidelines (sujeto principal nítido, sin zonas quemadas en áreas grandes, ruido que no distraiga, al menos 2 megapíxeles) y vuelve a hacer la prueba del paso 1: amplía al 100 % y confirma que se ven los detalles del sujeto (~10 min). La foto que subiste en el paso 2 solo entra si pasa esos criterios (con la ventana detrás del sujeto puede tener fondo quemado); si no pasa, deja su página como está y en su lugar entra otra. 3) Edita las fotos nuevas, 4 o 5, con lo que viste en el video (recortar, enderezar, ajustar luz; ~15 min). 4) Sube las fotos nuevas con el asistente (~15 min), cada una con título que diga qué es y dónde está, descripción en español y categoría. 5) Muestra las 5 fotos a una persona (~30 min), una por una a pantalla completa desde tu galería, sin título ni descripción: pídele que diga qué es y dónde cree que se tomó; la respuesta correcta es la que escribiste en la descripción de cada foto. 6) Escribe 3 líneas: qué aprendiste y qué cambiarías (~5 min). Comprueba: en la página de cada archivo, la línea 'Original file' da un ancho por un alto de al menos 2,000,000 píxeles (la guía de Commons pide 'at least 2 real megapixels'): 4,000 × 3,000 = 12,000,000 pasa; 1,600 × 1,100 = 1,760,000 no pasa, y si te pasa recorta menos. Además la persona debe acertar qué es y dónde en al menos 4 de las 5 fotos; en la que falle reescribe título y descripción. Abre las 5 direcciones en una ventana privada: todas deben cargar sin pedir sesión. Sirve para: es la entrega del proyecto: tu serie de 5 fotos publicadas para quien busque imágenes libres (editores de Wikipedia, docentes) y tu reflexión.",
+   "chequeo": {
+    "tipo": "dato_conocido",
+    "url": "https://commons.wikimedia.org/wiki/Commons:Image_guidelines",
+    "obtenido_con": "q-009",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "\"Images should have at least 2 real megapixels of information\" (sección Quality and featured photographic images > Image size) · \"Every important object on the picture should be sharp, considering the idea of the image.\" · \"Burned highlights in large areas are a distracting element.\"",
+    "origen": "copiado de https://commons.wikimedia.org/wiki/Commons:Image_guidelines; 4,000 × 3,000 = 12,000,000 y 1,600 × 1,100 = 1,760,000 calculados con Python; 2 MP = 2,000,000 px"
+   },
+   "horas": {
+    "estudio": 0.19,
+    "practica": 1.58
+   }
+  }
+ ],
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "fotografía con celular para principiantes curso completo español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=tCjtFHIBt9U",
+    "https://www.youtube.com/watch?v=z88OxUyjkqY",
+    "https://www.youtube.com/watch?v=qiviU-i1gCU",
+    "https://www.youtube.com/playlist?list=PLthh3y9m9JiEJdNQP4fgHS5iUqGvrjY98",
+    "https://www.youtube.com/watch?v=OP6ldp9bGE8",
+    "https://www.youtube.com/watch?v=3mSyClZnJLc",
+    "https://www.youtube.com/watch?v=ytDFZmx7VNA",
+    "https://www.youtube.com/watch?v=IPAXjN1HeG0",
+    "https://www.youtube.com/playlist?list=PLuuMa4fn8lvs9VgedSH0bGZ2veJV_MYXs",
+    "https://www.youtube.com/watch?v=nSRPcVk8s0g"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "cómo subir fotos a Wikimedia Commons tutorial paso a paso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=85bsWJ1L6yw",
+    "https://www.youtube.com/watch?v=GvfdRfZ_CmI",
+    "https://www.youtube.com/watch?v=Wa9sWzubRDI",
+    "https://www.youtube.com/watch?v=vQ3BWrDEI_8",
+    "https://www.youtube.com/watch?v=_0-wgOpYkFQ",
+    "https://www.youtube.com/watch?v=xMBeODoSZlE",
+    "https://www.youtube.com/watch?v=u8D1R3HY7qs",
+    "https://www.youtube.com/watch?v=ZBhwcFvHDEs",
+    "https://www.youtube.com/watch?v=vx6xFjHDyLg",
+    "https://www.youtube.com/watch?v=MVxeUBvrbnI"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "la luz en fotografía con el celular luz natural hora dorada contraluz sombras tutorial español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=beiU138PoZg",
+    "https://www.youtube.com/watch?v=97cRY4JNW1A",
+    "https://www.youtube.com/watch?v=4r8h4yHsntM",
+    "https://www.youtube.com/watch?v=Ipg-WGV9gvI",
+    "https://www.youtube.com/shorts/F84r53m94nE",
+    "https://www.youtube.com/watch?v=osRDLi2DwE0",
+    "https://www.youtube.com/watch?v=2IlOQvzxByY",
+    "https://www.youtube.com/watch?v=Qc8csQZa_AE&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=cy3KllZBAk8",
+    "https://www.youtube.com/watch?v=7DxZrcG6VJM"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "luz natural fotografía principiantes luz dura luz suave dirección de la luz lateral frontal contraluz explicado",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=4W1UXa_RTpI",
+    "https://www.youtube.com/watch?v=EMW_OsYEUi0",
+    "https://www.youtube.com/watch?v=L1p1kld8csg",
+    "https://www.youtube.com/watch?v=Rh8WfGfyBVU",
+    "https://www.youtube.com/watch?v=WjkyISpIi-s",
+    "https://www.youtube.com/watch?v=gyCf_tbSAoE",
+    "https://www.youtube.com/watch?v=KL2HbQu4Dgo",
+    "https://www.youtube.com/watch?v=1pXiJS38f44",
+    "https://www.youtube.com/watch?v=AMwTLCJhvoU",
+    "https://www.youtube.com/watch?v=36NKS2MdmEE"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "composición fotográfica con el móvil líneas guía encuadre simetría fondo ángulos consejos celular",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=Lr7ohOGbaG4",
+    "https://www.youtube.com/watch?v=IbLF8Zy9MUM",
+    "https://www.youtube.com/watch?v=csq9LAye8Pc",
+    "https://youtube.com/watch?pp=ygULI2ZvdG9zdmlhamU%3D&v=_2jkeWGGTQE",
+    "https://m.youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=9k1J5y_6HQA",
+    "https://www.youtube.com/shorts/Aqlwtk1yEQE",
+    "https://www.youtube.com/watch?v=Rw_gg44SYv4",
+    "https://www.youtube.com/watch?v=zRj5WBbuAnQ",
+    "https://www.youtube.com/watch?v=ynt_g2oA6T0",
+    "https://www.youtube.com/watch?v=mo70IxjUcZM"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "Snapseed tutorial español editar fotos celular principiantes curva herramientas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Jym3_bYMDxU",
+    "https://www.youtube.com/watch?v=HVFdpnsoCdk",
+    "https://www.youtube.com/watch?v=jX-c92DYCLs",
+    "https://www.youtube.com/watch?v=5ebhIyomAW0",
+    "https://www.youtube.com/watch?v=tPLl9zSv-eA",
+    "https://www.youtube.com/watch?v=0DauOkQnywE",
+    "https://www.youtube.com/watch?v=y6KODEXcJNY",
+    "https://www.youtube.com/watch?v=8_SjPFL2rjo",
+    "https://www.youtube.com/watch?v=tU0ZNL2Cqvw",
+    "https://www.youtube.com/watch?v=f10Roie996o"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "Commons subir archivos asistente de subida licencia obra propia cuenta",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://commons.wikimedia.org/wiki/Commons:First_steps/Uploading_files/es",
+    "https://commons.wikimedia.org/wiki/Commons:Contribuyendo_con_tu_propio_trabajo",
+    "https://commons.wikimedia.org/wiki/Commons:Copyright_tags/es",
+    "https://commons.wikimedia.org/wiki/Commons:Upload_tools/es",
+    "https://commons.wikimedia.org/wiki/Commons:Moving_files_to_Commons/es",
+    "https://commons.wikimedia.org/wiki/Commons:Volunteer_Response_Team/es",
+    "https://commons.wikimedia.org/wiki/TimedText:Editing_basics_-_Uploading_and_adding_images.webm.es.srt",
+    "https://commons.wikimedia.org/wiki/Commons:Upload_Wizard/es",
+    "https://commons.wikimedia.org/wiki/Commons:Hochladen",
+    "https://commons.wikimedia.org/wiki/Commons:Uploading_works_by_a_third_party"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "File: jpg Obra propia fotografía tomada con teléfono móvil Samsung Galaxy A20 Ciudad de México planta calle",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://commons.wikimedia.org/wiki/Category:Avenida_20_de_Noviembre,_Mexico_City",
+    "https://commons.wikimedia.org/wiki/File:Calle_Guatemala_16_-_Mexico_2024_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Plaza_Alonso_Garc%C3%ADa_Bravo_-_Calle_Manzanares_-_Mexico_2024_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Av._20_de_Noviembre_con_Calle_Venustiano_Carranza,_Ciudad_de_M%C3%A9xico.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mexico_City_Reforma_Street.jpg",
+    "https://commons.wikimedia.org/wiki/File:Calle_Jos%C3%A9_Mar%C3%ADa_Izazaga_(CDMX)_2022.jpg",
+    "https://commons.wikimedia.org/wiki/File:'Plaza_de_la_Beleza'_-_Plaza_Alonso_Garc%C3%ADa_Bravo_-_Calle_Manzanares_-_Mexico_2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eje_Central_CDMX.jpg",
+    "https://commons.wikimedia.org/wiki/File:Calle_Madero_-_Mexico_City.jpg",
+    "https://commons.wikimedia.org/wiki/File:Calle_del_Carmen_del_centro_de_la_Ciudad_de_M%C3%A9xico.jpg"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "Commons Image guidelines Directrices de imágenes calidad resolución mínima megapíxeles nitidez ruido",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://commons.wikimedia.org/wiki/Commons:Image_guidelines",
+    "https://commons.wikimedia.org/wiki/Commons:Quality_images_candidates",
+    "https://commons.wikimedia.org/wiki/Commons:%EA%B3%A0%ED%99%94%EC%A7%88_%EA%B7%B8%EB%A6%BC_%EC%A7%80%EC%B9%A8",
+    "https://commons.wikimedia.org/wiki/Commons:Leitlinie_f%C3%BCr_Qualit%C3%A4tsbilder",
+    "https://commons.wikimedia.org/wiki/Commons:Featured_picture_candidates/guidelines",
+    "https://commons.wikimedia.org/wiki/User:Y98/Work_in_progress/Commons:Richtlijnen_voor_afbeeldingen",
+    "https://commons.wikimedia.org/wiki/Help:Scanning/pl",
+    "https://commons.wikimedia.org/wiki/Commons:%E7%94%BB%E5%83%8F%E3%81%AE%E3%82%AC%E3%82%A4%E3%83%89%E3%83%A9%E3%82%A4%E3%83%B3",
+    "https://commons.wikimedia.org/wiki/Commons_talk:Quality_images_candidates/Archive/2007-01",
+    "https://commons.wikimedia.org/wiki/Commons:Preparing_images_for_upload"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "https://commons.wikimedia.org/wiki/Commons:First_steps/Uploading_files/es",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-011",
+   "consulta": "https://commons.wikimedia.org/wiki/Commons:Contribuyendo_con_tu_propio_trabajo",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-012",
+   "consulta": "https://commons.wikimedia.org/wiki/File:Calle_del_Carmen_del_centro_de_la_Ciudad_de_M%C3%A9xico.jpg",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-013",
+   "consulta": "https://commons.wikimedia.org/wiki/Commons:Image_guidelines",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-014",
+   "consulta": "https://commons.wikimedia.org/wiki/Special:UploadWizard",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-015",
+   "consulta": "https://www.aulaclic.es/fotografia-photoshop/index.htm",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-016",
+   "consulta": "https://wikimedia.cl",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-017",
+   "consulta": "https://wikimedia.org.co/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-018",
+   "consulta": "https://meta.wikimedia.org/wiki/Wikimedia_Colombia",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-019",
+   "consulta": "https://commons.wikimedia.org/wiki/Wikimedia_Chile",
+   "herramienta": "web_fetch",
+   "resultados": []
+  }
+ ],
+ "horas_totales": 5.94,
+ "costo_total_usd": 0,
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "tocar la pantalla para enfocar",
+    "bloqueo de enfoque y exposición",
+    "no usar zoom digital",
+    "ver la foto al 100 %"
+   ],
+   "visto_en": [
+    "paso 1 · IPAXjN1HeG0 (aulaClic): según su descripción trata enfoque manual, bloqueo del enfoque y de la exposición, HDR, flash, ráfagas y zoom digital"
+   ],
+   "pide": "Sin ejercicio por número ni laboratorio. Pasar una tela por la lente y ampliar al 100 % en la galería no los enseña ningún recurso: son gestos básicos del teléfono, dicho en notas. El contenido del video no se pudo ver: solo su descripción."
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "crear una cuenta de Commons",
+    "asistente de subida",
+    "licencia CC BY-SA 4.0",
+    "título, descripción y categoría",
+    "ventana privada",
+    "leer ancho × alto en 'Original file'"
+   ],
+   "visto_en": [
+    "paso 2 · 85bsWJ1L6yw (Wiki Consultas): título 'subir imagen a Wikimedia Commons con categorías', sin poder ver el contenido",
+    "página de Commons Primeros pasos, abierta hoy: 'Necesitas una cuenta en Wikipedia o Wikimedia Commons para subir archivos' y pasos del asistente",
+    "página Contribuyendo con tu propio trabajo, abierta hoy: recomienda {{self|cc-by-sa-4.0}} como licencia más aceptada para obra propia",
+    "Special:UploadWizard sin sesión, abierta hoy: 'Login required / Please log in to upload files' y botón Create account"
+   ],
+   "pide": "Crear la cuenta no tiene video verificable (los videos de cuenta de Wikimedia Colombia, Wiki Consultas y Chile están bajo umbral y se descartaron para no pasar de 15 % bajo umbral); la práctica da el paso (Create account) y cuenta 15 min. La línea 'Original file' la muestra la página del archivo de ejemplo abierta hoy. La licencia y la categoría las cubre el video de la subida según su título y la página de Commons."
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "toque sobre el sujeto o el fondo",
+    "bloqueo de enfoque y exposición",
+    "sin flash"
+   ],
+   "visto_en": [
+    "paso 1 · IPAXjN1HeG0 (enfoque, bloqueo de enfoque y exposición, flash)",
+    "paso 3 · AMwTLCJhvoU: luz dura y luz suave según su título",
+    "paso 3 · 4r8h4yHsntM: siluetas y clave baja con celular según su título y descripción"
+   ],
+   "pide": "Sin ejercicio por número ni laboratorio; la práctica usa solo el toque y el bloqueo del paso 1 y no pide ninguna herramienta nueva."
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "regla de los tercios",
+    "línea guía",
+    "ángulo y altura",
+    "despejar el fondo",
+    "vista de miniaturas de la galería",
+    "sin zoom digital"
+   ],
+   "visto_en": [
+    "paso 4 · IbLF8Zy9MUM: lista de su descripción: 1 regla de los tercios, 2 líneas guía, 3 diagonales, 4 encuadre, 5 figura-fondo, 6 llena el cuadro, 7 ojo dominante al centro, 8 patrones y repetición, 9 simetría",
+    "paso 4 · nSRPcVk8s0g: ángulos, encuadres, planos y composición según su título",
+    "paso 1 · IPAXjN1HeG0 (zoom digital)"
+   ],
+   "pide": "Sin ejercicio por número ni laboratorio. Activar la cuadrícula de la cámara no se pide: la práctica la deja fuera porque ningún video del paso la enseña con certeza."
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "instalar Snapseed",
+    "recortar, enderezar y ajustar la luz en Snapseed",
+    "criterio de Commons: 2 megapíxeles, nitidez, zonas quemadas",
+    "subir con el asistente (paso 2)",
+    "categoría",
+    "mostrar a una persona",
+    "prueba al 100 % (paso 1)"
+   ],
+   "visto_en": [
+    "paso 5 · jX-c92DYCLs: tutorial de Snapseed con múltiples efectos y herramientas, según su descripción",
+    "paso 2 · asistente de subida (85bsWJ1L6yw) y páginas de Commons",
+    "paso 1 · IPAXjN1HeG0 (ampliar al 100 % para ver detalle)",
+    "Commons:Image guidelines, abierta hoy: 'Images should have at least 2 real megapixels of information'"
+   ],
+   "pide": "Instalar Snapseed desde la tienda no lo enseña ningún recurso (gesto básico del teléfono, 20 min contados); no se pudo ver el video para confirmar que muestre recortar y enderezar: la práctica dice 'con lo que viste en el video' y lo declaro en notas. La guía de Commons se abrió hoy."
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "aulaClic · cámara del móvil",
+   "ideas": [
+    "enfoque manual",
+    "bloqueo de enfoque y exposición",
+    "HDR",
+    "flash",
+    "disparo por voz",
+    "ráfagas",
+    "zoom digital",
+    "filtros"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna: primer recurso; solo se usan en la práctica el toque, el bloqueo y el zoom digital"
+  },
+  {
+   "paso": 2,
+   "recurso": "Wiki Consultas · subir imagen a Commons",
+   "ideas": [
+    "asistente de subida de Commons",
+    "categorías",
+    "geolocalización"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna; la geolocalización no se usa en la práctica"
+  },
+  {
+   "paso": 3,
+   "recurso": "Santi Xander · luz suave o dura",
+   "ideas": [
+    "luz dura",
+    "luz suave",
+    "emoción que transmite cada una"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 3,
+   "recurso": "Chaco Ramírez · siluetas y clave baja",
+   "ideas": [
+    "contraluz",
+    "siluetas",
+    "clave baja",
+    "medición con el celular"
+   ],
+   "ya_explicadas": [
+    "medición por toque (paso 1)"
+   ],
+   "accion": "se cita como demostración (funcion), la práctica pide solo contraluz con toque sobre sujeto y fondo; no se recorta el tramo porque su página no da minutos por tema"
+  },
+  {
+   "paso": 4,
+   "recurso": "Taller De Render · 9 consejos de composición",
+   "ideas": [
+    "regla de los tercios",
+    "líneas guía",
+    "diagonales",
+    "encuadre",
+    "figura-fondo",
+    "llenar el cuadro",
+    "ojo dominante al centro",
+    "patrones y repetición",
+    "simetría"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna; la práctica usa tercios y línea guía"
+  },
+  {
+   "paso": 4,
+   "recurso": "Pepe Horta · ángulos, encuadres, planos y composición",
+   "ideas": [
+    "ángulos",
+    "encuadres",
+    "planos",
+    "composición (según su título y descripción)"
+   ],
+   "ya_explicadas": [
+    "posible solape en regla de los tercios y encuadre con el video anterior; no verificable porque no se ve su contenido"
+   ],
+   "accion": "se mantiene sin recortar (su página no da minutos por tema; cambiarlo por otro de menos minutos baja el estudio bajo el piso con el total fijo); la práctica toma de este video solo ángulo y altura de disparo; riesgo declarado en notas"
+  },
+  {
+   "paso": 5,
+   "recurso": "Xaverius Creative · Snapseed",
+   "ideas": [
+    "herramientas de Snapseed",
+    "múltiples efectos"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna; la práctica usa solo recortar, enderezar y ajustar luz"
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 32,
+  "usd": null,
+  "segundos": null,
+  "fetches": 104
+ }
+}

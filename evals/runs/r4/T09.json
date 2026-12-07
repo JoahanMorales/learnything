@@ -1,0 +1,2400 @@
+{
+ "tema_id": "T09",
+ "generador": "agente-r4 (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Resumen de verificación. (1) Primer resultado visible: paso 1 (página v0 con servicio, tarea y capturas) a 2.79 h; primera página pública (v1) en el paso 2 a 8.29 h de 58.99 (14 %, dentro del 15 %). (2) Piso de contenido: horas de estudio 13.69 de 58.99 = 23.2 %, por debajo del 25 %. No se bajó el total ni se alargó: es una ruta de práctica real (4 entrevistas, 4 pruebas, un prototipo y un caso publicado) y el estudio mide solo lo citado por tramos con la tabla de horas; sumar más recurso repetiría ideas. Declarado. (3) Hora de cada paso medida con la tabla (video x1.25, x1.5 si se hace al mismo tiempo, prosa a 200 palabras/min). El total declarado es la suma exacta de los pasos. (4) Costo: el curso base de Domestika cuesta 669 MXN (precio regular visto hoy en su ficha, desde México) = 33.89 USD a 19.7427 MXN por USD (FIX del Banxico del 2026-12-04, de una búsqueda; la página del Banxico no cargó). El curso se paga una vez en el paso 2; sus otros tramos suman 0. La compra incluye 30 días de Domestika Plus que luego cobra 333.25 MXN al mes: se debe cancelar. Todo lo demás es gratuito (Figma, Notion, WebAIM y libros abiertos). (5) Credenciales: ninguna. Busqué constancias gratuitas de UX en español (q-033); la constancia de Domestika no tiene una página pública abierta que pueda citar y no hay examen supervisado gratuito para UX/UI; es mejor ninguna que una que no prueba lo aprendido. El caso publicado es la evidencia. (6) Dos pasos eligen: el servicio y la tarea (paso 1) y los 3 problemas que se corrigen (paso 13); el momento social está en los pasos 4, 6, 7, 8, 12, 13 y 14. (7) Apoyo que se retira: pasos 1–4 con ejemplo, clave o plantilla; 5–10 con pedido claro sin ejemplo igual; 11–14 sin plantilla (el paso 14 no da lista de secciones). (8) Los pasos 12 y 13 usan guías en texto de gov.uk y digital.gov solo como página de comprobación o fuente de preguntas escritas en la práctica (no son un formato aceptado como recurso); TU Graz cap. 9 se quitó de esos pasos porque G6 no permite repetir su URL del paso 4. Comprobaciones que no pude abrir o no muestran lo que se busca: del contenido de los videos de Domestika y de Nadia no vi el video (los resúmenes y duraciones salen de la ficha del curso y de la página del video); por eso ninguna comprobación depende de un minuto. La página de ayuda de Notion no dice si el plan gratuito puede publicar (no verificado; ver riesgo del paso 2). La página del Banxico no cargó (q-042). El foro de Figma pide cuenta gratuita del foro para publicar: el paso 14 lo dice y no depende de él. Los videos de Notion y de Figma con pocas vistas o sin canal enlazado desde notion.com cuentan como bajo umbral (video oficial de Notion, 1,492 vistas). (9) Vigencia: Figma FD4B es de mayo de 2025, Domestika y los videos son de 2021 a 2026; IDEO es de 2015 y se usa por un método sin herramienta. (10) Cifras unitarias: el verificador de WebAIM trunca a 2 decimales (777777 sobre FFFFFF da 4.47, no 4.48), comprobado hoy con las 6 parejas del paso 10.",
+ "meta": {
+  "objetivo_final": "Rediseñar de principio a fin una tarea de un servicio digital real: investigar con usuarios, evaluar, prototipar en Figma con criterios de accesibilidad, probar con personas y publicar el caso.",
+  "evidencia_final": "Una página notion.site pública con el caso de estudio y un prototipo de Figma con enlace público, más el mensaje con 3 mejoras entregado a quien opera el servicio."
+ },
+ "proyecto": {
+  "titulo": "Rediseño de una tarea de un servicio digital real, publicado como caso de estudio",
+  "entregable": "Un caso de estudio público en una página notion.site, con el prototipo de Figma enlazado: servicio y tarea, 4 entrevistas, hallazgos, evaluación heurística, antes y después, resultados de las pruebas por tarea y reflexión.",
+  "destinatario": "Quien opera el servicio elegido (negocio local, asociación o trámite), que recibe 3 mejoras priorizadas con evidencia, y cualquiera que abra el enlace público (por ejemplo quien revisa tu portafolio).",
+  "pasos": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   9,
+   11,
+   13,
+   14
+  ],
+  "sitio_url": "https://www.notion.com/help/public-pages-and-web-publishing",
+  "obtenido_con": "q-027",
+  "verificado": "2026-12-04: la guía de Notion dice «Open the page you want to publish and select Share at the top. Open the Publish tab. Select Publish.» y «Anyone on the web can view it.»; no dice si el plan gratuito puede publicar (no verificado). El ejemplo carga en el navegador sin iniciar sesión.",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://www.notion.com/help/public-pages-and-web-publishing",
+   "url_ejemplo": "https://stump-gym-923.notion.site/alexchea-uno-Personal-Portfolio-18dc29c3998380b2b557eeb9d9b0d503",
+   "vio": "Guía: «Open the page you want to publish and select Share at the top. Open the Publish tab. Select Publish. … Anyone on the web can view it.» Ejemplo notion.site abierto sin cuenta: «alexchea.uno (Personal Portfolio)» con Project Overview, The Challenge, Objectives, Research Process, Heuristic Evaluation, Design Solution y Before + After.",
+   "por_que_no": null
+  },
+  "eleccion": "El servicio y la tarea que rediseñas, y qué 3 problemas corriges tras las pruebas."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Entender el problema: servicio, personas y qué falla hoy",
+   "pasos": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "recurso_columna": "UX/UI Design Specialization (Domestika), módulos 2 y 3"
+  },
+  {
+   "n": 2,
+   "titulo": "Herramienta y esqueleto: Figma, flujo y wireframes",
+   "pasos": [
+    5,
+    6,
+    7
+   ],
+   "recurso_columna": "Figma Design for beginners (2025), capítulos 1–4"
+  },
+  {
+   "n": 3,
+   "titulo": "Diseño visual, componentes y accesibilidad",
+   "pasos": [
+    8,
+    9,
+    10
+   ],
+   "recurso_columna": "UX/UI Design Specialization (Domestika), módulos 4 y 6"
+  },
+  {
+   "n": 4,
+   "titulo": "Prototipo, pruebas con personas y entrega",
+   "pasos": [
+    11,
+    12,
+    13,
+    14
+   ],
+   "recurso_columna": "Figma Design for beginners (2025), capítulos 8–9"
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Qué es UX y UI, el proceso de diseño y elegir un servicio real",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar la diferencia entre UX y UI",
+    "Elegir un servicio y una tarea de 3 o más pantallas y documentarla en una página"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Entrevistas a usuarios y publicación de una página",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Escribir preguntas abiertas que piden un episodio concreto",
+    "Hacer 4 entrevistas y publicar una página de Notion con enlace público"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Síntesis: temas, insights, «Cómo podríamos…», persona y recorrido",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Pasar de notas a insights y a una pregunta de diseño",
+    "Hacer una persona y un mapa del recorrido"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Evaluación heurística y severidad de problemas",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Clasificar un problema con las 10 heurísticas de Nielsen",
+    "Evaluar un servicio con dos evaluadores y calificar severidad 0–4"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Figma: archivo, marcos, capas, texto y restricciones",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Redibujar las pantallas de una tarea con marcos y capas bien nombradas"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Ideación, arquitectura de la información y flujo de usuario",
+   "prerrequisitos": [
+    "c3",
+    "c5"
+   ],
+   "objetivos": [
+    "Generar ideas con tiempo límite",
+    "Hacer un mapa del sitio y probarlo con personas",
+    "Dibujar el flujo de la tarea con una decisión y un camino de error"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Bocetos y wireframes de baja fidelidad",
+   "prerrequisitos": [
+    "c4",
+    "c6"
+   ],
+   "objetivos": [
+    "Bocetar versiones y armar wireframes con un botón principal por pantalla"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Diseño visual: jerarquía, agrupación, tipografía, color y espacio",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Aplicar una escala tipográfica, una paleta y espacios de 8 px y verificar la acción principal con una prueba de 5 segundos"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Auto layout, componentes y estilos",
+   "prerrequisitos": [
+    "c5",
+    "c8"
+   ],
+   "objetivos": [
+    "Construir componentes con auto layout y estilos reutilizables y usarlos como instancias"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Accesibilidad: contraste, texto alternativo, estados y errores",
+   "prerrequisitos": [
+    "c8",
+    "c9"
+   ],
+   "objetivos": [
+    "Medir el contraste con el criterio AA de WCAG",
+    "Diseñar estados y mensajes de error útiles"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Prototipo interactivo compartible",
+   "prerrequisitos": [
+    "c9",
+    "c10"
+   ],
+   "objetivos": [
+    "Conectar pantallas en un prototipo y compartirlo con un enlace público"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Plan de prueba de usabilidad",
+   "prerrequisitos": [
+    "c6",
+    "c11"
+   ],
+   "objetivos": [
+    "Escribir tareas con criterio de éxito y un guion y probarlos en un piloto"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Pruebas con personas, severidad y corrección",
+   "prerrequisitos": [
+    "c12"
+   ],
+   "objetivos": [
+    "Probar con 4 personas, priorizar problemas, corregir y repetir con otra persona"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Caso de estudio publicado y entrega",
+   "prerrequisitos": [
+    "c2",
+    "c4",
+    "c13"
+   ],
+   "objetivos": [
+    "Contar un caso con antes y después y resultados de pruebas",
+    "Entregarlo a quien opera el servicio y pedir crítica"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Qué es UX y qué es UI, y el proceso de diseño",
+   "paso": 1
+  },
+  {
+   "subtema": "Investigación con usuarios: entrevistas y plan de investigación",
+   "paso": 2
+  },
+  {
+   "subtema": "Síntesis: temas, insights, preguntas «Cómo podríamos…», persona y mapa del recorrido",
+   "paso": 3
+  },
+  {
+   "subtema": "Evaluación heurística y severidad de problemas (heurísticas de Nielsen)",
+   "paso": 4
+  },
+  {
+   "subtema": "Una herramienta de diseño (Figma): marcos, capas, restricciones",
+   "paso": 5
+  },
+  {
+   "subtema": "Ideación, arquitectura de la información y flujos de usuario",
+   "paso": 6
+  },
+  {
+   "subtema": "Bocetos y wireframes de baja fidelidad",
+   "paso": 7
+  },
+  {
+   "subtema": "Diseño visual: jerarquía, tipografía, color y espaciado",
+   "paso": 8
+  },
+  {
+   "subtema": "Componentes, estilos y auto layout (sistema de diseño básico)",
+   "paso": 9
+  },
+  {
+   "subtema": "Accesibilidad: contraste, texto alternativo, estados, mensajes de error",
+   "paso": 10
+  },
+  {
+   "subtema": "Prototipado interactivo",
+   "paso": 11
+  },
+  {
+   "subtema": "Pruebas de usabilidad con personas",
+   "paso": 12
+  },
+  {
+   "subtema": "Pruebas de usabilidad con personas: ejecución, severidad y corrección",
+   "paso": 13
+  },
+  {
+   "subtema": "Caso de estudio, portafolio y presentación del trabajo",
+   "paso": 14
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Explicar qué es UX y qué es UI y elegir el servicio digital real cuya tarea vas a rediseñar; dejar una página v0 con el servicio, la tarea y las capturas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Gtjc5wAyY5A",
+     "tipo": "video",
+     "titulo": "Introducción al Diseño UX: ¿Qué es y para qué sirve? (Curso gratis)",
+     "autor": "Espacio UX",
+     "idioma": "es",
+     "minutos": 10.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: la diferencia entre UX y UI y el proceso de diseño de principio a fin, en 11 min y en español, para saber qué vas a hacer en los pasos 2 a 14 · Autoridad: 19,404 vistas y 479 likes observados hoy en la página del video (subido en 2024-02-26).",
+     "senales": {
+      "vistas": 19404,
+      "likes": 479,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-02-26"
+     },
+     "obtenido_con": "q-002"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=pBMwHzaoVU0",
+     "tipo": "video",
+     "titulo": "Cómo crear páginas en Notion y añadir contenido",
+     "autor": "Maite Uralde",
+     "idioma": "es",
+     "minutos": 14.65,
+     "costo_usd": 0,
+     "por_que": "Agrega: crear la cuenta gratuita de Notion (enlace en su descripción), páginas, bloques y subpáginas, que es la herramienta donde vive tu caso de estudio · Autoridad: 7,628 vistas observadas hoy (subido en 2023-08-28).",
+     "senales": {
+      "vistas": 7628,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-08-28"
+     },
+     "obtenido_con": "q-030",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.2 h): 1) Elige UN servicio digital real y pequeño cuya tarea vas a rediseñar: la web o app de un negocio local, de una asociación o de un trámite público de tu ciudad, con una tarea de 3 o más pantallas (reservar, inscribirse, pedir una cita) que puedas probar con 4 personas que ya la usen; no uses pantallas con datos personales de nadie. 2) Captura, en orden, las pantallas de esa tarea. 3) Crea tu cuenta gratuita de Notion y una página «Caso: <servicio>» con: título, 2 frases del problema que ves, la tarea escrita como verbo + objeto (por ejemplo «reservar una mesa») y las capturas numeradas. 4) Pide a otra persona que haga la tarea mirando tus capturas y que cuente los pasos (toques o clics) hasta terminar. Comprueba: tu conteo de pasos y el de esa persona difieren en 1 o menos; si difieren más, falta o sobra una pantalla en tu recorrido: corrígelo. La página aún es privada: se publica en el paso 2. Sirve para: es la versión 0 de tu caso de estudio (sección «Servicio y tarea») y fija la tarea que rediseñas hasta el paso 14.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "No aplica: la comprobación es otra persona que cuenta los pasos de la tarea; tu cuenta y la suya no pueden diferir en más de 1.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.59,
+    "practica": 2.2
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Planear y hacer 4 entrevistas a personas que usan el servicio, con preguntas abiertas, y publicar la versión 1 de tu caso en una dirección pública.",
+   "recursos": [
+    {
+     "url": "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67689-what-is-ux-research",
+     "tipo": "curso",
+     "titulo": "UX/UI Design Specialization: From Research to Accessibility · UX Research 101",
+     "autor": "Patricia Reiners (Domestika)",
+     "idioma": "es",
+     "minutos": 67,
+     "costo_usd": 33.89,
+     "por_que": "Agrega: qué es la investigación UX, métodos, plan de investigación, elegir participantes, guía de discusión y cómo es una sesión cualitativa · Autoridad: la ficha del curso en domestika.org muestra 4.9 de valoración con 103 reseñas y 11,822 estudiantes, nivel Beginner y «Audio: English, Spanish, …» (visto en https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility); curso base declarado de la ruta. Costo: 669 MXN (precio regular visto hoy en la ficha desde México) = 33.89 USD a 19.7427 MXN por USD (FIX de Banxico del 2026-12-04); el curso se paga una sola vez aquí y los demás tramos suman 0. Riesgo: la compra incluye 30 días de Domestika Plus que luego cobra 333.25 MXN al mes; cancélalo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.9,
+      "resenas": 103,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "Unidad «UX Research 101», lecciones 1 a 10 (67 min)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=UUqZ9CgnNIA",
+     "tipo": "video",
+     "titulo": "Páginas públicas y compartir en la web",
+     "autor": "Notion",
+     "idioma": "es",
+     "minutos": 3.97,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo publicar una página de Notion como sitio web con dos clics, que es el destino de tu caso · Autoridad: Sin alternativa con autoridad: 1,492 vistas observadas (bajo el umbral) y ninguna página de notion.com enlaza el canal; es la demostración oficial más corta que hallé en español.",
+     "senales": {
+      "vistas": 1492,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-12-23"
+     },
+     "obtenido_con": "q-026",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~4 h): 1) Escribe un plan de 1 página: objetivo, 4 participantes que ya usan el servicio y una guía de 8 preguntas abiertas que piden un episodio pasado concreto («Cuéntame la última vez que…»). Antes, reescribe estas 4 preguntas malas: a) «¿Te gusta la página?» b) «¿No crees que el botón es confuso?» c) «¿Usarías una app para esto?» d) «¿Es fácil reservar?». 2) Entrevista a las 4 personas, 20–30 min cada una y con su permiso; anota con iniciales (P1–P4), sin nombres ni caras. 3) Publica tu página de Notion: botón Share, pestaña Publish, botón Publish; la guía está en https://www.notion.com/help/public-pages-and-web-publishing y ábrela en una ventana privada. Comprueba: (a) tus 4 preguntas reescritas son abiertas, piden un episodio concreto y ninguna sugiere la respuesta (las 4 de arriba fallan en eso); (b) tu dirección tu-sitio.notion.site/… carga en la ventana privada sin pedir iniciar sesión y muestra el título y las capturas; la guía dice «Anyone on the web can view it.» Sirve para: es la versión 1 de tu caso, ya pública, y las notas de las 4 entrevistas alimentan el paso 3. Riesgo: los nombres de los botones de Notion pueden cambiar; si no ves «Publish», busca «Share to web». La página de ayuda no dice si el plan gratuito puede publicar; si tu cuenta no lo permite, la comprobación (b) no se cumple y debes pedir ayuda en la comunidad de Notion antes de seguir.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://www.notion.com/help/public-pages-and-web-publishing",
+    "obtenido_con": "q-027",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Open the page you want to publish and select Share at the top. Open the Publish tab. Select Publish. … Anyone on the web can view it.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 1.5,
+    "practica": 4.0
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Convertir las entrevistas en temas, insights y una pregunta «Cómo podríamos…», más una persona y un mapa del recorrido de tu tarea.",
+   "recursos": [
+    {
+     "url": "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67699-visualize-your-qualitative-user-research",
+     "tipo": "curso",
+     "titulo": "UX/UI Design Specialization · UX Research 101 (Domestika)",
+     "autor": "Patricia Reiners (Domestika)",
+     "idioma": "es",
+     "minutos": 33,
+     "costo_usd": 0,
+     "por_que": "Agrega: visualizar los datos cualitativos, persona y mapa del recorrido (2 lecciones) · Autoridad: la ficha del curso en domestika.org muestra 4.9 de valoración con 103 reseñas y 11,822 estudiantes, nivel Beginner y «Audio: English, Spanish, …» (visto en https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility); curso base declarado de la ruta. Costo 0: el curso se pagó en el paso 2.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.9,
+      "resenas": 103,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "Unidad «UX Research 101», lecciones 11 a 13 (33 min)"
+    },
+    {
+     "url": "https://unosd.un.org/sites/unosd.un.org/files/ideo_field_guide_to_human-centered_design.pdf",
+     "tipo": "libro",
+     "titulo": "The Field Guide to Human-Centered Design",
+     "autor": "IDEO.org",
+     "idioma": "en",
+     "minutos": 7.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: de temas a insights a preguntas «How might we», con el ejemplo resuelto del eToilet (págs. 82–83 y 86–87); no repite persona ni recorrido · Autoridad: guía de IDEO.org (© 2015) alojada por la Oficina de Asuntos de Desarme de la ONU (unosd.un.org), según su portada. Vigencia: es un método sin herramienta, válido pese a 2015.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-001",
+     "tramo": "Find Themes (p. 80), Create Insight Statements (p. 81–83) y Create How Might We Questions (p. 85–87); 1,578 palabras ÷ 200",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3.2 h): 1) Primero, con la página 87 de la guía de IDEO (https://unosd.un.org/sites/unosd.un.org/files/ideo_field_guide_to_human-centered_design.pdf ) tapa la columna «How might we» y escribe tu propia pregunta «Cómo podríamos…» para cada insight: a) «Sin mantenimiento, los baños se ensucian muy rápido»; b) «Las mujeres quieren un espacio privado para entrar y salir del baño»; c) «Quienes viven o trabajan cerca de un baño público influyen en que la gente lo use». 2) Con tus 4 entrevistas: pasa cada hallazgo a una nota, agrúpalas en 3 temas, escribe 1 insight por tema y 1 pregunta «Cómo podríamos…» por insight; haz 1 persona (nombre inventado, nada de datos de tus entrevistados) y el mapa del recorrido de tu tarea (4–6 etapas, con lo que siente la persona en cada una). 3) Pégalo en tu página de Notion. Comprueba: en la parte 1 destapa la página 87: sus respuestas son «design toilets to be easily serviced and maintained», «create a private zone for women before they fully exit the toilet» y «create an experience that will drive the surrounding community to encourage more use»; las tuyas deben ser abiertas y no nombrar una solución; en la parte 2 cada insight cita a 2 o más de tus 4 entrevistados (P1–P4). Sirve para: es la sección «Hallazgos y problema» de tu caso; la pregunta «Cómo podríamos…» que elijas guía el diseño de los pasos 6 a 9.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://unosd.un.org/sites/unosd.un.org/files/ideo_field_guide_to_human-centered_design.pdf",
+    "obtenido_con": "q-001",
+    "abierta_con": "pdf",
+    "sin_cuenta": true,
+    "vio": "Women want a private space in which to enter and exit the toilet. create a private zone for women before they fully exit the toilet? … create an experience that will drive the surrounding community to encourage more use?",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.82,
+    "practica": 3.2
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 1,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Aplicar las 10 heurísticas de Nielsen y evaluar con otra persona el servicio actual, con severidad de 0 a 4 por problema.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=yZm60-Ra0hk",
+     "tipo": "video",
+     "titulo": "Las 10 heurísticas de usabilidad de Jakob Nielsen (con ejemplos)",
+     "autor": "Nadia Cavalleri",
+     "idioma": "es",
+     "minutos": 12.88,
+     "costo_usd": 0,
+     "por_que": "Agrega: las 10 heurísticas con ejemplos de productos reales, en español · Autoridad: 20,899 vistas y subido en 2021-02-10, observados hoy en la página del video.",
+     "senales": {
+      "vistas": 20899,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-02-10"
+     },
+     "obtenido_con": "q-016"
+    },
+    {
+     "url": "https://courses.isds.tugraz.at/hci/hci.pdf",
+     "tipo": "libro",
+     "titulo": "Human-Computer Interaction: Course Notes (TU Graz)",
+     "autor": "Keith Andrews",
+     "idioma": "en",
+     "minutos": 5.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: la receta de 5 fases de una evaluación heurística, cuántos evaluadores hacen falta (Tabla 8.2) y la escala de severidad 0–4; el tramo salta la lista de las 10 heurísticas que ya explica el video · Autoridad: apuntes de curso de la Universidad Técnica de Graz, Instituto de Computación Centrada en el Ser Humano, versión del 19 de mayo de 2026 (según su portada).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-05-19"
+     },
+     "obtenido_con": "q-010",
+     "tramo": "Cap. 8: «Performing a Heuristic Evaluation», «How Many Problems are Found?» (págs. 96–98) y 8.2 Severity Ratings (pág. 102); 1,019 palabras ÷ 200",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3.9 h): 1) Clasifica estos 6 casos con el número de la heurística (1 estado del sistema, 2 lenguaje del usuario, 3 control y libertad, 4 consistencia, 5 prevención de errores, 6 reconocer en vez de recordar, 7 flexibilidad, 8 diseño minimalista, 9 buenos mensajes de error, 10 ayuda): a) subir un archivo sin barra de progreso; b) el mensaje «Error 0x80070057»; c) el botón «Enviar» es azul en una pantalla y verde en otra; d) no hay «Deshacer» después de borrar un pedido; e) el formulario deja enviar la fecha «31/02/2000» sin avisar; f) la pantalla de pago muestra 3 anuncios que compiten con el botón de pagar. 2) Evalúa las pantallas de tu tarea (paso 1) en dos pasadas (primero el flujo, luego cada elemento): mínimo 10 problemas, cada uno con captura, heurística y severidad 0–4. 3) Pide a otra persona que haya usado el servicio que haga la misma evaluación por separado (30–45 min); junten las dos listas, califiquen cada problema por separado y promedien. Comprueba: parte 1: a=1, b=9, c=4, d=3, e=5, f=8. Partes 2–3: la Tabla 8.2 de https://courses.isds.tugraz.at/hci/hci.pdf (pág. 98 del libro) dice que con 1 evaluador novato se encuentra entre 20 % y 51 % de los problemas; si tu lista y la de la otra persona son idénticas, repite la pasada; lo esperado es que cada una tenga 2 o más problemas que la otra no vio. Sirve para: es la sección «Evaluación heurística» de tu caso y la lista de problemas con severidad 3 o 4 que los pasos 7 a 10 deben corregir.",
+   "chequeo": {
+    "tipo": "dato_conocido",
+    "url": "https://courses.isds.tugraz.at/hci/hci.pdf",
+    "obtenido_con": "q-010",
+    "abierta_con": "pdf",
+    "sin_cuenta": true,
+    "vio": "Aggregate: 1 2 3 5 10 Teledata 51% 71% 81% 90% 97% Mantel 38% 52% 60% 70% 83% Savings 26% 41% 50% 63% 78% Transport 20% 33% 42% 55% 71%",
+    "origen": "copiado de https://courses.isds.tugraz.at/hci/hci.pdf (Tabla 8.2); la clave de la parte 1 la escribí con las definiciones de la pág. 95 del mismo PDF"
+   },
+   "horas": {
+    "estudio": 0.35,
+    "practica": 3.9
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c5"
+   ],
+   "objetivo": "Usar Figma (cuenta, archivo, marcos, capas, texto, restricciones) para redibujar las pantallas actuales de tu tarea.",
+   "recursos": [
+    {
+     "url": "https://help.figma.com/hc/en-us/articles/30926129986199-FD4B-Create-your-first-design-file",
+     "tipo": "curso",
+     "titulo": "Figma Design for beginners (2025) · capítulos 1 a 4",
+     "autor": "Figma",
+     "idioma": "en",
+     "minutos": 62,
+     "costo_usd": 0,
+     "por_que": "Agrega: crear la cuenta gratuita, el archivo, capas y marcos, presets de marco, restricciones y limpieza de capas (la unidad que falta antes de dibujar) · Autoridad: curso oficial de Figma en help.figma.com, dominio de la empresa dueña de la herramienta; su página lo muestra con 33 capítulos y 180 min (visto hoy). Vigencia: publicado en mayo de 2025.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-038",
+     "tramo": "Capítulos 1–4 (de «Create your Figma account» a «Clean up your layers»), 62 min; índice del curso: https://help.figma.com/hc/en-us/sections/30880632542743-Figma-Design-for-beginners"
+    }
+   ],
+   "practica": "Haz (~2.5 h): crea tu cuenta gratuita de Figma y un solo archivo «Caso <servicio>» con varias páginas (el plan gratuito puede limitar el número de archivos). En una página «Actual», redibuja con marcos las 3 pantallas de tu tarea del paso 1 con el tamaño de un celular (390 × 844): cajas, texto y colores aproximados, una capa por elemento, restricciones para que el pie quede abajo, y nombres claros. No copies el portafolio del curso: dibuja tus pantallas. Comprueba: al cambiar el alto del marco de 844 a 700, el pie y el botón principal siguen pegados abajo y las imágenes no se deforman; ninguna capa se llama «Rectangle 12» ni «Frame 34» (revisa el panel de capas). Sirve para: es la base del archivo de Figma del proyecto y el «antes» de tu caso; los pasos 7, 9 y 11 lo hacen crecer.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "No aplica: criterio observable en tu archivo (el pie y el botón siguen abajo al cambiar el alto a 700; ninguna capa con nombre por defecto).",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 1.55,
+    "practica": 2.5
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c6"
+   ],
+   "objetivo": "Generar ideas, ordenar el contenido en un mapa del sitio y dibujar el flujo de la tarea principal rediseñada.",
+   "recursos": [
+    {
+     "url": "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67676-ideation-techniques",
+     "tipo": "curso",
+     "titulo": "UX/UI Design Specialization · Introduction to UX Design (Domestika)",
+     "autor": "Ethan Parry (Domestika)",
+     "idioma": "es",
+     "minutos": 18,
+     "costo_usd": 0,
+     "por_que": "Agrega: técnicas de ideación y arquitectura de la información · Autoridad: la ficha del curso en domestika.org muestra 4.9 de valoración con 103 reseñas y 11,822 estudiantes, nivel Beginner y «Audio: English, Spanish, …» (visto en https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility); curso base declarado de la ruta. Costo 0: el curso se pagó en el paso 2.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.9,
+      "resenas": 103,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "Unidad «Introduction to UX Design», lecciones 10 y 11 (18 min)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=5gkieapY8QQ",
+     "tipo": "video",
+     "titulo": "Cómo crear un diagrama de flujo de usuarios en Figma - Tutorial español 2023",
+     "autor": "Templune by Diego Velázquez",
+     "idioma": "es",
+     "minutos": 11.82,
+     "costo_usd": 0,
+     "por_que": "Agrega: dibujar el diagrama de flujo de usuario en Figma, algo que la lección de arquitectura no muestra · Autoridad: 16,056 vistas observadas hoy (subido en 2023-01-03).",
+     "senales": {
+      "vistas": 16056,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-01-03"
+     },
+     "obtenido_con": "q-032",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3.3 h): 1) Con la pregunta «Cómo podríamos…» del paso 3, escribe 20 ideas en 20 minutos con cronómetro, sin juzgar; marca 3 y explica cada una en una frase. 2) Haz el mapa del sitio o de la app (6 a 12 secciones, 3 niveles como máximo) con los nombres de menú que usarías. 3) En Figma dibuja el diagrama de flujo de la tarea principal rediseñada (inicio → … → confirmación) con al menos una decisión y un camino de error. 4) Prueba el mapa con 3 personas: escribe antes 4 tareas y la sección donde debería buscarla cada persona (por ejemplo «cambiar tu reserva» → «Mis reservas»); léeselas en voz alta, sin mostrar pantallas, y anota dónde buscaría cada una. Comprueba: en cada tarea, 2 de las 3 personas eligen la sección que escribiste de antemano; la tarea que no lo logre, renombra su sección y vuelve a probarla con 1 persona. Sirve para: el mapa y el flujo son el esqueleto de los wireframes del paso 7.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "No aplica: 3 personas eligen secciones para 4 tareas; la respuesta esperada de cada tarea está escrita antes de la prueba.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.67,
+    "practica": 3.3
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 2,
+   "conceptos": [
+    "c7"
+   ],
+   "objetivo": "Bocetar a mano y construir wireframes de baja fidelidad de las 4 pantallas del flujo rediseñado, respondiendo a los problemas graves.",
+   "recursos": [
+    {
+     "url": "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67714-sketching-a-wireframe",
+     "tipo": "curso",
+     "titulo": "UX/UI Design Specialization · Web Design with Figma (Domestika)",
+     "autor": "Pablo Stanley (Domestika)",
+     "idioma": "es",
+     "minutos": 7,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo bocetar un wireframe antes de pasar a Figma · Autoridad: la ficha del curso en domestika.org muestra 4.9 de valoración con 103 reseñas y 11,822 estudiantes, nivel Beginner y «Audio: English, Spanish, …» (visto en https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility); curso base declarado de la ruta. Costo 0: el curso se pagó en el paso 2.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.9,
+      "resenas": 103,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "Unidad «Web Design with Figma», lección 11 (7 min)"
+    },
+    {
+     "url": "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67745-wireframing-for-accessibility",
+     "tipo": "curso",
+     "titulo": "UX/UI Design Specialization · Digital Accessibility as a Mindset (Domestika)",
+     "autor": "Margot Gabel (Domestika)",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: ver armar un wireframe pensando en la accesibilidad (orden de lectura, jerarquía) · Autoridad: la ficha del curso en domestika.org muestra 4.9 de valoración con 103 reseñas y 11,822 estudiantes, nivel Beginner y «Audio: English, Spanish, …» (visto en https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility); curso base declarado de la ruta. Costo 0: el curso se pagó en el paso 2.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.9,
+      "resenas": 103,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "Unidad «Digital Accessibility as a Mindset», lección 9 (10 min)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3.7 h): 1) Boceta en papel 3 versiones de la pantalla principal (10 min cada una) y elige una, con una frase de por qué. 2) En Figma, en una página «Wireframes», arma las 4 pantallas del flujo del paso 6 en cajas grises con texto real (nada de «Lorem ipsum») y UN botón principal por pantalla. 3) Anota en cada pantalla qué problema del paso 4 corrige, con su número. Comprueba: a 1 persona le muestras la pantalla 1 sin explicarla y le preguntas «¿dónde tocarías para <tu tarea>?» y «¿qué esperas ver después?»; el toque coincide con tu botón principal y lo esperado coincide con tu pantalla 2; además, cada problema de severidad 3 o 4 del paso 4 aparece en al menos una anotación. Sirve para: son los wireframes del caso; en los pasos 8 y 9 se vuelven pantallas con diseño visual.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "No aplica: una persona señala dónde tocaría y qué espera ver; debe coincidir con tu botón principal y tu pantalla 2.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.35,
+    "practica": 3.7
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 3,
+   "conceptos": [
+    "c8"
+   ],
+   "objetivo": "Aplicar jerarquía visual, agrupación, tipografía y color a dos pantallas de tu flujo.",
+   "recursos": [
+    {
+     "url": "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67704-composition-and-visual-design-principles",
+     "tipo": "curso",
+     "titulo": "UX/UI Design Specialization · Web Design with Figma (Domestika)",
+     "autor": "Pablo Stanley (Domestika)",
+     "idioma": "es",
+     "minutos": 64,
+     "costo_usd": 0,
+     "por_que": "Agrega: composición, gestalt, jerarquía visual, affordances, tipografía, paleta de color, gráficos e iconos y estilos visuales; salta «Basic Composition in Figma» porque el curso oficial de Figma ya enseña esas herramientas · Autoridad: la ficha del curso en domestika.org muestra 4.9 de valoración con 103 reseñas y 11,822 estudiantes, nivel Beginner y «Audio: English, Spanish, …» (visto en https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility); curso base declarado de la ruta. Costo 0: el curso se pagó en el paso 2.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.9,
+      "resenas": 103,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "Unidad «Web Design with Figma», lecciones 1–5 y 7–10 (64 min)"
+    }
+   ],
+   "practica": "Haz (~3 h): convierte 2 de tus wireframes (pantalla 1 y la de confirmación) en pantallas con diseño visual con estas reglas: máximo 2 tipografías, 3 tamaños de texto (el título al menos 1.5 veces el del cuerpo), una paleta de 1 color principal, neutros y 1 color de error, y espacios en múltiplos de 8 px; agrupa por cercanía lo que va junto. Escribe antes, en tu página de Notion, cuál es la acción principal de cada pantalla. Comprueba: prueba de 5 segundos con 2 personas: les muestras la pantalla 5 segundos, la tapas y preguntas «¿cuál era la acción principal?» y «¿para qué sirve esta pantalla?»; las dos nombran la acción que escribiste. Si alguna falla, sube el tamaño o el contraste de esa acción y repite con otra persona. Sirve para: la paleta y la escala tipográfica son la base del sistema de estilos del paso 9.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "No aplica: 2 personas ven la pantalla 5 s y deben nombrar la acción principal que escribiste antes.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 1.52,
+    "practica": 3.0
+   }
+  },
+  {
+   "n": 9,
+   "etapa": 3,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Construir con auto layout los componentes y estilos del proyecto y llevar las 4 pantallas a alta fidelidad.",
+   "recursos": [
+    {
+     "url": "https://help.figma.com/hc/en-us/articles/31351261703063-FD4B-Auto-layout-fundamentals",
+     "tipo": "curso",
+     "titulo": "Figma Design for beginners (2025) · capítulos 5 y 6",
+     "autor": "Figma",
+     "idioma": "en",
+     "minutos": 54,
+     "costo_usd": 0,
+     "por_que": "Agrega: auto layout, componentes e instancias, y barra de navegación (lecciones 5 y 6) · Autoridad: curso oficial de Figma en help.figma.com (dominio de la empresa dueña de la herramienta). Vigencia: mayo de 2025.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-039",
+     "tramo": "Capítulos 5–6 (de «Auto layout fundamentals» a «Create the navigation bar and footer»), 54 min"
+    },
+    {
+     "url": "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67715-defining-your-visual-style-guide-1",
+     "tipo": "curso",
+     "titulo": "UX/UI Design Specialization · Web Design with Figma (Domestika)",
+     "autor": "Pablo Stanley (Domestika)",
+     "idioma": "es",
+     "minutos": 47,
+     "costo_usd": 0,
+     "por_que": "Agrega: definir una guía de estilo visual y armar una maqueta de alta fidelidad, que el curso de Figma no muestra · Autoridad: la ficha del curso en domestika.org muestra 4.9 de valoración con 103 reseñas y 11,822 estudiantes, nivel Beginner y «Audio: English, Spanish, …» (visto en https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility); curso base declarado de la ruta. Costo 0: el curso se pagó en el paso 2.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.9,
+      "resenas": 103,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "Unidad «Web Design with Figma», lecciones 12–15 (47 min)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~3.2 h): lleva tus 4 pantallas a alta fidelidad con los colores y textos del paso 8 guardados como estilos y estos componentes con auto layout: botón (principal y secundario), campo de formulario, fila o tarjeta de lista y barra superior; todo se usa como instancia. Comprueba: en el panel de Assets aparecen 4 o más componentes; el botón principal tiene 6 o más instancias en tus pantallas; si cambias el color en el componente principal del botón, TODAS sus instancias cambian; si escribes en un botón una palabra de 25 letras, el botón se estira sin romper su borde. Sirve para: son las pantallas finales que se vuelven prototipo en el paso 11 y se prueban en el 13.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "No aplica: criterios observables en tu archivo (4 o más componentes, 6 o más instancias del botón, el cambio de color se propaga, la palabra de 25 letras estira el botón).",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 2.52,
+    "practica": 3.2
+   }
+  },
+  {
+   "n": 10,
+   "etapa": 3,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Comprobar contraste, texto alternativo, estados y mensajes de error de tu diseño con el criterio AA de WCAG.",
+   "recursos": [
+    {
+     "url": "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67737-introduction-to-digital-accessibility",
+     "tipo": "curso",
+     "titulo": "UX/UI Design Specialization · Digital Accessibility as a Mindset (Domestika)",
+     "autor": "Margot Gabel (Domestika)",
+     "idioma": "es",
+     "minutos": 61,
+     "costo_usd": 0,
+     "por_que": "Agrega: por qué diseñar accesible, contraste de color, tipografía y jerarquía, texto alternativo y microcopy, estados, animaciones y un sistema de diseño básico accesible; salta la lección 9 (wireframing), ya vista en el paso 7 · Autoridad: la ficha del curso en domestika.org muestra 4.9 de valoración con 103 reseñas y 11,822 estudiantes, nivel Beginner y «Audio: English, Spanish, …» (visto en https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility); curso base declarado de la ruta. Costo 0: el curso se pagó en el paso 2.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.9,
+      "resenas": 103,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "Unidad «Digital Accessibility as a Mindset», lecciones 1–8 y 10 (61 min)"
+    }
+   ],
+   "practica": "Haz (~2.7 h): 1) En el verificador https://webaim.org/resources/contrastchecker/ escribe el color del texto y el del fondo (hex) de estas 6 parejas y anota la razón de contraste y si pasa AA para texto normal: 777777 sobre FFFFFF; 767676 sobre FFFFFF; 9CA3AF sobre FFFFFF; FFFFFF sobre 2563EB; FFFFFF sobre F59E0B; 1F2937 sobre F3F4F6. 2) Mide igual las parejas reales de tu diseño (texto del cuerpo, texto del botón, texto de ayuda, mensaje de error) y corrige las que no pasen. 3) Escribe el texto alternativo (1 frase) de 3 imágenes, diseña los estados del botón principal (normal, foco, presionado, deshabilitado) y 3 mensajes de error que digan qué pasó y cómo resolverlo. Comprueba: las razones esperadas son 4.47 (no pasa), 4.54 (pasa), 2.53 (no pasa), 5.16 (pasa), 2.14 (no pasa; tampoco como texto grande, que pide 3) y 13.33 (pasa); si tu verificador da otra cifra, revisaste mal el hex. Sirve para: es la sección «Accesibilidad» de tu caso y deja tu paleta lista para el prototipo del paso 11.",
+   "chequeo": {
+    "tipo": "autocalificador",
+    "url": "https://webaim.org/resources/contrastchecker/",
+    "obtenido_con": "q-035",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "Contrast Ratio 4.54:1 (767676 sobre FFFFFF) · Normal Text WCAG AA: Pass. «WCAG 2.0 level AA requires a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text.»",
+    "origen": "calculado con Python (fórmula de luminancia relativa de WCAG) y comprobado hoy en esa página, con el navegador, para las 6 parejas: 4.47, 4.54, 2.53, 5.16, 2.14 y 13.33; el verificador trunca a 2 decimales"
+   },
+   "horas": {
+    "estudio": 1.49,
+    "practica": 2.7
+   }
+  },
+  {
+   "n": 11,
+   "etapa": 4,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Hacer un prototipo interactivo de la tarea y compartirlo con un enlace público que se abre sin cuenta.",
+   "recursos": [
+    {
+     "url": "https://help.figma.com/hc/en-us/articles/31010075634967-FD4B-Assemble-your-portfolio-pages",
+     "tipo": "curso",
+     "titulo": "Figma Design for beginners (2025) · capítulos 8 y 9",
+     "autor": "Figma",
+     "idioma": "en",
+     "minutos": 36,
+     "costo_usd": 0,
+     "por_que": "Agrega: ensamblar páginas con instancias y prototipar (conexiones, scroll y animaciones); salta el capítulo 7 de edición vectorial porque el proyecto no lo necesita · Autoridad: curso oficial de Figma en help.figma.com (dominio de la empresa dueña de la herramienta). Vigencia: mayo de 2025.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": "q-039",
+     "tramo": "Capítulos 8–9 (de «Assemble your portfolio pages» a «Set page scrolling behavior and customize animations»), 36 min"
+    },
+    {
+     "url": "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67719-buttons-interactions",
+     "tipo": "curso",
+     "titulo": "UX/UI Design Specialization · Web Design with Figma (Domestika)",
+     "autor": "Pablo Stanley (Domestika)",
+     "idioma": "es",
+     "minutos": 12,
+     "costo_usd": 0,
+     "por_que": "Agrega: interacciones de botones, enlaces a páginas y modales y cómo compartir el prototipo · Autoridad: la ficha del curso en domestika.org muestra 4.9 de valoración con 103 reseñas y 11,822 estudiantes, nivel Beginner y «Audio: English, Spanish, …» (visto en https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility); curso base declarado de la ruta. Costo 0: el curso se pagó en el paso 2.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.9,
+      "resenas": 103,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "Unidad «Web Design with Figma», lecciones 16–18 (12 min)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.8 h): conecta las 4 pantallas del paso 9 en un prototipo del flujo del paso 6: conexiones entre pantallas, una transición, y un campo con estado de error que se muestra al fallar. Compártelo: en la vista Present, botón Share prototype y acceso Anyone; copia el enlace, ábrelo en una ventana privada y en tu celular. Comprueba: la ayuda de Figma en https://help.figma.com/hc/en-us/articles/360040321093-View-prototypes-on-a-mobile-device dice «If you are sharing your prototype via public link access, anyone with the link will be able to view your prototype.»; tu enlace abre sin iniciar sesión y la tarea se completa de principio a fin; contra el conteo de pasos del paso 1, el recorrido nuevo tiene menos pasos y lo escribes. Riesgo: si cambias las opciones del prototipo el enlace cambia; copia el definitivo. Sirve para: es el prototipo que pruebas en el paso 13 y el que enlazas en tu caso.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://help.figma.com/hc/en-us/articles/360040321093-View-prototypes-on-a-mobile-device",
+    "obtenido_con": "q-031",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "If you are sharing your prototype via public link access, anyone with the link will be able to view your prototype.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 1.2,
+    "practica": 2.8
+   }
+  },
+  {
+   "n": 12,
+   "etapa": 4,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Escribir un plan de prueba de usabilidad con 3 tareas medibles y probarlo en un piloto.",
+   "recursos": [
+    {
+     "url": "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67680-user-testing",
+     "tipo": "curso",
+     "titulo": "UX/UI Design Specialization · Introduction to UX Design (Domestika)",
+     "autor": "Ethan Parry (Domestika)",
+     "idioma": "es",
+     "minutos": 8,
+     "costo_usd": 0,
+     "por_que": "Agrega: la lección de pruebas con usuarios del curso base (8 min); es la única explicación de pruebas del curso que ya pagaste en el paso 2; no vi su contenido, la ficha del curso da solo título y duración · Autoridad: la ficha del curso en domestika.org muestra 4.9 de valoración con 103 reseñas y 11,822 estudiantes, nivel Beginner y «Audio: English, Spanish, …» (visto en https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility); curso base declarado de la ruta. Costo 0: el curso se pagó en el paso 2.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.9,
+      "resenas": 103,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "Unidad «Introduction to UX Design», lección 14 (8 min)"
+    }
+   ],
+   "practica": "Haz (~2.3 h): escribe tu plan de prueba con estas partes, que son las que usarás en el paso 13: objetivo en una frase; 4 participantes que no han visto el diseño; una tabla con 3 tareas, cada una con su descripción como situación («Quieres cambiar tu reserva del viernes…»), el criterio de éxito observable (la pantalla o el resultado al que debe llegar), el tiempo máximo y el camino esperado; un guion de bienvenida que diga que se prueba el diseño y no a la persona y que pida pensar en voz alta; y una lista de preparación (prototipo abierto en el celular, hoja de notas, cronómetro). Haz un piloto de 30–45 min con 1 persona y corrige. Comprueba: la guía del gobierno del Reino Unido en https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing dice que las sesiones duran entre 30 y 60 minutos y que las tareas deben fijar una meta clara sin dar la respuesta; tu piloto dura entre 30 y 60 min, ninguna de tus 3 tareas nombra el botón o la pantalla que hay que tocar, y la persona del piloto termina cada tarea dentro del tiempo máximo que fijaste y sin ayuda; si una tarea tarda más del doble o dudas de si se completó, reescribe su criterio de éxito. Sirve para: es el protocolo que usas en las 4 sesiones del paso 13.",
+   "chequeo": {
+    "tipo": "dato_conocido",
+    "url": "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing",
+    "obtenido_con": "q-043",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Usability test sessions usually take between 30 and 60 minutes · set a clear goal for participants to try and achieve · do not give away 'the answer' or hint at how a participant might complete them",
+    "origen": "copiado de https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing (secciones Plan the sessions y Design the tasks)"
+   },
+   "horas": {
+    "estudio": 0.17,
+    "practica": 2.3
+   }
+  },
+  {
+   "n": 13,
+   "etapa": 4,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Probar el prototipo con 4 personas, priorizar los problemas, corregir los 3 más graves y volver a probar con 1 persona nueva.",
+   "recursos": [
+    {
+     "url": "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67749-testing-testing-testing",
+     "tipo": "curso",
+     "titulo": "UX/UI Design Specialization · Digital Accessibility as a Mindset (Domestika)",
+     "autor": "Margot Gabel (Domestika)",
+     "idioma": "es",
+     "minutos": 5,
+     "costo_usd": 0,
+     "por_que": "Agrega: la lección de pruebas del módulo de accesibilidad (5 min), para llevar a las sesiones una revisión de accesibilidad; no vi su contenido, la ficha del curso da solo título y duración · Autoridad: la ficha del curso en domestika.org muestra 4.9 de valoración con 103 reseñas y 11,822 estudiantes, nivel Beginner y «Audio: English, Spanish, …» (visto en https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility); curso base declarado de la ruta. Costo 0: el curso se pagó en el paso 2.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.9,
+      "resenas": 103,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "Unidad «Digital Accessibility as a Mindset», lección 13 (5 min)"
+    }
+   ],
+   "practica": "Haz (~4.5 h): 1) Haz 4 sesiones de 30 min con tu plan del paso 12 (personas que no vieron el diseño), con pensar en voz alta. Cierra cada una con las preguntas de la sección Wrap-up de https://digital.gov/resources/how-conduct-usability-test : «What did we forget to ask about?» y «If you had a magic wand and could instantly change one thing about this website, what would it be?». 2) Llena una tabla de 4 personas × 3 tareas (completó sí/no sin ayuda, tiempo, errores) y califica cada problema con severidad 0–4 como en el paso 4. 3) Corrige en Figma los 3 problemas más graves y prueba la versión nueva con 1 persona que no participó. 4) Actualiza tu página con la tabla y los cambios (con iniciales, sin nombres ni caras). Comprueba: la tarea principal la completan sin ayuda 3 de las 4 personas, o 1 de 1 en la segunda ronda tras tu corrección; si la persona nueva necesita ayuda en la tarea principal, repite el paso 3 con el problema siguiente. Sirve para: es la sección «Pruebas con personas» de tu caso y su evidencia de que el rediseño funciona mejor que el actual.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "No aplica: 4 personas intentan 3 tareas y 1 persona nueva repite la principal; el criterio de éxito es observable.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.1,
+    "practica": 4.5
+   }
+  },
+  {
+   "n": 14,
+   "etapa": 4,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Publicar el caso de estudio completo, entregarlo a quien opera el servicio, pedir crítica a una comunidad y reflexionar.",
+   "recursos": [
+    {
+     "url": "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67682-presenting-to-stakeholders-clients",
+     "tipo": "curso",
+     "titulo": "UX/UI Design Specialization · Introduction to UX Design (Domestika)",
+     "autor": "Ethan Parry (Domestika)",
+     "idioma": "es",
+     "minutos": 30,
+     "costo_usd": 0,
+     "por_que": "Agrega: presentar a quien decide, estructura de un caso de estudio y cómo mostrar tu trabajo · Autoridad: la ficha del curso en domestika.org muestra 4.9 de valoración con 103 reseñas y 11,822 estudiantes, nivel Beginner y «Audio: English, Spanish, …» (visto en https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility); curso base declarado de la ruta. Costo 0: el curso se pagó en el paso 2.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": 4.9,
+      "resenas": 103,
+      "publicado": null
+     },
+     "obtenido_con": "q-024",
+     "tramo": "Unidad «Introduction to UX Design», lecciones 16–18 (30 min)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ejyKTB1aZGY",
+     "tipo": "video",
+     "titulo": "Cómo crear tu primer portafolio UX SIN experiencia + Mi primer caso de estudio",
+     "autor": "Grecia Omana",
+     "idioma": "es",
+     "minutos": 11.22,
+     "costo_usd": 0,
+     "por_que": "Agrega: un caso de estudio de principiante recorrido de principio a fin, para ver cómo se cuenta · Autoridad: 31,516 vistas y subido en 2022-01-31, observados hoy en la página del video.",
+     "senales": {
+      "vistas": 31516,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-01-31"
+     },
+     "obtenido_con": "q-023",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~4 h): 1) Reescribe tu página de Notion como caso de estudio SIN plantilla ni lista de secciones dada: tú decides el orden, pero debe contar el contexto, el problema, la investigación, los hallazgos, la evaluación heurística, el antes y el después con capturas, los resultados de las pruebas por tarea y lo que aprendiste; incluye el enlace público del prototipo y anonimiza a todas las personas. 2) Envía el enlace a quien opera el servicio con 3 mejoras priorizadas (correo o mensaje). 3) Pide crítica en el foro de Figma, categoría Showcase Your Work (https://forum.figma.com/showcase-your-work-14 ; requiere una cuenta gratuita del foro). 4) Escribe 5 líneas: qué aprendí y qué cambiaría. Comprueba: abre tu dirección tu-sitio.notion.site/… en una ventana privada y compara su estructura con la del ejemplo publicado en https://stump-gym-923.notion.site/alexchea-uno-Personal-Portfolio-18dc29c3998380b2b557eeb9d9b0d503 , que tiene The Challenge, Objectives, Research Process, Design Solution y Before + After; el tuyo debe tener además lo que ese ejemplo no muestra: resultados de pruebas con personas. Riesgo: nadie está obligado a responder y puede pasar tiempo sin respuesta; la ruta se cumple con la entrega al servicio y tu reflexión. Sirve para: es la entrega final del proyecto y la evidencia pública de la meta.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://stump-gym-923.notion.site/alexchea-uno-Personal-Portfolio-18dc29c3998380b2b557eeb9d9b0d503",
+    "obtenido_con": "q-028",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "alexchea.uno (Personal Portfolio) · Project Overview · The Challenge · Objectives · Research Process · Heuristic Evaluation · Design Solution · Before + After: Homepage",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.86,
+    "practica": 4.0
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "captura de pantalla",
+    "cuenta de Notion",
+    "contar pasos de una tarea"
+   ],
+   "visto_en": [
+    "paso 1 · video de Maite Uralde (cuenta y páginas de Notion)",
+    "paso 1 · video de Espacio UX (qué es UX)"
+   ],
+   "pide": "Nada previo: el paso usa solo lo que enseñan sus dos videos."
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "preguntas abiertas",
+    "guion de entrevista",
+    "publicar una página de Notion"
+   ],
+   "visto_en": [
+    "paso 2 · Domestika UX Research 101, lecciones 1–10 (guion y sesión cualitativa)",
+    "paso 1 · Notion (páginas y bloques)",
+    "paso 2 · video oficial de Notion sobre páginas públicas"
+   ],
+   "pide": "Las 4 preguntas a reescribir son malas por ser cerradas o sugerir la respuesta, lo que enseñan las lecciones 7–10; la guía de Notion dice «Select Share at the top. Open the Publish tab. Select Publish.»"
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "notas de entrevistas",
+    "agrupar en temas",
+    "insight",
+    "«Cómo podríamos…»",
+    "persona",
+    "mapa del recorrido"
+   ],
+   "visto_en": [
+    "paso 2 · entrevistas",
+    "paso 3 · Domestika lecciones 11–13 (visualizar datos, persona y recorrido)",
+    "paso 3 · IDEO Find Themes, Insight Statements y How Might We (págs. 80–87)"
+   ],
+   "pide": "Los 3 insights de la pág. 87 de la guía de IDEO se leen sin más contexto que el eToilet que esas páginas explican."
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "10 heurísticas",
+    "severidad 0–4",
+    "evaluación de dos pasadas",
+    "tabla de evaluadores"
+   ],
+   "visto_en": [
+    "paso 4 · video de Nadia Cavalleri (las 10 heurísticas)",
+    "paso 4 · TU Graz cap. 8 (receta, Tabla 8.2, severidad)",
+    "paso 1 · capturas de la tarea"
+   ],
+   "pide": "Los 6 casos se resuelven con las definiciones del video; la clave la escribí con la pág. 95 del PDF de TU Graz."
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "cuenta de Figma",
+    "marcos",
+    "capas",
+    "restricciones",
+    "texto"
+   ],
+   "visto_en": [
+    "paso 5 · curso oficial de Figma, capítulos 1–4 (cuenta, archivo, capas, marcos, restricciones, limpieza de capas)",
+    "paso 1 · capturas de la tarea"
+   ],
+   "pide": "Nada que el curso no enseñe en esos capítulos."
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "pregunta «Cómo podríamos…»",
+    "lluvia de ideas",
+    "mapa del sitio",
+    "diagrama de flujo en Figma",
+    "tarjetas de tareas"
+   ],
+   "visto_en": [
+    "paso 3 · pregunta «Cómo podríamos…»",
+    "paso 6 · Domestika lecciones 10–11 (ideación y arquitectura de la información)",
+    "paso 6 · video de Templune (flujo en Figma)",
+    "paso 5 · Figma (marcos y formas)"
+   ],
+   "pide": "Ninguno: la prueba del mapa son tareas que el alumno escribe."
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "boceto",
+    "wireframe en Figma",
+    "anotar problemas de severidad 3–4",
+    "un botón principal por pantalla"
+   ],
+   "visto_en": [
+    "paso 7 · Domestika M4 lección 11 y M6 lección 9",
+    "paso 4 · lista de problemas con severidad",
+    "paso 6 · flujo",
+    "paso 5 · Figma"
+   ],
+   "pide": "Nada previo."
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "jerarquía",
+    "agrupación",
+    "tipografía",
+    "paleta",
+    "espacio de 8 px",
+    "prueba de 5 segundos"
+   ],
+   "visto_en": [
+    "paso 8 · Domestika M4 lecciones 1–5 y 7–10 (composición, gestalt, jerarquía, tipografía, color)",
+    "paso 7 · wireframes",
+    "paso 5 · estilos de texto y color en Figma"
+   ],
+   "pide": "La regla de múltiplos de 8 px y la escala de 1.5 veces se dan escritas en la práctica misma (no las enseña ningún recurso); el paso 9 es quien enseña estilos y componentes."
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "auto layout",
+    "componentes",
+    "instancias",
+    "estilos",
+    "guía de estilo"
+   ],
+   "visto_en": [
+    "paso 9 · Figma capítulos 5–6 (auto layout, componentes, instancias)",
+    "paso 9 · Domestika M4 lecciones 12–15 (guía de estilo y maqueta)",
+    "paso 8 · paleta y escala"
+   ],
+   "pide": "Cambiar el color del componente principal y probar una palabra de 25 letras usa lo del capítulo 6."
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "contraste AA",
+    "texto alternativo",
+    "estados",
+    "mensajes de error",
+    "verificador WebAIM"
+   ],
+   "visto_en": [
+    "paso 10 · Domestika M6 lecciones 1–8 y 10 (contraste, tipografía, alt, estados, sistema accesible)",
+    "paso 8 · paleta",
+    "paso 9 · botón y componentes"
+   ],
+   "pide": "El verificador pide dos colores en hex; se escribió en la práctica qué escribir y qué resultado debe dar. Leí hoy en la página: «WCAG 2.0 level AA requires a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text.»"
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "conexiones de prototipo",
+    "transiciones",
+    "enlace público",
+    "ventana privada"
+   ],
+   "visto_en": [
+    "paso 11 · Figma capítulos 8–9 (ensamblar y prototipar)",
+    "paso 11 · Domestika M4 lecciones 16–18",
+    "paso 9 · pantallas finales y componentes"
+   ],
+   "pide": "La ayuda de Figma dice «If you are sharing your prototype via public link access, anyone with the link will be able to view your prototype.»"
+  },
+  {
+   "paso": 12,
+   "usa": [
+    "tareas con criterio de éxito",
+    "guion de bienvenida",
+    "piloto",
+    "pensar en voz alta"
+   ],
+   "visto_en": [
+    "paso 12 · Domestika M2 lección 14 (pruebas con usuarios)",
+    "paso 6 · flujo de la tarea",
+    "paso 11 · prototipo"
+   ],
+   "pide": "La práctica da escritas las partes del plan; la guía del Reino Unido (leída hoy) dice «Usability test sessions usually take between 30 and 60 minutes» y «set a clear goal for participants to try and achieve»."
+  },
+  {
+   "paso": 13,
+   "usa": [
+    "sesiones de prueba",
+    "tabla persona × tarea",
+    "severidad 0–4",
+    "entrevista posterior"
+   ],
+   "visto_en": [
+    "paso 13 · Domestika M6 lección 13",
+    "paso 12 · plan y guion",
+    "paso 4 · severidad 0–4 (TU Graz 8.2)",
+    "paso 11 · prototipo",
+    "paso 9 · componentes (para corregir)"
+   ],
+   "pide": "Las preguntas de cierre vienen escritas en la práctica, tomadas de la sección Wrap-up de la guía de digital.gov leída hoy; el resto usa los pasos 4, 11 y 12."
+  },
+  {
+   "paso": 14,
+   "usa": [
+    "estructura de caso de estudio",
+    "Notion (páginas, imágenes, publicar)",
+    "foro de Figma (cuenta gratuita del foro)",
+    "mensaje de entrega"
+   ],
+   "visto_en": [
+    "paso 14 · Domestika M2 lecciones 16–18 (presentar y mostrar el trabajo)",
+    "paso 1–2 · Notion y publicación",
+    "paso 14 · video de Grecia Omana (caso de principiante)"
+   ],
+   "pide": "El foro necesita una cuenta gratuita; la práctica lo dice y la ruta se cumple sin publicar en él."
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "Espacio UX · Introducción al Diseño UX",
+   "ideas": [
+    "UX frente a UI",
+    "proceso de diseño de principio a fin"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 1,
+   "recurso": "Maite Uralde · páginas en Notion",
+   "ideas": [
+    "crear cuenta",
+    "páginas y bloques"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna (es herramienta, no UX)"
+  },
+  {
+   "paso": 2,
+   "recurso": "Domestika UX Research 101 L1–10",
+   "ideas": [
+    "qué es investigación UX",
+    "métodos",
+    "plan",
+    "participantes",
+    "guion",
+    "sesión cualitativa"
+   ],
+   "ya_explicadas": [
+    "qué es UX (paso 1, solo mención)"
+   ],
+   "accion": "tramo empieza en UX Research, no repite «What is UX?» del módulo 2"
+  },
+  {
+   "paso": 2,
+   "recurso": "Notion · Páginas públicas",
+   "ideas": [
+    "publicar con dos clics"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 3,
+   "recurso": "Domestika UX Research 101 L11–13",
+   "ideas": [
+    "visualizar datos cualitativos",
+    "persona",
+    "recorrido"
+   ],
+   "ya_explicadas": [],
+   "accion": "salta L4–10 ya vistas en el paso 2"
+  },
+  {
+   "paso": 3,
+   "recurso": "IDEO Field Guide págs. 80–87",
+   "ideas": [
+    "temas",
+    "insights",
+    "How Might We"
+   ],
+   "ya_explicadas": [
+    "persona y recorrido (no incluidos)"
+   ],
+   "accion": "tramo recortado a temas, insights y HMW; las personas y recorrido las da Domestika"
+  },
+  {
+   "paso": 4,
+   "recurso": "Nadia Cavalleri · 10 heurísticas",
+   "ideas": [
+    "10 heurísticas con ejemplos"
+   ],
+   "ya_explicadas": [
+    "Domestika M2 L3 (heurísticas) no se cita"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 4,
+   "recurso": "TU Graz cap. 8 (tramos)",
+   "ideas": [
+    "receta de evaluación heurística",
+    "cuántos evaluadores",
+    "severidad"
+   ],
+   "ya_explicadas": [
+    "lista de las 10 heurísticas"
+   ],
+   "accion": "tramo recortado para saltar la lista de heurísticas"
+  },
+  {
+   "paso": 5,
+   "recurso": "Figma FD4B caps. 1–4",
+   "ideas": [
+    "cuenta",
+    "archivo",
+    "capas y marcos",
+    "restricciones"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 6,
+   "recurso": "Domestika M2 L10–11",
+   "ideas": [
+    "ideación",
+    "arquitectura de la información"
+   ],
+   "ya_explicadas": [
+    "personas y recorrido (L8–9, no citadas porque ya las da el paso 3)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 6,
+   "recurso": "Templune · user flow en Figma",
+   "ideas": [
+    "diagrama de flujo en Figma"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 7,
+   "recurso": "Domestika M4 L11",
+   "ideas": [
+    "boceto de wireframe"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 7,
+   "recurso": "Domestika M6 L9",
+   "ideas": [
+    "wireframe accesible"
+   ],
+   "ya_explicadas": [
+    "boceto (L11 de M4)"
+   ],
+   "accion": "ninguna: añade orden de lectura y jerarquía"
+  },
+  {
+   "paso": 8,
+   "recurso": "Domestika M4 L1–5, 7–10",
+   "ideas": [
+    "composición",
+    "gestalt",
+    "jerarquía",
+    "affordances",
+    "tipografía",
+    "color",
+    "iconos",
+    "estilos"
+   ],
+   "ya_explicadas": [
+    "herramientas de composición en Figma (L6, del curso de Figma)"
+   ],
+   "accion": "tramo recortado: se salta L6 «Basic Composition in Figma» y 11–18"
+  },
+  {
+   "paso": 9,
+   "recurso": "Figma FD4B caps. 5–6",
+   "ideas": [
+    "auto layout",
+    "componentes",
+    "instancias",
+    "barra de navegación"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 9,
+   "recurso": "Domestika M4 L12–15",
+   "ideas": [
+    "guía de estilo",
+    "maqueta de alta fidelidad"
+   ],
+   "ya_explicadas": [
+    "estilos de tipografía y color (paso 8)"
+   ],
+   "accion": "ninguna: aplica lo del paso 8 a una maqueta"
+  },
+  {
+   "paso": 10,
+   "recurso": "Domestika M6 L1–8, 10",
+   "ideas": [
+    "por qué accesibilidad",
+    "contraste",
+    "tipografía",
+    "alt",
+    "estados",
+    "animaciones",
+    "sistema accesible"
+   ],
+   "ya_explicadas": [
+    "wireframing accesible (L9, paso 7)",
+    "Designing e Interactive Prototype (L11–12) y Omnichannel (L14) no citadas; Testing (L13) va en el paso 13"
+   ],
+   "accion": "tramo recortado para saltar L9 (paso 7) y L11–14"
+  },
+  {
+   "paso": 11,
+   "recurso": "Figma FD4B caps. 8–9",
+   "ideas": [
+    "ensamblar páginas",
+    "conexiones",
+    "scroll",
+    "animaciones"
+   ],
+   "ya_explicadas": [
+    "componentes (paso 9)"
+   ],
+   "accion": "tramo salta cap. 7 (vector) y los de auto layout"
+  },
+  {
+   "paso": 11,
+   "recurso": "Domestika M4 L16–18",
+   "ideas": [
+    "botones",
+    "enlaces y modales",
+    "compartir"
+   ],
+   "ya_explicadas": [
+    "conexiones del curso de Figma (parcial)"
+   ],
+   "accion": "mantenido con funcion «demostracion»: es explicación de interacción distinta (modales y compartir)"
+  },
+  {
+   "paso": 12,
+   "recurso": "Domestika M2 L14 User Testing",
+   "ideas": [
+    "pruebas con usuarios (según el título; contenido no visto)"
+   ],
+   "ya_explicadas": [
+    "evaluación heurística del paso 4"
+   ],
+   "accion": "TU Graz cap. 9 quitado de los pasos 12 y 13 porque la misma URL ya está en el paso 4 (G6); se reemplazó por lecciones del curso base"
+  },
+  {
+   "paso": 13,
+   "recurso": "Domestika M6 L13 Testing",
+   "ideas": [
+    "pruebas en el módulo de accesibilidad (según el título; contenido no visto)"
+   ],
+   "ya_explicadas": [
+    "plan y guion (paso 12)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 14,
+   "recurso": "Domestika M2 L16–18",
+   "ideas": [
+    "presentar a quien decide",
+    "caso de estudio",
+    "mostrar el trabajo"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 14,
+   "recurso": "Grecia Omana · primer caso de estudio",
+   "ideas": [
+    "ejemplo de caso de principiante"
+   ],
+   "ya_explicadas": [
+    "estructura de caso (Domestika L17)"
+   ],
+   "accion": "mantenido como demostración de un caso hecho; no explica estructura de nuevo"
+  }
+ ],
+ "horas_totales": 58.99,
+ "costo_total_usd": 33.89,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "Guía de campo para el diseño centrado en las personas IDEO.org pdf",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://unosd.un.org/sites/unosd.un.org/files/ideo_field_guide_to_human-centered_design.pdf",
+    "https://www.slideshare.net/projectoxygen/ideo-field-guide-to-human-centered-design",
+    "https://mycourses.aalto.fi/mod/resource/view.php?id=408178",
+    "https://issuu.com/bepperiva/docs/ideo_field_guide_to_human_centered_",
+    "https://www.slideshare.net/slideshow/field-guide-to-humancentered-design-a-practical-handbook-for-innovative-solutions/264901908",
+    "https://virtual.ucaldas.edu.co/mod/resource/view.php?id=109936",
+    "https://es.scribd.com/document/820170633/ipo3",
+    "https://portal.tcu.gov.br/data/files/11/67/A6/09/B0A1F6107AD96FE6F18818A8/Design_servico_publico_espanhol.pdf",
+    "https://es.slideshare.net/jonathandunnemann/field-guide-to-humancentered-design",
+    "https://es.scribd.com/document/1069167314/tema3",
+    "https://www.ndi.org/sites/default/files/Co_Act%20Toolkit%20%281%29%20%281%29.pdf",
+    "https://www.ndi.org/sites/default/files/CoAct_ParticipantGuide_SPANISH.pdf",
+    "https://disenoysociedadojs.xoc.uam.mx/index.php/disenoysociedad/article/download/675/651/853",
+    "https://sswm.info/node/10780",
+    "https://quadern-dcp.recursos.uoc.edu/wp-content/uploads/2022/06/Cuaderno_de_diseno_centrado_en_las_personas.pdf",
+    "https://disenoysociedadojs.xoc.uam.mx/index.php/disenoysociedad/article/download/638/615",
+    "https://libros.catedu.es/books/design-thinking-en-educacion/chapter/modulo-1-que-es-design-thinking/export/pdf"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "curso gratis diseño UX UI desde cero en español principiantes [youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLMln30SKTZi1vVlKjK-bidBacyN9JTJhJ",
+    "https://www.youtube.com/watch?v=BL8hfpwyEOQ",
+    "https://www.youtube.com/watch?v=Gtjc5wAyY5A",
+    "https://www.youtube.com/playlist?list=PLnJN5oMsz4FZ0w5-fYF3dvJ_T6HVOyDd8",
+    "https://www.youtube.com/playlist?list=PL7V_gQnfT9C6fY_9BRpuhvOe4php4FVWF",
+    "https://www.youtube.com/watch?v=9z1IhqGQ--c",
+    "https://www.youtube.com/watch?v=dC2Z_bbwMaE",
+    "https://www.youtube.com/watch?v=qAG9OHma300",
+    "https://www.youtube.com/watch?v=2scdNZ8i_4E",
+    "https://www.youtube.com/watch?v=KQ0adLiiF5I"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "Figma for Beginners course official [youtube.com]",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/channel/UCQsVmhSa4X-G3lHlUtejzLA",
+    "https://www.youtube.com/watch?v=mT_Jjn8RJdo",
+    "https://www.youtube.com/watch?v=TxvFTg1jpI0",
+    "https://www.youtube.com/watch?v=WqWldGvZdNw",
+    "https://www.youtube.com/playlist?list=PLAuhtuZXN8i9UkYbDHBOAKusxpWvSrbjD",
+    "https://www.youtube.com/watch?v=nq19w0d5o0U",
+    "https://www.youtube.com/playlist?list=PLFW6ct83_wC-2m1zPcJr6NBaH-7WVC87G",
+    "https://www.youtube.com/watch?v=tl1GP3U_ux0",
+    "https://www.youtube.com/playlist?list=PLlHtucAD9KT2Q8Y1L2g8k6q3YAwX9Y3h_",
+    "https://www.youtube.com/watch?v=aH6GsFaZOhc"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "Figma Design for beginners course help.figma.com lessons",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025",
+    "https://help.figma.com/hc/en-us/sections/23691657321239-Courses-and-collections",
+    "https://www.figma.com/resource-library/getting-started-in-design/",
+    "https://help.figma.com/hc/en-us/sections/14548397990423-Introduction-to-design-systems",
+    "https://www.figma.com/community/file/1512771800400751467/figma-free-crash-course-for-beginners-in-2025-ui-ux-design",
+    "https://www.figma.com/community/file/1374466287715065036/how-to-use-figma-for-beginners",
+    "https://help.figma.com/hc/en-us/articles/14552901442839-Overview-Introduction-to-design-systems",
+    "https://forum.figma.com/product-updates-3/new-course-figma-design-for-beginners-40069",
+    "https://www.figma.com/blog/how-figma-helps-you-learn-figma/",
+    "https://www.figma.com/community/file/1522820033759162193/complete-figma-course"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "libro abierto diseño de interacción usabilidad experiencia de usuario universidad pdf gratis",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://blog.uxtweak.com/es/libros-de-ux-y-libros-de-diseno-de-ux/",
+    "https://es.scribd.com/document/994330895/LIBRO-UX",
+    "https://ftp.isdi.co.cu/Biblioteca/BIBLIOTECA%20UNIVERSITARIA%20DEL%20ISDI/COLECCION%20DE%20LIBROS%20ELECTRONICOS/LE-1666/LE-1666.pdf",
+    "https://plataformaeducativauds.com.mx/assets/biblioteca/7ecb1e552cb657f3c46dc38f293ffebe.pdf",
+    "https://openaccess.uoc.edu/bitstream/10609/76105/1/Introducci%c3%b3n%20a%20la%20interacci%c3%b3n%20persona%20ordenador_M%c3%b3dulo%201_Introducci%c3%b3n%20a%20la%20interacci%c3%b3n%20persona-ordenador.pdf",
+    "https://tienda.elsevier.com/books/the-ux-book/hartson/978-0-12-385241-0",
+    "https://www.kobo.com/mx/es/ebooks/user-interfaces",
+    "https://justinmind.com/es/ux-diseno/libros",
+    "https://expeditiorepositorio.utadeo.edu.co/items/6aadab1e-01a3-4d57-8ea0-a49ba6d7e0cc/full",
+    "https://es.scribd.com/document/820170633/ipo3",
+    "https://clickup.com/es-ES/blog/129290/libros-de-diseno-ux/",
+    "https://openaccess.uoc.edu/bitstream/10609/12922/7/Usabilidad_M%c3%b3dulo1_%20Introducci%c3%b3n%20a%20la%20usabilidad%20y%20su%20evaluaci%c3%b3n.pdf",
+    "https://cursa.app/es/libro-electronico-gratis/conocimientos-basicos-y-avanzados-de-ux-ui-experiencia-de-usuario",
+    "https://repositorio.xoc.uam.mx/jspui/bitstream/123456789/22830/1/cdt290721134153njfl.pdf",
+    "https://es.scribd.com/document/655845587/Customer-Experience",
+    "https://us.hamelyn.com/second-hand-books/the-fundamentals-of-interactive-design-9782940411863"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "Domestika curso introducción a UX UI diseño de interfaces Figma lecciones precio",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.domestika.org/en/courses/3482-introduction-to-figma/course",
+    "https://www.domestika.org/en/courses/5259-ui-design-for-beginners-with-figma/course",
+    "https://www.domestika.org/en/courses/1489-fundamentals-of-figma/course",
+    "https://www.domestika.org/en/courses/1157-introduction-to-design-systems-with-figma/course",
+    "https://www.domestika.org/en/courses/1157-introduction-to-design-systems-with-figma/final_project_lessons",
+    "https://www.domestika.org/en/courses/1157-introduction-to-design-systems-with-figma/reviews",
+    "https://www.domestika.org/en/courses/4035-designing-interactive-web-pages-with-figma/course",
+    "https://www.domestika.org/en/courses/1157-introduction-to-design-systems-with-figma/projects",
+    "https://www.domestika.org/en/courses/5513-innovative-web-design-in-figma-a-step-by-step-process/course",
+    "https://www.domestika.org/en/courses/5139-ui-design-create-a-website-in-figma/course"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "curso gratuito experiencia de usuario UX universidad México introducción diseño de interfaces",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://suayed.fad.unam.mx/wp-content/uploads/2024/05/diseno_UX.pdf",
+    "https://cursos.argentina.gob.ar/pluginfile.php/491560/course/summary/Programa_UI.pdf",
+    "https://www.uv.mx/informatic/actividad/diseno-de-experiencia-de-usuario/",
+    "https://suayed.fad.unam.mx/wp-content/uploads/2024/05/UXUI_NahumIGH.pdf",
+    "https://www.uv.mx/edu-cont/general/diseno-de-experiencia-usuario-2/",
+    "https://www.enesmorelia.unam.mx/wp-content/uploads/2021/08/Experiencia-de-Usuario-UX.pdf",
+    "https://uvm.mx/storage/app/media/plan_estudios/bootcamp-aula-virtual/nuevos-bootcamps/ux-ui.pdf",
+    "https://www.edx.org/es/es/aprende/el-user-experience",
+    "https://alison.com/es/curso/una-guia-completa-para-el-diseno-de-la-experiencia-de-usuario",
+    "https://alison.com/es/curso/fundamentos-del-diseno-de-la-experiencia-de-usuario",
+    "https://arquitectura.unam.mx/uploads/8/1/1/0/8110907/cronograma_diplomado_pdf.pdf",
+    "https://www.coderhouse.com/mx/cursos/ux-ui-online",
+    "https://uv.mx/informatic/files/2024/09/DISENO-UX-1.pdf",
+    "https://www.coursera.org/learn/fundamentos-de-ux-para-el-desarrollo-de-software",
+    "https://cursos.argentina.gob.ar/pluginfile.php/481495/course/summary/Programa_Introducci%C3%B3n%20al%20dise%C3%B1o%20de%20experiencia%20de%20usuario.pdf",
+    "https://www.guru99.com/es/best-ui-ux-design-courses.html"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "Nielsen Norman Group 10 usability heuristics video explained",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=6_e1AiOZHC0&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/@nngroup",
+    "https://www.youtube.com/watch?v=sIP71g8ueK0",
+    "https://www.youtube.com/watch?v=oIHljx5zr1I",
+    "https://www.youtube.com/watch?v=yarYa4tW7cE",
+    "https://www.youtube.com/watch?v=CKoA98kHSoo",
+    "https://www.youtube.com/watch?v=ORLwo9S0dkk",
+    "https://www.youtube.com/watch?v=lE0nupz4ols",
+    "https://www.youtube.com/watch?v=Q3ABPJSNOUQ",
+    "https://www.youtube.com/watch?v=qqPTAYzpKEc"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "\"La interacción persona-ordenador\" AIPO libro Cañas Abascal pdf capítulos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://aipo.es/wp-content/uploads/2022/02/LibroAIPO.pdf",
+    "https://documat.unirioja.es/descarga/articulo/4794532.pdf",
+    "https://openaccess.uoc.edu/bitstream/10609/76105/1/Introducci%c3%b3n%20a%20la%20interacci%c3%b3n%20persona%20ordenador_M%c3%b3dulo%201_Introducci%c3%b3n%20a%20la%20interacci%c3%b3n%20persona-ordenador.pdf",
+    "https://lsi.ugr.es/~mgea/CV/Actas_i2000.pdf",
+    "https://gredos.usal.es/jspui/bitstream/10366/131452/1/978-84-9012-629-5_Interaccion2016_ActasCompletas.pdf",
+    "https://core.ac.uk/download/11883673.pdf",
+    "https://digital.cic.gba.gob.ar/bitstreams/716fda56-6ed1-430d-a800-dc6659ad034c/download",
+    "https://repositorioslatinoamericanos.uchile.cl/handle/2250/8544105",
+    "https://www.redalyc.org/pdf/925/92561602.pdf",
+    "https://es.scribd.com/document/96528385/3"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "free open textbook UX design human-computer interaction chapters usability testing prototyping",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://academic.oup.com/book/63555",
+    "https://shop.elsevier.com/books/the-ux-book/hartson/978-0-12-385241-0",
+    "https://courses.isds.tugraz.at/hci/hci.pdf",
+    "https://shop.elsevier.com/books/catalog/isbn/9780443134432",
+    "https://inspectioncopy.elsevier.com/book/details/9780443134432",
+    "https://www.educate.elsevier.com/book/details/9780443134432",
+    "https://www.scribd.com/document/688707585/hci",
+    "https://shop.elsevier.com/books/the-ux-book/hartson/978-0-443-13443-2",
+    "https://www.packtpub.com/en-mt/product/learn-human-computer-interaction-9781838820329",
+    "https://www.packtpub.com/en-ua/product/learn-human-computer-interaction-9781838820329",
+    "https://shop.elsevier.com/books/the-ux-book/hartson/978-0-12-805342-3",
+    "https://www.oreilly.com/library/view/the-ux-book/9780123852410/",
+    "https://www.packtpub.com/en-ca/product/learn-human-computer-interaction-9781838820329",
+    "https://www.packtpub.com/en-us/product/learn-human-computer-interaction-9781838828998",
+    "https://skillsoft.com/book/the-ux-book-process-and-guidelines-for-ensuring-a-quality-user-experience-d7bc13f0-f16f-11e6-9684-0242c0a80902",
+    "https://Perlego.com/book/1978221/learn-humancomputer-interaction-solve-human-problems-and-focus-on-rapid-prototyping-and-validating-solutions-through-user-testing-pdf"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "libro diseño de interfaces usabilidad \"Diseño de sistemas interactivos centrados en el usuario\" Granollers capítulos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ftp.isdi.co.cu/Biblioteca/BIBLIOTECA%20UNIVERSITARIA%20DEL%20ISDI/COLECCION%20DE%20LIBROS%20ELECTRONICOS/LE-1666/LE-1666.pdf",
+    "https://core.ac.uk/download/41775414.pdf",
+    "https://lsi2.ugr.es/~mgea/workshops/coline02/Articulos/toni.pdf",
+    "https://www.perlego.com/book/3253697/diseo-de-sistemas-interactivos-centrados-en-el-usuario-pdf",
+    "https://biblioteca.izt.uam.mx/vufind/Record/ELB56326",
+    "https://catalogobiblio.unach.cl/vufind/Record/ELB56326/Versions",
+    "https://guiadocent.udl.cat/pdf/pdf/es/102026-1617.pdf",
+    "https://colectivo.uloyola.es/Record/ELB56326/Similar?lng=en",
+    "https://guiadocent.udl.cat/pdf/pdf/es/102026-2324.pdf",
+    "https://colectivo.uloyola.es/Record/ELB56326/Description"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "libro gratuito PDF experiencia de usuario UX principiantes editorial universitaria acceso abierto diseño de interfaces móviles",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://blog.uxtweak.com/es/libros-de-ux-y-libros-de-diseno-de-ux/",
+    "https://es.scribd.com/document/661316040/zuxuzexutog",
+    "https://es.scribd.com/document/994330895/LIBRO-UX",
+    "https://clickup.com/es-ES/blog/129290/libros-de-diseno-ux/",
+    "https://www.goodreads.com/author_blog_posts/25015266-pr-logo-a-ux-latam?tab=author",
+    "https://www.goodreads.com/book/show/24944791",
+    "https://mitpressbookstore.mit.edu/book/9798361489602",
+    "https://expeditiorepositorio.utadeo.edu.co/items/6aadab1e-01a3-4d57-8ea0-a49ba6d7e0cc/full",
+    "https://tienda.elsevier.com/books/the-ux-book/hartson/978-0-12-385241-0",
+    "https://tienda.elsevier.com/books/the-ux-book/hartson/978-0-443-13443-2",
+    "https://leanpub.com/experinciadousurioeminterfacesdigitais",
+    "https://www.skillshare.com/es/classes/ux-para-principiantes-crea-experiencias-encantadoras-aprendiendo-los-conceptos-basicos/617389039",
+    "https://cursa.app/es/libro-electronico-gratis/conocimientos-basicos-y-avanzados-de-ux-ui-experiencia-de-usuario",
+    "https://justinmind.com/es/ux-diseno/libros",
+    "https://opac.biblio.iteso.mx/vufind/Record/000451821/Channels?lng=es",
+    "https://www.softtek.com/hubfs/insights/white-papers/UX_Basics-Vector_ITC.pdf?hsLang=en"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "UX Design open book free online chapters user research wireframes visual hierarchy accessibility beginners",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://leanpub.com/basics-of-ux-design",
+    "https://ebooks.pacuniversity.ac.ke/book/76",
+    "https://books.apple.com/us/book/id1422919440",
+    "https://oreilly.com/library/view/ux-for-beginners/9781491912676",
+    "https://www.oreilly.com/library/view/ux-for-dummies/9781118852798/xhtml/03_9781118852781-intro.xhtml",
+    "https://academic.oup.com/book/63555",
+    "https://subscription.packtpub.com/book/web-development/9781788626699/pref05",
+    "https://shop.oreilly.com/product/0636920035084.do",
+    "https://www.taylorfrancis.com/books/9780367228620",
+    "https://www.oreilly.com/library/view/-/9781491912676/",
+    "https://oreilly.com/ideas/ux-for-beginners-key-ideas",
+    "https://library.usi.edu/record/1471805",
+    "https://packtpub.com/en-br/product/practical-ux-design-9781785880896/chapter/preface-pref/section/what-this-book-covers-preflvl1sec02",
+    "https://gist.github.com/fehler/5506949982dfd3611a03ebdd44add87d",
+    "https://www.uxpin.com/studio/ko/ebooks/ux-design-definitive-beginner-guide/",
+    "https://www.oreilly.com/library/view/a-project-guide/9780321603685/pr03.html"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "Interaction Design Foundation \"The Basics of User Experience Design\" free ebook download chapters",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://books.apple.com/us/book/id1422919440",
+    "https://leanpub.com/basics-of-ux-design",
+    "https://www.scribd.com/document/607219062/the-basics-of-ux-design",
+    "https://www.neowin.net/news/understand-the-basics-of-user-experience-design-with-this-limited-time-free-ebook/",
+    "https://www.techspot.com/news/73617-freebie-basics-user-experience-design.html",
+    "https://www.neowin.net/amp/understand-the-basics-of-user-experience-design-with-this-limited-time-free-ebook/",
+    "https://lms.darmajaya.ac.id/mod/resource/view.php?id=274970",
+    "https://www.Bookboon.com/ru/the-basics-of-user-experience-design-ebook",
+    "https://www.schweitzer-online.de/en/ebook/Allanwood/Basics-Interactive-Design-User-Experience-Design/9781474238724/A27797092/",
+    "https://oreilly.com/library/view/interaction-design-beyond/9780470665763",
+    "https://bookboon.com/sv/the-basics-of-user-experience-design-ebook",
+    "https://ebooks.pacuniversity.ac.ke/book/76",
+    "https://freecomputerbooks.com/The-Basics-of-User-Experience-Design.html",
+    "https://www.goodreads.com/topic/list_book/40408061",
+    "https://www.barnesandnoble.com/w/interaction-design-helen-sharp/1132405596",
+    "https://www.schweitzer-online.de/en/ebook/Allanwood/Basics-Interactive-Design-User-Experience-Design/9782940447695/A17131477/",
+    "https://www.perlego.com/book/546617/interaction-design-pdf",
+    "https://www.open.edu/openlearn/science-maths-technology/an-introduction-interaction-design/altformat-epub",
+    "https://studylib.net/doc/25566966/the-basics-of-ux-design--1-"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "entrevistas a usuarios investigación UX cómo hacer una entrevista de usuario ejemplo",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=HEZSa8MgYFc",
+    "https://www.youtube.com/watch?v=Zm1KTvGbav4",
+    "https://www.youtube.com/watch?v=Q_m1-3mCyiI",
+    "https://www.youtube.com/watch?v=jPKXL8qE7ZA",
+    "https://www.youtube.com/watch?v=aPlN3IN1dM4",
+    "https://www.youtube.com/watch?v=SoEsvZ_edX4",
+    "https://www.youtube.com/watch?v=s3Ly0xyOC-g",
+    "https://www.youtube.com/watch?v=oePfrVtlXIg",
+    "https://www.youtube.com/watch?v=5tVbFfGDQCk",
+    "https://m.youtube.com/watch?v=2tDgbyfLWhI"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "heurísticas de usabilidad de Nielsen explicadas con ejemplos español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=sIP71g8ueK0",
+    "https://m.youtube.com/watch?v=95HRpTguD0Q",
+    "https://m.youtube.com/watch?pp=ygUTI21lam9yYWRldXNhYmlsaWRhZA%3D%3D&v=yZm60-Ra0hk",
+    "https://www.youtube.com/watch?v=1gBV5PmiQz4",
+    "https://www.youtube.com/watch?v=2Su0luVpvuM",
+    "https://www.youtube.com/watch?v=_4xs1n4wCEg",
+    "https://www.youtube.com/watch?v=T4DCKzZAHic&xstg=CAMSBhUD-7L2Hw%3D%3D",
+    "https://m.youtube.com/watch?v=qqPTAYzpKEc",
+    "https://www.youtube.com/watch?v=ETGtsleVOpE",
+    "https://m.youtube.com/watch?v=kgDjtzZ3sJA&pp=0gcJCccJAYcqIYzv"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "jerarquía visual tipografía color espaciado diseño de interfaces UI principios español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=-HUPKHmp_Y0",
+    "https://www.youtube.com/watch?v=Z8iJKqUzrgo&vl=en-US",
+    "https://www.youtube.com/watch?v=8OTbyWndY9M",
+    "https://www.youtube.com/watch?v=5jAZ9EYjOxs",
+    "https://www.youtube.com/shorts/4cQfl7U3Hww",
+    "https://www.youtube.com/watch?v=936Bxjg7G50",
+    "https://www.youtube.com/live/WDkiUVYrJIk",
+    "https://youtube.com/watch?pp=ygUFIzU2dWk%3D&v=LYRjusjHTAo",
+    "https://www.youtube.com/watch?v=X9SmJuzf-pg",
+    "https://www.youtube.com/watch?v=itNc_tGp6Eo"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "pruebas de usabilidad con usuarios cómo hacer test de usabilidad moderado prototipo Figma",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=NONqdcQQXkE",
+    "https://m.youtube.com/watch?pp=ygUJI21hemVfYXBw&v=R4_nCHCl7Bc",
+    "https://www.youtube.com/watch?v=eGDTAJlB-uI",
+    "https://www.youtube.com/watch?v=RfXfH8qEPdo",
+    "https://www.youtube.com/watch?v=oP6cfPMnJhA",
+    "https://youtube.com/watch?pp=0gcJCf8Ao7VqN5tD&v=R4_nCHCl7Bc",
+    "https://www.youtube.com/watch?v=_XKpjsGRM6k",
+    "https://www.youtube.com/watch?v=QnzqvWMBJXQ",
+    "https://www.youtube.com/watch?v=cDBYEwmlAN0",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=65Qd1_JVqzA"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "Domestika curso diseño UX UI en español principiantes introducción diseño de interfaces",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.domestika.org/en/courses/area/10-ux-ui",
+    "https://www.domestika.org/en/courses/1365-introduction-to-ui-design",
+    "https://www.domestika.org/es/courses/3733-diseno-ux-crea-una-estrategia-de-aprendizaje",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility",
+    "https://www.domestika.org/en/courses/1235-introduction-to-ux-design",
+    "https://www.domestika.org/en/courses/category/9-web-app-design",
+    "https://www.domestika.org/en/courses/1365-introduction-to-ui-design/final_project_lessons",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/reviews",
+    "https://www.domestika.org/en/courses/1737-ux-research-101",
+    "https://www.domestika.org/en/courses/535-ux-introduction"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "Domestika Especialización en diseño UX/UI: de la investigación a la accesibilidad curso online",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/course",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/final_project_lessons",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility?exp_set=1",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/reviews",
+    "https://www.domestika.org/en/courses/area/10-ux-ui",
+    "https://assets.domestika.org/es/courses/specializations",
+    "https://www.domestika.org/es/blog/11865-que-es-un-ux-designer-y-que-hace",
+    "https://assets.domestika.org/es/plus_offer_landing",
+    "https://www.domestika.org/es/plus_offer_landing?monsaS=RlAtKdbFGX5jYS"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "arquitectura de información card sorting flujos de usuario user flow explicación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=-icR4aA7j84",
+    "https://www.youtube.com/watch?v=lFx9_hkndCc",
+    "https://m.youtube.com/watch?v=mIMFADzQvBM",
+    "https://www.youtube.com/watch?v=NSTTBGqHUZg",
+    "https://www.youtube.com/watch?v=Ok94F5pd7z0",
+    "https://www.youtube.com/watch?v=9ux5OMaO7Bk",
+    "https://www.youtube.com/watch?v=xUPpG3JCx6I",
+    "https://www.youtube.com/watch?v=B0IT9gJWpnw",
+    "https://www.youtube.com/watch?v=0tNPT6X9Lhc",
+    "https://www.youtube.com/watch?v=ZRA1Fy-563M"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "accesibilidad web contraste de color WCAG diseñadores UI explicación en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=1AcLRO3OjwI",
+    "https://m.youtube.com/watch?v=i_XKZcaNMUk",
+    "https://www.youtube.com/watch?v=hhjB4V_ySWo",
+    "https://www.youtube.com/watch?v=WFShY9yDGhc",
+    "https://www.youtube.com/watch?v=YsgZ_PcdzFM",
+    "https://www.youtube.com/watch?v=fptgpQTPcMk",
+    "https://www.youtube.com/watch?v=zmnjQ8t4wg8",
+    "https://www.youtube.com/watch?v=vWKnG0A_Gmk",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=D8TPUqbhRmA",
+    "https://www.youtube.com/watch?v=rWlYgh5pWVw"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "cómo crear un caso de estudio UX portafolio diseñador principiante",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ejyKTB1aZGY",
+    "https://www.youtube.com/watch?v=tttBy8Qi74s",
+    "https://www.youtube.com/watch?v=dgIkFifIX-E",
+    "https://www.youtube.com/watch?v=jt1WroGHvBs",
+    "https://www.youtube.com/shorts/rX9wn5MLcbM",
+    "https://m.youtube.com/watch?pp=ygUPI3BvcnRmb2xpb3MyMDIz&v=FI14lSYi8ac",
+    "https://m.youtube.com/watch?v=wNap-CE1eyY",
+    "https://www.youtube.com/watch?v=SfuN_BQozYo",
+    "https://youtube.com/watch?pp=ygUJI2VyaW5rYXRl&v=bSWFzzT2CcM",
+    "https://www.youtube.com/watch?v=YrR0VwFtrTE"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/course",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67667-what-is-ux",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67668-a-brief-history-of-ux",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67669-principles-of-accessibility-and-heuristics",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67670-introduction-to-ux-process",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67671-intro-to-ux-research",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67672-desk-research-benchmark-interviews",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67673-detecting-and-defining-the-problem",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67674-persona-creation",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67675-journey-mapping",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67676-ideation-techniques",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67677-information-architecture",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67678-value-of-prototyping",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67679-types-of-prototypes-and-prototyping-tools",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67680-user-testing",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67681-working-with-developers",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67682-presenting-to-stakeholders-clients",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67683-case-studies",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67684-showcasing-your-work",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20317-introduction-to-ux-design/lessons/67685-ux-job-interviews",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67689-what-is-ux-research",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67690-what-are-the-most-common-methodologies",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67691-quantitative-user-research",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67692-qualitative-user-research",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67693-planning-your-research",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67694-writing-the-research-plan",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67695-how-to-choose-the-participants",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67696-how-to-write-a-discussion-guide",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67697-how-to-prepare-the-session",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67698-how-does-a-qualitative-session-look-like",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67699-visualize-your-qualitative-user-research",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67700-user-journey-map-personas-1",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20318-ux-research-101/lessons/67701-user-journey-map-personas-2",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67704-composition-and-visual-design-principles",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67705-gestalt-principles-used-in-design",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67706-visual-hierarchy",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67707-affordances-in-ui",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67708-intro-to-visual-elements-and-understanding-the-brief",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67709-basic-composition-in-figma",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67710-typography",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67711-creating-a-color-palette",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67712-graphics-and-icons",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67713-visual-styles",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67714-sketching-a-wireframe",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67715-defining-your-visual-style-guide-1",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67716-defining-your-visual-style-guide-2",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67717-building-a-high-fidelity-mock-up-1",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67718-building-a-high-fidelity-mock-up-2",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67719-buttons-interactions",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67720-linking-to-pages-and-modals",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20319-web-design-with-figma-building-striking-compositions/lessons/67721-sharing-your-prototype",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67737-introduction-to-digital-accessibility",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67738-the-benefits-of-digital-accessibility",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67739-accessibility-in-real-life",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67740-colours-and-contrast",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67741-typefaces-and-hierarchy",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67742-alternative-text-and-microcopy",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67743-states",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67744-animations-and-multimedia-controls",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67745-wireframing-for-accessibility",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67746-a-basic-and-accessible-design-system",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67747-designing",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67748-the-interactive-prototype",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67749-testing-testing-testing",
+    "https://www.domestika.org/en/courses/5667-ux-ui-design-specialization-from-research-to-accessibility/units/20321-digital-accessibility-as-a-mindset/lessons/67750-omnichannel-thinking"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/sections/30880632542743-Figma-Design-for-beginners",
+    "https://www.figma.com/community/file/1499455316701927850",
+    "https://www.figma.com/downloads/",
+    "https://help.figma.com/hc/en-us/articles/360040328273-Figma-plans-and-features"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "cómo publicar una página de Notion en la web gratis compartir enlace público tutorial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=d7YxsdalKCE",
+    "https://www.youtube.com/watch?v=UUqZ9CgnNIA",
+    "https://www.youtube.com/watch?v=60oKmR8G_WU",
+    "https://www.youtube.com/watch?v=HyP5YAU2kwg",
+    "https://www.youtube.com/watch?v=Y5TRBJRdHDs",
+    "https://m.youtube.com/watch?pp=ugUEEgJlbg%3D%3D&v=uOakG0-r4zw",
+    "https://www.youtube.com/watch?v=WScG2cf9hvA",
+    "https://www.youtube.com/watch?v=-BCpj5QM0cw",
+    "https://www.youtube.com/watch?v=-A1oTM_oORA",
+    "https://www.youtube.com/watch?v=YrwG4-JmmEA"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "Notion publish to web public page help center share to web",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.notion.com/help/public-pages-and-web-publishing",
+    "https://www.notion.com/help/guides/how-to-build-a-help-center-in-notion",
+    "https://www.notion.com/en-US/help/guides/understanding-notions-sharing-settings",
+    "https://www.notion.com/help/notion-academy/lesson/publishing-notion-pages-to-the-web",
+    "https://www.notion.com/help/sharing-and-permissions",
+    "https://www.notion.com/help/guides/build-a-website-with-notion-in-seconds-no-coding-required",
+    "https://www.notion.com/blog/personalize-public-pages",
+    "https://www.notion.so/templates/category/work?cookie_sync_completed=true",
+    "https://www.notion.com/help/share-your-work",
+    "https://www.notion.com/templates/helpcenter"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "notion.site UX case study portfolio junior designer redesign usability testing",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://no.linkedin.com/in/winonna",
+    "https://uxdesign.cc/ux-ui-case-study-atlanta-jugglers-association-site-redesign-90b422d9dba4",
+    "https://contra.com/p/UXMXkWFq-notion-website-redesign",
+    "https://blog.uxfol.io/ux-case-study-template/",
+    "https://ixdf.org/literature/topics/ux-case-studies",
+    "https://www.notion.com/en-gb/templates/ux-case-study-blueprint",
+    "https://stump-gym-923.notion.site/alexchea-uno-Personal-Portfolio-18dc29c3998380b2b557eeb9d9b0d503",
+    "https://ixdf.org/literature/topics/ux-case-studies?page=2",
+    "https://docs.google.com/document/d/1k0YujlbDhnS5VePiCiGBqPKBPexlUM7DrOsV7OXKACI/export?format=pdf",
+    "https://ixdf.org/literature/topics/ux-case-studies?page=4",
+    "https://medium.com/@matthewjohnson_11787/ux-research-portfolio-1d846f784937",
+    "https://bootcamp.uxdesign.cc/how-i-used-notion-to-plan-a-ux-case-study-cb9d1b4f5b2",
+    "https://www.doc.gold.ac.uk/msc-ux-eng/wp-content/uploads/2023/10/vgupt004Poster.pdf",
+    "https://ischoolgroups.sjsu.edu/ux/2025/01/14/ux-design-in-practice-our-website-has-a-new-look/",
+    "https://khajer-uxui.github.io/public/index.html",
+    "https://dribbble.com/shots/19281476-My-First-Website-A-Case-Study",
+    "https://uxdesign.cc/istd-website-redesign-a-ux-case-study-5c2a1b040b94",
+    "https://www.behance.net/uiux_lohith",
+    "https://careerfoundry.com/en/blog/ux-design/how-to-conduct-a-ux-redesign/"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "Figma Forum feedback design critique category share your work guidelines",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://forum.figma.com/share-your-feedback-26",
+    "https://forum.figma.com/forum-news-and-guidelines-25/figma-forum-guidelines-36532",
+    "https://forum.figma.com/showcase-your-work-14",
+    "https://forum.figma.com/forum-news-and-guidelines-25",
+    "https://forum.figma.com/share-your-feedback-26/share-your-feedback-on-the-figma-forum-36538",
+    "https://forum.figma.com/share-your-feedback-26/read-me-how-to-use-the-share-your-feedback-category-36536",
+    "https://forum.figma.com/share-your-thoughts-10/index3.html",
+    "https://forum.figma.com/share-your-thoughts-10/index4.html",
+    "https://forum.figma.com/share-your-thoughts-10/index89.html",
+    "https://forum.figma.com/share-your-thoughts-10/index82.html"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "Notion para principiantes en español crear cuenta primera página tutorial desde cero",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=lVmWtWoKAt4",
+    "https://www.youtube.com/watch?v=v2_cmcVfNYw",
+    "https://m.youtube.com/watch?v=AdKV_dH4Wek",
+    "https://www.youtube.com/watch?v=Eqr1gbJjovo",
+    "https://www.youtube.com/watch?v=yCGIPS3NL3Q",
+    "https://www.youtube.com/watch?v=pBMwHzaoVU0",
+    "https://www.youtube.com/watch?v=KYXO-wfYu8U",
+    "https://www.youtube.com/watch?v=g6gh_LGqRr0",
+    "https://www.youtube.com/watch?v=ZW98KqMIl7g",
+    "https://www.youtube.com/watch?v=r9mIBXZSB6c"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "Figma share prototype link anyone with the link can view without account help",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/articles/5726756336791-Manage-public-link-sharing-and-open-sessions",
+    "https://help.figma.com/hc/en-us/articles/360040056294-Privacy-and-security-in-an-organization",
+    "https://help.figma.com/hc/en-us/articles/19790203466263-Test-your-prototypes-with-UserTesting",
+    "https://help.figma.com/hc/en-us/articles/360040321093-View-prototypes-on-a-mobile-device",
+    "https://help.figma.com/hc/en-us/articles/16142157359255-Set-an-expiration-on-public-links-in-design-files",
+    "https://help.figma.com/hc/en-us/articles/1500008023902-Accept-invitations",
+    "https://help.figma.com/hc/en-us/articles/31722591905559-Figma-Make-FAQs",
+    "https://help.figma.com/hc/en-us/articles/7275855192343-Sprig-and-Figma",
+    "https://help.figma.com/hc/en-us/articles/360045942953-Add-links-to-text",
+    "https://help.figma.com/hc/en-us/articles/360052679454-Access-shared-resources-in-an-organization"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "flujo de usuario user flow diagrama cómo hacer UX tutorial",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=cvYhuowazh0",
+    "https://www.youtube.com/watch?v=SCl8HstoFBQ",
+    "https://www.youtube.com/watch?v=5gkieapY8QQ",
+    "https://www.youtube.com/watch?v=Yx7mzrSDuwk",
+    "https://www.youtube.com/watch?v=0xmHvvwCFyE",
+    "https://www.youtube.com/watch?v=pcCUP23X9g8",
+    "https://www.youtube.com/watch?v=wLqjwTN16oM",
+    "https://www.youtube.com/watch?v=BiTcWZXIDAM",
+    "https://www.youtube.com/watch?v=fhhEwu9SqtI",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=k7cV_N59Kug"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "constancia gratuita curso diseño UX experiencia de usuario certificado gratis español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://alison.com/es/curso/una-guia-completa-para-el-diseno-de-la-experiencia-de-usuario",
+    "https://www.coursera.org/fr-FR/learn/aspectos-basicos-del-diseno-de-la-experiencia-del-usuario-ux",
+    "https://alison.com/es/curso/fundamentos-del-diseno-de-la-experiencia-de-usuario",
+    "https://www.coursera.org/de-DE/learn/aspectos-basicos-del-diseno-de-la-experiencia-del-usuario-ux",
+    "https://coursera.org/lecture/aspectos-basicos-del-diseno-de-la-experiencia-del-usuario-ux/bienvenido-a-la-semana-3-QXEvn",
+    "https://alison.com/es/etiquetar/ux",
+    "https://www.edx.org/es/es/aprende/el-user-experience",
+    "https://www.edx.org/es/learn/ux-design",
+    "https://alison.com/es/curso/diploma-en-diseno-de-experiencia-de-usuario-para-la-web-con-adobe-xd",
+    "https://alison.com/es/verificar/d25e1eafdd",
+    "https://www.coursera.org/programs/cyber-security-learning-program-vm8h7/learn/aspectos-basicos-del-diseno-de-la-experiencia-del-usuario-ux",
+    "https://alison.com/es/etiquetar/diseno-ui-ux",
+    "https://www.guru99.com/es/best-ui-ux-design-courses.html",
+    "https://alison.com/es/curso/domina-el-arte-de-las-interacciones-y-los-impactos-en-el-diseno-de-la-experiencia-de-usuario",
+    "https://cursos.argentina.gob.ar/pluginfile.php/491560/course/summary/Programa_UI.pdf",
+    "https://alison.com/es/curso/lograr-las-entrevistas-de-ux-y-crear-una-carrera-de-diseno-de-ux-viable",
+    "https://www.coursera.org/fr-FR/professional-certificates/diseno-de-experiencia-del-usuario-ux-de-google"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "tipo de cambio dólar hoy 4 de diciembre 2026 Banxico FIX pesos por dólar",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.banxico.org.mx/tipcamb/llenarTiposCambioAction.do?idioma=sp",
+    "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
+    "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do?idioma=sp",
+    "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do?idioma=es",
+    "https://www.nmas.com.mx/economia/dolar/precio-del-dolar-hoy-martes-28-de-julio-de-2026-como-esta-el-tipo-de-cambio-con-el-peso/"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "WebAIM Contrast Checker WCAG normal text 4.5:1 large text 3:1",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://webaim.org/resources/contrastchecker/",
+    "https://webaim.org/articles/contrast/",
+    "https://webaim.org/articles/contrast/evaluating",
+    "https://webaim.org/blog/contrast-how-hard-can-it-be/",
+    "https://webaim.org/resources/linkcontrastchecker/",
+    "https://webaim.org/standards/wcag/checklist",
+    "https://webaim.org/resources/linkcontrastchecker/?fcolor=CCB693&bcolor=FFFFFF",
+    "https://webaim.org/blog/webaim-color-contrast-checker/",
+    "https://webaim.org/blog/wcag-2-0-and-link-colors/",
+    "https://webaim.org/techniques/fonts/"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "Feedback wanted: heuristic & accessibility test for a film festival website PlayFIC Valdivia",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://forum.figma.com/showcase-your-work-14/feedback-wanted-heuristic-accessibility-test-for-a-film-festival-website-playfic-valdivia-60543",
+    "https://forum.figma.com/showcase-your-work-14/index4.html",
+    "https://forum.figma.com/share-your-feedback-26/figma-slides-accessibility-testing-insights-36865",
+    "https://forum.figma.com/showcase-your-work-14/audit-your-designs-with-senior-level-precision-in-minutes-55364",
+    "https://forum.figma.com/suggest-a-feature-11/prototyping-and-testing-with-haptic-voiceover-feedback-35216",
+    "https://forum.figma.com/share-your-feedback-26/config-2025-figma-sites-is-here-let-s-hear-what-you-think-40303",
+    "https://forum.figma.com/chat-and-connect-27/accessibility-score-ai-looking-for-feedback-from-the-figma-community-56070",
+    "https://forum.figma.com/ask-the-community-7/accessibility-testing-on-figma-prototypes-20616",
+    "https://forum.figma.com/ask-the-community-7/accessible-prototyping-testing-and-navigation-flow-29437",
+    "https://forum.figma.com/community-corner-13/index5.html"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "https://forum.figma.com/showcase-your-work-14",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://forum.figma.com/showcase-your-work-14/how-we-designed-a-loan-lending-app-ui-with-figma-workflow-insights-from-nimble-appgenie-60718",
+    "https://forum.figma.com/showcase-your-work-14/figma-plugin-for-user-research-while-designing-60656"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "Figma Design for beginners \"Create your first design file\" \"Navigate Figma Design files\" lesson",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/articles/30926129986199-FD4B-Create-your-first-design-file",
+    "https://help.figma.com/hc/en-us/categories/23557013073047-Courses-tutorials-projects",
+    "https://help.figma.com/hc/en-us/articles/15297425105303-Explore-design-files",
+    "https://help.figma.com/hc/en-us/articles/13666942319127-Create-a-basic-wireframe-and-prototype",
+    "https://help.figma.com/hc/en-us/sections/23691657321239-Courses-and-collections",
+    "https://help.figma.com/hc/en-us/sections/14548397990423-Introduction-to-design-systems",
+    "https://help.figma.com/hc/en-us/articles/35895608840599-Figma-Sites-collection-Figma-Sites-collection-overview",
+    "https://help.figma.com/hc/en-us/articles/35498295267991-Figma-MCP-collection-Improve-code-generation-with-Figma-s-Code-Connect-UI",
+    "https://help.figma.com/hc/en-us/articles/14548865734679-Lesson-3-Build-your-design-system",
+    "https://help.figma.com/hc/en-us/articles/360038511153-Create-a-new-file"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "Figma Design for beginners Auto layout fundamentals Create the button Components fundamentals lesson",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/articles/14078912322199-Create-a-simple-button-component",
+    "https://help.figma.com/hc/en-us/articles/30981948843927-FD4B-Create-the-button",
+    "https://help.figma.com/hc/en-us/articles/31351261703063-FD4B-Auto-layout-fundamentals",
+    "https://help.figma.com/hc/en-us/articles/14078912322199-Design-a-button",
+    "https://help.figma.com/hc/en-us/articles/20953528101783-Design-an-interactive-button-component",
+    "https://help.figma.com/hc/en-us/sections/39635497809687-Components-collection",
+    "https://help.figma.com/hc/en-us/articles/18894664907287-Create-a-responsive-card-with-auto-layout-and-constraints",
+    "https://help.figma.com/hc/en-us/articles/31012379669783-FD4B-Set-page-scrolling-behavior-and-customize-animations",
+    "https://help.figma.com/hc/en-us/articles/14548865734679-Lesson-3-Build-your-design-system",
+    "https://help.figma.com/hc/en-us/articles/31010075634967-FD4B-Assemble-your-portfolio-pages"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "Figma Design for beginners Prototyping fundamentals Add prototype connections Set page scrolling behavior lesson",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma",
+    "https://help.figma.com/hc/en-us/articles/360039818734-Prototype-scroll-and-overflow-behavior",
+    "https://help.figma.com/hc/en-us/articles/31012379669783-FD4B-Set-page-scrolling-behavior-and-customize-animations",
+    "https://help.figma.com/hc/en-us/articles/360039832014-Design-prototype-and-explore-layer-properties-in-the-right-sidebar",
+    "https://help.figma.com/hc/en-us/articles/360040315773-Connect-your-prototype",
+    "https://help.figma.com/hc/en-us/articles/35895820755095-Figma-Sites-collection-Add-interactions-to-a-website",
+    "https://help.figma.com/hc/en-us/articles/4404380377367-Add-prototype-connections-from-main-components",
+    "https://help.figma.com/hc/en-us/articles/39747190144023-Components-collection-Interactive-components-fundamentals",
+    "https://help.figma.com/hc/en-us/articles/360051747774-Preserve-scroll-position-in-prototypes",
+    "https://help.figma.com/hc/en-us/articles/20953528101783-Design-an-interactive-button-component"
+   ]
+  },
+  {
+   "id": "q-041",
+   "consulta": "https://help.figma.com/hc/en-us/articles/360040321093-View-prototypes-on-a-mobile-device",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://help.figma.com/hc/en-us/articles/360040321093-View-prototypes-on-a-mobile-device"
+   ]
+  },
+  {
+   "id": "q-042",
+   "consulta": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do?idioma=sp",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-043",
+   "consulta": "usability testing guide how to run a usability test plan tasks success criteria think aloud moderator script",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://digital.gov/resources/how-conduct-usability-test",
+    "https://dhs.gov/cx/cx-learning/usability-testing/moderating-usability-testing",
+    "https://usability.yale.edu/node/1246",
+    "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing",
+    "https://www.nngroup.com/articles/usability-checklist/",
+    "https://www.ontario.ca/page/usability-testing",
+    "https://lyssna.com/guides/usability-testing-guide/usability-test-plan",
+    "https://odp.library.tamu.edu/professionalwriting/chapter/usability-testing-for-user-centered-design/",
+    "https://www.oreilly.com/library/view/handbook-of-usability/9780470185483/pt01.html",
+    "https://www.lyssna.com/en/guides/usability-testing-guide/usability-test-plan",
+    "https://it502.cs.unh.edu/tutorials/spring25/gss1025/conducting.html",
+    "https://www.nngroup.com/articles/qual-usability-testing-study-guide/",
+    "https://userinterviews.com/blog/usability-testing-best-practices",
+    "https://fr.slideshare.net/debcook/usability-testing-fundamentals-13167259",
+    "https://careerfoundry.com/en/blog/ux-design/how-to-conduct-usability-testing-a-step-by-step-guide/",
+    "https://www.netguru.com/blog/usability-testing-guide",
+    "https://cybercemetery.unt.edu/oilspill/20121014022039mp_/http://www.usability.gov/methods/test_refine/learnusa/preparation.html",
+    "https://uxmastery.com/beginners-guide-to-usability-testing/"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 38,
+  "usd": null,
+  "segundos": null,
+  "fetches": 34
+ }
+}

@@ -1,0 +1,653 @@
+{
+ "tema_id": "B07",
+ "nombre": "Khan Academy: Statistics and probability (Estadística y probabilidad)",
+ "tipo_benchmark": "referencia",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "estudiante de bachillerato o primeros semestres, sin estadística previa",
+  "idiomas": [
+   "en",
+   "es"
+  ],
+  "ritmo": "a tu propio ritmo; el sitio no declara horas",
+  "presupuesto_usd": 0,
+  "meta": "aprender estadística y probabilidad introductorias, hasta inferencia"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://www.khanacademy.org/math/statistics-probability (en el navegador; la descarga simple no trae contenido)"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §15"
+ },
+ "notas": [
+  "16 unidades, 152 habilidades. Nombres de las habilidades, cuestionarios y pruebas de unidad leídos en la tabla de dominio de la página del curso.",
+  "Existe versión oficial en español con las mismas 16 unidades (es.khanacademy.org, según la investigación); aquí se transcribe la página en inglés.",
+  "El sitio no declara horas ni minutos: null. No hay proyectos ni certificado."
+ ],
+ "meta": {
+  "objetivo_final": "Describir datos, calcular probabilidades y hacer inferencia básica.",
+  "evidencia_final": "Nivel de dominio por habilidad en la plataforma; no hay entregable."
+ },
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Unidad 1: Analyzing categorical data",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Leer y construir gráficas de barras y tablas de doble entrada, y describir distribuciones marginales y condicionales."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Unidad 2: Displaying and comparing quantitative data",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir y leer tablas de frecuencia, diagramas de puntos, histogramas y diagramas de tallo y hojas, y comparar distribuciones."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Unidad 3: Summarizing quantitative data",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Calcular media, mediana, rango intercuartil, varianza y desviación estándar, y leer diagramas de caja."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Unidad 4: Modeling data distributions",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Calcular percentiles y puntajes z y usar la distribución normal y la regla empírica."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Unidad 5: Exploring bivariate numerical data",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir diagramas de dispersión, ajustar una recta de mínimos cuadrados e interpretar residuos."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Unidad 6: Study design",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Distinguir población y muestra, métodos de muestreo y tipos de estudios y experimentos."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Unidad 7: Probability",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Calcular probabilidades simples, compuestas y condicionales, y decidir si dos eventos son independientes."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Unidad 8: Counting, permutations, and combinations",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Contar con el principio de conteo, permutaciones y combinaciones."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Unidad 9: Random variables",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir distribuciones de probabilidad, calcular valor esperado y trabajar con variables binomiales y geométricas."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Unidad 10: Sampling distributions",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Describir la distribución muestral de proporciones y medias y usar el teorema del límite central."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Unidad 11: Confidence intervals",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Calcular intervalos de confianza z para una proporción y t para una media."
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Unidad 12: Significance tests (hypothesis testing)",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Plantear hipótesis, calcular el estadístico y el valor P y concluir en pruebas z y t."
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Unidad 13: Two-sample inference for the difference between groups",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comparar dos grupos con intervalos y pruebas."
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Unidad 14: Inference for categorical data (chi-square tests)",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Hacer pruebas ji cuadrada de bondad de ajuste y con tablas de doble entrada."
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Unidad 15: Advanced regression (inference and transforming)",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Hacer inferencia sobre la pendiente de una regresión y transformar datos."
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Unidad 16: Analysis of variance (ANOVA)",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Comparar más de dos grupos con ANOVA."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Unidad 1: Analyzing categorical data",
+   "objetivo": "Leer y construir gráficas de barras y tablas de doble entrada, y describir distribuciones marginales y condicionales.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-1",
+     "tipo": "curso",
+     "titulo": "Unit 1: Analyzing categorical data",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Inicio del curso: datos categóricos, individuos y variables.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. crear gráficas de barras, crear y analizar tablas de frecuencias de doble entrada, distribuciones marginales y condicionales), 3 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Unidad 2: Displaying and comparing quantitative data",
+   "objetivo": "Construir y leer tablas de frecuencia, diagramas de puntos, histogramas y diagramas de tallo y hojas, y comparar distribuciones.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-2",
+     "tipo": "curso",
+     "titulo": "Unit 2: Displaying and comparing quantitative data",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Pasa de datos categóricos (unidad 1) a cuantitativos.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. crear histogramas, forma de las distribuciones, comparar centro y dispersión), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Unidad 3: Summarizing quantitative data",
+   "objetivo": "Calcular media, mediana, rango intercuartil, varianza y desviación estándar, y leer diagramas de caja.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-3",
+     "tipo": "curso",
+     "titulo": "Unit 3: Summarizing quantitative data",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Resume con números las distribuciones que la unidad 2 mostró en gráficas.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. calcular media y mediana, efecto de quitar un dato, desviación estándar, crear diagramas de caja, identificar atípicos), 4 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Unidad 4: Modeling data distributions",
+   "objetivo": "Calcular percentiles y puntajes z y usar la distribución normal y la regla empírica.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-4",
+     "tipo": "curso",
+     "titulo": "Unit 4: Modeling data distributions",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Usa media y desviación estándar (unidad 3) para modelar distribuciones.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. calcular puntajes z, área bajo curvas de densidad, regla empírica, cálculos con la normal), 2 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Unidad 5: Exploring bivariate numerical data",
+   "objetivo": "Construir diagramas de dispersión, ajustar una recta de mínimos cuadrados e interpretar residuos.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-5",
+     "tipo": "curso",
+     "titulo": "Unit 5: Exploring bivariate numerical data",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Dos variables cuantitativas a la vez.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. construir diagramas de dispersión, estimar la recta de mejor ajuste, calcular e interpretar residuos, puntos influyentes), 4 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "titulo": "Unidad 6: Study design",
+   "objetivo": "Distinguir población y muestra, métodos de muestreo y tipos de estudios y experimentos.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-6",
+     "tipo": "curso",
+     "titulo": "Unit 6: Study design",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Cómo se obtienen los datos que las unidades 1–5 describieron.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. identificar población y muestra, métodos de muestreo, tipos de estudios, diseños de experimentos), 3 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "titulo": "Unidad 7: Probability",
+   "objetivo": "Calcular probabilidades simples, compuestas y condicionales, y decidir si dos eventos son independientes.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-7",
+     "tipo": "curso",
+     "titulo": "Unit 7: Probability",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Empieza la probabilidad, base de la inferencia de las unidades 10–14.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. probabilidad simple, sumar probabilidades, eventos compuestos, probabilidad condicional), 3 cuestionarios intermedios y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "titulo": "Unidad 8: Counting, permutations, and combinations",
+   "objetivo": "Contar con el principio de conteo, permutaciones y combinaciones.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-8",
+     "tipo": "curso",
+     "titulo": "Unit 8: Counting, permutations, and combinations",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Herramientas de conteo para las probabilidades de la unidad 7.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (principio de conteo, permutaciones, combinaciones, probabilidad con ambas) y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "titulo": "Unidad 9: Random variables",
+   "objetivo": "Construir distribuciones de probabilidad, calcular valor esperado y trabajar con variables binomiales y geométricas.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-9",
+     "tipo": "curso",
+     "titulo": "Unit 9: Random variables",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Lleva la probabilidad (unidades 7–8) a variables aleatorias.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. valor esperado, combinar variables aleatorias, probabilidad binomial y geométrica, decisiones con valor esperado) y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "titulo": "Unidad 10: Sampling distributions",
+   "objetivo": "Describir la distribución muestral de proporciones y medias y usar el teorema del límite central.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-10",
+     "tipo": "curso",
+     "titulo": "Unit 10: Sampling distributions",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Une variables aleatorias (unidad 9) con muestreo (unidad 6).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. media y desviación estándar de proporciones muestrales, medias muestrales y teorema del límite central) y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "titulo": "Unidad 11: Confidence intervals",
+   "objetivo": "Calcular intervalos de confianza z para una proporción y t para una media.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-11",
+     "tipo": "curso",
+     "titulo": "Unit 11: Confidence intervals",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Primera inferencia, sobre las distribuciones muestrales de la unidad 10.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. condiciones, valor crítico, calcular el intervalo, tamaño de muestra y margen de error) y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c12"
+   ],
+   "titulo": "Unidad 12: Significance tests (hypothesis testing)",
+   "objetivo": "Plantear hipótesis, calcular el estadístico y el valor P y concluir en pruebas z y t.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-12",
+     "tipo": "curso",
+     "titulo": "Unit 12: Significance tests (hypothesis testing)",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Segunda forma de inferencia, con la misma base que la unidad 11.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (p. ej. escribir hipótesis, errores tipo I y II, estadístico y valor P en pruebas z y t, conclusiones) y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c13"
+   ],
+   "titulo": "Unidad 13: Two-sample inference for the difference between groups",
+   "objetivo": "Comparar dos grupos con intervalos y pruebas.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-13",
+     "tipo": "curso",
+     "titulo": "Unit 13: Two-sample inference for the difference between groups",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Extiende las unidades 11–12 a dos muestras.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página dice que los ejercicios de esta unidad no cuentan para el dominio del curso; no lista habilidades ni prueba de unidad.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c14"
+   ],
+   "titulo": "Unidad 14: Inference for categorical data (chi-square tests)",
+   "objetivo": "Hacer pruebas ji cuadrada de bondad de ajuste y con tablas de doble entrada.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-14",
+     "tipo": "curso",
+     "titulo": "Unit 14: Inference for categorical data (chi-square tests)",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Inferencia para los datos categóricos de la unidad 1.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Ejercicios interactivos por habilidad (conteos esperados, condiciones, estadístico y valor P, conclusiones, en bondad de ajuste y en tablas de doble entrada) y una prueba de unidad. La plataforma califica cada ejercicio y registra el dominio de cada habilidad (Attempted, Familiar, Proficient, Mastered).",
+   "horas_declaradas": null
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c15"
+   ],
+   "titulo": "Unidad 15: Advanced regression (inference and transforming)",
+   "objetivo": "Hacer inferencia sobre la pendiente de una regresión y transformar datos.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-15",
+     "tipo": "curso",
+     "titulo": "Unit 15: Advanced regression (inference and transforming)",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Inferencia sobre la regresión de la unidad 5.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página dice que los ejercicios de esta unidad no cuentan para el dominio del curso; no lista habilidades ni prueba de unidad.",
+   "horas_declaradas": null
+  },
+  {
+   "n": 16,
+   "conceptos": [
+    "c16"
+   ],
+   "titulo": "Unidad 16: Analysis of variance (ANOVA)",
+   "objetivo": "Comparar más de dos grupos con ANOVA.",
+   "recursos": [
+    {
+     "url": "https://www.khanacademy.org/math/statistics-probability#unit-16",
+     "tipo": "curso",
+     "titulo": "Unit 16: Analysis of variance (ANOVA)",
+     "autor": "Khan Academy",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Última unidad.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "La página dice que esta unidad no incluye ejercicios. Después de ella está el «Course challenge», una prueba de todas las habilidades del curso.",
+   "horas_declaradas": null
+  }
+ ],
+ "horas_totales": null,
+ "costo_total_usd": 0,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}

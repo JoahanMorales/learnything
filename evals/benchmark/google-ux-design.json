@@ -1,0 +1,374 @@
+{
+ "tema_id": "B05",
+ "nombre": "Google UX Design Professional Certificate (Coursera)",
+ "tipo_benchmark": "referencia",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "desde cero, sin experiencia en diseño",
+  "idiomas": [
+   "en"
+  ],
+  "ritmo": "unos 6 meses a 10 h por semana según la página",
+  "presupuesto_usd": "49 USD al mes tras 7 días de prueba; la página estima que la mayoría paga menos de 300 USD",
+  "meta": "conseguir un empleo de nivel inicial en diseño UX"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://www.coursera.org/professional-certificates/google-ux-design",
+   "las 8 páginas de curso en coursera.org/learn/…"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §10"
+ },
+ "notas": [
+  "Horas por curso tomadas de la página del certificado; suman 114 h, mientras la misma página dice «más de 200 horas» (conflicto registrado en la investigación).",
+  "minutos = horas del curso × 60. costo_usd = null: suscripción mensual.",
+  "Cifras de resultados: la página dice que 75 % de los graduados reporta un resultado profesional positivo en seis meses; es una encuesta del propio proveedor (EE. UU., 2022) y la misma cifra se usa en todos los certificados de Google. No se encontró verificación independiente; un artículo de Fast Company (2022) dice que no garantiza empleo y que hay competencia por los puestos de entrada."
+ ],
+ "meta": {
+  "objetivo_final": "Diseñar experiencias de usuario de principio a fin y postularse a empleos de nivel inicial.",
+  "evidencia_final": "Portafolio con 3 proyectos (app móvil, sitio web responsivo, proyecto con fin social) y el certificado."
+ },
+ "proyecto": {
+  "titulo": "Tres proyectos de portafolio",
+  "entregable": "App móvil (cursos 2–5), sitio web responsivo (curso 6) y app + sitio con fin social (curso 7), documentados en un portafolio",
+  "destinatario": "Reclutadores, a través del portafolio; el proyecto del curso 7 se plantea con fin social, sin un beneficiario concreto indicado en las páginas leídas.",
+  "pasos": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "credenciales": [
+  {
+   "url": "https://www.coursera.org/professional-certificates/google-ux-design",
+   "nombre": "Google UX Design Professional Certificate",
+   "emisor": "Google, vía Coursera",
+   "tipo": "constancia",
+   "costo_usd": null,
+   "idioma": "en",
+   "que_prueba": "Terminó los cursos y sus evaluaciones. La página afirma que 75 % de los graduados reporta un resultado profesional positivo en seis meses (encuesta del proveedor, sin verificación independiente).",
+   "obtenido_con": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Curso 1: Foundations of User Experience (UX) Design",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Explicar qué hace un diseñador UX, pensar como tal y participar en un design sprint."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Curso 2: Start the UX Design Process: Empathize, Define, Ideate",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Hacer las primeras fases del proceso de diseño: empatizar con usuarios, definir sus problemas e idear soluciones."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Curso 3: Build Wireframes and Low-Fidelity Prototypes",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Crear storyboards, wireframes en papel y digitales y un prototipo de baja fidelidad."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Curso 4: Conduct UX Research and Test Early Concepts",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Planear y conducir un estudio de usabilidad, sintetizar los resultados y usarlos para mejorar un diseño."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Curso 5: Create High-Fidelity Designs and Prototypes in Figma",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Crear mockups y prototipos de alta fidelidad en Figma aplicando principios de diseño visual y sistemas de diseño."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Curso 6: Build Dynamic User Interfaces (UI) for Websites",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Planear, prototipar y probar el diseño de un sitio web responsivo y dar y recibir crítica de diseño."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Curso 7: Design a User Experience for Social Good and Prepare for Jobs",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Diseñar una app y un sitio web con fin social, armar una presencia profesional y preparar la búsqueda de empleo."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Curso 8: Accelerate Your Job Search with AI",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Usar herramientas de IA para identificar habilidades transferibles, planear la búsqueda de empleo y practicar entrevistas."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Curso 1: Foundations of User Experience (UX) Design",
+   "objetivo": "Explicar qué hace un diseñador UX, pensar como tal y participar en un design sprint.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/foundations-user-experience-design",
+     "tipo": "curso",
+     "titulo": "Foundations of User Experience (UX) Design",
+     "autor": "Google Career Certificates",
+     "idioma": "en",
+     "minutos": 720,
+     "costo_usd": null,
+     "por_que": "Primer curso: introduce el oficio, el pensamiento de diseño, los design sprints y presenta el proyecto de portafolio.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "4 módulos (introducción al diseño UX, pensar como diseñador, design sprints, introducción al proyecto de portafolio). Actividades como identificar una buena experiencia de usuario u organizar un design sprint. Cada módulo trae actividades prácticas y cierra con un «Module Challenge» calificado.",
+   "horas_declaradas": "12 h (página del certificado)"
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Curso 2: Start the UX Design Process: Empathize, Define, Ideate",
+   "objetivo": "Hacer las primeras fases del proceso de diseño: empatizar con usuarios, definir sus problemas e idear soluciones.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/start-ux-design-process",
+     "tipo": "curso",
+     "titulo": "Start the UX Design Process: Empathize, Define, Ideate",
+     "autor": "Google Career Certificates",
+     "idioma": "en",
+     "minutos": 1200,
+     "costo_usd": null,
+     "por_que": "Empieza el primer proyecto de portafolio, una app móvil, sobre lo visto en el curso 1.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El alumno empieza a diseñar una app móvil para su portafolio: puntos de dolor de los usuarios, historias de usuario y mapas de recorrido, definición del problema e ideación de soluciones. Cada módulo trae actividades prácticas y cierra con un «Module Challenge» calificado.",
+   "horas_declaradas": "20 h (página del certificado)"
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Curso 3: Build Wireframes and Low-Fidelity Prototypes",
+   "objetivo": "Crear storyboards, wireframes en papel y digitales y un prototipo de baja fidelidad.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/wireframes-low-fidelity-prototypes",
+     "tipo": "curso",
+     "titulo": "Build Wireframes and Low-Fidelity Prototypes",
+     "autor": "Google Career Certificates",
+     "idioma": "en",
+     "minutos": 720,
+     "costo_usd": null,
+     "por_que": "Continúa la app móvil del curso 2; la página pide haber terminado los dos cursos anteriores.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Para la misma app móvil: storyboards, wireframes en papel y digitales, y un prototipo de baja fidelidad. Cada módulo trae actividades prácticas y cierra con un «Module Challenge» calificado.",
+   "horas_declaradas": "12 h (página del certificado)"
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Curso 4: Conduct UX Research and Test Early Concepts",
+   "objetivo": "Planear y conducir un estudio de usabilidad, sintetizar los resultados y usarlos para mejorar un diseño.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/conduct-ux-research",
+     "tipo": "curso",
+     "titulo": "Conduct UX Research and Test Early Concepts",
+     "autor": "Google Career Certificates",
+     "idioma": "en",
+     "minutos": 900,
+     "costo_usd": null,
+     "por_que": "Pone a prueba el prototipo de baja fidelidad del curso 3 con usuarios.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Planear y conducir un estudio de usabilidad sobre el prototipo propio, analizar y sintetizar los resultados, compartir los hallazgos y modificar el diseño de baja fidelidad con ellos. Cada módulo trae actividades prácticas y cierra con un «Module Challenge» calificado.",
+   "horas_declaradas": "15 h (página del certificado)"
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Curso 5: Create High-Fidelity Designs and Prototypes in Figma",
+   "objetivo": "Crear mockups y prototipos de alta fidelidad en Figma aplicando principios de diseño visual y sistemas de diseño.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/high-fidelity-designs-prototype",
+     "tipo": "curso",
+     "titulo": "Create High-Fidelity Designs and Prototypes in Figma",
+     "autor": "Google Career Certificates",
+     "idioma": "en",
+     "minutos": 1140,
+     "costo_usd": null,
+     "por_que": "Lleva la app móvil de los cursos 2–4 a alta fidelidad; el curso sigue tutoriales paso a paso de Figma.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Con tutoriales paso a paso: mockups de la app móvil, aplicar principios de diseño visual, trabajar con un sistema de diseño, crear el prototipo de alta fidelidad y probarlo e iterarlo. Cada módulo trae actividades prácticas y cierra con un «Module Challenge» calificado.",
+   "horas_declaradas": "19 h (página del certificado)"
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "titulo": "Curso 6: Build Dynamic User Interfaces (UI) for Websites",
+   "objetivo": "Planear, prototipar y probar el diseño de un sitio web responsivo y dar y recibir crítica de diseño.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/responsive-web-design-adobe-xd",
+     "tipo": "curso",
+     "titulo": "Build Dynamic User Interfaces (UI) for Websites",
+     "autor": "Google Career Certificates",
+     "idioma": "en",
+     "minutos": 900,
+     "costo_usd": null,
+     "por_que": "Segundo proyecto de portafolio: repite el proceso de los cursos 2–5, ahora para un sitio web responsivo.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Planear un sitio web responsivo, crear wireframes y prototipos (incluido uno de alta fidelidad), probarlos, participar en sesiones de crítica de diseño y documentar el trabajo. Cada módulo trae actividades prácticas y cierra con un «Module Challenge» calificado.",
+   "horas_declaradas": "15 h (página del certificado)"
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "titulo": "Curso 7: Design a User Experience for Social Good and Prepare for Jobs",
+   "objetivo": "Diseñar una app y un sitio web con fin social, armar una presencia profesional y preparar la búsqueda de empleo.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/ux-design-jobs",
+     "tipo": "curso",
+     "titulo": "Design a User Experience for Social Good and Prepare for Jobs",
+     "autor": "Google Career Certificates",
+     "idioma": "en",
+     "minutos": 900,
+     "costo_usd": null,
+     "por_que": "Tercer proyecto de portafolio y cierre: aplica todo lo anterior a un proyecto con fin social y prepara el portafolio.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Diseñar una app móvil dedicada y un sitio web responsivo enfocados en el bien social, reforzar el portafolio, construir presencia profesional, un módulo de IA en diseño UX y preparación para usar el certificado. Cada módulo trae actividades prácticas y cierra con un «Module Challenge» calificado.",
+   "horas_declaradas": "15 h (página del certificado)"
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "titulo": "Curso 8: Accelerate Your Job Search with AI",
+   "objetivo": "Usar herramientas de IA para identificar habilidades transferibles, planear la búsqueda de empleo y practicar entrevistas.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/accelerate-your-job-search-with-ai",
+     "tipo": "curso",
+     "titulo": "Accelerate Your Job Search with AI",
+     "autor": "Google Career Certificates",
+     "idioma": "en",
+     "minutos": 360,
+     "costo_usd": null,
+     "por_que": "Curso optativo que se agrega a todos los certificados de Google; no es de diseño UX.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "4 módulos cortos: habilidades transferibles, plan de búsqueda, gestión de postulaciones y práctica de entrevistas, con retos de módulo.",
+   "horas_declaradas": "6 h (página del certificado)"
+  }
+ ],
+ "horas_totales": 114,
+ "costo_total_usd": null,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}

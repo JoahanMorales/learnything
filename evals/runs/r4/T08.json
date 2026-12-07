@@ -1,0 +1,2275 @@
+{
+ "tema_id": "T08",
+ "generador": "agente-r4 (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "DECISIONES: formato solo video. Dos columnas: el curso de 5 lecciones de Clasesdeguitarra.com.co (etapa 1, lecciones con URL propia, descripciones largas que se leyeron hoy con los acordes y las parejas I–V) y el «Curso completo de guitarra» de guitartutos (etapas 2 y 3), declarado curso base: por eso guitartutos pasa de 40 % de los recursos. Calabrés y Rivas aportan tramos con capítulos de la descripción. PRIMER RESULTADO VISIBLE: al final del paso 1, a 3.0 h de 37.5 h (8 %): guitarra afinada y tres acordes con cambios. Proyecto empieza en el paso 3 (11 pasos, primer cuarto = 3) con un video «No listado» publicado a las 8.9 h. HORAS: tabla de la brújula: video × 1.5 porque la persona toca lo que ve; el video de subir y el de las 5 progresiones, ×1.5 y ×1.25 respectivamente; el clic de metrónomo (10 min) se cuenta en práctica. Estudio ≈ 20.5 % de las horas (7.7 h de 37.5): queda bajo el piso de 25 % porque los videos de guitarra para principiantes son cortos y no encontré recursos en video con más fondo y sin repetirse (los largos, como los 84 min de «50 errores» de Calabrés, repiten acordes o no traen capítulos útiles); no se bajó el total para cumplirlo. NO SE PUDO VER EL CONTENIDO DE NINGÚN VIDEO: YouTube devuelve solo título y descripción; WebFetch no devuelve la descripción de un video. Los índices de lección, capítulos y listas de acordes salen de la descripción de cada video, leída con curl a su página (L5 también se releyó en el navegador integrado). No se afirma nada que esas descripciones no digan. NO VERIFICADO: los nombres de los tres acordes de la Lección 2 (se deducen de la Lección 5); si el video de subir enseña a crear canal; los 5 acordes exactos de La Llorona; los acordes de las rancheras del video 010; si algún afinador gratuito trae metrónomo; la versión final de «Cielito lindo». COMPROBACIONES: 6 páginas distintas abiertas hoy con WebFetch y citadas en 7 pasos (miniwebtool en los pasos 1 y 8; ayuda de YouTube en los pasos 3 y 11; LaCuerda en los pasos 4, 9 y 10); pasos 2, 5, 6 y 7 se quedan en autocontenida o persona porque los videos no muestran lo que se necesita; el chequeo del paso 5 depende de una persona y sale mal si el ritmo no sigue la melodía. LaCuerda dice «LA» y «MI» para De colores y «LA» y «MI7» para La Cucaracha; la cifra de La Bamba que encontré está en C–F–G: por eso el paso 9 compara por grados, no por nombres. PROYECTO: el ejemplo publicado (url_ejemplo) es un video «De Colores (easy guitar)» de un canal con 14,468 vistas; no pude confirmar que su autor sea principiante. Las tres canciones son populares de autor no indicado en las cifras; no se verificó su situación de derechos, y un reclamo automático puede ocurrir. CREDENCIAL: se buscó «curso de guitarra gratis con certificado». La única opción gratuita fue Cursa (guitarra principiantes, 1 h 32 min, 12 videos con ejercicios, «certificado gratis» pero la página pide instalar la aplicación para acceder al curso y al certificado). No entra: prueba haber visto un curso y repetiría lo que la ruta ya enseña, y exige cuenta y aplicación. Los exámenes de Trinity, ABRSM o Rockschool no se buscaron: con presupuesto 0 quedarían fuera. credenciales: [] FUENTES QUE NO PUDE USAR: la lista de reproducción de guitartutos (WebFetch no devuelve sus videos: cada video se buscó por su título), guitarcomposerstoolbox.com (404), la descripción de los videos por WebFetch. FALTANTES: la ruta no incluye cejilla (barra) completa; se simplifica F y Bm con la Clase 2 de Calabrés.",
+ "meta": {
+  "objetivo_final": "Tocar con una guitarra acústica afinada y sin partitura tres canciones populares de 2–5 acordes (A–E, A–D–E y una en 3/4), cambiando de acorde sin cortar el pulso a 60 BPM, con rasgueo, arpegio y bajo, y sacar de oído los acordes de una canción nueva con los grados I y V.",
+  "evidencia_final": "Un video público o «No listado» con «De colores», «La Bamba» y «La Llorona», y una persona que las reconoce al oírlas en vivo."
+ },
+ "proyecto": {
+  "titulo": "Tres canciones populares tocadas y publicadas en video",
+  "entregable": "Un video en YouTube («No listado» o «Público», a elección) con «De colores», «La Bamba» y «La Llorona», más una sesión en vivo de las mismas tres para una persona; versión 1 desde el paso 3, mejorada en los pasos 7, 9 y 11.",
+  "destinatario": "Quien abra el enlace del video (familia, amistades o público) y una persona que escucha el set en vivo en el paso 11.",
+  "pasos": [
+   3,
+   7,
+   9,
+   11
+  ],
+  "sitio_url": "https://support.google.com/youtube/answer/57407?hl=es-419&co=GENIE.Platform%3DDesktop",
+  "obtenido_con": "q-031",
+  "verificado": "2026-12-04: la página de ayuda de YouTube dice «Accede a YouTube Studio.», «Elige el archivo que quieres subir.» y que la visibilidad puede ser «Privado, No listado o Público»; no menciona convocatoria ni requisito de nivel. Un video «No listado» lo ve cualquiera con el enlace sin Cuenta de Google (https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DDesktop).",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://support.google.com/youtube/answer/57407?hl=es-419&co=GENIE.Platform%3DDesktop",
+   "url_ejemplo": "https://www.youtube.com/watch?v=p61HHy55Glg",
+   "vio": "Ayuda: «selecciona Privado, No listado o Público». Ejemplo: video titulado «De Colores (easy guitar)», 14,468 vistas hoy (curl); no verifiqué que su autor sea principiante.",
+   "por_que_no": null
+  },
+  "eleccion": "El estilo de La Bamba (ranchera con plaqué, cumbia o bolero), la canción que sacas de oído en el paso 10 y si el video queda «No listado» o «Público»."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Tu guitarra lista y tus primeros acordes",
+   "pasos": [
+    1,
+    2,
+    3
+   ],
+   "recurso_columna": "Curso de guitarra para principiantes de Clasesdeguitarra.com.co, lecciones 1–5 (YouTube), por lección"
+  },
+  {
+   "n": 2,
+   "titulo": "Canciones: cambios limpios, ritmo, arpegios y voz",
+   "pasos": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "recurso_columna": "Curso completo de guitarra de guitartutos (lista de 42 videos), por video; complemento de David Calabrés"
+  },
+  {
+   "n": 3,
+   "titulo": "Estilos mexicanos, criterio propio y entrega",
+   "pasos": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "recurso_columna": "Curso completo de guitarra de guitartutos (lista de 42 videos), por video; rancheras de Fernando Rivas"
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Partes de la guitarra y posición del cuerpo",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Nombrar clavijero, trastes, puente y tapa",
+    "Sentarse con la guitarra sobre la pierna izquierda y los pulgares en su sitio"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Afinación con afinador",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Afinar las seis cuerdas a E A D G B E con una aplicación",
+    "Reconocer cuando una cuerda está desafinada"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Primeros tres acordes mayores abiertos",
+   "prerrequisitos": [
+    "c1",
+    "c2"
+   ],
+   "objetivos": [
+    "Formar los tres acordes y hacer sonar cada cuerda",
+    "Cambiar entre ellos en rondas de un minuto"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Pulso, BPM y rasgueo básico",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Rasguear 4 golpes abajo por compás sobre un clic de 60 BPM",
+    "Distinguir negras, corcheas y semicorcheas"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Acordes C, G y menores (Am, Dm, Em)",
+   "prerrequisitos": [
+    "c3"
+   ],
+   "objetivos": [
+    "Formar los cinco acordes",
+    "Cambiar entre parejas I–V"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Cambios de acorde sin cortar el compás",
+   "prerrequisitos": [
+    "c4",
+    "c5"
+   ],
+   "objetivos": [
+    "Completar 15 compases con un cambio por compás en un minuto a 60 BPM"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Círculos armónicos I–IV–V y ii–V–I",
+   "prerrequisitos": [
+    "c5",
+    "c6"
+   ],
+   "objetivos": [
+    "Tocar A–D–E y Am–Dm–E",
+    "Pasar una progresión de un tono a otro por grados"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Grabar y publicar un video",
+   "prerrequisitos": [
+    "c7"
+   ],
+   "objetivos": [
+    "Subir un video como No listado o Público",
+    "Abrir el enlace sin cuenta en una ventana privada"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Leer diagramas de acordes y tablatura",
+   "prerrequisitos": [
+    "c5"
+   ],
+   "objetivos": [
+    "Dibujar el diagrama de un acorde",
+    "Tocar una línea de tablatura"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Acordes difíciles simplificados y práctica eficaz",
+   "prerrequisitos": [
+    "c6",
+    "c9"
+   ],
+   "objetivos": [
+    "Tocar una versión simplificada de F o Bm",
+    "Cambiar con dedo ancla",
+    "Saber cuándo cambiar en una letra"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Rasgueos en 4/4 y apagados",
+   "prerrequisitos": [
+    "c4",
+    "c10"
+   ],
+   "objetivos": [
+    "Tocar dos patrones de 4/4",
+    "Marcar tiempos con un golpe o apagón"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Arpegios con PIMA",
+   "prerrequisitos": [
+    "c11"
+   ],
+   "objetivos": [
+    "Tocar 8 compases de 4 notas con el clic a 60 BPM"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Compás de 3/4 y cantar mientras tocas",
+   "prerrequisitos": [
+    "c12"
+   ],
+   "objetivos": [
+    "Contar 1-2-3",
+    "Cantar y tocar un verso sin pararse"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Notas del diapasón y bajos de los acordes",
+   "prerrequisitos": [
+    "c2",
+    "c12"
+   ],
+   "objetivos": [
+    "Ubicar las notas de la 6.ª y la 5.ª cuerda",
+    "Tocar bajo y acorde alternados"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Estilos mexicanos: plaqué, cumbia y bolero",
+   "prerrequisitos": [
+    "c11",
+    "c14"
+   ],
+   "objetivos": [
+    "Tocar una progresión en un estilo elegido"
+   ]
+  },
+  {
+   "id": "c16",
+   "titulo": "Sacar acordes de oído con los grados I, IV y V",
+   "prerrequisitos": [
+    "c7",
+    "c15"
+   ],
+   "objetivos": [
+    "Decidir los acordes de una canción conocida sin cifra",
+    "Compararlos con una cifra"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Partes de la guitarra y posición",
+   "paso": 1
+  },
+  {
+   "subtema": "Afinación con afinador",
+   "paso": 1
+  },
+  {
+   "subtema": "Primeros acordes mayores abiertos",
+   "paso": 1
+  },
+  {
+   "subtema": "Pulso, BPM y figuras rítmicas",
+   "paso": 2
+  },
+  {
+   "subtema": "Acordes menores y cambios de acorde",
+   "paso": 2
+  },
+  {
+   "subtema": "Círculos armónicos I–IV–V y ii–V–I",
+   "paso": 3
+  },
+  {
+   "subtema": "Grabar y publicar un video",
+   "paso": 3
+  },
+  {
+   "subtema": "Leer diagramas de acordes y tablatura",
+   "paso": 4
+  },
+  {
+   "subtema": "Acordes difíciles simplificados y organización de la práctica",
+   "paso": 4
+  },
+  {
+   "subtema": "Rasgueos en 4/4 y apagados",
+   "paso": 5
+  },
+  {
+   "subtema": "Arpegios",
+   "paso": 6
+  },
+  {
+   "subtema": "Compás de 3/4 y cantar tocando",
+   "paso": 7
+  },
+  {
+   "subtema": "Notas del diapasón y bajos de los acordes",
+   "paso": 8
+  },
+  {
+   "subtema": "Estilos mexicanos: plaqué, cumbia, bolero",
+   "paso": 9
+  },
+  {
+   "subtema": "Sacar acordes de oído",
+   "paso": 10
+  },
+  {
+   "subtema": "Presentar el repertorio a otras personas y reflexionar",
+   "paso": 11
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "objetivo": "Tener la guitarra afinada con un afinador, sentada en la posición correcta y cambiar entre los tres primeros acordes mayores sin dejar de sonar.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=PqN-rlV6Tp4",
+     "tipo": "video",
+     "titulo": "Curso de guitarra para principiantes lección 1, La guitarra, posición y ejercicios",
+     "autor": "Clasesdeguitarra.com.co",
+     "idioma": "es",
+     "minutos": 10.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: partes de la guitarra, la regla de las tres «P» (pierna izquierda y los dos pulgares) y 4 ejercicios de acondicionamiento, 2 por mano · Autoridad: 6,127,864 vistas observadas hoy y descripción que lo presenta como la lección 1 de un curso de 5 lecciones (visto en la misma página); publicado en 2017, pero postura y partes del instrumento no caducan",
+     "senales": {
+      "vistas": 6127864,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-11-04"
+     },
+     "obtenido_con": "q-005"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=PDLKmXJA2yk&pp=ygUSI3Nlc2nDs25kZWd1aXRhcnJh",
+     "tipo": "video",
+     "titulo": "Curso de guitarra para principiantes Lección 2 Cambio de cuerdas, afinación y acordes",
+     "autor": "Clasesdeguitarra.com.co",
+     "idioma": "es",
+     "minutos": 16.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: afinar con afinador electrónico o aplicación cuerda por cuerda y los primeros tres acordes mayores con cambios entre ellos (lo demás de la lección, cambiar cuerdas, es para cuando las tuyas se gasten) · Autoridad: 1,899,875 vistas observadas hoy; la descripción detalla los tres temas de la lección (visto en la misma página)",
+     "senales": {
+      "vistas": 1899875,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-11-02"
+     },
+     "obtenido_con": "q-010",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.3 h): (1) instala un afinador gratuito en tu celular (~25 min) y afina las seis cuerdas con él; al terminar, vuelve a tocar la 6.ª y la 1.ª y reafínalas (~20 min); (2) sin el video, con la guitarra sobre la pierna izquierda y los pulgares como indica la lección 1, haz los 4 ejercicios de acondicionamiento (~25 min); (3) aprende los tres acordes mayores de la lección 2 y cambia entre ellos en rondas de 1 minuto con descanso, 6 rondas con pausas para reacomodar los dedos (~70 min). Comprueba: abre https://miniwebtool.com/es/afinador-de-guitarra/ y compara su tabla de afinación estándar con tu afinador: de la 6.ª a la 1.ª cuerda debe marcar E, A, D, G, B, E (si tu aplicación muestra Hz: 82.41, 110.00, 146.83, 196.00, 246.94 y 329.63; son los de la tabla, y los verifiqué con 440·2^((n−69)/12) en Python). Después rasguea lento cada acorde y escucha cuerda por cuerda: ninguna cuerda de las que deben sonar puede quedar muda o con zumbido; si una falla, mueve el dedo y repite. Sirve para: es el primer sonido de tu proyecto (el video del paso 3 sale de aquí) y la afinación que revisas cada vez que tocas.",
+   "chequeo": {
+    "tipo": "dato_conocido",
+    "url": "https://miniwebtool.com/es/afinador-de-guitarra/",
+    "obtenido_con": "q-032",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«E | E2 | 82.41 Hz», «A | A2 | 110.00 Hz», «D | D3 | 146.83 Hz», «G | G3 | 196.00 Hz», «B | B3 | 246.94 Hz», «E | E4 | 329.63 Hz»; la página dice «No requiere registro».",
+    "origen": "copiado de https://miniwebtool.com/es/afinador-de-guitarra/ y recalculado con Python (440*2**((n-69)/12): 82.41, 110.0, 146.83, 196.0, 246.94, 329.63)"
+   },
+   "horas": {
+    "estudio": 0.67,
+    "practica": 2.3
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c4",
+    "c5",
+    "c6"
+   ],
+   "objetivo": "Rasguear a un pulso fijo de 60 BPM y cambiar entre acordes mayores y menores (C, G, Am, Dm, Em) sin cortar el compás.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Mtj17mkK_tk",
+     "tipo": "video",
+     "titulo": "Curso de guitarra para principiantes Lección 3, ritmos y rasgueos para guitarra",
+     "autor": "Clasesdeguitarra.com.co",
+     "idioma": "es",
+     "minutos": 11.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: rasgueo con yema (sonido opaco) o con uña (brillante), los acordes C y G que completan los mayores abiertos, qué son los BPM y las figuras rítmicas · Autoridad: 964,500 vistas observadas hoy; la descripción lo enlaza como lección 3 del mismo curso (visto en la misma página)",
+     "senales": {
+      "vistas": 964500,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-11-02"
+     },
+     "obtenido_con": "q-010"
+    },
+    {
+     "url": "https://m.youtube.com/watch?v=igipWVKfUUI&pp=ygUbI2NsYXNlc2RlZ3VpdGFycmFwcmVzZW5jaWFs",
+     "tipo": "video",
+     "titulo": "Curso de guitarra para principiantes Lección 4, acordes menores y cambios de acordes",
+     "autor": "Clasesdeguitarra.com.co",
+     "idioma": "es",
+     "minutos": 13.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: los acordes menores (Am, Dm, Em según las parejas I–V que lista la descripción) y practicar cambios con parejas I–V (C–G, D–A, G–D, A–E…) combinando negras, corcheas y semicorcheas · Autoridad: 528,342 vistas observadas hoy; la descripción detalla las parejas y los ritmos (visto en la misma página)",
+     "senales": {
+      "vistas": 528342,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-11-02"
+     },
+     "obtenido_con": "q-010",
+     "funcion": "ejercicios"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Aq_7oFo02HU",
+     "tipo": "video",
+     "titulo": "60 BPM - Metrónomo",
+     "autor": "Suaddech - Guitarra desde Cero",
+     "idioma": "es",
+     "minutos": 10,
+     "costo_usd": 0,
+     "por_que": "Agrega: un clic fijo de 60 BPM (un clic por segundo) para practicar con un pulso externo; aquí se cita solo el primer tramo de 10 minutos · Autoridad: Sin alternativa con autoridad en español: la búsqueda «metrónomo 60 bpm» devolvió clics sin voz; el de 513,066 vistas tiene título y descripción en inglés, así que se eligió este, con 1,171 vistas observadas hoy (bajo el umbral)",
+     "senales": {
+      "vistas": 1171,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2022-07-25"
+     },
+     "obtenido_con": "q-030",
+     "tramo": "min 0:00–10:00",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.4 h): (1) aprende C y G (lección 3) y Am, Dm y Em (lección 4) (~50 min); (2) con el clic de 60 BPM del tercer video sonando en otro dispositivo, toca 4 rasgueos hacia abajo por compás (uno por clic) y cambia de acorde en cada compás con las parejas I–V C–G, D–A, G–D, A–E y Am–Em, 8 min por pareja con descanso (~40 min); (3) tres pruebas de 1 minuto con C–G, con 5 min de descanso entre una y otra (~20 min); (4) en una pareja de tu elección, combina negras y corcheas como en la lección 4 (~34 min). Comprueba: a 60 BPM caben 15 compases de 4 tiempos en 60 s (60 clics ÷ 4; lo calculé con Python), así que en cada prueba de C–G debes completar 15 compases con un cambio en cada uno, sin parar el clic; marca con rayitas en un papel cada compás completo. Un compás en el que te detuviste para acomodar los dedos no cuenta: si terminas con 12 o menos, vuelve a la pareja y baja a 2 rasgueos por compás hasta llegar a 15. Sirve para: con estos cambios y este pulso tocas el progresión A–D–E del video del paso 3 y las dos canciones de los pasos 4 y 5.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Criterio que la persona observa: 15 compases con cambio de acorde en 60 s a 60 BPM; menos de 15 es que se perdió el pulso.",
+    "origen": "calculado con Python: 60 BPM = 1 clic por segundo; 60 s / 4 tiempos = 15.0 compases"
+   },
+   "horas": {
+    "estudio": 0.62,
+    "practica": 2.4
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c7",
+    "c8"
+   ],
+   "objetivo": "Tocar una progresión I–IV–V completa en La mayor sobre un pulso fijo y dejar tu primer video publicado donde otra persona pueda abrirlo.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=upnVTgOVlCE",
+     "tipo": "video",
+     "titulo": "Curso de guitarra para principiantes Lección 5 los círculos armónicos",
+     "autor": "Clasesdeguitarra.com.co",
+     "idioma": "es",
+     "minutos": 9.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: los círculos armónicos I–IV–V (D G A, G C D, A D E; menor: Am Dm E) y ii–V–I (Dm G C, Em A D, Am D G) con los acordes que ya tienes · Autoridad: 299,417 vistas observadas hoy y las progresiones escritas en la descripción, leída hoy en el navegador (visto en la misma página)",
+     "senales": {
+      "vistas": 299417,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2017-11-02"
+     },
+     "obtenido_con": "q-012"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=gKXlXFGrcBw",
+     "tipo": "video",
+     "titulo": "La Forma CORRECTA de Subir tus Videos a YouTube desde el Celular",
+     "autor": "QUIERO SER YOUTUBER",
+     "idioma": "es",
+     "minutos": 8.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: pasos para subir desde el celular un video grabado por ti, ponerle título y elegir su visibilidad; la ruta no lo asume · Autoridad: 52,886 vistas observadas hoy; publicado en 2025, es vigente con la interfaz actual",
+     "senales": {
+      "vistas": 52886,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2025-03-18"
+     },
+     "obtenido_con": "q-014",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.5 h): (1) con la lección 5, toca los círculos A D E y Am Dm E, 5 minutos cada uno (~20 min); (2) pon el clic de 60 BPM y toca la progresión A–D–E–A, 2 compases de 4 rasgueos abajo por acorde, 40 s seguidos, 3 veces (~30 min); (3) crea o confirma tu cuenta de Google y tu canal de YouTube (~15 min); (4) graba con la cámara del celular, con la guitarra afinada, 3 tomas de 40 s y elige la mejor (~35 min); (5) súbela como «No listado» con el título «Mi primera progresión, paso 3» siguiendo el video y la guía de https://support.google.com/youtube/answer/57407?hl=es-419&co=GENIE.Platform%3DDesktop (~35 min, primera publicación); (6) abre el enlace en una ventana privada (~15 min). Comprueba: en la ventana privada, sin iniciar sesión, el video debe cargar con tu título y escucharse la guitarra; si te pide iniciar sesión o dice «Video privado», quedó en «Privado»: cámbialo a «No listado» o «Público». Además, cuenta tus acordes en el audio: deben aparecer A, D, E y A en ese orden, 2 compases cada uno. Riesgo: una cuenta nueva puede tardar en poder subir o verificar el canal; si pasa, usa el celular. Sirve para: es la versión 1 de tu proyecto, ya puesta donde va a quedar; los pasos 7, 9 y 11 la reemplazan por versiones mejores.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://support.google.com/youtube/answer/57407?hl=es-419&co=GENIE.Platform%3DDesktop",
+    "obtenido_con": "q-031",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«Accede a YouTube Studio.», «Elige el archivo que quieres subir.» y «selecciona Privado, No listado o Público» (la página no dice que haga falta un canal para subir).",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.45,
+    "practica": 2.5
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 2,
+   "conceptos": [
+    "c9",
+    "c10"
+   ],
+   "objetivo": "Leer un diagrama de acorde y una línea de tablatura, simplificar un acorde difícil y acompañar una canción de dos acordes cambiando donde la letra lo pide.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=kP5PsSjo2EY",
+     "tipo": "video",
+     "titulo": "Guitarra desde cero: Clase 2 | Cómo tocar canciones con acordes fáciles",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 18.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: versiones simplificadas de F, Bm y Cm, dedos ancla y guía para cambiar rápido, cómo saber cuándo cambiar de acorde en una canción, cómo limpiar el sonido y cómo organizar la práctica (se omiten los primeros 11 min, que repiten los acordes ya vistos en el paso 1 y 2) · Autoridad: 65,144 vistas observadas hoy y capítulos con tiempo en la descripción (visto en la misma página); canal con 4,262,946 vistas en su Clase 1",
+     "senales": {
+      "vistas": 65144,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-09-27"
+     },
+     "obtenido_con": "q-022",
+     "tramo": "10:57–29:19 (acordes difíciles simplificados, cambios, tiempo, sonido, ritmo, cómo practicar)"
+    },
+    {
+     "url": "https://m.youtube.com/watch?v=eJGs9_kgRyg",
+     "tipo": "video",
+     "titulo": "Aprende cómo tocar Guitarra DESDE CERO: Clase 1 FÁCIL para PRINCIPIANTES. Curso COMPLETO paso a paso",
+     "autor": "David Calabrés",
+     "idioma": "es",
+     "minutos": 19.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo leer diagramas de acordes, un ejercicio de acordes y cómo leer tablatura (los capítulos de partes, afinación y posición ya los enseñaron los pasos 1 y 2 con otro recurso, por eso el tramo empieza en 35:30) · Autoridad: 4,262,946 vistas observadas hoy y capítulos con tiempo en la descripción (visto en la misma página)",
+     "senales": {
+      "vistas": 4262946,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2023-09-07"
+     },
+     "obtenido_con": "q-021",
+     "tramo": "35:30–55:14 (diagramas, ejercicio 3 de acordes, tablatura)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.6 h): (1) en papel, dibuja los diagramas de los dos acordes de «De colores» (A y E) tal como los enseña la clase 1 (~20 min); (2) toca un acorde difícil en su versión simplificada de la clase 2 (F o Bm, el que elijas) en rondas de 1 minuto (~30 min); (3) con dedo ancla entre los dos acordes de la canción, practica el cambio como indica la clase 2 (~30 min); (4) marca con lápiz en la letra de «De colores» el momento exacto del cambio y toca y canta la primera estrofa hasta que puedas hacerlo sin parar, 3 veces seguidas (~60 min); (5) lee una línea de tablatura de las que muestra la clase 1 y tócala (~16 min). Comprueba: abre https://acordes.lacuerda.net/canciones/de_colores y compara: la cifra usa solo dos acordes, LA y MI (A y E); si en tu versión apareció un tercer acorde o cambiaste en otra línea que la cifra, corrígelo. Con tu primera estrofa cantada, no debes pararte al cambiar. Sirve para: es la canción 1 de las 3 de tu proyecto («De colores») y la usan los pasos 5, 6 y 8.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://acordes.lacuerda.net/canciones/de_colores",
+    "obtenido_con": "q-018",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Acordes que muestra la cifra encima de la letra: «LA» y «MI»; la página no dice que haga falta cuenta.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.95,
+    "practica": 2.6
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c11"
+   ],
+   "objetivo": "Tocar dos patrones de rasgueo en 4/4 y usar un apagado para que una canción suene a canción, no a ejercicio.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=mEe3JupEYfk",
+     "tipo": "video",
+     "titulo": "¡Como tocar el compás 4/4 paso a paso! - ¡El más usado en guitarra! - Pop, baladas, rock y más",
+     "autor": "guitartutos",
+     "idioma": "es",
+     "minutos": 12.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo contar el 4/4 y construir patrones de rasgueo sobre esa cuenta, más allá del abajo-abajo de la lección 3 · Autoridad: 151,563 vistas observadas hoy; Es parte del «Curso completo de guitarra» de guitartutos (lista de 42 videos, 6 h 21 min según la lista; visto en https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow), declarado aquí como curso base de las etapas 2 y 3",
+     "senales": {
+      "vistas": 151563,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-11-23"
+     },
+     "obtenido_con": "q-023"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=UOwNV_8AXhU&pp=0gcJCdgAo7VqN5tD",
+     "tipo": "video",
+     "titulo": "3 chasquidos/apagones que todo guitarrista debe dominar CON PROGRESIONES PARA TOCAR DE TODO",
+     "autor": "guitartutos",
+     "idioma": "es",
+     "minutos": 11.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: 3 formas de hacer percusión en la guitarra (golpe y dos más) para marcar tiempos 2 y 4 · Autoridad: 175,962 vistas observadas hoy; Es parte del «Curso completo de guitarra» de guitartutos (lista de 42 videos, 6 h 21 min según la lista; visto en https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow), declarado aquí como curso base de las etapas 2 y 3",
+     "senales": {
+      "vistas": 175962,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-02-15"
+     },
+     "obtenido_con": "q-024",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.6 h): (1) con la cuenta del 4/4, arma dos patrones de rasgueo distintos y toca cada uno con A y E durante 3 minutos a 60 BPM (~50 min); (2) añade un apagón o golpe en los tiempos que muestra el video y toca «De colores» entera con él (~40 min); (3) sin mirar el video, sube a 70 BPM la mejor versión, 3 pruebas de 1 minuto (~26 min); (4) consigue a una persona que conozca la canción y haz la prueba de abajo (~40 min con la sesión). Comprueba: toca para esa persona los primeros 8 compases de «De colores» sin cantar ni decir el título; debe decir «De colores». Si dice otra canción o no la reconoce, el ritmo no sigue el compás de la melodía: prueba otro patrón y repite con otra persona. Sirve para: es la canción 1 del proyecto con su ritmo final; el patrón que elijas se usa también en La Bamba (paso 9).",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Una persona que conoce la canción debe nombrar «De colores» al oír 8 compases sin letra; la respuesta correcta está escrita en la práctica.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.6,
+    "practica": 2.6
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c12"
+   ],
+   "objetivo": "Tocar un arpegio de 4 notas (P-I-M-A) sobre acordes con metrónomo y usar el arpegio en una estrofa.",
+   "recursos": [
+    {
+     "url": "https://m.youtube.com/live/hL5bc66v34U?pp=QAFIAg%3D%3D",
+     "tipo": "video",
+     "titulo": "¡Cómo tocar arpegios en guitarra!: Lección completa paso a paso (Todo lo necesario)",
+     "autor": "guitartutos",
+     "idioma": "es",
+     "minutos": 19.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: postura y técnica de la mano derecha, uso del metrónomo, patrones PIMA con cuerdas al aire y con acorde, y acordes para arpegiar; se omite el cierre con «Dust in the wind» y «Un perro» · Autoridad: 168,353 vistas observadas hoy y capítulos con tiempo en la descripción (visto en la misma página); Es parte del «Curso completo de guitarra» de guitartutos (lista de 42 videos, 6 h 21 min según la lista; visto en https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow), declarado aquí como curso base de las etapas 2 y 3",
+     "senales": {
+      "vistas": 168353,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-10-17"
+     },
+     "obtenido_con": "q-026",
+     "tramo": "00:00–19:40 (introducción, postura, técnica, metrónomo, ejercicios al aire y con acorde, acordes para arpegiar)"
+    },
+    {
+     "url": "https://m.youtube.com/watch?v=RVQ2l-54l_Q",
+     "tipo": "video",
+     "titulo": "3 arpegios indispensables para tocar baladas y canciones románticas - Con acordes para practicar",
+     "autor": "guitartutos",
+     "idioma": "es",
+     "minutos": 14.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: tres patrones de arpegio ya aplicados a baladas, distintos de los PIMA de cuerdas al aire del video anterior · Autoridad: 115,784 vistas observadas hoy; Es parte del «Curso completo de guitarra» de guitartutos (lista de 42 videos, 6 h 21 min según la lista; visto en https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow), declarado aquí como curso base de las etapas 2 y 3",
+     "senales": {
+      "vistas": 115784,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-04-19"
+     },
+     "obtenido_con": "q-024",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.6 h): (1) toca con cuerdas al aire el patrón PIMA, 8 compases con el clic a 60 BPM (~30 min); (2) pasa a los acordes A y E con el mismo patrón (~40 min); (3) elige uno de los 3 patrones del segundo video y úsalo en la primera estrofa de «De colores» (~50 min); (4) graba tu estrofa en arpegio y compárala con tu versión rasgueada del paso 5 (~36 min). Comprueba: con el clic a 60 BPM y una nota por clic, 8 compases de 4 notas son 32 clics, es decir 32 s (8 × 4 = 32): al llegar a 32 s en el cronómetro de tu celular debes haber tocado exactamente 32 notas y el clic debe terminar al mismo tiempo que tu última nota; si te sobran o te faltan notas, perdiste el pulso en algún compás. Sirve para: es la estrofa arpegiada de «De colores» y el arpegio que usarás en La Llorona (paso 7).",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Criterio que la persona observa: 32 notas en 32 s con el clic a 60 BPM, terminando junto con el clic.",
+    "origen": "calculado: 8 compases × 4 notas = 32 clics a 1 clic/s = 32 s (Python)"
+   },
+   "horas": {
+    "estudio": 0.85,
+    "practica": 2.6
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 2,
+   "conceptos": [
+    "c13"
+   ],
+   "objetivo": "Acompañar cantando una canción en 3/4 con cinco acordes y aguantar el compás mientras cantas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=73O0y-eeNlg&pp=0gcJCfcAhR29_xXO",
+     "tipo": "video",
+     "titulo": "Como tocar LA LLORONA en guitarra: INTRO + COMO CANTAR Y TOCAR - 5 ACORDES - FACIL",
+     "autor": "guitartutos",
+     "idioma": "es",
+     "minutos": 14.0,
+     "costo_usd": 0,
+     "por_que": "Agrega: el compás de 3/4 (ritmo de vals), los 5 acordes de la canción y cómo cantar y tocar a la vez, con capítulos para versos y coros (el intro con tablatura es opcional) · Autoridad: 731,226 vistas observadas hoy y capítulos con tiempo en la descripción (visto en la misma página); Es parte del «Curso completo de guitarra» de guitartutos (lista de 42 videos, 6 h 21 min según la lista; visto en https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow), declarado aquí como curso base de las etapas 2 y 3",
+     "senales": {
+      "vistas": 731226,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-11-01"
+     },
+     "obtenido_con": "q-015"
+    }
+   ],
+   "practica": "Haz (~2.9 h): (1) aprende los 5 acordes que muestra el video; si alguno no te sale, usa su versión simplificada de la clase 2 de Calabrés (~50 min); (2) cuenta «1-2-3» en voz alta con el pie y toca el ritmo de vals con un solo acorde, 3 minutos (~30 min); (3) toca los versos con la letra sin cantar y luego cantando, y haz lo mismo con los coros (~65 min); (4) graba una toma de la canción completa para tu proyecto (~29 min). Comprueba: en 3/4, 60 clics por minuto son 20 compases de 3 tiempos (60 ÷ 3; lo calculé con Python); con el clic a 60 BPM agrupado de 3 en 3, toca el verso con el cambio de acorde en el primer tiempo y cuenta tus compases durante 60 s: debes llegar a 20 sin parar. Si cantando bajas de 20, vuelve a tocar sin voz hasta llegar a 20 y añade la voz por frases. Sirve para: es la canción 3 de tu proyecto («La Llorona»), la que lleva voz.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": "Criterio que la persona observa: 20 compases de 3 tiempos en 60 s con el cambio en el primer tiempo.",
+    "origen": "calculado con Python: 60 clics por minuto / 3 tiempos = 20.0 compases"
+   },
+   "horas": {
+    "estudio": 0.35,
+    "practica": 2.9
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 3,
+   "conceptos": [
+    "c14"
+   ],
+   "objetivo": "Ubicar el bajo de cada acorde en la 6.ª, 5.ª y 4.ª cuerda y tocar bajo y acorde alternados.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=M2jwLFF9H2U",
+     "tipo": "video",
+     "titulo": "¿Cómo encontrar todas las notas en la guitarra? - 3 trucos fáciles para dominar el diapasón al 100%",
+     "autor": "guitartutos",
+     "idioma": "es",
+     "minutos": 13.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: tres atajos para ubicar una nota en el mástil, necesarios para saber cuál es el bajo de un acorde · Autoridad: 44,302 vistas observadas hoy; Es parte del «Curso completo de guitarra» de guitartutos (lista de 42 videos, 6 h 21 min según la lista; visto en https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow), declarado aquí como curso base de las etapas 2 y 3",
+     "senales": {
+      "vistas": 44302,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-03-28"
+     },
+     "obtenido_con": "q-025"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=xwzafP_O_Fo&pp=0gcJCdgAo7VqN5tD",
+     "tipo": "video",
+     "titulo": "Cómo hacer todos los bajos en guitarra: Todo lo necesario para tocar bolero, cumbia y ranchero",
+     "autor": "guitartutos",
+     "idioma": "es",
+     "minutos": 19.0,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo bajear con el pulgar, tipos de bajo (primario, secundario y adicional), métodos para encontrarlos y los bajos de acordes mayores y menores; se omiten los primeros 46 s de introducción · Autoridad: 206,210 vistas observadas hoy y capítulos con tiempo en la descripción (visto en la misma página); Es parte del «Curso completo de guitarra» de guitartutos (lista de 42 videos, 6 h 21 min según la lista; visto en https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow), declarado aquí como curso base de las etapas 2 y 3",
+     "senales": {
+      "vistas": 206210,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-09-25"
+     },
+     "obtenido_con": "q-027",
+     "tramo": "00:46–19:42 (cómo bajear, tipos de bajos, métodos, mayores y menores)",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.7 h): (1) con los trucos del primer video, ubica sin ayuda las notas de la 6.ª y la 5.ª cuerda hasta el traste 7 y di cada nota en voz alta mientras la tocas (~30 min); (2) para A, D, E, Am, Dm y Em, escribe en papel su bajo primario y la cuerda donde se toca, y tócalos (~45 min); (3) toca bajo primario, acorde, bajo secundario, acorde, con el clic a 60 BPM, en A–D–E (~45 min); (4) pon ese acompañamiento a «De colores» (~42 min). Comprueba: en la tabla de https://miniwebtool.com/es/afinador-de-guitarra/ el bajo primario de A es la 5.ª cuerda al aire (A2, 110.00 Hz), el de D es la 4.ª al aire (D3, 146.83 Hz) y el de E la 6.ª al aire (E2, 82.41 Hz); toca cada uno con tu afinador abierto: debe marcar esa nota y esos valores. Si marca otra, tocaste otra cuerda. Sirve para: es el acompañamiento con bajos de tu versión de «De colores» y de los estilos del paso 9.",
+   "chequeo": {
+    "tipo": "dato_conocido",
+    "url": "https://miniwebtool.com/es/afinador-de-guitarra/",
+    "obtenido_con": "q-032",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«A | A2 | 110.00 Hz», «D | D3 | 146.83 Hz», «E | E2 | 82.41 Hz» (filas de la tabla de afinación estándar; «No requiere registro»).",
+    "origen": "copiado de https://miniwebtool.com/es/afinador-de-guitarra/ y recalculado con Python (440*2**((n-69)/12))"
+   },
+   "horas": {
+    "estudio": 0.81,
+    "practica": 2.7
+   }
+  },
+  {
+   "n": 9,
+   "etapa": 3,
+   "conceptos": [
+    "c15",
+    "c7"
+   ],
+   "objetivo": "Tocar una misma progresión I–IV–V (La Bamba en A–D–E) en el estilo mexicano que elijas: plaqué de ranchera, cumbia o bolero.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=WIqIQXEkZF0",
+     "tipo": "video",
+     "titulo": "Una técnica indispensable en guitarra: ACORDES PLAQUÉ: Cómo usarlos en cumbias, rancheras, pop y más",
+     "autor": "guitartutos",
+     "idioma": "es",
+     "minutos": 13.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es un acorde plaqué y cómo ejecutarlo, base de rancheras y cumbias · Autoridad: 27,825 vistas observadas hoy; Es parte del «Curso completo de guitarra» de guitartutos (lista de 42 videos, 6 h 21 min según la lista; visto en https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow), declarado aquí como curso base de las etapas 2 y 3",
+     "senales": {
+      "vistas": 27825,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-03-02"
+     },
+     "obtenido_con": "q-028"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=nFZ9jrWlAQ4",
+     "tipo": "video",
+     "titulo": "Como tocar cumbia en guitarra (6 tipos diferentes) fácil, sin cejilla",
+     "autor": "guitartutos",
+     "idioma": "es",
+     "minutos": 9.8,
+     "costo_usd": 0,
+     "por_que": "Agrega: 6 variantes de rasgueo de cumbia sin cejilla (barra), para elegir una · Autoridad: 1,994,381 vistas observadas hoy; publicado en 2014, el ritmo de cumbia no caduca; Es parte del «Curso completo de guitarra» de guitartutos (lista de 42 videos, 6 h 21 min según la lista; visto en https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow), declarado aquí como curso base de las etapas 2 y 3",
+     "senales": {
+      "vistas": 1994381,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2014-01-06"
+     },
+     "obtenido_con": "q-029",
+     "funcion": "demostracion"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=QpBKrfzFfEc",
+     "tipo": "video",
+     "titulo": "Como tocar boleros en guitarra (Lección todo en uno: Bajos, acordes y ritmo)",
+     "autor": "guitartutos",
+     "idioma": "es",
+     "minutos": 9.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: el ritmo de bolero con sus bajos y acordes, la tercera opción de estilo para elegir · Autoridad: 495,570 vistas observadas hoy; publicado en 2014, el ritmo de bolero no caduca; Es parte del «Curso completo de guitarra» de guitartutos (lista de 42 videos, 6 h 21 min según la lista; visto en https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow), declarado aquí como curso base de las etapas 2 y 3",
+     "senales": {
+      "vistas": 495570,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2014-01-02"
+     },
+     "obtenido_con": "q-027",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.8 h): ELIGE un estilo: ranchera con plaqué, cumbia o bolero. (1) Aprende la técnica y el ritmo del estilo que elegiste en su video (~45 min); (2) en papel, traduce la cifra de «La Bamba» de C–F–G (I–IV–V en Do) a La mayor con la lista de la lección 5: I–IV–V en La es A–D–E (~15 min); (3) toca «La Bamba» en A–D–E con tu estilo y con el bajo del paso 8, 3 veces seguidas con el clic a 60 BPM (~55 min); (4) toca 16 compases a una persona sin decirle el estilo (~35 min); (5) graba la versión para tu proyecto (~18 min). Comprueba: abre https://acordes.lacuerda.net/tlen_huicani/la_bamba : la intro marca «C, F, G», es decir I, IV y V; tu progresión debe ser los mismos grados, A–D–E (si usaste otros tres acordes o cambiaste el orden, corrígelo). Además, la persona debe nombrar el estilo que elegiste (bolero, cumbia o ranchera); si no, el ritmo no se parece lo suficiente al estilo. Sirve para: es la canción 2 de tu proyecto («La Bamba») y tu elección de estilo.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://acordes.lacuerda.net/tlen_huicani/la_bamba",
+    "obtenido_con": "q-019",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«Intro: C, F, G»; acordes distintos: C, F, G; la página no dice que haga falta cuenta.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.81,
+    "practica": 2.8
+   }
+  },
+  {
+   "n": 10,
+   "etapa": 3,
+   "conceptos": [
+    "c16"
+   ],
+   "objetivo": "Sacar de oído los acordes de una canción que conoces, sin plantilla, usando los grados I, IV y V y comprobando contra una cifra.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=5D4WTy6_s_s",
+     "tipo": "video",
+     "titulo": "Las 5 progresiones/combinaciones de acordes más usadas en la guitarra",
+     "autor": "guitartutos",
+     "idioma": "es",
+     "minutos": 5.0,
+     "costo_usd": 0,
+     "por_que": "Agrega: las cinco progresiones que más se usan en muchos géneros, para probar al sacar una canción · Autoridad: 337,011 vistas observadas hoy; publicado en 2014, las progresiones no caducan; Es parte del «Curso completo de guitarra» de guitartutos (lista de 42 videos, 6 h 21 min según la lista; visto en https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow), declarado aquí como curso base de las etapas 2 y 3",
+     "senales": {
+      "vistas": 337011,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2014-07-10"
+     },
+     "obtenido_con": "q-039"
+    },
+    {
+     "url": "https://youtube.com/watch?pp=ygUWI23DqXRvZG9ndWl0YXJyYW5pw7Fvcw%3D%3D&v=VMEMlaqWcfM",
+     "tipo": "video",
+     "titulo": "🎸 Canciones infantiles con la guitarra. Curso de guitarra 008.",
+     "autor": "Tocar un instrumento (Fernando Rivas)",
+     "idioma": "es",
+     "minutos": 22.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: relación de los acordes con la tonalidad, cómo acompañar de oído (capítulo 10:59) y los acordes D y A7, con canciones para acompañar; se omiten los 1:28 de introducción · Autoridad: 45,632 vistas observadas hoy; la descripción lo firma «Clase creada con cariño por el profesor de guitarra Fernando Rivas» y lo enlaza a su curso (visto en la misma página)",
+     "senales": {
+      "vistas": 45632,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-12-09"
+     },
+     "obtenido_con": "q-037",
+     "tramo": "01:28–24:07 (D, técnicas de cambio, A7, canciones, acompañar de oído)",
+     "funcion": "ejercicios"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=qI0JX_YGhC8",
+     "tipo": "video",
+     "titulo": "🎸 Ocho canciones rancheras con la guitarra. Curso de guitarra 010",
+     "autor": "Tocar un instrumento (Fernando Rivas)",
+     "idioma": "es",
+     "minutos": 29.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: acompañar rancheras mexicanas con la guitarra: «Cielito lindo» (01:17), «El rey» (05:20), «La Adelita» (17:37), «Volver, volver» (22:55), sacar canciones de oído, el ritmo y el uso de la cejilla, repertorio mexicano que ningún otro recurso de la ruta trae · Autoridad: 15,258 vistas observadas hoy; descripción firmada por el profesor Fernando Rivas, con capítulos por canción (visto en la misma página)",
+     "senales": {
+      "vistas": 15258,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-12-23"
+     },
+     "obtenido_con": "q-028",
+     "tramo": "01:17–30:22 (ocho canciones, de oído, ritmo, cejilla)",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~3.0 h): (1) con el video de las progresiones, prueba en La mayor las cinco progresiones con A, D, E y F#m si te sale, o con las que sí tengas (~25 min); (2) elige una canción tradicional que conozcas, por ejemplo «La Cucaracha», y SIN abrir ninguna cifra saca de oído sus acordes con los grados I y V (o IV) en La mayor, como en el video 008 (~55 min); (3) escribe en papel la progresión que decidiste, con grados romanos (~15 min); (4) tócala con un patrón que elijas tú, con bajo y acorde, 3 veces seguidas (~35 min); (5) acompaña dos de las rancheras con el video 010 para oír cómo otro profesor saca los acordes (~50 min). Comprueba: solo ahora abre https://acordes.lacuerda.net/canciones/la_cucaracha : la cifra marca «LA» y «MI7», es decir los grados I y V7; tu progresión debe usar el mismo I y el V (E o E7 valen); si usaste IV en medio de la estrofa o más de 2 acordes distintos, no coincide: vuelve a tocarla y busca cuál de tus acordes sobra. Sirve para: es la tarea sin plantilla que confirma que ya no dependes de cifras; el método lo usarás con cualquier canción de tu repertorio.",
+   "chequeo": {
+    "tipo": "respuestas",
+    "url": "https://acordes.lacuerda.net/canciones/la_cucaracha",
+    "obtenido_con": "q-041",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "Acordes que aparecen sobre la letra: «LA» y «MI7»; la página no pide cuenta.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 1.4,
+    "practica": 3.0
+   }
+  },
+  {
+   "n": 11,
+   "etapa": 3,
+   "conceptos": [
+    "c8",
+    "c15",
+    "c13"
+   ],
+   "objetivo": "Entregar tu video con tres canciones, tocar el set en vivo para una persona y escribir qué aprendiste.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=4UwYxGIAkuo",
+     "tipo": "video",
+     "titulo": "3 ejercicios para mejorar tu técnica en guitarra (Rasgueo, Arpegio y Punteo)",
+     "autor": "guitartutos",
+     "idioma": "es",
+     "minutos": 7.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: tres ejercicios de calentamiento de la mano derecha, para hacer antes de grabar · Autoridad: 47,911 vistas observadas hoy; publicado en 2018, los ejercicios de técnica no caducan; Es parte del «Curso completo de guitarra» de guitartutos (lista de 42 videos, 6 h 21 min según la lista; visto en https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow), declarado aquí como curso base de las etapas 2 y 3",
+     "senales": {
+      "vistas": 47911,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018-04-18"
+     },
+     "obtenido_con": "q-042",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~3.4 h): (1) calienta con los 3 ejercicios del video (~25 min); (2) ensaya el set «De colores» (arpegio o ritmo del paso 5), «La Bamba» (tu estilo) y «La Llorona» (3/4 cantada) de corrido, 3 veces (~60 min); (3) graba el set completo y elige la toma donde no te paraste (~40 min); (4) sube el video como «No listado» o «Público» con los tres títulos en la descripción, como en el paso 3, y mándalo con el enlace a una persona (~25 min); (5) toca el set en vivo para otra persona, que anota por escrito los 3 títulos al oírlos (~35 min); (6) escribe media página: qué aprendí y qué cambiaría (~19 min). Comprueba: abre tu enlace en una ventana privada, sin cuenta: debe cargar y durar lo que dura tu set; según https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DDesktop un video «No listado» lo puede ver «todos los usuarios que tengan el vínculo» sin Cuenta de Google. La persona del set en vivo debe anotar exactamente: «De colores», «La Bamba», «La Llorona»; si falta alguno, ese ritmo o esa progresión no se reconoció: ajusta antes de publicar tu versión final. Riesgo: un reclamo automático de derechos o la lentitud de una cuenta nueva pueden demorar la publicación. Sirve para: es la entrega del proyecto al destinatario (quien abra el enlace y la persona del set en vivo) y su cierre con reflexión.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DDesktop",
+    "obtenido_con": "q-031",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«Todos los usuarios que tengan el vínculo podrán ver y compartir» y «Las personas con las que lo compartas no necesitan una Cuenta de Google para verlo.» (sobre «No listado»).",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.19,
+    "practica": 3.4
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "una aplicación de afinador (instalarla)",
+    "posición con tres «P»",
+    "tres acordes mayores abiertos",
+    "tabla de frecuencias para comprobar"
+   ],
+   "visto_en": [
+    "paso 1 · Lección 1 (posición y acondicionamiento), Lección 2 (afinar con afinador o app, primeros acordes)",
+    "afinador: Lección 2, sección «Cómo afinar la guitarra», según su descripción leída hoy"
+   ],
+   "pide": "La práctica pide instalar el afinador (20–30 min en la tabla de horas, contado) y comparar con la página; no pide nada más. Nombre de los tres acordes de la Lección 2: la descripción no los nombra; la lista de la Lección 5 (A, D, E entre los acordes «disponibles») permite deducir A, D y E, no se verificó viendo el video."
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "C y G",
+    "Am, Dm, Em",
+    "parejas I–V",
+    "clic de 60 BPM",
+    "rasguear 4 abajo por compás",
+    "negras, corcheas y semicorcheas"
+   ],
+   "visto_en": [
+    "paso 2 · Lección 3 (rasgueos, C y G, BPM y figuras), Lección 4 (menores, parejas I–V: C G, D A, G D, A E, Am Em/E, Dm Am/A)",
+    "paso 2 · tercer video (clic de 60 BPM)"
+   ],
+   "pide": "Las parejas de la práctica son las de la descripción de la Lección 4 (leída hoy)."
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "círculos I–IV–V en La (A D E)",
+    "grabar con el celular",
+    "cuenta de Google y canal de YouTube",
+    "subir y elegir visibilidad",
+    "ventana privada"
+   ],
+   "visto_en": [
+    "paso 3 · Lección 5 (A D E; Am Dm E)",
+    "paso 3 · video de subir desde el celular",
+    "https://support.google.com/youtube/answer/57407?hl=es-419&co=GENIE.Platform%3DDesktop"
+   ],
+   "pide": "Crear la cuenta y el canal: el video de subir no lo garantiza (no lo vi); la guía de ayuda de YouTube que cito en la práctica sí enseña a acceder a YouTube Studio y subir. Se cuentan 15 min para crearlos."
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "dos acordes de «De colores» (LA y MI)",
+    "diagramas de acordes",
+    "tablatura",
+    "dedo ancla",
+    "versión simplificada de F o Bm",
+    "cuándo cambiar de acorde"
+   ],
+   "visto_en": [
+    "paso 4 · Clase 1 de Calabrés, 35:30–55:14 (diagramas, ejercicio 3, tablatura)",
+    "paso 4 · Clase 2 de Calabrés, 10:57–29:19 (difíciles simplificados, cambios, tiempo)",
+    "pasos 1–2 · acordes A y E"
+   ],
+   "pide": "La cifra de LaCuerda de «De colores» muestra «LA» y «MI» (leída hoy); la práctica pide solo esos dos acordes, ambos ya vistos."
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "dos patrones de 4/4",
+    "apagón o golpe",
+    "70 BPM",
+    "persona que conoce la canción"
+   ],
+   "visto_en": [
+    "paso 5 · «Compás 4/4» y «3 chasquidos/apagones»",
+    "pasos 2 y 4 · clic de 60 BPM, «De colores»"
+   ],
+   "pide": "Subir de 60 a 70 BPM usa el clic del paso 2; el video de 60 BPM no sirve a 70, así que usa una aplicación de metrónomo o el afinador que ya instalaste si trae metrónomo (no verificado); si no, repite a 60 con menos tiempo muerto."
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "PIMA",
+    "clic a 60 BPM",
+    "acordes A y E",
+    "patrones de baladas"
+   ],
+   "visto_en": [
+    "paso 6 · «Cómo tocar arpegios», 00:00–19:40 (postura, técnica, metrónomo, ejercicios al aire y con acorde)",
+    "pasos 2 y 4 · clic y acordes"
+   ],
+   "pide": "La descripción del video lista los patrones PIMA, PIAM, PAMI… y recomienda practicar «con metrónomo» (leída hoy)."
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "5 acordes de La Llorona (no nombrados en la descripción)",
+    "compás de 3/4",
+    "cantar y tocar"
+   ],
+   "visto_en": [
+    "paso 7 · «La Llorona… 5 acordes»: capítulos «Acordes de la canción 07:51», «Versos 08:27», «Coros 10:52»",
+    "paso 4 · versión simplificada de un acorde difícil"
+   ],
+   "pide": "Los 5 acordes los enseña el propio video; no pude ver si alguno queda fuera de lo aprendido hasta el paso 6, por eso la práctica permite usar versiones simplificadas."
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "notas de la 6.ª y la 5.ª cuerda",
+    "bajo primario y secundario",
+    "tabla de afinación estándar"
+   ],
+   "visto_en": [
+    "paso 8 · «¿Cómo encontrar todas las notas…?» y «Cómo hacer todos los bajos»",
+    "paso 1 · tabla de afinación en miniwebtool"
+   ],
+   "pide": "Los bajos de A, D, E: los capítulos «Acordes mayores: todos sus bajos» y «menores» cubren esos acordes; los bajos de Am, Dm y Em también."
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "plaqué o cumbia o bolero",
+    "cifra de La Bamba en C F G",
+    "traducción por grados a A–D–E",
+    "bajo y acorde"
+   ],
+   "visto_en": [
+    "paso 9 · tres videos de estilos",
+    "paso 3 · Lección 5, I–IV–V en La = A D E",
+    "paso 8 · bajos"
+   ],
+   "pide": "La cifra de LaCuerda (Tlen Huicani) dice «Intro: C, F, G» (leída hoy): I, IV, V en Do; el paso transpone por grados con la lista de la Lección 5."
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "grados I, IV, V",
+    "5 progresiones",
+    "acompañar de oído",
+    "cifra de La Cucaracha (LA y MI7)",
+    "rancheras del video 010"
+   ],
+   "visto_en": [
+    "paso 10 · «Las 5 progresiones», video 008 (de oído, 10:59), video 010",
+    "paso 3 · I–IV–V"
+   ],
+   "pide": "Las rancheras del video 010 traen sus propios acordes en pantalla; la descripción no los lista y no pude verlos, así que la práctica pide solo acompañar dos de ellas con el video."
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "calentamiento de mano derecha",
+    "grabar y publicar",
+    "visibilidad «No listado»"
+   ],
+   "visto_en": [
+    "paso 11 · «3 ejercicios para mejorar tu técnica»",
+    "paso 3 · subir con el video y la ayuda de YouTube",
+    "https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DDesktop"
+   ],
+   "pide": "Todo lo que usa el paso 11 ya apareció en los pasos 3 a 10."
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "Lección 1 de Clasesdeguitarra",
+   "ideas": [
+    "partes de la guitarra",
+    "regla de las tres P",
+    "acondicionamiento con 2 ejercicios por mano"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 1,
+   "recurso": "Lección 2 de Clasesdeguitarra",
+   "ideas": [
+    "cambio de cuerdas",
+    "afinar con afinador o aplicación",
+    "tres primeros acordes mayores y cambios"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna; el cambio de cuerdas no se pide en la práctica, sirve cuando se gasten"
+  },
+  {
+   "paso": 2,
+   "recurso": "Lección 3 de Clasesdeguitarra",
+   "ideas": [
+    "rasgueos con yema o uña",
+    "C y G",
+    "BPM y figuras rítmicas"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 2,
+   "recurso": "Lección 4 de Clasesdeguitarra",
+   "ideas": [
+    "Am, Dm, Em",
+    "parejas I–V",
+    "combinar negras, corcheas y semicorcheas"
+   ],
+   "ya_explicadas": [
+    "figuras rítmicas (retoma las de la lección 3 para aplicarlas)"
+   ],
+   "accion": "ninguna; no vuelve a explicarlas, las usa"
+  },
+  {
+   "paso": 2,
+   "recurso": "60 BPM - Metrónomo",
+   "ideas": [
+    "clic fijo a 60 BPM, sin voz"
+   ],
+   "ya_explicadas": [],
+   "accion": "tramo recortado a 10 min de un video de 15"
+  },
+  {
+   "paso": 3,
+   "recurso": "Lección 5 de Clasesdeguitarra",
+   "ideas": [
+    "círculo I–IV–V",
+    "círculo ii–V–I",
+    "ritmos combinados"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 3,
+   "recurso": "La forma correcta de subir videos desde el celular",
+   "ideas": [
+    "subir desde el celular",
+    "título y visibilidad"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 4,
+   "recurso": "Calabrés Clase 2",
+   "ideas": [
+    "acordes fáciles",
+    "intermedios",
+    "difíciles simplificados",
+    "cambios",
+    "tiempo",
+    "sonido",
+    "ritmo",
+    "cómo practicar"
+   ],
+   "ya_explicadas": [
+    "acordes fáciles e intermedios (ya vistos en las lecciones 2–4)",
+    "ritmo con figuras (lección 3)"
+   ],
+   "accion": "tramo recortado a 10:57–29:19: se salta lo que repetía los acordes y el comienzo; el capítulo «Ritmo» (21:33–26:15) queda por completo, repite en parte las figuras de la lección 3 y se acepta porque trae ritmos simplificados"
+  },
+  {
+   "paso": 4,
+   "recurso": "Calabrés Clase 1",
+   "ideas": [
+    "partes",
+    "afinar",
+    "notas vs acordes",
+    "numeración",
+    "posición",
+    "manos",
+    "diagramas",
+    "tablatura",
+    "arpegios fáciles"
+   ],
+   "ya_explicadas": [
+    "partes, afinar, posición y manos (lecciones 1 y 2)"
+   ],
+   "accion": "tramo recortado a 35:30–55:14 (diagramas, ejercicio 3, tablatura); el ejercicio 4 de arpegios fáciles se salta porque el paso 6 lo enseña completo"
+  },
+  {
+   "paso": 5,
+   "recurso": "Compás 4/4 (guitartutos)",
+   "ideas": [
+    "cuenta en 4/4",
+    "patrones de rasgueo"
+   ],
+   "ya_explicadas": [
+    "rasgueo básico (lección 3)"
+   ],
+   "accion": "ninguna; amplía los patrones, no repite el abajo-abajo"
+  },
+  {
+   "paso": 5,
+   "recurso": "3 chasquidos/apagones",
+   "ideas": [
+    "golpe, apagón y percusión en la caja"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 6,
+   "recurso": "Arpegios, lección completa",
+   "ideas": [
+    "postura",
+    "técnica",
+    "metrónomo",
+    "PIMA al aire",
+    "PIMA con acorde",
+    "acordes para arpegiar"
+   ],
+   "ya_explicadas": [
+    "postura (lección 1) y metrónomo (paso 2)"
+   ],
+   "accion": "tramo 00:00–19:40; la postura y el metrónomo se repiten en 3 + 2 min y se aceptan porque el video las aplica a la mano derecha"
+  },
+  {
+   "paso": 6,
+   "recurso": "3 arpegios para baladas",
+   "ideas": [
+    "tres patrones de arpegio aplicados a canciones"
+   ],
+   "ya_explicadas": [
+    "patrones PIMA del video anterior"
+   ],
+   "accion": "ninguna; sus patrones son otros, es la función ejercicios"
+  },
+  {
+   "paso": 7,
+   "recurso": "La Llorona (5 acordes)",
+   "ideas": [
+    "compás de 3/4",
+    "5 acordes",
+    "cantar y tocar"
+   ],
+   "ya_explicadas": [
+    "acordes y rasgueo de pasos anteriores"
+   ],
+   "accion": "ninguna; el intro con tablatura es opcional"
+  },
+  {
+   "paso": 8,
+   "recurso": "Todas las notas de la guitarra",
+   "ideas": [
+    "tres atajos para ubicar notas"
+   ],
+   "ya_explicadas": [
+    "nombres de las cuerdas (paso 1)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 8,
+   "recurso": "Todos los bajos",
+   "ideas": [
+    "cómo bajear",
+    "tipos de bajo",
+    "métodos",
+    "bajos mayores y menores"
+   ],
+   "ya_explicadas": [
+    "notas del diapasón (video anterior)"
+   ],
+   "accion": "tramo 00:46–19:42, solo se quita la introducción"
+  },
+  {
+   "paso": 9,
+   "recurso": "Acordes plaqué",
+   "ideas": [
+    "qué es el plaqué",
+    "cómo ejecutarlo"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 9,
+   "recurso": "Cumbia (6 tipos)",
+   "ideas": [
+    "6 rasgueos de cumbia"
+   ],
+   "ya_explicadas": [
+    "rasgueo en 4/4 (paso 5)"
+   ],
+   "accion": "ninguna; son patrones de otro género"
+  },
+  {
+   "paso": 9,
+   "recurso": "Boleros: bajos, acordes y ritmo",
+   "ideas": [
+    "ritmo de bolero",
+    "bajos de bolero"
+   ],
+   "ya_explicadas": [
+    "bajos (paso 8)"
+   ],
+   "accion": "se acepta repetir los bajos porque en el bolero se aplican al ritmo del estilo; es la función ejercicios"
+  },
+  {
+   "paso": 10,
+   "recurso": "5 progresiones más usadas",
+   "ideas": [
+    "cinco progresiones"
+   ],
+   "ya_explicadas": [
+    "I–IV–V (lección 5)"
+   ],
+   "accion": "ninguna; trae otras progresiones además de I–IV–V"
+  },
+  {
+   "paso": 10,
+   "recurso": "Rivas 008",
+   "ideas": [
+    "D",
+    "A7",
+    "técnicas de cambio",
+    "acompañar de oído",
+    "canciones infantiles"
+   ],
+   "ya_explicadas": [
+    "D (lección 2) y técnicas de cambio (Calabrés)"
+   ],
+   "accion": "tramo 01:28–24:07; D y cambio se repiten en 3 min y se aceptan porque preparan el A7"
+  },
+  {
+   "paso": 10,
+   "recurso": "Rivas 010",
+   "ideas": [
+    "8 rancheras",
+    "de oído",
+    "ritmo",
+    "cejilla"
+   ],
+   "ya_explicadas": [
+    "acompañar de oído (008)"
+   ],
+   "accion": "tramo 01:17–30:22; se usa como repertorio, no como explicación de lo ya visto"
+  },
+  {
+   "paso": 11,
+   "recurso": "3 ejercicios de técnica",
+   "ideas": [
+    "rasgueo, arpegio y punteo de calentamiento"
+   ],
+   "ya_explicadas": [
+    "rasgueo y arpegio (pasos 5 y 6)"
+   ],
+   "accion": "ninguna; es calentamiento, no explicación"
+  }
+ ],
+ "horas_totales": 37.5,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "curso de guitarra acústica para principiantes desde cero lección 1 afinar guitarra",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLYpmEcSELIdM7MP833Rr5bMDdfK-NuD3g",
+    "https://www.youtube.com/watch?v=cqQ2teAKAWw",
+    "https://www.youtube.com/shorts/wAVCcRnZcko?vl=en",
+    "https://www.youtube.com/watch?v=YnNTneEhKdY",
+    "https://www.youtube.com/watch?v=NYT82BPdDEc",
+    "https://www.youtube.com/watch?v=vvDmHgWsXdo",
+    "https://www.youtube.com/watch?v=T5xYzj1S5KM",
+    "https://www.youtube.com/watch?v=hiR9rcnLVzI",
+    "https://youtube.com/watch?pp=0gcJCfcAhR29_xXO&v=PqN-rlV6Tp4",
+    "https://www.youtube.com/watch?v=IP78Nq95GR0"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "curso guitarra principiantes en español lista de reproducción completa módulos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow",
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNXttxDGznuuj-Lb6y27ny3D",
+    "https://www.youtube.com/playlist?list=PLi1tShGNfDrHVarKGNiEPwoInBmot6uMe",
+    "https://www.youtube.com/playlist?list=PLXN01B3mxdIsp3r4UUBe2wjWcXurnE1io",
+    "https://www.youtube.com/playlist?list=PLAam-NLGL-Y8HpMcPFdYUORWHA53RjQtJ",
+    "https://www.youtube.com/playlist?list=PLCc5Q_sXsaXGAdv8339MMlMRZDXgsO6FG",
+    "https://www.youtube.com/watch?v=hiR9rcnLVzI&pp=ygUPI2NsYXNlc2RlZ3VpcnRh",
+    "https://www.youtube.com/playlist?list=PLfC2qzLxUmEsHgg8aIS_l4Z_7jaqqDvuw",
+    "https://www.youtube.com/watch?v=jcC-YdaLX8A",
+    "https://www.youtube.com/playlist?list=PLKfXF_-tTtcdAiiwnSL-e_VgPjg2jRy5V"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "JustinGuitar curso de guitarra para principiantes en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://hotmart.com/es/marketplace/productos/curso-de-guitarra-para-principiantes-aprende-facil-y-rapido/N104798228W",
+    "https://hotmart.com/es/marketplace/productos/curso-de-iniciacion-en-la-guitarra/I92883424I",
+    "https://www.skillshare.com/es/classes/curso-de-guitarra-para-principiante-aprender-acordes-con-canciones-acordes-importantes-y-menores-part1/295028342",
+    "https://www.skillshare.com/es/classes/fundamentos-de-guitarra-como-tocar-guitarra-para-principiantes/771562880",
+    "https://www.skillshare.com/es/classes/como-tocar-la-guitarra-guia-para-principiantes/1399847999",
+    "https://www.skillshare.com/es/classes/fundamentos-de-guitarra-aprende-rapido-con-mike-boyd/2094242763",
+    "https://www.skillshare.com/es/classes/guia-de-principiantes-de-bitesize-de-la-guitarra/1001629198",
+    "https://www.coursera.org/lecture/guitarra/tecnica-de-punteo-fmLYV",
+    "https://www.skillshare.com/classes/Beginner-Guitar-Masterclass-2020-Update/419248343",
+    "https://www.skillshare.com/es/classes/fundamentos-de-la-guitarra-acustica-para-principiantes/1458094793",
+    "https://www.coursera.org/learn/guitares",
+    "https://www.skillshare.com/es/classes/aprende-a-tocar-la-guitarra-una-guia-completa-para-principiantes/962878378",
+    "https://www.edx.org/es/aprende/guitarra",
+    "https://www.skillshare.com/es/classes/lecciones-de-guitarra-para-principiantes-leccion-1/1065015187",
+    "https://www.skillshare.com/es/classes/aprende-guitarra-guia-ampliada-para-principiantes/1250641155",
+    "https://www.skillshare.com/es/classes/acordes-esenciales-de-la-guitarra-electrica-empieza-aqui-con-pdf/1106242568",
+    "https://coursera.org/fr-FR/learn/guitarra",
+    "https://www.skillshare.com/es/classes/guitarra-para-principiantes-terminologia-afinacion-y-lectura-musical/2116742096"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "Clases de guitarra para principiantes #4: Afinar de oído, sin afinador, método fácil y rápido guitartutos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ndKE-RBrSGg",
+    "https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow",
+    "https://www.youtube.com/watch?v=IP78Nq95GR0",
+    "https://www.youtube.com/watch?v=XA87gWchOSA",
+    "https://www.youtube.com/watch?v=qNAU8JjeEZo",
+    "https://www.youtube.com/watch?v=mtp3ElXcSBM",
+    "https://www.youtube.com/watch?v=YNStg-8_8gg",
+    "https://www.youtube.com/watch?v=GeuR178nbBs",
+    "https://www.youtube.com/watch?v=-SGSejBs2tg",
+    "https://www.youtube.com/watch?v=4u8lzTdfvJc"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "Clases de guitarra para principiantes #1: Las partes de la guitarra; #2 La postura correcta guitartutos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow",
+    "https://www.youtube.com/watch?v=PqN-rlV6Tp4",
+    "https://www.youtube.com/watch?v=17xwHb-dBZA",
+    "https://www.youtube.com/watch?v=O2uVXABN5vs",
+    "https://www.youtube.com/watch?v=E92koeFisJw",
+    "https://www.youtube.com/watch?v=44xkDPJdW2Q&pp=ygUTI3R1dG9yaWFsZGVwb3N0dXJhcw%3D%3D",
+    "https://www.youtube.com/watch?v=pqBGsUHd0VE",
+    "https://www.youtube.com/watch?v=e1aDiEfY1_0",
+    "https://www.youtube.com/watch?v=ToOtO_Ao00g",
+    "https://www.youtube.com/watch?v=BnN_MrssBuM"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "cómo afinar la guitarra con una app afinador del celular paso a paso principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=Djcjv-dBmbo",
+    "https://www.youtube.com/watch?v=yA-HFTFkn30",
+    "https://www.youtube.com/watch?v=AUqnkchltAo",
+    "https://m.youtube.com/@aplicacionesparaafinarguit2024",
+    "https://www.youtube.com/watch?v=dfQYc99hTdg",
+    "https://www.youtube.com/watch?v=nnUUD5g0hYo",
+    "https://www.youtube.com/@aplicacionesparaafinarguit2024/about",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=aGpH0reMf2A",
+    "https://www.youtube.com/watch?v=oXr1rMgM7AM",
+    "https://www.youtube.com/watch?v=fXipXWrm1kc"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "guitartutos Clases de guitarra para principiantes #1 Las partes de la guitarra",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow",
+    "https://www.youtube.com/watch?v=PqN-rlV6Tp4",
+    "https://www.youtube.com/watch?v=e1aDiEfY1_0",
+    "https://www.youtube.com/watch?v=O2uVXABN5vs",
+    "https://www.youtube.com/watch?v=FPQ93YlDNLc",
+    "https://www.youtube.com/watch?v=t7PSJegp7u4",
+    "https://www.youtube.com/watch?v=lMv4lzPUKc4",
+    "https://www.youtube.com/watch?v=wPbX4_6B6Kw",
+    "https://www.youtube.com/watch?v=BnN_MrssBuM",
+    "https://www.youtube.com/watch?v=HKEO1iuApFo"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "guitartutos Clases de guitarra para principiantes #2 La postura correcta ¿Qué posición es la mejor?",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow",
+    "https://www.youtube.com/watch?v=17xwHb-dBZA",
+    "https://www.youtube.com/watch?v=PqN-rlV6Tp4",
+    "https://www.youtube.com/watch?v=44xkDPJdW2Q&pp=ygUTI3R1dG9yaWFsZGVwb3N0dXJhcw%3D%3D",
+    "https://www.youtube.com/watch?v=zMx7i8Ei9ag",
+    "https://www.youtube.com/watch?v=ZF28N8_N-8A",
+    "https://www.youtube.com/watch?v=E92koeFisJw",
+    "https://www.youtube.com/watch?v=ToOtO_Ao00g",
+    "https://www.youtube.com/watch?v=ruUNkPUp5EE",
+    "https://www.youtube.com/watch?v=57pXR8xyl8Y"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "guitartutos Clases de guitarra para principiantes #3 Las notas de cada cuerda y las notas en inglés ¿C = Do?",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=QgYp12FdxiY",
+    "https://www.youtube.com/watch?v=-J9s-6LjoK0",
+    "https://www.youtube.com/watch?v=WkuUnCafS8g",
+    "https://www.youtube.com/watch?v=qgBQRzszKrw",
+    "https://www.youtube.com/watch?v=TsHFF0ViF04",
+    "https://www.youtube.com/watch?v=zPUjA_5syys",
+    "https://www.youtube.com/watch?v=5iZac7AvvQY",
+    "https://www.youtube.com/watch?v=fYXOfZNy0PY",
+    "https://www.youtube.com/watch?v=rYJno38WQI0",
+    "https://www.youtube.com/shorts/NbZXHKMf8sE"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "Clasesdeguitarra.com.co curso de guitarra para principiantes lección 2 lección 3 lección 4 acordes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=igipWVKfUUI&pp=ygUbI2NsYXNlc2RlZ3VpdGFycmFwcmVzZW5jaWFs",
+    "https://www.youtube.com/watch?v=P55BoXxzV7k",
+    "https://www.youtube.com/clasesdeguitarracomco",
+    "https://www.youtube.com/watch?v=PDLKmXJA2yk&pp=ygUSI3Nlc2nDs25kZWd1aXRhcnJh",
+    "https://www.youtube.com/watch?v=Mtj17mkK_tk",
+    "https://www.youtube.com/watch?v=llvHQlUbPM8",
+    "https://www.youtube.com/watch?v=bCZuF1ul3Xo",
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNXttxDGznuuj-Lb6y27ny3D",
+    "https://www.youtube.com/shorts/IyGid_3OnhY",
+    "https://www.youtube.com/watch?v=p6htMsf6ffQ"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "Clasesdeguitarra.com.co curso de guitarra para principiantes lista de reproducción lecciones",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.skillshare.com/es/classes/como-tocar-la-guitarra-guia-para-principiantes/1399847999",
+    "https://www.skillshare.com/es/classes/fundamentos-de-guitarra-aprende-rapido-con-mike-boyd/2094242763",
+    "https://www.skillshare.com/es/classes/guitarra-para-principiantes-terminologia-afinacion-y-lectura-musical/2116742096",
+    "https://www.skillshare.com/es/classes/fundamentos-de-la-guitarra-acustica-para-principiantes/1458094793",
+    "https://www.skillshare.com/es/classes/fundamentos-de-guitarra-como-tocar-guitarra-para-principiantes/771562880",
+    "https://www.coursera.org/learn/guitares",
+    "https://www.skillshare.com/es/classes/guia-de-principiantes-de-bitesize-de-la-guitarra/1001629198",
+    "https://www.skillshare.com/classes/Beginner-Guitar-Masterclass-2020-Update/419248343",
+    "https://www.skillshare.com/es/classes/aprende-guitarra-guia-ampliada-para-principiantes/1250641155",
+    "https://www.edx.org/es/aprende/guitarra",
+    "https://www.skillshare.com/es/classes/acordes-esenciales-de-la-guitarra-electrica-empieza-aqui-con-pdf/1106242568",
+    "https://www.skillshare.com/es/classes/la-clase-magistral-de-acorde-de-guitarra-completa-acordes-principiantes/516131027",
+    "https://www.skillshare.com/es/classes/aprende-a-tocar-la-guitarra-una-guia-completa-para-principiantes/962878378",
+    "https://www.skillshare.com/es/classes/lecciones-de-guitarra-para-principiantes-leccion-1/1065015187",
+    "https://outschool.com/es/classes/guitar-1-introduction-to-guitar-1xTFQRGV",
+    "https://hotmart.com/es/marketplace/productos/curso-de-guitarra-para-principiantes-aprende-facil-y-rapido/N104798228W",
+    "https://outschool.com/es/classes/beginning-guitar-level-1-self-paced-lessons-for-a-total-beginner-VMSWxxJc",
+    "https://hotmart.com/es/marketplace/productos/guitarra-elemental/H64359093F"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "Curso de guitarra para principiantes Lección 5 círculos armónicos clasesdeguitarra.com.co",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=AVQvoVgPvgQ",
+    "https://www.youtube.com/watch?v=upnVTgOVlCE",
+    "https://www.youtube.com/playlist?list=PL-KTmmy66SLMGhZG9HFZXCjVSqsdGIZSU",
+    "https://www.youtube.com/watch?v=4XAmz9-KozU",
+    "https://www.youtube.com/watch?v=WKA5c3cQ_iE",
+    "https://youtube.com/watch?pp=ygUQI2NpcmN1bG9zbWVub3Jlcw%3D%3D&v=2IVSHqb_unI",
+    "https://www.youtube.com/watch?v=n5YoSBzqLSE",
+    "https://www.youtube.com/watch?v=In7JdDPX5P0",
+    "https://www.youtube.com/watch?v=Z05N8geC-T4",
+    "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=n5YoSBzqLSE"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "De colores guitarra tutorial fácil acordes cómo tocar canción tradicional mexicana principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=p61HHy55Glg",
+    "https://www.youtube.com/watch?v=wxtM0CWsJic",
+    "https://www.youtube.com/watch?v=8FslLEusgDQ",
+    "https://www.youtube.com/watch?v=hhSSc9lxbsc",
+    "https://www.youtube.com/watch?v=grnqSfw1BBw",
+    "https://www.youtube.com/watch?v=bBBcV9GkThE",
+    "https://www.youtube.com/watch?v=R5M-MnTRq7Q",
+    "https://www.youtube.com/watch?v=wkZhsqSVgzI",
+    "https://www.youtube.com/watch?v=F2cUwBYk5hk",
+    "https://www.youtube.com/watch?v=UAkCGRM4cb0"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "cómo subir un video a YouTube desde el celular o computadora tutorial oficial paso a paso 2025 video no listado",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=VOuy3h1T3M4",
+    "https://www.youtube.com/watch?v=reuQvR7hPYo",
+    "https://www.youtube.com/watch?v=gKXlXFGrcBw",
+    "https://www.youtube.com/watch?v=WanpVV2Hrwc",
+    "https://www.youtube.com/watch?v=D630KaRpYt4",
+    "https://www.youtube.com/watch?v=a6ATW4xxQcE",
+    "https://www.youtube.com/watch?v=EUvVCIC6ayU",
+    "https://www.youtube.com/watch?v=1mwMPWHKLo8",
+    "https://www.youtube.com/watch?v=LzwMsRiF_j8",
+    "https://www.youtube.com/watch?v=1o4rWa940sM"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "La Llorona tradicional guitarra tutorial fácil acordes arpegio principiantes español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=F3wygQqh2-U",
+    "https://www.youtube.com/watch?v=uElVxAMyaLU",
+    "https://www.youtube.com/watch?v=73O0y-eeNlg&pp=0gcJCfcAhR29_xXO",
+    "https://www.youtube.com/watch?v=kLQbBfM8Rrk",
+    "https://www.youtube.com/watch?v=mquLdvT4nn8",
+    "https://www.youtube.com/watch?v=r_vspPoel0o",
+    "https://www.youtube.com/watch?v=FYmeY7yUY_M",
+    "https://www.youtube.com/watch?v=I2IyMMwR1qs",
+    "https://www.youtube.com/watch?v=uS8VGE4sm4I",
+    "https://www.youtube.com/watch?v=esebVMcqW20"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "La Bamba son jarocho guitarra acordes tutorial fácil principiantes rasgueo español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=zk9GPDBxqR4",
+    "https://www.youtube.com/watch?v=sxKypXN_Xio",
+    "https://www.youtube.com/watch?v=LzJ7PUc8OLg",
+    "https://www.youtube.com/watch?v=vqoXGYPAta8",
+    "https://www.youtube.com/watch?v=Ar1NzAFvVac",
+    "https://www.youtube.com/watch?v=hjBB3TtAtwY",
+    "https://www.youtube.com/playlist?list=PLsZycn53lIEyfbWzM40aipEx8y81mK40h",
+    "https://www.youtube.com/watch?v=BYFs7E9H9NM",
+    "https://www.youtube.com/watch?v=NaxHRr0HqbU",
+    "https://www.youtube.com/watch?v=_0jM5ODTOSM"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "\"De colores\" cómo tocar en guitarra acordes C F G tutorial en español rasgueo fácil",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=p61HHy55Glg",
+    "https://www.youtube.com/watch?v=tUdNSIzDjXE",
+    "https://www.youtube.com/watch?v=CVPLN1Pqkug",
+    "https://www.youtube.com/watch?v=F-5kbeOTn0o",
+    "https://www.youtube.com/watch?v=OGESFxpUQmU",
+    "https://www.youtube.com/watch?v=teo-EbI8_kw",
+    "https://www.youtube.com/watch?v=rNkUHCRuGrg",
+    "https://www.youtube.com/user/GuitarEasyWithJunior",
+    "https://www.youtube.com/watch?v=HRKAnoaPdJA",
+    "https://www.youtube.com/shorts/ygCo_gqTA6k"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "De colores canción tradicional letra y acordes para guitarra cifra",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://acordes.lacuerda.net/canciones/de_colores",
+    "https://Www.Wikipedia.org/wiki/De_Colores",
+    "https://acordes.lacuerda.net/panchos/de_colores",
+    "https://acordes.lacuerda.net/querubines/de_colores",
+    "https://chords.lacuerda.net/canciones/de_colores",
+    "https://acordes.lacuerda.net/david_rees/de_colores",
+    "https://docs.google.com/document/d/1sK7cPwe1FbLJh2widTQ_XvIGkJsqDGvT/export?format=pdf",
+    "https://acordes.lacuerda.net/mocedades/colores",
+    "https://www.sheetmusicplus.com/en/product/de-colores-in-colors-20431481.html",
+    "https://acordes.lacuerda.net/malacates_trebol_shop/de_colores",
+    "https://acordes.lacuerda.net/topo/colores",
+    "https://acordes.lacuerda.net/julio_rios/de_colores",
+    "https://web.uri.edu/wp-content/uploads/sites/97/De-colores.pdf",
+    "https://chords.lacuerda.net/david_rees/de_colores",
+    "https://chords.lacuerda.net/querubines/de_colores",
+    "https://www.cas.miamioh.edu/scienceforohio/Colors_of_Nature/DeColores.html",
+    "https://wikiwand.com/en/articles/De_Colores",
+    "https://acordes.lacuerda.net/colores/clasico",
+    "https://acordes.lacuerda.net/canciones/de_colores.shtml"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "La Bamba son jarocho tradicional letra y acordes guitarra cifra",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://folkways-media.si.edu/docs/folkways/artwork/SFW40505.pdf",
+    "https://folkways.si.edu/la-bamba/latin-world/music/video/smithsonian",
+    "https://folkways-media.si.edu/docs/folkways/artwork/SFW40550.pdf",
+    "https://en.Wikipedia.com/wiki/Son_Jarocho",
+    "https://folkways-media.si.edu/docs/folkways/artwork/ARH00354.pdf",
+    "https://acordes.lacuerda.net/tlen_huicani/la_bamba",
+    "https://www.guitarcomposerstoolbox.com/latin-standards/la-bamba-in-c",
+    "https://www.guitarcomposerstoolbox.com/latin-standards/la-bamba-in-a",
+    "https://acordes.lacuerda.net/lobos/la_bamba",
+    "https://folkways.si.edu/jose-gutierrez-los-hermanos-ochoa/la-bamba-sones-jarochos-from-veracruz/latin-world/music/album/smithsonian",
+    "https://frontera.library.ucla.edu/es/node/352222",
+    "https://frontera.library.ucla.edu/es/node/236312",
+    "https://folkways.si.edu/son-jarocho-veracruz-exploration-dance-forms/music/tools-for-teaching/smithsonian",
+    "https://acordes.lacuerda.net/richie_valens/la_bamba",
+    "https://www.guitarcomposerstoolbox.com/latin-standards/la-bamba-in-b",
+    "https://frontera.library.ucla.edu/es/recordings/la-bamba-139"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "Curso de guitarra para principiantes Lección 6 seis canciones fáciles clasesdeguitarra.com.co",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=u5BzeEuQTLY",
+    "https://www.youtube.com/watch?v=8CH59Npttks",
+    "https://www.youtube.com/watch?v=bAxLDmWBrfY",
+    "https://www.youtube.com/watch?v=2NK7t_BYvsE",
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNXttxDGznuuj-Lb6y27ny3D",
+    "https://www.youtube.com/watch?v=kiCojDDGjCY",
+    "https://www.youtube.com/watch?v=1enE2w08_54",
+    "https://www.youtube.com/playlist?list=PLXN01B3mxdIsp3r4UUBe2wjWcXurnE1io",
+    "https://www.youtube.com/playlist?list=PLfC2qzLxUmEsHgg8aIS_l4Z_7jaqqDvuw",
+    "https://www.youtube.com/watch?v=P8g-NCJfZkY"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "Aprende cómo tocar Guitarra DESDE CERO: Clase 1 FÁCIL para PRINCIPIANTES Curso COMPLETO paso a paso David Calabrés",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNXttxDGznuuj-Lb6y27ny3D",
+    "https://www.youtube.com/user/davidcalabres",
+    "https://www.youtube.com/watch?v=kShyDBXyFbk",
+    "https://m.youtube.com/watch?v=eJGs9_kgRyg",
+    "https://www.youtube.com/@davidcalabres?cbrd=1",
+    "https://www.youtube.com/channel/UCASTF4etltuBwPDPHC7wcIw",
+    "https://www.youtube.com/@davidcalabres/videos",
+    "https://www.youtube.com/watch?v=kShyDBXyFbk&pp=ygUSI2d1aXRhcnJhcGFyYXRvZG9z",
+    "https://www.youtube.com/watch?v=NYT82BPdDEc",
+    "https://m.youtube.com/watch?v=IIYFXt1ZVcg"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "Guitarra desde cero: Clase 2 Cómo tocar canciones con acordes fáciles David Calabrés",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNXttxDGznuuj-Lb6y27ny3D",
+    "https://www.youtube.com/watch?v=kP5PsSjo2EY",
+    "https://www.youtube.com/watch?v=6qqUHsYSNWA&pp=ygUQI3BhY2llbmNpYWNvcmRlcw%3D%3D",
+    "https://www.youtube.com/watch?v=CQGh36UeWQs",
+    "https://www.youtube.com/channel/UCASTF4etltuBwPDPHC7wcIw",
+    "https://www.youtube.com/c/davidcalabres/videos",
+    "https://youtube.com/watch?pp=ygUPI25vdGFzeWd1aXRhcnJh&v=6qqUHsYSNWA",
+    "https://m.youtube.com/watch?pp=ygUMI3RpcG9zYWNvcmRl&v=6qqUHsYSNWA",
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNX8q8tEDVUezsofm0sFDKtj",
+    "https://www.youtube.com/watch?v=V7N2M63yP_E"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "¡Como tocar el compás 4/4 paso a paso! El más usado en guitarra Pop, baladas, rock y más guitartutos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=mEe3JupEYfk",
+    "https://www.youtube.com/watch?v=YXSGVz_Mkl8",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=kCLwjNfrMug",
+    "https://youtube.com/watch?pp=0gcJCf0Ao7VqN5tD&v=7eTyipX0F9w",
+    "https://www.youtube.com/watch?v=I0xyjGQ9sQY",
+    "https://www.youtube.com/watch?v=v3t5CZfH8MQ",
+    "https://www.youtube.com/watch?v=tqEemaxKDYs",
+    "https://www.youtube.com/watch?v=7Ncq2WG_LN8",
+    "https://www.youtube.com/watch?v=S7m4o51IhI8",
+    "https://www.youtube.com/watch?v=dAd-43e3Ghk"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "3 chasquidos/apagones que todo guitarrista debe dominar CON PROGRESIONES PARA TOCAR DE TODO guitartutos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=UOwNV_8AXhU&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=gkZP5cYjNbU",
+    "https://www.youtube.com/watch?v=JthD4IMwqac",
+    "https://m.youtube.com/watch?v=RVQ2l-54l_Q",
+    "https://www.youtube.com/watch?v=QAt0caOciHc",
+    "https://www.youtube.com/watch?v=6neLuLFhEbc",
+    "https://www.youtube.com/watch?v=c2Q7LU9rq9E",
+    "https://www.youtube.com/watch?v=kWadJk6p4B4",
+    "https://www.youtube.com/watch?v=lzKMVWNXUiw",
+    "https://www.youtube.com/playlist?list=PLCokMw1vYIAgJhVYRtmHrkQOtLS5IpfUQ"
+   ]
+  },
+  {
+   "id": "q-025",
+   "consulta": "¿Cómo encontrar todas las notas en la guitarra? 3 trucos fáciles para dominar el diapasón al 100% guitartutos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=ZF2_9wQ0xCU",
+    "https://www.youtube.com/watch?v=M2jwLFF9H2U",
+    "https://www.youtube.com/watch?v=JWckIyww1Ow",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=ZF2_9wQ0xCU",
+    "https://www.youtube.com/watch?v=wcM4n0a9TC8",
+    "https://www.youtube.com/watch?v=pwwRQCq0BYY",
+    "https://www.youtube.com/watch?v=lfrNTlRhKxk",
+    "https://www.youtube.com/watch?v=6VHBfP3vt6Y",
+    "https://www.youtube.com/watch?v=_Qzv31Scdqw",
+    "https://www.youtube.com/watch?v=JVmse4cjfo4"
+   ]
+  },
+  {
+   "id": "q-026",
+   "consulta": "¡Cómo tocar arpegios en guitarra!: Lección completa paso a paso (Todo lo necesario) guitartutos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/live/hL5bc66v34U?pp=QAFIAg%3D%3D",
+    "https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow",
+    "https://www.youtube.com/watch?v=ZG3WA6a0U1w",
+    "https://www.youtube.com/watch?v=7486dW5JeME",
+    "https://www.youtube.com/watch?v=3EdxZLE6Oc4",
+    "https://www.youtube.com/watch?v=o3OX72pLdYM",
+    "https://www.youtube.com/playlist?list=PLF46A8B7123BE08FA",
+    "https://www.youtube.com/watch?v=1patX33pwyE",
+    "https://www.youtube.com/watch?v=aM2JNs6Rs4A",
+    "https://www.youtube.com/watch?v=YXsZ6iOXbXo"
+   ]
+  },
+  {
+   "id": "q-027",
+   "consulta": "Cómo hacer todos los bajos en guitarra: Todo lo necesario para tocar bolero, cumbia y ranchero guitartutos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=xwzafP_O_Fo&pp=0gcJCdgAo7VqN5tD",
+    "https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow",
+    "https://www.youtube.com/watch?v=tP2NpduYN1g",
+    "https://www.youtube.com/watch?v=nMJCGnE7Ljw",
+    "https://www.youtube.com/watch?v=MiHapA5hZqg",
+    "https://www.youtube.com/watch?v=QpBKrfzFfEc",
+    "https://www.youtube.com/watch?v=YfRD_VqLF1U",
+    "https://www.youtube.com/watch?v=oeJ5XDTSTBs&vl=es",
+    "https://www.youtube.com/watch?v=3KipTgjjJ6k",
+    "https://www.youtube.com/watch?v=5tynMSd-Yso"
+   ]
+  },
+  {
+   "id": "q-028",
+   "consulta": "Una técnica indispensable en guitarra: ACORDES PLAQUÉ: Cómo usarlos en cumbias, rancheras, pop y más guitartutos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=WIqIQXEkZF0",
+    "https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow",
+    "https://www.youtube.com/playlist?list=PLH2OGc6yjJ8q2Eeaq4XNX2v18JFo1Z_A0",
+    "https://www.youtube.com/watch?v=hwQA0-iR2V4",
+    "https://www.youtube.com/watch?v=Dv4a7pET7H0",
+    "https://www.youtube.com/shorts/RkZvZ3WYi-A",
+    "https://www.youtube.com/watch?v=iWh_OQtCBaY",
+    "https://www.youtube.com/watch?v=yT3CMAG8aB4",
+    "https://www.youtube.com/watch?v=_EHhpIwYcfg",
+    "https://www.youtube.com/watch?v=qI0JX_YGhC8"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "Como tocar cumbia en guitarra (6 tipos diferentes) fácil, sin cejilla guitartutos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=nFZ9jrWlAQ4",
+    "https://www.youtube.com/playlist?list=PLH2OGc6yjJ8q2Eeaq4XNX2v18JFo1Z_A0",
+    "https://www.youtube.com/watch?v=oskdiWvxGo0",
+    "https://www.youtube.com/watch?v=oeJ5XDTSTBs&vl=en-US",
+    "https://www.youtube.com/watch?v=EN35iYQTDok",
+    "https://www.youtube.com/watch?v=FEPehBse0sI",
+    "https://www.youtube.com/playlist?list=PLLFoqswkudXTUuUhAkVecw-wXaQNyT1Rj",
+    "https://www.youtube.com/watch?v=wciNuhHwp78",
+    "https://www.youtube.com/watch?v=7jFPbhYCUlg",
+    "https://www.youtube.com/watch?v=_x2UnQPb6ws"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "metrónomo 60 bpm para practicar guitarra cómo usar el metrónomo principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=AKG_pNkG3yI&vl=en",
+    "https://www.youtube.com/watch?v=WeF6wJUOoeQ",
+    "https://www.youtube.com/watch?v=Aq_7oFo02HU",
+    "https://www.youtube.com/watch?v=dL_oL8LnSBQ",
+    "https://www.youtube.com/watch?v=ymJIXzvDvj4",
+    "https://www.youtube.com/watch?v=MXZdcX83baE",
+    "https://www.youtube.com/watch?v=P8CdNHMwxWc",
+    "https://www.youtube.com/watch?v=jEnMFL4ZPCY",
+    "https://www.youtube.com/watch?v=il0H3mK_FIs",
+    "https://www.youtube.com/watch?v=lgC_kVJ9XdQ"
+   ]
+  },
+  {
+   "id": "q-031",
+   "consulta": "Subir videos YouTube ayuda de YouTube cómo subir un video privacidad no listado support.google.com",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://support.google.com/youtube/answer/57407?hl=es-419&co=GENIE.Platform%3DDesktop",
+    "https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DDesktop",
+    "https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DAndroid",
+    "https://support.google.com/youtube/answer/112085?hl=es-CO",
+    "https://support.google.com/youtube/answer/57407?co=GENIE.Platform=Android&hl=es-419&visit_id=638919748757334019-3259067760&rd=1",
+    "https://support.google.com/youtube/answer/57407?hl=es&co=GENIE.Platform%3DDesktop",
+    "https://support.google.com/youtube/answer/157177",
+    "https://support.google.com/youtube/answer/11913617?hl=es-419&co=GENIE.Platform%3DDesktop",
+    "https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DiOS",
+    "https://support.google.com/youtube/answer/6087602?co=GENIE.Platform%3DAndroid&hl=es-419"
+   ]
+  },
+  {
+   "id": "q-032",
+   "consulta": "frecuencias de las cuerdas de la guitarra afinación estándar E2 82,41 Hz A2 110 Hz D3 146,83 Hz G3 196 Hz B3 246,94 Hz E4 329,63 Hz",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000832792/3/0832792.pdf",
+    "https://miniwebtool.com/es/afinador-de-guitarra/",
+    "https://repositorioinstitucional.buap.mx/bitstreams/e27a0ad8-6f7e-4319-81c3-95b45b8494d7/download",
+    "https://www.mercadolibre.com.pe/blog/como-afinar-guitarra",
+    "https://www.mercadolibre.com.pe/blog/como-afinar-guitarra-acustica",
+    "https://www.proguitar.com/es/guitar-tuner/8-string",
+    "https://zaguan.unizar.es/record/125087/files/TAZ-TFG-2022-3444.pdf",
+    "https://www.yamaha.com/US/houseofworship/downloadables/How-to-Choose-Guides/Spanish/Guia_Yamaha_Para_La_Eleccion_De_Una_Guitarra_Electrica.pdf",
+    "https://es.scribd.com/document/816704224/ee",
+    "https://sedici.unlp.edu.ar/bitstream/handle/10915/192538/Documento_completo.pdf?sequence=1"
+   ]
+  },
+  {
+   "id": "q-033",
+   "consulta": "mi primera canción en guitarra después de 2 meses aprendiendo principiante tocando acordes progreso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=aB-dQGBvHw4",
+    "https://www.youtube.com/watch?v=kP5PsSjo2EY",
+    "https://www.youtube.com/watch?v=Tjv6uTnBFQs",
+    "https://www.youtube.com/watch?v=XByE1IHSJCU",
+    "https://www.youtube.com/watch?v=5nfOiyMi8pQ",
+    "https://www.youtube.com/watch?v=WUnWwQZ-zfs",
+    "https://www.youtube.com/watch?v=x-nAl2HkcYk",
+    "https://www.youtube.com/watch?v=3KdO5Cm5J-o",
+    "https://www.youtube.com/watch?v=B5n4kHLHIkM",
+    "https://www.youtube.com/watch?v=jh7_FRlFPw4&vl=de-DE"
+   ]
+  },
+  {
+   "id": "q-034",
+   "consulta": "curso de guitarra gratis con certificado constancia gratuita principiantes español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.edx.org/es/es/aprende/guitarra",
+    "https://www.edx.org/es/aprende/guitarra",
+    "https://hotmart.com/es/marketplace/productos/curso-de-guitarra-para-principiantes-aprende-facil-y-rapido/N104798228W",
+    "https://www.coursera.org/learn/guitares",
+    "https://hotmart.com/es/marketplace/productos/curso-de-iniciacion-en-la-guitarra/I92883424I",
+    "https://edutin.com/shared_link-6728",
+    "https://cursa.app/es/curso-gratis/guitarra-principiantes-bahf",
+    "https://alison.com/es/curso/guitarra-fingerstyle-para-principiantes",
+    "https://www.coursera.org/lecture/guitarra/tecnica-de-punteo-fmLYV",
+    "https://hotmart.com/es/marketplace/productos/aprende-guitarra-curso-profesional-para-principiantes-y-apasionados/S105576019A",
+    "https://cursa.app/curso-guitarra-acustica-online-gratis",
+    "https://cursa.app/es/curso-gratis/guitarra-desde-cero-ddgf",
+    "https://cursa.app/es/curso-gratis/guitarra-electrica-para-principiantes-ece",
+    "https://cursa.app/es/curso-gratis/guitarra-acustica-para-principiantes-ecf"
+   ]
+  },
+  {
+   "id": "q-035",
+   "consulta": "toco guitarra desde hace 2 meses principiante mi versión tocando y cantando La Llorona mi progreso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=F3wygQqh2-U",
+    "https://www.youtube.com/watch?v=EESvgo9h0pc",
+    "https://www.youtube.com/watch?v=r_vspPoel0o",
+    "https://www.youtube.com/watch?v=mquLdvT4nn8",
+    "https://www.youtube.com/watch?v=tVagN8N4MS8",
+    "https://www.youtube.com/watch?v=iUXaVbvFG8k",
+    "https://www.youtube.com/watch?v=apHNgAleYwc",
+    "https://www.youtube.com/watch?v=SRVx1H_ckY4",
+    "https://www.youtube.com/watch?v=I2IyMMwR1qs",
+    "https://www.youtube.com/watch?v=Rwi_yRcVK0o"
+   ]
+  },
+  {
+   "id": "q-036",
+   "consulta": "mi primer cover en guitarra acústica soy principiante estoy aprendiendo canción tradicional mexicana",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=K_IxOgqhjKA",
+    "https://www.youtube.com/watch?v=SQwmMWlpqOY",
+    "https://www.youtube.com/watch?v=5ejOakGnUbk",
+    "https://www.youtube.com/watch?v=7JiSj7ZhVUQ",
+    "https://www.youtube.com/watch?v=ytGCzYbMlLU",
+    "https://www.youtube.com/watch?v=DJDqopHum2c",
+    "https://www.youtube.com/watch?v=NozQy78bql8",
+    "https://www.youtube.com/watch?v=7TWPrWmmDLY",
+    "https://www.youtube.com/playlist?list=PLQjB1WNcL8P4",
+    "https://www.youtube.com/watch?v=Mcu2-puAX9I"
+   ]
+  },
+  {
+   "id": "q-037",
+   "consulta": "🎸 Canciones infantiles con la guitarra. Curso de guitarra 008 Tocar un instrumento Acordes de Re y La7",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=V4tfpBKMgrM",
+    "https://www.youtube.com/watch?v=uu2gFwxtoAc",
+    "https://www.youtube.com/watch?v=PhVS5XrnstY",
+    "https://www.youtube.com/watch?v=P3ZW7pcEbcE",
+    "https://youtube.com/watch?pp=ygUWI23DqXRvZG9ndWl0YXJyYW5pw7Fvcw%3D%3D&v=VMEMlaqWcfM",
+    "https://www.youtube.com/watch?v=uZjWCvO2P44",
+    "https://www.youtube.com/watch?v=xBJAk4SzT4M",
+    "https://www.youtube.com/watch?v=khQU_dw3brg",
+    "https://www.youtube.com/@Guitarcolorchords/videos",
+    "https://m.youtube.com/watch?v=NtG9mC3UV1c"
+   ]
+  },
+  {
+   "id": "q-038",
+   "consulta": "🎸 Acordes de Sol mayor y Re7 con la guitarra. Curso de guitarra 009 Tocar un instrumento",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=NtG9mC3UV1c",
+    "https://www.youtube.com/watch?v=Ybudvx8zrNk",
+    "https://www.youtube.com/watch?v=Z1ujyaSAnlo",
+    "https://www.youtube.com/watch?v=YqcG_b6YxXo",
+    "https://www.youtube.com/watch?v=vDcsYYT3Qgw",
+    "https://www.youtube.com/watch?v=6t4G__vmuAw",
+    "https://www.youtube.com/watch?v=SFByDp4USoE",
+    "https://www.youtube.com/watch?v=EVArFdBgn60",
+    "https://www.youtube.com/watch?v=AJnG9zj_tGA",
+    "https://www.youtube.com/watch?v=xs3b0HTUCac"
+   ]
+  },
+  {
+   "id": "q-039",
+   "consulta": "Las 5 progresiones/combinaciones de acordes más usadas en la guitarra guitartutos clases de guitarra para principiantes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=5D4WTy6_s_s",
+    "https://www.youtube.com/watch?v=5t_lHHBbhp8&xstg=CAMSBhUD_LL2Hw%3D%3D",
+    "https://www.youtube.com/watch?v=Y_52fiH2cBQ&vl=en-US",
+    "https://www.youtube.com/watch?v=KrrNg-8FRzY&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=gkfpNhao9Ec",
+    "https://www.youtube.com/watch?v=Ar4L9M3Upzg",
+    "https://www.youtube.com/watch?v=pY1rBudsNkE",
+    "https://www.youtube.com/playlist?list=PLCokMw1vYIAgJhVYRtmHrkQOtLS5IpfUQ",
+    "https://www.youtube.com/watch?v=8iUqRsTwfYE",
+    "https://www.youtube.com/watch?v=TdrHj62v1kI"
+   ]
+  },
+  {
+   "id": "q-040",
+   "consulta": "Ejercicios de Técnica de Guitarra para Principiantes que REALMENTE FUNCIONAN David Calabrés",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/playlist?list=PLjFHUxZOfBNXttxDGznuuj-Lb6y27ny3D",
+    "https://www.youtube.com/channel/UCASTF4etltuBwPDPHC7wcIw",
+    "https://www.youtube.com/@davidcalabres?cbrd=1",
+    "https://www.youtube.com/@davidcalabres/videos",
+    "https://www.youtube.com/watch?v=kShyDBXyFbk&pp=ygUSI2d1aXRhcnJhcGFyYXRvZG9z",
+    "https://www.youtube.com/watch?v=-7w3O0dwaOM",
+    "https://www.youtube.com/watch?v=Te0lXv5foXw",
+    "https://www.youtube.com/watch?v=kShyDBXyFbk&pp=ygUeI2NsYXNlc2RlZ3VpdGFycmFwcmluY2lwaWFudGVz",
+    "https://www.youtube.com/watch?v=eJGs9_kgRyg&pp=ygUSI2d1aXRhcnJhcGFyYXRvZG9z",
+    "https://m.youtube.com/watch?v=6qqUHsYSNWA&pp=ygUPI25vdGFzeWd1aXRhcnJh"
+   ]
+  },
+  {
+   "id": "q-041",
+   "consulta": "La Cucaracha canción tradicional acordes guitarra cifra lacuerda",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://acordes.lacuerda.net/canciones/la_cucaracha",
+    "https://chords.lacuerda.net/canciones/la_cucaracha",
+    "https://acordes.lacuerda.net/canciones/la_cucaracha-3.shtml",
+    "https://acordes.lacuerda.net/cuca/mujer_cucaracha",
+    "https://acordes.lacuerda.net/canciones/la_cucaracha-2.shtml",
+    "https://www.wikipedia.com/wiki/La_Cucaracha",
+    "https://chords.lacuerda.net/cuca/mujer_cucaracha",
+    "https://www.sheetmusicdirect.com/se/ID_No/1491334/Product.aspx",
+    "https://acordesweb.com/banda.php?banda=la-cuca",
+    "https://pt.ultimate-guitar.com/tab/misc-traditional/la-cucaracha-tabs-3159677",
+    "https://www.sheetmusicdirect.com/se/ID_No/939212/Product.aspx",
+    "https://pt.ultimate-guitar.com/tab/misc-traditional/la-cucaracha-tabs-51667",
+    "https://pt.ultimate-guitar.com/tab/misc-traditional/la-cucaracha-tabs-53295",
+    "https://pt.ultimate-guitar.com/tab/misc-traditional/la-cucaracha-tabs-1056386",
+    "https://www.singing-bell.com/our-free-songs/?p=27111",
+    "https://www.singing-bell.com/la-cucaracha-guitar-sheet-music-chords-tabs/",
+    "https://acordes.lacuerda.net/cuca/alcohol_y_rockanroll"
+   ]
+  },
+  {
+   "id": "q-042",
+   "consulta": "3 ejercicios para mejorar tu técnica en guitarra (Rasgueo, Arpegio y Punteo) guitartutos",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=4UwYxGIAkuo",
+    "https://www.youtube.com/watch?v=2gqYN8oH180",
+    "https://www.youtube.com/watch?v=HDPKdyk6y3I",
+    "https://www.youtube.com/watch?v=AIsiAP9ZuhQ",
+    "https://www.youtube.com/playlist?list=PLVPzBJz0aa4HHbUZaCOtSrWT-opd3kWoL",
+    "https://music.youtube.com/playlist?list=PLVPzBJz0aa4GYxjauw235vH9FuihzAgow",
+    "https://www.youtube.com/watch?v=wlGYX5ik7Gs",
+    "https://www.youtube.com/watch?v=MWhH-we2Lus",
+    "https://www.youtube.com/watch?v=p7al24OXAq0",
+    "https://www.youtube.com/watch?v=e_1XXyAsn2I"
+   ]
+  },
+  {
+   "id": "q-43",
+   "consulta": "https://miniwebtool.com/es/afinador-de-guitarra/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-44",
+   "consulta": "https://acordes.lacuerda.net/canciones/de_colores",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-45",
+   "consulta": "https://acordes.lacuerda.net/tlen_huicani/la_bamba",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-46",
+   "consulta": "https://acordes.lacuerda.net/canciones/la_cucaracha",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-47",
+   "consulta": "https://support.google.com/youtube/answer/57407?hl=es-419&co=GENIE.Platform%3DDesktop",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-48",
+   "consulta": "https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DDesktop",
+   "herramienta": "web_fetch",
+   "resultados": []
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 42,
+  "usd": null,
+  "segundos": null,
+  "fetches": 13
+ }
+}

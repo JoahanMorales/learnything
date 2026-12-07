@@ -1,0 +1,1815 @@
+{
+ "tema_id": "T17",
+ "generador": "agente-heldout (claude-sonnet-5-5 subagente, playbook v4)",
+ "notas": "Supuestos y límites. (1) La ruta supone que la persona tiene o puede usar un teclado o piano: con presupuesto 0 no se compra uno. El piano en pantalla de https://miniwebtool.com/es/piano-virtual/ sirve solo para el paso 1 (no lo pude verificar con curl, solo con WebFetch). (2) Primer resultado tocado: paso 2, a ~4.2 h de 28.97 (14.6 %); a las ~2.1 h (paso 1) ya nombra y toca las siete notas. (3) Horas: 28.97 de 32 (90.5 %, medidas con la tabla: video x1.5 porque se toca mientras se ve, solfeo y pulso x1.25 no aplica porque también se practica en paralelo, por eso todo x1.5) y estudio = 25.3 %. El contenido medido en minutos de video es 4.9 h (17 %) y el estudio con el multiplicador de la tabla (x1.5 porque se toca mientras se ve) es 7.4 h (25.4 %). (4) Pasos cuya comprobación no es una página: 2, 4, 7, 8, 10 (autocontenida con criterios observables o valores calculados con Python), 9 (persona); no encontré una página pública que califique una interpretación de piano. Las cifras de duración son aritmética de tempo, no una medición de un tercero. (5) No vi los videos: el contenido de cada clase se tomó de su título y su descripción leídos hoy en la página del video; las partituras del curso en artsmusica.net piden registro para descargarlas (leído hoy), por eso la ruta se apoya en la partitura que cada video muestra en pantalla. Las prácticas de piezas (7, 9, 11) no copian números de compás ni notas de esas clases. (6) Autoridad: ArtsMúsica es el curso base declarado (16 de 20 recursos); los cuatro recursos de otros autores (crear canal, subir video, listas de reproducción, pulso/metrónomo) duran entre 2.7 y 12.5 min cada uno. Dos videos del solfeo/pulso son de 2018–2020: la notación y el pulso no cambian (razón escrita). (7) Descartados por vistas < 5,000: clases 14, 16, 19 a 21, 25, 26 y 28 a 32 del curso base y las clases 2 a 6 del curso de acordes; las clases 23 y 24 enseñan canciones con derechos de autor y la 15 (Marcha de los santos) practica silencios que la ruta no enseña; no se usan. En los dos ejercicios de musictheory.net, abiertos hoy en el navegador, la lista Note Names trae «Solfège (Fixed, Do-Si)»; el contador se conserva al recargar y el menú ⋯ tiene Reset Score (lo probé con un acierto y un fallo: 1/2, 50 %). (8) Piezas: todas de dominio público o tradicionales (Himno a la alegría de Beethoven, Largo de Dvořák); la pieza de las clases 6 y 7 no la identifiqué sin ver el video: si una grabación se marca por derechos de autor, se quita esa pieza (riesgo dicho en el paso 11). (9) Fetches: 10 WebFetch + unas 135 consultas curl (cifra aproximada) a páginas de video y listas de reproducción (solo para metadatos y para conocer los índices; ninguna URL de la ruta sale de curl). Las URLs de lecciones de la lista del curso base se confirmaron con WebSearch por título. (10) Credencial: ninguna entra. Busqué curso de piano con constancia gratuita: Cursa tiene «Piano para principiantes» (6 h 27 min de video, certificado digital gratis solo desde su aplicación, sin examen, página leída hoy), pero exigiría terminar ese curso entero (≈ 8 h con x1.25), que repite lo que la ruta ya enseña y no cabe en las 32 h; Alison y Edutin aparecieron en la búsqueda y no abrí sus páginas. Una constancia de curso no prueba que sepas tocar. No abrí páginas de exámenes de piano de entidades externas, así que no menciono sus precios.",
+ "meta": {
+  "objetivo_final": "Al terminar las 8 semanas puedes leer partitura sencilla en las dos claves, tocar con las dos manos a un tempo estable tres piezas cortas (una de ellas con un acompañamiento de acordes armado por ti) y presentarlas a alguien.",
+  "evidencia_final": "Una lista de reproducción de YouTube con cuatro videos tuyos (público o no listado) y una presentación en vivo del programa de tres piezas a una persona, con tus cinco líneas de reflexión."
+ },
+ "proyecto": {
+  "titulo": "Mi primer programa de piano: cuatro videos y una presentación en vivo",
+  "entregable": "Una lista de reproducción de YouTube, pública o no listada, con cuatro videos de solo teclado y manos (el patrón de cinco notas del paso 3; la primera pieza completa del paso 7; el Himno a la alegría con tu acompañamiento del paso 10; el programa de tres piezas del paso 11) y una presentación del programa en vivo a una persona.",
+  "destinatario": "Una persona de tu entorno que recibe la dirección de la lista, escucha el programa en vivo y debe reconocer el Himno a la alegría; y cualquiera con la dirección, sin Cuenta de Google.",
+  "pasos": [
+   3,
+   7,
+   10,
+   11
+  ],
+  "sitio_url": "https://support.google.com/youtube/answer/57407?hl=es-419&co=GENIE.Platform%3DDesktop",
+  "obtenido_con": "q-015",
+  "verificado": "2026-12-05: la ayuda de YouTube para subir videos desde computadora carga sin cuenta y dice «haz clic en CREAR» y «Subir videos», con visibilidad Privado, No listado o Público; la de privacidad dice que quien recibe un video no listado no necesita Cuenta de Google. No pude comprobar que una cuenta nueva suba el mismo día: se dice como riesgo en los pasos 3 y 11.",
+  "destino": {
+   "publico": true,
+   "pagina_para_publicar": "https://support.google.com/youtube/answer/57407?hl=es-419&co=GENIE.Platform%3DDesktop",
+   "url_ejemplo": "https://www.youtube.com/watch?v=VjHGwMROQ9s",
+   "vio": "Abierto hoy en el navegador sin iniciar sesión: «Piano Progress - 2 Months as Adult Beginner (35 Hours) - Comptine d'un Autre Été & Fur Elise», 47,460 vistas, publicado 2019-07-04: un adulto principiante muestra sus primeros dos meses y 35 horas de práctica. Ayuda de YouTube: «Cualquier persona en YouTube puede ver los videos públicos.»",
+   "por_que_no": null
+  },
+  "eleccion": "Tú eliges la visibilidad (público o no listado), a qué persona le tocas el programa en vivo, qué tres acordes y qué patrón de mano izquierda usas en el paso 10, y si los videos muestran solo manos o también tu rostro (la ruta recomienda solo manos)."
+ },
+ "credenciales": [],
+ "etapas": [
+  {
+   "n": 1,
+   "titulo": "Teclado, dedos, pulso y primer video",
+   "pasos": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "recurso_columna": "ArtsMúsica, Curso completo de piano (YouTube, 32 clases): clases 1 y 2"
+  },
+  {
+   "n": 2,
+   "titulo": "Leer en las dos claves y tocar con las dos manos",
+   "pasos": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "recurso_columna": "ArtsMúsica, Curso completo de piano (YouTube): clases 3 a 10"
+  },
+  {
+   "n": 3,
+   "titulo": "Escala, acordes, piezas y entrega",
+   "pasos": [
+    9,
+    10,
+    11
+   ],
+   "recurso_columna": "ArtsMúsica, Curso completo de piano (YouTube): clases 11, 12, 13 y 18; curso Aprende acordes desde cero, clase 1"
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "El teclado y los nombres de las notas",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Nombrar y tocar Do Re Mi Fa Sol La Si en cualquier octava del teclado"
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "La digitación: numeración de los dedos",
+   "prerrequisitos": [
+    "c1"
+   ],
+   "objetivos": [
+    "Tocar cinco notas seguidas con un dedo por nota en cada mano"
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Grabar y publicar un video propio",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Tener un video en un canal propio que abre una ventana privada sin cuenta"
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "El pulso y el metrónomo",
+   "prerrequisitos": [
+    "c2"
+   ],
+   "objetivos": [
+    "Tocar un patrón a 60 y a 80 con un sonido por clic"
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Las figuras rítmicas y sus valores",
+   "prerrequisitos": [
+    "c4"
+   ],
+   "objetivos": [
+    "Palmear negra, blanca y redonda con su duración correcta en pulsos"
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "La clave de sol y la mano derecha",
+   "prerrequisitos": [
+    "c1",
+    "c5"
+   ],
+   "objetivos": [
+    "Leer en el pentagrama las notas de la mano derecha y tocarlas"
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "La clave de fa y la mano izquierda",
+   "prerrequisitos": [
+    "c6"
+   ],
+   "objetivos": [
+    "Leer en el pentagrama las notas de la mano izquierda y tocarlas"
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Las dos manos juntas",
+   "prerrequisitos": [
+    "c6",
+    "c7"
+   ],
+   "objetivos": [
+    "Tocar un ejercicio corto con las dos manos a 60"
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Estudiar y tocar una pieza completa",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Tocar una pieza entera sin detenerte a un tempo estable"
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Los arpegios",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Tocar arpegios con cada mano y con las dos sin que el tempo baje"
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "La escala de Do mayor",
+   "prerrequisitos": [
+    "c8"
+   ],
+   "objetivos": [
+    "Tocar la escala de Do mayor subiendo y bajando a 60"
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Una pieza conocida con las dos manos (Himno a la alegría)",
+   "prerrequisitos": [
+    "c9",
+    "c11"
+   ],
+   "objetivos": [
+    "Tocar una melodía que otra persona reconoce"
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Los acordes mayores y cómo se construyen",
+   "prerrequisitos": [
+    "c1",
+    "c8"
+   ],
+   "objetivos": [
+    "Construir un acorde mayor desde cualquier nota"
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Acompañar una melodía",
+   "prerrequisitos": [
+    "c10",
+    "c12",
+    "c13"
+   ],
+   "objetivos": [
+    "Elegir acordes y un patrón para acompañar una melodía propia"
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Preparar y presentar un programa",
+   "prerrequisitos": [
+    "c3",
+    "c9",
+    "c12",
+    "c14"
+   ],
+   "objetivos": [
+    "Tocar tres piezas seguidas, publicarlas y tocarlas para alguien"
+   ]
+  }
+ ],
+ "mapa_temario": [
+  {
+   "subtema": "Teclado y nombres de las notas",
+   "paso": 1
+  },
+  {
+   "subtema": "Digitación: numeración de los dedos y posición de cinco dedos",
+   "paso": 2
+  },
+  {
+   "subtema": "Grabar y publicar un video propio",
+   "paso": 3
+  },
+  {
+   "subtema": "Pulso y metrónomo",
+   "paso": 4
+  },
+  {
+   "subtema": "Figuras rítmicas y sus valores",
+   "paso": 5
+  },
+  {
+   "subtema": "Lectura en clave de sol (mano derecha)",
+   "paso": 5
+  },
+  {
+   "subtema": "Lectura en clave de fa (mano izquierda)",
+   "paso": 6
+  },
+  {
+   "subtema": "Dos manos juntas",
+   "paso": 6
+  },
+  {
+   "subtema": "Estudiar y tocar una pieza completa",
+   "paso": 7
+  },
+  {
+   "subtema": "Arpegios",
+   "paso": 8
+  },
+  {
+   "subtema": "Escala de Do mayor",
+   "paso": 9
+  },
+  {
+   "subtema": "Acordes mayores y cómo se construyen",
+   "paso": 10
+  },
+  {
+   "subtema": "Acompañar una melodía",
+   "paso": 10
+  },
+  {
+   "subtema": "Preparar y tocar un programa para alguien",
+   "paso": 11
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "etapa": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "objetivo": "Ubicar y nombrar en voz alta cualquiera de las siete notas (Do Re Mi Fa Sol La Si) en tu teclado y reconocerlas en un ejercicio que califica solo.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=vD2XDxrwRnk&pp=ygUSI2N1cnNvcGlhbm9hZHVsdG9z",
+     "tipo": "video",
+     "titulo": "1. Curso completo de piano: Introducción y las notas en el teclado",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 11.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es el curso y dónde están las notas en el teclado; es lo primero que usa todo lo demás · Autoridad: 100,227 vistas y 2,756 likes observados en la página del video, publicado 2021-07-06 (visto en la misma página); parte del curso base declarado de la ruta (ArtsMúsica, «Curso completo de piano», lista de 32 clases que artsmusica.net/curso-completo-de-piano/introduccion/ presenta como «Curso de piano y tutoriales gratis», leída hoy, q-030).",
+     "senales": {
+      "vistas": 100227,
+      "likes": 2756,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-07-06"
+     },
+     "obtenido_con": "q-001"
+    }
+   ],
+   "practica": "Haz (~1.8 h): con tu teclado o piano delante, sin el video abierto (si hoy no tienes uno, usa para este paso el piano en pantalla de https://miniwebtool.com/es/piano-virtual/ donde las teclas blancas son A S D F G H J K L): (1) ~0.4 h toca y nombra en voz alta Do Re Mi Fa Sol La Si subiendo desde cada Do que tenga tu teclado; (2) ~0.3 h escribe en una hoja la secuencia Mi, Sol, Do, Re, Fa, La, Si, Do y tócala sin mirar el video; (3) ~0.9 h abre https://www.musictheory.net/exercises/keyboard , en Customize > Note Names elige «Solfège (Fixed, Do-Si)» y haz tres rondas de 20 preguntas (el contador se conserva al recargar: antes de cada ronda abre el menú ⋯ de arriba a la derecha y elige Reset Score para volver a 0/0); (4) ~0.2 h cierra tocando con un dedo por nota Do Re Mi Fa Sol Fa Mi Re Do, a tu ritmo. Comprueba: en la tercera ronda de https://www.musictheory.net/exercises/keyboard , el contador de arriba marca 18/20 o más (90 %) al contestar la pregunta 20 (aciertos/total, como el 1/2 que muestra tras un acierto y un fallo); si no llegas, repite la ronda después de volver a mirar cómo se nombran las teclas en la clase 1. Sirve para: nombrar cualquier tecla es la base de leer partitura (pasos 5 y 6) y de las prácticas con dedos (paso 2); a las ~2.1 h ya tocas y nombras las siete notas.",
+   "chequeo": {
+    "tipo": "autocalificador",
+    "url": "https://www.musictheory.net/exercises/keyboard",
+    "obtenido_con": "q-007",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "Keyboard Note Identification · 0/0 · 0% · Customize this exercise; Note Names incluye Solfège (Fixed, Do-Si). Con un acierto y un fallo el contador marcó 1/2 · 50 %; el menú ⋯ trae Reset Score, Show Timer, Reveal Answer.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.29,
+    "practica": 1.8
+   }
+  },
+  {
+   "n": 2,
+   "etapa": 1,
+   "conceptos": [
+    "c2"
+   ],
+   "objetivo": "Tocar con la numeración de dedos correcta el patrón de cinco notas (Do Re Mi Fa Sol Fa Mi Re Do) con cada mano, a un sonido por segundo.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=fki6bB75fpg",
+     "tipo": "video",
+     "titulo": "2. Curso completo de piano: La digitación en el piano",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 14.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: la numeración de los dedos y por qué se fija desde el principio; la descripción de la clase dice que explica la digitación brevemente · Autoridad: 56,640 vistas y 1,902 likes observados en la página del video, publicado 2021-07-09 (visto en la misma página); parte del curso base declarado de la ruta (ArtsMúsica, «Curso completo de piano», lista de 32 clases que artsmusica.net/curso-completo-de-piano/introduccion/ presenta como «Curso de piano y tutoriales gratis», leída hoy, q-030).",
+     "senales": {
+      "vistas": 56640,
+      "likes": 1902,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-07-09"
+     },
+     "obtenido_con": "q-003"
+    }
+   ],
+   "practica": "Haz (~1.8 h): sin el video abierto y con el cronómetro del celular: (1) ~0.6 h mano derecha, con la numeración de dedos de la clase 2, toca Do Re Mi Fa Sol Fa Mi Re Do (9 sonidos) contando en voz alta un sonido por segundo; (2) ~0.6 h lo mismo con la mano izquierda, con la posición de dedos que enseña la clase 2 para esa mano; (3) ~0.6 h cinco vueltas completas con cada mano, midiendo cada vuelta con el cronómetro. Comprueba: cada vuelta de 9 sonidos dura entre 7 y 11 s en el cronómetro (9 sonidos a un sonido por segundo = 9 s) y se oyen exactamente 9 sonidos, sin repetir ni saltarte uno; al menos 4 de las 5 vueltas de cada mano deben cumplirlo, y si no, repite la mano que falló. Sirve para: es el material que grabas y publicas en el paso 3 y la base del pulso del paso 4; con él termina tu primer resultado tocado (a ~4.2 h, 14.6 % de la ruta).",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado: 9 sonidos × 1 s por sonido (60 por minuto) = 9 s por vuelta; margen ± 2 s"
+   },
+   "horas": {
+    "estudio": 0.35,
+    "practica": 1.8
+   }
+  },
+  {
+   "n": 3,
+   "etapa": 1,
+   "conceptos": [
+    "c3"
+   ],
+   "objetivo": "Tener tu primer video de piano publicado en tu canal de YouTube y abrirlo en una ventana privada sin iniciar sesión.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=DfACjt6i4vo",
+     "tipo": "video",
+     "titulo": "Cómo crear canal de YouTube paso a paso 2026",
+     "autor": "Saber Programas",
+     "idioma": "es",
+     "minutos": 8.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: muestra en pantalla cómo crear la cuenta de Google y el canal (la descripción lista «Cuenta de Google para tu canal», «Crear tu canal», personalizar y verificar), pasos que ningún video de piano cubre; es lo primero que necesita el proyecto · Autoridad: 16,374 vistas y 274 likes observados en la página del video, publicado 2026-09-22 (visto en la misma página); canal sin respaldo institucional, se elige por vistas y por estar vigente.",
+     "senales": {
+      "vistas": 16374,
+      "likes": 274,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-09-22"
+     },
+     "obtenido_con": "q-014"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=WQcuxvNbZyI",
+     "tipo": "video",
+     "titulo": "Cómo subir un vídeo a YouTube | Cómo publicar vídeos en tu canal correctamente",
+     "autor": "Audiovisualmente",
+     "idioma": "es",
+     "minutos": 12.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: demuestra el proceso de subida y las opciones de visibilidad que el alumno elige al publicar (la descripción dice «sabiendo exactamente qué opciones tienes que elegir»), no repite la creación del canal del otro video · Autoridad: 19,012 vistas y 592 likes observados en la página del video, publicado 2021-08-15 (visto en la misma página); canal sin respaldo institucional.",
+     "senales": {
+      "vistas": 19012,
+      "likes": 592,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-08-15"
+     },
+     "obtenido_con": "q-014",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.0 h): (1) ~0.4 h crea la cuenta de Google (si aún no tienes) y tu canal siguiendo el video de crear el canal (usa un nombre de canal que no sea tu nombre completo; si eres menor de edad, hazlo con un adulto); (2) ~0.7 h con el celular graba un video de solo teclado y manos, sin tu cara, tocando el patrón de 9 sonidos del paso 2 con cada mano; (3) ~0.5 h súbelo como muestra el video de subir (primera publicación) y lee las opciones de visibilidad en https://support.google.com/youtube/answer/57407?hl=es-419&co=GENIE.Platform%3DDesktop ; elige «Público» o «No listado» (tú decides); (4) ~0.4 h abre la dirección del video en una ventana privada del navegador y guarda esa dirección en una nota. Comprueba: en la ventana privada, sin iniciar sesión, el video carga y se ven y oyen los 9 sonidos de cada mano; con «No listado» o «Público» cualquiera con la dirección lo abre sin Cuenta de Google. Riesgo: una cuenta nueva puede pedir verificación o tardar en dejarte subir; si pasa, sigue los avisos de YouTube y termina al día siguiente (la espera no cuenta como horas). Sirve para: es la primera versión del proyecto «Mi primer programa de piano», ya puesta donde va a quedar; los pasos 7, 9, 10 y 11 le agregan videos.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://support.google.com/youtube/answer/57407?hl=es-419&co=GENIE.Platform%3DDesktop",
+    "obtenido_con": "q-015",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«En la esquina superior derecha, haz clic en CREAR» y «Subir videos»; en Visibilidad: «selecciona Privado, No listado o Público como parámetro de configuración de privacidad».",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.53,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 4,
+   "etapa": 1,
+   "conceptos": [
+    "c4"
+   ],
+   "objetivo": "Tocar el patrón de cinco notas con un metrónomo a 60 y a 80 por minuto sin que el clic caiga entre dos notas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=F1CjJYEe1Tc",
+     "tipo": "video",
+     "titulo": "Solfeo hablado 1: El pulso, el metrónomo y cómo ubicarse en una partitura",
+     "autor": "Jonathan Alvarez - Musico Elite",
+     "idioma": "es",
+     "minutos": 12.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es el pulso y cómo se usa el metrónomo, que ningún video del curso base explica antes de pedirlo; vigencia: publicado en 2018, pero el pulso y el metrónomo no cambian con los años (razón escrita) · Autoridad: 177,792 vistas y 6,909 likes observados en la página del video, publicado 2018-11-19 (visto en la misma página); canal personal de un músico, sin respaldo institucional.",
+     "senales": {
+      "vistas": 177792,
+      "likes": 6909,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2018-11-19"
+     },
+     "obtenido_con": "q-012"
+    }
+   ],
+   "practica": "Haz (~1.9 h): (1) ~0.3 h consigue un metrónomo que marque 60 por minuto (el de tu teclado, una aplicación gratuita del celular o uno en línea) y fija 60; (2) ~0.6 h patrón de 9 sonidos (paso 2) con cada mano, un sonido por clic, tres vueltas seguidas sin parar a 60; (3) ~0.5 h lo mismo a 80; (4) ~0.5 h grábate con el celular y mide con el cronómetro las tres vueltas seguidas de cada tempo. Comprueba: tres vueltas seguidas a 60 duran 27 s (± 2) y a 80 duran 20 s (± 2) en el cronómetro (27 sonidos a 60 y a 80 por minuto); además, al oír tu grabación el clic y cada nota suenan juntos; si en una vuelta el clic cae entre dos notas, repite esa vuelta. Sirve para: el pulso estable que piden todas las piezas siguientes (pasos 5 a 11).",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python: 27 sonidos × 60 ÷ 60 = 27 s y 27 × 60 ÷ 80 = 20.25 s; margen ± 2 s"
+   },
+   "horas": {
+    "estudio": 0.3,
+    "practica": 1.9
+   }
+  },
+  {
+   "n": 5,
+   "etapa": 2,
+   "conceptos": [
+    "c5",
+    "c6"
+   ],
+   "objetivo": "Leer los valores de las figuras y las notas de la mano derecha en clave de sol, y tocar el ejercicio de la clase 3 con metrónomo.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=GGRjWr_nBpg",
+     "tipo": "video",
+     "titulo": "3. Curso completo de solfeo: las figuras musicales y sus valores rítmicos",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 8.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: las figuras (redonda, blanca, negra…) y cuánto dura cada una, que las clases de piano usan sin explicar; vigencia: publicado en 2020, pero la notación no cambia (razón escrita) · Autoridad: 38,523 vistas y 1,744 likes observados en la página del video, publicado 2020-01-22 (visto en la misma página); del mismo canal y escuela que el curso base (ArtsMúsica, lista «Curso completo de solfeo»; curso base declarado de la ruta junto con el de piano; artsmusica.net presenta sus cursos en abierto, q-030).",
+     "senales": {
+      "vistas": 38523,
+      "likes": 1744,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2020-01-22"
+     },
+     "obtenido_con": "q-005"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=-KnnVCbkYMw",
+     "tipo": "video",
+     "titulo": "3. Curso completo de piano: Ejercicio para la mano derecha y clave de sol",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 12.0,
+     "costo_usd": 0,
+     "por_que": "Agrega: primer ejercicio de la mano derecha leyendo en clave de sol (su descripción: «tu primer ejercicio con la mano derecha y leyendo en clave de Sol»); es la práctica de la lectura, no otra explicación · Autoridad: 33,204 vistas y 829 likes observados en la página del video, publicado 2021-07-16 (visto en la misma página); parte del curso base declarado de la ruta (ArtsMúsica, «Curso completo de piano», lista de 32 clases que artsmusica.net/curso-completo-de-piano/introduccion/ presenta como «Curso de piano y tutoriales gratis», leída hoy, q-030).",
+     "senales": {
+      "vistas": 33204,
+      "likes": 829,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-07-16"
+     },
+     "obtenido_con": "q-003",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.0 h): (1) ~0.3 h con el metrónomo a 60 (paso 4) palmea «negra, negra, blanca, redonda» (1 + 1 + 2 + 4 = 8 pulsos); (2) ~0.7 h toca con la mano derecha el ejercicio de la clase 3 a 60, y luego tócalo una octava más arriba sin mirar el video; (3) ~1.0 h en https://musictheory.net/exercises/note abre Customize > Clefs y elige «Treble Clef», en Note Names elige «Solfège (Fixed, Do-Si)», apaga el interruptor Accidentals, y haz dos rondas de 20 preguntas (antes de cada ronda, menú ⋯ > Reset Score). Comprueba: en la segunda ronda de https://musictheory.net/exercises/note , el contador marca 16/20 o más (80 %) al contestar la pregunta 20 con Treble Clef y Accidentals apagado; si no llegas, repasa las líneas y espacios de la clase 3 y repite. Sirve para: leer la melodía de la mano derecha de las piezas de los pasos 7 a 11.",
+   "chequeo": {
+    "tipo": "autocalificador",
+    "url": "https://musictheory.net/exercises/note",
+    "obtenido_con": "q-019",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "Note Identification · 0/0 · 0% · Customize: Clefs (Grand Staff, Treble Clef, Bass Clef…), Accidentals, Note Names (Letters, …, Solfège (Fixed, Do-Si), …). El contador se conserva entre cargas; Reset Score está en el menú ⋯.",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.51,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 6,
+   "etapa": 2,
+   "conceptos": [
+    "c7",
+    "c8"
+   ],
+   "objetivo": "Leer notas en clave de fa con la mano izquierda y tocar con las dos manos el ejercicio de la clase 5 a 60.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=qgYYOOTvxr4",
+     "tipo": "video",
+     "titulo": "4. Curso completo de piano: Ejercicio para la mano izquierda y clave de fa",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 10.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: la clave de fa y el primer ejercicio de la mano izquierda (su descripción: «primer ejercicio con la mano izquierda y ¡leyendo en clave de Fa!») · Autoridad: 23,028 vistas y 572 likes observados en la página del video, publicado 2021-07-19 (visto en la misma página); parte del curso base declarado de la ruta (ArtsMúsica, «Curso completo de piano», lista de 32 clases que artsmusica.net/curso-completo-de-piano/introduccion/ presenta como «Curso de piano y tutoriales gratis», leída hoy, q-030).",
+     "senales": {
+      "vistas": 23028,
+      "likes": 572,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-07-19"
+     },
+     "obtenido_con": "q-003"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=kloyYzQq73Q",
+     "tipo": "video",
+     "titulo": "5. Curso completo de piano: Ejercicio para dos manos en clave de sol y fa",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 15.2,
+     "costo_usd": 0,
+     "por_que": "Agrega: juntar las dos manos en un ejercicio (su descripción: ejercicio para las dos manos leyendo en clave de sol y fa); es práctica de lo anterior · Autoridad: 19,834 vistas y 477 likes observados en la página del video, publicado 2021-09-09 (visto en la misma página); parte del curso base declarado de la ruta (ArtsMúsica, «Curso completo de piano», lista de 32 clases que artsmusica.net/curso-completo-de-piano/introduccion/ presenta como «Curso de piano y tutoriales gratis», leída hoy, q-030).",
+     "senales": {
+      "vistas": 19834,
+      "likes": 477,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-09-09"
+     },
+     "obtenido_con": "q-004",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.0 h): (1) ~0.5 h toca con la mano izquierda el ejercicio de la clase 4 (clave de fa) a 60 por minuto; (2) ~0.6 h toca con las dos manos el ejercicio de la clase 5 a 60, con el metrónomo del paso 4 y empezando después una octava más abajo sin mirar el video; (3) ~0.9 h en https://musictheory.net/exercises/note elige en Customize > Clefs «Bass Clef» (con Note Names en «Solfège (Fixed, Do-Si)» y Accidentals apagado) y haz una ronda de 20 preguntas, luego «Grand Staff» y otra de 20 (antes de cada ronda, menú ⋯ > Reset Score). Comprueba: con «Bass Clef» y con «Grand Staff» en https://musictheory.net/exercises/note el contador marca 16/20 o más (80 %) al contestar la pregunta 20 de cada ronda; si una ronda sale con menos, repítela. Sirve para: leer las dos manos de las piezas completas de los pasos 7 a 11.",
+   "chequeo": {
+    "tipo": "autocalificador",
+    "url": "https://musictheory.net/exercises/note",
+    "obtenido_con": "q-019",
+    "abierta_con": "navegador",
+    "sin_cuenta": true,
+    "vio": "Note Identification · 0/0 · 0% · Customize › Clefs: Grand Staff, Treble Clef, Bass Clef, Alto Clef, Tenor Clef, Soprano Clef, Mezzo-soprano Clef, Baritone Clef; Note Names incluye Solfège (Fixed, Do-Si).",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.64,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 7,
+   "etapa": 2,
+   "conceptos": [
+    "c9"
+   ],
+   "objetivo": "Tocar completa y sin detenerte la primera pieza de las clases 6 y 7, a un tempo estable, y publicar esa versión.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=X4Gpxe3EbYY",
+     "tipo": "video",
+     "titulo": "6. Curso completo de piano: Aprende tu primera pieza en el piano",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 16.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: una pieza completa de principio a fin (su descripción: «tocarás tu primera pieza completa») · Autoridad: 17,192 vistas y 370 likes observados en la página del video, publicado 2021-09-15 (visto en la misma página); parte del curso base declarado de la ruta (ArtsMúsica, «Curso completo de piano», lista de 32 clases que artsmusica.net/curso-completo-de-piano/introduccion/ presenta como «Curso de piano y tutoriales gratis», leída hoy, q-030).",
+     "senales": {
+      "vistas": 17192,
+      "likes": 370,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-09-15"
+     },
+     "obtenido_con": "q-003"
+    },
+    {
+     "url": "https://www.youtube.com/live/EFeMVyIFqZU",
+     "tipo": "video",
+     "titulo": "7. Curso completo de piano: Acordes básicos en el piano",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 17.9,
+     "costo_usd": 0,
+     "por_que": "Agrega: una segunda pieza completa y los acordes básicos (su título los nombra; su descripción dice «tu primera pieza completa»); se usa como práctica guiada de la pieza del paso, no como otra explicación de la lectura · Autoridad: 16,608 vistas y 409 likes observados en la página del video, publicado 2021-09-24 (visto en la misma página); parte del curso base declarado de la ruta (ArtsMúsica, «Curso completo de piano», lista de 32 clases que artsmusica.net/curso-completo-de-piano/introduccion/ presenta como «Curso de piano y tutoriales gratis», leída hoy, q-030).",
+     "senales": {
+      "vistas": 16608,
+      "likes": 409,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-09-24"
+     },
+     "obtenido_con": "q-003",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.0 h): (1) ~0.6 h aprende por manos separadas la pieza de la clase 6, con el metrónomo en 60 (paso 4) y leyendo la partitura que muestra el video en pantalla; (2) ~0.4 h junta las manos y agrega lo que enseña la clase 7 (acordes básicos); (3) ~0.4 h con el video cerrado, toca dos vueltas seguidas de la pieza a 60 sin parar, grabadas con el celular y medidas con la función de vueltas del cronómetro; (4) ~0.6 h sube la grabación como segundo video de tu proyecto (lo aprendido en el paso 3) y abre su dirección en ventana privada. Comprueba: la vuelta 2 no tarda más de 2 s más que la vuelta 1 en el cronómetro (si el tempo se sostiene, las dos duran casi lo mismo) y en la grabación el clic y las notas coinciden hasta el final; si la vuelta 2 es más lenta por más de 2 s, baja el metrónomo a 50 y vuelve a grabar. Sirve para: es el segundo video de tu proyecto «Mi primer programa de piano» y la primera pieza completa de tu programa.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "criterio observable (diferencia entre dos tiempos medidos por quien toca); sin cifra tomada de una página"
+   },
+   "horas": {
+    "estudio": 0.86,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 8,
+   "etapa": 2,
+   "conceptos": [
+    "c10"
+   ],
+   "objetivo": "Tocar arpegios con la mano izquierda, la derecha y las dos manos a 60 sin que el tempo se caiga durante ocho vueltas.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=SSTxlZ5Wp7o",
+     "tipo": "video",
+     "titulo": "8. Curso completo de piano: Arpegios para la mano izquierda",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 15.4,
+     "costo_usd": 0,
+     "por_que": "Agrega: qué es un arpegio y cómo se toca con la mano izquierda (su descripción: «tus primeros arpegios») · Autoridad: 13,945 vistas y 389 likes observados en la página del video, publicado 2021-10-04 (visto en la misma página); parte del curso base declarado de la ruta (ArtsMúsica, «Curso completo de piano», lista de 32 clases que artsmusica.net/curso-completo-de-piano/introduccion/ presenta como «Curso de piano y tutoriales gratis», leída hoy, q-030).",
+     "senales": {
+      "vistas": 13945,
+      "likes": 389,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-10-04"
+     },
+     "obtenido_con": "q-004"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hQ8RA6y0GAE",
+     "tipo": "video",
+     "titulo": "9. Curso completo de piano: Arpegios para la mano derecha",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 19.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: el mismo patrón en la mano derecha, para practicar sobre lo de la clase 8; no es una segunda explicación del arpegio · Autoridad: 11,753 vistas y 341 likes observados en la página del video, publicado 2021-10-07 (visto en la misma página); parte del curso base declarado de la ruta (ArtsMúsica, «Curso completo de piano», lista de 32 clases que artsmusica.net/curso-completo-de-piano/introduccion/ presenta como «Curso de piano y tutoriales gratis», leída hoy, q-030).",
+     "senales": {
+      "vistas": 11753,
+      "likes": 341,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-10-07"
+     },
+     "obtenido_con": "q-008",
+     "funcion": "ejercicios"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=yeUXlHa8ZMk",
+     "tipo": "video",
+     "titulo": "10. Curso completo de piano: Arpegios para las dos manos",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 20.3,
+     "costo_usd": 0,
+     "por_que": "Agrega: arpegios con las dos manos a la vez (su descripción: «arpegios en el piano con las dos manos»); práctica de integrar las clases 8 y 9 · Autoridad: 10,925 vistas y 308 likes observados en la página del video, publicado 2021-10-15 (visto en la misma página); parte del curso base declarado de la ruta (ArtsMúsica, «Curso completo de piano», lista de 32 clases que artsmusica.net/curso-completo-de-piano/introduccion/ presenta como «Curso de piano y tutoriales gratis», leída hoy, q-030).",
+     "senales": {
+      "vistas": 10925,
+      "likes": 308,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-10-15"
+     },
+     "obtenido_con": "q-008",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~1.5 h): (1) ~0.3 h calentamiento con el patrón del paso 2: tres vueltas a 80 (paso 4); (2) ~0.4 h arpegio de la clase 8, mano izquierda, ocho vueltas seguidas a 60; (3) ~0.3 h el de la clase 9, mano derecha, ocho vueltas a 60; (4) ~0.5 h el de la clase 10 con las dos manos, ocho vueltas a 60 medidas con la función de vueltas del cronómetro. Comprueba: en las dos manos, la vuelta 8 no tarda más de 2 s más que la vuelta 1 en el cronómetro y las ocho vueltas suenan sin detenerte; si en dos vueltas seguidas pierdes una nota, baja el metrónomo 10 por minuto y repite. Sirve para: es el acompañamiento en arpegio que usas en el paso 10 y la técnica de la mano izquierda de las piezas.",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "criterio observable (diferencia entre dos tiempos medidos por quien toca); sin cifra tomada de una página"
+   },
+   "horas": {
+    "estudio": 1.37,
+    "practica": 1.5
+   }
+  },
+  {
+   "n": 9,
+   "etapa": 3,
+   "conceptos": [
+    "c11",
+    "c12"
+   ],
+   "objetivo": "Tocar la escala de Do mayor a 60 y el «Himno a la alegría» completo con las dos manos para que alguien lo reconozca.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=wg24vvPvDrE",
+     "tipo": "video",
+     "titulo": "13. Curso completo de piano: Aprendiendo a tocar escalas. Do mayor",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 17.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: la escala de Do mayor (su descripción: «una de las partes más importantes de la técnica del instrumento: las escalas») · Autoridad: 5,292 vistas y 129 likes observados en la página del video, publicado 2021-11-08 (visto en la misma página); parte del curso base declarado de la ruta (ArtsMúsica, «Curso completo de piano», lista de 32 clases que artsmusica.net/curso-completo-de-piano/introduccion/ presenta como «Curso de piano y tutoriales gratis», leída hoy, q-030).",
+     "senales": {
+      "vistas": 5292,
+      "likes": 129,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-11-08"
+     },
+     "obtenido_con": "q-010"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=sHXc6Vowv8I",
+     "tipo": "video",
+     "titulo": "11. Curso completo de piano: Himno a la alegría «nivel pro»",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 19.5,
+     "costo_usd": 0,
+     "por_que": "Agrega: el «Himno a la alegría» como pieza que aplica lo aprendido (su descripción: «pondremos en práctica todo lo aprendido en el curso hasta ahora»); es la pieza del paso, no otra explicación de la escala · Autoridad: 23,358 vistas y 548 likes observados en la página del video, publicado 2021-10-22 (visto en la misma página); parte del curso base declarado de la ruta (ArtsMúsica, «Curso completo de piano», lista de 32 clases que artsmusica.net/curso-completo-de-piano/introduccion/ presenta como «Curso de piano y tutoriales gratis», leída hoy, q-030).",
+     "senales": {
+      "vistas": 23358,
+      "likes": 548,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-10-22"
+     },
+     "obtenido_con": "q-009",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.0 h): (1) ~0.5 h escala de Do mayor con la mano derecha, subiendo y bajando (15 sonidos: Do a Do y de regreso) a 60; (2) ~0.3 h lo mismo con la mano izquierda; (3) ~0.8 h el «Himno a la alegría» de la clase 11 con las dos manos, sin el video abierto y con el metrónomo; (4) ~0.4 h tócalo completo a una persona, sin decirle el título, y pídele que escriba cómo se llama la pieza. Comprueba: la escala sube y baja en 15 s (± 2) con cada mano en el cronómetro (15 sonidos a un sonido por segundo); y la persona escribe «Himno a la alegría» o «Oda a la alegría» (Beethoven) sin que se lo digas; si no la reconoce, pídele que escuche otra vez y revisa en tu grabación qué notas o qué ritmo fallaron antes de repetir. Sirve para: es la segunda pieza de tu programa y la melodía que acompañas tú solo en el paso 10; la persona que la escucha es tu primer público.",
+   "chequeo": {
+    "tipo": "persona",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado: 15 sonidos × 1 s = 15 s por vuelta de escala (60 por minuto); respuesta esperada de la persona: Himno a la alegría / Oda a la alegría"
+   },
+   "horas": {
+    "estudio": 0.93,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 10,
+   "etapa": 3,
+   "conceptos": [
+    "c13",
+    "c14"
+   ],
+   "objetivo": "Construir acordes mayores desde cualquier nota y armar tú, sin plantilla, el acompañamiento de los primeros compases del Himno.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=0eGN9pWD94I",
+     "tipo": "video",
+     "titulo": "1. Aprende ACORDES desde CERO: los acordes mayores",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 16.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: cómo se forma un acorde mayor para poder construirlo desde cualquier nota (su descripción: «podrás construir acordes mayores a partir de cualquier nota»); lo que el alumno necesita para el paso sin plantilla · Autoridad: 6,752 vistas y 444 likes observados en la página del video, publicado 2024-01-26 (visto en la misma página); parte del curso base declarado (ArtsMúsica, curso «Aprende acordes desde cero», segunda lista del mismo canal; artsmusica.net presenta sus cursos en abierto, q-030).",
+     "senales": {
+      "vistas": 6752,
+      "likes": 444,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2024-01-26"
+     },
+     "obtenido_con": "q-020"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=rpotXMfl52U",
+     "tipo": "video",
+     "titulo": "18. Curso completo de piano: «Adeste Fideles» con acordes",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 21.6,
+     "costo_usd": 0,
+     "por_que": "Agrega: un ejemplo de melodía acompañada con acordes antes de que el alumno arme el suyo en otra pieza; función de demostración y práctica, no repite cómo se forman los acordes · Autoridad: 10,871 vistas y 247 likes observados en la página del video, publicado 2021-12-22 (visto en la misma página); parte del curso base declarado de la ruta (ArtsMúsica, «Curso completo de piano», lista de 32 clases que artsmusica.net/curso-completo-de-piano/introduccion/ presenta como «Curso de piano y tutoriales gratis», leída hoy, q-030).",
+     "senales": {
+      "vistas": 10871,
+      "likes": 247,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-12-22"
+     },
+     "obtenido_con": "q-029",
+     "funcion": "ejercicios"
+    }
+   ],
+   "practica": "Haz (~2.0 h): (1) ~0.5 h con la fórmula de la clase de acordes mayores, construye y toca sin el video los acordes de Do, Fa, Sol, Re, La y Mi mayor y escribe las notas de cada uno; (2) ~0.7 h sin plantilla: elige tres de esos acordes (puedes incluir Do mayor; elige los que suenen bien con la melodía) y un patrón de mano izquierda (acordes en bloque o el arpegio del paso 8) y acompaña con ellos los primeros 8 compases del Himno del paso 9, con la melodía en la derecha; tú decides qué acorde va en cada compás; (3) ~0.4 h grábalo con metrónomo a 60; (4) ~0.4 h escribe en tres líneas qué acorde pusiste en cada compás y por qué lo cambiaste, si lo cambiaste. Comprueba: los acordes que construiste tienen estas notas: Do mayor = Do Mi Sol; Fa mayor = Fa La Do; Sol mayor = Sol Si Re; Re mayor = Re Fa# La; La mayor = La Do# Mi; Mi mayor = Mi Sol# Si; si alguno no coincide, corrígelo con la fórmula; y al oír tu grabación ningún compás choca con la melodía (suena «raro» o desafinado); si alguno choca, cambia ese acorde por otro de los tres y vuelve a grabar. Sirve para: es la tarea sin plantilla de tu ruta y el acompañamiento propio que va en tu programa final (paso 11).",
+   "chequeo": {
+    "tipo": "autocontenida",
+    "url": null,
+    "obtenido_con": null,
+    "abierta_con": null,
+    "sin_cuenta": null,
+    "vio": null,
+    "origen": "calculado con Python: raíz + 4 semitonos + 3 semitonos (Do Mi Sol; Fa La Do; Sol Si Re; Re Fa# La; La Do# Mi; Mi Sol# Si)"
+   },
+   "horas": {
+    "estudio": 0.94,
+    "practica": 2.0
+   }
+  },
+  {
+   "n": 11,
+   "etapa": 3,
+   "conceptos": [
+    "c15"
+   ],
+   "objetivo": "Tocar tu programa de tres piezas completo, publicarlo como lista de reproducción y tocarlo en vivo para una persona.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/watch?v=vXGDwhYxAYc",
+     "tipo": "video",
+     "titulo": "12. Curso completo de piano: Aprende una bella melodía (el «Largo» de Dvořák)",
+     "autor": "ArtsMúsica",
+     "idioma": "es",
+     "minutos": 23.1,
+     "costo_usd": 0,
+     "por_que": "Agrega: una melodía lenta que reúne arpegios, clave de sol y fa y figuras (su descripción: «aplicaremos todo lo que hemos visto hasta ahora»); es la tercera pieza del programa · Autoridad: 10,033 vistas y 218 likes observados en la página del video, publicado 2021-10-29 (visto en la misma página); parte del curso base declarado de la ruta (ArtsMúsica, «Curso completo de piano», lista de 32 clases que artsmusica.net/curso-completo-de-piano/introduccion/ presenta como «Curso de piano y tutoriales gratis», leída hoy, q-030).",
+     "senales": {
+      "vistas": 10033,
+      "likes": 218,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2021-10-29"
+     },
+     "obtenido_con": "q-028"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=n4KGCOPmovI",
+     "tipo": "video",
+     "titulo": "Crear LISTA en YouTube y añadir videos",
+     "autor": "Saber Programas",
+     "idioma": "es",
+     "minutos": 2.7,
+     "costo_usd": 0,
+     "por_que": "Agrega: muestra cómo crear una lista de reproducción y añadirle videos, que ningún otro recurso de la ruta enseña y que el entregable necesita · Autoridad: 5,263 vistas y 136 likes observados en la página del video, publicado 2026-08-25 (visto en la misma página); canal sin respaldo institucional, el mismo del video de crear el canal.",
+     "senales": {
+      "vistas": 5263,
+      "likes": 136,
+      "rating": null,
+      "resenas": null,
+      "publicado": "2026-08-25"
+     },
+     "obtenido_con": "q-035",
+     "funcion": "demostracion"
+    }
+   ],
+   "practica": "Haz (~2.6 h): (1) ~0.7 h aprende la melodía de la clase 12 (el «Largo») con los arpegios del paso 8 y la lectura de los pasos 5 y 6; (2) ~0.3 h calienta con el patrón de 9 sonidos del paso 2 a 60 y la escala de Do mayor del paso 9; (3) ~0.4 h ensaya el programa seguido: la pieza del paso 7, el Himno con tu acompañamiento del paso 10 y el Largo; (4) ~0.4 h graba el programa completo, súbelo como cuarto video y arma con los cuatro videos una lista de reproducción como muestra el video de listas (público o no listado, como elegiste en el paso 3); (5) ~0.5 h toca el programa en vivo a una persona (en persona o por videollamada) y pídele que te diga cuál de las tres piezas era el «Himno a la alegría»; (6) ~0.3 h escribe cinco líneas sobre qué aprendiste y qué cambiarías (cómo estudiarías la próxima vez, qué pieza elegirías). Comprueba: abre en una ventana privada, sin iniciar sesión, la dirección de tu lista (o de un video suelto): carga los cuatro videos; según la ayuda de YouTube, las personas con quienes compartes un video no listado no necesitan una Cuenta de Google para verlo (https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DDesktop ). La persona del paso (5) señala bien cuál era el Himno a la alegría. Riesgo: YouTube puede marcar el audio de una grabación o tardar en procesar una cuenta nueva; si pasa, quita esa pieza del video o espera y vuelve a abrir la dirección. Sirve para: es la entrega del proyecto «Mi primer programa de piano» a su destinatario, más tu cierre del recorrido.",
+   "chequeo": {
+    "tipo": "publicacion",
+    "url": "https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DDesktop",
+    "obtenido_con": "q-015",
+    "abierta_con": "web_fetch",
+    "sin_cuenta": true,
+    "vio": "«Cualquier persona en YouTube puede ver los videos públicos.» · «Todos los usuarios que tengan el vínculo podrán ver y compartir las playlists y los videos no listados.» · «Las personas con las que lo compartas no necesitan una Cuenta de Google para verlo».",
+    "origen": null
+   },
+   "horas": {
+    "estudio": 0.65,
+    "practica": 2.6
+   }
+  }
+ ],
+ "chequeo_prerrequisitos": [
+  {
+   "paso": 1,
+   "usa": [
+    "teclado o piano (o piano en pantalla)",
+    "ejercicio en línea con Customize > Note Names"
+   ],
+   "visto_en": [
+    "paso 1 · clase 1 del curso base (notas en el teclado)",
+    "el propio ejercicio da el contador; Solfège (Fixed, Do-Si) aparece en su lista Note Names, vista hoy"
+   ],
+   "pide": "Keyboard Note Identification: una tecla marcada con un punto roja y botones con los nombres de las notas; la lista Note Names ofrece «Solfège (Fixed, Do-Si)»; no pide nada de teoría."
+  },
+  {
+   "paso": 2,
+   "usa": [
+    "nombres de las notas Do–Sol",
+    "numeración de los dedos",
+    "cronómetro del celular"
+   ],
+   "visto_en": [
+    "paso 1 · clase 1 (notas)",
+    "paso 2 · clase 2 (digitación; su descripción: «en qué consiste la digitación en el piano»)",
+    "el cronómetro viene en el celular (no se enseña: es una herramienta de uso diario)"
+   ],
+   "pide": "Patrón de 9 sonidos hecho por mí: Do Re Mi Fa Sol Fa Mi Re Do; solo usa las cinco notas del paso 1."
+  },
+  {
+   "paso": 3,
+   "usa": [
+    "cuenta de Google",
+    "canal de YouTube",
+    "grabar con el celular",
+    "subir un video y elegir visibilidad",
+    "ventana privada del navegador"
+   ],
+   "visto_en": [
+    "paso 3 · video «Cómo crear canal de YouTube» (cuenta de Google, canal, verificación; descripción leída hoy)",
+    "paso 3 · video «Cómo subir un vídeo a YouTube» (opciones al publicar; descripción leída hoy)",
+    "https://support.google.com/youtube/answer/57407?hl=es-419&co=GENIE.Platform%3DDesktop: «haz clic en CREAR» y «Subir videos», leída hoy"
+   ],
+   "pide": "la ayuda de YouTube pide acceder a YouTube Studio (la página no dice que la cuenta nueva suba el mismo día: se dice como riesgo); grabar con el celular y la ventana privada son funciones que trae el celular y el navegador."
+  },
+  {
+   "paso": 4,
+   "usa": [
+    "metrónomo (el del teclado, app gratuita o uno en línea)",
+    "pulso",
+    "cronómetro"
+   ],
+   "visto_en": [
+    "paso 4 · video «Solfeo hablado 1: el pulso, el metrónomo…» (título y descripción)",
+    "paso 2 · patrón de 9 sonidos"
+   ],
+   "pide": "elegir y poner en marcha un metrónomo es la parte de «instalar una herramienta» (0.3 h) y se cuenta en el paso."
+  },
+  {
+   "paso": 5,
+   "usa": [
+    "figuras negra, blanca y redonda",
+    "líneas y espacios del pentagrama en clave de sol",
+    "ejercicio de la clase 3",
+    "ejercicio en línea Note Identification con Clefs y Accidentals"
+   ],
+   "visto_en": [
+    "paso 5 · solfeo «las figuras musicales y sus valores rítmicos»",
+    "paso 5 · clase 3 (descripción: «leyendo en clave de Sol»)",
+    "paso 4 · metrónomo"
+   ],
+   "pide": "Note Identification: una nota en el pentagrama y botones con letras de nota (la fila Note Names existe también aquí (con Letters por defecto) y las alteraciones se apagan con Accidentals); abre con el pentagrama de clave de sol y pide conocer solo las líneas y los espacios."
+  },
+  {
+   "paso": 6,
+   "usa": [
+    "clave de fa",
+    "ejercicio de la clase 4",
+    "ejercicio de la clase 5",
+    "Grand Staff y Bass Clef del ejercicio en línea"
+   ],
+   "visto_en": [
+    "paso 6 · clase 4 (descripción: «leyendo en clave de Fa»)",
+    "paso 6 · clase 5 (dos manos, clave de sol y fa)",
+    "paso 5 · clave de sol",
+    "paso 4 · metrónomo"
+   ],
+   "pide": "Note Identification con Bass Clef y Grand Staff (ambas opciones están en Customize > Clefs, vistas hoy); no pide nada fuera de las dos claves."
+  },
+  {
+   "paso": 7,
+   "usa": [
+    "lectura en las dos claves",
+    "metrónomo a 60",
+    "cronómetro con vueltas",
+    "subir un video",
+    "acordes básicos de la clase 7"
+   ],
+   "visto_en": [
+    "pasos 5 y 6 · clases 3, 4 y 5",
+    "paso 4 · metrónomo",
+    "paso 3 · subir un video",
+    "paso 7 · clase 7 (título «acordes básicos»)"
+   ],
+   "pide": "la pieza de la clase 6 y lo que enseña la clase 7: se leen en pantalla en el video (las partituras de artsmusica.net piden registrarse para descargarlas, leído hoy: la ruta no depende de ellas)."
+  },
+  {
+   "paso": 8,
+   "usa": [
+    "arpegios",
+    "patrón del paso 2",
+    "metrónomo a 60 y 80",
+    "cronómetro con vueltas"
+   ],
+   "visto_en": [
+    "paso 8 · clases 8, 9 y 10 (descripciones: primeros arpegios; arpegios con las dos manos)",
+    "paso 2 · patrón de 9 sonidos",
+    "paso 4 · metrónomo"
+   ],
+   "pide": "las clases 8 a 10 son un solo tema en tres pasos de mano izquierda, derecha y las dos; la práctica no usa nada más."
+  },
+  {
+   "paso": 9,
+   "usa": [
+    "escala de Do mayor",
+    "Himno a la alegría de la clase 11",
+    "lectura en las dos claves",
+    "metrónomo",
+    "cronómetro"
+   ],
+   "visto_en": [
+    "paso 9 · clase 13 (escala de Do mayor)",
+    "paso 9 · clase 11 (Himno; su descripción dice que aplica lo aprendido hasta la clase 10)",
+    "pasos 5 y 6 · lectura",
+    "paso 4 · metrónomo"
+   ],
+   "pide": "la clase 11 está titulada «nivel pro» y su descripción dice que pone «en práctica todo lo aprendido en el curso hasta ahora»; no leí una clase 11 sin las clases 8 a 10 antes."
+  },
+  {
+   "paso": 10,
+   "usa": [
+    "acordes mayores construidos desde cualquier nota",
+    "arpegio del paso 8 como patrón",
+    "Himno del paso 9",
+    "metrónomo"
+   ],
+   "visto_en": [
+    "paso 10 · clase de acordes mayores (su descripción: «podrás construir acordes mayores a partir de cualquier nota»)",
+    "paso 8 · arpegios",
+    "paso 9 · Himno"
+   ],
+   "pide": "la clase 18 (Adeste Fideles con acordes) se cita como ejemplo de acompañamiento; su descripción solo dice que es una pieza con acordes; no verifiqué si usa cifrado o inversiones."
+  },
+  {
+   "paso": 11,
+   "usa": [
+    "Largo de la clase 12",
+    "patrón del paso 2",
+    "escala del paso 9",
+    "acompañamiento del paso 10",
+    "lista de reproducción de YouTube",
+    "ventana privada"
+   ],
+   "visto_en": [
+    "paso 11 · clase 12 (su descripción: aplica «arpegios, clave de Sol y Fa, figuras musicales y técnica en el piano»)",
+    "pasos 2, 8, 9 y 10",
+    "paso 3 · publicar un video",
+    "paso 11 · video «Crear LISTA en YouTube y añadir videos» (título leído hoy; 2.7 min)"
+   ],
+   "pide": "armar la lista de reproducción: lo enseña el video de listas del mismo paso, y el tiempo se cuenta en las 0.4 h de subir y armar."
+  }
+ ],
+ "chequeo_repeticion": [
+  {
+   "paso": 1,
+   "recurso": "Clase 1 · Introducción y notas",
+   "ideas": [
+    "qué es el curso",
+    "nombres de las notas y su posición en el teclado"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 2,
+   "recurso": "Clase 2 · Digitación",
+   "ideas": [
+    "numeración de los dedos",
+    "por qué se fija desde el principio"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 3,
+   "recurso": "Crear canal de YouTube",
+   "ideas": [
+    "cuenta de Google",
+    "crear el canal",
+    "personalizarlo",
+    "verificar por teléfono"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 3,
+   "recurso": "Subir un vídeo a YouTube",
+   "ideas": [
+    "subir el archivo",
+    "título y descripción",
+    "visibilidad pública, no listada o privada"
+   ],
+   "ya_explicadas": [
+    "crear el canal (no lo repite: este video parte de un canal ya creado)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 4,
+   "recurso": "Solfeo hablado 1 · pulso y metrónomo",
+   "ideas": [
+    "qué es el pulso",
+    "qué es el metrónomo y cómo se usa",
+    "cómo se ubica uno en una partitura"
+   ],
+   "ya_explicadas": [
+    "nada de los pasos 1 a 3"
+   ],
+   "accion": "ninguna; la parte «cómo ubicarse en una partitura» se queda como contexto, la práctica del paso 4 solo usa el pulso y el metrónomo"
+  },
+  {
+   "paso": 5,
+   "recurso": "Solfeo 3 · figuras y valores",
+   "ideas": [
+    "redonda, blanca, negra y sus valores en pulsos"
+   ],
+   "ya_explicadas": [
+    "el pulso del paso 4 (solo lo usa)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 5,
+   "recurso": "Clase 3 · mano derecha y clave de sol",
+   "ideas": [
+    "ejercicio de la mano derecha",
+    "lectura en clave de sol"
+   ],
+   "ya_explicadas": [
+    "figuras (la clase las usa; el paso 5 ya las explicó antes)"
+   ],
+   "accion": "ninguna; funcion = ejercicios"
+  },
+  {
+   "paso": 6,
+   "recurso": "Clase 4 · mano izquierda y clave de fa",
+   "ideas": [
+    "ejercicio de la mano izquierda",
+    "lectura en clave de fa"
+   ],
+   "ya_explicadas": [
+    "lectura en clave de sol de la clase 3 (no se repite: es otra clave)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 6,
+   "recurso": "Clase 5 · dos manos en clave de sol y fa",
+   "ideas": [
+    "ejercicio para las dos manos"
+   ],
+   "ya_explicadas": [
+    "claves de sol y fa de las clases 3 y 4"
+   ],
+   "accion": "ninguna; funcion = ejercicios (aplica lo anterior)"
+  },
+  {
+   "paso": 7,
+   "recurso": "Clase 6 · primera pieza",
+   "ideas": [
+    "una pieza completa"
+   ],
+   "ya_explicadas": [
+    "lectura y dos manos de los pasos 5 y 6 (las usa)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 7,
+   "recurso": "Clase 7 · acordes básicos",
+   "ideas": [
+    "acordes básicos",
+    "segunda pieza completa según su descripción"
+   ],
+   "ya_explicadas": [
+    "la pieza completa de la clase 6 puede repetir cómo se estudia una pieza"
+   ],
+   "accion": "ninguna: la clase 7 se titula «Acordes básicos en el piano» y enseña acordes concretos; la clase de acordes del paso 10 enseña la fórmula para construirlos desde cualquier nota («a partir de cualquier nota», su descripción): ideas distintas"
+  },
+  {
+   "paso": 8,
+   "recurso": "Clase 8 · arpegios, mano izquierda",
+   "ideas": [
+    "qué es un arpegio",
+    "arpegio con la mano izquierda"
+   ],
+   "ya_explicadas": [],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 8,
+   "recurso": "Clase 9 · arpegios, mano derecha",
+   "ideas": [
+    "arpegio con la mano derecha"
+   ],
+   "ya_explicadas": [
+    "qué es un arpegio (de la clase 8)"
+   ],
+   "accion": "ninguna; funcion = ejercicios"
+  },
+  {
+   "paso": 8,
+   "recurso": "Clase 10 · arpegios, dos manos",
+   "ideas": [
+    "arpegios con las dos manos"
+   ],
+   "ya_explicadas": [
+    "qué es un arpegio",
+    "arpegio con cada mano"
+   ],
+   "accion": "ninguna; funcion = ejercicios"
+  },
+  {
+   "paso": 9,
+   "recurso": "Clase 13 · escala de Do mayor",
+   "ideas": [
+    "escala de Do mayor, importancia de las escalas"
+   ],
+   "ya_explicadas": [
+    "nombres de notas del paso 1 (no los repite)"
+   ],
+   "accion": "ninguna"
+  },
+  {
+   "paso": 9,
+   "recurso": "Clase 11 · Himno a la alegría",
+   "ideas": [
+    "pieza que aplica lo aprendido",
+    "Himno a la alegría con dos manos"
+   ],
+   "ya_explicadas": [
+    "arpegios (se usan, no se explican otra vez)"
+   ],
+   "accion": "ninguna; funcion = ejercicios"
+  },
+  {
+   "paso": 10,
+   "recurso": "Aprende acordes desde cero · clase 1",
+   "ideas": [
+    "cómo se forma un acorde mayor",
+    "construirlo desde cualquier nota"
+   ],
+   "ya_explicadas": [
+    "acordes básicos de la clase 7 (posible traslape: la clase 7 muestra cómo tocarlos, esta cómo construirlos)"
+   ],
+   "accion": "ninguna: la clase 7 (título: acordes básicos) muestra acordes concretos y esta clase (descripción) la fórmula para construir un acorde mayor desde cualquier nota; sin tramo que recortar"
+  },
+  {
+   "paso": 10,
+   "recurso": "Clase 18 · Adeste Fideles con acordes",
+   "ideas": [
+    "una melodía con acordes"
+   ],
+   "ya_explicadas": [
+    "cómo se forma un acorde mayor (se supone ya visto)"
+   ],
+   "accion": "ninguna; funcion = ejercicios"
+  },
+  {
+   "paso": 11,
+   "recurso": "Crear lista de YouTube",
+   "ideas": [
+    "crear una lista de reproducción",
+    "añadirle videos"
+   ],
+   "ya_explicadas": [
+    "cuenta, canal y subida de los videos del paso 3 (no los repite)"
+   ],
+   "accion": "ninguna; funcion = demostracion"
+  },
+  {
+   "paso": 11,
+   "recurso": "Clase 12 · el Largo",
+   "ideas": [
+    "una melodía lenta que combina arpegios y las dos claves"
+   ],
+   "ya_explicadas": [
+    "arpegios, claves y figuras (los aplica, no los explica)"
+   ],
+   "accion": "ninguna"
+  }
+ ],
+ "horas_totales": 28.97,
+ "costo_total_usd": 0,
+ "log_busquedas": [
+  {
+   "id": "q-001",
+   "consulta": "curso de piano para principiantes desde cero clases completas",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/channel/UCiMfx7c_Io_yglk4cnrNIfQ",
+    "https://www.youtube.com/playlist?list=PLTv__5l5504RBhT5Xzh0qJEMR6YYA8eLf",
+    "https://www.youtube.com/watch?v=vD2XDxrwRnk&pp=ygUSI2N1cnNvcGlhbm9hZHVsdG9z",
+    "https://www.youtube.com/playlist?list=PLKfXF_-tTtcd5EWnuLj7zVrVUmIapyC-0",
+    "https://www.youtube.com/watch?v=83oJGYY8T90&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/playlist?list=PLKn3mTQIWe7efRgRcVzoSBFt-1k9z5sRx",
+    "https://www.youtube.com/watch?v=fqDo3CKk4FU",
+    "https://www.youtube.com/playlist?list=PLpQP-CpFRuezgWho5wr0Oge9NTcyPvM6W",
+    "https://www.youtube.com/playlist?list=PL92TYERZtnkSqZpcT8xlygi_FfpnecThS",
+    "https://www.youtube.com/playlist?list=PL67E6083BD4CE5E08"
+   ]
+  },
+  {
+   "id": "q-002",
+   "consulta": "aprender piano desde cero lista de reproducción lección 1 notas en el teclado",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=HKSG5Qazh-s",
+    "https://www.youtube.com/watch?v=3J-K34IO2Ds",
+    "https://www.youtube.com/watch?v=xdB18CT9-1Y",
+    "https://www.youtube.com/watch?v=g4fKGjlAAkU",
+    "https://www.youtube.com/watch?v=9QIcKsl0R5c",
+    "https://m.youtube.com/watch?v=warNazXfAoc&pp=ygUOI3RlY2xhZG9mw6FjaWw%3D",
+    "https://youtube.com/watch?pp=ygUVI2N1cnNvZGVwaWFub2NvbXBsZXRv&v=vD2XDxrwRnk",
+    "https://www.youtube.com/watch?v=jwjhcupvQsI",
+    "https://www.youtube.com/watch?v=sSjfAP-xHdk",
+    "https://www.youtube.com/watch?v=g7AtNXZvrCw"
+   ]
+  },
+  {
+   "id": "q-003",
+   "consulta": "ArtsMúsica CURSO COMPLETO DE PIANO lección 2 lección 3 lección 4",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=fki6bB75fpg",
+    "https://www.youtube.com/watch?v=DhHxqSg1ADk",
+    "https://m.youtube.com/live/-KnnVCbkYMw?pp=QAFIAQ%3D%3D",
+    "https://www.youtube.com/watch?v=-KnnVCbkYMw",
+    "https://www.youtube.com/watch?v=X4Gpxe3EbYY",
+    "https://www.youtube.com/watch?v=Whq8DtfxE9w",
+    "https://www.youtube.com/watch?v=qgYYOOTvxr4",
+    "https://youtube.com/watch?pp=ygUVI2N1cnNvZGVwaWFub2NvbXBsZXRv&v=vD2XDxrwRnk",
+    "https://www.youtube.com/live/EFeMVyIFqZU",
+    "https://www.youtube.com/watch?v=HehLqSe56yE"
+   ]
+  },
+  {
+   "id": "q-004",
+   "consulta": "\"CURSO COMPLETO DE PIANO\" ArtsMúsica 8. 9. 10. 5. clase mano izquierda acordes",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=qgYYOOTvxr4",
+    "https://www.youtube.com/watch?v=SSTxlZ5Wp7o",
+    "https://www.youtube.com/live/EFeMVyIFqZU",
+    "https://youtube.com/watch?pp=ygUSI2N1cnNvcGlhbm9hZHVsdG9z&v=vD2XDxrwRnk",
+    "https://www.youtube.com/watch?v=X4Gpxe3EbYY",
+    "https://www.youtube.com/watch?v=fki6bB75fpg",
+    "https://www.youtube.com/watch?v=kloyYzQq73Q",
+    "https://www.youtube.com/watch?v=roSdHGR1Dys",
+    "https://www.youtube.com/watch?v=HehLqSe56yE",
+    "https://www.youtube.com/watch?v=DhHxqSg1ADk"
+   ]
+  },
+  {
+   "id": "q-005",
+   "consulta": "ArtsMúsica curso completo de solfeo lección 1 figuras musicales compás pulso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://m.youtube.com/watch?v=E1gT2IG9Zkk&pp=ygUZI2N1YW50YXNzZW1pZnVzYXNsbGV2YW1vcw%3D%3D",
+    "https://www.youtube.com/channel/UCvHRRerA9ZMBQkNX5FCiNcQ",
+    "https://www.youtube.com/watch?v=OozoxsEaBNY",
+    "https://www.youtube.com/watch?v=GGRjWr_nBpg",
+    "https://youtube.com/playlist?cbrd=1&list=PLY8QyQfcCoDtW83sz9JnY18YLLfJS9GzQ",
+    "https://www.youtube.com/watch?v=Nin_Jhworjg",
+    "https://www.youtube.com/watch?v=JLseGGSCvjw",
+    "https://www.youtube.com/watch?v=pket9Jfvp1c",
+    "https://www.youtube.com/watch?v=9g8yK9sj4Hk",
+    "https://www.youtube.com/watch?v=TIRu_wtv1nY"
+   ]
+  },
+  {
+   "id": "q-006",
+   "consulta": "ejercicio en línea identificar notas en el pentagrama clave de sol clave de fa gratis puntuación",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.trinitycollege.com/resource?id=8639",
+    "https://payhip.com/b/1Xvj",
+    "https://www.edu.xunta.gal/centros/cpicaminosantiago/system/files/Actividades%20de%20M%C3%BAsica%20de%201%C2%BA%20de%20EP.pdf",
+    "https://trinitycollege.com/resource?id=6944",
+    "https://www.trinitycollege.com/resource?id=6948",
+    "https://www.teoria.com/es/ayuda/ejercicios/kner.php"
+   ]
+  },
+  {
+   "id": "q-007",
+   "consulta": "musictheory.net exercises note identification keyboard",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.musictheory.net/exercises",
+    "https://www.musictheory.net/exercises/keyboard",
+    "https://www.musictheory.net/exercises/keyboard/y9dyybnbynb",
+    "https://www.musictheory.net/exercises/keyboard/y9dyyynb",
+    "https://www.musictheory.net/exercises/keyboard-chord",
+    "https://www.musictheory.net/faq",
+    "https://www.musictheory.net/exercises/note/bdxyrybfyyyywy",
+    "https://www.musictheory.net/exercises/keysig",
+    "https://www.musictheory.net/exercises/fretboard",
+    "https://www.musictheory.net/exercises/note/bdi999yfnybyyb"
+   ]
+  },
+  {
+   "id": "q-008",
+   "consulta": "9. CURSO COMPLETO DE PIANO ARPEGIOS PARA LA MANO DERECHA 10. ARPEGIOS PARA LAS DOS MANOS ArtsMúsica",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=hQ8RA6y0GAE",
+    "https://www.youtube.com/watch?v=SSTxlZ5Wp7o",
+    "https://www.youtube.com/watch?v=yeUXlHa8ZMk",
+    "https://www.youtube.com/watch?v=-KnnVCbkYMw",
+    "https://www.youtube.com/watch?v=qe8liG42Xr4",
+    "https://m.youtube.com/live/-KnnVCbkYMw?pp=QAFIAQ%3D%3D",
+    "https://www.youtube.com/channel/UCvHRRerA9ZMBQkNX5FCiNcQ/videos",
+    "https://www.youtube.com/watch?v=dVYFagLCjFE",
+    "https://www.youtube.com/watch?v=vD2XDxrwRnk&pp=ygUSI2N1cnNvcGlhbm9hZHVsdG9z",
+    "https://www.youtube.com/watch?v=kloyYzQq73Q"
+   ]
+  },
+  {
+   "id": "q-009",
+   "consulta": "11. CURSO COMPLETO DE PIANO HIMNO A LA ALEGRÍA NIVEL PRO 13. APRENDIENDO A TOCAR ESCALAS DO MAYOR ArtsMúsica",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=sHXc6Vowv8I",
+    "https://www.youtube.com/watch?v=qe8liG42Xr4",
+    "https://www.youtube.com/watch?v=9k2K1V-adz8",
+    "https://www.youtube.com/watch?v=u3JpzLpx23I",
+    "https://www.youtube.com/watch?v=YVYeIDdC_20",
+    "https://www.youtube.com/watch?v=qhR9vY0VxPw",
+    "https://www.youtube.com/watch?v=X1pNZ1ILivY",
+    "https://www.youtube.com/watch?v=DJ6PwGTfVPs",
+    "https://www.youtube.com/watch?v=4AdMpLfV_rc",
+    "https://www.youtube.com/watch?v=Zz1U3G0SQDo"
+   ]
+  },
+  {
+   "id": "q-010",
+   "consulta": "14. CURSO COMPLETO DE PIANO EJERCICIO EN DO MAYOR 15. LA MARCHA DE LOS SANTOS ArtsMúsica",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=V-WnuK0Pn2g",
+    "https://www.youtube.com/watch?v=I4mTw83PkPU",
+    "https://www.youtube.com/watch?v=-u9hhAlhN_0",
+    "https://www.youtube.com/watch?v=YiUK62SN-ek",
+    "https://www.youtube.com/watch?v=keE6P4TR5c0",
+    "https://www.youtube.com/watch?v=6gQl8pkEhAU",
+    "https://www.youtube.com/watch?v=wg24vvPvDrE",
+    "https://www.youtube.com/watch?v=5NBxXvqb2Xk",
+    "https://www.youtube.com/watch?v=NIuzD1oG08Y",
+    "https://www.youtube.com/watch?v=JvLxNdgh8_g"
+   ]
+  },
+  {
+   "id": "q-011",
+   "consulta": "Curso completo de solfeo el pulso en la música las figuras de redonda y blanca las figuras de negra los silencios ArtsMúsica",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=EeT6bbHV3JM",
+    "https://www.youtube.com/watch?v=OCwNXxK-Pc4",
+    "https://www.youtube.com/watch?v=x5buiHQVj64",
+    "https://www.youtube.com/watch?v=YReDe7N1yxE",
+    "https://www.youtube.com/watch?v=aWAEaBDSjOs",
+    "https://www.youtube.com/watch?v=phWEUYzxPXA&vl=es-419",
+    "https://www.youtube.com/playlist?list=PLQfYrruIvNBlhgwCf0_KX0pzxmyjCDseB",
+    "https://www.youtube.com/watch?v=tO5ra1ftwWY",
+    "https://www.youtube.com/watch?v=cHiijKNvvoE",
+    "https://www.youtube.com/watch?v=Nin_Jhworjg"
+   ]
+  },
+  {
+   "id": "q-012",
+   "consulta": "2. Curso completo de solfeo: el pulso en la música",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=1Oai-DdIJ_Y",
+    "https://www.youtube.com/watch?v=F1CjJYEe1Tc",
+    "https://www.youtube.com/playlist?list=PLKdpYr8VlPFPB-ezKgkNyiPy8w5yFrwNL",
+    "https://www.youtube.com/watch?v=pket9Jfvp1c",
+    "https://www.youtube.com/watch?v=lE9CtgyU1e4",
+    "https://www.youtube.com/watch?v=wpm5zT-AblI",
+    "https://www.youtube.com/watch?v=GGRjWr_nBpg",
+    "https://www.youtube.com/watch?v=8GTLCsLCrDg",
+    "https://www.youtube.com/watch?v=QxhuJk0-1dg",
+    "https://www.youtube.com/watch?v=OozoxsEaBNY"
+   ]
+  },
+  {
+   "id": "q-013",
+   "consulta": "cómo usar el metrónomo para estudiar piano principiantes tempo bpm",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=st7pabkIMZQ",
+    "https://www.youtube.com/watch?v=wtjb3pujRF4&xstg=CAMSBhUDze3xHw%3D%3D",
+    "https://www.youtube.com/watch?v=EX6zQf1CW-E",
+    "https://www.youtube.com/watch?v=XGKdMYSitAY",
+    "https://www.youtube.com/watch?v=l_3DC3rJoWk",
+    "https://www.youtube.com/watch?v=HBRS2NpYc3g",
+    "https://www.youtube.com/watch?v=83fCAjqpc2o",
+    "https://www.youtube.com/watch?v=NbBhTqmv_bc&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=zMMZNXjT7Lc",
+    "https://www.youtube.com/watch?v=wC0z7F0hL98"
+   ]
+  },
+  {
+   "id": "q-014",
+   "consulta": "cómo subir un video a YouTube paso a paso crear canal YouTube Creators español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=DfACjt6i4vo",
+    "https://www.youtube.com/creators/get-started/",
+    "https://www.youtube.com/watch?v=RgrBlWQ2qoI",
+    "https://www.youtube.com/watch?v=LzwMsRiF_j8",
+    "https://www.youtube.com/watch?v=ZheRs9RzqGI",
+    "https://www.youtube.com/watch?v=wg2CKnrIB2k",
+    "https://www.youtube.com/watch?v=frw_l980lEY",
+    "https://www.youtube.com/watch?v=UHoe2kI-_fk",
+    "https://www.youtube.com/watch?v=WQcuxvNbZyI",
+    "https://www.youtube.com/watch?v=YmxlNbzu_Yc"
+   ]
+  },
+  {
+   "id": "q-015",
+   "consulta": "Sube videos de YouTube ayuda de YouTube cómo subir un video visibilidad pública no listado",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DDesktop",
+    "https://support.google.com/youtube/answer/9230970?hl=es-419",
+    "https://support.google.com/youtube/answer/57407?hl=es-419&co=GENIE.Platform%3DDesktop",
+    "https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DAndroid",
+    "https://support.google.com/youtube/answer/112085?hl=es-CL",
+    "https://support.google.com/youtube/answer/157177",
+    "https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DiOS",
+    "https://support.google.com/youtube/answer/7544492?hl=es-419",
+    "https://support.google.com/youtube/answer/9230970?hl=en",
+    "https://support.google.com/youtube/answer/57407?hl=es-ES&co=GENIE.Platform%3DDesktop"
+   ]
+  },
+  {
+   "id": "q-016",
+   "consulta": "principiante tocando himno a la alegría piano primer mes aprendiendo piano desde cero mi progreso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=KSs-cNPtSts",
+    "https://www.youtube.com/watch?v=9k2K1V-adz8",
+    "https://www.youtube.com/watch?v=DLhP9a-vupo&vl=es",
+    "https://youtube.com/watch?pp=ygUSI2FwcmVuZGVjb25hbGVncmlh&v=eP4_cGT1dmc",
+    "https://www.youtube.com/watch?v=1LQrOSkFjYs",
+    "https://www.youtube.com/watch?v=UJwl2_20Fqk&pp=0gcJCdgAo7VqN5tD",
+    "https://www.youtube.com/watch?v=iyOBsmywZEQ",
+    "https://www.youtube.com/watch?v=q2tqwTs_q3s",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=DJ6PwGTfVPs",
+    "https://www.youtube.com/watch?v=zeOHC1gmlTM"
+   ]
+  },
+  {
+   "id": "q-017",
+   "consulta": "mi progreso en piano 2 meses aprendiendo piano adulto principiante tocando mi primera pieza",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=rlFBVDpUYtQ",
+    "https://www.youtube.com/watch?v=VjHGwMROQ9s",
+    "https://m.youtube.com/watch?v=xXseopMHF5s",
+    "https://www.youtube.com/watch?v=AqsibzAiIBs",
+    "https://www.youtube.com/watch?v=fy741oJkozU",
+    "https://www.youtube.com/watch?v=Vpe60dRUzqk",
+    "https://www.youtube.com/watch?v=A8ADnNYL2Lo",
+    "https://www.youtube.com/watch?v=QjNETl7ipKQ",
+    "https://www.youtube.com/watch?v=NcNBvW7sPZw",
+    "https://www.youtube.com/watch?v=UXDf5f3kkBY"
+   ]
+  },
+  {
+   "id": "q-018",
+   "consulta": "escala de do mayor digitación mano derecha 1 2 3 1 2 3 4 5 mano izquierda 5 4 3 2 1 3 2 1",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.carm.es/edu/pub/19338_2019/11_contenido.html",
+    "https://www.carm.es/edu/pub/19338_2019/1_contenido.html",
+    "https://www.carm.es/edu/pub/19338_2019/13_contenido.html",
+    "https://www.carm.es/edu/pub/19338_2019/12_contenido.html",
+    "https://www.ubisoft.com/es-mx/game/rocksmith/plus/news-updates/7tuVWLfbHK7RIaUf2vlnYP/notas-de-piano-etiquetadas-una-gua-rpida-de-aprendizaje",
+    "https://www.skillshare.com/es/classes/conceptos-basicos-del-piano-aprende-notas-escalas-y-acordes/228833786"
+   ]
+  },
+  {
+   "id": "q-019",
+   "consulta": "https://www.musictheory.net/exercises",
+   "herramienta": "web_fetch",
+   "resultados": [
+    "https://musictheory.net/exercises/note",
+    "https://musictheory.net/exercises/keyboard",
+    "https://musictheory.net/exercises/keyboard-reverse",
+    "https://musictheory.net/exercises/ear-keyboard",
+    "https://musictheory.net/exercises/ear-note",
+    "https://musictheory.net/exercises/ear-interval",
+    "https://musictheory.net/exercises/ear-scale",
+    "https://musictheory.net/exercises/ear-chord"
+   ]
+  },
+  {
+   "id": "q-020",
+   "consulta": "curso aprende acordes desde cero piano ArtsMúsica lección 1 acordes mayores",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=0eGN9pWD94I",
+    "https://www.youtube.com/watch?v=TYICjQPc1-Q&pp=0gcJCdgAo7VqN5tD",
+    "https://m.youtube.com/watch?v=Pj-PgXQc1Fc",
+    "https://www.youtube.com/playlist?list=PLNDCdkaJ_tsO3iJiu7j4YndInI63YpE0z",
+    "https://youtube.com/watch?pp=ygUSI2N1cnNvcGlhbm9hZHVsdG9z&v=vD2XDxrwRnk",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=Ubq-uaRot1U",
+    "https://www.youtube.com/watch?v=cifJeDqtMJ0",
+    "https://www.youtube.com/watch?v=J09UJGpjBtk",
+    "https://www.youtube.com/watch?v=WD-7QmIIq5o",
+    "https://www.youtube.com/watch?v=YwDHHHH0dw8"
+   ]
+  },
+  {
+   "id": "q-021",
+   "consulta": "10 consejos para aprender piano ArtsMúsica cómo estudiar piano en casa",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=6Cf_qCDdvqw",
+    "https://www.youtube.com/watch?v=vAaK5FaTdtg",
+    "https://www.youtube.com/watch?v=s_C5TKw0R7A",
+    "https://www.youtube.com/watch?v=BTspGRhOkO4",
+    "https://www.youtube.com/watch?v=xm64Pz1RIeM",
+    "https://www.youtube.com/watch?v=1_uuklKP040",
+    "https://www.youtube.com/watch?v=bAFmIAIt7FI",
+    "https://www.youtube.com/watch?v=MxdJwTjlPXU",
+    "https://www.youtube.com/watch?v=zXdqOmOusi0",
+    "https://www.youtube.com/watch?v=9DdnkueePko"
+   ]
+  },
+  {
+   "id": "q-022",
+   "consulta": "curso de piano gratis con certificado de finalización en español",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://edutin.com/curso-de-Piano-568",
+    "https://edutin.com/curso-de-Piano",
+    "https://edutin.com/shared_link-2842",
+    "https://cursa.app/es/curso-gratis/piano-para-principiantes-deaa",
+    "https://alison.com/es/curso/clases-de-piano-para-principiantes",
+    "https://alison.com/es/curso/clases-de-piano-en-linea-para-principiantes",
+    "https://alison.com/es/etiquetar/piano",
+    "https://cursa.app/curso-teclado-piano-online-gratis",
+    "https://hotmart.com/es/marketplace/productos/curso-de-piano-salsa-aprende-desde-cero-y-toca-como-un-profesional-bonus-de-obsequio/Q102470731N"
+   ]
+  },
+  {
+   "id": "q-023",
+   "consulta": "piano virtual en línea gratis para practicar sin instalar teclado en pantalla",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://miniwebtool.com/es/piano-virtual/",
+    "https://www.crazygames.com/es/t/piano",
+    "https://muted.io/piano/",
+    "https://www.educationalappstore.com/website/virtual-piano",
+    "https://playgama.com/es/juego/online-piano",
+    "https://wwwhatsnew.com/2023/10/03/piano-online-gratis/",
+    "https://miniwebtool.com/virtual-piano/"
+   ]
+  },
+  {
+   "id": "q-024",
+   "consulta": "https://cursa.app/es/curso-gratis/piano-para-principiantes-deaa",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-025",
+   "consulta": "https://miniwebtool.com/es/piano-virtual/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-026",
+   "consulta": "https://support.google.com/youtube/answer/57407?hl=es-419&co=GENIE.Platform%3DDesktop",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-027",
+   "consulta": "https://www.youtube.com/playlist?list=PLqE3Rr8n2gAVZpK4Eaf14LglgPJkMwiwj",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-028",
+   "consulta": "12. CURSO COMPLETO DE PIANO APRENDE UNA BELLA MELODÍA Largo Dvorak ArtsMúsica",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=vXGDwhYxAYc",
+    "https://www.youtube.com/watch?v=C76SKFIbMbA",
+    "https://www.youtube.com/channel/UCvHRRerA9ZMBQkNX5FCiNcQ",
+    "https://www.youtube.com/watch?v=sBBR2TS95fA",
+    "https://www.youtube.com/watch?v=5TOzScpTdbo",
+    "https://www.youtube.com/watch?v=X4Gpxe3EbYY",
+    "https://www.youtube.com/live/EFeMVyIFqZU",
+    "https://youtube.com/watch?pp=0gcJCfwAo7VqN5tD&v=vD2XDxrwRnk",
+    "https://www.youtube.com/watch?v=OL6fFS4p-S0",
+    "https://www.youtube.com/watch?v=fki6bB75fpg"
+   ]
+  },
+  {
+   "id": "q-029",
+   "consulta": "18. CURSO COMPLETO DE PIANO \"ADESTE FIDELES\" CON ACORDES ArtsMúsica",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=rpotXMfl52U",
+    "https://www.youtube.com/watch?v=eMAt3aarPiw",
+    "https://www.youtube.com/watch?v=1626crm3eA8",
+    "https://www.youtube.com/watch?v=Wcyws_TXD6A%2F",
+    "https://www.youtube.com/watch?v=Y8KEDI3rrPY",
+    "https://www.youtube.com/watch?v=ZXzPrUSHV74&vl=es",
+    "https://www.youtube.com/watch?v=4637Y8hybjI",
+    "https://www.youtube.com/watch?v=V0i_LkdZx2Y",
+    "https://www.youtube.com/watch?v=pa2MjrgQJi8"
+   ]
+  },
+  {
+   "id": "q-030",
+   "consulta": "https://www.artsmusica.net/curso-completo-de-piano/introduccion/",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-031",
+   "consulta": "https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DDesktop",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-032",
+   "consulta": "https://www.musictheory.net/exercises/keyboard",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-033",
+   "consulta": "https://www.musictheory.net/exercises/note",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-034",
+   "consulta": "https://www.youtube.com/watch?v=vD2XDxrwRnk",
+   "herramienta": "web_fetch",
+   "resultados": []
+  },
+  {
+   "id": "q-035",
+   "consulta": "cómo crear una lista de reproducción en YouTube y agregar videos de tu canal paso a paso",
+   "herramienta": "web_search",
+   "resultados": [
+    "https://www.youtube.com/watch?v=weCmrpRl7ME",
+    "https://www.youtube.com/watch?v=n4KGCOPmovI",
+    "https://www.youtube.com/watch?v=fsVtDzD6558",
+    "https://www.youtube.com/watch?v=NA2QJEw-VjY",
+    "https://www.youtube.com/playlist?list=PLvMZYdvDewyZfZ9UwhUkjgacYS1z97SUx",
+    "https://www.youtube.com/watch?v=KIh-dzqhU3I",
+    "https://www.youtube.com/watch?v=_u72s35zyq8",
+    "https://www.youtube.com/watch?v=hl8tJWikg9Y",
+    "https://www.youtube.com/watch?v=G7J11zKFGu0",
+    "https://www.youtube.com/watch?v=M6Uh2xc3Z9s"
+   ]
+  }
+ ],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": 25,
+  "usd": null,
+  "segundos": null,
+  "fetches": 145
+ }
+}

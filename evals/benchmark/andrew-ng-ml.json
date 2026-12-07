@@ -1,0 +1,439 @@
+{
+ "tema_id": "B04",
+ "nombre": "Machine Learning Specialization (Andrew Ng, DeepLearning.AI y Stanford, en Coursera)",
+ "tipo_benchmark": "referencia",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "principiante en machine learning (la página la marca como nivel principiante)",
+  "idiomas": [
+   "en"
+  ],
+  "ritmo": "2 meses a 10 h por semana según la página (95 h en total)",
+  "presupuesto_usd": "suscripción de Coursera, unos 49 USD al mes según la página (hay ayuda financiera)",
+  "meta": "entender y programar los algoritmos principales de machine learning en Python"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://www.coursera.org/specializations/machine-learning-introduction",
+   "https://www.coursera.org/learn/machine-learning",
+   "https://www.coursera.org/learn/advanced-learning-algorithms",
+   "https://www.coursera.org/learn/unsupervised-learning-recommenders-reinforcement-learning"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §8"
+ },
+ "notas": [
+  "Horas por semana, minutos de video y nombres de laboratorios y tareas: leídos en las tres páginas de curso (sección de módulos).",
+  "minutos = minutos de video del módulo. costo_usd = null: el costo es una suscripción mensual, no un precio por curso.",
+  "La página de la especialización menciona un «Applied Learning Project», pero lo describe como lista de habilidades; no hay un proyecto integrador con entregable propio en las páginas leídas."
+ ],
+ "meta": {
+  "objetivo_final": "Construir y entrenar modelos de ML en Python con NumPy, scikit-learn y TensorFlow.",
+  "evidencia_final": "Tareas de programación calificadas aprobadas y el certificado de la especialización."
+ },
+ "credenciales": [
+  {
+   "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+   "nombre": "Certificado de la Machine Learning Specialization",
+   "emisor": "DeepLearning.AI y Stanford, vía Coursera",
+   "tipo": "constancia",
+   "costo_usd": null,
+   "idioma": "en",
+   "que_prueba": "Aprobó el trabajo calificado de los tres cursos. De pago (suscripción).",
+   "obtenido_con": null
+  }
+ ],
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Curso 1, semana 1: Introduction to machine learning",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Distinguir aprendizaje supervisado y no supervisado y entrenar una regresión lineal de una variable con descenso de gradiente."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Curso 1, semana 2: Regression with multiple input variables",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entrenar regresión lineal con varias variables usando vectorización, escalado de características e ingeniería de características."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Curso 1, semana 3: Classification",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entrenar un clasificador con regresión logística y controlar el sobreajuste con regularización."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Curso 2, semana 1: Neural networks",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir una red neuronal para clasificación binaria y hacer inferencia con TensorFlow y con NumPy."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Curso 2, semana 2: Neural network training",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entrenar redes para clasificación multiclase con funciones de activación y softmax."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Curso 2, semana 3: Advice for applying machine learning",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Evaluar y seleccionar modelos y diagnosticar sesgo y varianza."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Curso 2, semana 4: Decision trees",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entrenar árboles de decisión y ensambles de árboles."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Curso 3, semana 1: Unsupervised learning",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Agrupar datos con k-means y detectar anomalías."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Curso 3, semana 2: Recommender systems",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Construir sistemas de recomendación con filtrado colaborativo y con aprendizaje profundo basado en contenido."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Curso 3, semana 3: Reinforcement learning",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entrenar un agente con aprendizaje por refuerzo."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Curso 1, semana 1: Introduction to machine learning",
+   "objetivo": "Distinguir aprendizaje supervisado y no supervisado y entrenar una regresión lineal de una variable con descenso de gradiente.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/machine-learning#modules",
+     "tipo": "curso",
+     "titulo": "Supervised Machine Learning: Regression and Classification, semana 1: Introduction to machine learning",
+     "autor": "Andrew Ng (DeepLearning.AI, Stanford)",
+     "idioma": "en",
+     "minutos": 147,
+     "costo_usd": null,
+     "por_que": "Inicio de la especialización: qué es ML, regresión lineal con una variable, función de costo y descenso de gradiente. Videos: 147 min; 4 laboratorios opcionales sin calificación (240 min).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "3 cuestionarios de práctica (supervisado vs. no supervisado, regresión, entrenar con descenso de gradiente) y 4 laboratorios opcionales en Jupyter: Python y notebooks, representación del modelo, función de costo, descenso de gradiente. Esta semana no tiene tarea de programación calificada. Los practice labs se entregan en la plataforma y se califican solos; los cuestionarios de práctica dan la respuesta al momento. El trabajo calificado requiere suscripción.",
+   "horas_declaradas": "7 h (página del curso)"
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Curso 1, semana 2: Regression with multiple input variables",
+   "objetivo": "Entrenar regresión lineal con varias variables usando vectorización, escalado de características e ingeniería de características.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/machine-learning#modules",
+     "tipo": "curso",
+     "titulo": "Supervised Machine Learning: Regression and Classification, semana 2: Regression with multiple input variables",
+     "autor": "Andrew Ng (DeepLearning.AI, Stanford)",
+     "idioma": "en",
+     "minutos": 66,
+     "costo_usd": null,
+     "por_que": "Extiende la regresión de la semana 1 a varias variables y a su uso práctico con NumPy y scikit-learn. Videos: 66 min; 5 laboratorios opcionales (300 min).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "2 cuestionarios, 5 laboratorios opcionales (NumPy y vectorización, regresión múltiple, escalado y tasa de aprendizaje, características polinomiales, scikit-learn) y la tarea de programación calificada «Week 2 practice lab: Linear regression» (180 min). Los practice labs se entregan en la plataforma y se califican solos; los cuestionarios de práctica dan la respuesta al momento. El trabajo calificado requiere suscripción.",
+   "horas_declaradas": "10 h (página del curso)"
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Curso 1, semana 3: Classification",
+   "objetivo": "Entrenar un clasificador con regresión logística y controlar el sobreajuste con regularización.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/machine-learning#modules",
+     "tipo": "curso",
+     "titulo": "Supervised Machine Learning: Regression and Classification, semana 3: Classification",
+     "autor": "Andrew Ng (DeepLearning.AI, Stanford)",
+     "idioma": "en",
+     "minutos": 140,
+     "costo_usd": null,
+     "por_que": "Pasa de predecir números a clasificar, reutilizando costo y descenso de gradiente de las semanas 1–2. Videos: 140 min; 9 laboratorios opcionales (540 min).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "4 cuestionarios, 9 laboratorios opcionales (sigmoide, frontera de decisión, pérdida logística, descenso de gradiente, scikit-learn, sobreajuste, regularización) y la tarea calificada «Week 3 practice lab: logistic regression» (180 min). Los practice labs se entregan en la plataforma y se califican solos; los cuestionarios de práctica dan la respuesta al momento. El trabajo calificado requiere suscripción.",
+   "horas_declaradas": "16 h (página del curso)"
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Curso 2, semana 1: Neural networks",
+   "objetivo": "Construir una red neuronal para clasificación binaria y hacer inferencia con TensorFlow y con NumPy.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/advanced-learning-algorithms#modules",
+     "tipo": "curso",
+     "titulo": "Advanced Learning Algorithms, semana 1: Neural networks",
+     "autor": "Andrew Ng (DeepLearning.AI, Stanford)",
+     "idioma": "en",
+     "minutos": 140,
+     "costo_usd": null,
+     "por_que": "Segundo curso: usa la regresión logística del curso 1 como neurona y arma redes. Videos: 140 min; 3 laboratorios (80 min).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Cuestionarios, 3 laboratorios (neuronas y capas, tostado de café en TensorFlow y en NumPy) y la tarea calificada «Practice Lab: Neural Networks for Binary Classification» (180 min). Los practice labs se entregan en la plataforma y se califican solos; los cuestionarios de práctica dan la respuesta al momento. El trabajo calificado requiere suscripción.",
+   "horas_declaradas": "7 h (página del curso)"
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Curso 2, semana 2: Neural network training",
+   "objetivo": "Entrenar redes para clasificación multiclase con funciones de activación y softmax.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/advanced-learning-algorithms#modules",
+     "tipo": "curso",
+     "titulo": "Advanced Learning Algorithms, semana 2: Neural network training",
+     "autor": "Andrew Ng (DeepLearning.AI, Stanford)",
+     "idioma": "en",
+     "minutos": 140,
+     "costo_usd": null,
+     "por_que": "Sigue de la semana anterior: de la inferencia al entrenamiento. Videos: 140 min; 5 laboratorios (195 min).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Cuestionarios, 5 laboratorios (ReLU, softmax, multiclase, derivadas, retropropagación) y la tarea calificada «Practice Lab: Neural Networks for Multiclass classification» (180 min). Los practice labs se entregan en la plataforma y se califican solos; los cuestionarios de práctica dan la respuesta al momento. El trabajo calificado requiere suscripción.",
+   "horas_declaradas": "11 h (página del curso)"
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "titulo": "Curso 2, semana 3: Advice for applying machine learning",
+   "objetivo": "Evaluar y seleccionar modelos y diagnosticar sesgo y varianza.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/advanced-learning-algorithms#modules",
+     "tipo": "curso",
+     "titulo": "Advanced Learning Algorithms, semana 3: Advice for applying machine learning",
+     "autor": "Andrew Ng (DeepLearning.AI, Stanford)",
+     "idioma": "en",
+     "minutos": 174,
+     "costo_usd": null,
+     "por_que": "Consejos de práctica: cómo decidir qué hacer cuando un modelo de las semanas anteriores no rinde. Videos: 174 min; 2 laboratorios (60 min).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Cuestionarios, 2 laboratorios (evaluación y selección de modelos, diagnóstico de sesgo y varianza) y la tarea calificada «Practice Lab: Advice for Applying Machine Learning» (180 min). Los practice labs se entregan en la plataforma y se califican solos; los cuestionarios de práctica dan la respuesta al momento. El trabajo calificado requiere suscripción.",
+   "horas_declaradas": "8 h (página del curso)"
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "titulo": "Curso 2, semana 4: Decision trees",
+   "objetivo": "Entrenar árboles de decisión y ensambles de árboles.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/advanced-learning-algorithms#modules",
+     "tipo": "curso",
+     "titulo": "Advanced Learning Algorithms, semana 4: Decision trees",
+     "autor": "Andrew Ng (DeepLearning.AI, Stanford)",
+     "idioma": "en",
+     "minutos": 144,
+     "costo_usd": null,
+     "por_que": "Otra familia de modelos supervisados, distinta de las redes de las semanas 1–2. Videos: 144 min; 2 laboratorios (60 min).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Cuestionarios, 2 laboratorios (árboles de decisión, ensambles) y la tarea calificada «Practice Lab: Decision Trees» (180 min). Los practice labs se entregan en la plataforma y se califican solos; los cuestionarios de práctica dan la respuesta al momento. El trabajo calificado requiere suscripción.",
+   "horas_declaradas": "8 h (página del curso)"
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "titulo": "Curso 3, semana 1: Unsupervised learning",
+   "objetivo": "Agrupar datos con k-means y detectar anomalías.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/unsupervised-learning-recommenders-reinforcement-learning#modules",
+     "tipo": "curso",
+     "titulo": "Unsupervised Learning, Recommenders, Reinforcement Learning, semana 1: Unsupervised learning",
+     "autor": "Andrew Ng (DeepLearning.AI, Stanford)",
+     "idioma": "en",
+     "minutos": 120,
+     "costo_usd": null,
+     "por_que": "Tercer curso: deja las etiquetas y pasa a aprendizaje no supervisado. Videos: 120 min; sin laboratorios opcionales.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "2 cuestionarios y dos tareas de programación calificadas: «k-means» y «Anomaly Detection» (180 min cada una). Los practice labs se entregan en la plataforma y se califican solos; los cuestionarios de práctica dan la respuesta al momento. El trabajo calificado requiere suscripción.",
+   "horas_declaradas": "9 h (página del curso)"
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "titulo": "Curso 3, semana 2: Recommender systems",
+   "objetivo": "Construir sistemas de recomendación con filtrado colaborativo y con aprendizaje profundo basado en contenido.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/unsupervised-learning-recommenders-reinforcement-learning#modules",
+     "tipo": "curso",
+     "titulo": "Unsupervised Learning, Recommenders, Reinforcement Learning, semana 2: Recommender systems",
+     "autor": "Andrew Ng (DeepLearning.AI, Stanford)",
+     "idioma": "en",
+     "minutos": 150,
+     "costo_usd": null,
+     "por_que": "Aplica redes (curso 2) y no supervisado (semana anterior) a recomendadores. Videos: 150 min; 1 laboratorio opcional (30 min).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "3 cuestionarios, un laboratorio opcional (PCA y visualización) y dos tareas calificadas: «Collaborative Filtering Recommender Systems» y «Deep Learning for Content-Based Filtering». Los practice labs se entregan en la plataforma y se califican solos; los cuestionarios de práctica dan la respuesta al momento. El trabajo calificado requiere suscripción.",
+   "horas_declaradas": "11 h (página del curso)"
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "titulo": "Curso 3, semana 3: Reinforcement learning",
+   "objetivo": "Entrenar un agente con aprendizaje por refuerzo.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/unsupervised-learning-recommenders-reinforcement-learning#modules",
+     "tipo": "curso",
+     "titulo": "Unsupervised Learning, Recommenders, Reinforcement Learning, semana 3: Reinforcement learning",
+     "autor": "Andrew Ng (DeepLearning.AI, Stanford)",
+     "idioma": "en",
+     "minutos": 163,
+     "costo_usd": null,
+     "por_que": "Cierre de la especialización con un tercer tipo de aprendizaje. Videos: 163 min; 1 laboratorio opcional (60 min).",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "3 cuestionarios, un laboratorio opcional (función de valor estado-acción) y la tarea calificada «Reinforcement Learning» (180 min). Los practice labs se entregan en la plataforma y se califican solos; los cuestionarios de práctica dan la respuesta al momento. El trabajo calificado requiere suscripción.",
+   "horas_declaradas": "8 h (página del curso)"
+  }
+ ],
+ "horas_totales": 95,
+ "costo_total_usd": null,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}

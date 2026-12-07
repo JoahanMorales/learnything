@@ -1,0 +1,1450 @@
+{
+ "tema_id": "C01",
+ "nombre": "OSSU Computer Science (Open Source Society University)",
+ "tipo_benchmark": "control",
+ "generador": "ruta pública transcrita (EVAL-003)",
+ "perfil": {
+  "nivel": "desde cero en computación, con matemáticas de bachillerato; autodidacta con disciplina",
+  "idiomas": [
+   "en"
+  ],
+  "ritmo": "el README estima unos 2 años a unas 20 h por semana",
+  "presupuesto_usd": 0,
+  "meta": "una formación completa en ciencias de la computación, equivalente a una licenciatura"
+ },
+ "fuente": {
+  "fecha": "2026-12-03",
+  "paginas_abiertas": [
+   "https://raw.githubusercontent.com/ossu/computer-science/master/README.md"
+  ],
+  "investigacion": "docs/research/pedagogia/validated-roadmaps.md §1"
+ },
+ "notas": [
+  "Secciones, cursos, duración, esfuerzo y prerrequisitos tomados de las tablas del README. No se abrió cada curso enlazado.",
+  "autor = dominio del curso (el README no nombra autores). minutos = null; la duración en semanas y el esfuerzo por semana van en el por_que de cada recurso.",
+  "Advanced CS son electivas: el README pide tomar las partes relevantes para cada quien. OSSU no da certificado."
+ ],
+ "meta": {
+  "objetivo_final": "Formación equivalente a una licenciatura en computación.",
+  "evidencia_final": "Un proyecto final definido por el alumno; no hay certificado."
+ },
+ "proyecto": {
+  "titulo": "Final project",
+  "entregable": "No definido: «identifica un problema que puedas resolver»",
+  "destinatario": "No definido",
+  "pasos": [
+   15
+  ]
+ },
+ "conceptos": [
+  {
+   "id": "c1",
+   "titulo": "Introducción a la computación",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Decidir si la computación es para ti y programar lo básico: cómputo, programación imperativa, estructuras de datos y algoritmos básicos. Temas: computation, imperative programming, basic data structures and algorithms, and more."
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "Núcleo: programación",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Diseñar programas con programación funcional y orientada a objetos, tipos, pruebas y patrones de diseño. Temas: functional programming, design for testing, program requirements, common design patterns, unit testing, object-oriented design, static typing, dynamic typing, ML-family languages (via Standard ML), Lisp-family languages (via Racket), Ruby, and more."
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "Núcleo: matemáticas",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Cálculo y matemáticas discretas: demostraciones, probabilidad discreta, notación O. Temas: discrete mathematics, mathematical proofs, basic statistics, O-notation, discrete probability, and more."
+   ]
+  },
+  {
+   "id": "c4",
+   "titulo": "Herramientas",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Usar terminal, shell, editor, control de versiones y entornos de línea de comandos. Temas: terminals and shell scripting, vim, command line environments, version control, and more."
+   ]
+  },
+  {
+   "id": "c5",
+   "titulo": "Núcleo: sistemas",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Entender cómo funciona una computadora de las compuertas al sistema operativo y las redes. Temas: procedural programming, manual memory management, boolean algebra, gate logic, memory, computer architecture, assembly, machine language, virtual machines, high-level languages, compilers, operating systems, network protocols, and more."
+   ]
+  },
+  {
+   "id": "c6",
+   "titulo": "Núcleo: teoría",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Diseñar y analizar algoritmos: divide y vencerás, grafos, algoritmos voraces, programación dinámica. Temas: divide and conquer, sorting and searching, randomized algorithms, graph search, shortest paths, data structures, greedy algorithms, minimum spanning trees, dynamic programming, NP-completeness, and more."
+   ]
+  },
+  {
+   "id": "c7",
+   "titulo": "Núcleo: seguridad",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Fundamentos de ciberseguridad y programación segura."
+   ]
+  },
+  {
+   "id": "c8",
+   "titulo": "Núcleo: aplicaciones",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Bases de datos, aprendizaje automático, gráficas por computadora e ingeniería de software. Temas: Agile methodology, REST, software specifications, refactoring, relational databases, transaction processing, data modeling, neural networks, supervised learning, unsupervised learning, OpenGL, ray tracing, and more."
+   ]
+  },
+  {
+   "id": "c9",
+   "titulo": "Núcleo: ética",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Ética profesional, propiedad intelectual y privacidad. Temas: Social Context, Analytical Tools, Professional Ethics, Intellectual Property, Privacy and Civil Liberties, and more."
+   ]
+  },
+  {
+   "id": "c10",
+   "titulo": "Avanzado: programación",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Electivas: programación paralela, compiladores, Haskell, depuración, arquitectura de software. Temas: debugging theory and practice, goal-oriented programming, parallel computing, object-oriented analysis and design, UML, large-scale software architecture and design, and more."
+   ]
+  },
+  {
+   "id": "c11",
+   "titulo": "Avanzado: sistemas",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Electivas: estructuras de cómputo (lógica digital, procesadores, caches). Temas: digital signaling, combinational logic, CMOS technologies, sequential logic, finite state machines, processor instruction sets, caches, pipelining, virtualization, parallel processing, virtual memory, synchronization primitives, system call interface, and more."
+   ]
+  },
+  {
+   "id": "c12",
+   "titulo": "Avanzado: teoría",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Electivas: teoría de la computación, geometría computacional, teoría de juegos algorítmica. Temas: formal languages, Turing machines, computability, event-driven concurrency, automata, distributed shared memory, consensus algorithms, state machine replication, computational geometry theory, propositional logic, relational logic, Herbrand logic, game trees, and more."
+   ]
+  },
+  {
+   "id": "c13",
+   "titulo": "Avanzado: seguridad de la información",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Electivas de seguridad: web, gobernanza, forense, desarrollo seguro."
+   ]
+  },
+  {
+   "id": "c14",
+   "titulo": "Avanzado: matemáticas",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Electivas: álgebra lineal, métodos numéricos, lógica formal, probabilidad."
+   ]
+  },
+  {
+   "id": "c15",
+   "titulo": "Proyecto final",
+   "prerrequisitos": [],
+   "objetivos": [
+    "Resolver un problema real con lo aprendido."
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "n": 1,
+   "conceptos": [
+    "c1"
+   ],
+   "titulo": "Introducción a la computación",
+   "objetivo": "Decidir si la computación es para ti y programar lo básico: cómputo, programación imperativa, estructuras de datos y algoritmos básicos. Temas: computation, imperative programming, basic data structures and algorithms, and more.",
+   "recursos": [
+    {
+     "url": "https://github.com/ossu/computer-science/blob/master/coursepages/intro-cs/README.md",
+     "tipo": "curso",
+     "titulo": "Introduction to Computer Science and Programming using Python",
+     "autor": "github.com",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Intro CS»: duración 14 weeks, esfuerzo 6-10 hours/week, prerrequisitos: [high school algebra](https://ossu.dev/precollege-math). El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El README no asigna práctica propia: dice que las tareas y exámenes de cada curso enlazado preparan al alumno. Cada curso se toma en su plataforma (algunas cobran por el trabajo calificado). El alumno marca su avance en una copia del repositorio.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  },
+  {
+   "n": 2,
+   "conceptos": [
+    "c2"
+   ],
+   "titulo": "Núcleo: programación",
+   "objetivo": "Diseñar programas con programación funcional y orientada a objetos, tipos, pruebas y patrones de diseño. Temas: functional programming, design for testing, program requirements, common design patterns, unit testing, object-oriented design, static typing, dynamic typing, ML-family languages (via Standard ML), Lisp-family languages (via Racket), Ruby, and more.",
+   "recursos": [
+    {
+     "url": "https://github.com/ossu/computer-science/blob/master/coursepages/spd/README.md",
+     "tipo": "curso",
+     "titulo": "Systematic Program Design",
+     "autor": "github.com",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core programming»: duración 13 weeks, esfuerzo 8-10 hours/week, prerrequisitos: none. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://github.com/ossu/computer-science/blob/master/coursepages/class-based/README.md",
+     "tipo": "curso",
+     "titulo": "Class-based Program Design",
+     "autor": "github.com",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core programming»: duración 13 weeks, esfuerzo 5-10 hours/week, prerrequisitos: Systematic Program Design, High School Math. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://courses.cs.washington.edu/courses/cse341/19sp/#lectures",
+     "tipo": "curso",
+     "titulo": "Programming Languages",
+     "autor": "courses.cs.washington.edu",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core programming»: duración 11 weeks, esfuerzo 4-8 hours/week, prerrequisitos: Systematic Program Design. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://course.ccs.neu.edu/cs3500f19/",
+     "tipo": "curso",
+     "titulo": "Object-Oriented Design",
+     "autor": "course.ccs.neu.edu",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core programming»: duración 13 weeks, esfuerzo 5-10 hours/week, prerrequisitos: Class-based Program Design. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/learn/software-architecture",
+     "tipo": "curso",
+     "titulo": "Software Architecture",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core programming»: duración 4 weeks, esfuerzo 2-5 hours/week, prerrequisitos: Object Oriented Design. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El README no asigna práctica propia: dice que las tareas y exámenes de cada curso enlazado preparan al alumno. Cada curso se toma en su plataforma (algunas cobran por el trabajo calificado). El alumno marca su avance en una copia del repositorio.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  },
+  {
+   "n": 3,
+   "conceptos": [
+    "c3"
+   ],
+   "titulo": "Núcleo: matemáticas",
+   "objetivo": "Cálculo y matemáticas discretas: demostraciones, probabilidad discreta, notación O. Temas: discrete mathematics, mathematical proofs, basic statistics, O-notation, discrete probability, and more.",
+   "recursos": [
+    {
+     "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+18.01.1x+2T2019/about",
+     "tipo": "curso",
+     "titulo": "Calculus 1A: Differentiation",
+     "autor": "openlearninglibrary.mit.edu",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core math»: duración 13 weeks, esfuerzo 6-10 hours/week, prerrequisitos: The alternate covers this and the following 2 courses. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+18.01.2x+3T2019/about",
+     "tipo": "curso",
+     "titulo": "Calculus 1B: Integration",
+     "autor": "openlearninglibrary.mit.edu",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core math»: duración 13 weeks, esfuerzo 5-10 hours/week, prerrequisitos: -. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+18.01.3x+1T2020/about",
+     "tipo": "curso",
+     "titulo": "Calculus 1C: Coordinate Systems & Infinite Series",
+     "autor": "openlearninglibrary.mit.edu",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core math»: duración 6 weeks, esfuerzo 5-10 hours/week, prerrequisitos: -. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://openlearninglibrary.mit.edu/courses/course-v1:OCW+6.042J+2T2019/about",
+     "tipo": "curso",
+     "titulo": "Mathematics for Computer Science",
+     "autor": "openlearninglibrary.mit.edu",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core math»: duración 13 weeks, esfuerzo 5 hours/week, prerrequisitos: [2015/2019 solutions](https://github.com/spamegg1/Math-for-CS-solutions) [2010 solutions](https://github.com/frevib/mit-cs-math-6042-fall-2010-problems) [2005 solutions](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/pages/assignments/).. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El README no asigna práctica propia: dice que las tareas y exámenes de cada curso enlazado preparan al alumno. Cada curso se toma en su plataforma (algunas cobran por el trabajo calificado). El alumno marca su avance en una copia del repositorio.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  },
+  {
+   "n": 4,
+   "conceptos": [
+    "c4"
+   ],
+   "titulo": "Herramientas",
+   "objetivo": "Usar terminal, shell, editor, control de versiones y entornos de línea de comandos. Temas: terminals and shell scripting, vim, command line environments, version control, and more.",
+   "recursos": [
+    {
+     "url": "https://missing.csail.mit.edu/",
+     "tipo": "curso",
+     "titulo": "The Missing Semester of Your CS Education",
+     "autor": "missing.csail.mit.edu",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «CS Tools»: duración 2 weeks, esfuerzo 12 hours/week, prerrequisitos: -. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El README no asigna práctica propia: dice que las tareas y exámenes de cada curso enlazado preparan al alumno. Cada curso se toma en su plataforma (algunas cobran por el trabajo calificado). El alumno marca su avance en una copia del repositorio.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  },
+  {
+   "n": 5,
+   "conceptos": [
+    "c5"
+   ],
+   "titulo": "Núcleo: sistemas",
+   "objetivo": "Entender cómo funciona una computadora de las compuertas al sistema operativo y las redes. Temas: procedural programming, manual memory management, boolean algebra, gate logic, memory, computer architecture, assembly, machine language, virtual machines, high-level languages, compilers, operating systems, network protocols, and more.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/build-a-computer",
+     "tipo": "curso",
+     "titulo": "Build a Modern Computer from First Principles: From Nand to Tetris",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core systems»: duración 6 weeks, esfuerzo 7-13 hours/week, prerrequisitos: -. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/learn/nand2tetris2",
+     "tipo": "curso",
+     "titulo": "Build a Modern Computer from First Principles: Nand to Tetris Part II",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core systems»: duración 6 weeks, esfuerzo 12-18 hours/week, prerrequisitos: -. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://github.com/ossu/computer-science/blob/master/coursepages/ostep/README.md",
+     "tipo": "curso",
+     "titulo": "Operating Systems: Three Easy Pieces",
+     "autor": "github.com",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core systems»: duración 10-12 weeks, esfuerzo 6-10 hours/week, prerrequisitos: -. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm",
+     "tipo": "curso",
+     "titulo": "Computer Networking: a Top-Down Approach",
+     "autor": "gaia.cs.umass.edu",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core systems»: duración 8 weeks, esfuerzo 4–12 hours/week, prerrequisitos: [Wireshark Labs](https://gaia.cs.umass.edu/kurose_ross/wireshark.php). El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El README no asigna práctica propia: dice que las tareas y exámenes de cada curso enlazado preparan al alumno. Cada curso se toma en su plataforma (algunas cobran por el trabajo calificado). El alumno marca su avance en una copia del repositorio.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  },
+  {
+   "n": 6,
+   "conceptos": [
+    "c6"
+   ],
+   "titulo": "Núcleo: teoría",
+   "objetivo": "Diseñar y analizar algoritmos: divide y vencerás, grafos, algoritmos voraces, programación dinámica. Temas: divide and conquer, sorting and searching, randomized algorithms, graph search, shortest paths, data structures, greedy algorithms, minimum spanning trees, dynamic programming, NP-completeness, and more.",
+   "recursos": [
+    {
+     "url": "https://www.edx.org/learn/algorithms/stanford-university-algorithms-design-and-analysis-part-1",
+     "tipo": "curso",
+     "titulo": "Algorithms: Design and Analysis, Part 1",
+     "autor": "www.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core theory»: duración 8 weeks, esfuerzo 4-8 hours/week, prerrequisitos: any programming language, Mathematics for Computer Science. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.edx.org/learn/algorithms/stanford-university-algorithms-design-and-analysis-part-2",
+     "tipo": "curso",
+     "titulo": "Algorithms: Design and Analysis, Part 2",
+     "autor": "www.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core theory»: duración 8 weeks, esfuerzo 4-8 hours/week, prerrequisitos: Algorithms Part 1. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El README no asigna práctica propia: dice que las tareas y exámenes de cada curso enlazado preparan al alumno. Cada curso se toma en su plataforma (algunas cobran por el trabajo calificado). El alumno marca su avance en una copia del repositorio.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  },
+  {
+   "n": 7,
+   "conceptos": [
+    "c7"
+   ],
+   "titulo": "Núcleo: seguridad",
+   "objetivo": "Fundamentos de ciberseguridad y programación segura.",
+   "recursos": [
+    {
+     "url": "https://www.edx.org/learn/cybersecurity/rochester-institute-of-technology-cybersecurity-fundamentals",
+     "tipo": "curso",
+     "titulo": "Cybersecurity Fundamentals",
+     "autor": "www.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core security»: duración 8 weeks, esfuerzo 10-12 hours/week, prerrequisitos: -. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/learn/secure-coding-principles",
+     "tipo": "curso",
+     "titulo": "Principles of Secure Coding",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core security»: duración 4 weeks, esfuerzo 4 hours/week, prerrequisitos: -. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/learn/identifying-security-vulnerabilities",
+     "tipo": "curso",
+     "titulo": "Identifying Security Vulnerabilities",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core security»: duración 4 weeks, esfuerzo 4 hours/week, prerrequisitos: -. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/learn/identifying-security-vulnerabilities-c-programming",
+     "tipo": "curso",
+     "titulo": "Identifying Security Vulnerabilities in C/C++ Programming",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core security»: duración 4 weeks, esfuerzo 5 hours/week, prerrequisitos: -. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/learn/exploiting-securing-vulnerabilities-java-applications",
+     "tipo": "curso",
+     "titulo": "Exploiting and Securing Vulnerabilities in Java Applications",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core security»: duración 4 weeks, esfuerzo 5 hours/week, prerrequisitos: -. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El README no asigna práctica propia: dice que las tareas y exámenes de cada curso enlazado preparan al alumno. Cada curso se toma en su plataforma (algunas cobran por el trabajo calificado). El alumno marca su avance en una copia del repositorio.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  },
+  {
+   "n": 8,
+   "conceptos": [
+    "c8"
+   ],
+   "titulo": "Núcleo: aplicaciones",
+   "objetivo": "Bases de datos, aprendizaje automático, gráficas por computadora e ingeniería de software. Temas: Agile methodology, REST, software specifications, refactoring, relational databases, transaction processing, data modeling, neural networks, supervised learning, unsupervised learning, OpenGL, ray tracing, and more.",
+   "recursos": [
+    {
+     "url": "https://www.edx.org/learn/databases/stanford-university-databases-modeling-and-theory",
+     "tipo": "curso",
+     "titulo": "Databases: Modeling and Theory",
+     "autor": "www.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core applications»: duración 2 weeks, esfuerzo 10 hours/week, prerrequisitos: core programming. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.edx.org/learn/relational-databases/stanford-university-databases-relational-databases-and-sql",
+     "tipo": "curso",
+     "titulo": "Databases: Relational Databases and SQL",
+     "autor": "www.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core applications»: duración 2 weeks, esfuerzo 10 hours/week, prerrequisitos: core programming. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.edx.org/learn/relational-databases/stanford-university-databases-semistructured-data",
+     "tipo": "curso",
+     "titulo": "Databases: Semistructured Data",
+     "autor": "www.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core applications»: duración 2 weeks, esfuerzo 10 hours/week, prerrequisitos: core programming. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.deeplearning.ai/courses/machine-learning-specialization/",
+     "tipo": "curso",
+     "titulo": "Machine Learning",
+     "autor": "www.deeplearning.ai",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core applications»: duración 11 weeks, esfuerzo 9 hours/week, prerrequisitos: Basic coding. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.edx.org/learn/computer-graphics/the-university-of-california-san-diego-computer-graphics",
+     "tipo": "curso",
+     "titulo": "Computer Graphics",
+     "autor": "www.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core applications»: duración 6 weeks, esfuerzo 12 hours/week, prerrequisitos: C++ or Java, [Basic Linear Algebra](https://ossu.dev/precollege-math/coursepages/precalculus). El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.edx.org/learn/software-engineering/university-of-british-columbia-software-engineering-introduction",
+     "tipo": "curso",
+     "titulo": "Software Engineering: Introduction",
+     "autor": "www.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core applications»: duración 6 weeks, esfuerzo 8-10 hours/week, prerrequisitos: Core Programming, and a [sizable project](FAQ.md#why-require-experience-with-a-sizable-project-before-the-Software-Engineering-courses). El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El README no asigna práctica propia: dice que las tareas y exámenes de cada curso enlazado preparan al alumno. Cada curso se toma en su plataforma (algunas cobran por el trabajo calificado). El alumno marca su avance en una copia del repositorio.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  },
+  {
+   "n": 9,
+   "conceptos": [
+    "c9"
+   ],
+   "titulo": "Núcleo: ética",
+   "objetivo": "Ética profesional, propiedad intelectual y privacidad. Temas: Social Context, Analytical Tools, Professional Ethics, Intellectual Property, Privacy and Civil Liberties, and more.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/ethics-technology-engineering",
+     "tipo": "curso",
+     "titulo": "Ethics, Technology and Engineering",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core ethics»: duración 9 weeks, esfuerzo 2 hours/week, prerrequisitos: none. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/learn/introduction-intellectual-property",
+     "tipo": "curso",
+     "titulo": "Introduction to Intellectual Property",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core ethics»: duración 4 weeks, esfuerzo 2 hours/week, prerrequisitos: none. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/learn/northeastern-data-privacy",
+     "tipo": "curso",
+     "titulo": "Data Privacy Fundamentals",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Core ethics»: duración 3 weeks, esfuerzo 3 hours/week, prerrequisitos: none. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El README no asigna práctica propia: dice que las tareas y exámenes de cada curso enlazado preparan al alumno. Cada curso se toma en su plataforma (algunas cobran por el trabajo calificado). El alumno marca su avance en una copia del repositorio.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  },
+  {
+   "n": 10,
+   "conceptos": [
+    "c10"
+   ],
+   "titulo": "Avanzado: programación",
+   "objetivo": "Electivas: programación paralela, compiladores, Haskell, depuración, arquitectura de software. Temas: debugging theory and practice, goal-oriented programming, parallel computing, object-oriented analysis and design, UML, large-scale software architecture and design, and more.",
+   "recursos": [
+    {
+     "url": "https://www.coursera.org/learn/scala-parallel-programming",
+     "tipo": "curso",
+     "titulo": "Parallel Programming",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced programming»: duración 4 weeks, esfuerzo 6-8 hours/week, prerrequisitos: Scala programming. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.edx.org/learn/computer-science/stanford-university-compilers",
+     "tipo": "curso",
+     "titulo": "Compilers",
+     "autor": "www.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced programming»: duración 9 weeks, esfuerzo 6-8 hours/week, prerrequisitos: none. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.seas.upenn.edu/~cis194/fall16/",
+     "tipo": "curso",
+     "titulo": "Introduction to Haskell",
+     "autor": "www.seas.upenn.edu",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced programming»: duración 14 weeks, esfuerzo -, prerrequisitos: -. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.youtube.com/playlist?list=PLAwxTw4SYaPkxK63TiT88oEe-AIBhr96A",
+     "tipo": "curso",
+     "titulo": "Software Debugging",
+     "autor": "www.youtube.com",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced programming»: duración 8 weeks, esfuerzo 6 hours/week, prerrequisitos: Python, object-oriented programming. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.youtube.com/playlist?list=PLAwxTw4SYaPkWVHeC_8aSIbSxE_NXI76g",
+     "tipo": "curso",
+     "titulo": "Software Testing",
+     "autor": "www.youtube.com",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced programming»: duración 4 weeks, esfuerzo 6 hours/week, prerrequisitos: Python, programming experience. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El README no asigna práctica propia: dice que las tareas y exámenes de cada curso enlazado preparan al alumno. Cada curso se toma en su plataforma (algunas cobran por el trabajo calificado). El alumno marca su avance en una copia del repositorio.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  },
+  {
+   "n": 11,
+   "conceptos": [
+    "c11"
+   ],
+   "titulo": "Avanzado: sistemas",
+   "objetivo": "Electivas: estructuras de cómputo (lógica digital, procesadores, caches). Temas: digital signaling, combinational logic, CMOS technologies, sequential logic, finite state machines, processor instruction sets, caches, pipelining, virtualization, parallel processing, virtual memory, synchronization primitives, system call interface, and more.",
+   "recursos": [
+    {
+     "url": "https://learning.edx.org/course/course-v1:MITx+6.004.2x+3T2015",
+     "tipo": "curso",
+     "titulo": "Computation Structures 2: Computer Architecture",
+     "autor": "learning.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced systems»: duración 10 weeks, esfuerzo 6 hours/week, prerrequisitos: Computation Structures 1. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://learning.edx.org/course/course-v1:MITx+6.004.3x_2+1T2017",
+     "tipo": "curso",
+     "titulo": "Computation Structures 3: Computer Organization",
+     "autor": "learning.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced systems»: duración 10 weeks, esfuerzo 6 hours/week, prerrequisitos: Computation Structures 2. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El README no asigna práctica propia: dice que las tareas y exámenes de cada curso enlazado preparan al alumno. Cada curso se toma en su plataforma (algunas cobran por el trabajo calificado). El alumno marca su avance en una copia del repositorio.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  },
+  {
+   "n": 12,
+   "conceptos": [
+    "c12"
+   ],
+   "titulo": "Avanzado: teoría",
+   "objetivo": "Electivas: teoría de la computación, geometría computacional, teoría de juegos algorítmica. Temas: formal languages, Turing machines, computability, event-driven concurrency, automata, distributed shared memory, consensus algorithms, state machine replication, computational geometry theory, propositional logic, relational logic, Herbrand logic, game trees, and more.",
+   "recursos": [
+    {
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+     "tipo": "curso",
+     "titulo": "Theory of Computation",
+     "autor": "ocw.mit.edu",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced theory»: duración 13 weeks, esfuerzo 10 hours/week, prerrequisitos: [Mathematics for Computer Science](https://openlearninglibrary.mit.edu/courses/course-v1:OCW+6.042J+2T2019/about), logic, algorithms. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.edx.org/learn/geometry/tsinghua-university-ji-suan-ji-he-computational-geometry",
+     "tipo": "curso",
+     "titulo": "Computational Geometry",
+     "autor": "www.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced theory»: duración 16 weeks, esfuerzo 8 hours/week, prerrequisitos: algorithms, C++. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://timroughgarden.org/f13/f13.html",
+     "tipo": "curso",
+     "titulo": "Algorithmic Game Theory",
+     "autor": "timroughgarden.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced theory»: duración 10 weeks, esfuerzo 12 hours/week, prerrequisitos: Core Theory. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El README no asigna práctica propia: dice que las tareas y exámenes de cada curso enlazado preparan al alumno. Cada curso se toma en su plataforma (algunas cobran por el trabajo calificado). El alumno marca su avance en una copia del repositorio.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  },
+  {
+   "n": 13,
+   "conceptos": [
+    "c13"
+   ],
+   "titulo": "Avanzado: seguridad de la información",
+   "objetivo": "Electivas de seguridad: web, gobernanza, forense, desarrollo seguro.",
+   "recursos": [
+    {
+     "url": "https://www.edx.org/learn/computer-security/ku-leuven-web-security-fundamentals",
+     "tipo": "curso",
+     "titulo": "Web Security Fundamentals",
+     "autor": "www.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced Information Security»: duración 5 weeks, esfuerzo 4-6 hours/week, prerrequisitos: understanding basic web technologies. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/learn/security-governance-compliance",
+     "tipo": "curso",
+     "titulo": "Security Governance & Compliance",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced Information Security»: duración 3 weeks, esfuerzo 3 hours/week, prerrequisitos: -. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/learn/digital-forensics-concepts",
+     "tipo": "curso",
+     "titulo": "Digital Forensics Concepts",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced Information Security»: duración 3 weeks, esfuerzo 2-3 hours/week, prerrequisitos: Core Security. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.edx.org/learn/software-development/the-linux-foundation-secure-software-development-requirements-design-and-reuse",
+     "tipo": "curso",
+     "titulo": "Secure Software Development: Requirements, Design, and Reuse",
+     "autor": "www.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced Information Security»: duración 7 weeks, esfuerzo 1-2 hours/week, prerrequisitos: Core Programming and Core Security. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.edx.org/learn/software-development/the-linux-foundation-secure-software-development-implementation",
+     "tipo": "curso",
+     "titulo": "Secure Software Development: Implementation",
+     "autor": "www.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced Information Security»: duración 7 weeks, esfuerzo 1-2 hours/week, prerrequisitos: Secure Software Development: Requirements, Design, and Reuse. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.edx.org/learn/software-engineering/the-linux-foundation-secure-software-development-verification-and-more-specialized-topics",
+     "tipo": "curso",
+     "titulo": "Secure Software Development: Verification and More Specialized Topics",
+     "autor": "www.edx.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced Information Security»: duración 7 weeks, esfuerzo 1-2 hours/week, prerrequisitos: Secure Software Development: Implementation. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El README no asigna práctica propia: dice que las tareas y exámenes de cada curso enlazado preparan al alumno. Cada curso se toma en su plataforma (algunas cobran por el trabajo calificado). El alumno marca su avance en una copia del repositorio.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  },
+  {
+   "n": 14,
+   "conceptos": [
+    "c14"
+   ],
+   "titulo": "Avanzado: matemáticas",
+   "objetivo": "Electivas: álgebra lineal, métodos numéricos, lógica formal, probabilidad.",
+   "recursos": [
+    {
+     "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+     "tipo": "curso",
+     "titulo": "Essence of Linear Algebra",
+     "autor": "www.youtube.com",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced math»: duración -, esfuerzo -, prerrequisitos: [high school math](https://ossu.dev/precollege-math). El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://ocw.mit.edu/courses/mathematics/18-06sc-linear-algebra-fall-2011/",
+     "tipo": "curso",
+     "titulo": "Linear Algebra",
+     "autor": "ocw.mit.edu",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced math»: duración 14 weeks, esfuerzo 12 hours/week, prerrequisitos: corequisite: Essence of Linear Algebra. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/index.htm",
+     "tipo": "curso",
+     "titulo": "Introduction to Numerical Methods",
+     "autor": "ocw.mit.edu",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced math»: duración 14 weeks, esfuerzo 12 hours/week, prerrequisitos: [Linear Algebra](https://ocw.mit.edu/courses/mathematics/18-06sc-linear-algebra-fall-2011/). El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://forallx.openlogicproject.org/",
+     "tipo": "curso",
+     "titulo": "Introduction to Formal Logic",
+     "autor": "forallx.openlogicproject.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced math»: duración 10 weeks, esfuerzo 4-8 hours/week, prerrequisitos: [Set Theory](https://www.youtube.com/playlist?list=PL5KkMZvBpo5AH_5GpxMiryJT6Dkj32H6N). El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://stat110.hsites.harvard.edu/",
+     "tipo": "curso",
+     "titulo": "Probability",
+     "autor": "stat110.hsites.harvard.edu",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Advanced math»: duración 15 weeks, esfuerzo 5-10 hours/week, prerrequisitos: [Differentiation and Integration](https://mitxonline.mit.edu/courses/course-v1:MITxT+18.01.2x/). El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "El README no asigna práctica propia: dice que las tareas y exámenes de cada curso enlazado preparan al alumno. Cada curso se toma en su plataforma (algunas cobran por el trabajo calificado). El alumno marca su avance en una copia del repositorio.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  },
+  {
+   "n": 15,
+   "conceptos": [
+    "c15"
+   ],
+   "titulo": "Proyecto final",
+   "objetivo": "Resolver un problema real con lo aprendido.",
+   "recursos": [
+    {
+     "url": "https://fullstackopen.com/en/",
+     "tipo": "curso",
+     "titulo": "Fullstack Open",
+     "autor": "fullstackopen.com",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Final project»: duración 12 weeks, esfuerzo 15 hours/week, prerrequisitos: programming. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://modernrobotics.northwestern.edu",
+     "tipo": "curso",
+     "titulo": "Modern Robotics",
+     "autor": "modernrobotics.northwestern.edu",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Final project»: duración 26 weeks, esfuerzo 2-5 hours/week, prerrequisitos: freshman-level physics, linear algebra, calculus, [linear ordinary differential equations](https://www.khanacademy.org/math/differential-equations). El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/specializations/data-mining",
+     "tipo": "curso",
+     "titulo": "Data Mining (Specialization)",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Final project»: duración 30 weeks, esfuerzo 2-5 hours/week, prerrequisitos: machine learning. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/specializations/big-data",
+     "tipo": "curso",
+     "titulo": "Big Data (Specialization)",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Final project»: duración 30 weeks, esfuerzo 3-5 hours/week, prerrequisitos: none. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/specializations/internet-of-things",
+     "tipo": "curso",
+     "titulo": "Internet of Things (Specialization)",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Final project»: duración 30 weeks, esfuerzo 1-5 hours/week, prerrequisitos: strong programming. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/specializations/cloud-computing",
+     "tipo": "curso",
+     "titulo": "Cloud Computing (Specialization)",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Final project»: duración 30 weeks, esfuerzo 2-6 hours/week, prerrequisitos: C++ programming. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/specializations/jhu-data-science",
+     "tipo": "curso",
+     "titulo": "Data Science (Specialization)",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Final project»: duración 43 weeks, esfuerzo 1-6 hours/week, prerrequisitos: none. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/specializations/scala",
+     "tipo": "curso",
+     "titulo": "Functional Programming in Scala (Specialization)",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Final project»: duración 29 weeks, esfuerzo 4-5 hours/week, prerrequisitos: One year programming experience. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    },
+    {
+     "url": "https://www.coursera.org/specializations/game-design-and-development",
+     "tipo": "curso",
+     "titulo": "Game Design and Development with Unity 2020 (Specialization)",
+     "autor": "www.coursera.org",
+     "idioma": "en",
+     "minutos": null,
+     "costo_usd": 0,
+     "por_que": "Curso listado en «Final project»: duración 6 months, esfuerzo 5 hours/week, prerrequisitos: programming, interactive design. El README no dice qué agrega sobre el curso anterior.",
+     "senales": {
+      "vistas": null,
+      "likes": null,
+      "rating": null,
+      "resenas": null,
+      "publicado": null
+     },
+     "obtenido_con": null
+    }
+   ],
+   "practica": "Identificar un problema que puedas resolver con lo aprendido: crear algo nuevo o mejorar una herramienta que ya usas. No hay especificación, entregable ni revisión definidos. Quien quiera más guía puede tomar una de las series de cursos con proyecto que se listan como ejemplo.",
+   "horas_declaradas": "duración y esfuerzo por curso en cada recurso"
+  }
+ ],
+ "horas_totales": null,
+ "costo_total_usd": 0,
+ "log_busquedas": [],
+ "costo_generacion": {
+  "tokens": null,
+  "busquedas": null,
+  "usd": null,
+  "segundos": null
+ }
+}
