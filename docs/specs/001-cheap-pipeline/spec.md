@@ -96,10 +96,14 @@ Neither method sees video content; that limit is unchanged.
 - Tuning for the 0.05 USD and 120 s targets; this spec measures the distance first.
 
 ## Open questions
-- [ ] Q1 · O1–O8 above · answered by the owner
+- [x] Q1 · O1–O8 above · answered by the owner (2026-12-07, see the "Owner decisions" line below)
 - [ ] Q2 · Do the search provider's terms allow storing result URLs in a roadmap shown to users? The Brave page
   states that storage needs a custom plan (read through a page summary, **unverified**); the answer decides the
   production provider, not the baseline · answered by the owner, after reading the terms
 - [ ] Q3 · May the pipeline's final test reuse T15–T20 once, with the claim limited as in `plan.md`, or does it wait
   for T21–T26? · answered by the owner
 - [ ] Q4 · Does `pipeline/` at the repo root fit the product layout the owner has in mind (ADR 0001)? · owner
+
+**Owner decisions:** O1–O8 approved as recommended. Asked "¿Apruebas las recomendaciones O1–O8 tal como están?",
+the owner answered, verbatim: "Sí, las apruebo" (2026-12-07). The answer was relayed through the coordinating
+agent session; it is not a `uak decision` or `uak allow` run by the human. Q2, Q3 and Q4 stay open.
