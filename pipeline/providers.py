@@ -62,7 +62,8 @@ class _Api:
         try:
             return json.loads(text)
         except ValueError:
-            raise ProviderError(self.what, f"{self.what} answered with something that is not JSON") from None
+            raise ProviderError(self.what, f"{self.what} answered with something that is not JSON",
+                                maybe_billed=True) from None
 
 
 class BraveSearch(_Api):
@@ -147,13 +148,15 @@ class OpenAIModel(_Api):
                                               "Content-Type": "application/json"},
                             json.dumps(body).encode("utf-8"))
         if not isinstance(answer, dict):
-            raise ProviderError(self.what, f"{self.what} answered with an unexpected shape")
+            raise ProviderError(self.what, f"{self.what} answered with an unexpected shape", maybe_billed=True)
         usage, used = answer.get("usage"), None   # None: cost not reported; the caller charges the worst case
         if isinstance(usage, dict) and None not in (_int(usage.get("input_tokens")), _int(usage.get("output_tokens"))):
             details = usage.get("input_tokens_details")
             cached = _int(details.get("cached_tokens")) if isinstance(details, dict) else None
             used = Usage(input_tokens=_int(usage["input_tokens"]), cached_tokens=cached or 0,
                          output_tokens=_int(usage["output_tokens"]))
+            if min(used.input_tokens, used.output_tokens, used.cached_tokens) < 0                     or used.cached_tokens > used.input_tokens:
+                used = None   # counts no provider could mean: never let them lower the ledger
         try:
             text = "".join(part.get("text", "") for item in answer.get("output") or []
                            if item.get("type") == "message"

@@ -381,6 +381,19 @@ class EndToEnd(Case):
         tube = providers.YouTubeVideos(keys["YOUTUBE_API_KEY"], lambda *a: (200, b'{"items": "x"}'))
         self.assertEqual(tube.lookup([vid(1)]), {})
 
+        # usage the provider could not mean (negative, more cached than input) counts as not reported, and an
+        # answer that came back but is unreadable may have been billed
+        def answer(usage):
+            return lambda *a: (200, json.dumps({"usage": usage, "output": []}).encode())
+
+        for usage in ({"input_tokens": -5, "output_tokens": 5}, {"input_tokens": 10, "output_tokens": -1},
+                      {"input_tokens": 10, "output_tokens": 5, "input_tokens_details": {"cached_tokens": 10**9}}):
+            with self.subTest(usage=usage):
+                self.assertIsNone(providers.OpenAIModel(key, answer(usage)).call("s", {}, {"instrucciones": "i"}, 9)[1])
+        with self.assertRaises(ProviderError) as caught:
+            providers.OpenAIModel(key, lambda *a: (200, b"<html>")).call("s", {}, {"instrucciones": "i"}, 9)
+        self.assertTrue(caught.exception.maybe_billed)
+
         stdout = io.StringIO()
         code = cli.main(["run", "T04", "--out", self.out, "--budget-usd", "1"], env={}, transport=transport,
                         stdout=stdout, link_checker=FakeLinks())
