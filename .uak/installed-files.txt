@@ -19,6 +19,7 @@
 .claude/commands/uak-spec.md
 .claude/commands/uak-start.md
 .claude/settings.json
+.claude/settings.json.uak-new
 .claude/skills/frontend-design/LICENSE.txt
 .claude/skills/frontend-design/SKILL.md
 .claude/skills/karpathy-guidelines/NOTICE.md
@@ -104,6 +105,7 @@
 .uak/bin/lib/net.sh
 .uak/bin/lib/plan.sh
 .uak/bin/lib/planning.py
+.uak/bin/lib/regions.py
 .uak/bin/lib/review-merge.sh
 .uak/bin/lib/security.sh
 .uak/bin/lib/setup.html
