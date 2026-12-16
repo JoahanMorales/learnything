@@ -25,8 +25,8 @@ been run on any of these pages when the sample was fixed.
 
 **Quote fragments.** For each check page, the text between « » in `chequeo.vio` of the steps that cite it, 12
 characters or more. The agent wrote `vio` by hand, so some fragments are paraphrases that no reader can find; the
-measure is comparative (same fragments for every tool), not an absolute accuracy. 16 of the 30 pages have fragments
-(53 fragments).
+measure is comparative (same fragments for every tool), not an absolute accuracy. 17 of the 30 pages have fragments
+(55 fragments).
 
 ## What runs
 Readers (network), one attempt per URL each, sequential, at least 2 s between requests to one host:
