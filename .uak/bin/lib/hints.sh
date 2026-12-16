@@ -5,6 +5,24 @@ unknown_hint() {
     owners) printf ' Owners are in the file .uak/OWNERS.md (uak lint checks them).'; return;;
     agents) printf ' Who holds what: bash .uak/bin/uak status (claims and identities); the team on one page: bash .uak/bin/uak dash.'; return;;
     kit-hashes|kit_hashes) printf ' That is a script of the kit repository: python3 scripts/kit_hashes.py.'; return;;
+    cli) printf ' There is no cli command: bash .uak/bin/uak help lists the commands.'; return;;
+  esac
+  # UAK-263: a script of .uak/bin that is not a uak command (wt, smoke, q, ...) runs on its own. Read from the disk, so a
+  # script added later is found: a file of this folder whose first line is a bash shebang, except the engine (in any case: a
+  # disk that ignores case answers `-f .uak/bin/UAK`), the three the harness calls and nobody types (hook, cap, statusline),
+  # and a library of the registry (a file named in column 4 of a row that is not run by itself). UAK-299: the name is
+  # compared with its case against the folder's own listing (a glob, no process), never by asking the disk whether it exists.
+  case "$CMD" in
+    ''|[Uu][Aa][Kk]|hook|cap|statusline|uak-mcp|*[!A-Za-z0-9_-]*) ;;
+    *) local f= listed=
+       for f in "$UAK_BIN"/*; do [ "${f##*/}" != "$CMD" ] || { listed=1; break; }; done
+       if [ -n "$listed" ] && [ -f "$UAK_BIN/$CMD" ] && ! awk -F'\t' -v c="$CMD" '$1 !~ /^#/ && $4 == c && $2 != "exec" { f = 1 } END { exit !f }' "$UAK_BIN/lib/commands.tsv" 2>/dev/null; then
+         local first=
+         IFS= read -r first < "$UAK_BIN/$CMD" || :
+         case "$first" in "#!/usr/bin/env bash"*|"#!/bin/bash"*|"#!/usr/bin/bash"*)
+           printf ' %s is a script of its own, not a uak command: bash .uak/bin/%s with the words you gave after it.' "$CMD" "$CMD"; return;;
+         esac
+       fi;;
   esac
   awk -F'\t' -v c="$CMD" '
     function lev(a, b,   i, j, la, lb, d, x, y, z) {
@@ -21,21 +39,32 @@ unknown_hint() {
     END { if (name != "" && best <= 2) printf " Did you mean: %s", name }' "$UAK_BIN/lib/commands.tsv" 2>/dev/null
 }
 unexpected_arg() { # a word where a flag or nothing goes: the base message, then the spelling that works
-  local hint= v=
+  local hint= v= shown= u= ok='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 ._:/=#,@+~-'
+  # UAK-299: what the person typed is untrusted. It is shown cleaned (a character outside the list is one ?) and cut at 60,
+  # with no process (bash only), and it is never put in a command the person is told to paste (but a SHA, which is hex).
+  shown=${opt:0:200}; shown=${shown//[!$ok]/?}   # kit-lint: ok (cut at 200 characters on the line before)
+  [ "${#opt}" -le 60 ] || shown="${shown:0:60}... (cut at 60)"
   case "$CMD:$opt" in
     review:--approve|review:--reject) v=${opt#--}; [ "$v" != reject ] || v="reject --cause CAUSE"; hint=" The verdict is a flag value: bash .uak/bin/uak review ${ID:-ID} --sha SHA --verdict $v";;
     review:*|status:*)
       case "$opt" in *[!0-9a-f]*|'') ;; *) if [ "${#opt}" -ge 7 ] && [ "${#opt}" -le 40 ]; then
         if [ "$CMD" = review ]; then hint=" A SHA needs its flag: bash .uak/bin/uak review ${ID:-ID} --sha $opt --verdict approve|reject"
         else hint=" status takes no SHA; a verdict names its SHA with a flag: bash .uak/bin/uak review ${ID:-ID} --sha $opt --verdict approve|reject"; fi; fi;; esac;;
-    merge:*) hint=" merge takes only the task ID (bash .uak/bin/uak merge ${ID:-ID}); a reviewer name goes to done: --reviewer $opt";;
+    merge:*) hint=" merge takes only the task ID (bash .uak/bin/uak merge ${ID:-ID})."
+      # a bare word that could be an identity (the case test_cli_spelling_hints pins) keeps its pointer; a flag or anything else gets none
+      case "$opt" in -*|*[!A-Za-z0-9_.-]*) ;; *) [ "${#opt}" -gt 40 ] || hint="${hint%.}; a reviewer name goes to done: --reviewer $opt";; esac;;
   esac
-  die "Unexpected argument: $opt (quote multi-word values: --flag \"two words\").$hint"
+  case "$opt" in
+    -?*) # a flag the command does not have: its usage line says which it has (a bare word keeps the quoting hint)
+      u=$(usage | grep -E "^$CMD( |\$)" | head -n 1); u=${u%%   *}  # the usage line ends where the registry's description starts
+      die "Unexpected argument: $shown. $shown is not a flag of $CMD; usage: $u (bash .uak/bin/uak $CMD --help prints it).$hint";;
+  esac
+  die "Unexpected argument: $shown (quote multi-word values: --flag \"two words\").$hint"
 }
 # UAK-203: a generated file among the conflicts of a task the gate sent to the human anyway: the three commands that
 # resolve it on the branch (merge the base, run the base's COMMAND, commit). $1: lines "PATH<TAB>COMMAND".
 generated_conflict_hint() {
-  local line
+  local line=
   while IFS= read -r line; do
     [ -n "$line" ] || continue
     say "HUMAN: ${line%%$'\t'*} is generated and conflicts with $BASE: git fetch origin && git merge --no-edit origin/$BASE; ${line#*$'\t'}; git add ${line%%$'\t'*} && git commit --no-edit"
@@ -46,7 +75,7 @@ EOF2
 # UAK-210: a Markdown file whose conflict lies only in rows the task holds, in a task the gate sent to the human for
 # another reason: the commands that resolve it on the branch. $1: the paths, one a line.
 row_conflict_hint() {
-  local p
+  local p=
   while IFS= read -r p; do
     [ -n "$p" ] || continue
     say "HUMAN: $p conflicts with $BASE only in rows: git fetch origin && git merge --no-edit origin/$BASE; keep both sides' rows in $p; git add $p && git commit --no-edit"
@@ -176,4 +205,35 @@ plan_scope_hints() { # $1 the plan file
     }
     END { flush() }
   ' "$1" 2>/dev/null | while IFS= read -r line; do say "$line"; done
+}
+# UAK-232: an event written with no harness or no model (coord_who found neither the variables nor the hook's files) says
+# so once per task and identity, on stderr (stdout stays as it was), and refuses nothing. Remembered in a file of this
+# worktree's git dir (uak-told-TASK-AGENT: not shared, no push; a fresh clone says it once more). Builtins only.
+# When that file cannot be written (read-only git dir, no git dir, a path that is not usable) the line may repeat on
+# every event, but no shell error is printed and the command never fails because of it.
+# coord_rej (set by coord_who) names what was given and not accepted because of its characters.
+who_hint() {
+  local miss= f= w= v= keep=
+  for w in harness model; do
+    case "$w:$coord_harness:$coord_model" in harness:unknown:*|model:*:unknown) ;; *) continue;; esac
+    case " ${coord_rej:-} " in
+      *" $w "*) w="$w (given, not accepted: only letters, digits and . _ : / - are allowed)";;
+      # UAK-275: a value read from a file (planted, or written by hand) is said with the file and shown cleaned, as an
+      # identity is: every byte outside the list as ?, cut at 40. One that looks like a key is never shown.
+      *" $w:file "*) v=; { IFS= read -r v < "$coord_gd/uak-$w"; } 2> /dev/null || :
+        v=${v%$'\r'}; v=$(printf '%s' "$v" | LC_ALL=C tr -c 'A-Za-z0-9 ._:/-' '?')  # CRLF: a file written on Windows
+        [ "${#v}" -le 40 ] && v="\"$v\"" || v="\"${v:0:40}...\" (cut at 40)"
+        w="$w (read from $coord_gd/uak-$w, not accepted: $v; only letters, digits and . _ : / - are allowed, any other character is shown as ?; delete that file)";;
+      *" $w:secret "*) w="$w (read from $coord_gd/uak-$w, not accepted: it looks like a secret, so it is not shown; delete that file)";;
+    esac
+    miss=${miss:+$miss and }$w
+  done
+  case "$ID$AGENT" in *[!A-Za-z0-9_.-]*) ;; *) [ -z "${coord_gd:-}" ] || f=$coord_gd/uak-told-$ID-$AGENT;; esac
+  if [ -n "$f" ]; then
+    [ ! -e "$f" ] || return 0
+    { : > "$f"; } 2>/dev/null || :
+  fi
+  # UAK-275: a task worktree (coord_keep, set by coord_who) keeps what a command gives; the main checkout keeps nothing.
+  [ -z "${coord_keep:-}" ] || keep=" A task worktree made by wt new keeps an accepted value from the first command that gives it, for every later command there; a command never replaces a value already kept."
+  printf 'uak: %s of %s not recorded: events say unknown. Give them on the command, which always works: UAK_HARNESS=NAME UAK_MODEL=NAME bash .uak/bin/uak ... The harness session hook saves them only when the harness itself starts the session (it reads the model from what the harness sends it), so an agent started by another agent must be given them by the one that starts it.%s Nothing was refused.\n' "$miss" "$AGENT" "$keep" >&2
 }

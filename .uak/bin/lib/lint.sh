@@ -4,7 +4,7 @@
 # DESIGN.md filled from its template, and every UI task names its recipe and hero. Why (Hacktoberfest): the lock had a
 # 15 px body and no screen table, and ten screens copied the one locked screen.
 lint_design() {
-  local d ui id tp
+  local d= ui= id= tp= rc=
   for d in "$ROOT/web/DESIGN.md" "$ROOT/DESIGN.md"; do
     [ -f "$d" ] || continue
     if grep -q '`<[^`]*>`' "$d"; then
@@ -18,19 +18,30 @@ lint_design() {
   else ui=$(uak_cfg "$ROOT/.uak/PROJECT.md" UI-Paths); fi
   [ -n "$ui" ] && [ "$ui" != - ] || return 0
   normalize_paths "$ui" > "$TXROOT/lint-ui" 2>/dev/null || return 0
-  for id in $(awk '/^## [A-Z][A-Z0-9]*-[0-9]/ {print $2}' "$BACKLOG"); do
-    tp=$(ID=$id task_field Paths)
+  # One pass (UAK-319; task_field and an awk for the recipe ran once per task), read as task_field reads: three lines per task
+  # in the order of the headings: the ID, its Paths, 1 when its section (any section of that ID) says "Recipe:", else 0.
+  awk '
+    /^## / { cur = $2; seen = 1 }
+    /^## [A-Z][A-Z0-9]*-[0-9]/ { order[++n] = $2 }
+    seen {
+      s = $0; gsub(/\*\*/, "", s); sub(/^[[:space:]]*-[[:space:]]*/, "", s); sub(/^[[:space:]]*/, "", s)
+      if (!(cur in done) && index(s, "Paths:") == 1) { sub(/^[^:]*:[[:space:]]*/, "", s); v[cur] = s; done[cur] = 1 }
+      if ($0 ~ /Recipe:/) rec[cur] = 1
+    }
+    END { for (i = 1; i <= n; i++) print order[i] "\n" v[order[i]] "\n" ((order[i] in rec) ? 1 : 0) }
+  ' "$BACKLOG" > "$TXROOT/lint-design"
+  while IFS= read -r id <&3 && IFS= read -r tp <&3 && IFS= read -r rc <&3; do
     case "$tp" in *DESIGN.md*|*design-lock*) continue;; esac
     normalize_paths "$tp" > "$TXROOT/lint-tp" 2>/dev/null || continue
     overlaps "$TXROOT/lint-tp" "$TXROOT/lint-ui" || continue
-    awk -v id="$id" '/^## / { on = ($2 == id) } on && /Recipe:/ { f = 1 } END { exit !f }' "$BACKLOG" ||
+    [ "$rc" = 1 ] ||
       say "LINT WARNING: $id writes UI but names no recipe: add to its Acceptance \"Recipe: <map + panel | dashboard | detail | flow | list> · Hero: <element>\" (web/DESIGN.md, ## Screens)." >&2
-  done
+  done 3< "$TXROOT/lint-design"
 }
 # A Verify bash cannot parse is red at the gate whatever the code does; prints bash's error. Why (HackADA): an
 # unbalanced quote in a published Verify sent an approved PR to the human queue as "unexpected end of file".
 verify_parse_error() {
-  local v err
+  local v= err=
   v=$(printf '%s\n' "$1" | sed 's/^`//;s/`$//')
   err=$(bash -n -c "$v" 2>&1) && return 1
   # No `| head -n 1`: under pipefail the printf of a two-line error took SIGPIPE when head exited first, the function
@@ -44,31 +55,59 @@ verify_parse_error() {
 verify_negates_rg() { printf '%s\n' "$1" | grep -Eq '(^|[;&|(`'"'"'"[:space:]])![[:space:]]+rg([[:space:]]|$)'; }
 lint_verify_syntax() {
   [ -s "$BACKLOG" ] || return 0
-  local id v e
-  for id in $(awk '/^## [A-Z][A-Z0-9]*-[0-9]/ {print $2}' "$BACKLOG"); do
-    v=$(ID=$id task_field Verify); [ -n "$v" ] || continue
+  local id= v= e=
+  # One pass over the backlog (UAK-268): task_field once per task read it whole each time, and on Git Bash a process costs
+  # about six times what it costs on Linux. Same reading as task_field (first "Verify:" of a section; a repeated ID is
+  # listed, and read, as many times as it appears). Two lines per task: the ID, its Verify; a task without one is skipped.
+  awk '
+    /^## / { cur = $2; seen = 1 }
+    /^## [A-Z][A-Z0-9]*-[0-9]/ { order[++n] = $2 }
+    seen {
+      s = $0; gsub(/\*\*/, "", s); sub(/^[[:space:]]*-[[:space:]]*/, "", s); sub(/^[[:space:]]*/, "", s)
+      if (!(cur in done) && index(s, "Verify:") == 1) { sub(/^[^:]*:[[:space:]]*/, "", s); v[cur] = s; done[cur] = 1 }
+    }
+    END { for (i = 1; i <= n; i++) if (v[order[i]] != "") print order[i] "\n" v[order[i]] }
+  ' "$BACKLOG" > "$TXROOT/lint-verify"
+  while IFS= read -r id <&3 && IFS= read -r v <&3; do
     if e=$(verify_parse_error "$v"); then
       say "LINT: $id's Verify does not parse ($e): check its quotes; the merge gate runs it with bash -c (uak plan FILE --amend)." >&2
       LINT_ERRORS=$((LINT_ERRORS + 1))
     fi
     ! verify_negates_rg "$v" ||
       say "LINT WARNING: $id's Verify negates rg: where rg is missing (Git Bash on Windows), \`! rg …\` passes for any code. Use \`! grep -rniE …\`." >&2
-  done
+  done 3< "$TXROOT/lint-verify"
 }
 # A feature or bug task lists its behaviors as test names: the shortest spec an agent can be given, and done checks
 # each exists. Why (v5.10, test-first): "validate stock and do not charge if it fails" is ambiguous; a test name that
 # says what goes in, what comes out and what must not happen is not.
 lint_tests_named() {
   [ -s "$BACKLOG" ] || return 0
-  local id t policy
+  local id= t= tf= tests= policy=
   policy=$(uak_cfg "$ROOT/.uak/PROJECT.md" Test-First)
   [ "$policy" = yes ] || return 0
-  for id in $(awk '/^## [A-Z][A-Z0-9]*-[0-9]/ {print $2}' "$BACKLOG"); do
-    t=$(ID=$id task_field Type | tr -d '`'); case "$t" in feature*|bug*) ;; *) continue;; esac
-    case "$(ID=$id task_field Test-First)" in no*|No*) continue;; esac
-    [ -n "$(ID=$id task_field Tests)" ] ||
+  # One pass (UAK-268), read as task_field reads: four lines per task: ID, Type (backticks out), Test-First, Tests.
+  awk '
+    /^## / { cur = $2; seen = 1 }
+    /^## [A-Z][A-Z0-9]*-[0-9]/ { order[++n] = $2 }
+    seen {
+      s = $0; gsub(/\*\*/, "", s); sub(/^[[:space:]]*-[[:space:]]*/, "", s); sub(/^[[:space:]]*/, "", s)
+      k = ""
+      if (index(s, "Type:") == 1) k = "T"; else if (index(s, "Test-First:") == 1) k = "F"; else if (index(s, "Tests:") == 1) k = "S"
+      if (k != "" && !((cur, k) in done)) { sub(/^[^:]*:[[:space:]]*/, "", s); val[cur, k] = s; done[cur, k] = 1 }
+    }
+    END {
+      for (i = 1; i <= n; i++) {
+        id = order[i]; t = val[id, "T"]; gsub(/`/, "", t)
+        print id "\n" t "\n" val[id, "F"] "\n" val[id, "S"]
+      }
+    }
+  ' "$BACKLOG" > "$TXROOT/lint-tests"
+  while IFS= read -r id <&3 && IFS= read -r t <&3 && IFS= read -r tf <&3 && IFS= read -r tests <&3; do
+    case "$t" in feature*|bug*) ;; *) continue;; esac
+    case "$tf" in no*|No*) continue;; esac
+    [ -n "$tests" ] ||
       say "LINT WARNING: $id ($t) lists no Tests: name its behaviors (places_order_when_stock_is_enough, does_not_charge_when_payment_fails); done checks each exists. Nothing to test first? Test-First: no (why)." >&2
-  done
+  done 3< "$TXROOT/lint-tests"
 }
 # A task whose Next step or Acceptance names a function or a file that the code map places outside its Paths will
 # need a Paths amend after the first claim. A warning, never an error; no map yet is silent; 5 warnings per task at
@@ -76,7 +115,7 @@ lint_tests_named() {
 # (an underscore or an inner capital): "claim" and "handler" in plain prose are not mentions. Why (v6.1.0 session): 4
 # of 16 tasks needed a Paths amend because the function they changed lived in another file.
 lint_paths_hint() {
-  local bl=${1:-$BACKLOG} mapdir
+  local bl=${1:-$BACKLOG} mapdir=
   [ -s "$bl" ] || return 0
   mapdir=$(git -C "$ROOT" rev-parse --absolute-git-dir 2>/dev/null)/uak-map
   [ -s "$mapdir/symbols.tsv" ] && [ -s "$mapdir/files.tsv" ] || return 0
@@ -136,36 +175,77 @@ lint_paths_hint() {
 # new: region (a read names what exists). Only a Reads that `plan` would refuse is an error; no Reads, nothing to check.
 lint_reads() {
   [ -s "$BACKLOG" ] || return 0
-  local id rd
-  for id in $(awk '/^## [A-Z][A-Z0-9]*-[0-9]/ {print $2}' "$BACKLOG"); do
-    rd=$(ID=$id task_field Reads); [ -n "$rd" ] || continue
+  local id= rd=
+  # One pass (UAK-268), read as task_field reads: two lines per task that has a Reads: the ID, its Reads.
+  awk '
+    /^## / { cur = $2; seen = 1 }
+    /^## [A-Z][A-Z0-9]*-[0-9]/ { order[++n] = $2 }
+    seen {
+      s = $0; gsub(/\*\*/, "", s); sub(/^[[:space:]]*-[[:space:]]*/, "", s); sub(/^[[:space:]]*/, "", s)
+      if (!(cur in done) && index(s, "Reads:") == 1) { sub(/^[^:]*:[[:space:]]*/, "", s); v[cur] = s; done[cur] = 1 }
+    }
+    END { for (i = 1; i <= n; i++) if (v[order[i]] != "") print order[i] "\n" v[order[i]] }
+  ' "$BACKLOG" > "$TXROOT/lint-reads-all"
+  while IFS= read -r id <&3 && IFS= read -r rd <&3; do
     if ! normalize_paths "$rd" > "$TXROOT/lint-reads" 2>/dev/null; then
       say "LINT: $id's Reads does not parse: a read is a file, a directory or PATH#NAME inside the repository." >&2; LINT_ERRORS=$((LINT_ERRORS + 1))
     elif grep -q "$(printf '\t')new:" "$TXROOT/lint-reads"; then
       say "LINT: $id's Reads names a new: region: a task reads what exists; what it creates goes in its Paths." >&2; LINT_ERRORS=$((LINT_ERRORS + 1))
     fi
-  done
+  done 3< "$TXROOT/lint-reads-all"
 }
 lint_verify_scaffold() {
   [ -s "$BACKLOG" ] || return 0
-  local id v dir need f t tp dep
-  for id in $(awk '/^## [A-Z][A-Z0-9]*-[0-9]/ {print $2}' "$BACKLOG"); do
-    v=$(ID=$id task_field Verify | tr -d '`'); dir=
+  local id= v= dir= need= f= t= dep= creators= rest=
+  # One pass (UAK-268; the task-by-task loop started a process per PAIR of tasks: 25 minutes on Git Bash with 134 tasks),
+  # read as task_field reads. $TXROOT/lint-scaffold: three lines per task that has a Verify: the ID, its Verify (backticks
+  # out), its Depends on (commas and parentheses to spaces). $TXROOT/lint-creators: "path<TAB>ID", the first two tasks, in
+  # backlog order, whose Paths list a project file (what a Verify can need): the first one that is not the task asking.
+  : > "$TXROOT/lint-creators"
+  awk -v cf="$TXROOT/lint-creators" '
+    /^## / { cur = $2; seen = 1 }
+    /^## [A-Z][A-Z0-9]*-[0-9]/ { order[++n] = $2 }
+    seen {
+      s = $0; gsub(/\*\*/, "", s); sub(/^[[:space:]]*-[[:space:]]*/, "", s); sub(/^[[:space:]]*/, "", s)
+      k = ""
+      if (index(s, "Verify:") == 1) k = "V"; else if (index(s, "Depends on:") == 1) k = "D"; else if (index(s, "Paths:") == 1) k = "P"
+      if (k != "" && !((cur, k) in done)) { sub(/^[^:]*:[[:space:]]*/, "", s); val[cur, k] = s; done[cur, k] = 1 }
+    }
+    END {
+      for (i = 1; i <= n; i++) {
+        id = order[i]; v = val[id, "V"]; gsub(/`/, "", v)
+        if (v != "") { d = val[id, "D"]; gsub(/[,()]/, " ", d); print id "\n" v "\n" d }
+        p = val[id, "P"]; gsub(/`/, "", p); m = split(p, q, ",")
+        for (j = 1; j <= m; j++) {
+          x = q[j]; sub(/^[[:space:]]+/, "", x); sub(/[[:space:]]+$/, "", x); sub(/^\.\//, "", x)
+          if (x !~ /(^|\/)(pyproject\.toml|package\.json|go\.mod|pom\.xml|Cargo\.toml)$/ || index(x, "\t")) continue
+          if (!(x in first)) { first[x] = id; print x "\t" id > cf }
+          else if (!(x in second) && id != first[x]) { second[x] = id; print x "\t" id > cf }
+        }
+      }
+    }
+  ' "$BACKLOG" > "$TXROOT/lint-scaffold"
+  creators=$(cat "$TXROOT/lint-creators"); creators=$'\n'"$creators"$'\n'
+  while IFS= read -r id <&3 && IFS= read -r v <&3 && IFS= read -r dep <&3; do
+    dir=
     case "$v" in "cd "*" && "*) dir=${v#cd }; dir=${dir%% &&*}; dir=${dir%/}/; v=${v#*&& };; esac
     case "$v" in "uv run"*|pytest*|"python -m pytest"*|"python3 -m pytest"*|"poetry run"*) need=pyproject.toml;;
       npm\ *|pnpm\ *|yarn\ *|npx\ *|bun\ *) need=package.json;; "go test"*|"go run"*|"go build"*) need=go.mod;;
       mvn*|./mvnw*) need=pom.xml;; cargo\ *) need=Cargo.toml;; *) continue;; esac
     f="$dir$need"
     git -C "$ROOT" cat-file -e "refs/remotes/$REMOTE/$BASE:$f" 2>/dev/null || [ -f "$ROOT/$f" ] && continue
-    dep=" $(ID=$id task_field 'Depends on' | tr ',()' '   ') "
-    for t in $(awk '/^## [A-Z][A-Z0-9]*-[0-9]/ {print $2}' "$BACKLOG"); do
-      [ "$t" != "$id" ] || continue
-      tp=$(ID=$t task_field Paths | tr -d '`' | tr ',' '\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//;s#^\./##')
-      printf '%s\n' "$tp" | grep -qxF -- "$f" || continue
-      case "$dep" in *" $t "*) ;; *) say "LINT WARNING: $id's Verify needs $f, which $t creates; add Depends on: $t (or its Verify runs on someone's local merge of $t)." >&2;; esac
-      break
-    done
-  done
+    dep=" $dep "
+    rest=${creators#*$'\n'"$f"$'\t'}
+    [ "$rest" != "$creators" ] || continue
+    t=${rest%%$'\n'*}
+    if [ "$t" = "$id" ]; then
+      # The task asking is the first creator: the second one answers (its line is somewhere after the first's).
+      rest=$'\n'${rest#*$'\n'}
+      [ "${rest#*$'\n'"$f"$'\t'}" != "$rest" ] || continue
+      rest=${rest#*$'\n'"$f"$'\t'}; t=${rest%%$'\n'*}
+    fi
+    case "$dep" in *" $t "*) ;; *) say "LINT WARNING: $id's Verify needs $f, which $t creates; add Depends on: $t (or its Verify runs on someone's local merge of $t)." >&2;; esac
+  done 3< "$TXROOT/lint-scaffold"
 }
 budget() {
   [ -f "$1" ] || { say "LINT: missing $1" >&2; LINT_ERRORS=$((LINT_ERRORS + 1)); return; }

@@ -23,7 +23,7 @@ check_dependencies() {
     [ "$dep_state" != CANCELLED ] || UAK_CODE=dependency-cancelled conflict "$ID depends on $dep, which is CANCELLED: it never integrates. A human drops it from Depends on: UAK_HUMAN=NAME bash .uak/bin/uak plan --amend FILE (or cancels $ID too)."
     if [ "$dep_state" = REVIEW ] && [ -z "${UAK_PROBE:-}" ] && [ -z "$AHEAD_ON" ]; then AHEAD_ON=$dep; continue; fi
     [ "$dep_state" != REVIEW ] || [ -z "$AHEAD_ON" ] || UAK_CODE=dependency-in-review conflict "$ID depends on $AHEAD_ON and $dep, both handed in (REVIEW) and not merged: a task starts on one handed-in task at a time. Take other work, or wait once: uak wait $dep --for integrated"
-    [ "$dep_state" != REVIEW ] || UAK_CODE=dependency-in-review conflict "$ID depends on $dep (REVIEW). If its PR is already merged, any agent can run: uak integrate $dep. Otherwise do not retry the claim: take other work, or wait once: uak wait $dep --for integrated"
+    [ "$dep_state" != REVIEW ] || UAK_CODE=dependency-in-review conflict "$ID depends on $dep (REVIEW). If its PR is already merged, an agent can run: uak integrate $dep when the merged commit has an approval; otherwise a human records it: UAK_HUMAN=NAME UAK_AGENT= bash .uak/bin/uak integrate $dep --reason \"…\". If it is not merged, do not retry the claim: take other work, or wait once: uak wait $dep --for integrated"
     UAK_CODE=dependency-pending conflict "$ID depends on $dep; claim it after INTEGRATED (do not retry: uak wait $dep --for integrated, once)."
   done
   [ -z "$AHEAD_ON" ] || claim_ahead_check
@@ -34,11 +34,11 @@ short7() { printf '%.7s' "$1"; }
 # absent, 0 = never ahead); one only claimed or available anywhere under it is unfinished work. Fails with AT_WHY and
 # AT_CODE, a sentence that says what to do. Reads claims and the backlog only (status runs it too).
 ahead_target() { # $1 DEP
-  local q t x st nxt lvl=1 chain=
+  local q= t= x= st= nxt= lvl=1 chain=
   AT_WHY= AT_CODE=dependency-in-review AT_TIP= AT_BRANCH=
   uak_cfg_var "${TXROOT:-/nonexistent}/coord-source" Ahead-Depth 1; AT_LIMIT=$CFG
-  case "$AT_LIMIT" in ''|*[!0-9]*) AT_WHY="$ID depends on $1 (REVIEW), and Ahead-Depth in PROJECT.md is '$AT_LIMIT', not a whole number, so no task starts on a handed-in one. Take other work, or wait once: uak wait $1 --for integrated"; return 1;; esac
-  [ "$AT_LIMIT" -gt 0 ] || { AT_WHY="$ID depends on $1 (REVIEW), and Ahead-Depth is 0 in PROJECT.md: no task starts on a handed-in one. Take other work, or wait once: uak wait $1 --for integrated"; return 1; }
+  case "$AT_LIMIT" in ''|*[!0-9]*) AT_CODE=ahead-depth AT_WHY="$ID depends on $1 (REVIEW), and Ahead-Depth in PROJECT.md is '$AT_LIMIT', not a whole number, so no task starts on a handed-in one. Take other work, or wait once: uak wait $1 --for integrated"; return 1;; esac
+  [ "$AT_LIMIT" -gt 0 ] || { AT_CODE=ahead-depth AT_WHY="$ID depends on $1 (REVIEW), and Ahead-Depth is 0 in PROJECT.md: no task starts on a handed-in one. Take other work, or wait once: uak wait $1 --for integrated"; return 1; }
   fv "$TX/tasks/$1.md" Task-Tip; AT_TIP=$FV; fv "$TX/tasks/$1.md" Branch; AT_BRANCH=$FV
   case "$AT_TIP" in ''|*[!0-9a-f]*) AT_WHY="$ID depends on $1 (REVIEW), whose record names no handed-in commit (Task-Tip: ${AT_TIP:-none}), so $ID cannot start on it. Take other work, or wait once: uak wait $1 --for integrated"; return 1;; esac
   git check-ref-format "refs/heads/$AT_BRANCH" > /dev/null 2>&1 || { AT_WHY="$ID depends on $1 (REVIEW), whose branch '$AT_BRANCH' is not a valid branch name, so $ID cannot start on it. Take other work, or wait once: uak wait $1 --for integrated"; return 1; }
@@ -58,7 +58,7 @@ ahead_target() { # $1 DEP
     [ -n "$nxt" ] || return 0
     lvl=$((lvl + 1))
     if [ "$lvl" -gt "$AT_LIMIT" ] || [ "$lvl" -gt 50 ]; then
-      AT_CODE=dependency-in-review
+      AT_CODE=ahead-depth
       AT_WHY="$ID depends on $1; $1 (REVIEW, not merged) stands on unmerged work itself: $chain. Ahead-Depth is $AT_LIMIT in PROJECT.md (1 when absent), so $ID cannot start on it. Take other work, or wait once: uak wait $1 --for integrated"
       return 1
     fi
@@ -69,7 +69,13 @@ ahead_target() { # $1 DEP
 # from that commit). A takeover whose branch holds the commit an earlier owner stood on keeps it, and the newer one is to
 # take in (Ahead-Take). Sets AHEAD_TIP (and AHEAD_PRIOR).
 claim_ahead_check() {
-  local prior rec
+  local prior= rec=
+  # A depth of digits the shell cannot hold (over 2^63 - 1) is refused as too large, before ahead_target's test reads
+  # it as 0 (UAK-233: "Ahead-Depth is 0" for 99999999999999999999).
+  uak_cfg_var "${TXROOT:-/nonexistent}/coord-source" Ahead-Depth 1
+  case "$CFG" in ''|*[!0-9]*) ;; *)
+    [ "$CFG" -ge 0 ] 2> /dev/null || UAK_CODE=ahead-depth conflict "$ID depends on $AHEAD_ON (REVIEW), and Ahead-Depth in PROJECT.md is $CFG, too large for the shell (at most 9223372036854775807; past 50 levels a deeper value changes nothing), so no task starts on a handed-in one. Set a whole number such as 1 or 2, or take other work, or wait once: uak wait $AHEAD_ON --for integrated";;
+  esac
   ahead_target "$AHEAD_ON" || UAK_CODE=$AT_CODE conflict "$AT_WHY"
   AHEAD_TIP=$AT_TIP
   git -C "$WORKTREE" merge-base --is-ancestor "$AT_TIP" HEAD 2> /dev/null && return 0
@@ -78,18 +84,18 @@ claim_ahead_check() {
     fv "$rec" Ahead-Commit; prior=$FV
     case "$prior" in ''|*[!0-9a-f]*) ;; *) git -C "$WORKTREE" merge-base --is-ancestor "$prior" HEAD 2> /dev/null && { AHEAD_PRIOR=$prior; return 0; };; esac
   fi
-  UAK_CODE=dependency-in-review conflict "$ID depends on $AHEAD_ON (REVIEW, not merged): it can start now, on $AHEAD_ON's handed-in commit $(short7 "$AT_TIP"), but $BRANCH does not contain it (made from $BASE, or from an earlier hand-in of $AHEAD_ON). Start it with: bash .uak/bin/wt new $ID (it makes the branch from that commit). If $AHEAD_ON's PR is already merged, any agent can run: uak integrate $AHEAD_ON."
+  UAK_CODE=ahead-base conflict "$ID depends on $AHEAD_ON (REVIEW, not merged): it can start now, on $AHEAD_ON's handed-in commit $(short7 "$AT_TIP"), but $BRANCH does not contain it (made from $BASE, or from an earlier hand-in of $AHEAD_ON). Start it with: bash .uak/bin/wt new $ID (it makes the branch from that commit). If $AHEAD_ON's PR is already merged, an agent can run: uak integrate $AHEAD_ON when the merged commit has an approval; otherwise a human records it: UAK_HUMAN=NAME UAK_AGENT= bash .uak/bin/uak integrate $AHEAD_ON --reason \"…\"."
 }
 # One line in the worklog of another task (a dependency's transaction writes it): $1 its record, $2 its state, $3 the text.
 ahead_log() {
-  local wl; fv "$1" Worklog; wl=$FV
+  local wl=; fv "$1" Worklog; wl=$FV
   valid_worklog "$wl" && [ -f "$TX/$wl" ] || return 0
   printf '%s\n' "- $NOW | $2 | ${AGENT:-scheduler} | $(one_line "$3")" >> "$TX/$wl"
 }
 # $ID is released or cancelled ($1: its new state): every live task standing on its handed-in commit is BLOCKED with the
 # reason, recorded, and its owner gets one message. Nothing of it can be handed in before $ID is INTEGRATED (done).
 ahead_lost() {
-  local c cid rec how why ow text nx
+  local c= cid= rec= how= why= ow= text= nx=
   how=released; [ "$1" != CANCELLED ] || how=cancelled
   for c in "$TX"/claims/*.md; do
     [ -f "$c" ] && [ "$c" != "$CLAIM" ] || continue
@@ -110,7 +116,7 @@ ahead_lost() {
 }
 # A newer handed-in commit of the dependency (Ahead-Take), merged into the task's worktree: recorded once, at the heartbeat.
 ahead_progress() { # $1 the task's worktree, on its branch; RECORD and ID set
-  local take n c="$TX/claims/$ID.md" f
+  local take= n= c="$TX/claims/$ID.md" f=
   fv "$RECORD" Ahead-Take; take=$FV
   case "$take" in ''|*[!0-9a-f]*) return 0;; esac
   git -C "$1" merge-base --is-ancestor "$take" HEAD 2> /dev/null || return 0
@@ -126,7 +132,7 @@ ahead_progress() { # $1 the task's worktree, on its branch; RECORD and ID set
 # succeeds never gets here. Why: on 2026-11-28 the whole ledger (162 tasks, 516 claim-hours) could not say how long tasks
 # waited for a file another task held.
 claim_refusal_record() { # $1 holder task ID
-  local on f line
+  local on= f= line=
   [ -z "${UAK_PROBE:-}" ] || return 0
   on=$(overlap_on "$TXROOT/paths-request" "$TXROOT/other-paths"); on=${on#*$'\t'}
   if [ -z "$on" ]; then # whole paths: the first path of the holder this task's paths touch
@@ -182,7 +188,7 @@ check_collisions() {
       # UAK-160 (kit-a1) on setup.py#run_action". A whole-path overlap keeps today's sentence word for word.
       # The way out (UAK-226) follows the first line, which stays as it was: what the holder changed so far, whether it is
       # handed in, the Paths that would not wait. A probe of `uak next` says none of it and fetches nothing.
-      local on way= nl=$'\n'; on=$(overlap_on "$TXROOT/paths-request" "$TXROOT/other-paths")
+      local on= way= nl=$'\n'; on=$(overlap_on "$TXROOT/paths-request" "$TXROOT/other-paths")
       [ -n "${UAK_PROBE:-}" ] || way=$(claim_way_out "$other" 2>/dev/null)
       [ -z "$on" ] || UAK_CODE=overlap conflict "$ID overlaps $(field "$other" ID) ($(field "$other" Owner)) on ${on#*$'\t'}; pick another task, or wait once: uak wait $(field "$other" ID) --for free ${on%%$'\t'*} (retrying the claim changes nothing).${way:+$nl$way}"
       # Why (Hacktoberfest): one agent retried "overlaps HACK-028" and "depends on HACK-028" 14 times in 40 min.
@@ -194,7 +200,7 @@ check_collisions() {
 # the last one, uncommitted files. The next owner sees them even when nobody checkpointed. Why (MLB hackathon): 74
 # checkpoints for 130 claims, 43 lease recoveries, and a summary that said what the task was, not where it stood.
 task_progress() {
-  local wt base n last dirty
+  local wt= base= n= last= dirty=
   wt=$(field "$RECORD" Worktree); [ -d "$wt" ] && same_repo_worktree "$wt" || wt=$ROOT
   [ "$(git -C "$wt" symbolic-ref --short HEAD 2>/dev/null)" = "$(field "$RECORD" Branch)" ] || return 0
   base=$(field "$RECORD" Task-Base)
@@ -203,7 +209,7 @@ task_progress() {
   dirty=$(git -C "$wt" status --porcelain 2>/dev/null | grep -vc '^??' || true)
   put "$RECORD" Progress "$n commit(s) since the claim · last: ${last:--} · $dirty uncommitted tracked file(s) · at $NOW"
   # When the work last moved (a new HEAD, or a different set of uncommitted files): stall detection reads it.
-  local head; head="$(git -C "$wt" rev-parse --short HEAD 2>/dev/null)/$(git -C "$wt" status --porcelain 2>/dev/null | cksum | awk '{print $1}')"
+  local head=; head="$(git -C "$wt" rev-parse --short HEAD 2>/dev/null)/$(git -C "$wt" status --porcelain 2>/dev/null | cksum | awk '{print $1}')"
   if [ "$(field "$RECORD" Progress-Head)" != "$head" ]; then put "$RECORD" Progress-Head "$head"; put "$RECORD" Progress-Changed "$NOW"; fi
   ahead_progress "$wt"
 }
@@ -211,7 +217,7 @@ task_progress() {
 # Prints "minutes" or nothing. Why (MLB hackathon): 43 lease recoveries; Addy Osmani's orchestra notes: kill and
 # reassign an agent stuck three iterations on one error instead of letting it spin.
 task_stalled() { # $1 record file
-  local ch lim; [ "$(field "$1" State)" = CLAIMED ] || return 0
+  local ch= lim=; [ "$(field "$1" State)" = CLAIMED ] || return 0
   ch=$(field "$1" Progress-Changed); case "$ch" in ''|*[!0-9]*) return 0;; esac
   lim=$(coord_config Stall-Seconds 5400 2>/dev/null); case "$lim" in ''|*[!0-9]*) lim=5400;; esac
   [ $((NOW - ch)) -ge "$lim" ] || return 0
@@ -219,13 +225,13 @@ task_stalled() { # $1 record file
 }
 # A path from claims (Worktree:) is used only when it is a checkout of this same repository on this machine.
 same_repo_worktree() {
-  local a b
+  local a= b=
   a=$(cd "$1" 2>/dev/null && cd "$(git rev-parse --git-common-dir 2>/dev/null)" 2>/dev/null && pwd -P) || return 1
   b=$(cd "$ROOT" && cd "$(git rev-parse --git-common-dir)" 2>/dev/null && pwd -P) || return 1
   [ -n "$a" ] && [ "$a" = "$b" ]
 }
 released_from_me() {
-  local by
+  local by=
   [ ! -f "$CLAIM" ] && [ -f "$RECORD" ] && [ "$(field "$RECORD" Owner)" = "$AGENT" ] || return 0
   by=$(field "$RECORD" Released-By)
   [ -z "$by" ] || [ "$by" = "$AGENT" ] ||
@@ -236,7 +242,7 @@ released_from_me() {
 # SessionEnd hooks run it. Why (MLB hackathon): sessions closed without a handoff (5 handoffs, 14 releases for 130
 # claims), and their identities kept getting reviews for hours.
 away_mutate() {
-  local c n=0
+  local c= n=0
   mkdir -p "$TX/meta/agents"
   [ -f "$TX/meta/agents/$AGENT.md" ] || printf '%s\n' "# $AGENT" "Agent: $AGENT" "Started: $NOW" > "$TX/meta/agents/$AGENT.md"
   for c in "$TX"/claims/*.md; do
@@ -253,13 +259,13 @@ away_mutate() {
 # Why (MLB hackathon): the tasks of three abandoned identities were redistributed by messages ("you take 033, I
 # take 020"), then each one needed release --expired with a read token and a new claim.
 handover_mutate() {
-  local owner until c wt
+  local owner= until= c= wt=
   [ -f "$CLAIM" ] && [ -f "$RECORD" ] || conflict "$ID has no claim to hand over."
   owner=$(field "$CLAIM" Owner); until=$(field "$CLAIM" Lease-Until); case "$until" in ''|*[!0-9]*) until=0;; esac
   [ "$DONE_TO" != "$owner" ] || conflict "$ID already belongs to $DONE_TO."
   # Also another identity of the same human once the owner has been offline for 1 h (or closed its session, uak away): a human's closed session must
   # not strand its task in review (MLB: verdicts and requests reached closed identities while the same human ran a live one).
-  local seen_o; seen_o=$(msg_seen "$owner")
+  local seen_o=; seen_o=$(msg_seen "$owner")
   [ "$owner" = "$AGENT" ] || [ -n "$HUMAN" ] || [ "$NOW" -ge "$until" ] ||
     { [ "${owner%-*}" = "${AGENT%-*}" ] && { [ $((NOW - seen_o)) -ge 3600 ] || msg_away "$owner"; }; } ||
     UAK_CODE=lease-active conflict "$ID belongs to $owner with a live lease: only $owner, a human (UAK_HUMAN) or another identity of the same human after 1 h offline can hand it over."
@@ -293,7 +299,7 @@ handover_mutate() {
   msg_append "agent:$DONE_TO" request "$ID" "$ID is yours now (from $owner): branch $(field "$RECORD" Branch), worktree $wt. Read uak status --task $ID --summary and continue its Next. Another machine: git fetch origin && git worktree add <dir> $(field "$RECORD" Branch), then write UAK_AGENT=$DONE_TO and UAK_TASK=$ID in <dir>/.uak-env."
 }
 handover_env_apply() {
-  local f wt=$HANDOVER_ENV_WT
+  local f= wt=$HANDOVER_ENV_WT
   [ -n "$wt" ] && [ -d "$wt" ] || return 0
   # Only a worktree of this repository: the path comes from claims.
   same_repo_worktree "$wt" || return 0
@@ -308,7 +314,7 @@ handover_env_apply() {
 # Why (MLB hackathon): three identities of one human had no session left, got 15 rotation reviews, and a human had to tell
 # every agent by message that they "no longer exist".
 retire_mutate() {
-  local who c
+  local who= c=
   mkdir -p "$TX/meta/retired"
   for who in $RETIRE_NAMES; do
     [ "$who" = "$AGENT" ] || [ -n "$HUMAN" ] || conflict "Retiring $who needs its human: UAK_HUMAN=NAME uak retire $who (or $who retires itself)."
@@ -325,9 +331,9 @@ retire_mutate() {
 # Paths, so it gets a claim, a review and a merge. Why (MLB hackathon): 3 follow-up PRs of integrated tasks
 # went around the kit; `uak review` refused them ("already INTEGRATED") and one was approved only by message.
 followup_mutate() {
-  local parent=$ID prefix n paths verify freeze
+  local parent=$ID prefix= n= paths= verify= freeze=
   RECORD=$(task_file)
-  local st; st=$(field "$RECORD" State); st=${st:-AVAILABLE}
+  local st=; st=$(field "$RECORD" State); st=${st:-AVAILABLE}
   [ "$st" = INTEGRATED ] || conflict "$parent is $st, not INTEGRATED: keep working on it, or push to its branch and run done again."
   [ "$(coord_source_field Plan-Channel main)" = claims ] ||
     conflict "Plan-Channel is not claims in .uak/PROJECT.md: add the follow-up task to TASKS.md by PR."
@@ -484,7 +490,7 @@ handoff_mutate() {
 }
 # Before the transaction: the worktree is a real, separate worktree of this repository, on the branch claimed.
 claim_args_check() {
-  [ -n "$BRANCH" ] && [ -n "$WORKTREE" ] || die "claim needs --branch and --worktree."
+  [ -n "$BRANCH" ] && [ -n "$WORKTREE" ] || die "claim needs --branch and --worktree. A task is started with bash .uak/bin/wt new ${ID:-ID} (it creates both and claims the task)."
   git check-ref-format --branch "$BRANCH" > /dev/null 2>&1 || die "Invalid branch."
   WORKTREE=$(cd "$WORKTREE" 2>/dev/null && pwd -P) || die "Worktree does not exist."
   primary=$(git -C "$ROOT" worktree list --porcelain | sed -n 's/^worktree //p' | head -n 1)

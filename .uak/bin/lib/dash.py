@@ -71,10 +71,13 @@ def git(*args, cwd=None, check=True):
 
 def fields(text):
     out = {}
-    for line in text.splitlines():
+    # A line ends at a newline only, as in the shell readers (core.sh `field`): splitlines() also ends it at a form feed,
+    # a vertical tab, 0x1c-0x1e, 0x85, U+2028 and U+2029, and a record could then show one count here and another there
+    # (UAK-290). Every caller reads through `read`, which already removes the carriage returns.
+    for line in text.split("\n"):
         m = re.match(r"^([A-Za-z][A-Za-z0-9-]*): (.*)$", line)
         if m and m.group(1) not in out:
-            out[m.group(1)] = m.group(2).strip()
+            out[m.group(1)] = m.group(2).strip(" \t")
     return out
 
 
@@ -220,15 +223,36 @@ def remote_slug(root):
     return forge_slug(git("config", "--get", "remote.%s.url" % remote, cwd=root, check=False).decode("utf-8", "replace"))
 
 
-def task_prs(tasks, slug=None):
-    """The open pull requests of the tasks (not INTEGRATED or CANCELLED) on GitHub, of the repository SLUG when given: [(task, number, url)]."""
+def task_prs(tasks, slug=None, other=False):
+    """What the open tasks (not INTEGRATED or CANCELLED) hold in their PR field, the ONE place that decides it (UAK-235). Three answers:
+    1. a pull request the kit reads: a GitHub pull request URL exactly `https://github.com/O/R/pull/N` (of SLUG when given), or a number
+       (`12`, `#12`; its url is "" with no SLUG). Returned as [(task, number, url)].
+    2. an address it cannot read (OTHER=True returns these tasks instead): a field that CONTAINS an address, anywhere and in any case, as the
+       page's ckIsPr reads it (`[A-Za-z][A-Za-z0-9+.-]*://` then one character that is not a blank: the characters Python's strip() removes, written out in the code), and is not answer 1: another forge,
+       another GitHub host, `http`, uppercase host or scheme, a GitHub pull request URL with `/files`, a query or a fragment, two URLs, a URL
+       followed by a note, a URL with a space (not split or stripped: the engine stored what the task handed in, and the forge is asked for
+       none of it). Answer 1 stays exact: a field with two readable pull request URLs is answer 2, never two pull requests.
+    3. none: no address in it: `-`, `none` in any case, a branch name (git refuses `:` in one), empty or blank text, `0`, `#`, `https://`
+       with nothing after it. Not returned.
+    A value that is not text: None is none, anything else is read as its text. Checks and the card's empty state both ask here."""
     out = []
     for t in tasks:
         if t.get("state") in ("INTEGRATED", "CANCELLED"):
             continue
-        m = PR_URL.match((t.get("pr") or "").strip())
-        if m and (slug is None or m.group(1).lower() == slug.lower()):
+        pr = t.get("pr")
+        # The blanks are what Python's strip() always took here (so a pull request pasted with a no-break space still counts, as before
+        # UAK-235), written out for the page to use the same: JavaScript's trim() and \S take U+FEFF as a blank and not U+0085 or U+001C..1F.
+        ws = " \t\n\r\f\v\x1c\x1d\x1e\x1f\x85\xa0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000"
+        text = ("" if pr is None else pr if isinstance(pr, str) else str(pr)).strip(ws)
+        m = PR_URL.fullmatch(text)
+        n = None if m else re.fullmatch(r"#?([1-9][0-9]{0,8})", text)
+        if other:
+            if not m and not n and re.search("[A-Za-z][A-Za-z0-9+.-]*://[^" + re.escape(ws) + "]", text):
+                out.append(t)
+        elif m and (slug is None or m.group(1).lower() == slug.lower()):
             out.append((t, int(m.group(2)), m.group(0)))
+        elif n:
+            out.append((t, int(n.group(1)), "https://github.com/%s/pull/%s" % (slug, n.group(1)) if slug else ""))
     return out
 
 
@@ -399,9 +423,8 @@ def checks_refresh(out, tasks, slug, now=None):
     which case the answer kept in OUT/checks.json is shown. No forge, no tool, no open pull request: nothing is asked."""
     now = int(time.time()) if now is None else now
     gh_prs = task_prs(tasks)
-    if not gh_prs:
-        any_pr = any((t.get("pr") or "").strip() and t.get("state") not in ("INTEGRATED", "CANCELLED") for t in tasks)
-        return checks_data(tasks, "no_forge" if any_pr else "no_prs", slug=slug)
+    if not gh_prs:   # only none (no_prs), or some address the kit cannot read (no_forge: the card says no open task links a pull request in this form)
+        return checks_data(tasks, "no_forge" if task_prs(tasks, other=True) else "no_prs", slug=slug)
     if not slug:
         return checks_data(tasks, "no_forge")
     if not task_prs(tasks, slug):
@@ -965,14 +988,30 @@ def build(c, backlog_text, repo, root=None):
 
     decisions = [{"t": num(p[0]), "kind": p[1] if len(p) > 1 else "", "who": p[2] if len(p) > 2 else "", "text": " | ".join(p[3:])}
                  for p in rows(read(c / "DECISIONS.md")) if p and p[0].isdigit()]
+    # UAK-320: a lesson is text from a person or an agent: read as bytes (a bad byte stays one, never U+FFFD), a record is one "\n"
+    # line (not what str.splitlines() calls one: U+2028 and 0x1C..0x1E would cut it), and every field passes the one cleaner once,
+    # here (lib/untrusted.py). The epoch is a number (num: 0 when it is not one), so it needs no clean.
+    untrusted = ask_module("untrusted", "untrusted.py")
     lessons, gone = [], set()
-    for p in rows(read(c / "memory/LESSONS.md"), 6):
+    try:
+        lesson_text = (c / "memory/LESSONS.md").read_bytes().decode("utf-8", "surrogateescape")
+    except OSError:
+        lesson_text = ""
+    for line in lesson_text.split("\n"):
+        line = line[:-1] if line.endswith("\r") else line   # a CRLF record: the CR is the line's end, not the text's
+        if not line.startswith("- "):
+            continue
+        p = line[2:].split(" | ")
+        p = p[:5] + [" | ".join(p[5:])] if len(p) > 6 else p
         if len(p) >= 6:
-            if p[5].startswith("forget #"):
-                gone.add(p[5][8:])
+            if p[5].strip().startswith("forget #"):
+                gone.add(p[5].strip()[8:])
             else:
                 lessons.append({"n": p[0], "t": num(p[1]), "agent": p[2], "task": p[3], "paths": p[4], "text": p[5]})
-    lessons = [x for x in lessons if x["n"] not in gone]
+    lessons = [x for x in lessons if x["n"].strip() not in gone]
+    for x in lessons:
+        for k in ("n", "agent", "task", "paths", "text"):
+            x[k] = untrusted.clean(x[k], 1000).strip()
 
     tokens = {"total": 0, "by_task": {}, "by_harness": {}, "by_scope": {}, "by_model": {}, "by_kind": {"input": 0, "cache_write": 0, "cache_read": 0, "output": 0}}
     for f in (c / "tokens").glob("*.md"):
@@ -2390,7 +2429,10 @@ def un_round(x):
     return int(math.floor(x + 0.5))   # the page's Math.round: halves go up
 
 
-def un_empty(why):
+def un_empty(why, tasks=None):
+    """The card's empty state. With TASKS, a data that says "no_forge" while every open task's PR is none (task_prs: no pull request, no address) says "no_prs" (UAK-235)."""
+    if tasks is not None and "(no_forge)" in why and not task_prs(tasks) and not task_prs(tasks, other=True):
+        why = why.replace("(no_forge)", "(no_prs)")
     return {"state": "empty", "why": why}
 
 
@@ -2513,7 +2555,7 @@ def un_countdown(d):
 def un_checks(d):
     c = d.get("checks") or {}
     if c.get("state") != "ok" or not c.get("prs"):
-        return un_empty("no pull request to show (%s)" % ("no_prs" if c.get("state") == "ok" else c.get("state") or "not_asked"))
+        return un_empty("no pull request to show (%s)" % ("no_prs" if c.get("state") == "ok" else c.get("state") or "not_asked"), d.get("tasks") or [])
     prs = c["prs"]
     n = {k: len([p for p in prs if p.get("state") == k]) for k in ("fail", "running", "missing")}
     return {"pull_requests": len(prs), "failing": n["fail"], "running": n["running"], "not_reported": n["missing"], "figure": n["fail"] or n["running"] or n["missing"] or len(prs)}
@@ -2933,7 +2975,7 @@ def ask_apply(root, acts, spec, who):
                 e["added"], added = added, None
             entries.append(e)
             eid += 1
-        return dict(st, layout=plan["layout"], titles=plan["titles"], log=st["log"] + entries), "ASK_APPLIED %d action%s · take each back with: bash .uak/bin/uak dash ui --undo" % (len(entries), "" if len(entries) == 1 else "s")
+        return dict(st, layout=plan["layout"], titles=plan["titles"], log=st["log"] + entries), "ASK_APPLIED %d action%s · bash .uak/bin/uak dash ui --undo takes back the last action; run it again for the one before" % (len(entries), "" if len(entries) == 1 else "s")
 
     msg, why = ui_change(root, spec_names, change)
     if why:

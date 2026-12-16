@@ -406,6 +406,8 @@ svg.idc .px { fill: hsl(var(--h) var(--idc-px-s) var(--idc-px-l)); }
 .pres.online { background: var(--good); } .pres.recent { background: var(--warning); }
 .pres.away { box-shadow: inset 0 0 0 2px var(--violet); } .pres.offline { box-shadow: inset 0 0 0 2px var(--available); }
 .pres.retired { border: 1.5px dashed var(--available); }
+.cmd.way { display: flex; margin-top: 8px; }
+.cmd.way code { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; text-overflow: clip; overflow: visible; }
 /* Board */
 .bd { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; align-items: start; }
 .bcol { min-width: 0; }
@@ -1782,10 +1784,23 @@ html.vw .agw .agrid > * { max-width: var(--cx, 300px); }
   }
   // Only the human queue is a person's job (a merge waiting for the queue is not), and reasons carry no disk path.
   function humanQueue(d) { return openHumanQueue(d.queue, d.tasks); }
+  // The "(log: …)" note goes; a text with exactly one pair of backticks around a uak command ("bash .uak/bin/uak …") keeps
+  // that command whole, a command a person pastes (UAK-261: `--path /api/queue` showed as `--path queue`); every other
+  // path keeps its last part. A path counts after any character but a letter, a digit, "_", ".", ":", "/" or "\" (after
+  // "(" or "," too), as setup.py's without_paths reads it: both give the same text. The '"' alternative changes nothing
+  // (the class takes a double quote too) and keeps one in the line, as main's had: test_setup_guide pairs the page's
+  // double quotes to find its labels, and one fewer here shifted every pair after it. The kept pair is one plain command:
+  // one holding a ; | & < > $( or a line break (quoted or not: the kit's own way-out commands hold none) reads as any
+  // text, so a pair copied from a log with a harmful tail never shows whole as the gate's way out (UAK-261, round 4).
   function noPath(text) {
-    return String(text || "").replace(/\s*\(log: [^)]*\)/g, "").replace(/(^|[\s"'=])(?:[A-Za-z]:[\\/]|\/)[^\s;,()]+/g, function (m, pre) {
-      var parts = m.slice(pre.length).replace(/[\\/]+$/, "").split(/[\\/]/); return pre + (parts[parts.length - 1] || "…");
-    });
+    var short = function (s) {
+      return s.replace(/(^|"|[^\p{L}\p{N}_.:\/\\])(?:[A-Za-z]:[\\\/]|\/)[^\s;,()]+/gu, function (m, pre) {
+        var parts = m.slice(pre.length).replace(/[\\/]+$/, "").split(/[\\/]/); return pre + (parts[parts.length - 1] || "…");
+      });
+    };
+    var t = String(text || "").replace(/\s*\(log: [^)]*\)/g, ""), seg = t.split("`");
+    if (seg.length === 3 && seg[1].indexOf("bash .uak/bin/uak ") === 0 && !/[;|&<>\n\r]|\$\(/.test(seg[1])) return short(seg[0]) + "`" + seg[1] + "`" + short(seg[2]);
+    return short(t);
   }
   function frozenNow(d) { return !!d.freeze && d.freeze <= Math.max(d.generated, Math.floor(Date.now() / 1000)); }
   function viewHeading(v, text) { v.appendChild(h("h2", { "class": "sr-only", id: "view-h", text: text })); }
@@ -1918,18 +1933,29 @@ html.vw .agw .agrid > * { max-width: var(--cx, 300px); }
         ok = who === v.name;
       }
       if (ok) { mine.push(n); return; }
-      others.push({ k: "info", i: n.i, id: n.id, other: true, t: [n.t[0], T(" waits for ") + who], text: n.text, at: n.at });
+      others.push({ k: "info", i: n.i, id: n.id, other: true, t: [n.t[0], T(" waits for ") + who], text: n.text, cmd: n.cmd, at: n.at });
     });
     return mine.concat(others);
   }
   function mineCount(d) { return needs(d).filter(function (n) { return !n.other; }).length; }
   // What needs the person, most urgent first: the title count, the rail's badge and the first block all read this one list.
   function needs(d) { return ofViewer(d, needsOfProject(d)); }
+  // The command a reason marks with one pair of backticks ("bash .uak/bin/uak …", UAK-261): taken whole from the reason, as the gate wrote
+  // it (never shortened like a path in the words), and only when it is the one such span and holds no shell syntax (as noPath reads
+  // it). The words keep every other span and lose that one; a reason with no such command, or with two, is all words.
+  function wayOut(reason) {
+    var seg = String(reason || "").replace(/\s*\(log: [^)]*\)/g, "").split("`"), at = -1, n = 0;
+    if (seg.length % 2 === 1) seg.forEach(function (s, i) { if (i % 2 === 1 && s.indexOf("bash .uak/bin/uak ") === 0 && !/[;|&<>\n\r]|\$\(/.test(s)) { at = i; n++; } });
+    if (n !== 1) return { text: noPath(reason), cmd: "" };
+    var cmd = seg[at]; seg.splice(at, 1); seg[at - 1] = seg[at - 1].replace(/\s+$/, "") + (/^[\s.,;:)]/.test(seg[at]) ? "" : " ") + seg[at].replace(/^\s+(?=[.,;:)])/, "");
+    seg.splice(at, 1);
+    return { text: noPath(seg.join("`").replace(/\s+/g, " ").trim()), cmd: cmd };
+  }
   function needsOfProject(d) {
     var out = [], g = d.generated;
     if (d.stale) out.push({ k: "warn", i: I.pause, t: [T("The remote did not answer: this is the last state this computer read.")], at: d.claims_at || 0 });
     if (frozenNow(d)) out.push({ k: "crit", i: I.hand, t: [T("Project changes are frozen. A human must authorize any new work.")] });
-    humanQueue(d).forEach(function (q) { out.push({ k: "warn", i: I.hand, id: q.task, t: [tid(q.task), T(" needs a human")], text: noPath(q.reason), at: q.at }); });
+    humanQueue(d).forEach(function (q) { var w = wayOut(q.reason); out.push({ k: "warn", i: I.hand, id: q.task, t: [tid(q.task), T(" needs a human")], text: w.text, cmd: w.cmd, at: q.at }); });
     d.offers.map(function (o) { return { task: o.task, to: o.to, owner: o.owner, since: reviewSince(o, d.tasks) }; }).sort(function (a, b) { return a.since - b.since; }).forEach(function (o) {
       var to = (o.to || []).map(function (x) { x = x.replace(/^(agent|task):/, ""); return x === "all" ? T("all") : x; }).join(", "), late = g - o.since > 3600;
       out.push({ k: late ? "crit" : "info", i: I.eye, id: o.task, t: [tid(o.task), T(" waits for review")], text: T("owner ") + o.owner + T(" · offered to ") + (to || T("all")), at: o.since });
@@ -1939,11 +1965,11 @@ html.vw .agw .agrid > * { max-width: var(--cx, 300px); }
     });
     return out;
   }
-  function copyBox(text) {
+  function copyBox(text, cls) {
     var b = h("button", { type: "button", "aria-label": T("Copy") + " " + text, title: T("Copy"), on: function () {
       try { navigator.clipboard.writeText(text).then(function () { b.title = T("Copied"); }); } catch (e) { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     } }, [icon(I.copy)]), code = h("code", { text: text, "data-no-i18n": "" });
-    return h("div", { "class": "cmd" }, [code, b]);
+    return h("div", { "class": cls ? "cmd " + cls : "cmd" }, [code, b]);
   }
   // A block of the summary is one entry of BLOCKS: a name, a title, a column, a maximum of rows and one render over the data.
   function frame(b, n, extra, body) {
@@ -1959,8 +1985,8 @@ html.vw .agw .agrid > * { max-width: var(--cx, 300px); }
     var ul = h("ul", { "class": "list need" });
     list.slice(0, max).forEach(function (n) {
       ul.appendChild(h("li", { "class": n.k === "crit" ? "hot" : "" }, [h("span", { "class": "ico" }, [icon(n.i)]),
-        h("div", {}, [h("b", {}, n.t), n.text ? h("p", { text: n.text }) : null]),
-        n.id ? h("div", { "class": "act" }, [copyBox("uak status --task " + n.id), n.at > 0 ? h("div", { "class": "when num", text: ago(n.at, g) }) : null]) : n.at > 0 ? h("span", { "class": "when num", text: ago(n.at, g) }) : null]));
+        h("div", {}, [h("b", {}, n.t), n.text ? h("p", { text: n.text }) : null, n.cmd ? copyBox(n.cmd, "way") : null]),
+        n.id ? h("div", { "class": "act" }, [n.cmd ? null : copyBox("uak status --task " + n.id), n.at > 0 ? h("div", { "class": "when num", text: ago(n.at, g) }) : null]) : n.at > 0 ? h("span", { "class": "when num", text: ago(n.at, g) }) : null]));
     });
     if (list.length > max) ul.appendChild(h("li", { "class": "mre muted", style: "padding:8px 12px", text: "+" + (list.length - max) + " " + L('more') }));
     if (!list.length) ul.appendChild(h("li", { "class": "allclear" }, [h("span", { "class": "ico" }, [icon(I.check)]), h("div", {}, [finished ? [h("b", { text: L('Everything is integrated') }), h("p", { text: p.total + T(" tasks") + ". " + L('To add work, write a plan file and run') })] : h("p", { text: T("Nothing needs you right now: no review waiting, nothing stalled, nothing for a human.") })].reduce(function (a, x) { return a.concat(x); }, [])), finished ? copyBox("bash .uak/bin/uak plan FILE") : null]));
@@ -3384,11 +3410,12 @@ html.vw .agw .agrid > * { max-width: var(--cx, 300px); }
     no_tool: () => L('The forge tool, gh, is not found on this computer. Install it from:'), no_network: () => L('No network: the forge could not be reached.')
   };
   var CK_AGAIN = () => L('The dashboard asks again when it is rebuilt, a minute after the last ask at the earliest.');
-  // A pull request is an address: a value of the PR field that is a URL (scheme://...), the only kind done.sh takes as one (--pr https://...). Every
-  // other value means the task has none: `-` (claim.sh, and done.sh outside the gate), `none` (done --pr none, NONE or None: Review-Mode: claims or
-  // a remote not on GitHub), the task's branch (done --pr BRANCH; a branch name holds no "://"), or nothing. A rule, not a list of those words.
-  function ckIsPr(v) { return /^[a-z][a-z\d+.-]*:\/\/\S+$/i.test(String(v || "").trim()); }
-  function ckElse(t) { return t.state !== "INTEGRATED" && t.state !== "CANCELLED" && ckIsPr(t.pr) && !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/[1-9]\d{0,8}$/.test(String(t.pr).trim()); }   // an address that is not PR_URL in dash.py: elsewhere, or GitHub in another form
+  // A pull request is an address: a value of the PR field that CONTAINS a URL (scheme:// then a character that is not a space, anywhere, any case),
+  // the only kind done.sh takes as one (--pr https://..., spaces and all). The rule is task_prs's in dash.py: two URLs, a URL and a note, a URL with a
+  // space hold an address. Every other value means the task has none: `-` (claim.sh, and done.sh outside the gate), `none` (done --pr none, NONE or
+  // None: Review-Mode: claims or a remote not on GitHub), the task's branch (done --pr BRANCH; git refuses ":" in a branch name), or nothing.
+  function ckIsPr(v) { return /[A-Za-z][A-Za-z0-9+.-]*:\/\/[^ \t\n\r\f\v\x1c-\x1f\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]/.test(String(v || "")); }   // the blanks written out are those of dash.py's task_prs (what Python's strip() removes): \S and trim() take U+FEFF and not U+0085 or U+001C..1F
+  function ckElse(t) { return t.state !== "INTEGRATED" && t.state !== "CANCELLED" && ckIsPr(t.pr) && !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/[1-9]\d{0,8}$/.test(String(t.pr).replace(/^[ \t\n\r\f\v\x1c-\x1f\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[ \t\n\r\f\v\x1c-\x1f\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+$/g, "")); }   // an address that is not PR_URL in dash.py: elsewhere, or GitHub in another form
   var CK_AUTH = /\bHTTP 401\b|bad credentials|gh auth login|not logged in|authenticat/i;   // the first line of gh's stderr, kept by ask_forge: a token refused, or no sign-in
   function ckEmpty(c, d) {
     var st = c.state === "ok" ? "no_prs" : c.state, why = c.why || "";
@@ -3753,7 +3780,7 @@ html.vw .agw .agrid > * { max-width: var(--cx, 300px); }
   /* agent:end */
   storyEl.addEventListener("click", function (e) { if (e.target === storyEl) closeStory(); });   // a click on the backdrop
   storyEl.addEventListener("cancel", function (e) { e.preventDefault(); closeStory(); });         // Escape
-  storyEl.addEventListener("close", function () { storyId = ""; });
+  storyEl.addEventListener("close", function () { if (storyEl.open) return; storyId = ""; });   // reopened before this event ran: keep the open task
   var tip = document.getElementById("tip");
   document.addEventListener("mouseover", function (e) {
     var el = e.target.closest ? e.target.closest("[data-tip]") : null;

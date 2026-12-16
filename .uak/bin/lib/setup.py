@@ -1146,21 +1146,29 @@ def zone_database():
     return any(os.path.isfile(os.path.join(folder, "Etc", "UTC")) for folder in ZONE_DIRS)
 
 
-def real_zone(zone):
-    """An IANA time zone this computer knows; without a zone database, one in an IANA area."""
-    if zone not in ("UTC", "GMT") and not (TIME_ZONE.fullmatch(zone) and zone.split("/")[0] in ZONE_AREAS):
+def real_zone(zone, why=None):
+    """A time zone the clock resolves on this computer: `uak clock --check ZONE` decides, the one rule (UAK-296). Of the form's shape
+    (TIME_ZONE) only; the zone is ONE argument of the program, never part of a shell string. `why`, a list, receives the clock's own
+    sentence when it refuses (and what Python's zone data does for an IANA name)."""
+    if zone in ("UTC", "GMT"):
+        return True
+    if not isinstance(zone, str) or not TIME_ZONE.fullmatch(zone):
         return False
+    clock = Path(__file__).resolve().parent.parent / "clock"
     try:
-        import zoneinfo
-        if zoneinfo.available_timezones():
-            zoneinfo.ZoneInfo(zone)
-            return True
-    except ImportError:
-        pass
-    except (ValueError, OSError, LookupError):  # ZoneInfoNotFoundError is a KeyError
+        done = subprocess.run([bash_binary(), str(clock), "--check", zone], capture_output=True, text=True, timeout=30,
+                              stdin=subprocess.DEVNULL, errors="replace")
+    except (OSError, subprocess.SubprocessError):
         return False
-    folders = [folder for folder in ZONE_DIRS if os.path.isfile(os.path.join(folder, "Etc", "UTC"))]
-    return not folders or any(os.path.isfile(os.path.join(folder, *zone.split("/"))) for folder in folders)
+    if done.returncode == 0:
+        return True
+    if why is not None:
+        said = " ".join((done.stderr or done.stdout or "").split())
+        if "/" in zone and "cannot be resolved" in said:
+            said += (" A real zone also works once Python has its zone data: pip install tzdata, then try again "
+                     "(https://docs.python.org/3/library/zoneinfo.html#data-sources).")
+        why.append(said)
+    return False
 
 
 def dated(shown, start, end, last=False):
@@ -1188,7 +1196,14 @@ def signed_line(field, name):
 
 
 SCHEDULE_TIME = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}\Z")
-TIME_ZONE = re.compile(r"(UTC|[A-Za-z]+(/[A-Za-z0-9_+-]+){1,2})\Z")
+# What can be a zone, by shape only (the clock decides whether it resolves, real_zone): an IANA name (UTC, Japan, Area/Place), or a POSIX zone of the shapes the clock
+# prints in its refusal (CST6, IST-5:30, <+03>-3, CST6CDT,M3.2.0,M11.1.0). It starts with a letter or "<" (never an option of the clock),
+# holds no space, quote or shell character, and is short.
+TIME_ZONE = re.compile(
+    r"(?=.{1,80}\Z)([A-Za-z]{2,20}(?:-[A-Za-z]{1,20})?|[A-Za-z]+(/[A-Za-z0-9_+-]+){1,2}"
+    r"|(?:[A-Za-z]{3,}|<[A-Za-z0-9+-]{3,}>)[+-]?(?:2[0-4]|1[0-9]|[0-9])(?::[0-5][0-9]){0,2}"
+    r"(?:(?:[A-Za-z]{3,}|<[A-Za-z0-9+-]{3,}>)(?:[+-]?(?:2[0-4]|1[0-9]|[0-9])(?::[0-5][0-9]){0,2})?"
+    r"(?:(?:,M(?:1[0-2]|[1-9])\.[1-5]\.[0-6](?:/[+-]?[0-9]{1,3}(?::[0-5][0-9]){0,2})?){2})?)?)\Z")
 # The IANA areas: without a zone database (Python on Windows has none unless tzdata is installed) a zone must at least
 # start with one of them (UI-021, QA round D: "Mars/Base" was accepted and a Freeze-Epoch computed).
 ZONE_AREAS = ("Africa", "America", "Antarctica", "Arctic", "Asia", "Atlantic", "Australia", "Europe", "Indian",
@@ -1411,9 +1426,22 @@ LOG_NOTE = re.compile(r"\s*\(log: [^)]*\)")
 
 
 def without_paths(text):
-    """UI-023 (B-07): a reason shown on the page names files, never where they are on someone's disk."""
+    """UI-023 (B-07): a reason shown on the page names files, never where they are on someone's disk.
+    The "(log: …)" note goes, then: a reason with exactly one pair of backticks around a uak command (text that starts
+    "bash .uak/bin/uak ") keeps that command whole, a command a person pastes (UAK-261: `--path /api/queue` showed as
+    `--path queue`); every path outside it, and every path of any other text, keeps its last part as on main. The gate
+    turns each backtick of the text it copies (a log line, the base's name) into a quote, so the pair is its own; one
+    backtick or three or ten leave no single pair and keep nothing. The kept pair is one plain command: a pair holding
+    ; | & < > $( or a line break (quoted or not; the kit's own way-out commands hold none) reads as any other text, so a
+    pair copied from a log with a harmful tail never shows whole as the gate's way out. The page's noPath
+    (pages/dash/js-03-helpers.js) reads a text the same way."""
+    def short(s):
+        return ABSOLUTE_PATH.sub(lambda m: re.split(r"[\\/]", m.group(0).rstrip("/\\"))[-1] or "…", s)
     text = LOG_NOTE.sub("", str(text or ""))
-    return ABSOLUTE_PATH.sub(lambda m: re.split(r"[\\/]", m.group(0).rstrip("/\\"))[-1] or "…", text).strip()
+    seg = text.split("`")
+    if len(seg) == 3 and seg[1].startswith("bash .uak/bin/uak ") and not re.search(r"[;|&<>\n\r]|\$\(", seg[1]):
+        return "`".join((short(seg[0]), seg[1], short(seg[2]))).strip()
+    return short(text).strip()
 
 
 # Why the merge gate handed a task to a person, as one plain sentence each (Spanish pairs in workspace.js).
@@ -1616,7 +1644,8 @@ def write_launcher(command):
     folder = Path(tempfile.mkdtemp(prefix="uak-agent-"))
     remember_launcher(folder)
     path = folder / "start.sh"
-    path.write_text(launcher_text(command), encoding="utf-8", newline="\n")
+    with open(str(path), "w", encoding="utf-8", newline="\n") as f:  # Path.write_text(newline=) is Python 3.10+
+        f.write(launcher_text(command))
     os.chmod(str(path), 0o700)
     return path
 
@@ -2110,12 +2139,21 @@ class SetupServer(ThreadingHTTPServer):
     def ask_discard(self, ask_id):
         with self.lock:
             job = self.ask_current(ask_id)
+            # An Apply got there first (this page's own cannot be: its Discard is off while it runs). The server cannot know from which page, so it says
+            # only that the change is being applied or was applied; "discarded: false" would read as "nothing happened".
+            if job.get("phase") in ("applying", "applied"):
+                running = job.get("phase") == "applying"
+                if not running:
+                    self.ask = {"phase": "idle"}
+                raise AskStale("Nothing was discarded: the change on this page is being applied right now. When it ends, "
+                               "bash .uak/bin/uak dash ui --undo takes back the last action; run it again for the one before." if running else
+                               "Nothing was discarded: the change on this page was applied. "
+                               "bash .uak/bin/uak dash ui --undo takes back the last action; run it again for the one before.")
             pid = job.get("pid") if job.get("phase") == "asking" else None
             had = job.get("phase") in ("asking", "preview", "refused", "failed")
             if job.get("phase") == "asking":
                 job["cancel"] = True
-            if job.get("phase") != "applying":
-                self.ask = {"phase": "idle"}
+            self.ask = {"phase": "idle"}
         if pid:
             kill_recorded(pid, tree=True)
         return had
@@ -2129,8 +2167,8 @@ class SetupServer(ThreadingHTTPServer):
             job["phase"] = "applying"
             target = self.target
         # The phase always leaves `applying` (review of fbba9e9: an unexpected exception left it there for good, and nothing could reset it).
-        why = ("The change stopped before it finished. Look at your dashboard: bash .uak/bin/uak dash ui --undo takes back each change "
-               "that was applied.")
+        why = ("The change stopped before it finished. Look at your dashboard: bash .uak/bin/uak dash ui --undo takes back the last action; "
+               "run it again for the one before.")
         try:
             dash = dashboard_module()
             root = project_root(target)
@@ -2139,7 +2177,7 @@ class SetupServer(ThreadingHTTPServer):
             why = "Nothing changed: %s" % redact(exc)[:300]
         except Exception as exc:  # noqa: BLE001 - unexpected: it may have stopped half-way, so it says how to check and take it back
             why = ("The change stopped before it finished (%s). Look at your dashboard: bash .uak/bin/uak dash ui --undo takes back "
-                   "each change that was applied." % redact(exc)[:300])
+                   "the last action; run it again for the one before." % redact(exc)[:300])
         finally:
             with self.lock:
                 if why:
@@ -3284,9 +3322,11 @@ class SetupHandler(BaseHTTPRequestHandler):
             raise FieldError("The event must end after it starts.", "end")
         if not TIME_ZONE.fullmatch(data["zone"]):
             raise FieldError("Choose a time zone such as America/Mexico_City or UTC.", "zone")
-        if not real_zone(data["zone"]):
-            raise FieldError("%s is not a time zone this computer knows. Choose one from the list, such as "
-                             "America/Mexico_City or UTC." % data["zone"], "zone")
+        # UAK-296: the form takes what the clock takes; when the clock refuses, its own sentence is shown (it says what to pass instead).
+        refusal = []
+        if not real_zone(data["zone"], refusal):
+            raise FieldError("The schedule could not be set: %s" % (redact(refusal[0]) if refusal else
+                             "%s is not a time zone this computer can read." % data["zone"]), "zone")
         uak = s.engine()
         root = project_root(s.target)
         # The engine computes the schedule; setup writes Freeze-Epoch itself, never through a symlinked PROJECT.md or
@@ -3298,7 +3338,9 @@ class SetupHandler(BaseHTTPRequestHandler):
         freeze = re.search(r"(?m)^freeze\s+(.+?)\s+Freeze-Epoch: (\d+)", output)
         first = re.search(r"(?m)^first claim by\s+(\S+ \S+)", output)
         if result.returncode or not freeze:
-            raise ValueError("The schedule could not be set: %s" % redact(output.strip())[-400:])
+            # UAK-250: the clock's refusal of a zone it cannot resolve says what to pass instead: show it whole, not its last 400 characters.
+            refused = "cannot be resolved on this computer" in output
+            raise ValueError("The schedule could not be set: %s" % (redact(output.strip()) if refused else redact(output.strip())[-400:]))
         # The page shows dates, in the order they happen (UI-021); "freeze"/"first_claim" stay the engine's words.
         freeze_at = dated(freeze.group(1), data["start"], data["end"], last=True)
         first_at = dated(first.group(1), data["start"], data["end"]) if first else ""

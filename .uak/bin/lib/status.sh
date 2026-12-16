@@ -7,7 +7,7 @@
 # time of the tip is what ties a failure to this tip: a failure told before the tip was pushed again does not count.
 # A later green run leaves no trace (pr-sync does not record passes), so a failure stays until the next `done`.
 review_ci_failed() {
-  local l r t from to kind task text seg name names= n=0
+  local l= r= t= from= to= kind= task= text= seg= name= names= n=0
   RS_CI= RS_CI_AT=0 RS_CI_N=0
   [ -f "$TX/$MSG_LOG" ] || return 0
   while IFS= read -r l || [ -n "$l" ]; do
@@ -35,7 +35,7 @@ review_ci_failed() {
 # Why (the human, 2026-11-21): "a veces esta en In review por horas y visualmente no sabes si hubo un rejected, esta en
 # CI o lo que sea"; v6.6: UAK-111 and UAK-114 went through a reject and several rounds under one REVIEW label.
 review_substate() {
-  local id=$1 tip rsha verdict rtime wl line t rest last_done=0 lock_who lock_sha lock_until lock_start qs reason qtime lease
+  local id=$1 tip= rsha= verdict= rtime= wl= line= t= rest= last_done=0 lock_who= lock_sha= lock_until= lock_start= qs= reason= qtime= lease=
   RS_TEXT= RS_SINCE=0 RS_ROUNDS=0 RS_REJECTS=0 RS_LATE=no
   fv "$TX/tasks/$id.md" Task-Tip; tip=$FV
   fv "$TX/tasks/$id.md" Worklog; wl=$FV
@@ -110,7 +110,7 @@ review_lease_of() {
 # the lease from the project config file $3 (the copy of PROJECT.md the board resolved from its fetch). Sourced by bin/board with
 # lib/core.sh and lib/config.sh; no clone, no fetch. Free text loses its tabs and newlines (UAK-145): the first tab ends the ID.
 board_substates() {
-  local f id
+  local f= id=
   TX=$1; NOW=$2; MSG_LOG=inbox/log.md
   review_lease_of "$3"
   for f in "$TX"/tasks/*.md; do
@@ -123,7 +123,7 @@ board_substates() {
 }
 # Who ran the task, on which harness and model, from the task-session records (UAK-118): "agent-1 codex/model-a; ...".
 review_harnesses() {
-  local d f who h m seen=
+  local d= f= who= h= m= seen=
   RS_HARNESS=
   for d in "$TX/meta/task-sessions/$1"/agent-*; do
     [ -d "$d" ] || continue
@@ -137,7 +137,7 @@ review_harnesses() {
 # now: the same READ-CHANGED / READ-UNKNOWN lines `done` prints, from this machine's checkout (its worktree when it is
 # here) after one fetch. A landed task shows what its merge recorded. Nothing at all for a task with no Reads.
 status_reads() { # $1 the state
-  local rd repo lines
+  local rd= repo= lines=
   rd=$(task_field Reads); [ -n "$rd" ] || return 0
   say "Reads: $rd"
   case "$1" in
@@ -157,7 +157,7 @@ status_reads() { # $1 the state
 # the parts another task took since (done refuses a change there), or why it keeps all of its Paths. Nothing for a task
 # that was never handed in.
 status_holds() { # $1 the state
-  local c="$TX/claims/$ID.md" nar line owner
+  local c="$TX/claims/$ID.md" nar= line= owner=
   [ -f "$c" ] || return 0
   nar=$(field "$c" Narrowed)
   if [ -z "$nar" ]; then
@@ -181,14 +181,15 @@ status_holds() { # $1 the state
 # start ahead now (`wt new` reads that line to make the branch from SHA). Claimed: what it stands on, what to take in, why
 # it is BLOCKED. In REVIEW or later: what it stood on, and that those commits are not under its review.
 status_ahead() { # $1 the state
-  local on ac st m take lost res d one= bad=
+  local on= ac= st= m= take= lost= res= d= one= bad= tip=
   case "$1" in
     AVAILABLE)
       for d in $(dep_ids "$(task_field "Depends on")"); do
         fv "$TX/tasks/$d.md" State
         case "$FV" in INTEGRATED) ;; REVIEW) [ -z "$one" ] && one=$d || bad=yes;; *) bad=yes;; esac
       done
-      [ -n "$one" ] && [ -z "$bad" ] && ahead_target "$one" || return 0
+      # Its stderr is quiet: a depth the shell cannot hold is said by the claim (claim_ahead_check), never here.
+      [ -n "$one" ] && [ -z "$bad" ] && ahead_target "$one" 2> /dev/null || return 0
       say "Starts on: $one at $AT_TIP (branch $AT_BRANCH; $one is handed in, not merged): bash .uak/bin/wt new $ID makes its branch from it; done waits for $one's merge."
       return 0;;
   esac
@@ -204,14 +205,16 @@ status_ahead() { # $1 the state
       fv "$RECORD" Ahead-Lost; lost=$FV; [ -z "$lost" ] || say "Blocked: $lost";;
     REVIEW|INTEGRATED)
       fv "$RECORD" Ahead-Result; res=$FV
-      say "Stood on: $on's handed-in commit $(short7 "$ac") ($on is $st${m:+, merged in $(short7 "$m")}): its commits are $on's and not under this review; review git diff origin/$BASE...TIP${res:+ ($res)}";;
+      # The task's own tip in the command, never the word TIP (UAK-233); with no Task-Tip on record, its branch.
+      fv "$RECORD" Task-Tip; tip=$FV; case "$tip" in ''|*[!0-9a-f]*) tip="origin/$(field "$RECORD" Branch)";; *) tip=$(short7 "$tip");; esac
+      say "Stood on: $on's handed-in commit $(short7 "$ac") ($on is $st${m:+, merged in $(short7 "$m")}): its commits are $on's and not under this review; review git diff origin/$BASE...$tip${res:+ ($res)}";;
   esac
 }
 # What `uak next` adds for the agent's live task that stands on handed-in work (UAK-227), until it is done: the new commit
 # of the dependency to take in, the base to merge once the dependency is integrated, why it is BLOCKED. A worktree of this
 # machine that already holds the commit says nothing more.
 next_ahead() {
-  local c id on st take m wt lost
+  local c= id= on= st= take= m= wt= lost=
   [ -n "$AGENT" ] || return 0
   for c in "$TX"/claims/*.md; do
     [ -f "$c" ] || continue
@@ -241,9 +244,35 @@ next_ahead() {
     fi
   done
 }
+# What an author added to its own task (UAK-279): one line from the record's `Extended: ENTRY | NAME | EPOCH | WHY` lines
+# (uak extend, UAK-278), EXT_LINE, empty when there are none. What an author typed is shown, never trusted: every control
+# byte (ESC, a CR, DEL, the C1 ones) is a ?, an entry is cut at 120 characters, a name at 60, a why at 160, and five entries
+# are shown, the rest counted. Only the shell reads it (no process), as print_task is the hot path of status; done puts the
+# same line in its message to the reviewer.
+status_extended() { # $1 the task record
+  local line= rest= e= nm= w= n=0 shown=
+  EXT_LINE=
+  [ -f "$1" ] || return 0
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in 'Extended: '*) ;; *) continue;; esac
+    n=$((n + 1)); [ "$n" -le 5 ] || continue
+    rest=${line#Extended: }
+    e=${rest%% | *}; rest=${rest#"$e"}; rest=${rest# | }
+    nm=${rest%% | *}; rest=${rest#"$nm"}; rest=${rest# | }
+    rest=${rest#*" | "}; w=$rest
+    [ "${#e}" -le 120 ] || e="${e:0:120}..."; [ "${#nm}" -le 60 ] || nm="${nm:0:60}..."; [ "${#w}" -le 160 ] || w="${w:0:160}..."
+    # kit-lint: ok (every string was cut to 163 characters at most just above)
+    e=${e//[[:cntrl:]]/?}; nm=${nm//[[:cntrl:]]/?}; w=${w//[[:cntrl:]]/?}
+    e=${e//$'\xc2'[$'\x80'-$'\x9f']/?}; nm=${nm//$'\xc2'[$'\x80'-$'\x9f']/?}; w=${w//$'\xc2'[$'\x80'-$'\x9f']/?}
+    shown="$shown${shown:+; }$e (${nm:-?}: ${w:-?})"
+  done < "$1"
+  [ "$n" -gt 0 ] || return 0
+  [ "$n" -le 5 ] || shown="$shown; and $((n - 5)) more"
+  EXT_LINE="Paths extended by the author: $shown"
+}
 print_task() {
   # Direct reads (fv), no state cache: handoff prints this inside its own transaction, after writing.
-  local away updated
+  local away= updated=
   RECORD="$TX/tasks/$ID.md"
   if [ -f "$RECORD" ]; then
     fv "$RECORD" Worklog; WL=$FV
@@ -255,7 +284,9 @@ print_task() {
     fv "$RECORD" PR; [ -z "$FV" ] || say "PR: $FV"
     fv "$RECORD" Task-Tip; [ -z "$FV" ] || say "Task-Tip: $FV"
     if [ -f "$BACKLOG" ] && awk -v id="$ID" '/^## / && $2==id {f=1} END {exit !f}' "$BACKLOG"; then
-      say "Paths: $(task_field Paths)"; say "Verify: $(task_field Verify)"
+      say "Paths: $(task_field Paths)"
+      status_extended "$RECORD"; [ -z "$EXT_LINE" ] || say "$EXT_LINE"
+      say "Verify: $(task_field Verify)"
       status_reads "$st"
       task_criteria
     fi
@@ -294,7 +325,7 @@ print_task() {
 print_status() {
   [ -z "$ID" ] || { print_task; coord_status_budget; say "$CLOCK_NOTE"; return; }
   # One awk pass loads every record (lib/state.awk); the loops below read variables, no process per field.
-  local state count id n=0 version= until expiry scope= line
+  local state= count= id= n=0 version= until= expiry= scope= line=
   state_load
   [ -z "${UAK_JSON_DATA:-}" ] || status_data
   # A CRLF checkout (Git for Windows) keeps the \r on a builtin read (UAK-014: "uak v5.11.0\r").
@@ -352,19 +383,43 @@ print_digest() {
     m=$(task_stalled "$f"); [ -n "$m" ] || continue
     say "$(field "$f" ID) | STALLED | $(field "$f" Owner) | no work moved in $m min · $(field "$f" Progress | awk -F' · ' '{print $1 " · " $2}')"
   done
+  # Work merged without a review and not yet reviewed after (UAK-290; stats, metrics and doctor count it the same way).
+  local rd_files=() rd_ids= rd_n= rd_list=
+  rd_files=("$TX"/tasks/*.md)
+  if [ -f "${rd_files[0]}" ]; then
+    rd_ids=$(LC_ALL=C awk '
+      function trim(s) { sub(/^[ \t]+/, "", s); sub(/[ \t]+$/, "", s); return s }
+      function fin(   i) {
+        if (cur == "") return
+        i = (id != "") ? id : stem
+        if (i ~ /^[A-Z][A-Z0-9]*-[0-9]+$/) d[i] = (st == "INTEGRATED" && un == "yes" && ram == "")
+      }
+      FNR == 1 { fin(); cur = FILENAME; stem = FILENAME; sub(/^.*\//, "", stem); sub(/\.md$/, "", stem); id = st = un = ram = ""; hi = hs = hu = hr = 0 }
+      { gsub(/\r/, "")
+        if (!hi && index($0, "ID: ") == 1) { hi = 1; id = trim(substr($0, 5)) }
+        else if (!hs && index($0, "State: ") == 1) { hs = 1; st = trim(substr($0, 8)) }
+        else if (!hu && index($0, "Unreviewed: ") == 1) { hu = 1; un = trim(substr($0, 13)) }
+        else if (!hr && index($0, "Reviewed-After-Merge: ") == 1) { hr = 1; ram = trim(substr($0, 23)) } }
+      END { fin(); for (i in d) if (d[i]) print i }' "${rd_files[@]}" | LC_ALL=C sort -t- -k1,1 -k2,2n -k2)
+    rd_n=$(printf '%s' "$rd_ids" | grep -c .)
+    if [ "${rd_n:-0}" -gt 0 ]; then
+      rd_list=$(printf '%s\n' "$rd_ids" | awk -v n="$rd_n" 'NR <= 5 { s = s (NR > 1 ? ", " : "") $0 } END { if (n > 5) s = s ", and " (n - 5) " more"; print s }' )
+      say "Merged without a review, not yet reviewed after: $rd_n ($rd_list)"
+    fi
+  fi
   [ ! -f "$TX/DECISIONS.md" ] || grep '^-' "$TX/DECISIONS.md" | tail -n 5
   freeze_warning
   human_msgs=$(msg_select human | tail -n 10)
   [ -z "$human_msgs" ] || { say "Agent messages for humans (last 5):"; say "$human_msgs"; }
   # Capacity: tasks waiting vs agents online and idle. The commands for it are human ones (`up`, `graph --assign`),
   # so the human's digest is where they come up. Why (MLB hackathon): `up` 0 calls, `graph --assign` 3.
-  local avail idle online
+  local avail= idle= online=
   avail=$(awk '/^## [A-Z][A-Z0-9]*-[0-9]/ {print $2}' "$BACKLOG" 2>/dev/null | while read -r t; do
     st=$(field "$TX/tasks/$t.md" State); [ -z "$st" ] || [ "$st" = AVAILABLE ] && echo "$t"; done | wc -l | tr -d ' ')
   msg_seen_all > "$TXROOT/seen"
   online=$(awk -v now="$NOW" -v p="$(msg_presence)" '$1 == "A" {a[$2] = 1} $1 == "H" {h[$2] = 1} $1 == "S" && now - $3 <= p {s[$2] = 1}
     END {for (n in s) if (!(n in a) && !(n in h) && n != "scheduler" && n != "github") print n}' "$TXROOT/seen")
-  local busy=' ' c n wait_word; idle=0
+  local busy=' ' c= n= wait_word=; idle=0
   for c in "$TX"/claims/*.md; do [ -f "$c" ] || continue; case "$(field "$c" State)" in CLAIMED|BLOCKED) busy="$busy$(field "$c" Owner) ";; esac; done
   for n in $online; do case "$busy" in *" $n "*) ;; *) idle=$((idle + 1));; esac; done
   if [ "${avail:-0}" -ge 3 ] && [ "$idle" -eq 0 ]; then
@@ -377,7 +432,7 @@ print_digest() {
   # every 30 min), with how many machines that is and what share nobody's task owns.
   # Why (deus-ex-machina, DevDay): tokens from 1 of 3 Macs, 100 % and 78 % in "main"; the line gave no hint of either.
   if ls "$TX"/tokens/*.md >/dev/null 2>&1; then
-    local th=' ' npub=0 nall h f
+    local th=' ' npub=0 nall= h= f=
     for f in "$TX"/tokens/*.md; do [ -f "$f" ] || continue; h=${f##*/}; th="$th${h%.md} "; npub=$((npub + 1)); done
     nall=$npub
     for f in "$TX"/blackbox/*.md; do
@@ -402,7 +457,7 @@ status_regions() {
   normalize_paths "$1" 2>/dev/null | awk -F'\t' 'NF == 2 { printf "%s%s#%s", (n++ ? ", " : ""), $1, $2 }'
 }
 status_data() {
-  local id rid st lu exp rt
+  local id= rid= st= lu= exp= rt=
   printf 'data\ttasks\n' >> "$UAK_JSON_META"
   { for id in $UAK_S_tasks; do
       sv tasks "$id" ID; rid=$SV; sv tasks "$id" State; st=$SV
@@ -461,7 +516,7 @@ session_key_var() {
 }
 # The output with what changes on every call taken out (epoch, clock lines), into SEEN_TEXT: builtins only.
 seen_normal() {
-  local line pre rest
+  local line= pre= rest=
   SEEN_TEXT=
   while IFS= read -r line || [ -n "$line" ]; do
     case "$line" in Clock*|'Remote clock'*|CLOCK_SKEW*) continue;; esac
@@ -490,7 +545,7 @@ EOF_SEEN
 # builtins, no cksum). Why the identity (QA round C, 2026-11-14): beto-r ran next after ana-r in one session and was
 # told "Nothing new" about a review it had never been shown.
 seen_print() {
-  local key=$1 out=$2 gp prev line t=0
+  local key=$1 out=$2 gp= prev= line= t=0
   git_dir_var "$ROOT"
   if [ "$FULL" = yes ] || [ "${UAK_DEDUPE:-on}" = off ] || [ -z "$GD" ]; then
     printf '%s\n' "$out"; [ -z "$GD" ] || [ ! -e "$GD/uak-seen.$key" ] || rm -f "$GD/uak-seen.$key" 2>/dev/null; return 0
@@ -534,16 +589,328 @@ preflight_note() {
 # 30 min before the freeze, every next/digest says it once. Why (Reap buildathon): 6 PRs were still open at
 # the extended deadline; nobody had been told that unfinished work would not get in.
 freeze_warning() {
-  local f; coord_cfg Freeze-Epoch 0 2>/dev/null; f=$coord_v; case "$f" in ''|*[!0-9]*) return 0;; esac
+  local f=; coord_cfg Freeze-Epoch 0 2>/dev/null; f=$coord_v; case "$f" in ''|*[!0-9]*) return 0;; esac
   [ "$f" -gt 0 ] && [ "$NOW" -lt "$f" ] && [ $((f - NOW)) -le 1800 ] || return 0
   say "FREEZE in $(((f - NOW + 59) / 60)) min: finish the criterion and run uak done, or release; after the freeze a task needs a human uak allow."
+}
+# What THIS machine lacks, said by `uak next` (UAK-258). Notes, never gates: nothing here hides, reorders or blocks a task
+# (coord_next only prefers a task whose tools are here to one that needs a missing one, inside the same priority).
+#   machine_notes lacking VERIFY   sets MN_MISSING to the tools of VERIFY this machine does not have (blank-separated)
+#   machine_notes tools ID VERIFY  prints the one line naming them (nothing when none), and the --json field
+#   machine_notes kit              prints the one line about a newer kit release (nothing when none), and the --json fields
+# What counts as a tool: VERIFY is cut at && || ; and newlines outside quotes; in each part the words NAME=value, ! time exec
+# command env nohup and a whole `cd DIR` are passed over and the next word is judged, only when it is a plain name of
+# lower-case letters, digits and . _ + - (not a path, a variable, a quoted or composed word: a file the task is to create or
+# a shell construct is never judged). It is missing when `command -v` does not find it (builtins and keywords are found)
+# and no file of that name is in the usual tool folders PATH can lack (an agent's shell often has a shorter PATH). A part
+# of four or more plain lower-case words is prose ("check the demo by hand"), not judged. On macOS `xcodebuild` is a stub
+# without a full Xcode: it counts only with an Xcode.app developer directory. Why (the iPhone project, v6.9.0): a task that
+# needed xcodebuild and xcodegen was offered to a Mac without them and found out after the claim.
+#   machine_notes version V        sets MN_VER and MN_NUM (a strict vN.N.N check), quote P sets MN_Q, cache FILE MN_AT/TAG/HOME
+# The newer kit: the answer of `git ls-remote --tags` (the command and low-speed limit of `uak start`) is cached with its time
+# in the clone's common git directory (uak-kit-latest) and asked again after a day, a failed ask included (an offline laptop
+# does not wait on every next); UAK_KIT_PIN set: nothing, no ask. UAK-314: `next` never waits on that ask (a server that
+# accepted and stayed silent made the first `next` of the day wait 31 s): one `next` starts it in the background
+# (kit_latest_ask, stopped after 20 s) and waits for it under 2 s (about 1 s); the cache is untrusted input, read only
+# when it is exactly what the kit writes, and no value of it reaches arithmetic before its digits are checked.
+machine_notes() {
+  local mode=$1 id= v= part= parts= i= c= q= n= w= d= found= seen= pure= out=
+  local mine= newest= tag= at= home= cdir= line= kurl= tdir= tfrom= pull= kmode= qh= x= a= b= e= na=0 ntag=0 nmine=0 kc= kl=
+  case "$mode" in
+  lacking|tools)
+    if [ "$mode" = tools ]; then v=$3 id=$2; else v=$2 id=; fi
+    MN_MISSING=
+    v=${v#\`}; v=${v%\`}
+    # A Verify that says there is no command is no tool (UAK-314): none, manual, n/a or - as the whole of it, any case.
+    x=$v
+    while :; do case "$x" in [[:space:]]*) x=${x#?};; *[[:space:]]) x=${x%?};; *) break;; esac; done
+    case "$x" in [Nn][Oo][Nn][Ee]|[Mm][Aa][Nn][Uu][Aa][Ll]|[Nn]/[Aa]|-) return 0;; esac
+    n=${#v}
+    for ((i = 0; i < n; i++)); do
+      c=${v:i:1}
+      if [ -n "$q" ]; then
+        [ "$c" != "$q" ] || q=
+        [ "$c" != $'\n' ] || c=' '
+        part="$part$c"; continue
+      fi
+      case "$c" in
+        "'"|'"') q=$c; part="$part$c";;
+        '\') part="$part$c${v:i+1:1}"; i=$((i + 1));;
+        ';'|$'\n') parts="$parts$part"$'\n'; part=;;
+        '&'|'|') if [ "${v:i+1:1}" = "$c" ]; then i=$((i + 1)); parts="$parts$part"$'\n'; part=; else part="$part$c"; fi;;
+        *) part="$part$c";;
+      esac
+    done
+    parts="$parts$part"
+    set -f
+    while IFS= read -r part || [ -n "$part" ]; do
+      set -- $part
+      [ $# -gt 0 ] || continue
+      [ "$1" != cd ] || continue
+      pure=yes; for w in "$@"; do case "$w" in ''|*[!a-z]*) pure=no;; esac; done
+      [ "$pure" = no ] || [ $# -lt 4 ] || continue
+      while [ $# -gt 0 ]; do
+        case "$1" in
+          '!'|time|exec|command|env|nohup|[A-Za-z_]*=*) shift; continue;;
+        esac
+        break
+      done
+      [ $# -gt 0 ] || continue
+      w=$1
+      case "$w" in ''|-*|*[!a-z0-9._+-]*) continue;; esac
+      case " $seen " in *" $w "*) continue;; esac
+      seen="$seen $w"
+      found=no
+      if command -v "$w" > /dev/null 2>&1; then found=yes; fi
+      if [ "$found" = no ]; then
+        for d in /opt/homebrew/bin /usr/local/bin /usr/local/sbin /snap/bin "$HOME/.local/bin" "$HOME/.cargo/bin" "$HOME/go/bin" "$HOME/.bun/bin" "$HOME/.deno/bin"; do
+          if [ -x "$d/$w" ] || [ -x "$d/$w.exe" ]; then found=yes; break; fi
+        done
+      fi
+      if [ "$found" = yes ] && [ "$w" = xcodebuild ] && [ "$(uname -s 2> /dev/null)" = Darwin ]; then
+        d=$(xcode-select -p 2> /dev/null) || d=
+        case "$d" in *.app/Contents/Developer*) ;; *) found=no;; esac
+      fi
+      [ "$found" = yes ] || MN_MISSING="${MN_MISSING:+$MN_MISSING }$w"
+    done <<EOF2
+$parts
+EOF2
+    set +f
+    [ "$mode" = tools ] && [ -n "$MN_MISSING" ] || return 0
+    out=${MN_MISSING// /, }
+    say "Missing here: the Verify of $id names $out, which this machine does not have (not on PATH or in the usual tool folders). It is still yours to take: install what it names first, or run another task."
+    [ -z "${UAK_JSON_META:-}" ] || printf 'missing_tools\t%s\n' "$MN_MISSING" >> "$UAK_JSON_META" 2> /dev/null || :
+    return 0;;
+  version)
+    # MN_VER: V when it is three numbers of 1 to 6 digits joined by dots (all a cache, a VERSION file or a tag of the
+    # server may say), else empty; MN_NUM: its value, for comparing. The digits are checked before any arithmetic.
+    v=$2 MN_VER= MN_NUM=0
+    case "$v" in ''|*[!0-9.]*|.*|*.|*..*) return 0;; esac
+    a=${v%%.*} x=${v#*.}
+    case "$x" in *.*) ;; *) return 0;; esac
+    b=${x%%.*} e=${x#*.}
+    case "$e" in *.*) return 0;; esac
+    [ "${#a}" -le 6 ] && [ "${#b}" -le 6 ] && [ "${#e}" -le 6 ] || return 0
+    MN_VER=$v MN_NUM=$((10#$a * 1000000000000 + 10#$b * 1000000 + 10#$e))
+    return 0;;
+  quote)
+    # MN_Q: the path P as one word to paste into a shell: as it is when it has only letters, digits and / . _ : + , @ % = -,
+    # in double quotes when it adds only spaces, else in single quotes (each ' written '\'').
+    v=$2 q="'"
+    case "$v" in
+      *[!A-Za-z0-9/._:+,@%=-]*)
+        case "$v" in
+          *[!A-Za-z0-9/._:+,@%=\ -]*)
+            x=$v MN_Q=
+            while :; do case "$x" in *"$q"*) MN_Q="$MN_Q${x%%"$q"*}$q\\$q$q"; x=${x#*"$q"};; *) break;; esac; done
+            MN_Q="$q$MN_Q$x$q";;
+          *) MN_Q="\"$v\"";;
+        esac;;
+      *) MN_Q=$v;;
+    esac
+    return 0;;
+  cache)
+    # MN_AT, MN_TAG, MN_HOME: what the cache FILE says, only when it is exactly what the kit writes: "EPOCH VERSION" (the
+    # version may be empty: no tag) and a line with the kit's folder (absolute, no control character; empty when unknown
+    # or when that folder has no install.sh). Anything else is no cache: nothing of it is used or printed.
+    MN_AT= MN_TAG= MN_HOME=
+    [ -f "$2" ] || return 0
+    { IFS= read -r -n 40 line && IFS= read -r -n 1024 home; } 2> /dev/null < "$2" || :
+    [ "${#line}" -lt 40 ] && [ "${#home}" -lt 1024 ] || return 0
+    case "$line" in [1-9]*' '*) at=${line%% *} tag=${line#* };; *) return 0;; esac
+    case "$at" in *[!0-9]*) return 0;; esac
+    [ "${#at}" -le 11 ] || return 0
+    if [ -n "$tag" ]; then machine_notes version "$tag"; [ "$MN_VER" = "$tag" ] || return 0; fi
+    case "$home" in
+      '') ;;
+      /*|[A-Za-z]:[\\/]*)
+        # C0 and DEL, a C1 control written in UTF-8 (\302 then one of the 32 bytes) and a lone C1 byte after an ASCII
+        # one (after a lead byte it is part of a letter: an N with a tilde is \303\221). The bytes are listed, not a range.
+        x=$'\200\201\202\203\204\205\206\207\210\211\212\213\214\215\216\217\220\221\222\223\224\225\226\227\230\231\232\233\234\235\236\237'
+        case "$home" in *[[:cntrl:]]*|*$'\302'[$x]*|*[[:print:]][$x]*) return 0;; esac
+        [ -f "$home/install.sh" ] || home=;;
+      *) return 0;;
+    esac
+    MN_AT=$at MN_TAG=$tag MN_HOME=$home
+    return 0;;
+  kit)
+    [ -z "${UAK_KIT_PIN:-}" ] || return 0
+    { IFS= read -r -n 40 mine < "$UAK_BIN/../VERSION"; } 2> /dev/null || :
+    machine_notes version "${mine%$'\r'}"; mine=$MN_VER nmine=$MN_NUM
+    [ -n "$mine" ] || return 0
+    git_dir_var "$ROOT"; [ -n "$GD" ] || return 0
+    cdir=${GD%/}
+    if [ -f "$cdir/commondir" ]; then
+      IFS= read -r line < "$cdir/commondir" || :
+      line=${line//$'\r'/}
+      case "$line" in
+        '') ;;
+        /*|[A-Za-z]:[\\/]*) cdir=$line;;
+        *) # ../.. (what git writes) is taken off the end, so the main checkout below is a plain path
+          while :; do case "$line" in ..|../*) cdir=${cdir%/*} line=${line#..}; line=${line#/};; *) break;; esac; done
+          [ -z "$line" ] || cdir=$cdir/$line;;
+      esac
+    fi
+    kc=$cdir/uak-kit-latest kl=$cdir/uak-kit-latest.ask
+    machine_notes cache "$kc"; at=$MN_AT tag=$MN_TAG home=$MN_HOME
+    [ -z "$at" ] || [ "$at" -le "$NOW" ] || at= tag= home=
+    kurl=${UAK_KIT_URL:-https://github.com/JoahanMorales/upiixia-agentic-kit}
+    if [ -z "$at" ] || [ $((NOW - at)) -ge 86400 ]; then
+      # Older than a day (or none): one next asks. The claim KL, made with noclobber (O_EXCL, never a mkdir), says who:
+      # "EPOCH ask" for 60 s, or "EPOCH off" for a day when the cache cannot be written (a folder, a read-only file).
+      # A claim past its time or not in that form is removed and the claim tried once more (a folder there: no ask).
+      d=
+      if [ -d "$kc" ] || { [ ! -L "$kc" ] && [ -e "$kc" ] && [ ! -w "$kc" ]; }; then d=$kc; fi
+      w=ask; [ -z "$d" ] || w=off
+      found=
+      if ( set -C; printf '%s %s\n' "$NOW" "$w" > "$kl" ) 2> /dev/null; then found=yes
+      elif [ -f "$kl" ]; then
+        x=; { IFS= read -r -n 40 x; } 2> /dev/null < "$kl" || :
+        c=; case "$x" in [1-9]*' 'ask|[1-9]*' 'off) c=${x%% *};; esac
+        case "$c" in *[!0-9]*) c=;; esac
+        [ "${#c}" -le 11 ] || c=
+        n=60; case "$x" in *' 'off) n=86400; [ -n "$d" ] || n=0;; esac
+        if [ -n "$c" ] && [ "$c" -le "$NOW" ] && [ $((NOW - c)) -lt "$n" ]; then :
+        # an empty claim is one being written, unless it is a minute old (a process killed between open and write)
+        elif [ -n "$x" ] || [ -n "$(find "$kl" -mmin +1 2> /dev/null)" ]; then
+          rm -f "$kl" 2> /dev/null
+          if ( set -C; printf '%s %s\n' "$NOW" "$w" > "$kl" ) 2> /dev/null; then found=yes; fi
+        fi
+      fi
+      if [ "$found" = yes ] && [ -z "$d" ]; then
+        # Ours. The cache once more (another next may have just finished an ask), then the time first, so no other next
+        # asks within the day even if this ask fails or is stopped; then the ask, in the background.
+        machine_notes cache "$kc"
+        if [ -n "$MN_AT" ] && [ "$MN_AT" -le "$NOW" ] && [ $((NOW - MN_AT)) -lt 86400 ]; then
+          at=$MN_AT tag=$MN_TAG home=$MN_HOME
+          rm -f "$kl" 2> /dev/null
+        else
+          home=
+          if [ -z "${UAK_KIT_HOME:-}" ]; then
+            home=$(git -C "$ROOT" config --get uak.kitHome 2> /dev/null) || home=
+            [ -z "$home" ] || [ -f "$home/install.sh" ] || home=
+          fi
+          if [ -n "${UAK_KIT_HOME:-}" ]; then tdir=$UAK_KIT_HOME; else tdir=$home; fi
+          # asked from the git directory, not the worktree: a Windows process holds its folder, and a worktree must be removable
+          if [ -n "$tdir" ] && [ -e "$tdir/.git" ]; then tfrom=origin; else tdir=$cdir tfrom=$kurl; fi
+          x=$kc.$NOW.$$.tmp
+          if { printf '%s %s\n%s\n' "$NOW" "$tag" "$home" > "$x" && mv -f "$x" "$kc"; } 2> /dev/null; then
+            # a folder from git config that the cache refuses (a control character) is dropped: the cache must read back
+            machine_notes cache "$kc"
+            if [ "$MN_AT" != "$NOW" ]; then home=; { printf '%s %s\n\n' "$NOW" "$tag" > "$x" && mv -f "$x" "$kc"; } 2> /dev/null || :; fi
+            kit_latest_ask "$kc" "$kl" "$tdir" "$tfrom" "$home" "$NOW" < /dev/null > /dev/null 2>&1 &
+            # Wait for it a little (a server that answers does so in well under a second): at most 10 rounds of 0.1 s
+            # and under 2 s by the clock; a silent server is left to the ask, its answer shows from the next `next` on.
+            c=$! n=0 a=$SECONDS
+            while [ "$n" -lt 10 ] && [ $((SECONDS - a)) -lt 2 ] && kill -0 "$c" 2> /dev/null; do
+              sleep 0.1 2> /dev/null || :
+              n=$((n + 1))
+            done
+            machine_notes cache "$kc"
+            [ "$MN_AT" != "$NOW" ] || tag=$MN_TAG home=$MN_HOME
+          else
+            rm -f "$x" 2> /dev/null
+            d=$kc
+            { printf '%s off\n' "$NOW" > "$kl"; } 2> /dev/null || :
+          fi
+        fi
+      fi
+      if [ "$found" = yes ] && [ -n "$d" ]; then
+        x=${d//[[:cntrl:]]/?}   # kit-lint: ok (a path of the git directory: short by construction)
+        say "Kit: the check for a newer kit is off: $x cannot be written (a folder or a read-only file is there). It stays off, and this is said once a day, until that path can be written."
+      fi
+    fi
+    [ -z "${UAK_KIT_HOME:-}" ] || home=$UAK_KIT_HOME
+    newest= na=0
+    if [ -n "$home" ]; then
+      x=; { IFS= read -r -n 40 x < "$home/kit/.uak/VERSION"; } 2> /dev/null || :
+      machine_notes version "${x%$'\r'}"; newest=$MN_VER na=$MN_NUM
+    fi
+    machine_notes version "$tag"; tag=$MN_VER ntag=$MN_NUM
+    if [ -n "$tag" ] && [ "$ntag" -gt "$na" ]; then
+      newest=$tag na=$ntag
+      if [ -n "$home" ] && [ -e "$home/.git" ]; then pull=git; elif [ -n "$home" ]; then pull=clone; fi
+    fi
+    [ -n "$newest" ] && [ "$na" -gt "$nmine" ] || return 0
+    uak_cfg_var "$ROOT/.uak/PROJECT.md" Mode sprint; kmode=$CFG
+    case "$kmode" in sprint|marathon) ;; *) kmode=sprint;; esac
+    # --update names the main checkout (the folder of the common git directory), wherever this next runs: a task
+    # worktree is not where the kit is installed. A bare repository's worktree has none: this checkout then.
+    x=$ROOT
+    case "$cdir" in */.git) [ ! -d "${cdir%/.git}" ] || x=${cdir%/.git};; esac
+    machine_notes quote "$x"; x=$MN_Q
+    if [ -n "$home" ]; then
+      machine_notes quote "$home"; qh=$MN_Q
+      case "$pull" in git) line="git -C $qh pull --ff-only, then ";; clone) line="git clone --depth 1 $kurl $qh, then ";; *) line=;; esac
+      line="${line}bash $qh/install.sh --mode $kmode --update $x"
+    else
+      line="git clone --depth 1 $kurl <folder>, then bash <folder>/install.sh --mode $kmode --update $x"
+    fi
+    say "Kit: this project runs uak $mine and $newest is out. Not blocking; to update: $line   (keeps PROJECT.md, TASKS.md and OWNERS.md; commit and push it)"
+    if [ -n "${UAK_JSON_META:-}" ]; then
+      printf 'kit_here\t%s\nkit_newest\t%s\nkit_command\t%s\n' "$mine" "$newest" "$line" >> "$UAK_JSON_META" 2> /dev/null || :
+    fi
+    return 0;;
+  esac
+}
+# The ask of `machine_notes kit`, run in the background (stdin, stdout and stderr on /dev/null) by the one `next` that
+# holds the claim KL: `git ls-remote --tags` of the kit (the command and low-speed limit of `uak start`) from TDIR at FROM,
+# stopped by its own clock after 20 s (no `timeout` needed): the ask and every process under it (an https helper, a
+# stand-in's child) are listed before the first signal and ended one PID at a time, as the hook's start_kill_tree does
+# (on Git Bash each is stopped first and the listing repeated, UAK-221; never a process group nor PID 0: KILL_GUARD).
+# Its answer is read like the cache (a tag counts only as vN.N.N, machine_notes version) and the newest is written to a
+# temp file renamed over KC with the time AT and the kit's folder HOME. A failed or stopped ask writes nothing: the time
+# its caller wrote first stays, so it is not repeated within the day. Then the claim goes (when it is still this ask's).
+kit_latest_ask() {
+  local kc=$1 kl=$2 tdir=$3 from=$4 home=$5 at=$6 out= tmp= g= ok= l= p= v= best= bn=-1 k=0 s=$SECONDS tb=$'\t'
+  out=$kc.$at.$$.out tmp=$kc.$at.$$.tmp
+  cd / 2> /dev/null || :
+  ! type uak_caller_ssh > /dev/null 2>&1 || uak_caller_ssh
+  GIT_TERMINAL_PROMPT=0 git -C "$tdir" -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=5 ls-remote --tags --refs "$from" 'v*' > "$out" 2> /dev/null &
+  g=$!
+  while kill -0 "$g" 2> /dev/null; do
+    if [ $((SECONDS - s)) -ge 20 ]; then
+      p=$g k=0
+      while [ -n "$p" ] && [ "$k" -lt 10 ]; do
+        l="$l $p"
+        case "${OSTYPE:-}" in msys*|cygwin*) for v in $p; do kill -STOP "$v" 2> /dev/null; done;; esac
+        p=$({ ps -A -o pid= -o ppid= 2> /dev/null || ps -e 2> /dev/null; } |
+            awk -v s="$l " '{ a = $1; b = $2; if (a !~ /^[0-9]+$/) { a = $2; b = $3 } }   # Git Bash: a flag (I, S, O) may come first
+              a ~ /^[0-9]+$/ && index(s, " " b " ") && !index(s, " " a " ") { printf " %s", a }')
+        k=$((k + 1))
+      done
+      for v in $l; do kill -TERM "$v" 2> /dev/null; done
+      case "${OSTYPE:-}" in msys*|cygwin*) for v in $l; do kill -CONT "$v" 2> /dev/null; done;; esac
+      sleep 1 2> /dev/null || :
+      for v in $l; do ! kill -0 "$v" 2> /dev/null || kill -KILL "$v" 2> /dev/null; done
+      break
+    fi
+    # 0.1 s for the first second (the caller waits about that long for the answer), then 0.5 s
+    if [ "$k" -lt 10 ]; then sleep 0.1 2> /dev/null || sleep 1; else sleep 0.5 2> /dev/null || sleep 1; fi
+    k=$((k + 1))
+  done
+  wait "$g" 2> /dev/null && ok=yes
+  k=0
+  if [ "$ok" = yes ]; then
+    while [ "$k" -lt 10000 ] && IFS= read -r -n 300 l; do
+      k=$((k + 1))
+      case "$l" in *"$tb"refs/tags/v*) v=${l##*"$tb"refs/tags/v};; *) continue;; esac
+      machine_notes version "$v"
+      [ -n "$MN_VER" ] && [ "$MN_NUM" -gt "$bn" ] || continue
+      best=$MN_VER bn=$MN_NUM
+    done < "$out"
+    { printf '%s %s\n%s\n' "$at" "$best" "$home" > "$tmp" && mv -f "$tmp" "$kc"; } 2> /dev/null || :
+  fi
+  rm -f "$out" "$tmp" 2> /dev/null
+  l=; { IFS= read -r -n 40 l < "$kl"; } 2> /dev/null || :
+  [ "$l" != "$at ask" ] || rm -f "$kl" 2> /dev/null
 }
 # A registered reviewer (not retired) is never offered implementation work by `next`: the candidate loop runs on a
 # missing backlog, and the "no candidate" lines it then prints are replaced by what a reviewer can do. An identity that
 # is not a reviewer runs coord_next untouched. Why (test round 2026-11-13, r3 P3-6): `UAK_AGENT=luis-r uak next`
 # offered HACK-001 to claim to the registered reviewer identity. Tasks it holds and reviews waiting stay offered.
 next_for_role() {
-  local saved_backlog=$BACKLOG line out= rc=0 text
+  local saved_backlog=$BACKLOG line= out= rc=0 text=
   if [ -z "$AGENT" ] || [ ! -f "$TX/roles/reviewers/$AGENT.md" ] || [ -f "$TX/meta/retired/$AGENT.md" ]; then
     coord_next || rc=$?
     next_ahead; return "$rc"
@@ -567,7 +934,7 @@ EOF2
 # The reconcile is housekeeping: if it fails, status/next still answer from a plain read. Why (MLB hackathon): a failed
 # tick made `uak status` and `uak next` exit with GIT_ERROR on Cursor/Windows.
 status_run() {
-  local saved_cmd=$CMD saved_id=$ID out rc=0 line rc_gen0
+  local saved_cmd=$CMD saved_id=$ID out= rc=0 line= rc_gen0=
   RC_AGE=
   # A read younger than Read-Cache seconds is served from the clone the last read or write kept (lib/cache.sh,
   # rc_get): no fetch and no tick (the deadline reconcile ran with that fetch; leases and "min ago" are computed from
@@ -605,7 +972,7 @@ status_run() {
 # total 5 min and refreshes it in the background: a call prints the last finished scan and never waits for one. Nothing without a budget (no process started) or without --json's text.
 # Why (v6.7.0, left open): the warning existed only as a command nobody calls.
 budget_note() {
-  local id=${ID:-} owner state who=${AGENT:-} line
+  local id=${ID:-} owner= state= who=${AGENT:-} line=
   [ -z "${UAK_JSON_META:-}" ] || return 0
   uak_cfg_var "$ROOT/.uak/PROJECT.md" Token-Budget; [ -n "$CFG" ] || return 0
   case "$CFG" in -*|*[!0-9.,_kKmMbB' ']*) return 0;; esac   # not a positive number: nothing to warn (UAK-143)
@@ -632,4 +999,4 @@ rc_age_line() {
   if [ -n "${UAK_JSON_META:-}" ]; then printf 'claims_age\t%s\n' "$RC_AGE" >> "$UAK_JSON_META" 2>/dev/null || :
   else say "claims as of $RC_AGE s ago"; fi
 }
-digest_run() { local out rc=0; ATTEMPT=1; fresh_state; out=$(print_digest) || rc=$?; seen_print digest "$out"; return "$rc"; }
+digest_run() { local out= rc=0; ATTEMPT=1; fresh_state; out=$(print_digest) || rc=$?; seen_print digest "$out"; return "$rc"; }

@@ -51,13 +51,17 @@ fresh_state() {
   local refs="+refs/heads/claims:refs/uak/claims"
   case "$CMD" in done|integrate|merge) ;; *) refs="$refs +refs/heads/$BASE:refs/uak/config";; esac
   net_try=0 HAS_REMOTE=yes
-  until git -C "$TX" fetch -q --depth 2 origin $refs 2> "$TXROOT/git-error"; do
+  until LC_ALL=C git -C "$TX" fetch -q --depth 2 origin $refs 2> "$TXROOT/git-error"; do
     if grep -qi "couldn't find remote ref refs/heads/claims" "$TXROOT/git-error"; then
       HAS_REMOTE=no
       case "$CMD" in done|integrate|merge) break;; esac
-      git -C "$TX" fetch -q --depth 2 origin "+refs/heads/$BASE:refs/uak/config" 2> "$TXROOT/git-error" && break
+      LC_ALL=C git -C "$TX" fetch -q --depth 2 origin "+refs/heads/$BASE:refs/uak/config" 2> "$TXROOT/git-error" && break
     fi
-    net_try=$((net_try + 1)); [ "$net_try" -lt 3 ] || UAK_CODE=remote-unreachable gitfail "Remote unreachable (3 tries). $(head -n 1 "$TXROOT/git-error")"
+    net_try=$((net_try + 1)); [ "$net_try" -lt 3 ] || {
+      # What git said decides the extra lines (lib/net.sh); words it does not know leave the message as it was.
+      net_hint=; ! type net_unreachable_hint >/dev/null 2>&1 || net_hint=$(net_unreachable_hint "$TXROOT/git-error" "$REMOTE_URL")
+      UAK_CODE=remote-unreachable gitfail "Remote unreachable (3 tries). $(head -n 1 "$TXROOT/git-error")${net_hint:+$'\n'$net_hint}"
+    }
     sleep $((net_try * 2))
   done
   if [ "$HAS_REMOTE" = yes ]; then
@@ -73,7 +77,24 @@ task_file() { printf '%s/tasks/%s.md\n' "$TX" "$ID"; }
 claim_file() { printf '%s/claims/%s.md\n' "$TX" "$ID"; }
 require_owner() {
   RECORD=$(task_file); CLAIM=$(claim_file)
-  [ -f "$CLAIM" ] && [ -f "$RECORD" ] || UAK_CODE=no-claim conflict "$ID has no active claim; do not modify someone else's work."
+  if [ ! -f "$CLAIM" ] || [ ! -f "$RECORD" ]; then
+    # What the record knows: the claim is gone, this identity is the record's owner, and another identity released it
+    # (only possible once the lease ended: release --expired). Anything else says nothing about a lease.
+    local rq_by= rq_t= rq_wl= rq_cmd=
+    if [ -f "$RECORD" ] && [ "$(field "$RECORD" Owner)" = "$AGENT" ] && [ "$(field "$RECORD" State)" = AVAILABLE ]; then
+      rq_by=$(field "$RECORD" Released-By)
+      [ "$rq_by" != "$AGENT" ] || rq_by=
+    fi
+    if [ -n "$rq_by" ]; then
+      rq_wl=$(field "$RECORD" Worklog)
+      valid_worklog "$rq_wl" && [ -f "$TX/$rq_wl" ] &&
+        rq_t=$(grep -F "| release; claim released by $rq_by;" "$TX/$rq_wl" | tail -n 1 | sed -n 's/^- \([0-9][0-9]*\) |.*/\1/p')
+      case "$rq_t" in ''|*[!0-9]*) rq_t=;; *) [ "$NOW" -ge "$rq_t" ] || rq_t=;; esac
+      rq_cmd="UAK_AGENT=$AGENT bash .uak/bin/uak claim $ID --branch $(printf '%q' "$(field "$RECORD" Branch)") --worktree $(printf '%q' "$(field "$RECORD" Worktree)")"
+      UAK_CODE=no-claim conflict "$ID has no active claim; do not modify someone else's work. $rq_by released it${rq_t:+ $(( (NOW - rq_t) / 60 )) min ago}, after your lease ended. To take it again: $rq_cmd"
+    fi
+    UAK_CODE=no-claim conflict "$ID has no active claim; do not modify someone else's work."
+  fi
   [ "$(field "$CLAIM" Owner)" = "$AGENT" ] || UAK_CODE=not-owner conflict "$ID belongs to $(field "$CLAIM" Owner)."
   WL=$(field "$RECORD" Worklog)
   valid_worklog "$WL" || die "Invalid worklog path."
@@ -120,7 +141,7 @@ update_summary_field() {
 # claims found: claim t1, lease expires, claim t2, heartbeat t1).
 check_renewable() {
   [ "${UAK_MULTI_CLAIM:-}" != 1 ] || return 0
-  local until c cu
+  local until= c= cu=
   until=$(field "$CLAIM" Lease-Until)
   case "$until" in ''|*[!0-9]*) return 0;; esac
   [ "$NOW" -ge "$until" ] || return 0
@@ -147,8 +168,8 @@ snapshot() {
   [ -f "$TX/DECISIONS.md" ] || {
     printf '# DECISIONS\n\nCoordination decisions on the claims branch.\nWhy: a reversible option after 15 min keeps work moving.\n' > "$TX/DECISIONS.md"
   }
-  local coord_v phase freeze state ids n_ids snap_f snap_l snap_k snap_nt=0 snap_nc=0 snap_hb=0 snap_x lu
-  local -a snap_files snap_st snap_bl snap_c
+  local coord_v= phase= freeze= state= ids= n_ids= snap_f= snap_l= snap_k= snap_nt=0 snap_nc=0 snap_hb=0 snap_x= lu=
+  local -a snap_files=() snap_st=() snap_bl=() snap_c=()
   snap_files=(); snap_st=(); snap_bl=(); snap_c=()
   for snap_f in "$TX"/tasks/*.md; do [ -f "$snap_f" ] || continue; snap_files[${#snap_files[@]}]=$snap_f; snap_nt=$((snap_nt + 1)); done
   for snap_f in "$TX"/claims/*.md; do [ -f "$snap_f" ] || continue; snap_files[${#snap_files[@]}]=$snap_f; snap_nc=$((snap_nc + 1)); done
@@ -215,7 +236,7 @@ snapshot() {
 # Identities that differ only in case collide on macOS and Windows disks (meta/agents/Ana-1.md opens ana-1.md), and
 # git add then commits one over the other. The name already on claims wins. Why (portability audit, Oct 2026).
 identity_case_check() {
-  local other
+  local other=
   # A human's name is matched case-blind already (v5.5: the Mac folded Victor.md into victor.md).
   [ -n "$AGENT" ] && [ "$AGENT" != "$HUMAN" ] || return 0
   other=$(git -C "$TX" ls-tree --name-only HEAD meta/agents/ 2>/dev/null | sed 's#^meta/agents/##; s#\.md$##' |

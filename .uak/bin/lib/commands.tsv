@@ -17,6 +17,9 @@ release	tx	release_mutate	claim.sh	uak_cli	release ID [--expired --read-summary 
 log	tx	log_mutate	claim.sh	uak_cli	log ID [--state CLAIMED|BLOCKED] TEXT
 checkpoint	tx	checkpoint_mutate	claim.sh	uak_checkpoint	checkpoint ID|--session --done TEXT --decision TEXT --why TEXT --fails TEXT --commands TEXT --next TEXT
 handoff	tx	handoff_mutate	claim.sh	uak_cli	handoff ID
+# uak-region:begin cmd-brief
+brief	exec	-	brief	uak_cli	brief ID [--for review]   what a fresh agent needs to take the task over, or to review it: facts only, notes quoted
+# uak-region:end cmd-brief
 done	tx	done_mutate	done.sh	uak_ship	done ID --pr URL --evidence TEXT [--to REVIEWER] [--no-ui "why it changes nothing visible"] [--no-red "why no test could fail first"] [--note "what changed since the last review"] [--integrated COMMIT --reviewer NAME]
 digest	digest_run	-	status.sh	uak_cli	digest
 tick	tick_run	coord_tick_mutate	uak-coordination	uak_cli	tick
@@ -29,6 +32,9 @@ away	tx	away_mutate	claim.sh	uak_cli	away   this identity closed its session (Se
 retire	tx	retire_mutate	claim.sh	uak_cli	retire NAME...   an identity that no longer runs leaves the reviewer rotation (its human or itself)
 register-reviewer	tx	register_reviewer_mutate	review-merge.sh	uak_cli	register-reviewer NAME...  (UAK_HUMAN, from the main checkout)
 merge	merge_run	-	review-merge.sh	uak_merge	merge ID
+# uak-region:begin cmd-merge-wait
+merge	-	-	-	-	merge ID --wait   with Merge-Engine: ci, waits for the forge's runs of the candidate (Merge-Train-Wait-Seconds at most), then lands or answers as a second merge does
+# uak-region:end cmd-merge-wait
 decision	tx	coord_decision_mutate	uak-coordination	uak_cli	decision ID --option TEXT --why TEXT --reversible yes|no --authorized yes|no --class routine|money|accounts|publish|scope
 secret-exception	tx	secret_exception_action	security.sh	uak_cli	secret-exception ID (--path PATH --rule RULE | --fingerprint FP) --reason TEXT
 init-smoke	local:init_smoke	-	smoke-init.sh	shell	init-smoke --command COMMAND
@@ -51,7 +57,10 @@ timeline	exec	-	timeline	uak_cli	timeline ID [--json]   one task's whole story: 
 autopsy	exec	-	autopsy	uak_cli	autopsy [--since DATE] [--until DATE] [--out FILE] [--claims DIR] [--anonymous]   the report of an event from claims alone: facts, metrics, ten most repeated errors, agent notes (untrusted), slowest and most reviewed tasks, Findings to complete
 up	exec	-	up	shell	up N [--tool CMD] [--tmux]   claim the N best tasks into worktrees and launch agents
 demo	exec	-	demo	uak_cli	demo [--keep]   30-second real 3-agent run in a temp repo
-integrate	tx	integrate_mutate	done.sh	uak_cli	integrate ID   any agent records a task whose approved SHA is already in main (owner offline)
+integrate	tx	integrate_mutate	done.sh	uak_cli	integrate ID   records a task merged outside the gate (owner offline): an agent records it when the merged commit has an approval, otherwise a human, with --reason
+# uak-region:begin cmd-land
+land	land_run	-	review-merge.sh	shell	land ID --reason TEXT   a human merges an approved PR with green required checks on the forge (a merge commit, at the head it checked) and records it (UAK_HUMAN, from the main checkout)
+# uak-region:end cmd-land
 allow	tx	coord_allow_mutate	uak-coordination	uak_cli	allow ID... --reason TEXT | allow --in-flight --reason TEXT   human freeze exception (UAK_HUMAN), audited
 allow	-	-	-	-	allow ID --tests --reason TEXT   human approval to change or remove existing tests on that task (UAK_HUMAN)
 clock	exec	-	clock	uak_cli	clock "START" "DEADLINE" [ZONE] [--write]   sprint schedule scaled to the event length (freeze, rehearsal)
@@ -60,6 +69,9 @@ tokens	exec	-	tokens	uak_tokens	tokens [--team] [--by task|harness|model|scope|a
 map	exec	-	map	uak_map	map [show|find|callers|calls|deps|users|path|related|impact|notes]   code graph: symbols, imports, calls (+ optional semantic notes)
 bb	exec	-	bb	uak_cli	bb add bug|friction|idea|need|praise TEXT [--fix IDEA] · bb flush · bb show · bb export   black box for kit fixes
 plan	tx	plan_mutate	plan.sh	uak_cli	plan FILE [--amend]   publish new tasks to claims without a PR, or amend published ones before review (Plan-Channel: claims; UAK_HUMAN)
+# uak-region:begin cmd-extend
+extend	tx	extend_mutate	plan.sh	uak_cli	extend ID --add ENTRY --why TEXT   the owner of a CLAIMED task adds one region, row or file to its Paths when it is free (Extend-Max per task; the human is told)
+# uak-region:end cmd-extend
 msg	msg_run	msg_mutate	messages.sh	uak_message	msg TO TEXT [--kind KIND] [--task HACK-NNN]   TO: NAME|HACK-NNN|related:HACK-NNN|all|human
 inbox	msg_inbox_run	msg_ack_mutate	messages.sh	uak_inbox	inbox [--ack] [--all] [--peek] [--task HACK-NNN] [--human]
 wait	wait_run	-	wait.sh	uak_wait	wait [ID] --for approve|integrated|message|free [PATH#NAME] [--timeout S]   one call that returns when it happens (instead of polling)

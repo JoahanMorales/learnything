@@ -101,6 +101,16 @@ def verdict_of(ev):
 def load(claims):
     """Everything the report needs, as plain structures. Nothing here touches the network."""
     c = Path(claims)
+    # UAK-320: text that reaches the report from a person or an agent (a lesson's fields, a reject cause) is read as bytes (a bad
+    # byte stays one, never U+FFFD) and passes the one cleaner once, here (lib/untrusted.py: control, hidden and bad bytes are `?`).
+    untrusted = dash.ask_module("untrusted", "untrusted.py")
+
+    def raw(path):
+        try:
+            return Path(path).read_bytes().decode("utf-8", "surrogateescape")
+        except OSError:
+            return ""
+
     tasks = {}
     for f in sorted((c / "tasks").glob("*.md")):
         fl = dash.fields(dash.read(f).replace("\r", ""))
@@ -111,12 +121,17 @@ def load(claims):
     wl_dir = c / "worklog"
     if wl_dir.is_dir():
         for f in sorted(wl_dir.glob("*.md")):
-            text = dash.read(f)
-            first = text.replace("\r", "").split("\n", 1)[0]
+            text = raw(f).replace("\r", "")
+            first = text.split("\n", 1)[0]
             m = re.search(r"[·]\s*([A-Z][A-Z0-9]*-\d+)\s*$", first)
             tid = m.group(1) if m else None
             if tid in tasks:
-                tasks[tid]["hist"] += history(text)
+                evs = history(text)
+                for e in evs:   # every word of an event (a verdict's cause is printed): plain printable text is left as it is
+                    for k in ("state", "actor", "text", "harness", "model"):
+                        if not re.fullmatch(r"[ -~]*", e[k]):
+                            e[k] = untrusted.clean(e[k])
+                tasks[tid]["hist"] += evs
     for t in tasks.values():
         t["hist"].sort(key=lambda e: e["epoch"])
     # The ledger: rows, and the "#sum" rows that stand for lines older than the per-file cap (counted, undated, no ms).
@@ -175,21 +190,25 @@ def load(claims):
         if TASK_RE.match(fl.get("Task", "")) and fl.get("On") and fl.get("Refused", "").isdigit():
             refusals.append({"task": fl["Task"], "held_by": fl.get("Held-By", ""), "on": fl["On"], "epoch": int(fl["Refused"])})
     lessons = {}   # memory/LESSONS.md: "- N | epoch | agent | task | paths | text"; "forget #N" lines remove one
-    for line in lines_of(c / "memory" / "LESSONS.md"):
-        p = line[2:].split(" | ") if re.match(r"^- \d", line) else []
+    number = re.compile(r"[0-9]{1,18}")   # a number is validated, not cleaned; longer or other digits: not a lesson
+    for line in raw(c / "memory" / "LESSONS.md").split("\n"):
+        line = line[:-1] if line.endswith("\r") else line   # a CRLF record: the CR is the line's end, not the text's
+        p = line[2:].split(" | ") if re.match(r"^- [0-9]", line) else []
         if len(p) < 6:
             continue
-        fm = re.match(r"^forget #(\d+)$", p[5].strip())
+        fm = re.match(r"^forget #([0-9]+)$", p[5].strip())
         if fm:
             lessons.pop(int(fm.group(1)), None)
-        elif p[0].strip().isdigit() and p[1].strip().isdigit():
-            lessons[int(p[0])] = {"id": int(p[0]), "epoch": int(p[1]), "task": p[3].strip(), "paths": p[4].strip(), "text": p[5]}
+        elif number.fullmatch(p[0].strip()) and number.fullmatch(p[1].strip()):
+            clean = lambda v: untrusted.clean(v, 1000)   # every other field: the task, the paths and the text (the agent is not kept)
+            lessons[int(p[0])] = {"id": int(p[0]), "epoch": int(p[1]), "task": clean(p[3]).strip(), "paths": clean(p[4]).strip(), "text": clean(p[5])}
     return {"planned": planned, "refusals": refusals, "lessons": lessons, "tasks": tasks, "ledger": ledger, "sums": sums, "queue": queue, "allows": allows, "followups": followups,
             "manual": manual, "humans": humans, "bb_versions": bb_versions}
 
 
 def integrated_event(t):
-    ev = [e for e in t["hist"] if e["state"] == "INTEGRATED"]
+    # A review after the merge (UAK-288) writes its event in the INTEGRATED state too: it is not the integration.
+    ev = [e for e in t["hist"] if e["state"] == "INTEGRATED" and not e["text"].startswith("review after the merge;")]
     return ev[-1] if ev else None
 
 
@@ -389,8 +408,51 @@ def expand_braces(p, emit):
 
 
 def reserve(paths):
+    # The names as normalize_paths reads them (UAK-234, UAK-241): kept as written (only the path folds), a region when the
+    # # is followed by a letter (any beyond ASCII), _ or $; a name the engine cannot hold gives no entry. The code points
+    # no name or KEY holds are read from normalize_paths itself (UNSEEN, MARKS in backlog.sh), where they are written once.
+    lists = getattr(reserve, "lists", None)
+    if lists is None:
+        try:
+            src = (Path(__file__).resolve().parent / "backlog.sh").read_text(encoding="utf-8")
+        except OSError:
+            src = ""
+
+        def spans(key):
+            m = re.search(r"\b%s=\"([0-9A-F -]*)\"" % key, src)
+            return [tuple(int(x, 16) for x in (w.split("-") * 2)[:2]) for w in m.group(1).split()] if m else []
+        lists = reserve.lists = (spans("UNSEEN"), spans("MARKS"))
+
+    def unseen(n, dot):
+        """normalize_paths' unseen(): True when a character beyond ASCII cannot be seen (a byte that is not UTF-8 is a
+        surrogate here, or U+FFFD when the text was read with errors="replace", which UNSEEN holds)."""
+        start = True
+        for ch in n:
+            cp = ord(ch)
+            if cp >= 0x80:
+                if 0xD800 <= cp <= 0xDFFF or any(a <= cp <= b for a, b in lists[0]) or (start and any(a <= cp <= b for a, b in lists[1])):
+                    return True
+            start = dot and ch == "."
+        return False
+
+    def bad_name(n, how):
+        """normalize_paths' whyname() is not empty: how is fn (Class.method), new (as written after new:) or block."""
+        if how == "block":
+            return not re.match(r"^[A-Za-z0-9_$.-]+$", n)
+        dot = how == "fn"
+        for part in (n.split(".") if dot else [n]):
+            if part == "":
+                return True
+            for k, ch in enumerate(part):
+                if ch < "\x80" and (not re.match(r"[A-Za-z0-9_$.-]", ch) or (dot and k == 0 and ch in "0123456789-")):
+                    return True
+        return unseen(n, dot)
+
+    def bad_key(key):
+        return not key or re.search(r"[\s\x00-\x1f\x7f]", key) or any(c in ROW_BAD for c in key) or unseen(key, False)
+
     out, prev, depth, buf = set(), "", 0, []
-    for ch in (paths or "").translate(ACCENTS):
+    for ch in paths or "":
         depth += ch == "{"
         depth -= ch == "}" and depth > 0
         buf.append("\x01" if ch == "," and depth > 0 else ch)
@@ -401,25 +463,43 @@ def reserve(paths):
             SHOWN.setdefault(n[1], n[0])
             out.add((n[1], ""))
 
+    kind = r"^[A-Za-z_][A-Za-z0-9_]*:"
     for s in "".join(buf).split(","):
-        s = s.replace("`", "").strip()
-        s = re.sub(r"\s+\([^)]*\)$", "", s).replace("\\#", "\x03")
+        s = s.replace("`", "")
+        # The engine's check reads bytes (LC_ALL=C): a blank beyond ASCII at the end stays in its name, which it refuses.
+        c_read = re.sub(r"[ \t\n\r\f\v]+\([^)]*\)$", "", s.strip(" \t\n\r\f\v"))
+        hidden = c_read != c_read.rstrip()
+        s = re.sub(r"\s+\([^)]*\)$", "", s.strip()).replace("\\#", "\x03")
         h = s.find("#")
         path, spec = (s[:h], s[h + 1:]) if h >= 0 else (s, "")
         if h >= 0 and path == "":
             path = prev
-        if h < 0 or (path != "" and not any(r.match(spec) for r in SPEC_OK)):
+        c = spec[:1]
+        if h < 0 or (path != "" and (c == "" or (c < "\x80" and not re.match(r"[A-Za-z_$]", c))
+                                    or (not re.match(kind, spec) and re.search(r"[/\\\x03]", spec)))):
             prev = s
             expand_braces(s, emit)
             continue
         if path == "":
             continue   # `#NAME` with no file before it: the engine refuses the whole value
-        if re.match(r"^[A-Za-z_][A-Za-z0-9_]*:", spec) and not re.match(r"^(block|new|row):", spec):
+        if hidden:
             continue
-        if re.match(r"^(new:)?row:", spec):
-            key = spec[spec.index("row:") + 4:]
-            if not key or re.search(r"[\s\x00-\x1f\x7f]", key) or any(c in ROW_BAD for c in key):
+        if re.match(r"^(new:)?block:", spec):
+            if bad_name(spec[spec.index("block:") + 6:], "block"):
                 continue
+        elif spec.startswith("new:") and not re.match(r"^new:(row|block):", spec):
+            if bad_name(spec[4:], "new"):
+                continue
+        elif not re.match(kind, spec) and bad_name(spec, "fn"):
+            continue
+        item = re.match(r"^[A-Za-z_][A-Za-z0-9_]*:(?:new:)?item:(.*)$", spec)
+        if item and not re.match(r"^(block|new|row):", spec):  # UAK-223: an entry of a list, its KEY as a row's
+            if bad_key(item.group(1)):
+                continue
+        elif re.match(kind, spec) and not re.match(r"^(block|new|row):", spec):
+            continue
+        if re.match(r"^(new:)?row:", spec) and bad_key(spec[spec.index("row:") + 4:]):
+            continue
         prev = path
         n = None if "{" in path else norm_path(path)
         if n is None or n[2] or n[1] == ".":
@@ -432,12 +512,20 @@ def reserve(paths):
 def entry_overlap(x, y):
     """backlog.sh region_overlap on two (path, region) entries."""
     (px, sx), (py, sy) = x, y
+
+    def _entry(s):
+        m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*):(?:new:)?item:(.*)$", s)
+        return (m.group(1), m.group(2)) if m and m.group(1) not in ("block", "new", "row") else None
     if px == "." or py == "." or px.startswith(py + "/") or py.startswith(px + "/"):
         return True
     if px != py:
         return False
     if not sx or not sy:
         return True
+    ex, ey = _entry(sx), _entry(sy)  # UAK-223: entries by NAME and KEY; against anything else, NAME itself
+    if ex and ey:
+        return ex == ey
+    sx, sy = ex[0] if ex else sx, ey[0] if ey else sy
     kx = ky = ""
     nx, ny = sx, sy
     if re.match(r"^(block|new):", sx):
@@ -1113,6 +1201,26 @@ def build(data, since_days, now, git_root, claims_given):
         paths[{"engine": "gate_built_human_landed", "forge": "forge"}.get(kind, "recorded_unclassified")] += 1
     rec_human = sum(1 for t in rec if integrated_event(t)["actor"] in data["humans"])
     rec_unrev = sum(1 for t in rec if t["f"].get("Unreviewed") == "yes")
+    # Work merged without a review (UAK-287), by whether anyone looked at the code since (UAK-288): INTEGRATED, `Unreviewed:
+    # yes`, and no `Reviewed-After-Merge` is the debt; the first line of each field counts (status.sh, stats and doctor read it
+    # the same way). Not windowed: a debt stays open.
+    open_ids, after = [], {"approve": 0, "reject": 0, "rejects": []}
+    for tid, t in tasks.items():
+        fl = t["f"]
+        if fl.get("State") != "INTEGRATED" or fl.get("Unreviewed") != "yes":
+            continue
+        verdict = fl.get("Reviewed-After-Merge", "")
+        if not verdict:
+            open_ids.append(tid)
+        elif verdict.startswith("approve by "):
+            after["approve"] += 1
+        elif verdict.startswith("reject by "):
+            after["reject"] += 1
+            fu = re.search(r"; follow-up ([A-Z][A-Z0-9]*-\d+)$", verdict)
+            after["rejects"].append({"id": tid, "follow_up": fu.group(1) if fu else None})
+    order = lambda i: (i.split("-")[0], int(i.split("-")[1]), i)
+    open_ids.sort(key=order)
+    after["rejects"].sort(key=lambda x: order(x["id"]))
     # 5. Work outside the kit.
     outside = sum(1 for t in done.values() if t["f"].get("Integrated-Outside") == "yes")
     direct = direct_commits(git_root, base_ref(git_root, claims_given), cutoff)
@@ -1150,7 +1258,8 @@ def build(data, since_days, now, git_root, claims_given):
                         "recorded_with_agent_identity": count(len(rec) - rec_human, len(rec)),
                         "recorded_by_human": count(rec_human, len(rec)),
                         "recorded_unreviewed": count(rec_unrev, len(rec))},
-        "outside": {"direct_to_main": count(*direct) if direct else None,
+        "outside": {"unreviewed_open": {"n": len(open_ids), "ids": open_ids}, "reviewed_after": after,
+                    "direct_to_main": count(*direct) if direct else None,
                     "integrated_outside_field": count(outside, len(done)),
                     "manual_notes": {"recorded": bool(manual) or records_manual, "count": len(manual)}},
     }
@@ -1491,10 +1600,18 @@ def render(m):
     o.append("  commits on the base with no task: %s first-parent commits" % ratio(dm["n"], dm["of"]) if dm
              else "  commits on the base with no task: n/a (no base branch visible here)")
     ig = ou["integrated_outside_field"]
-    o.append("  recorded as Integrated-Outside (work that reached the base with no task of its own): %s integrated tasks"
+    o.append("  recorded as Integrated-Outside (work that reached the base outside the gate: no task of its own, or a forge merge with no approval): %s integrated tasks"
              % ratio(ig["n"], ig["of"]))
     mn = ou["manual_notes"]
     o.append("  manual notes: %d" % mn["count"] if mn["recorded"] else "  manual notes: not recorded yet")
+    import untrusted  # the shared cleaner: ids are checked when read, and cleaned again where shown
+    clean = untrusted.clean
+    uo, ra = ou["unreviewed_open"], ou["reviewed_after"]
+    if uo["n"] or ra["approve"] or ra["reject"]:
+        o.append("merged without a review (Unreviewed: yes), and whether anyone looked at the code since:")
+        o.append("  not yet reviewed after the merge: %d%s" % (uo["n"], " (%s)" % ", ".join(clean(i) for i in uo["ids"]) if uo["n"] else ""))
+        rj = "; ".join("%s, %s" % (clean(x["id"]), "follow-up " + clean(x["follow_up"]) if x["follow_up"] else "no follow-up") for x in ra["rejects"])
+        o.append("  reviewed after the merge: approve %d · reject %d%s" % (ra["approve"], ra["reject"], " (%s)" % rj if rj else ""))
     return "\n".join(o)
 
 

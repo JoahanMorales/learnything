@@ -1,4 +1,9 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "model": "sonnet",
   "advisorModel": "opus",
@@ -73,7 +78,43 @@
       "Bash(pip install:*)",
       "Bash(wget:*)",
       "Bash(docker:*)",
-      "Bash(gh api:*)"
+      "Bash(gh api:*)",
+      "Bash(rg *--pre*)",
+      "Bash(git log *--ou*)",
+      "Bash(git show *--ou*)",
+      "Bash(git diff *--ou*)",
+      "Bash(git blame *--ou*)",
+      "Bash(git fetch *--upl*)",
+      "Bash(git blame *--con*)",
+      "Bash(git blame *-*S*)",
+      "Bash(git blame *--ignore-revs*)",
+      "Bash(git rev-list *--ou*)",
+      "Bash(git ls-files *-*X*)",
+      "Bash(git ls-files *--exclude-f*)",
+      "Bash(git ls-files *--exclude-p*)",
+      "Bash(git diff *--no-i*)",
+      "Bash(git diff /*)",
+      "Bash(git diff * /*)",
+      "Bash(git diff *'/*)",
+      "Bash(git diff *\"/*)",
+      "Bash(git diff ~*)",
+      "Bash(git diff * ~*)",
+      "Bash(git diff *../*)",
+      "Bash(git diff *$*)",
+      "Bash(git diff *:/*)",
+      "Bash(wc *--f*)",
+      "Bash(du *--f*)",
+      "Bash(gh pr view *-*q*)",
+      "Bash(gh pr list *-*q*)",
+      "Bash(gh pr checks *-*q*)",
+      "Bash(gh issue view *-*q*)",
+      "Bash(gh issue list *-*q*)",
+      "Bash(gh repo view *-*q*)",
+      "Bash(gh search *-*q*)",
+      "Bash(gh run list *-*q*)",
+      "Bash(gh run view *-*q*)",
+      "Bash(gh release list *-*q*)",
+      "Bash(gh release view *-*q*)"
     ],
     "deny": [
       "Bash(git push --force:*)",
@@ -105,7 +146,28 @@
       "Bash(git push origin main:*)",
       "Bash(git push origin master:*)",
       "Bash(npm publish:*)",
-      "Bash(gh release create:*)"
+      "Bash(gh release create:*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.kube/config)",
+      "Read(~/.npmrc)",
+      "Read(~/.pypirc)",
+      "Read(~/.netrc)",
+      "Read(~/.git-credentials)",
+      "Read(./**/id_rsa)",
+      "Read(./**/id_ecdsa)",
+      "Read(./**/id_ed25519)",
+      "Read(//proc/*/environ)",
+      "Read(~/.claude/.credentials.json)",
+      "Read(~/.bash_history)",
+      "Read(~/.zsh_history)",
+      "Read(~/.cargo/credentials.toml)",
+      "Read(~/.azure/**)",
+      "Read(~/.vault-token)",
+      "Read(~/.config/op/**)"
     ]
   },
   "hooks": {
@@ -212,4 +274,4 @@
   "enabledMcpjsonServers": [
     "uak"
   ]
-}
+}
