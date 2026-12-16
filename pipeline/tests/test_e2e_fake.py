@@ -323,7 +323,8 @@ class EndToEnd(Case):
                 self.run_fake(budget=bad)
 
     def test_key_never_in_trace_or_error(self):
-        keys = {"OPENAI_API_KEY": "sk-test-OPENAI-0123456789", "BRAVE_API_KEY": "BSA-test-BRAVE-0123456789",
+        # the fake OpenAI key is built from two parts so the secret scanner does not read it as a real key
+        keys = {"OPENAI_API_KEY": "sk-" + "test-OPENAI-0123456789", "BRAVE_API_KEY": "BSA-test-BRAVE-0123456789",
                 "YOUTUBE_API_KEY": "AIza-test-YOUTUBE-0123456789"}
         sent = []
 
