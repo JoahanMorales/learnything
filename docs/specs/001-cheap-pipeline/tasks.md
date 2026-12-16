@@ -5,6 +5,9 @@ copied into `.uak/TASKS.md` by a reviewed PR; `uak graph` and `uak lint` have no
 with fakes: no network and no key. A real run needs `OPENAI_API_KEY` and the search key in `.env`, set by the
 owner, and a `--budget-usd` value the owner approved (spec O1, O5).
 
+> **Amended 2026-12-16** (PIPE-002, PIPE-003) by `tools-evaluation.md` §6, approved by the owner (§8 there). The copy
+> of these two tasks in `.uak/TASKS.md` is not changed here and needs its own reviewed pull request.
+
 ## PIPE-001 · Smallest end-to-end baseline: one route for T04 through the gates
 
 - **Type:** feature
@@ -29,18 +32,21 @@ owner, and a `--budget-usd` value the owner approved (spec O1, O5).
 
 - **Type:** feature
 - **Priority:** P0
-- **Estimate:** 6 h
-- **Rubric / Spec:** `plan.md` §3 S5, §6 (SSRF, denial of service, prompt injection)
+- **Estimate:** 8 h
+- **Rubric / Spec:** `plan.md` §3 S5, §6 (SSRF, denial of service, prompt injection); `tools-evaluation.md` §6
 - **Depends on:** PIPE-001
-- **Paths:** pipeline/fetch.py, pipeline/extract.py, pipeline/tests/
+- **Paths:** pipeline/fetch.py, pipeline/extract.py, pipeline/pdf.py, pipeline/tests/
 - **Freeze-Allowed:** no
 - **Acceptance:**
   - the fetcher refuses non-http schemes, other ports, and any address that resolves to a private, loopback, link-local or reserved range, also after a redirect
   - pages over 5 MB, over 20 s or behind a sign-in are dropped with a logged reason; at most 2 concurrent requests per host; `robots.txt` is respected
   - a page with under 200 characters of text is retried once with headless Chromium under the same address filter
+  - a non-HTML, non-PDF response is recorded and never rendered; a browser read that passes 30 s is killed and logged; an empty browser read is retried once
+  - a sub-request of a rendered page to a private address is refused
+  - a PDF becomes text through the `PdfText` seam (cap 40 MB) or is dropped with a reason; `pypdf` is the one dependency, pinned to an exact version and recorded with its `uak decision` (license, maintenance, `pip-audit`) in this task
   - a `PageCard` (ideas, level, sections, word count) is produced per page from truncated text; text that tries to give instructions changes no URL and no field outside the card
   - an index page yields its lesson links as candidates logged as `web_fetch` (playbook v1 rule 4)
-- **Tests:** test_fetch_refuses_private_address, test_fetch_refuses_redirect_to_private, test_fetch_refuses_non_http_scheme, test_oversized_page_is_dropped, test_sign_in_page_is_flagged, test_per_host_concurrency_is_capped, test_robots_disallow_is_respected, test_injected_page_cannot_add_url, test_index_page_links_become_candidates
+- **Tests:** test_fetch_refuses_private_address, test_fetch_refuses_redirect_to_private, test_fetch_refuses_non_http_scheme, test_oversized_page_is_dropped, test_sign_in_page_is_flagged, test_per_host_concurrency_is_capped, test_robots_disallow_is_respected, test_injected_page_cannot_add_url, test_index_page_links_become_candidates, test_non_html_download_is_not_rendered, test_browser_read_is_killed_at_timeout, test_browser_subrequest_to_private_address_is_refused, test_pdf_text_through_seam, test_empty_browser_read_retried_once
 - **Verify:** `python -m pytest -q pipeline/tests/test_fetch.py pipeline/tests/test_extract.py`
 - **Next step:** write `pipeline/tests/test_fetch.py` with a fake resolver and a fake transport, see the tests fail
 
@@ -55,11 +61,12 @@ owner, and a `--budget-usd` value the owner approved (spec O1, O5).
 - **Freeze-Allowed:** no
 - **Acceptance:**
   - a step gets a `chequeo` of one of the seven types; for the types with a page, the URL is a fetched candidate and is written in the practice text
-  - `chequeo.vio` is a literal substring of the stored page text and at most 300 characters; otherwise the check becomes `autocontenida` and the step is listed in `notas`
+  - the model's quote is matched against the stored page text after Unicode NFKC and whitespace collapsing on both sides; when it matches, `chequeo.vio` is written by code as the exact span of the stored text (at most 300 characters), so `vio` is always a literal substring; when it does not match, the check becomes `autocontenida` and the step is listed in `notas`
+  - a page that `robots.txt` disallows or that answered 401, 403, 429 or 451 is never a check page
   - a page flagged as sign-in is never a check page; placeholder addresses carry no `http`
   - the authority fact in `por_que` is a substring of a fetched page
   - `python -X utf8 -I evals/tools/r4_fields.py` passes on the fake-run route
-- **Tests:** test_vio_must_be_substring_of_fetched_page, test_vio_longer_than_300_fails, test_missing_quote_falls_back_to_autocontenida_and_notes, test_sign_in_page_never_a_check, test_placeholder_address_has_no_http, test_authority_fact_is_quoted_from_page, test_route_passes_r4_fields
+- **Tests:** test_vio_must_be_substring_of_fetched_page, test_vio_longer_than_300_fails, test_missing_quote_falls_back_to_autocontenida_and_notes, test_sign_in_page_never_a_check, test_placeholder_address_has_no_http, test_authority_fact_is_quoted_from_page, test_route_passes_r4_fields, test_vio_is_copied_from_page_span_not_from_model, test_quote_split_by_line_break_still_matches, test_robots_disallowed_page_never_a_check
 - **Verify:** `python -m pytest -q pipeline/tests/test_checks.py`
 - **Next step:** write `pipeline/tests/test_checks.py` with stored page texts as fixtures, see the tests fail
 

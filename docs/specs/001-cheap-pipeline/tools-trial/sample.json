@@ -1,0 +1,631 @@
+{
+ "fixed": "2026-12-16, before any trial run",
+ "source": "check pages and evidence-plan pages of evals/runs/r4 and evals/runs/heldout; stored_2026_12 is the capture of check_evidence.py made for the judges (store kept outside the repo)",
+ "urls": [
+  {
+   "id": "U01",
+   "category": "A-not-read",
+   "url": "https://github.com/signup",
+   "why": "not read in the stored capture, also after its one retry",
+   "check_type": null,
+   "cited_in": [
+    "evidence plan only (resource or practice URL)"
+   ],
+   "stored_2026_12": {
+    "estado": "no leída",
+    "motivo": "sin texto (10 caracteres)",
+    "caracteres": 10,
+    "http": 403,
+    "avisos": []
+   },
+   "quote_fragments": []
+  },
+  {
+   "id": "U02",
+   "category": "A-not-read",
+   "url": "https://datos.cdmx.gob.mx/dataset/6e008c6b-197c-49f2-899f-47b9a406596c/resource/c27dbd03-6083-40d5-a5cc-9e8c429779bc/download/c27dbd03-6083-40d5-a5cc-9e8c429779bc.csv",
+   "why": "not read in the stored capture, also after its one retry",
+   "check_type": null,
+   "cited_in": [
+    "evidence plan only (resource or practice URL)"
+   ],
+   "stored_2026_12": {
+    "estado": "no leída",
+    "motivo": "el navegador no terminó en 120 s",
+    "caracteres": 0,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": []
+  },
+  {
+   "id": "U03",
+   "category": "A-not-read",
+   "url": "https://www.datos.gob.mx/dataset/sistema_informacion_cultural_espacios_culturales",
+   "why": "not read in the stored capture, also after its one retry",
+   "check_type": null,
+   "cited_in": [
+    "evidence plan only (resource or practice URL)"
+   ],
+   "stored_2026_12": {
+    "estado": "no leída",
+    "motivo": "la página devolvió un bloqueo («access denied»)",
+    "caracteres": 266,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": []
+  },
+  {
+   "id": "U04",
+   "category": "A-not-read",
+   "url": "http://omawww.sat.gob.mx/fichas_tematicas/reforma_fiscal/Paginas/enajenacion_acciones_bolsa_2014.aspx",
+   "why": "not read in the stored capture, also after its one retry",
+   "check_type": null,
+   "cited_in": [
+    "evidence plan only (resource or practice URL)"
+   ],
+   "stored_2026_12": {
+    "estado": "no leída",
+    "motivo": "sin texto (0 caracteres)",
+    "caracteres": 0,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": []
+  },
+  {
+   "id": "U05",
+   "category": "B-zero-then-read",
+   "url": "https://miniwebtool.com/es/afinador-de-guitarra/",
+   "why": "0 characters on the first stored capture, read on the retry",
+   "check_type": "dato_conocido",
+   "cited_in": [
+    "r4/T08 paso 1",
+    "r4/T08 paso 8"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 15287,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "E | E2 | 82.41 Hz",
+    "A | A2 | 110.00 Hz",
+    "D | D3 | 146.83 Hz",
+    "G | G3 | 196.00 Hz",
+    "B | B3 | 246.94 Hz",
+    "E | E4 | 329.63 Hz",
+    "No requiere registro"
+   ]
+  },
+  {
+   "id": "U06",
+   "category": "B-zero-then-read",
+   "url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/",
+   "why": "0 characters on the first stored capture, read on the retry",
+   "check_type": null,
+   "cited_in": [
+    "evidence plan only (resource or practice URL)"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 29547,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": []
+  },
+  {
+   "id": "U07",
+   "category": "B-zero-then-read",
+   "url": "https://developers.google.com/tech-writing/one/active-voice",
+   "why": "0 characters on the first stored capture, read on the retry",
+   "check_type": null,
+   "cited_in": [
+    "evidence plan only (resource or practice URL)"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 9532,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": []
+  },
+  {
+   "id": "U08",
+   "category": "B-zero-then-read",
+   "url": "https://developer.mozilla.org/es/docs/Glossary/Port",
+   "why": "0 characters on the first stored capture, read on the retry",
+   "check_type": null,
+   "cited_in": [
+    "evidence plan only (resource or practice URL)"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 11767,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": []
+  },
+  {
+   "id": "U09",
+   "category": "B-zero-then-read",
+   "url": "https://www.youtube.com/watch?v=tbf59qk_ass",
+   "why": "0 characters on the first stored capture, read on the retry",
+   "check_type": null,
+   "cited_in": [
+    "evidence plan only (resource or practice URL)"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 6398,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": []
+  },
+  {
+   "id": "U10",
+   "category": "C-short-or-js",
+   "url": "https://www.musictheory.net/exercises/keyboard",
+   "why": "check page whose stored text is under 1,500 characters (script-driven or very short)",
+   "check_type": "autocalificador",
+   "cited_in": [
+    "heldout/T17 paso 1"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 237,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": []
+  },
+  {
+   "id": "U11",
+   "category": "C-short-or-js",
+   "url": "https://www.kaggle.com/learn/certification/ambrusattila/machine-learning-explainability",
+   "why": "check page whose stored text is under 1,500 characters (script-driven or very short)",
+   "check_type": "publicacion",
+   "cited_in": [
+    "r4/T11 paso 23"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 439,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": []
+  },
+  {
+   "id": "U12",
+   "category": "C-short-or-js",
+   "url": "https://coveryourtracks.eff.org/",
+   "why": "check page whose stored text is under 1,500 characters (script-driven or very short)",
+   "check_type": "autocalificador",
+   "cited_in": [
+    "r4/T14 paso 9"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 733,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "Test Your Browser",
+    "Our tests indicate that you are not protected against tracking on the Web."
+   ]
+  },
+  {
+   "id": "U13",
+   "category": "C-short-or-js",
+   "url": "https://laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_a-n_audio.php",
+   "why": "check page whose stored text is under 1,500 characters (script-driven or very short)",
+   "check_type": "autocalificador",
+   "cited_in": [
+    "heldout/T20 paso 3"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 836,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "Check Answers",
+    "Score (of answered): 0/0 = 0%",
+    "Score (of total): 0/25 = 0%",
+    "You abstained from answering: 25 question[s]"
+   ]
+  },
+  {
+   "id": "U14",
+   "category": "C-short-or-js",
+   "url": "https://overthewire.org/wargames/bandit/bandit4.html",
+   "why": "check page whose stored text is under 1,500 characters (script-driven or very short)",
+   "check_type": "laboratorio",
+   "cited_in": [
+    "r4/T14 paso 3"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 1090,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": []
+  },
+  {
+   "id": "U15",
+   "category": "D-warned-or-http",
+   "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/capitulo-1",
+   "why": "check page stored as read with a warning word, or whose plain HTTP request was not 200",
+   "check_type": "respuestas",
+   "cited_in": [
+    "r4/T01 paso 2",
+    "r4/T01 paso 3"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 30093,
+    "http": 200,
+    "avisos": [
+     "captcha"
+    ]
+   },
+   "quote_fragments": [
+    "a. −2 b. 3 c. 13 d. −5x−2 e. 5a−2 f. 5a+5h−2",
+    "x≥18;y≥0;x=18; no hay intersección y",
+    "a. 3 b. 0, ±3 c. 0 d. El extremo izquierdo sube, el derecho baja e. Impar",
+    "No son inversas.",
+    "a. 4x+3 b. 4x+15"
+   ]
+  },
+  {
+   "id": "U16",
+   "category": "D-warned-or-http",
+   "url": "https://github.com/Interview-Science/interview-english",
+   "why": "check page stored as read with a warning word, or whose plain HTTP request was not 200",
+   "check_type": "publicacion",
+   "cited_in": [
+    "r4/T05 paso 13"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 13143,
+    "http": 200,
+    "avisos": [
+     "just a moment"
+    ]
+   },
+   "quote_fragments": [
+    ".\tperiod / full stop\t/ˈpɪr.i.əd/",
+    ",\tcomma\t/ˈkɑː.mə/"
+   ]
+  },
+  {
+   "id": "U17",
+   "category": "D-warned-or-http",
+   "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_sol_01.html",
+   "why": "check page stored as read with a warning word, or whose plain HTTP request was not 200",
+   "check_type": "respuestas",
+   "cited_in": [
+    "r4/T11 paso 9"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 11257,
+    "http": 200,
+    "avisos": [
+     "404"
+    ]
+   },
+   "quote_fragments": []
+  },
+  {
+   "id": "U18",
+   "category": "D-warned-or-http",
+   "url": "https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DDesktop",
+   "why": "check page stored as read with a warning word, or whose plain HTTP request was not 200",
+   "check_type": "publicacion",
+   "cited_in": [
+    "r4/T08 paso 11",
+    "heldout/T17 paso 11"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 8805,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "Todos los usuarios que tengan el vínculo podrán ver y compartir",
+    "Las personas con las que lo compartas no necesitan una Cuenta de Google para verlo.",
+    "Cualquier persona en YouTube puede ver los videos públicos.",
+    "Todos los usuarios que tengan el vínculo podrán ver y compartir las playlists y los videos no listados.",
+    "Las personas con las que lo compartas no necesitan una Cuenta de Google para verlo"
+   ]
+  },
+  {
+   "id": "U19",
+   "category": "D-warned-or-http",
+   "url": "https://es.wikipedia.org/wiki/Ayuda:C%C3%B3mo_se_edita_una_p%C3%A1gina",
+   "why": "check page stored as read with a warning word, or whose plain HTTP request was not 200",
+   "check_type": "publicacion",
+   "cited_in": [
+    "r4/T10 paso 2"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 47940,
+    "http": 429,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "Para editar Wikipedia no es necesario estar registrado.",
+    "haz clic en la pestaña «editar",
+    "Recuerda realizar las pruebas en la zona de pruebas."
+   ]
+  },
+  {
+   "id": "U20",
+   "category": "D-warned-or-http",
+   "url": "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=143849625",
+   "why": "check page stored as read with a warning word, or whose plain HTTP request was not 200",
+   "check_type": "publicacion",
+   "cited_in": [
+    "r4/T07 paso 3"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 14045,
+    "http": "URLError",
+    "avisos": []
+   },
+   "quote_fragments": []
+  },
+  {
+   "id": "U21",
+   "category": "E-pdf",
+   "url": "https://biblioteca.uah.es/export/sites/biblioteca/.galleries/Galeria-Documentos-Biblioteca/DESCRIBIR_Y_PUBLICAR.pdf",
+   "why": "PDF check page with quoted fragments; first 4 distinct hosts by sha1 of the URL",
+   "check_type": "publicacion",
+   "cited_in": [
+    "heldout/T19 paso 8"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 5381,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "Pulsar sobre la opción New versión para crear un borrador del registro.",
+    "Import files from previous version."
+   ]
+  },
+  {
+   "id": "U22",
+   "category": "E-pdf",
+   "url": "https://cuaed.unam.mx/descargas/CajaHerramientas4_V07.pdf",
+   "why": "PDF check page with quoted fragments; first 4 distinct hosts by sha1 of the URL",
+   "check_type": "respuestas",
+   "cited_in": [
+    "heldout/T19 paso 4"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 58476,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "Al indicar el o los autores se coloca su apellido, sin el nombre de pila.",
+    "En el caso de las revistas no se colocan las abreviaturas p. o pp."
+   ]
+  },
+  {
+   "id": "U23",
+   "category": "E-pdf",
+   "url": "https://unctad.org/system/files/official-document/diaeinf2021d6_es.pdf",
+   "why": "PDF check page with quoted fragments; first 4 distinct hosts by sha1 of the URL",
+   "check_type": "respuestas",
+   "cited_in": [
+    "heldout/T15 paso 2"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 242586,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "Saldo al 31 de diciembre 20X2 3,370(a)",
+    "TOTAL ACTIVOS 10,970",
+    "Utilidad del mes 14,580",
+    "Total activos 77,580",
+    "Patrimonio al 31 de enero de 20X6 62,580",
+    "113,500 113,500"
+   ]
+  },
+  {
+   "id": "U24",
+   "category": "E-pdf",
+   "url": "https://www.gob.mx/cms/uploads/attachment/file/855004/El_ABC_personas_contribuyentes.pdf",
+   "why": "PDF check page with quoted fragments; first 4 distinct hosts by sha1 of the URL",
+   "check_type": "dato_conocido",
+   "cited_in": [
+    "heldout/T15 paso 4"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 132106,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "Tabla para pagos mensuales Monto Tasa aplicable $25,000.00 1.00% $50,000.00 1.10% $83,333.33 1.50% $208,333.33 2.00% $3,500,000.00 2.50%",
+    "aplicar la tasa del 1.25% al monto del pago que te realicen, sin considerar el IVA"
+   ]
+  },
+  {
+   "id": "U25",
+   "category": "F-control",
+   "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/",
+   "why": "ordinary check page (read, no warning, HTTP 200, at least 2 quoted fragments); first 6 distinct hosts by sha1 of the URL",
+   "check_type": "laboratorio",
+   "cited_in": [
+    "heldout/T18 paso 10"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 43065,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "minikube addons enable metrics-server",
+    "kubectl autoscale deployment php-apache --cpu=50% --min=1 --max=10",
+    "php-apache Deployment/php-apache/scale 0% / 50% 1 10 1 18s"
+   ]
+  },
+  {
+   "id": "U26",
+   "category": "F-control",
+   "url": "https://www.nhmdemexico.colmex.mx/cap-6.php",
+   "why": "ordinary check page (read, no warning, HTTP 200, at least 2 quoted fragments); first 6 distinct hosts by sha1 of the URL",
+   "check_type": "autocontenida",
+   "cited_in": [
+    "r4/T10 paso 1"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 133260,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "26 de marzo. Se firmó el Plan de Guadalupe, mediante el cual se designó a Venustiano Carranza como primer jefe del ejército constitucionalista.",
+    "El Estado posrevolucionario mexicano nació hacia 1920, pues sólo entonces lo conformaron…"
+   ]
+  },
+  {
+   "id": "U27",
+   "category": "F-control",
+   "url": "https://cookpad.com/mx/faq",
+   "why": "ordinary check page (read, no warning, HTTP 200, at least 2 quoted fragments); first 6 distinct hosts by sha1 of the URL",
+   "check_type": "publicacion",
+   "cited_in": [
+    "r4/T12 paso 2"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 4636,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "Mi Colección",
+    "+ Añadir receta"
+   ]
+  },
+  {
+   "id": "U28",
+   "category": "F-control",
+   "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+   "why": "ordinary check page (read, no warning, HTTP 200, at least 2 quoted fragments); first 6 distinct hosts by sha1 of the URL",
+   "check_type": "publicacion",
+   "cited_in": [
+    "r4/T03 paso 3",
+    "r4/T05 paso 1",
+    "heldout/T18 paso 3"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 8750,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "Learn how to create a new repository and commit your first change in 5 minutes.",
+    "git push --set-upstream origin HEAD"
+   ]
+  },
+  {
+   "id": "U29",
+   "category": "F-control",
+   "url": "https://writeandimprove.com/workbooks",
+   "why": "ordinary check page (read, no warning, HTTP 200, at least 2 quoted fragments); first 6 distinct hosts by sha1 of the URL",
+   "check_type": "autocalificador",
+   "cited_in": [
+    "r4/T05 paso 2",
+    "r4/T05 paso 4",
+    "r4/T05 paso 11"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 11068,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "Your automatic feedback will appear here after we finish checking your work.",
+    "This graph shows the CEFR level for your last 10 checks in Write & Improve.",
+    "Create a profile to keep your awards safe."
+   ]
+  },
+  {
+   "id": "U30",
+   "category": "F-control",
+   "url": "https://efset.org/4-skill",
+   "why": "ordinary check page (read, no warning, HTTP 200, at least 2 quoted fragments); first 6 distinct hosts by sha1 of the URL",
+   "check_type": "publicacion",
+   "cited_in": [
+    "r4/T05 paso 14"
+   ],
+   "stored_2026_12": {
+    "estado": "leída",
+    "motivo": "",
+    "caracteres": 3075,
+    "http": 200,
+    "avisos": []
+   },
+   "quote_fragments": [
+    "Certify all your English skills at once: speaking, writing, listening and reading.",
+    "Like all our tests, this one is 100% free",
+    "Instantly get a personalized EF SET Certificate that proves your level"
+   ]
+  }
+ ]
+}
