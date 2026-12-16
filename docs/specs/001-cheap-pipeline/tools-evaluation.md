@@ -1,7 +1,9 @@
 # Tools evaluation 001 · existing open tools for search and page reading
 
-- Status: **proposal for owner review** (2026-12-16). Nothing here changes `plan.md`, `tasks.md` or ADR 0001 until
-  the owner approves; §6 holds the proposed edits and §8 the decisions.
+- Status: **approved by the owner**: the owner approved D1–D7 as recommended on 2026-12-16. Asked "¿Apruebas D1 a D7 como vienen recomendadas?", the owner
+  answered "Sí, las apruebo". The answer was relayed by the coordinating session; it is not a `uak decision` run by
+  the human, and merging this pull request is the owner's own confirmation. The edits of §6 are applied in
+  `plan.md`, `tasks.md` and ADR 0001 (D7). D3 stays conditional: trafilatura is not adopted.
 - Why: on 2026-12-16 the owner asked to use existing open tools for the pipeline's search and page reading instead
   of writing everything. This document checks each candidate at its source, decides per stage, and measures what
   could be measured.
@@ -182,7 +184,7 @@ and then, from the repo root, `trial.py r1 OUT`, `trial.py r2 OUT` and `trial.py
 interpreter (`protocol.md`). Crawl4AI is left out of that command on purpose: §3 rejects it on its dependencies
 whatever it reads.
 
-## 6. Proposed edits (not applied; for owner approval)
+## 6. Edits (proposed 2026-12-16; approved and applied the same day, D7)
 **`plan.md` §3, decision "Self-hosted fetch"** — replace the parenthesis with: plain HTTP first for every page; a
 page whose text is under 200 characters is read once more with headless Chromium; a response that is not HTML,
 text or PDF is never given to the browser; the browser process is killed at 30 s; at most 2 browser reads at a
@@ -226,6 +228,16 @@ with the reasons of §3.
 - The rejected hosted readers were not priced: their price pages were not read.
 
 ## 8. Owner decisions
+**Outcome:** the owner approved D1–D7 as recommended on 2026-12-16. Asked "¿Apruebas D1 a D7 como vienen recomendadas?", the owner answered "Sí, las apruebo". The answer was relayed by the coordinating session; it is not a `uak decision` run by the human, and merging this pull request is the owner's own confirmation.
+
+- D1, D4, D5, D6: in force; written into `plan.md` and `tasks.md`.
+- D2: `pypdf` is approved as a dependency in the text of PIPE-002 only. This pull request adds no dependency to the
+  repo; PIPE-002 pins the exact version and records its `uak decision` (license, maintenance, `pip-audit`).
+- D3: **still open.** trafilatura is not adopted. It is adopted only after the owner finishes the trial with the
+  command of §5.4 and the threshold below is met; until then the card is written from our parser's text.
+- D7: done in this pull request. `.uak/TASKS.md` is not edited here; the backlog copy of PIPE-002 and PIPE-003
+  needs its own reviewed pull request after this one merges.
+
 | # | Decision | Recommendation |
 |---|---|---|
 | D1 | Keep "own fetcher, Brave for search" and adopt no scraping framework | **Yes.** §3 |
