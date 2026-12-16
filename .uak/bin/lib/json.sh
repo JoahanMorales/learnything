@@ -2,10 +2,12 @@
 # the contract for agents; this is for programs (dashboards, CI, other tools) that should not parse prose.
 # Why (v5.11, architecture review): the MCP server, the hooks and the dashboard each parsed uak's lines on their own.
 #   {"v":1, "cmd":…, "id":…, "ok":true|false, "exit":N, "result":"OK|CONFLICT|ERROR|GIT_ERROR|RED_OK|APPROVED|…",
-#    "code":"…", "message":…, "state":…, "next":…, "stdout":[…], "stderr":[…], "tasks":[…] (status only)}
+#    "code":"…", "message":…, "state":…, "next":…, "stdout":[…], "stderr":[…], "tasks":[…] (status only),
+#    "ahead":{"task":…, "on":…, "commit":…} (next, an offer ahead only),
+#    "missing_tools":[…] and "kit_update":{"here":…, "newest":…, "command":…} (next, only when there is something to say)}
 # code: the short stable code of a refusal (CLI.md, Result codes), else the result in lower case.
 json_run() {
-  local d rc
+  local d= rc=
   d=$(mktemp -d "${TMPDIR:-/tmp}/uak-json.XXXXXX") || { printf '{"v":1,"ok":false,"exit":1,"result":"GIT_ERROR","code":"temp-dir"}\n'; return 1; }
   : > "$d/meta"; : > "$d/data"
   UAK_JSON= UAK_JSON_META="$d/meta" UAK_JSON_DATA="$d/data" bash "$UAK_BIN/uak" "$@" > "$d/out" 2> "$d/err" < /dev/null
@@ -50,6 +52,14 @@ json_run() {
       }
       if (n || m["data"] == "tasks") printf ",\"tasks\":%s]", t
       if (m["claims_age"] != "") printf ",\"claims_age\":%d", m["claims_age"] + 0
+      # `next` that offers a task ahead (UAK-243): the task, the dependency in review it starts on and the handed-in
+      # commit of that dependency. A plain offer has no such key, so its object is what it was. (No quote mark in these
+      # comments: they are inside the quoted awk program.)
+      if (m["ahead_on"] != "") printf ",\"ahead\":{\"task\":%s,\"on\":%s,\"commit\":%s}", str(m["ahead_task"]), str(m["ahead_on"]), str(m["ahead_commit"])
+      # `next` with a note about this machine (UAK-258): the tools the offered task Verify names and this machine lacks, and
+      # a newer kit release. Present only when there is something to say, so every other object is what it was.
+      if (m["missing_tools"] != "") { n = split(m["missing_tools"], mt, " "); s = ""; for (i = 1; i <= n; i++) s = s (i > 1 ? "," : "") str(mt[i]); printf ",\"missing_tools\":[%s]", s }
+      if (m["kit_newest"] != "") printf ",\"kit_update\":{\"here\":%s,\"newest\":%s,\"command\":%s}", str(m["kit_here"]), str(m["kit_newest"]), str(m["kit_command"])
       printf "}\n"
     }'
   rm -rf "$d"

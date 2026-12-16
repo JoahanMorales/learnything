@@ -19,15 +19,18 @@ learn_mutate() {
   mkdir -p "$TX/memory"
   [ -f "$TX/$MEM_LOG" ] || printf '%s\n' '# Lessons (uak learn)' '' \
     'Append-only. Format: - N | epoch | agent | task | paths | text. `uak recall` and `uak next` show the ones for your paths.' '' > "$TX/$MEM_LOG"
-  local n; n=$(grep -c '^- [0-9]' "$TX/$MEM_LOG" || true); n=$((n + 1))
+  local n=; n=$(grep -c '^- [0-9]' "$TX/$MEM_LOG" || true); n=$((n + 1))
   if [ -n "$MEM_FORGET" ]; then
     grep -q "^- $MEM_FORGET | " "$TX/$MEM_LOG" || die "No lesson #$MEM_FORGET."
     printf -- '- %s | %s | %s | - | - | forget #%s\n' "$n" "$NOW" "$AGENT" "$MEM_FORGET" >> "$TX/$MEM_LOG"
     MEM_DONE="forgot #$MEM_FORGET"; return 0
   fi
-  local text; text=$(one_line "$MEM_TEXT" | tr '|' '/')
-  [ "${#text}" -le 300 ] || die "A lesson is one fact of 300 characters or fewer: what bites, where, and what to do instead."
-  [ "${#text}" -ge 12 ] || die "A lesson needs the fact itself (what bites and what to do)."
+  local text=; text=$(one_line "$MEM_TEXT" | tr '|' '/')
+  # Characters, not bytes: the kit runs under LC_ALL=C, where ${#text} counts bytes (200 x "é" is 400). A UTF-8 character is
+  # one byte that is not a continuation byte (octal 200-277); `tr` ranges in octal are POSIX, the same on GNU, BSD and Git Bash.
+  local len=; len=$(printf '%s' "$text" | LC_ALL=C tr -d '\200-\277' | wc -c | tr -d ' ')
+  [ "$len" -le 300 ] || die "A lesson is one fact of 300 characters or fewer: what bites, where, and what to do instead. Yours has $len characters (after the kit joins its lines); cut $((len - 300))."
+  [ "$len" -ge 12 ] || die "A lesson needs the fact itself (what bites and what to do)."
   if awk -F' [|] ' -v t="$text" '$6 == t {found = 1} END {exit !found}' "$TX/$MEM_LOG"; then MEM_DONE="already known"; return 0; fi
   local task=${ID:-${UAK_TASK:-}} paths=$MEM_PATHS
   [ -n "$paths" ] || { [ -z "$task" ] || paths=$(mem_paths_of "$task"); }
@@ -37,15 +40,23 @@ learn_mutate() {
 }
 # Lessons whose paths overlap $1 (comma-separated paths; "*" = all). Newest first, at most $2 (default 5), or with
 # $3 = path at most $2 per path of $1 (a lesson that fits several paths shows once). One awk, whatever the paths.
+# A lesson shows whole up to 1,000 characters (UAK-300: `learn` holds one to 300, but a line planted by hand is not held), cut at a character,
+# never at a byte (an awk substr counts bytes under LC_ALL=C: it cut "é" in half); control characters are shown as `?`.
 mem_select() {
   [ -f "$TX/$MEM_LOG" ] || return 0
-  awk -F' [|] ' -v want="$1" -v max="${2:-5}" -v now="$NOW" -v perpath="${3:-}" '
+  # UAK-313: the cleaner is untrusted.sh's (sourced here, never by the dispatcher: a builtin, no process; always, so a
+  # UAK_CLEAN_AWK from the environment is never run); it runs inside this one awk.
+  . "${UAK_BIN:-${BASH_SOURCE[0]%/lib/*}}/lib/untrusted.sh" || return 1
+  LC_ALL=C awk -F' [|] ' -v want="$1" -v max="${2:-5}" -v now="$NOW" -v perpath="${3:-}" "$UAK_CLEAN_AWK"'
+    # UAK-300: what is READ is data written by other agents (a line planted by hand is not held to the 300 of learn): each
+    # field is shown through uak_show (lib/untrusted.sh): controls, invisible and bidi characters and bad bytes are `?`, a
+    # tab a space, at most `max` characters, never half a letter, and the cut says how many were left out.
     function ov(a, b,   x, y) { x = a; y = b; sub(/\*.*$/, "", x); sub(/\*.*$/, "", y)
       if (x == "" || y == "") return 1
       return index(x, y) == 1 || index(y, x) == 1 }
     /^- [0-9]/ { n = substr($1, 3) + 0; if ($6 ~ /^forget #[0-9]+$/) { f = $6; sub(/^forget #/, "", f); gone[f + 0] = 1; next }
       line[n] = $0; P[n] = $5; T[n] = $6; W[n] = $3; K[n] = $4; E[n] = $2; if (n > top) top = n }
-    END { nw = split(want, w, ","); shown = 0
+    END { if (UAK_BAD) exit UAK_BAD; nw = split(want, w, ","); shown = 0
       if (perpath != "") { for (b = 1; b <= nw; b++) { c = 0
           for (i = top; i >= 1 && c < max; i--) { if (!(i in line) || (i in gone)) continue
             np = split(P[i], p, ","); for (a = 1; a <= np; a++) if (ov(p[a], w[b])) { pick[i] = 1; c++; break } } } }
@@ -55,7 +66,7 @@ mem_select() {
           for (a = 1; a <= np && !hit; a++) for (b = 1; b <= nw && !hit; b++) if (ov(p[a], w[b])) hit = 1
           if (!hit) continue }
         age = now - E[i]; ag = (age >= 86400) ? int(age / 86400) "d" : (age >= 3600 ? int(age / 3600) "h" : int(age / 60) "m")
-        printf "  #%d · %s ago · %s%s: %s\n", i, ag, W[i], (K[i] != "-" ? " · " K[i] : ""), substr(T[i], 1, 300); shown++ } }' "$TX/$MEM_LOG"
+        printf "  #%d · %s ago · %s%s: %s\n", i, ag, uak_show(W[i], 80), (K[i] != "-" ? " · " uak_show(K[i], 80) : ""), uak_show(T[i], 1000); shown++ } }' "$TX/$MEM_LOG"
 }
 # The words of a task for retrieval: its title, acceptance and Paths in the backlog.
 mem_task_text() {
@@ -68,10 +79,10 @@ mem_task_text() {
 # rejects, a label that shifts with altitude in 3); lessons matched by path alone missed them, and 10 recalls for
 # 130 claims show agents do not search the past themselves.
 mem_similar() {
-  local f
+  local f=
   set -- "$1" "${2:-3}" "${3:-}"
   # One line: BSD awk (macOS) rejects a -v value with a newline ("newline in string") and prints nothing.
-  local q max=$2 skip=" $3 "
+  local q= max=$2 skip=" $3 "
   q=$(printf '%s' "$1" | tr '\n\r\t' '   ')
   shift 3
   # Finished work too: the live summary of each INTEGRATED task (how something like this was solved). Three awk
@@ -98,7 +109,14 @@ mem_similar() {
   fi
   for f in "$TX/$MEM_LOG" "$TX/inbox/log.md" "$TX/DECISIONS.md" "$TXROOT/done-summaries"; do [ -s "$f" ] && set -- "$@" "$f"; done
   [ "$#" -gt 0 ] && [ -n "$q" ] || return 0
-  awk -F' [|] ' -v q="$q" -v max="$max" -v now="$NOW" -v skip="$skip" '
+  # UAK-313: the cleaner is untrusted.sh's (sourced here, never by the dispatcher: a builtin, no process; always, so a
+  # UAK_CLEAN_AWK from the environment is never run); it runs inside this one awk.
+  . "${UAK_BIN:-${BASH_SOURCE[0]%/lib/*}}/lib/untrusted.sh" || return 1
+  LC_ALL=C awk -F' [|] ' -v q="$q" -v max="$max" -v now="$NOW" -v skip="$skip" "$UAK_CLEAN_AWK"'
+    # UAK-300: what is READ is data written by other agents (a line planted by hand is not held to the 300 of learn): what
+    # is printed goes through uak_clean and uak_show (lib/untrusted.sh): controls, invisible and bidi characters and bad
+    # bytes are `?`, a tab a space, cut at a character with the count of what was left out. Words are matched on the raw
+    # bytes (toks), under LC_ALL=C in every awk: a byte from 128 up is part of a word.
     function toks(s, arr,   n, i, t, a, c) { s = tolower(s); gsub(/[^a-z0-9_\200-\377]+/, " ", s); n = split(s, a, " "); c = 0
       for (i = 1; i <= n; i++) { t = a[i]; if (length(t) < 3 || (t in stop) || (length(t) >= 7 && t ~ /^[0-9a-f]+$/) || t ~ /^[0-9]+$/) continue; arr[++c] = t }
       return c }
@@ -116,7 +134,7 @@ mem_similar() {
     FILENAME ~ /done-summaries$/ { split($0, a, "\t"); add("integrated", a[2], a[3], a[1], a[4]); next }
     FILENAME ~ /DECISIONS/ { if ($0 !~ /^- [0-9]/ || $2 ~ /^deadline/ || $0 ~ /REQUIRES_RECOVERY|tasks added|follow-up of/) next
       t = $1; sub(/^- /, "", t); add("decision", t, $3, "-", $4 (NF > 4 ? " · " $5 : "")) }
-    END { if (!D || !nq) exit; avg = tot / D
+    END { if (UAK_BAD) exit UAK_BAD; if (!D || !nq) exit; avg = tot / D
       for (d = 1; d <= D; d++) { k = K[d]; sub(/^lesson /, "", k); if ((k in gone) || index(skip, " " k " ")) continue
         sc = 0; m = ""; hits = 0
         for (w in qs) if ((d, w) in tf) { idf = log(1 + (D - df[w] + 0.5) / (df[w] + 0.5)); f = tf[d, w]
@@ -126,12 +144,12 @@ mem_similar() {
         for (d in S) if (!(d in used) && (best == 0 || S[d] > S[best])) best = d
         if (!best) break; used[best] = 1
         age = now - TM[best]; ag = (age >= 86400) ? int(age / 86400) "d" : (age >= 3600 ? int(age / 3600) "h" : int(age / 60) "m")
-        txt = TXT[best]; if (length(txt) > 170) txt = substr(txt, 1, 167) "..."
-        printf "  %s%s · %s ago%s: %s  [%s]\n", K[best], (TK[best] != "-" && TK[best] != "" ? " on " TK[best] : ""), ag, (WHO[best] != "" ? " · " WHO[best] : ""), txt, M[best] } }' "$@"
+        txt = uak_clean(TXT[best], 170); if (UAK_NCH > 170) { txt = uak_clean(TXT[best], 167); txt = txt (UAK_NCH > 1000 ? "\342\200\246 (cut: " (UAK_NCH - UAK_KEPT) " characters)" : "...") }
+        printf "  %s%s · %s ago%s: %s  [%s]\n", K[best], (TK[best] != "-" && TK[best] != "" ? " on " uak_show(TK[best], 80) : ""), ag, (WHO[best] != "" ? " · " uak_show(WHO[best], 80) : ""), txt, uak_show(M[best], 200) } }' "$@"
 }
 # For `next` and `claim`: the lessons of a task's paths, then what the team learned on similar work; silent when none.
 mem_for_task() {
-  local paths out shown= sim line
+  local paths= out= shown= sim= line=
   if [ -n "$MEM_CACHE_ID" ] && [ "$MEM_CACHE_ID" = "$1" ]; then out=$MEM_CACHE_OUT
   else
     paths=$(mem_paths_of "$1")
@@ -148,7 +166,7 @@ EOF
 # MEM_CACHE_ID names the task they are for; mem_for_task reuses them (no second select, no extra process on a claim).
 MEM_CACHE_ID= MEM_CACHE_OUT= MEM_CACHE_IDS=
 mem_shown_ids() {
-  local p line n; MEM_CACHE_ID=$1 MEM_CACHE_OUT= MEM_CACHE_IDS=
+  local p= line= n=; MEM_CACHE_ID=$1 MEM_CACHE_OUT= MEM_CACHE_IDS=
   p=$(mem_paths_of "$1"); [ -n "$p" ] || return 0
   MEM_CACHE_OUT=$(mem_select "$p" 3 path)
   while IFS= read -r line; do
@@ -163,7 +181,7 @@ recall_run() {
   if [ -n "$MEM_SEARCH" ] || [ "$MEM_SIMILAR" = yes ]; then
     local q=$MEM_SEARCH; [ -n "$q" ] || q=$(mem_task_text "$ID")
     [ -n "$q" ] || die "recall --similar needs a task (ID or UAK_TASK) or --search \"words\"."
-    local hits; hits=$(mem_similar "$q" "${MEM_MAX:-8}")
+    local hits=; hits=$(mem_similar "$q" "${MEM_MAX:-8}")
     if [ -z "$hits" ]; then say "RECALL: nothing the team learned shares 2+ words with: $(printf '%s' "$q" | head -n 1 | cut -c 1-80)"; return 0; fi
     say "RECALL by words (lessons, rejects, contracts, decisions; best first):"; say "$hits"; return 0
   fi
@@ -171,7 +189,7 @@ recall_run() {
   if [ -z "$want" ] && [ -n "$ID" ]; then want=$(mem_paths_of "$ID"); [ -n "$want" ] || die "$ID has no Paths in TASKS.md."; fi
   if [ -z "$want" ] && [ -n "${UAK_TASK:-}" ]; then ID=$UAK_TASK; want=$(mem_paths_of "$ID"); fi
   want=${want:-*}
-  local out; out=$(mem_select "$want" "${MEM_MAX:-20}")
+  local out=; out=$(mem_select "$want" "${MEM_MAX:-20}")
   if [ -z "$out" ]; then say "RECALL ${ID:-$want}: no lessons yet. Record one: uak learn \"what bites · where · what to do\""; return 0; fi
   say "RECALL ${ID:-$want} (newest first):"; say "$out"
 }
