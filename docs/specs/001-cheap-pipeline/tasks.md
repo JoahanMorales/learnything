@@ -5,6 +5,9 @@ copied into `.uak/TASKS.md` by a reviewed PR; `uak graph` and `uak lint` have no
 with fakes: no network and no key. A real run needs `OPENAI_API_KEY` and the search key in `.env`, set by the
 owner, and a `--budget-usd` value the owner approved (spec O1, O5).
 
+> **Proposed amendment, pending owner approval (2026-12-16):** `tools-evaluation.md` evaluates existing open tools for
+> search and page reading and proposes edits to PIPE-002 and PIPE-003. Nothing in this file changes until the owner decides.
+
 ## PIPE-001 · Smallest end-to-end baseline: one route for T04 through the gates
 
 - **Type:** feature

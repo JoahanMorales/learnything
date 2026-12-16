@@ -1,6 +1,10 @@
 # ADR 0001 · Stack of the cheap route-generation pipeline
 - Status: proposed (draft, not accepted) · Date: 2026-12-06 · Decider: @JoahanMorales
 
+> **Proposed amendment, pending owner approval (2026-12-16):** `tools-evaluation.md` evaluates existing open tools for
+> search and page reading and proposes edits to decision 3 (one named dependency, `pypdf`) and the alternatives list
+> (`docs/specs/001-cheap-pipeline/tools-evaluation.md`). Nothing in this file changes until the owner decides.
+
 ## Context
 Phase 1 found a method that scores 78.2 (tuning topics) and 83.1 (T15–T20) under judge v2.4 but costs 7.87–8.72 USD
 per route with a Sonnet agent and a browser. Phase 2 (`docs/specs/001-cheap-pipeline/`) distills it into a fixed

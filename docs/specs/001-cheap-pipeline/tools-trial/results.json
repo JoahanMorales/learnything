@@ -1,0 +1,753 @@
+{
+ "date": "2026-12-16",
+ "python": "3.12.4",
+ "versions": {
+  "trafilatura": null,
+  "inscriptis": null,
+  "readability-lxml": null,
+  "markitdown": null,
+  "playwright": null,
+  "crawl4ai": null,
+  "pypdf": "6.19.0",
+  "pdfminer.six": null,
+  "lxml": null
+ },
+ "not_run_not_installed": [
+  "X1 trafilatura",
+  "X1r trafilatura recall",
+  "X2 inscriptis",
+  "X3 readability-lxml",
+  "X4 markitdown",
+  "P1 pdfminer.six"
+ ],
+ "sample": {
+  "U01": {
+   "category": "A-not-read",
+   "url": "https://github.com/signup"
+  },
+  "U02": {
+   "category": "A-not-read",
+   "url": "https://datos.cdmx.gob.mx/dataset/6e008c6b-197c-49f2-899f-47b9a406596c/resource/c27dbd03-6083-40d5-a5cc-9e8c429779bc/download/c27dbd03-6083-40d5-a5cc-9e8c429779bc.csv"
+  },
+  "U03": {
+   "category": "A-not-read",
+   "url": "https://www.datos.gob.mx/dataset/sistema_informacion_cultural_espacios_culturales"
+  },
+  "U04": {
+   "category": "A-not-read",
+   "url": "http://omawww.sat.gob.mx/fichas_tematicas/reforma_fiscal/Paginas/enajenacion_acciones_bolsa_2014.aspx"
+  },
+  "U05": {
+   "category": "B-zero-then-read",
+   "url": "https://miniwebtool.com/es/afinador-de-guitarra/"
+  },
+  "U06": {
+   "category": "B-zero-then-read",
+   "url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/"
+  },
+  "U07": {
+   "category": "B-zero-then-read",
+   "url": "https://developers.google.com/tech-writing/one/active-voice"
+  },
+  "U08": {
+   "category": "B-zero-then-read",
+   "url": "https://developer.mozilla.org/es/docs/Glossary/Port"
+  },
+  "U09": {
+   "category": "B-zero-then-read",
+   "url": "https://www.youtube.com/watch?v=tbf59qk_ass"
+  },
+  "U10": {
+   "category": "C-short-or-js",
+   "url": "https://www.musictheory.net/exercises/keyboard"
+  },
+  "U11": {
+   "category": "C-short-or-js",
+   "url": "https://www.kaggle.com/learn/certification/ambrusattila/machine-learning-explainability"
+  },
+  "U12": {
+   "category": "C-short-or-js",
+   "url": "https://coveryourtracks.eff.org/"
+  },
+  "U13": {
+   "category": "C-short-or-js",
+   "url": "https://laits.utexas.edu/japanese/joshu/kana/hiragana/hira_q/hq_a-n_audio.php"
+  },
+  "U14": {
+   "category": "C-short-or-js",
+   "url": "https://overthewire.org/wargames/bandit/bandit4.html"
+  },
+  "U15": {
+   "category": "D-warned-or-http",
+   "url": "https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/capitulo-1"
+  },
+  "U16": {
+   "category": "D-warned-or-http",
+   "url": "https://github.com/Interview-Science/interview-english"
+  },
+  "U17": {
+   "category": "D-warned-or-http",
+   "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_sol_01.html"
+  },
+  "U18": {
+   "category": "D-warned-or-http",
+   "url": "https://support.google.com/youtube/answer/157177?hl=es-419&co=GENIE.Platform%3DDesktop"
+  },
+  "U19": {
+   "category": "D-warned-or-http",
+   "url": "https://es.wikipedia.org/wiki/Ayuda:C%C3%B3mo_se_edita_una_p%C3%A1gina"
+  },
+  "U20": {
+   "category": "D-warned-or-http",
+   "url": "https://es.wikipedia.org/w/index.php?title=Esterificaci%C3%B3n&diff=prev&oldid=143849625"
+  },
+  "U21": {
+   "category": "E-pdf",
+   "url": "https://biblioteca.uah.es/export/sites/biblioteca/.galleries/Galeria-Documentos-Biblioteca/DESCRIBIR_Y_PUBLICAR.pdf"
+  },
+  "U22": {
+   "category": "E-pdf",
+   "url": "https://cuaed.unam.mx/descargas/CajaHerramientas4_V07.pdf"
+  },
+  "U23": {
+   "category": "E-pdf",
+   "url": "https://unctad.org/system/files/official-document/diaeinf2021d6_es.pdf"
+  },
+  "U24": {
+   "category": "E-pdf",
+   "url": "https://www.gob.mx/cms/uploads/attachment/file/855004/El_ABC_personas_contribuyentes.pdf"
+  },
+  "U25": {
+   "category": "F-control",
+   "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/"
+  },
+  "U26": {
+   "category": "F-control",
+   "url": "https://www.nhmdemexico.colmex.mx/cap-6.php"
+  },
+  "U27": {
+   "category": "F-control",
+   "url": "https://cookpad.com/mx/faq"
+  },
+  "U28": {
+   "category": "F-control",
+   "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories"
+  },
+  "U29": {
+   "category": "F-control",
+   "url": "https://writeandimprove.com/workbooks"
+  },
+  "U30": {
+   "category": "F-control",
+   "url": "https://efset.org/4-skill"
+  }
+ },
+ "cells": {
+  "R0 check_evidence (current)": {
+   "U01": {
+    "state": "blocked",
+    "chars": 10,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 2.33,
+    "extract_ms": null,
+    "note": "sin texto (10 caracteres)"
+   },
+   "U02": {
+    "state": "error",
+    "chars": 0,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 120.64,
+    "extract_ms": null,
+    "note": "el navegador no terminó en 120 s"
+   },
+   "U03": {
+    "state": "blocked",
+    "chars": 262,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 1.77,
+    "extract_ms": null,
+    "note": "la página devolvió un bloqueo («access denied»)"
+   },
+   "U04": {
+    "state": "empty",
+    "chars": 0,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 6.59,
+    "extract_ms": null,
+    "note": "sin texto (0 caracteres)"
+   },
+   "U05": {
+    "state": "read",
+    "chars": 15482,
+    "fragments": 7,
+    "literal": 1,
+    "normalised": 1,
+    "seconds": 1.71,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U06": {
+    "state": "read",
+    "chars": 29547,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 2.86,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U07": {
+    "state": "read",
+    "chars": 9647,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 3.97,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U08": {
+    "state": "read",
+    "chars": 11809,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 1.89,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U09": {
+    "state": "read",
+    "chars": 6546,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 4.83,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U10": {
+    "state": "read",
+    "chars": 237,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 2.2,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U11": {
+    "state": "read",
+    "chars": 439,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 3.89,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U12": {
+    "state": "read",
+    "chars": 733,
+    "fragments": 2,
+    "literal": 1,
+    "normalised": 1,
+    "seconds": 2.21,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U13": {
+    "state": "read",
+    "chars": 836,
+    "fragments": 4,
+    "literal": 1,
+    "normalised": 1,
+    "seconds": 1.6,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U14": {
+    "state": "read",
+    "chars": 1090,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 1.61,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U15": {
+    "state": "read",
+    "chars": 30093,
+    "fragments": 5,
+    "literal": 2,
+    "normalised": 2,
+    "seconds": 4.32,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U16": {
+    "state": "read",
+    "chars": 13143,
+    "fragments": 2,
+    "literal": 0,
+    "normalised": 2,
+    "seconds": 4.23,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U17": {
+    "state": "read",
+    "chars": 11262,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 2.8,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U18": {
+    "state": "read",
+    "chars": 8804,
+    "fragments": 5,
+    "literal": 5,
+    "normalised": 5,
+    "seconds": 3.7,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U19": {
+    "state": "read",
+    "chars": 47783,
+    "fragments": 3,
+    "literal": 2,
+    "normalised": 2,
+    "seconds": 1.83,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U20": {
+    "state": "read",
+    "chars": 14055,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 2.08,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U21": {
+    "state": "read",
+    "chars": 5381,
+    "fragments": 2,
+    "literal": 0,
+    "normalised": 1,
+    "seconds": 2.68,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U22": {
+    "state": "read",
+    "chars": 58476,
+    "fragments": 2,
+    "literal": 1,
+    "normalised": 2,
+    "seconds": 1.34,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U23": {
+    "state": "read",
+    "chars": 242586,
+    "fragments": 6,
+    "literal": 6,
+    "normalised": 6,
+    "seconds": 5.55,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U24": {
+    "state": "read",
+    "chars": 132106,
+    "fragments": 2,
+    "literal": 0,
+    "normalised": 2,
+    "seconds": 8.6,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U25": {
+    "state": "read",
+    "chars": 43452,
+    "fragments": 3,
+    "literal": 3,
+    "normalised": 3,
+    "seconds": 2.49,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U26": {
+    "state": "empty",
+    "chars": 0,
+    "fragments": 2,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 42.73,
+    "extract_ms": null,
+    "note": "sin texto (0 caracteres)"
+   },
+   "U27": {
+    "state": "read",
+    "chars": 4636,
+    "fragments": 2,
+    "literal": 2,
+    "normalised": 2,
+    "seconds": 2.03,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U28": {
+    "state": "read",
+    "chars": 8879,
+    "fragments": 2,
+    "literal": 2,
+    "normalised": 2,
+    "seconds": 2.04,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U29": {
+    "state": "read",
+    "chars": 10850,
+    "fragments": 3,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 7.0,
+    "extract_ms": null,
+    "note": ""
+   },
+   "U30": {
+    "state": "read",
+    "chars": 3075,
+    "fragments": 3,
+    "literal": 3,
+    "normalised": 3,
+    "seconds": 2.84,
+    "extract_ms": null,
+    "note": ""
+   }
+  },
+  "R1 http + X0 own parser": {
+   "U01": {
+    "state": "blocked",
+    "chars": 54,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 0.28,
+    "extract_ms": 0,
+    "note": ""
+   },
+   "U02": {
+    "state": "error",
+    "chars": 0,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 0.62,
+    "extract_ms": null,
+    "note": "not-html"
+   },
+   "U03": {
+    "state": "robots",
+    "chars": 0,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 0.11,
+    "extract_ms": null,
+    "note": "robots"
+   },
+   "U04": {
+    "state": "read",
+    "chars": 5721,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 0.38,
+    "extract_ms": 8,
+    "note": ""
+   },
+   "U05": {
+    "state": "read",
+    "chars": 14989,
+    "fragments": 7,
+    "literal": 1,
+    "normalised": 1,
+    "seconds": 0.42,
+    "extract_ms": 15,
+    "note": ""
+   },
+   "U06": {
+    "state": "read",
+    "chars": 29528,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 0.54,
+    "extract_ms": 24,
+    "note": ""
+   },
+   "U07": {
+    "state": "read",
+    "chars": 9384,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 0.52,
+    "extract_ms": 8,
+    "note": ""
+   },
+   "U08": {
+    "state": "read",
+    "chars": 11809,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 0.35,
+    "extract_ms": 23,
+    "note": ""
+   },
+   "U09": {
+    "state": "read",
+    "chars": 230,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 0.64,
+    "extract_ms": 11,
+    "note": ""
+   },
+   "U10": {
+    "state": "empty",
+    "chars": 28,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 0.32,
+    "extract_ms": 1,
+    "note": ""
+   },
+   "U11": {
+    "state": "empty",
+    "chars": 77,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 0.16,
+    "extract_ms": 2,
+    "note": ""
+   },
+   "U12": {
+    "state": "read",
+    "chars": 733,
+    "fragments": 2,
+    "literal": 1,
+    "normalised": 1,
+    "seconds": 0.38,
+    "extract_ms": 3,
+    "note": ""
+   },
+   "U13": {
+    "state": "read",
+    "chars": 836,
+    "fragments": 4,
+    "literal": 1,
+    "normalised": 1,
+    "seconds": 0.2,
+    "extract_ms": 7,
+    "note": ""
+   },
+   "U14": {
+    "state": "read",
+    "chars": 302,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 0.24,
+    "extract_ms": 1,
+    "note": ""
+   },
+   "U15": {
+    "state": "read",
+    "chars": 16936,
+    "fragments": 5,
+    "literal": 2,
+    "normalised": 2,
+    "seconds": 0.41,
+    "extract_ms": 81,
+    "note": ""
+   },
+   "U16": {
+    "state": "read",
+    "chars": 12812,
+    "fragments": 2,
+    "literal": 0,
+    "normalised": 2,
+    "seconds": 1.2,
+    "extract_ms": 27,
+    "note": ""
+   },
+   "U17": {
+    "state": "read",
+    "chars": 11262,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 0.26,
+    "extract_ms": 17,
+    "note": ""
+   },
+   "U18": {
+    "state": "read",
+    "chars": 8101,
+    "fragments": 5,
+    "literal": 5,
+    "normalised": 5,
+    "seconds": 0.83,
+    "extract_ms": 17,
+    "note": ""
+   },
+   "U19": {
+    "state": "read",
+    "chars": 47422,
+    "fragments": 3,
+    "literal": 2,
+    "normalised": 2,
+    "seconds": 1.87,
+    "extract_ms": 56,
+    "note": ""
+   },
+   "U20": {
+    "state": "robots",
+    "chars": 0,
+    "fragments": 0,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 0.0,
+    "extract_ms": null,
+    "note": "robots"
+   },
+   "U25": {
+    "state": "read",
+    "chars": 43180,
+    "fragments": 3,
+    "literal": 3,
+    "normalised": 3,
+    "seconds": 0.54,
+    "extract_ms": 93,
+    "note": ""
+   },
+   "U26": {
+    "state": "error",
+    "chars": 0,
+    "fragments": 2,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 20.01,
+    "extract_ms": null,
+    "note": "URLError"
+   },
+   "U27": {
+    "state": "read",
+    "chars": 4636,
+    "fragments": 2,
+    "literal": 2,
+    "normalised": 2,
+    "seconds": 0.31,
+    "extract_ms": 6,
+    "note": ""
+   },
+   "U28": {
+    "state": "read",
+    "chars": 8836,
+    "fragments": 2,
+    "literal": 2,
+    "normalised": 2,
+    "seconds": 0.82,
+    "extract_ms": 19,
+    "note": ""
+   },
+   "U29": {
+    "state": "empty",
+    "chars": 30,
+    "fragments": 3,
+    "literal": 0,
+    "normalised": 0,
+    "seconds": 0.56,
+    "extract_ms": 0,
+    "note": ""
+   },
+   "U30": {
+    "state": "read",
+    "chars": 2873,
+    "fragments": 3,
+    "literal": 3,
+    "normalised": 3,
+    "seconds": 1.04,
+    "extract_ms": 9,
+    "note": ""
+   }
+  },
+  "R1 http + P0 pypdf": {
+   "U21": {
+    "state": "read",
+    "chars": 5342,
+    "fragments": 2,
+    "literal": 0,
+    "normalised": 1,
+    "seconds": 1.64,
+    "extract_ms": 453,
+    "note": ""
+   },
+   "U22": {
+    "state": "read",
+    "chars": 57786,
+    "fragments": 2,
+    "literal": 1,
+    "normalised": 2,
+    "seconds": 0.52,
+    "extract_ms": 1124,
+    "note": ""
+   },
+   "U23": {
+    "state": "read",
+    "chars": 241426,
+    "fragments": 6,
+    "literal": 6,
+    "normalised": 6,
+    "seconds": 0.49,
+    "extract_ms": 7936,
+    "note": ""
+   },
+   "U24": {
+    "state": "read",
+    "chars": 130533,
+    "fragments": 2,
+    "literal": 0,
+    "normalised": 2,
+    "seconds": 0.77,
+    "extract_ms": 12053,
+    "note": ""
+   }
+  }
+ }
+}

@@ -2,6 +2,9 @@
 
 Not reviewed by the Opus advisor checkpoint; it is a design for the owner, with no code.
 
+> **Proposed amendment, pending owner approval (2026-12-16):** `tools-evaluation.md` evaluates existing open tools for
+> search and page reading and proposes edits to §3 (self-hosted fetch, S5) and §6 (SSRF). Nothing in this file changes until the owner decides.
+
 ## 1. Where the agent spends its money
 Measured from the generator transcripts with `evals/tools/gen_stats.py` and `advisor_cost.py`
 (`evals/runs/r4/README.md` §Costo de generación; `evals/runs/heldout/README.md`).

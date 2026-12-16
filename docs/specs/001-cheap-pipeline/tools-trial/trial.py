@@ -254,7 +254,20 @@ def timed(fn, arg):
         return "", round((time.time() - t) * 1000), type(e).__name__
 
 
+def installed(table, modules):
+    """Only the extractors whose library is present: a missing one is reported as not run, never as an empty read."""
+    import importlib.util
+    return {name: fn for name, fn in table.items() if importlib.util.find_spec(modules[name.split()[0]]) is not None}
+
+
+MODULES = {"X0": "html", "X1": "trafilatura", "X1r": "trafilatura", "X2": "inscriptis", "X3": "readability",
+           "X4": "markitdown", "P0": "pypdf", "P1": "pdfminer"}
+
+
 def score(out, results):
+    global EXTRACTORS, PDFS
+    not_run = [n for n in list(EXTRACTORS) + list(PDFS) if n not in installed({**EXTRACTORS, **PDFS}, MODULES)]
+    EXTRACTORS, PDFS = installed(EXTRACTORS, MODULES), installed(PDFS, MODULES)
     rows = {}
 
     def add(col, item, c):
@@ -310,7 +323,7 @@ def score(out, results):
             versions[pkg] = importlib.metadata.version(pkg)
         except importlib.metadata.PackageNotFoundError:
             versions[pkg] = None
-    json.dump({"date": time.strftime("%Y-%m-%d"), "python": sys.version.split()[0], "versions": versions,
+    json.dump({"date": time.strftime("%Y-%m-%d"), "python": sys.version.split()[0], "versions": versions, "not_run_not_installed": not_run,
                "sample": {s["id"]: {"category": s["category"], "url": s["url"]} for s in sample()}, "cells": rows},
               open(results, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     print("wrote", results)
