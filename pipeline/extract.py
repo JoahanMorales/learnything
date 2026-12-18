@@ -88,13 +88,29 @@ def without_addresses(text):
                    else "[enlace]" for piece in _WORDS.split(text))
 
 
+_URL_SAFE = "/%:@!$&'()*+,;=-._~"
+
+
+def ascii_url(url):
+    """`url` as it travels on the wire: letters outside ASCII in the path and query percent-encoded (`Cálculo` →
+    `C%C3%A1lculo`), an international host name in its ASCII form. An address already encoded is not changed.
+    Raises ValueError for an address that cannot be written that way."""
+    parts = urllib.parse.urlsplit(url)
+    netloc = parts.netloc
+    if not netloc.isascii():
+        host = (parts.hostname or "").encode("idna").decode("ascii")      # UnicodeError is a ValueError
+        netloc = host + (f":{parts.port}" if parts.port is not None else "")
+    return urllib.parse.urlunsplit((parts.scheme, netloc, urllib.parse.quote(parts.path, safe=_URL_SAFE),
+                                    urllib.parse.quote(parts.query, safe=_URL_SAFE + "?"), parts.fragment))
+
+
 def absolute_link(href, base_url):
     """An `href` as an absolute http(s) URL without fragment or `utm_` parameters, or None if it is anything else."""
     try:
         href = (href or "").strip()
         if len(href) > 2000:            # never shortened: a cut address would be one the page does not have
             return None
-        parts = urllib.parse.urlsplit(urllib.parse.urljoin(base_url, href))
+        parts = urllib.parse.urlsplit(ascii_url(urllib.parse.urljoin(base_url, href)))
         if parts.scheme not in ("http", "https") or not parts.hostname:
             return None
         parts.port                      # a port that is not a number raises ValueError: not a link

@@ -1044,5 +1044,36 @@ class ReviewFindings(unittest.TestCase):
             self.assertIs(prefs["download"]["prompt_for_download"], False)
 
 
+class SpanishAddresses(unittest.TestCase):
+    """Code review of 2a0e746: an address written with accents is a real page, not a network error."""
+
+    def test_non_ascii_path_and_query_are_percent_encoded(self):
+        encoded = SITE + "/wiki/C%C3%A1lculo?q=ni%C3%B1o&x=1"
+        fetcher, transport, _ = make({encoded: page(), SITE + "/viejo": redirect("/wiki/Cálculo?q=niño&x=1")})
+        for asked in (SITE + "/wiki/Cálculo?q=niño&x=1", encoded, SITE + "/viejo"):
+            with self.subTest(asked=asked):
+                doc = fetcher.fetch(asked)
+                self.assertTrue(doc.ok, doc.reason)
+                self.assertEqual((doc.url, doc.final_url), (asked, encoded))
+        self.assertTrue(all(u.isascii() for u, _, _ in transport.calls))
+        fetcher, transport, _ = make({"https://xn--espaa-rta.test/a": page()}, dns={**DNS, "xn--espaa-rta.test": [PUBLIC_IP]})
+        doc = fetcher.fetch("https://españa.test/a")
+        self.assertTrue(doc.ok, doc.reason)
+        self.assertEqual(doc.final_url, "https://xn--espaa-rta.test/a")
+
+    def test_real_transport_sends_an_accented_address(self):
+        server = local_server()
+        self.addCleanup(server.shutdown)
+        guard = AddressGuard(FakeResolver(DNS), Connector({(PUBLIC_IP, 80): server.server_address[1]}))
+        fetcher = SafeFetcher(guard, HttpTransport(guard), browser=None, pdf=None, host_delay=0)
+        fetcher.fetch("http://sitio.test/wiki/Cálculo?q=ñ")
+        self.assertIn("/wiki/C%C3%A1lculo?q=%C3%B1", [path for path, _ in server.hits])
+
+    def test_byte_order_mark_wins_over_the_header(self):
+        body = b"\xef\xbb\xbf" + ("<html><body><p>Exposición. " + LONG_TEXT + "</p></body></html>").encode("utf-8")
+        fetcher, _, _ = make({SITE + "/a": Response(200, {"content-type": "text/html; charset=iso-8859-1"}, body)})
+        self.assertIn("Exposición.", fetcher.fetch(SITE + "/a").text)
+
+
 if __name__ == "__main__":
     unittest.main()

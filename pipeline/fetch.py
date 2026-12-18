@@ -677,10 +677,10 @@ class _Budget:
 def _decode(body, content_type):
     charset = None
     match = re.search(r"charset\s*=\s*[\"']?([a-zA-Z0-9_\-]+)", content_type or "", re.I)
-    if match:
-        charset = match.group(1)
-    elif body.startswith(b"\xef\xbb\xbf"):
+    if body.startswith(b"\xef\xbb\xbf"):          # a byte-order mark wins over the header, as in a browser
         charset = "utf-8-sig"
+    elif match:
+        charset = match.group(1)
     else:
         meta = _META_CHARSET.search(body[:4096])
         charset = meta.group(1).decode("ascii") if meta else "utf-8"
@@ -762,6 +762,11 @@ class SafeFetcher:
         budget = _Budget(self.clock)
         current = urllib.parse.urldefrag(url)[0] if isinstance(url, str) else url
         for _ in range(MAX_REDIRECTS + 1):
+            if isinstance(current, str) and not current.isascii():
+                try:
+                    current = extract.ascii_url(current)      # `/wiki/Cálculo` is asked for as `/wiki/C%C3%A1lculo`
+                except ValueError:
+                    raise Refused("malformed") from None
             parts, host, _ = check_url(current)
             state["final_url"] = current
             ip = self.guard.resolve(host)
@@ -936,7 +941,11 @@ class SafeFetcher:
             raise _Drop("robots_disallowed", blocked=True)
 
     def _load_robots(self, site, parts, ip, budget):
-        """The host's rules, or the reason its pages may not be read. Asked once per host, behind the same checks."""
+        """The host's rules, or the reason its pages may not be read. Asked once per host, behind the same checks.
+
+        Stricter than RFC 9309 on purpose: a robots.txt that answers 401, 403, 429 or 451, fails or times out
+        forbids the host for the life of this fetcher (one run); it is not asked again.
+        """
         url = f"{parts.scheme}://{parts.netloc}/robots.txt"
         try:
             for _ in range(MAX_REDIRECTS + 1):

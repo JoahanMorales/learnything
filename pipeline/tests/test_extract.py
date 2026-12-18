@@ -249,6 +249,13 @@ class HostileInput(unittest.TestCase):
         self.assertIsNotNone(card)
         self.assertLessEqual(len(model.calls[0]["input"]["pagina"]["titulo"]), 200)
 
+    def test_links_with_accents_are_written_as_they_travel(self):
+        parsed = extract.parse_html("<a href='/wiki/Cálculo?q=niño#x'>a</a><a href='/wiki/C%C3%A1lculo?q=ni%C3%B1o'>b</a>"
+                                    "<a href='https://españa.test/a b'>c</a>", URL)
+        self.assertEqual([u for u, _ in parsed.links],
+                         ["https://curso.test/wiki/C%C3%A1lculo?q=ni%C3%B1o", "https://xn--espaa-rta.test/a%20b"])
+        self.assertEqual(extract.ascii_url("https://curso.test/a%20b?x=%C3%B1&y=1"), "https://curso.test/a%20b?x=%C3%B1&y=1")
+
     def test_link_with_a_bad_port_is_not_a_link(self):
         page = doc("<a href='http://curso.test:abc/x'>a</a><a href='https://curso.test:99999/y'>b</a>"
                    "<a href='/curso/l1'>c</a><a href='" + "/curso/" + "z" * 5000 + "'>d</a>", "https://curso.test/curso/")
