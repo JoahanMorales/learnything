@@ -23,6 +23,7 @@ Seams, each with a stateful fake in `pipeline/tests/fakes_fetch.py`: the resolve
 import concurrent.futures
 import glob
 import hashlib
+import json
 import http.client
 import ipaddress
 import os
@@ -43,7 +44,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from . import extract
-from .pdf import PdfError
+from .pdf import PdfError, child_env
 
 ROBOTS_TOKEN = "learnything-bot"
 USER_AGENT = ROBOTS_TOKEN + "/0.1 (learnything route builder; reads a page once; obeys robots.txt)"
@@ -51,7 +52,8 @@ MAX_HTML_BYTES = 5_000_000
 MAX_PDF_BYTES = 40 * 1024 * 1024
 MAX_OTHER_BYTES = 65_536          # a type we will not read anyway: enough to recognise a PDF by its first bytes
 MAX_ROBOTS_BYTES = 512_000
-MAX_DOM_BYTES = 20_000_000
+MAX_DOM_BYTES = 5_000_000         # a rendered page is held to the size of a fetched one
+MAX_URL_CHARS = 2000
 FETCH_SECONDS = 20
 BROWSER_SECONDS = 30
 BROWSER_VIRTUAL_MS = 10_000       # virtual time given to the page's scripts
@@ -72,6 +74,11 @@ _SIGN_IN_TEXT = ("sign in to continue", "log in to continue", "please sign in", 
                  "inicie sesión para")
 _BLOCK_TEXT = ("verify you are human", "just a moment", "client challenge", "captcha", "access denied",
                "web page blocked", "has been blocked", "you don't have permission to access", "unusual traffic")
+# Markers of a bot challenge in the page's own source (scripts and noscript included). A page that carries one is
+# recorded as blocked and is never given to the browser: rendering it would be running the challenge.
+_CHALLENGE_SOURCE = ("enable javascript and cookies", "cf-chl", "cf_chl", "challenge-platform", "/cdn-cgi/challenge",
+                     "just a moment", "checking your browser", "verify you are human", "captcha", "px-captcha",
+                     "datadome", "_incapsula_", "attention required", "are you a robot", "unusual traffic")
 _SIGN_IN_MAX_CHARS = 3000         # a longer page that mentions signing in is an article, not a wall
 _BLOCK_MAX_CHARS = 1000
 _META_CHARSET = re.compile(rb"<meta[^>]+charset\s*=\s*[\"']?\s*([a-zA-Z0-9_\-]+)", re.I)
@@ -166,6 +173,8 @@ def check_url(url):
     """(parts, host, port) of an address the fetcher may ask for, or Refused."""
     if not isinstance(url, str) or any(c <= " " or c in "\\\x7f" for c in url):
         raise Refused("scheme" if not isinstance(url, str) or not url.strip() else "malformed")
+    if len(url) > MAX_URL_CHARS:
+        raise Refused("malformed")
     try:
         parts = urllib.parse.urlsplit(url)
     except ValueError:
@@ -206,6 +215,12 @@ class AddressGuard:
     def __init__(self, resolver=None, connector=None):
         self.resolver = resolver or system_resolver
         self.connector = connector or socket.create_connection
+        self._slots, self._lock = {}, threading.Lock()
+
+    def slots(self, host):
+        """The semaphore that holds requests to one host to PER_HOST at a time, for the fetcher and the proxy alike."""
+        with self._lock:
+            return self._slots.setdefault(host.lower(), threading.BoundedSemaphore(PER_HOST))
 
     def resolve(self, host):
         """The address to connect to. Refused if the host does not resolve or any of its addresses is not public."""
@@ -251,9 +266,20 @@ class HttpTransport:
 
     def request(self, url, ip, headers, max_bytes_for, timeout):
         parts, host, port = check_url(url)
-        deadline = time.monotonic() + timeout
-        sock = self.guard.connect_checked(ip, port, timeout)
-        conn = None
+        raw = sock = self.guard.connect_checked(ip, port, timeout)
+        conn, expired = None, threading.Event()
+
+        def abort():      # the whole request has `timeout` seconds, however slowly the bytes arrive
+            expired.set()
+            for end in (lambda: raw.shutdown(socket.SHUT_RDWR), raw.close):
+                try:
+                    end()
+                except OSError:
+                    pass
+
+        watchdog = threading.Timer(timeout, abort)
+        watchdog.daemon = True
+        watchdog.start()
         try:
             sock.settimeout(timeout)
             if parts.scheme == "https":
@@ -280,10 +306,15 @@ class HttpTransport:
                 if size > limit:
                     truncated = True
                     break
-                if time.monotonic() > deadline:
-                    raise TimeoutError("page took too long")
+            if expired.is_set():
+                raise TimeoutError("page took too long")
             return Response(answer.status, got, b"".join(chunks), truncated)
+        except (OSError, http.client.HTTPException, ValueError):
+            if expired.is_set():
+                raise TimeoutError("page took too long") from None
+            raise
         finally:
+            watchdog.cancel()
             if conn is not None:
                 conn.close()
             sock.close()
@@ -332,18 +363,30 @@ class Robots:
 
     @staticmethod
     def _matches(pattern, path):
-        if pattern.count("*") > 8:        # too costly to match exactly: read it as its plain prefix (broader)
-            return path.startswith(pattern.split("*", 1)[0])
+        """Does `path` start with `pattern`, where `*` is any run of characters and a final `$` is the end?
+
+        No regular expression: each piece is looked for once, left to right, so the cost cannot blow up.
+        """
         anchored = pattern.endswith("$")
-        body = pattern[:-1] if anchored else pattern
-        regex = ".*".join(re.escape(piece) for piece in re.split(r"\*+", body)) + ("$" if anchored else "")
-        return re.match(regex, path, re.S) is not None
+        pieces = (pattern[:-1] if anchored else pattern).split("*")
+        if not path.startswith(pieces[0]):
+            return False
+        at = len(pieces[0])
+        if len(pieces) == 1:
+            return not anchored or at == len(path)
+        for piece in pieces[1:-1]:
+            found = path.find(piece, at)
+            if found < 0:
+                return False
+            at = found + len(piece)
+        last = pieces[-1]
+        if anchored:
+            return len(path) - len(last) >= at and path.endswith(last)
+        return path.find(last, at) >= 0
 
     def allowed(self, path):
         best_len, best_allow = -1, True
         for allow, pattern in self.rules:
-            if pattern.count("*") > 8 and allow:
-                continue
             if self._matches(pattern, path) and (len(pattern) > best_len or (len(pattern) == best_len and allow)):
                 best_len, best_allow = len(pattern), allow
         return best_allow
@@ -357,6 +400,21 @@ class _ProxyHandler(socketserver.BaseRequestHandler):
     MAX_RELAY = 64 * 1024 * 1024
 
     def handle(self):
+        self.slot = None
+        try:
+            self._serve()
+        finally:
+            if self.slot is not None:
+                self.slot.release()
+
+    def _take_slot(self, host):
+        """A rendered page's requests count against the same two-per-host limit as the fetcher's own."""
+        slot = self.server.guard.slots(host)
+        if not slot.acquire(timeout=self.server.slot_wait):
+            raise BlockingIOError("host busy")
+        self.slot = slot
+
+    def _serve(self):
         client = self.request
         client.settimeout(self.IDLE)
         head = b""
@@ -373,17 +431,24 @@ class _ProxyHandler(socketserver.BaseRequestHandler):
         try:
             if method == "CONNECT":
                 host, _, port = target.rpartition(":")
-                upstream = self.server.guard.connect(host.strip("[]"), int(port) if port.isdigit() else -1, self.IDLE)
+                host, port = host.strip("[]"), int(port) if port.isascii() and port.isdigit() else -1
             elif method in ("GET", "HEAD"):
                 parts, host, port = check_url(target)
                 if parts.scheme != "http":
                     raise Refused("scheme")
-                upstream = self.server.guard.connect(host, port, self.IDLE)
             else:
                 raise Refused("method")
+            if port not in (80, 443):
+                raise Refused("port")
+            self.server.guard.resolve(host)          # refuse before waiting for a slot
+            self._take_slot(host)
+            upstream = self.server.guard.connect(host, port, self.IDLE)
         except Refused as e:
             self.server.refuse(method, target, e.reason)
             self._reply(client, "403 Forbidden")
+            return
+        except BlockingIOError:
+            self._reply(client, "503 Service Unavailable")
             return
         except OSError:
             self._reply(client, "502 Bad Gateway")
@@ -396,7 +461,8 @@ class _ProxyHandler(socketserver.BaseRequestHandler):
                 kept = [h for h in lines[1:] if h and not h.lower().startswith(("proxy-", "connection:", "keep-alive:"))]
                 upstream.sendall("\r\n".join([f"{method} {path} HTTP/1.1"] + kept + ["Connection: close", "", ""])
                                  .encode("latin-1"))
-            self._relay(client, upstream)
+            # After a GET only the answer travels: a second request on the same connection is never forwarded.
+            self._relay([client, upstream] if method == "CONNECT" else [upstream], client, upstream)
         except OSError:
             pass
         finally:
@@ -409,10 +475,10 @@ class _ProxyHandler(socketserver.BaseRequestHandler):
         except OSError:
             pass
 
-    def _relay(self, client, upstream):
+    def _relay(self, sources, client, upstream):
         moved = 0
         while moved < self.MAX_RELAY:
-            ready, _, _ = select.select([client, upstream], [], [], self.IDLE)
+            ready, _, _ = select.select(sources, [], [], self.IDLE)
             if not ready:
                 return
             for source in ready:
@@ -441,8 +507,9 @@ class FilteringProxy:
     address it checked. Everything else gets 403 and one entry in `refused`. It only reads pages: no other method.
     """
 
-    def __init__(self, guard):
+    def __init__(self, guard, slot_wait=30):
         self.guard = guard
+        self.slot_wait = slot_wait      # how long a request waits for one of the host's two slots before a 503
         self.refused = []
         self.address = ("127.0.0.1", 0)
         self._server = None
@@ -452,6 +519,7 @@ class FilteringProxy:
             return
         server = _ProxyServer(("127.0.0.1", 0), _ProxyHandler)
         server.guard, server.refused, server.lock = self.guard, self.refused, threading.Lock()
+        server.slot_wait = self.slot_wait
         self._server = server
         self.address = ("127.0.0.1", server.server_address[1])
         threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.1}, daemon=True).start()
@@ -517,14 +585,26 @@ class ChromiumBrowser:
             f"--user-agent={USER_AGENT}", f"--user-data-dir={profile}",
             f"--virtual-time-budget={BROWSER_VIRTUAL_MS}", "--dump-dom", url]
 
+    @staticmethod
+    def _seed_profile(profile):
+        """The fresh profile starts with cookies blocked and downloads confined to the profile, which is deleted."""
+        os.makedirs(os.path.join(profile, "Default"), exist_ok=True)
+        prefs = {"profile": {"default_content_setting_values": {"cookies": 2}, "block_third_party_cookies": True,
+                             "cookie_controls_mode": 1},
+                 "download": {"default_directory": os.path.join(profile, "descargas"), "prompt_for_download": False},
+                 "safebrowsing": {"enabled": False}}
+        with open(os.path.join(profile, "Default", "Preferences"), "w", encoding="utf-8") as fh:
+            json.dump(prefs, fh)
+
     def dump_dom(self, url, timeout=BROWSER_SECONDS):
         if self.command is None and find_chromium() is None:
             return BrowserRead(error="browser_missing")
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
             extra = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
             try:
+                self._seed_profile(profile)
                 proc = subprocess.Popen(self.arguments(url, profile), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                        stderr=subprocess.DEVNULL, **extra)
+                                        stderr=subprocess.DEVNULL, env=child_env(), **extra)
             except OSError:
                 return BrowserRead(error="browser_missing")
             data, too_big = bytearray(), threading.Event()
@@ -563,8 +643,8 @@ class ChromiumBrowser:
 
 
 class _Host:
-    def __init__(self):
-        self.slots = threading.BoundedSemaphore(PER_HOST)
+    def __init__(self, slots):
+        self.slots = slots        # shared with the proxy through the guard: two requests per host in all
         self.lock = threading.Lock()
         self.robots_lock = threading.Lock()
         self.next_start = 0.0
@@ -601,7 +681,7 @@ def _decode(body, content_type):
         charset = meta.group(1).decode("ascii") if meta else "utf-8"
     try:
         return body.decode(charset, "replace")
-    except LookupError:
+    except (LookupError, UnicodeError, ValueError):   # a name that is no text encoding (idna, zlib, anything)
         return body.decode("utf-8", "replace")
 
 
@@ -650,6 +730,8 @@ class SafeFetcher:
             fields = {"ok": False, "reason": e.reason}
         except _Drop as e:
             fields = {"ok": False, "reason": e.reason, **e.fields}
+        except Exception:      # noqa: BLE001  a page must never stop a route: it is dropped and the log says so
+            fields = {"ok": False, "reason": "internal_error"}
         fields = {**{k: v for k, v in state.items() if k != "final_url"}, **fields}
         doc = PageDoc(url=url if isinstance(url, str) else "", final_url=state["final_url"],
                       seconds=round(self.clock() - started, 3), **fields)
@@ -697,15 +779,17 @@ class SafeFetcher:
         state["content_type"] = re.sub(r"[^a-z0-9/+.\-]", "", content_type)[:60]
         if answer.status in NEVER_RETRY:
             raise _Drop(f"http_{answer.status}", blocked=True, sign_in=answer.status == 401)
-        if not 200 <= answer.status < 300:
+        if answer.status != 200:
             raise _Drop(f"http_{answer.status}")
+        if "challenge" in (answer.headers.get("cf-mitigated") or "").lower():
+            raise _Drop("blocked_page", blocked=True)
         body = answer.body
         is_pdf = "pdf" in content_type or body.startswith(b"%PDF-")
         if not is_pdf and content_type not in TEXT_TYPES:
             raise _Drop(f"unsupported_type:{state['content_type'] or 'unknown'}")
         cap = MAX_PDF_BYTES if is_pdf else MAX_HTML_BYTES
         declared = answer.headers.get("content-length", "")
-        if answer.truncated or len(body) > cap or (declared.isdigit() and int(declared) > cap):
+        if answer.truncated or len(body) > cap or (declared.isascii() and declared.isdigit() and int(declared) > cap):
             raise _Drop("too_large")
         encoding = (answer.headers.get("content-encoding") or "identity").strip().lower()
         if encoding in ("gzip", "x-gzip", "deflate"):
@@ -730,9 +814,12 @@ class SafeFetcher:
         method = "http"
         self._classify(parsed, url, current)
         if len(parsed.text) < MIN_TEXT_CHARS:
+            source = text.lower()
+            if any(mark in source for mark in _CHALLENGE_SOURCE):
+                raise _Drop("blocked_page", blocked=True)      # a challenge is never run, so never rendered
             if content_type == "text/plain" or self.browser is None:
                 raise _Drop("no_text")
-            parsed, method = self._render(site, current, url), "browser"
+            parsed, method = self._render(current, url), "browser"
         return {"ok": True, "method": method, "text": parsed.text, "title": parsed.title, "headings": parsed.headings,
                 "links": parsed.links, "word_count": extract.word_count(parsed.text),
                 "sha256": hashlib.sha256(parsed.text.encode("utf-8")).hexdigest()}
@@ -771,10 +858,13 @@ class SafeFetcher:
         return {"ok": True, "method": "pdf", "text": text, "word_count": extract.word_count(text),
                 "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
 
-    def _render(self, site, url, asked):
-        """One browser read of an HTML page whose plain text was too short, and one retry if it comes back empty."""
+    def _render(self, url, asked):
+        """One browser read of an HTML page whose plain text was too short, and one retry if it comes back empty.
+
+        The browser's own requests take the host's slots in the proxy, so none is held here.
+        """
         for _ in range(2):
-            with site.slots, self._browser_slots:
+            with self._browser_slots:
                 read = self.browser.dump_dom(url, BROWSER_SECONDS)
             if read.timed_out:
                 raise _Drop("browser_timeout")
@@ -782,6 +872,8 @@ class SafeFetcher:
                 raise _Drop(read.error)
             if 'id="main-frame-error"' in read.dom:
                 raise _Drop("browser_error")
+            if any(mark in read.dom.lower() for mark in _CHALLENGE_SOURCE):
+                raise _Drop("blocked_page", blocked=True)
             parsed = extract.parse_html(read.dom, url)
             self._classify(parsed, asked, url)
             if len(parsed.text) >= MIN_TEXT_CHARS:
@@ -792,7 +884,9 @@ class SafeFetcher:
 
     def _host(self, scheme, host):
         with self._lock:
-            return self._hosts.setdefault((scheme, host), _Host())
+            if (scheme, host) not in self._hosts:      # robots.txt is per scheme and host; the slots are per host
+                self._hosts[scheme, host] = _Host(self.guard.slots(host))
+            return self._hosts[scheme, host]
 
     def _request(self, site, url, ip, budget, limit):
         with site.slots:
@@ -848,7 +942,7 @@ class SafeFetcher:
             return "robots_unavailable"
         if 200 <= answer.status < 300:
             return Robots(answer.body[:MAX_ROBOTS_BYTES].decode("utf-8", "replace"))
-        if answer.status in (401, 403, 429) or answer.status >= 500:
+        if answer.status in NEVER_RETRY or answer.status >= 500 or answer.status < 200:
             return "robots_unavailable"      # the site refuses or is down: assume nothing is allowed
         return Robots("")                    # no robots.txt: nothing is disallowed
 

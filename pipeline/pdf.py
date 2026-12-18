@@ -9,6 +9,7 @@ When `pypdf` is not installed the reader says so (`pdf_reader_missing`) and the 
 the rest of the pipeline runs as before.
 """
 import json
+import os
 import subprocess
 import sys
 from typing import Protocol
@@ -23,6 +24,11 @@ _CHILD = r"""
 import io, json, sys
 max_pages, max_chars = int(sys.argv[1]), int(sys.argv[2])
 try:
+    import resource                      # POSIX only: at most 2 GB of memory for this child
+    resource.setrlimit(resource.RLIMIT_AS, (2 << 30, 2 << 30))
+except Exception:
+    pass
+try:
     import pypdf
 except ImportError:
     sys.exit(3)
@@ -34,7 +40,7 @@ try:
     for n, page in enumerate(reader.pages):
         if n >= max_pages or size >= max_chars:
             break
-        text = page.extract_text() or ""
+        text = (page.extract_text() or "")[:max_chars - size]
         size += len(text)
         pages.append(text)
 except SystemExit:
@@ -43,6 +49,19 @@ except BaseException:
     sys.exit(4)
 sys.stdout.write(json.dumps(pages))
 """
+
+
+_ENV_KEPT = ("SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "COMSPEC", "PATHEXT", "PATH", "TEMP", "TMP", "TMPDIR", "USERPROFILE",
+             "HOMEDRIVE", "HOMEPATH", "LOCALAPPDATA", "APPDATA", "PROGRAMDATA", "HOME", "LANG", "LC_ALL",
+             "NUMBER_OF_PROCESSORS", "PROCESSOR_ARCHITECTURE", "XDG_RUNTIME_DIR", "XDG_CONFIG_HOME", "XDG_CACHE_HOME")
+
+
+def child_env():
+    """The environment a child process gets: where the system and the user's files are, and nothing else.
+
+    A child that parses or renders web content never inherits the keys the pipeline reads from the environment.
+    """
+    return {name: value for name, value in os.environ.items() if name.upper() in _ENV_KEPT}
 
 
 class PdfError(Exception):
@@ -68,7 +87,7 @@ class PypdfText:
     def pages(self, data):
         try:
             done = subprocess.run(self.command + [str(MAX_PDF_PAGES), str(MAX_PDF_TEXT_CHARS)], input=data,
-                                  capture_output=True, timeout=self.timeout, check=False)
+                                  capture_output=True, timeout=self.timeout, check=False, env=child_env())
         except subprocess.TimeoutExpired:      # run() has already killed the child
             raise PdfError("pdf_timeout") from None
         except OSError:
@@ -83,4 +102,4 @@ class PypdfText:
             raise PdfError("pdf_unreadable") from None
         if not isinstance(pages, list) or not all(isinstance(p, str) for p in pages):
             raise PdfError("pdf_unreadable")
-        return pages
+        return pages[:MAX_PDF_PAGES]

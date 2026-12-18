@@ -822,5 +822,217 @@ class PdfReader(unittest.TestCase):
         self.assertRegex(pins[0], r"^pypdf==\d+\.\d+\.\d+ --hash=sha256:[0-9a-f]{64}( --hash=sha256:[0-9a-f]{64})*$")
 
 
+class ReviewFindings(unittest.TestCase):
+    """Security review of 2a0e746: each test is one of its findings."""
+
+    SHELL = "<html><body><div id='app'></div>{}</body></html>"
+
+    def test_challenge_page_never_reaches_the_browser(self):
+        dom = f"<html><body><p>{LONG_TEXT}</p></body></html>"
+        challenges = (
+            "<noscript>Enable JavaScript and cookies to continue</noscript><script>solve()</script>",
+            "<script src='/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1'></script>",
+            "<script>window._cf_chl_opt = {}</script>",
+            "<script src='https://www.google.com/recaptcha/api.js'></script><noscript>captcha</noscript>",
+            "<title>Just a moment...</title>", "<script>var dd={'host':'geo.captcha-delivery.com'}</script>")
+        for source in challenges:
+            with self.subTest(source=source):
+                fetcher, _, browser = make({SITE + "/a": html(self.SHELL.format(source))},
+                                           browser=FakeBrowser({SITE + "/a": [dom]}))
+                doc = fetcher.fetch(SITE + "/a")
+                self.assertEqual((doc.ok, doc.reason, doc.blocked), (False, "blocked_page", True))
+                self.assertEqual(browser.calls, [], "a challenge is never run")
+        for status in (201, 202, 203, 204, 206):
+            with self.subTest(status=status):
+                fetcher, _, browser = make({SITE + "/a": html(self.SHELL.format(""), status=status)},
+                                           browser=FakeBrowser({SITE + "/a": [dom]}))
+                doc = fetcher.fetch(SITE + "/a")
+                self.assertEqual((doc.ok, doc.reason), (False, f"http_{status}"))
+                self.assertEqual(browser.calls, [], "only a plain 200 is ever rendered")
+        fetcher, _, browser = make({SITE + "/a": html(self.SHELL.format(""), cf_mitigated="challenge")},
+                                   browser=FakeBrowser({SITE + "/a": [dom]}))
+        self.assertEqual(fetcher.fetch(SITE + "/a").reason, "blocked_page")
+        self.assertEqual(browser.calls, [])
+        late = "<html><body><p>Checking your browser before accessing the site.</p><p>" + LONG_TEXT + "</p></body></html>"
+        fetcher, _, browser = make({SITE + "/a": html(self.SHELL.format(""))}, browser=FakeBrowser({SITE + "/a": [late]}))
+        doc = fetcher.fetch(SITE + "/a")
+        self.assertEqual((doc.ok, doc.reason, doc.text), (False, "blocked_page", ""))
+        self.assertEqual(len(browser.calls), 1, "a challenge met in the browser is not retried")
+        app = "<noscript>You need to enable JavaScript to run this app.</noscript><script src='/static/js/main.js'></script>"
+        fetcher, _, browser = make({SITE + "/a": html(self.SHELL.format(app))}, browser=FakeBrowser({SITE + "/a": [dom]}))
+        self.assertTrue(fetcher.fetch(SITE + "/a").ok, "an ordinary script-rendered page is still read")
+
+    def trickle(self, first, forever):
+        server = socket.socket()
+        server.bind(("127.0.0.1", 0))
+        server.listen(1)
+        stop = threading.Event()
+
+        def serve():
+            try:
+                conn, _ = server.accept()
+                conn.recv(65536)
+                conn.sendall(first)
+                while not stop.is_set():
+                    conn.sendall(forever)
+                    time.sleep(0.2)
+            except OSError:
+                pass
+
+        threading.Thread(target=serve, daemon=True).start()
+        self.addCleanup(server.close)
+        self.addCleanup(stop.set)
+        return server.getsockname()[1]
+
+    def test_a_trickled_response_is_cut_at_the_deadline(self):
+        cases = {"headers": (b"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n", b"X"),
+                 "body": (b"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n", b"a"),
+                 "chunks": (b"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nTransfer-Encoding: chunked\r\n\r\n", b"1\r\na\r\n")}
+        for name, (first, forever) in cases.items():
+            with self.subTest(case=name):
+                port = self.trickle(first, forever)
+                transport = HttpTransport(AddressGuard(FakeResolver(DNS), Connector({(PUBLIC_IP, 80): port})))
+                started = time.monotonic()
+                with self.assertRaises(TimeoutError):
+                    transport.request("http://sitio.test/lenta", PUBLIC_IP, {}, lambda headers: fetch.MAX_HTML_BYTES, 1.0)
+                self.assertLess(time.monotonic() - started, 4, "one byte at a time does not stretch the time limit")
+
+    def test_odd_headers_and_charsets_drop_the_page_instead_of_raising(self):
+        body = ("<html><body><p>" + LONG_TEXT + "</p></body></html>").encode("utf-8")
+        answers = [Response(200, {"content-type": "text/html; charset=idna"}, body),
+                   Response(200, {"content-type": "text/html; charset=zlib"}, body),
+                   Response(200, {"content-type": "text/html"}, b"<meta charset=idna>" + body),
+                   Response(200, {"content-type": "text/html", "content-length": "\u00b2"}, body),
+                   Response(200, {"content-type": "text/html", "content-length": "-5"}, body)]
+        for answer in answers:
+            with self.subTest(headers=answer.headers):
+                fetcher, _, _ = make({SITE + "/a": answer})
+                doc = fetcher.fetch(SITE + "/a")
+                self.assertTrue(doc.ok, doc.reason)
+                self.assertIn("palabra7", doc.text)
+        fetcher, _, _ = make({SITE + "/a": RuntimeError("a bug"), SITE + "/b": page()})
+        docs = fetcher.fetch_many([SITE + "/a", SITE + "/b"])
+        self.assertEqual([(d.ok, d.reason) for d in docs], [(False, "internal_error"), (True, "")])
+        self.assertEqual(len(fetcher.events), 2, "the dropped page is logged too")
+        fetcher, transport, _ = make({})
+        doc = fetcher.fetch(SITE + "/" + "a" * 3000)
+        self.assertEqual((doc.reason, transport.calls), ("malformed", []))
+
+    def test_robots_matcher_is_linear_and_exact(self):
+        hostile = fetch.Robots("User-agent: *\nDisallow: /a*a*a*a*a*a*a*a*b\nDisallow: /" + "*a" * 200 + "b$\n")
+        started = time.monotonic()
+        self.assertTrue(hostile.allowed("/" + "a" * 1900))
+        self.assertFalse(hostile.allowed("/" + "a" * 1900 + "b"))
+        self.assertLess(time.monotonic() - started, 1)
+        for pattern, path, hit in (("/*.php$", "/x.php", True), ("/*.php$", "/x.php?y=1", False), ("/a*b$", "/ab", True),
+                                   ("/a*b$", "/axxb", True), ("/a*b$", "/abx", False), ("/a$", "/a", True),
+                                   ("/a$", "/ab", False), ("/$", "/", True), ("/$", "/x", False), ("*", "/x", True),
+                                   ("/*", "/x", True), ("/fish*.php", "/fishheads/catfish.php?id=1", True),
+                                   ("/fish*.php", "/Fish.PHP", False), ("/a**b", "/a-b", True), ("/x*x$", "/x", False),
+                                   ("/aba*ba$", "/aba", False), ("/*a*a$", "/a", False), ("/*a*a$", "/aa", True)):
+            with self.subTest(pattern=pattern, path=path):
+                self.assertEqual(fetch.Robots._matches(pattern, path), hit)
+        fetcher, transport, _ = make({SITE + "/robots.txt": html("", status=451, ctype="text/plain"), SITE + "/a": page()})
+        self.assertEqual(fetcher.fetch(SITE + "/a").reason, "robots_unavailable")
+
+    def test_two_per_host_holds_across_schemes_and_for_the_browser(self):
+        guard = AddressGuard(FakeResolver(DNS), Connector({}))
+        self.assertIs(guard.slots("sitio.test"), guard.slots("SITIO.test"))
+        self.assertIsNot(guard.slots("sitio.test"), guard.slots("otro.test"))
+        urls = [f"https://sitio.test/p{i}" for i in range(6)] + [f"http://sitio.test/p{i}" for i in range(6)]
+        transport = FakeTransport({u: page() for u in urls}, delay=0.05)
+        fetcher = SafeFetcher(AddressGuard(FakeResolver(DNS)), transport, browser=FakeBrowser(), pdf=FakePdf(), host_delay=0)
+        self.assertTrue(all(d.ok for d in fetcher.fetch_many(urls, workers=8)))
+        self.assertLessEqual(transport.peak["sitio.test"], 2, "http and https of one host share its two slots")
+        public = local_server()
+        self.addCleanup(public.shutdown)
+        port = public.server_address[1]
+        connector = Connector({(PUBLIC_IP, 443): port, (PUBLIC_IP, 80): port, ("93.184.216.35", 443): port})
+        proxy = FilteringProxy(AddressGuard(FakeResolver(DNS), connector), slot_wait=0.4)
+        proxy.start()
+        self.addCleanup(proxy.stop)
+        held = []
+        for _ in range(2):
+            s = socket.create_connection(proxy.address, timeout=5)
+            s.sendall(b"CONNECT sitio.test:443 HTTP/1.1\r\nHost: sitio.test:443\r\n\r\n")
+            self.assertIn(b" 200 ", s.recv(4096))
+            held.append(s)
+        third = through_proxy(proxy, "CONNECT sitio.test:443 HTTP/1.1\r\nHost: sitio.test:443\r\n\r\n")
+        self.assertIn(" 503 ", third.split("\r\n")[0], "a third connection to the host waits and is turned away")
+        self.assertIn(" 503 ", through_proxy(proxy, "GET http://sitio.test/x HTTP/1.1\r\nHost: sitio.test\r\n\r\n").split("\r\n")[0])
+        other = through_proxy(proxy, "CONNECT otro.test:443 HTTP/1.1\r\nHost: otro.test:443\r\n\r\n")
+        self.assertIn(" 200 ", other.split("\r\n")[0], "another host has its own slots")
+        self.assertIn(" 403 ", through_proxy(proxy, "CONNECT interno.test:443 HTTP/1.1\r\n\r\n").split("\r\n")[0])
+        held.pop().close()
+        deadline = time.monotonic() + 5
+        while time.monotonic() < deadline:
+            again = through_proxy(proxy, "GET http://sitio.test/libre HTTP/1.1\r\nHost: sitio.test\r\n\r\n")
+            if " 200 " in again.split("\r\n")[0]:
+                break
+            time.sleep(0.1)
+        self.assertIn(" 200 ", again.split("\r\n")[0], "a closed connection frees its slot")
+        held.pop().close()
+
+    def test_proxy_forwards_one_request_per_connection(self):
+        public = local_server()
+        self.addCleanup(public.shutdown)
+        proxy = FilteringProxy(AddressGuard(FakeResolver(DNS), Connector({(PUBLIC_IP, 80): public.server_address[1]})))
+        proxy.start()
+        self.addCleanup(proxy.stop)
+        with socket.create_connection(proxy.address, timeout=5) as s:
+            s.sendall(b"GET http://sitio.test/uno HTTP/1.1\r\nHost: sitio.test\r\nProxy-Authorization: Basic eDp5\r\n\r\n"
+                      b"GET http://sitio.test/dos HTTP/1.1\r\nHost: sitio.test\r\n\r\n")
+            time.sleep(0.2)
+            try:
+                s.sendall(b"GET http://sitio.test/tres HTTP/1.1\r\nHost: sitio.test\r\n\r\n")
+            except OSError:
+                pass
+            data = b""
+            while True:
+                try:
+                    chunk = s.recv(65536)
+                except OSError:      # Windows resets a connection closed with unread bytes
+                    break
+                if not chunk:
+                    break
+                data += chunk
+        self.assertEqual([path for path, _ in public.hits], ["/uno"])
+        self.assertNotIn("Proxy-Authorization", public.hits[0][1], "proxy headers stay at the proxy")
+
+    def test_children_do_not_inherit_the_environment(self):
+        from unittest import mock
+        from pipeline.pdf import PypdfText, child_env
+        name, value = "OPENAI" + "_API_KEY", "sk-" + "valor-de-prueba"
+        with mock.patch.dict(os.environ, {name: value, "BRAVE" + "_API_KEY": value}), tempfile.TemporaryDirectory() as tmp:
+            self.assertNotIn(name, child_env())
+            self.assertNotIn(value, " ".join(child_env().values()))
+            self.assertTrue(any(key.upper() == "PATH" for key in child_env()))
+            seen = os.path.join(tmp, "env.txt")
+            script = os.path.join(tmp, "child.py")
+            with open(script, "w", encoding="utf-8") as fh:
+                fh.write("import json, os, sys\nopen(sys.argv[1], 'w').write('\\n'.join(sorted(os.environ)))\n"
+                         "sys.stdout.write(json.dumps(sorted(os.environ)))\n")
+            browser = ChromiumBrowser(AddressGuard(FakeResolver(DNS)), command=[sys.executable, script, seen])
+            try:
+                browser.dump_dom(SITE + "/a", timeout=20)
+            finally:
+                browser.close()
+            names = open(seen).read().split("\n")
+            self.assertNotIn(name, names)
+            self.assertNotIn("BRAVE" + "_API_KEY", names)
+            pages = PypdfText(command=[sys.executable, script, os.path.join(tmp, "env2.txt")]).pages(b"%PDF-")
+            self.assertNotIn(name, pages)
+
+    def test_fresh_profile_blocks_cookies_and_confines_downloads(self):
+        import json
+        with tempfile.TemporaryDirectory() as profile:
+            ChromiumBrowser._seed_profile(profile)
+            with open(os.path.join(profile, "Default", "Preferences"), encoding="utf-8") as fh:
+                prefs = json.load(fh)
+            self.assertEqual(prefs["profile"]["default_content_setting_values"]["cookies"], 2)
+            self.assertTrue(prefs["download"]["default_directory"].startswith(profile))
+            self.assertIs(prefs["download"]["prompt_for_download"], False)
+
+
 if __name__ == "__main__":
     unittest.main()

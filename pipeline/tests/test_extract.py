@@ -217,5 +217,43 @@ class IndexPages(unittest.TestCase):
         self.assertEqual(fetcher.calls, [URL, "https://curso.test/nada"])
 
 
+class HostileInput(unittest.TestCase):
+    """Security review of 2a0e746: a page must not be able to make its own reading cost more than its size."""
+
+    def test_unfinished_tags_do_not_make_parsing_quadratic(self):
+        import time
+        started = time.monotonic()
+        for body in ("<a" * 100_000, "<!--" * 50_000, "<a b='" * 40_000, "</" * 100_000, "<![" * 60_000):
+            extract.parse_html(body, URL)
+        self.assertLess(time.monotonic() - started, 5)
+        parsed = extract.parse_html("<p>antes</p><a href='/x'>enlace</a> texto final &amp; fin", URL)
+        self.assertIn("texto final & fin", parsed.text, "the end of an ordinary page is still read")
+        cut = extract.parse_html("<p>antes</p><a href='/x'>enlace</a> cola <a", URL)
+        self.assertIn("antes", cut.text)
+        self.assertEqual(cut.links, (("https://curso.test/x", "enlace"),))
+
+    def test_removing_addresses_costs_no_more_than_the_text(self):
+        import time
+        started = time.monotonic()
+        dots = extract.without_addresses("a." * 6000)
+        self.assertLess(time.monotonic() - started, 2)
+        self.assertEqual(dots, "[enlace]", "a word too long to be a word is not shown to the model")
+        text = "Mira https://curso.test/a,  luego\nwww.otro.test/x y malo.com; fin."
+        self.assertEqual(extract.without_addresses(text), "Mira [enlace]  luego\n[enlace] y [enlace] fin.")
+        self.assertEqual(extract.without_addresses(""), "")
+        model = CardModel()
+        started = time.monotonic()
+        card = extract.page_card(context(model), doc(text="a." * 20000 + " " + LONG_TEXT, title="b." * 5000,
+                                                     headings=("c." * 5000,)), IDEAS)
+        self.assertLess(time.monotonic() - started, 3)
+        self.assertIsNotNone(card)
+        self.assertLessEqual(len(model.calls[0]["input"]["pagina"]["titulo"]), 200)
+
+    def test_link_with_a_bad_port_is_not_a_link(self):
+        page = doc("<a href='http://curso.test:abc/x'>a</a><a href='https://curso.test:99999/y'>b</a>"
+                   "<a href='/curso/l1'>c</a><a href='" + "/curso/" + "z" * 5000 + "'>d</a>", "https://curso.test/curso/")
+        self.assertEqual(extract.index_candidates(page, []), ["https://curso.test/curso/l1"])
+
+
 if __name__ == "__main__":
     unittest.main()

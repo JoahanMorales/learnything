@@ -74,12 +74,30 @@ def _clean(text):
     return _SPACE.sub(" ", " ".join(text.split("\n"))).strip()
 
 
+_WORDS = re.compile(r"(\s+)")
+_MAX_WORD = 100
+
+
+def without_addresses(text):
+    """`text` with every word that holds an address, or is too long to be a word, replaced by `[enlace]`.
+
+    Word by word, so the cost grows with the length of the text and not faster (schema.strip_urls runs its
+    pattern over the whole string, which a page made of dots and letters turns into minutes).
+    """
+    return "".join(piece if not piece or piece.isspace() or (len(piece) <= _MAX_WORD and not schema.URL_RE.search(piece))
+                   else "[enlace]" for piece in _WORDS.split(text))
+
+
 def absolute_link(href, base_url):
     """An `href` as an absolute http(s) URL without fragment or `utm_` parameters, or None if it is anything else."""
     try:
-        parts = urllib.parse.urlsplit(urllib.parse.urljoin(base_url, (href or "").strip()))
+        href = (href or "").strip()
+        if len(href) > 2000:            # never shortened: a cut address would be one the page does not have
+            return None
+        parts = urllib.parse.urlsplit(urllib.parse.urljoin(base_url, href))
         if parts.scheme not in ("http", "https") or not parts.hostname:
             return None
+        parts.port                      # a port that is not a number raises ValueError: not a link
         query = "&".join(p for p in parts.query.split("&") if p and not p.lower().startswith("utm_"))
         return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path or "/", query, ""))
     except ValueError:
@@ -147,7 +165,10 @@ def parse_html(html_text, base_url):
     parser = _Page(base_url)
     try:
         parser.feed(html_text.replace("\x00", ""))
-        parser.close()
+        # `close()` re-reads whatever is left once per unfinished tag (quadratic on a page made of `<a<a<a…`), so
+        # it is called only when what is left has no tag in it; an unfinished tag ends the page, as in a browser.
+        if "<" not in parser.rawdata:
+            parser.close()
     except (ValueError, AssertionError):   # the standard parser's own errors on hopeless markup: keep what it read
         pass
     lines = (_SPACE.sub(" ", line).strip() for line in "".join(parser.parts).split("\n"))
@@ -179,9 +200,9 @@ def page_card(ctx, doc, ideas):
     offered = [{"id": i["id"], "titulo": i["titulo"]} for i in ideas]
     known = {i["id"] for i in offered}
     payload = {"instrucciones": CARD_PROMPT, "ideas": offered, "pagina": {
-        "titulo": schema.strip_urls(doc.title)[:200],
-        "encabezados": [schema.strip_urls(h)[:120] for h in doc.headings[:30]],
-        "texto": schema.strip_urls(doc.text[:CARD_TEXT_CHARS])[:CARD_TEXT_CHARS]}}
+        "titulo": without_addresses(doc.title[:200])[:200],
+        "encabezados": [without_addresses(h[:120])[:120] for h in doc.headings[:30]],
+        "texto": without_addresses(doc.text[:CARD_TEXT_CHARS])[:CARD_TEXT_CHARS]}}
 
     def validate(out):
         if len(set(out["ideas"])) != len(out["ideas"]) or not set(out["ideas"]) <= known:
