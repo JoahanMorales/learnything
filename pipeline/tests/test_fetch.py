@@ -3,6 +3,7 @@ loopback ones to servers this file starts (the filtering proxy and the real tran
 """
 import http.server
 import os
+import re
 import socket
 import sys
 import tempfile
@@ -640,6 +641,185 @@ class RealTransport(unittest.TestCase):
         with self.assertRaises(fetch.Refused):
             self.transport.request("http://interno.test/", "10.0.0.5", {}, lambda h: 1000, 5)
         self.assertEqual(self.connector.asked, [])
+
+
+class RobotsRules(unittest.TestCase):
+    def test_longest_match_wildcards_and_end_anchor(self):
+        rules = fetch.Robots("User-agent: *\nDisallow: /w/\nAllow: /w/publico/\nDisallow: /*?diff=\nDisallow: /*.pdf$\n"
+                             "Disallow: /a*/b*/c\n# comentario\nDisallow:\n")
+        for path, allowed in (("/wiki/Foto", True), ("/w/index.php", False), ("/w/publico/x", True),
+                              ("/wiki/Foto?diff=123", False), ("/wiki/Foto?oldid=1", True), ("/docs/guia.pdf", False),
+                              ("/docs/guia.pdf?x=1", True), ("/a1/b2/c", False), ("/a1/c", True), ("/", True)):
+            with self.subTest(path=path):
+                self.assertEqual(rules.allowed(path), allowed)
+
+    def test_groups_and_agents(self):
+        text = ("User-agent: Googlebot\nUser-agent: Otro\nDisallow: /solo-ellos/\n\n"
+                "User-agent: *\nDisallow: /todos/\nCrawl-delay: 3\n\n"
+                "User-agent: LEARNYTHING-BOT\nDisallow: /nosotros/\nCrawl-delay: 2\n")
+        rules = fetch.Robots(text)
+        self.assertFalse(rules.allowed("/nosotros/x"))
+        self.assertTrue(rules.allowed("/todos/x"), "our own group replaces the general one (RFC 9309)")
+        self.assertTrue(rules.allowed("/solo-ellos/x"))
+        self.assertEqual(rules.crawl_delay, 2)
+        general = fetch.Robots("User-agent: Googlebot\nDisallow: /\n\nUser-agent: *\nDisallow: /todos/\n")
+        self.assertFalse(general.allowed("/todos/x"))
+        self.assertTrue(general.allowed("/otra"))
+        self.assertIsNone(general.crawl_delay)
+
+    def test_hostile_robots_is_cheap_and_never_widens_access(self):
+        bomb = "User-agent: *\n" + "Disallow: /" + "*a" * 60 + "\n" + "Allow: /" + "*b" * 60 + "\n" + "Disallow: /x\n" * 50000
+        started = time.monotonic()
+        rules = fetch.Robots(bomb)
+        self.assertFalse(rules.allowed("/" + "a" * 5000 + "!"), "a pattern too costly to match is read as its prefix")
+        self.assertLess(time.monotonic() - started, 5)
+        self.assertLessEqual(len(rules.rules), fetch.Robots.MAX_RULES)
+
+    def test_crawl_delay_is_obeyed_or_the_host_is_left_alone(self):
+        clock, naps = FakeClock(), []
+
+        def sleep(seconds):
+            naps.append(seconds)
+            clock.now += seconds
+
+        slow = html("User-agent: *\nCrawl-delay: 4\n", ctype="text/plain")
+        fetcher, _, _ = make({SITE + "/robots.txt": slow, SITE + "/a": page(), SITE + "/b": page()}, clock=clock, sleep=sleep)
+        self.assertTrue(fetcher.fetch(SITE + "/a").ok)
+        self.assertTrue(fetcher.fetch(SITE + "/b").ok, "waiting politely does not count against the 20 s of a fetch")
+        self.assertEqual(naps[-1], 4)
+        glacial = html("User-agent: *\nCrawl-delay: 600\n", ctype="text/plain")
+        fetcher, transport, _ = make({SITE + "/robots.txt": glacial, SITE + "/a": page()})
+        doc = fetcher.fetch(SITE + "/a")
+        self.assertEqual((doc.ok, doc.reason), (False, "robots_crawl_delay"))
+        self.assertEqual(transport.urls(), [])
+
+    def test_robots_redirect_to_a_private_address_forbids_the_host(self):
+        fetcher, transport, _ = make({SITE + "/robots.txt": redirect("http://interno.test/robots.txt"),
+                                      "http://interno.test/robots.txt": html("User-agent: *\nAllow: /", ctype="text/plain"),
+                                      SITE + "/a": page()})
+        self.assertEqual(fetcher.fetch(SITE + "/a").reason, "robots_unavailable")
+        self.assertEqual([u for u, _, _ in transport.calls], [SITE + "/robots.txt"])
+
+
+class Compression(unittest.TestCase):
+    def test_compressed_page_is_read_and_a_bomb_is_dropped(self):
+        import gzip
+        import zlib
+        body = page().body
+        for encoding, packed in (("gzip", gzip.compress(body)), ("deflate", zlib.compress(body)),
+                                 ("deflate", zlib.compress(body)[2:-4])):
+            fetcher, _, _ = make({SITE + "/a": Response(200, {"content-type": "text/html", "content-encoding": encoding}, packed)})
+            doc = fetcher.fetch(SITE + "/a")
+            self.assertTrue(doc.ok, (encoding, doc.reason))
+            self.assertIn("palabra7", doc.text)
+        bomb = gzip.compress(b"a" * (fetch.MAX_HTML_BYTES * 4))
+        self.assertLess(len(bomb), 100_000)
+        fetcher, _, browser = make({SITE + "/a": Response(200, {"content-type": "text/html", "content-encoding": "gzip"}, bomb)})
+        self.assertEqual(fetcher.fetch(SITE + "/a").reason, "too_large")
+        self.assertEqual(browser.calls, [])
+        fetcher, _, _ = make({SITE + "/a": Response(200, {"content-type": "text/html", "content-encoding": "gzip"}, b"no es gzip")})
+        self.assertEqual(fetcher.fetch(SITE + "/a").reason, "network_error")
+        fetcher, _, _ = make({SITE + "/a": Response(200, {"content-type": "text/html", "content-encoding": "br"}, b"\x1b\x00")})
+        self.assertEqual(fetcher.fetch(SITE + "/a").reason, "unsupported_encoding")
+
+    def test_charset_comes_from_the_header_then_the_page(self):
+        latin = "<html><body><p>Exposición y composición. " + LONG_TEXT + "</p></body></html>"
+        cases = (({"content-type": "text/html; charset=ISO-8859-1"}, latin.encode("latin-1")),
+                 ({"content-type": "text/html"}, ('<meta charset="windows-1252">' + latin).encode("cp1252")),
+                 ({"content-type": "text/html; charset=no-existe"}, latin.encode("utf-8")),
+                 ({"content-type": "text/html"}, latin.encode("utf-8")))
+        for headers, body in cases:
+            fetcher, _, _ = make({SITE + "/a": Response(200, headers, body)})
+            self.assertIn("Exposición y composición.", fetcher.fetch(SITE + "/a").text, headers)
+
+
+class Addresses(unittest.TestCase):
+    def test_public_address_table(self):
+        public = ("93.184.216.34", "8.8.8.8", "2606:4700:4700::1111", "[2606:4700:4700::1111]", "::ffff:8.8.8.8")
+        private = ("10.0.0.1", "172.31.255.255", "192.168.0.1", "127.0.0.1", "127.255.255.254", "169.254.169.254",
+                   "0.0.0.0", "100.64.0.1", "192.0.2.1", "198.18.0.1", "224.0.0.1", "240.0.0.1", "255.255.255.255",
+                   "::1", "::", "fe80::1", "fe80::1%eth0", "fc00::1", "fd12:3456::1", "::ffff:10.0.0.1",
+                   "::ffff:169.254.169.254", "64:ff9b::7f00:1", "2002:7f00:1::", "2001:0:4136:e378:8000:63bf:3fff:fdd2",
+                   "ff02::1", "2001:db8::1", "", "no-es-ip", "1.2.3", "0x7f.0.0.1", "127.1")
+        for address in public:
+            self.assertTrue(fetch.public_address(address), address)
+        for address in private:
+            self.assertFalse(fetch.public_address(address), address)
+
+    def test_odd_addresses_are_refused_before_any_lookup(self):
+        resolver = FakeResolver(DNS)
+        guard = AddressGuard(resolver)
+        for url in ("http://sitio.test\\@interno.test/", "http://sitio.test /a", "http://sitio.test/a\nHost: x",
+                    "http://sitio.test\t/", "http:///sin-host", "http://[::1", "https://sitio.test:99999/",
+                    "http://usuario@sitio.test/", "HTTP://sitio.test:8080/", None, 42):
+            with self.subTest(url=url):
+                fetcher = SafeFetcher(guard, FakeTransport({}), browser=FakeBrowser(), pdf=FakePdf(), host_delay=0)
+                doc = fetcher.fetch(url)
+                self.assertFalse(doc.ok)
+                self.assertIn(doc.reason, ("malformed", "scheme", "port", "userinfo"))
+        self.assertEqual(resolver.asked, [])
+
+    def test_guard_connects_only_to_public_addresses_on_web_ports(self):
+        connector = Connector({})
+        guard = AddressGuard(FakeResolver(DNS), connector)
+        for host, port in (("interno.test", 80), ("sitio.test", 22), ("sitio.test", 8080), ("127.0.0.1", 80),
+                           ("mixto.test", 443), ("noexiste.test", 80)):
+            with self.assertRaises(fetch.Refused):
+                guard.connect(host, port, 1)
+        for ip, port in (("10.0.0.5", 80), (PUBLIC_IP, 25), ("::1", 443)):
+            with self.assertRaises(fetch.Refused):
+                guard.connect_checked(ip, port, 1)
+        self.assertEqual(connector.asked, [])
+
+
+class PdfReader(unittest.TestCase):
+    """PypdfText runs the reader in a child process; here the child is a script that stands for pypdf."""
+
+    def reader(self, body, timeout=20):
+        from pipeline.pdf import PypdfText
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(tmp, ignore_errors=True))
+        script = os.path.join(tmp, "child.py")
+        with open(script, "w", encoding="utf-8") as fh:
+            fh.write(body)
+        return PypdfText(timeout=timeout, command=[sys.executable, script])
+
+    def test_pages_come_back_from_the_child(self):
+        child = ("import json, sys\ndata = sys.stdin.buffer.read()\n"
+                 "sys.stdout.write(json.dumps([data[:8].decode('ascii'), 'página dos', sys.argv[1], sys.argv[2]]))\n")
+        from pipeline import pdf
+        pages = self.reader(child).pages(b"%PDF-1.7 contenido")
+        self.assertEqual(pages, ["%PDF-1.7", "página dos", str(pdf.MAX_PDF_PAGES), str(pdf.MAX_PDF_TEXT_CHARS)])
+
+    def test_failures_have_a_reason(self):
+        from pipeline.pdf import PdfError, PypdfText
+        cases = {"pdf_reader_missing": "import sys\nsys.exit(3)\n", "pdf_unreadable": "import sys\nsys.exit(4)\n",
+                 "pdf_timeout": "import time\ntime.sleep(60)\n"}
+        for reason, child in cases.items():
+            with self.subTest(reason=reason):
+                with self.assertRaises(PdfError) as caught:
+                    self.reader(child, timeout=1.5).pages(b"%PDF-")
+                self.assertEqual(caught.exception.reason, reason)
+        for garbage in ("print('no es json')\n", "print('{\"a\": 1}')\n", "print('[1, 2]')\n", "raise RuntimeError('x')\n"):
+            with self.assertRaises(PdfError) as caught:
+                self.reader(garbage).pages(b"%PDF-")
+            self.assertEqual(caught.exception.reason, "pdf_unreadable")
+        with self.assertRaises(PdfError) as caught:
+            PypdfText(command=[os.path.join(tempfile.gettempdir(), "no-existe-este-programa")]).pages(b"%PDF-")
+        self.assertEqual(caught.exception.reason, "pdf_reader_missing")
+
+    def test_pypdf_is_named_in_one_module_and_never_imported_in_process(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        importing = re.compile(r"^\s*(?:import|from)\s+pypdf\b", re.M)
+        users = [name for name in sorted(os.listdir(root)) if name.endswith(".py")
+                 and importing.search(open(os.path.join(root, name), encoding="utf-8").read())]
+        self.assertEqual(users, ["pdf.py"])
+        source = open(os.path.join(root, "pdf.py"), encoding="utf-8").read()
+        self.assertNotIn("\nimport pypdf", source.split('_CHILD = r"""')[0])
+        with open(os.path.join(root, "requirements.txt"), encoding="utf-8") as fh:
+            pins = [line.strip() for line in fh if line.strip() and not line.startswith("#")]
+        self.assertEqual(len(pins), 1, "pypdf is the pipeline's one dependency")
+        self.assertRegex(pins[0], r"^pypdf==\d+\.\d+\.\d+ --hash=sha256:[0-9a-f]{64}( --hash=sha256:[0-9a-f]{64})*$")
 
 
 if __name__ == "__main__":

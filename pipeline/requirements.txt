@@ -1,0 +1,4 @@
+# The pipeline's one dependency (ADR 0001 decision 3; tools-evaluation.md §8 D2). Exact version, with the hashes of
+# the files PyPI serves for it, read from pypi.org/pypi/pypdf/json on 2026-12-17.
+# Install (owner): python -m pip install --require-hashes -r pipeline/requirements.txt
+pypdf==7.4.1 --hash=sha256:0704ea479dc0c794e559dfc90fa0855abf13b92dc3a8c67ceef09b77b822391a --hash=sha256:b4bea2fabd23f45eb2857fa96260314b8303e65d9d2e616b73f7ab81147724b8
