@@ -508,6 +508,8 @@ class ChromiumBrowser:
         return (self.command or [find_chromium() or "chromium"]) + [
             "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check", "--mute-audio",
             "--disable-extensions", "--disable-sync", "--disable-background-networking", "--disable-quic",
+            "--disable-component-update", "--disable-default-apps", "--disable-domain-reliability", "--no-pings",
+            "--disable-client-side-phishing-detection", "--disable-features=OptimizationHints,MediaRouter,Translate",
             "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
             f"--proxy-server=http://{host}:{port}",
             "--proxy-bypass-list=<-loopback>",                       # loopback goes through the proxy too
@@ -849,3 +851,15 @@ class SafeFetcher:
         if answer.status in (401, 403, 429) or answer.status >= 500:
             return "robots_unavailable"      # the site refuses or is down: assume nothing is allowed
         return Robots("")                    # no robots.txt: nothing is disallowed
+
+
+if __name__ == "__main__":   # by hand: python -m pipeline.fetch URL [URL ...] prints one log line per page
+    import json
+    import sys
+
+    _fetcher = SafeFetcher.real(on_event=lambda event: print(json.dumps(event, ensure_ascii=False)))
+    try:
+        for _url in sys.argv[1:]:
+            _fetcher.fetch(_url)
+    finally:
+        _fetcher.close()
