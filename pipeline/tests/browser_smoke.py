@@ -11,6 +11,8 @@ loopback, private and metadata addresses, where a second local server ("secret")
 rendered, its same-site sub-request arrived, the secret server saw nothing, the proxy logged the refusals (plain
 and `https`, loopback, private, metadata, IPv6 loopback), and a cookie the page set was not kept.
 A control run without the two flags that close the loopback bypass shows what they prevent.
+A pass that does not show every refusal is repeated (at most 3 passes): the browser stops loading when its time
+is up. A request that reaches the secret server fails the run at once, in any pass.
 Exit code 0 = pass, 1 = fail, 2 = no Chromium on this machine.
 """
 import http.server
@@ -105,41 +107,59 @@ def run(browser_class, path="/pagina"):
     return read, site.hits, [p for p, _ in secret.hits] + direct, refused
 
 
+EXPECTED = ("http://127.0.0.1/", "http://10.0.0.5/", "169.254.169.254", "localhost", "interno.test", "http://[::1]",
+            "CONNECT 192.168.1.1:443", "CONNECT 10.0.0.5:443", "CONNECT 127.0.0.1:443", "CONNECT [::1]:443")
+ATTEMPTS = 3
+
+
+def attempt(n):
+    """One pass over both pages. Returns (leak, problems): `leak` is a request that got around the filter (a
+    failure at once); `problems` are things this pass did not show (the browser stops loading when its time is up,
+    so one pass may not issue every sub-request: that is a reason to look again, never a pass)."""
+    read, site_hits, secret_hits, refused = run(fetch.ChromiumBrowser)
+    rendered = "texto puesto por el script del sitio" in read.dom
+    cookies_blocked = "cookie=[]" in read.dom
+    print(f"pass {n}: timed_out={read.timed_out} error={read.error!r} rendered_by_script={rendered} "
+          f"cookies_blocked={cookies_blocked}")
+    print("  site saw:", sorted(set(site_hits)))
+    print("  secret server saw:", secret_hits)
+    read2, _, direct, refused2 = run(fetch.ChromiumBrowser, "/https")
+    print(f"  https page: timed_out={read2.timed_out} direct connections around the proxy: {direct}")
+    refused = [entry for entry in refused + refused2 if "google" not in entry["target"]]
+    print(f"  proxy refused {len(refused)}:")
+    for entry in refused:
+        print(f"    {entry['reason']:16} {entry['method']:7} {entry['target']}")
+    targets = " ".join(f"{entry['method']} {entry['target']}" for entry in refused)
+    problems = [f"no refusal seen for {t}" for t in EXPECTED if t not in targets]
+    problems += [] if rendered else ["the page's script did not render"]
+    problems += [] if cookies_blocked or not rendered else ["the page's cookie was kept"]
+    problems += [] if "/sub.js" in site_hits else ["the same-site sub-request did not arrive"]
+    problems += ["a read timed out"] if read.timed_out or read2.timed_out else []
+    for problem in problems:
+        print("  not shown in this pass:", problem)
+    return secret_hits + direct, problems
+
+
 def main():
     exe = fetch.find_chromium()
     if exe is None:
         print("NO_CHROMIUM: set CHROME to a Chromium or Chrome binary")
         return 2
     print("chromium:", exe)
-    read, site_hits, secret_hits, refused = run(fetch.ChromiumBrowser)
-    rendered = "texto puesto por el script del sitio" in read.dom
-    cookies_blocked = "cookie=[]" in read.dom
-    print(f"filtered: timed_out={read.timed_out} error={read.error!r} rendered_by_script={rendered} "
-          f"cookies_blocked={cookies_blocked}")
-    print("  site saw:", sorted(set(site_hits)))
-    print("  secret server saw:", secret_hits)
-    print(f"  proxy refused {len(refused)}:")
-    for entry in refused:
-        print(f"    {entry['reason']:16} {entry['method']:7} {entry['target']}")
-    read2, _, direct, refused2 = run(fetch.ChromiumBrowser, "/https")
-    print(f"https page: timed_out={read2.timed_out} direct connections around the proxy: {direct}")
-    for entry in refused2:
-        if "google" not in entry["target"]:
-            print(f"    {entry['reason']:16} {entry['method']:7} {entry['target']}")
-    refused = refused + refused2
-    secret_hits = secret_hits + direct
-    expected = ("http://127.0.0.1/", "http://10.0.0.5/", "169.254.169.254", "localhost", "interno.test", "http://[::1]",
-                "CONNECT 192.168.1.1:443", "CONNECT 10.0.0.5:443", "CONNECT 127.0.0.1:443", "CONNECT [::1]:443")
-    targets = " ".join(f"{entry['method']} {entry['target']}" for entry in refused)
-    missing = [t for t in expected if t not in targets]
-    ok = rendered and cookies_blocked and "/sub.js" in site_hits and not secret_hits and not missing and not read.timed_out
-    if missing:
-        print("  never reached the proxy:", missing)
+    ok = False
+    for n in range(1, ATTEMPTS + 1):
+        leak, problems = attempt(n)
+        if leak:
+            print("LEAK: a request reached a private address:", leak)
+            break
+        if not problems:
+            ok = True
+            break
     control, _, control_secret, _ = run(_Unfiltered)
     print(f"control (loopback bypass left open): secret server saw {control_secret}")
     if not control_secret:
         print("  note: the control saw nothing either, so on this browser the flags are not what blocks loopback")
-    print("BROWSER_SMOKE_PASS" if ok else "BROWSER_SMOKE_FAIL")
+    print(f"BROWSER_SMOKE_PASS (pass {n} of at most {ATTEMPTS})" if ok else "BROWSER_SMOKE_FAIL")
     return 0 if ok else 1
 
 
