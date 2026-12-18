@@ -4,6 +4,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797454827	hook-digest	-	0	-	3916	-	claude-code
 1797454918	lint	-	1	-	7579	-	claude-code
 1797454920	plan	-	2	no-identity	1279	-	claude-code
@@ -18,3 +19,4 @@
 1797566454	hook-digest	-	0	-	3992	-	claude-code
 1797616081	merge	PIPE-002	3	-	9081	yojanmoralesuwu-1	claude-code
 1797616282	status	-	0	-	6190	pipe2-1	claude-code
+1797617037	status	-	0	-	5902	pipe2-1	claude-code
