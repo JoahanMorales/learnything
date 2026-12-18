@@ -77,6 +77,7 @@ _BLOCK_TEXT = ("verify you are human", "just a moment", "client challenge", "cap
 # Markers of a bot challenge in the page's own source (scripts and noscript included). A page that carries one is
 # recorded as blocked and is never given to the browser: rendering it would be running the challenge.
 _CHALLENGE_SOURCE = ("enable javascript and cookies", "cf-chl", "cf_chl", "challenge-platform", "/cdn-cgi/challenge",
+                     "cf-turnstile", "challenges.cloudflare.com", "awswaf", "gokuprops", "sec-cpt", "kpsdk",
                      "just a moment", "checking your browser", "verify you are human", "captcha", "px-captcha",
                      "datadome", "_incapsula_", "attention required", "are you a robot", "unusual traffic")
 _SIGN_IN_MAX_CHARS = 3000         # a longer page that mentions signing in is an article, not a wall
@@ -266,16 +267,16 @@ class HttpTransport:
 
     def request(self, url, ip, headers, max_bytes_for, timeout):
         parts, host, port = check_url(url)
-        raw = sock = self.guard.connect_checked(ip, port, timeout)
-        conn, expired = None, threading.Event()
+        deadline = time.monotonic() + timeout
+        sock = self.guard.connect_checked(ip, port, timeout)
+        conn, expired, live = None, threading.Event(), [sock]
 
         def abort():      # the whole request has `timeout` seconds, however slowly the bytes arrive
             expired.set()
-            for end in (lambda: raw.shutdown(socket.SHUT_RDWR), raw.close):
-                try:
-                    end()
-                except OSError:
-                    pass
+            try:          # shut down the socket in use (the TLS one once wrapped); the owner thread closes it
+                live[0].shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
 
         watchdog = threading.Timer(timeout, abort)
         watchdog.daemon = True
@@ -283,7 +284,9 @@ class HttpTransport:
         try:
             sock.settimeout(timeout)
             if parts.scheme == "https":
-                sock = self._tls.wrap_socket(sock, server_hostname=host)
+                # Wrapped without the handshake, so the watchdog already holds the TLS socket while it happens.
+                sock = live[0] = self._tls.wrap_socket(sock, server_hostname=host, do_handshake_on_connect=False)
+                sock.do_handshake()
             conn = http.client.HTTPConnection(host, port, timeout=timeout)
             conn.sock = sock          # the connection is already made: http.client never resolves or connects
             target = urllib.parse.urlunsplit(("", "", parts.path or "/", parts.query, ""))
@@ -310,7 +313,9 @@ class HttpTransport:
                 raise TimeoutError("page took too long")
             return Response(answer.status, got, b"".join(chunks), truncated)
         except (OSError, http.client.HTTPException, ValueError):
-            if expired.is_set():
+            # Whatever a read reports once the time is up (the watchdog's shutdown shows as several errors), the
+            # cause is the deadline.
+            if expired.is_set() or time.monotonic() >= deadline - 0.1:
                 raise TimeoutError("page took too long") from None
             raise
         finally:
@@ -889,23 +894,30 @@ class SafeFetcher:
             return self._hosts[scheme, host]
 
     def _request(self, site, url, ip, budget, limit):
-        with site.slots:
-            with site.lock:
-                now = self.clock()
-                start = max(now, site.next_start)
-                site.next_start = start + (site.delay if site.delay is not None else self.host_delay)
-            if start > now:
-                self.sleep(start - now)
-                budget.waited(start - now)
-            try:
-                return self.transport.request(url, ip, {"User-Agent": USER_AGENT, "Accept-Language": "es,en;q=0.8"},
-                                              limit, budget.remaining())
-            except (Refused, _Drop):
-                raise
-            except TimeoutError:
-                raise _Drop("timeout") from None
-            except (OSError, http.client.HTTPException, ValueError):
-                raise _Drop("network_error") from None
+        if not site.slots.acquire(timeout=FETCH_SECONDS):     # the host's two slots stayed taken (a browser read)
+            raise _Drop("host_busy")
+        try:
+            return self._send(site, url, ip, budget, limit)
+        finally:
+            site.slots.release()
+
+    def _send(self, site, url, ip, budget, limit):
+        with site.lock:
+            now = self.clock()
+            start = max(now, site.next_start)
+            site.next_start = start + (site.delay if site.delay is not None else self.host_delay)
+        if start > now:
+            self.sleep(start - now)
+            budget.waited(start - now)
+        try:
+            return self.transport.request(url, ip, {"User-Agent": USER_AGENT, "Accept-Language": "es,en;q=0.8"},
+                                          limit, budget.remaining())
+        except (Refused, _Drop):
+            raise
+        except TimeoutError:
+            raise _Drop("timeout") from None
+        except (OSError, http.client.HTTPException, ValueError):
+            raise _Drop("network_error") from None
 
     def _obey_robots(self, site, parts, ip, budget):
         with site.robots_lock:

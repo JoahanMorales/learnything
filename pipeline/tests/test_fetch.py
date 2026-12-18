@@ -834,7 +834,10 @@ class ReviewFindings(unittest.TestCase):
             "<script src='/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1'></script>",
             "<script>window._cf_chl_opt = {}</script>",
             "<script src='https://www.google.com/recaptcha/api.js'></script><noscript>captcha</noscript>",
-            "<title>Just a moment...</title>", "<script>var dd={'host':'geo.captcha-delivery.com'}</script>")
+            "<title>Just a moment...</title>", "<script>var dd={'host':'geo.captcha-delivery.com'}</script>",
+            "<div class='cf-turnstile'></div>", "<script src='https://challenges.cloudflare.com/turnstile/v0/api.js'></script>",
+            "<script>window.gokuProps = {}</script><script src='/x/awswaf.js'></script>", "<div id='sec-cpt-if'></div>",
+            "<script>window.KPSDK = {}</script>")
         for source in challenges:
             with self.subTest(source=source):
                 fetcher, _, browser = make({SITE + "/a": html(self.SHELL.format(source))},
@@ -896,6 +899,13 @@ class ReviewFindings(unittest.TestCase):
                 with self.assertRaises(TimeoutError):
                     transport.request("http://sitio.test/lenta", PUBLIC_IP, {}, lambda headers: fetch.MAX_HTML_BYTES, 1.0)
                 self.assertLess(time.monotonic() - started, 4, "one byte at a time does not stretch the time limit")
+        # https: the server trickles a TLS record that never completes, so the handshake itself must be cut
+        port = self.trickle(b"\x16\x03\x03\x40\x00", b"\x00")
+        transport = HttpTransport(AddressGuard(FakeResolver(DNS), Connector({(PUBLIC_IP, 443): port})))
+        started = time.monotonic()
+        with self.assertRaises(TimeoutError):
+            transport.request("https://sitio.test/lenta", PUBLIC_IP, {}, lambda headers: fetch.MAX_HTML_BYTES, 1.0)
+        self.assertLess(time.monotonic() - started, 4, "the limit holds for https too")
 
     def test_odd_headers_and_charsets_drop_the_page_instead_of_raising(self):
         body = ("<html><body><p>" + LONG_TEXT + "</p></body></html>").encode("utf-8")
