@@ -1,16 +1,16 @@
 # STATE
 
 Phase: execution
-Updated: 1797903206
-AVAILABLE: EVAL-001 EVAL-003 PIPE-004 PIPE-005 PIPE-006 PIPE-007 PIPE-008 PIPE-009 
-CLAIMED: PIPE-003 
+Updated: 1797904589
+AVAILABLE: EVAL-001 EVAL-003 PIPE-004 PIPE-005 PIPE-006 PIPE-007 PIPE-008 PIPE-009 PIPE-010 
+CLAIMED: -
 BLOCKED: -
-REVIEW: -
+REVIEW: PIPE-003 
 INTEGRATED: PIPE-001 PIPE-002 
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
-PIPE-003 | CLAIMED | yojanmoralesuwu-1 | until 1797917606
+PIPE-003 | REVIEW | yojanmoralesuwu-1 | until 1797990989
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
