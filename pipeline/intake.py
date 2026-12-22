@@ -89,11 +89,36 @@ def fold(text):
 
 
 _ITEM = re.compile(r"(?<![\w.,])(\d{1,2}(?:\.\d{1,2}){1,4})\.?[ \t]+(?=[^\W\d_])")
-_HEADING = re.compile(r"\s*(?:unidad|tema|bloque|m[oó]dulo|objetivos?|contenidos?|bibliograf|referencias"
+_HEADING = re.compile(r"\s*(?:unidad|tema|bloque|m[oó]dulo|objetivos?|contenidos?|bibliograf|referencias|evaluaci[oó]n|criterios"
                       r"|\d{1,2}\.?\s+[^\W\d_])", re.I)
 _BULLET = re.compile(r"^[\s\-–—•·*▪◦○●]+")
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
-_LONG_NUMBER = re.compile(r"\d(?:[ \t().-]?\d){8,}")     # 9 digits or more: a phone, a student or tax ID
+_LONG_NUMBER = re.compile(r"\d(?:[ \t().+-]{0,2}\d){8,}")     # 9 digits or more: a phone, a student or tax ID
+_PERSON_ID = re.compile(r"\b[A-ZÑ&]{3,4}\d{6}[A-Z\d]{3,8}\b")    # the shape of a CURP or an RFC
+_PERSON_LABEL = re.compile(r"(?:profesor|profesora|docente|maestr[oa]|alumn[oa]|nombre|grupo|horario|matr[ií]cula"
+                           r"|boleta|correo|tel[eé]fono|tel)\b\.?\s*:", re.I)   # "Profesor: ...", "Grupo: ..."
+MIN_PRIVATE_CHARS = 5           # a shorter term would match ordinary words
+
+
+def private_terms(terms):
+    """The terms worth matching, folded and without repeats: at least MIN_PRIVATE_CHARS characters."""
+    return tuple(dict.fromkeys(t for t in (fold(term) for term in terms) if len(t) >= MIN_PRIVATE_CHARS))
+
+
+def has_private(text, terms):
+    """True if `text` holds one of `terms` (from `private_terms`) as whole words, whatever its case or accents."""
+    folded = fold(text)
+    return any(re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", folded) for term in terms)
+
+
+def has_contact_data(line):
+    """True for a line with a web address, an e-mail address, a long number, a personal ID or a `Profesor:` label.
+
+    The shapes are looked for in the compatibility form of the line, so full-width letters do not hide them.
+    """
+    seen = unicodedata.normalize("NFKC", line)
+    return bool(schema.URL_RE.search(seen) or _EMAIL.search(seen) or _LONG_NUMBER.search(seen)
+                or _PERSON_ID.search(seen) or _PERSON_LABEL.match(seen))
 
 
 def _numbered(text):
@@ -110,8 +135,8 @@ def _numbered(text):
         if last is None:
             if number[-1] != 1:
                 continue
-        elif not (number > last and number[0] - last[0] in (0, 1)):
-            continue
+        elif not (number > last and (number[0] - last[0] in (0, 1) or number[-1] == 1)):
+            continue                    # a jump of more than one unit only when it opens a list (1.3, then 3.1)
         found.append(m.start())
         last = number
     items = []
@@ -133,8 +158,7 @@ def syllabus_lines(text):
     """
     if len(text) > MAX_TEXT_CHARS:
         raise _reject(f"the syllabus text is longer than {MAX_TEXT_CHARS} characters")
-    text = unicodedata.normalize("NFC", text).replace("\r\n", "\n").replace("\r", "\n").replace("\f", "\n\n")
-    text = "".join(c if c == "\n" or unicodedata.category(c)[0] != "C" else " " for c in text)
+    text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\f", "\n\n")
     items = _numbered(text)
     if len(items) < MIN_NUMBERED:
         items = [_BULLET.sub("", row) for row in text.split("\n")]
@@ -142,27 +166,36 @@ def syllabus_lines(text):
 
 
 def clean_lines(items, private=()):
-    """Whitespace collapsed, repeats and empty lines removed, lines with contact data or a private term dropped."""
-    private = [fold(term) for term in private]
-    lines, dropped = [], 0
+    """Whitespace collapsed, control and invisible characters removed, repeats and empty lines removed, lines with
+    contact data or a private term dropped. The caps are checked before any pattern runs on a line."""
+    private = private_terms(private)
+    lines, seen, dropped = [], set(), 0
     for item in items:
+        if len(item) > 4 * MAX_LINE_CHARS:
+            item = item.strip()
+            if len(item) > 4 * MAX_LINE_CHARS:
+                raise _too_long()
+        item = "".join(c if unicodedata.category(c)[0] != "C" else " " for c in unicodedata.normalize("NFC", item))
         line = " ".join(item.split())
-        if not line or line in lines:
-            continue
-        folded = fold(line)
-        if schema.URL_RE.search(line) or _EMAIL.search(line) or _LONG_NUMBER.search(line) \
-                or any(term in folded for term in private):
-            dropped += 1
+        if not line or line in seen:
             continue
         if len(line) > MAX_LINE_CHARS:
-            raise _reject(f"a syllabus line is longer than {MAX_LINE_CHARS} characters; give the syllabus as text, "
-                          "one subtopic per line")
+            raise _too_long()
+        seen.add(line)
+        if has_contact_data(line) or has_private(line, private):
+            dropped += 1
+            continue
         lines.append(line)
+        if len(lines) > MAX_LINES:
+            raise _reject(f"the syllabus has more than {MAX_LINES} lines; give only the part to study")
     if not lines:
         raise _reject("no syllabus line could be read from what was given")
-    if len(lines) > MAX_LINES:
-        raise _reject(f"the syllabus has more than {MAX_LINES} lines; give only the part to study")
     return tuple(lines), dropped
+
+
+def _too_long():
+    return _reject(f"a syllabus line is longer than {MAX_LINE_CHARS} characters; give the syllabus as text, one "
+                   "subtopic per line")
 
 
 # ---------------------------------------------------------------- the pinned documents of the eval topics
@@ -198,13 +231,19 @@ class _BadImage(Exception):
 
 
 _JPEG_STANDALONE = {0x01, *range(0xD0, 0xD8)}
+_JPEG_PICTURE = {*range(0xC0, 0xD0), 0xDA, 0xDB, 0xDD}   # frame, Huffman, arithmetic, scan, quantization, restart
+
+
+def _segment(marker, body):
+    return b"\xff" + bytes([marker]) + struct.pack(">H", len(body) + 2) + body
 
 
 def _strip_jpeg(data):
-    """The JPEG without APPn segments (EXIF, XMP, IPTC, thumbnails), comments, or bytes after the end marker.
+    """The JPEG with only the segments that draw the picture: no APPn (EXIF, XMP, IPTC, thumbnails), no comment,
+    no segment of an unknown kind, no bytes after the end marker.
 
-    Kept: JFIF (APP0) and Adobe (APP14), which say how to decode the colours. The orientation EXIF carried is lost
-    with it, so a photo taken sideways reaches the model sideways.
+    Kept besides the picture: the 14-byte JFIF header and the 12-byte Adobe segment, which say how to decode the
+    colours. The orientation EXIF carried is lost with it, so a photo taken sideways reaches the model sideways.
     """
     out, i, scans = bytearray(b"\xff\xd8"), 2, 0
     while True:
@@ -227,10 +266,11 @@ def _strip_jpeg(data):
             if end < i + 4 or end > len(data):
                 raise _BadImage
             body = data[i + 4:end]
-            is_app = 0xE0 <= marker <= 0xEF
-            keep = marker != 0xFE and (not is_app or (marker == 0xE0 and body[:5] == b"JFIF\x00")
-                                       or (marker == 0xEE and body[:5] == b"Adobe"))
-            if keep:
+            if marker in _JPEG_PICTURE:
+                out += data[i:end]
+            elif marker == 0xE0 and body[:5] == b"JFIF\x00" and len(body) >= 12:
+                out += _segment(0xE0, body[:12] + b"\x00\x00")      # the header only, with no thumbnail
+            elif marker == 0xEE and body[:5] == b"Adobe" and len(body) == 12:
                 out += data[i:end]
             i = end
             if marker == 0xDA:          # start of scan: the compressed picture runs up to the next real marker
@@ -286,12 +326,34 @@ def strip_metadata(data):
     raise _reject("the photo must be a JPEG or a PNG")
 
 
+def _plain_file(path):
+    try:
+        return bool(path) and not os.path.islink(path) and os.path.isfile(path)
+    except (OSError, ValueError):
+        return False
+
+
+def _inside(path, folder):
+    """True if `path` is a plain file whose real location is inside `folder`."""
+    try:
+        real, root = os.path.realpath(path), os.path.realpath(folder)
+        return _plain_file(path) and os.path.commonpath([real, root]) == root and real != root
+    except (OSError, ValueError, TypeError):
+        return False
+
+
 def _read(path, limit, what):
-    """The bytes of a plain file of at most `limit` bytes. A link or a folder is refused, not followed."""
-    if not path or os.path.islink(path) or not os.path.isfile(path):
+    """The bytes of a plain file of at most `limit` bytes. A link or a folder is refused, not followed, and an
+    error never carries the path (a file name can hold a person's name)."""
+    if not _plain_file(path):
         raise _reject(f"the {what} is not a file that can be read")
-    with open(path, "rb") as fh:
-        data = fh.read(limit + 1)
+    try:
+        with open(path, "rb") as fh:
+            if not os.path.samestat(os.fstat(fh.fileno()), os.lstat(path)):   # swapped between the check and now
+                raise _reject(f"the {what} is not a file that can be read")
+            data = fh.read(limit + 1)
+    except OSError as e:
+        raise _reject(f"the {what} could not be read ({type(e).__name__})") from None
     if len(data) > limit:
         raise _reject(f"the {what} is larger than {limit} bytes")
     return data
@@ -305,32 +367,37 @@ def _transcribe(ctx, upload):
     out = stages.ask(ctx, STAGE, TRANSCRIPTION_SCHEMA, {
         "instrucciones": TRANSCRIPTION_PROMPT,
         "imagen": {"mime": mime, "base64": base64.b64encode(clean).decode("ascii")}})
-    private = tuple(dict.fromkeys(" ".join(term.split()) for term in out["datos_personales"] if len(fold(term)) >= 3))
+    private = private_terms(out["datos_personales"])
     lines, dropped = clean_lines(out["lineas"], private)
     return lines, dropped, private
 
 
 def _delete(path):
-    """Removes the photo. Only a plain file is removed; if it cannot be, intake fails and says so."""
-    if not path or os.path.islink(path) or not os.path.isfile(path):
+    """Removes the photo. Only a plain file is removed; if it cannot be, intake fails and says so, without the path."""
+    if not _plain_file(path):
         return
     try:
         os.remove(path)
     except OSError as e:
-        raise _reject(f"the photo could not be deleted after intake ({type(e).__name__})") from None
+        raise _reject(f"the photo could not be deleted after intake ({type(e).__name__})")
 
 
 # ---------------------------------------------------------------- S1
 
 
-def intake(topic_id, requests, *, upload=None, ctx=None, fetcher=None, pdf=None, syllabi_path=None):
+def intake(topic_id, requests, *, upload=None, ctx=None, fetcher=None, pdf=None, syllabi_path=None,
+           uploads_dir=None):
     """The request of `topic_id` with its syllabus lines.
 
     A topic of evals/syllabi.md takes its lines from the pinned document, read through `fetcher`; an upload given
     with it is not read and not sent. Any other topic takes them from `upload` (text, PDF through the `pdf` seam,
-    or a photo the model of `ctx` transcribes inside the caller's `s1_intake` ledger stage), or has none. A photo
-    upload is deleted before this returns or raises.
+    or a photo the model of `ctx` transcribes inside the caller's `s1_intake` ledger stage), or has none.
+
+    A photo must be a plain file inside `uploads_dir`, the folder where the caller stores uploads: any other path
+    is refused and left untouched. A photo inside it is deleted before this returns or raises, whatever happened.
     """
+    if upload is not None and upload.kind == "photo" and (uploads_dir is None or not _inside(upload.path, uploads_dir)):
+        raise _reject("a photo must be a file inside the uploads folder given to intake")
     try:
         request = stages.intake(topic_id, requests)
         pins = pinned(syllabi_path)

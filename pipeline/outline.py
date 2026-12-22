@@ -8,9 +8,9 @@ line or step, or repeats personal data seen in a photo is rejected; after one re
 `check_coverage` is the same rule for a finished route: later stages may fuse or cut steps, and the map must
 still send every line to a step that exists.
 """
-from . import stages
+from . import schema, stages
 from .contracts import PipelineError
-from .intake import fold
+from .intake import has_contact_data, has_private, private_terms
 
 STAGE = "s2_outline"
 
@@ -54,9 +54,8 @@ def _strings(obj):
 
 def check_private(out, privado):
     """Raises ValueError if any text of `out` repeats a term of `privado`. The message never names the term."""
-    terms = [fold(term) for term in privado]
-    terms = [term for term in terms if term]
-    if terms and any(term in fold(text) for text in _strings(out) for term in terms):
+    terms = private_terms(privado)
+    if terms and any(has_private(text, terms) for text in _strings(out)):
         raise ValueError("the outline repeats personal data from the upload")
 
 
@@ -78,6 +77,8 @@ def outline(ctx, request, lineas=(), privado=()):
     syllabus order, one entry per line. `privado` is `Intake.privado`."""
     if not lineas:
         return stages.outline(ctx, request)
+    if any(has_contact_data(line) for line in lineas):   # intake drops these; nothing else may bring one in
+        raise PipelineError(STAGE, "a syllabus line holds a web address or contact data")
     pasos_min, pasos_max = stages.step_bounds(request.horas_pedidas)
 
     def validate(out):
@@ -91,15 +92,19 @@ def outline(ctx, request, lineas=(), privado=()):
         "temario": [{"id": f"L{i}", "texto": line} for i, line in enumerate(lineas, 1)]}, validate)
     step_of = {row["linea"]: row["paso"] for row in out["mapa_temario"]}
     out["mapa_temario"] = [{"subtema": line, "paso": step_of[f"L{i}"]} for i, line in enumerate(lineas, 1)]
+    try:
+        schema.reject_urls(out["mapa_temario"])
+    except ValueError:
+        raise PipelineError(STAGE, "a syllabus line holds a web address") from None
     return out
 
 
 def uncovered(lineas, route):
     """The syllabus lines that `route` (an outline or a finished route) does not map, word for word, to one of its
     steps."""
-    steps = {p.get("n") for p in route.get("pasos") or [] if isinstance(p, dict)}
-    mapped = {row.get("subtema") for row in route.get("mapa_temario") or []
-              if isinstance(row, dict) and row.get("paso") in steps}
+    steps = {p.get("n") for p in route.get("pasos") or [] if isinstance(p, dict) and isinstance(p.get("n"), int)}
+    mapped = [row.get("subtema") for row in route.get("mapa_temario") or []
+              if isinstance(row, dict) and isinstance(row.get("paso"), int) and row["paso"] in steps]
     return [line for line in lineas if line not in mapped]
 
 

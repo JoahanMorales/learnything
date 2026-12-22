@@ -170,7 +170,7 @@ class Case(unittest.TestCase):
     def take(self, topic, ctx=None, **kw):
         ctx = ctx or self.ctx(FakeModel(), topic)
         with ctx.ledger.stage("s1_intake", ctx.model.name):
-            return intake.intake(topic, REQUESTS, ctx=ctx, **kw)
+            return intake.intake(topic, REQUESTS, ctx=ctx, **{"uploads_dir": self.uploads, **kw})
 
     def draw(self, ctx, taken):
         with ctx.ledger.stage("s2_outline", ctx.model.name):
@@ -319,6 +319,17 @@ class Sources(Case):
         with self.assertRaises(PipelineError) as caught:
             self.take("T04", upload=intake.Upload("pdf", path=path), pdf=FakePdf(error="pdf_unreadable"))
         self.assertIn("pdf_unreadable", caught.exception.message)
+
+    def test_numbering_that_skips_a_unit_or_ends_in_prose_keeps_its_lines(self):
+        lines, _ = intake.syllabus_lines("1.1 A\n1.2 B\n1.3 C\n3.1 D\n3.2 E\nEvaluación: examen 60%\nCriterios varios")
+        self.assertEqual(lines, ("1.1 A", "1.2 B", "1.3 C", "3.1 D", "3.2 E"))
+        lines, _ = intake.syllabus_lines("Horas: Teóricas 4.5 Prácticas 0.0\n1.1 A\n1.2 B\n1.3 C\n")
+        self.assertEqual(lines, ("1.1 A", "1.2 B", "1.3 C"))
+
+    def test_coverage_check_survives_a_malformed_map(self):
+        route = {"pasos": [{"n": 1}, "x", {"n": [1]}], "mapa_temario": [{"subtema": "A", "paso": [1]}, 7,
+                                                                       {"subtema": ["A"], "paso": 1}]}
+        self.assertEqual(outline.uncovered(("A",), route), ["A"])
 
     def test_oversized_or_empty_syllabus_rejects_the_request(self):
         for text in ("\n".join(f"Tema {i}" for i in range(intake.MAX_LINES + 1)), "x" * (intake.MAX_LINE_CHARS + 1),
@@ -483,6 +494,94 @@ class Provider(unittest.TestCase):
 
         model.call("s2_outline", stages.OUTLINE_SCHEMA, {"instrucciones": "x", "tema": "y"}, 100)
         self.assertIsInstance(seen["body"]["input"], str)                          # without an image, as before
+
+
+class Hardening(Case):
+    """Findings of the security review of e1f447a."""
+
+    def test_long_input_is_rejected_before_any_pattern_runs(self):
+        import time
+        start = time.monotonic()
+        for text in ("a" * 390_000, "a-" * 150_000, "x@" * 150_000, "\n".join(f"t{i}" for i in range(150_000))):
+            with self.assertRaises(PipelineError):
+                intake.syllabus_lines(text)
+        self.assertLess(time.monotonic() - start, 5)
+
+    def test_photo_outside_the_uploads_folder_is_refused_and_not_deleted(self):
+        other = os.path.join(self._tmp.name, "tesis_final.jpg")
+        with open(other, "wb") as fh:
+            fh.write(jpeg_with_exif())
+        for topic, kw in (("T04", {}), ("T01", {"fetcher": FakeFetcher()}), ("T99", {}), ("T04", {"uploads_dir": None})):
+            ctx = self.ctx(FakeModel())
+            with self.assertRaises(PipelineError) as caught:
+                self.take(topic, ctx, upload=intake.Upload("photo", path=other), **kw)
+            self.assertNotIn("tesis", caught.exception.message)
+            self.assertTrue(os.path.exists(other))
+            self.assertEqual(self.model.calls, [])
+        escape = os.path.join(self.uploads, "..", "tesis_final.jpg")
+        with self.assertRaises(PipelineError):
+            self.take("T04", upload=intake.Upload("photo", path=escape))
+        self.assertTrue(os.path.exists(other))
+
+    def test_hidden_addresses_and_more_contact_shapes_are_dropped(self):
+        rows = ["mira evil\u200b.com/x ahora", "ｅｖｉｌ．ｃｏｍ／ｘ", "Tel. (55) 1234-5678", "+52 (55) 1234-5678",
+                "CURP GOMJ800101HDFRRN09", "RFC GOMJ800101AB1", "Profesor: Juan Perez Gomez", "Grupo: 3CM4",
+                "Grupos funcionales", "Tema"]
+        lines, dropped = intake.clean_lines(rows)
+        self.assertEqual(lines, ("mira evil .com/x ahora", "Grupos funcionales", "Tema"))
+        self.assertEqual(dropped, 7)
+        request = self.take("T04").request
+        for bad in ("ver malo.com/x", "ｅｖｉｌ．ｃｏｍ／ｘ"):                           # a caller that skipped intake
+            ctx = self.ctx(FakeModel())
+            with self.assertRaises(PipelineError):
+                with ctx.ledger.stage("s2_outline", ctx.model.name):
+                    outline.outline(ctx, request, ("Exposición", bad, "Enfoque"))
+            self.assertEqual(self.model.calls, [])
+
+    def test_jpeg_keeps_only_picture_segments(self):
+        crafted = (b"\xff\xd8" + _segment(0xE0, b"JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x02\x02" + b"SECRET-GPS-THUMB")
+                   + _segment(0xF7, b"HIDDEN-NAME") + _segment(0xEE, b"Adobe" + b"HIDDEN-IN-ADOBE-SEGMENT")
+                   + _segment(0xE2, b"MPF\x00HIDDEN-MPF") + _segment(0xDB, b"\x00" + bytes(64))
+                   + _segment(0xC4, bytes(20)) + _segment(0xC2, bytes(11)) + _segment(0xDD, bytes(2))
+                   + _segment(0xDA, b"\x01\x01\x00\x00\x3f\x00") + SCAN
+                   + _segment(0xDA, b"\x01\x01\x00\x00\x3f\x00") + SCAN + b"\xff\xd9")
+        clean, mime = intake.strip_metadata(crafted)
+        for hidden in (b"SECRET", b"HIDDEN", b"MPF", b"Adobe"):
+            self.assertNotIn(hidden, clean)
+        self.assertEqual(clean.count(SCAN), 2)                                     # both scans of a progressive file
+        self.assertIn(_segment(0xE0, b"JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00"), clean)
+        self.assertIn(_segment(0xC4, bytes(20)), clean)
+        adobe = _segment(0xEE, b"Adobe\x00\x64\x00\x00\x00\x00\x01")
+        self.assertIn(adobe, intake.strip_metadata(crafted.replace(_segment(0xF7, b"HIDDEN-NAME"), adobe))[0])
+
+    def test_short_private_terms_do_not_match_ordinary_words(self):
+        model = FakeModel({"lineas": ["Exposición", "Los colores", "Composición de Ana Li"],
+                           "datos_personales": ["cion", "los", "Ana Li"]})
+        taken = self.take("T04", self.ctx(model), upload=self.photo())
+        self.assertEqual(taken.lineas, ("Exposición", "Los colores"))
+        self.assertEqual(taken.privado, ("ana li",))
+        outline.check_private({"a": "Los analistas y la exposición"}, taken.privado)   # whole words only
+        with self.assertRaises(ValueError):
+            outline.check_private({"a": ["curso de ANA  LÍ"]}, taken.privado)
+
+    def test_file_errors_do_not_carry_the_path(self):
+        path = os.path.join(self.uploads, "temario de Juan Perez.txt")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("Tema")
+        real_open = open
+
+        def locked(*a, **kw):
+            raise PermissionError(13, "Permission denied", path)
+
+        import builtins
+        builtins.open = locked
+        try:
+            with self.assertRaises(PipelineError) as caught:
+                intake._read(path, 100, "syllabus text")
+        finally:
+            builtins.open = real_open
+        self.assertNotIn("Juan", caught.exception.message)
+        self.assertIn("PermissionError", caught.exception.message)
 
 
 if __name__ == "__main__":
