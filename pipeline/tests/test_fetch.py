@@ -1193,6 +1193,46 @@ class LongCrawlDelay(unittest.TestCase):
         self.assertEqual(quick.fetch(SITE + "/a").waited_seconds, 0)
         self.assertEqual(quick.events[-1]["waited_seconds"], 0)
 
+    def test_long_crawl_delay_holds_across_http_and_https(self):
+        plain = "http://sitio.test"
+        slow = html("User-agent: *\nCrawl-delay: 15\n", ctype="text/plain")
+        fetcher, transport, naps, seen = self.slow_site(15, {plain + "/robots.txt": slow, plain + "/a": redirect(SITE + "/a"),
+                                                             SITE + "/a": page(), SITE + "/b": page()})
+        self.assertTrue(fetcher.fetch(plain + "/a").ok)
+        self.assertEqual([u for u, _, _ in transport.calls],
+                         [plain + "/robots.txt", plain + "/a", SITE + "/robots.txt", SITE + "/a"])
+        self.assertEqual(naps, [15, 15, 15], "the other scheme's robots.txt waits its turn as well")
+        self.assertEqual(fetcher.fetch(SITE + "/b").reason, "robots_crawl_delay", "two page requests to the host, not per scheme")
+
+    def test_long_crawl_delay_page_is_not_rendered(self):
+        thin = html("<html><body><div id='app'></div><script src='/app.js'></script></body></html>")
+        fetcher, transport, naps, _ = self.slow_site(15, {SITE + "/a": thin})
+        browser = fetcher.browser
+        doc = fetcher.fetch(SITE + "/a")
+        self.assertEqual((doc.ok, doc.reason), (False, "no_text"))
+        self.assertEqual(browser.calls, [], "the browser's own requests would not keep the delay")
+
+    def test_long_crawl_delay_limits_hold_with_workers(self):
+        pages = {SITE + f"/{name}": page() for name in "abcdef"}
+        fetcher, transport, naps, seen = self.slow_site(15, pages)
+        docs = fetcher.fetch_many(list(pages), workers=6)
+        self.assertEqual(sorted(d.reason for d in docs), ["", ""] + ["robots_crawl_delay"] * 4)
+        self.assertEqual(len(transport.urls()), 2)
+        self.assertEqual(naps, [15, 15])
+        self.assertEqual([round(b - a, 3) for a, b in zip(seen, seen[1:])], [15, 15], "never two requests closer than asked")
+
+    def test_long_crawl_delay_robots_of_the_other_scheme_past_the_budget(self):
+        plain = "http://sitio.test"
+        slow = html("User-agent: *\nCrawl-delay: 60\n", ctype="text/plain")
+        fetcher, transport, naps, _ = self.slow_site(60, {plain + "/robots.txt": slow, SITE + "/a": page(), SITE + "/b": page(),
+                                                          plain + "/c": page()})
+        self.assertTrue(fetcher.fetch(SITE + "/a").ok)
+        self.assertTrue(fetcher.fetch(SITE + "/b").ok)
+        doc = fetcher.fetch(plain + "/c")
+        self.assertEqual((doc.ok, doc.reason, doc.blocked), (False, "robots_crawl_delay", True))
+        self.assertEqual(naps, [60, 60])
+        self.assertNotIn(plain + "/robots.txt", [u for u, _, _ in transport.calls])
+
 
 if __name__ == "__main__":
     unittest.main()
