@@ -62,6 +62,9 @@ PER_HOST = 2
 BROWSER_SLOTS = 2
 HOST_DELAY = 0.5                  # seconds between two requests to one host
 MAX_CRAWL_DELAY = 10              # a robots.txt Crawl-delay above this drops the host's pages instead of stalling
+LONG_CRAWL_DELAY_CAP = 60
+LONG_DELAY_PAGES = 2
+LONG_DELAY_WAIT_SECONDS = 120
 MIN_TEXT_CHARS = 200
 NEVER_RETRY = (401, 403, 429, 451)
 REDIRECTS = (301, 302, 303, 307, 308)
@@ -132,6 +135,7 @@ class PageDoc:
     blocked: bool = False         # robots.txt, 401/403/429/451 or a block page: never a check page, never retried
     sha256: str = ""              # of `text`
     seconds: float = 0.0
+    waited_seconds: float = 0.0
 
 
 class Fetcher(Protocol):
@@ -743,7 +747,7 @@ class SafeFetcher:
         event = {"kind": "fetch", "url": doc.url, "final_url": doc.final_url, "ok": doc.ok, "reason": doc.reason,
                  "http_status": doc.http_status, "content_type": doc.content_type, "method": doc.method,
                  "sign_in": doc.sign_in, "blocked": doc.blocked, "word_count": doc.word_count, "sha256": doc.sha256,
-                 "seconds": doc.seconds}
+                 "seconds": doc.seconds, "waited_seconds": doc.waited_seconds}
         with self._lock:
             self.events.append(event)
         if self.on_event:

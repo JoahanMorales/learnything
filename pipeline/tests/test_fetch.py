@@ -1075,5 +1075,124 @@ class SpanishAddresses(unittest.TestCase):
         self.assertIn("Exposición.", fetcher.fetch(SITE + "/a").text)
 
 
+class LongCrawlDelay(unittest.TestCase):
+    """PIPE-010: a host that asks for more than MAX_CRAWL_DELAY is read slowly, within limits, and never faster."""
+
+    def slow_site(self, delay, pages, site=SITE, request_seconds=0):
+        """A fetcher on a fake clock, its naps, and the clock time of every request each host received."""
+        clock, naps, seen = FakeClock(), [], []
+
+        def sleep(seconds):
+            naps.append(seconds)
+            clock.now += seconds
+
+        def answering(answer):
+            def respond():
+                seen.append(clock.now)
+                clock.now += request_seconds      # the request itself takes time
+                return answer
+            return respond
+
+        web = {site + "/robots.txt": answering(html(f"User-agent: *\nCrawl-delay: {delay}\n", ctype="text/plain"))}
+        web.update({url: answering(answer) for url, answer in pages.items()})
+        fetcher, transport, _ = make(web, clock=clock, sleep=sleep)
+        return fetcher, transport, naps, seen
+
+    def test_long_crawl_delay_host_is_read_after_waiting(self):
+        self.assertGreater(15, fetch.MAX_CRAWL_DELAY)
+        fetcher, transport, naps, seen = self.slow_site(15, {SITE + "/a": page(), SITE + "/b": page()}, request_seconds=3)
+        first, second = fetcher.fetch(SITE + "/a"), fetcher.fetch(SITE + "/b")
+        self.assertEqual([(d.ok, d.reason) for d in (first, second)], [(True, ""), (True, "")])
+        self.assertEqual([u for u, _, _ in transport.calls], [SITE + "/robots.txt", SITE + "/a", SITE + "/b"])
+        self.assertEqual(naps, [15, 15], "the declared delay, after robots.txt too, counted from the end of a request")
+        self.assertEqual([round(b - a, 3) for a, b in zip(seen, seen[1:])], [18, 18])
+        self.assertEqual({ip for _, ip, _ in transport.calls}, {PUBLIC_IP}, "one address")
+        self.assertEqual({h["User-Agent"] for _, _, h in transport.calls}, {fetch.USER_AGENT}, "one identity")
+        self.assertEqual(first.text, second.text)
+        at_the_cap, _, naps, _ = self.slow_site(fetch.LONG_CRAWL_DELAY_CAP, {SITE + "/a": page()})
+        self.assertTrue(at_the_cap.fetch(SITE + "/a").ok)
+        self.assertEqual(naps, [fetch.LONG_CRAWL_DELAY_CAP])
+
+    def test_long_crawl_delay_page_limit_per_run(self):
+        self.assertEqual(fetch.LONG_DELAY_PAGES, 2)
+        pages = {SITE + f"/{name}": page() for name in "abc"}
+        fetcher, transport, naps, _ = self.slow_site(15, pages)
+        docs = [fetcher.fetch(SITE + f"/{name}") for name in "abc"]
+        self.assertEqual([d.ok for d in docs], [True, True, False])
+        self.assertEqual((docs[2].reason, docs[2].blocked), ("robots_crawl_delay", True))
+        self.assertEqual(transport.urls(), [SITE + "/a", SITE + "/b"], "the third page is never asked for")
+        self.assertEqual(naps, [15, 15], "and nobody waits for it")
+        again = fetcher.fetch(SITE + "/a")
+        self.assertEqual((again.ok, again.reason), (False, "robots_crawl_delay"))
+        # a redirect inside the slow host is a second request to it: it takes the second place
+        fetcher, transport, naps, _ = self.slow_site(15, {SITE + "/viejo": redirect("/a"), **pages})
+        self.assertTrue(fetcher.fetch(SITE + "/viejo").ok)
+        self.assertEqual(fetcher.fetch(SITE + "/b").reason, "robots_crawl_delay")
+        self.assertEqual(transport.urls(), [SITE + "/viejo", SITE + "/a"])
+        self.assertEqual(naps, [15, 15])
+
+    def test_long_crawl_delay_wait_budget_per_run(self):
+        self.assertEqual(fetch.LONG_DELAY_WAIT_SECONDS, 120)
+        clock, naps = FakeClock(), []
+
+        def sleep(seconds):
+            naps.append(seconds)
+            clock.now += seconds
+
+        other, third = "https://otro.test", "https://tercero.test"
+        web = {SITE + "/robots.txt": html("User-agent: *\nCrawl-delay: 50\n", ctype="text/plain"),
+               other + "/robots.txt": html("User-agent: *\nCrawl-delay: 50\n", ctype="text/plain"),
+               third + "/robots.txt": html("User-agent: *\nCrawl-delay: 20\n", ctype="text/plain"),
+               SITE + "/a": page(), SITE + "/b": page(), other + "/a": page(), third + "/a": page()}
+        fetcher, transport, _ = make(web, dns={**DNS, "tercero.test": [PUBLIC_IP]}, clock=clock, sleep=sleep)
+        self.assertTrue(fetcher.fetch(SITE + "/a").ok)
+        self.assertTrue(fetcher.fetch(SITE + "/b").ok)
+        self.assertEqual(naps, [50, 50])
+        late = fetcher.fetch(other + "/a")
+        self.assertEqual((late.ok, late.reason, late.blocked), (False, "robots_crawl_delay", True),
+                         "100 s were waited; 50 more would pass the 120 s of one run")
+        self.assertNotIn(other + "/a", transport.urls())
+        self.assertEqual(naps, [50, 50], "a wait that does not fit is not started")
+        self.assertTrue(fetcher.fetch(third + "/a").ok, "20 s more still fit")
+        self.assertEqual(naps, [50, 50, 20])
+        self.assertLessEqual(sum(naps), fetch.LONG_DELAY_WAIT_SECONDS)
+        # two pages of a host at the long cap fit exactly
+        fetcher, _, naps2, _ = self.slow_site(60, {SITE + "/a": page(), SITE + "/b": page()})
+        self.assertTrue(fetcher.fetch(SITE + "/a").ok)
+        self.assertTrue(fetcher.fetch(SITE + "/b").ok)
+        self.assertEqual(naps2, [60, 60])
+
+    def test_crawl_delay_above_long_cap_drops_host(self):
+        self.assertEqual(fetch.LONG_CRAWL_DELAY_CAP, 60)
+        for delay in (60.5, 61, 600, "inf", "1e9"):
+            with self.subTest(delay=delay):
+                fetcher, transport, naps, _ = self.slow_site(delay, {SITE + "/a": page(), SITE + "/b": page()})
+                for name in "ab":
+                    doc = fetcher.fetch(SITE + "/" + name)
+                    self.assertEqual((doc.ok, doc.reason, doc.blocked), (False, "robots_crawl_delay", True))
+                self.assertEqual([u for u, _, _ in transport.calls], [SITE + "/robots.txt"])
+                self.assertEqual(naps, [])
+
+    def test_waited_seconds_are_traced(self):
+        events = []
+        fetcher, _, _, _ = self.slow_site(15, {SITE + "/a": page(), SITE + "/b": page(), SITE + "/c": page()})
+        fetcher.on_event = events.append
+        doc = fetcher.fetch(SITE + "/a")
+        self.assertEqual(doc.waited_seconds, 15)
+        self.assertEqual(events[-1]["waited_seconds"], 15)
+        self.assertGreaterEqual(doc.seconds, 15)
+        fetcher.fetch(SITE + "/b")
+        dropped = fetcher.fetch(SITE + "/c")
+        self.assertEqual((dropped.reason, dropped.waited_seconds), ("robots_crawl_delay", 0))
+        self.assertEqual([e["waited_seconds"] for e in events], [15, 15, 0])
+        self.assertEqual(sum(e["waited_seconds"] for e in fetcher.events), 30)
+        for event in events:
+            self.assertFalse([key for key in event if "usd" in key or "cost" in key or "token" in key],
+                             "waiting is time, not spend: the event carries no cost")
+        quick, _, _ = make({SITE + "/a": page()})
+        self.assertEqual(quick.fetch(SITE + "/a").waited_seconds, 0)
+        self.assertEqual(quick.events[-1]["waited_seconds"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
