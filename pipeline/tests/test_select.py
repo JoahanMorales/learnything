@@ -192,6 +192,17 @@ class Dates(unittest.TestCase):
         bare = {1: [select.Pick(option=old, agrega="x", minutos=12.0)]}
         self.assertTrue(any("6 años" in f for f in select.audit(bare, ("video",), TODAY, tecnico=True)))
 
+        # a reason of one letter is not a reason; a day that is not a date stops the stage instead of turning the rule off
+        short = lambda payload, n: {"recursos": [pick("C1", razon="x")]}   # noqa: E731
+        with self.assertRaises(ModelOutputError):
+            run([old], 1, PickModel(short), tecnico=True)
+        for bad_day in ("2026-12-21T10:00", "2026", "hoy", None):
+            with self.assertRaises(ValueError):
+                select.audit(bare, ("video",), bad_day, tecnico=True)
+            with self.assertRaises(ValueError):
+                ctx = Context(model=PickModel(), search=None, videos=None, ledger=Ledger(1.0, lambda: 0.0), files=None)
+                select.select_route(ctx, request(), outline(1), [old], bad_day, tecnico=True)
+
         # outside technical topics the date decides nothing; six years to the day is still current
         sel, model = run([old, new], 1)
         self.assertEqual(model.offered(0), ["C1", "C2"])
@@ -298,6 +309,12 @@ class Trust(unittest.TestCase):
         for url in ("https://unam.mx.malo.test/a", "https://malo.test/unam.mx", "https://unam.mx@malo.test/a",
                     "https://notunam.mx/a", "ftp://unam.mx/a", "no es una dirección", ""):
             self.assertFalse(select.institutional(url), url)
+        # addresses a browser reads differently than a parser get no authority from their domain
+        for url in ("http://malo.test\\@mit.edu/x", "http://malo.test\\.mit.edu/x", "https://malo.test%2f@mit.edu/x",
+                    "https://usuario@mit.edu/x", "https://mit.edu%2emalo.test/x", "https://mit.edu /x",
+                    "https://malo.test\t.mit.edu/x", "https://mit_.edu/x", "https://.edu/x", None, 7):
+            self.assertFalse(select.institutional(url), url)
+            self.assertEqual(select.tier(opt("C0", 1, vistas=None, url=url or "x", aval=url)), "sin_senal", url)
         liar = opt("C1", 1, vistas=None, autor="UNAM Oficial", titulo="Canal oficial de la UNAM (.edu)")
         self.assertEqual(select.tier(liar), "sin_senal")
         # a channel counts as an institution's only through a fetched page of that institution that links it

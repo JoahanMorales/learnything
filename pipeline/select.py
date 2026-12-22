@@ -42,6 +42,9 @@ _TIER_ORDER = ("alta", "institucional", "media", "baja", "sin_senal")
 _DATE = re.compile(r"(\d{4})(?:-(\d{2})-(\d{2}))?")
 _PART_WORDS = {"curso": ("lección", "lecciones"), "libro": ("sección", "secciones")}
 _EPS = 1e-9
+_UNSAFE = re.compile(r"[\\\s\x00-\x1f\x7f]")
+_HOST = re.compile(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+")
+MIN_REASON_CHARS = 15
 
 
 @dataclass(frozen=True)
@@ -139,13 +142,20 @@ def _fold(text):
 
 
 def host(url):
-    """The host of an http(s) address, lower case, without `www.`; empty for anything else."""
+    """The host of an http(s) address, lower case, without `www.`; empty for anything else.
+
+    Empty too for an address a browser could read differently than this parser: one with user information (`@`),
+    a backslash, a space, a control character or an escaped byte before the path, or a host that is not plain
+    letters, digits, dots and hyphens. Such an address gets no authority from its domain.
+    """
+    if not isinstance(url, str) or _UNSAFE.search(url):
+        return ""
     try:
-        parts = urllib.parse.urlsplit(url if isinstance(url, str) else "")
+        parts = urllib.parse.urlsplit(url)
         name = (parts.hostname or "").lower().rstrip(".")
     except ValueError:
         return ""
-    if parts.scheme not in ("http", "https"):
+    if parts.scheme not in ("http", "https") or "@" in parts.netloc or "%" in parts.netloc or not _HOST.fullmatch(name):
         return ""
     return name[4:] if name.startswith("www.") else name
 
@@ -360,6 +370,8 @@ def select_route(ctx, request, outline_, options, today, tecnico=False, more=Non
     the threshold left. `tecnico`: rule 29 applies. `pais`: a key of `locales` when the topic depends on the country.
     """
     rules = rules or DEFAULT
+    if _date(today) is None or len(today) != 10:
+        raise ValueError("today must be a YYYY-MM-DD string: the age of a resource is measured against it")
     pasos = outline_["pasos"]
     order = [p["n"] for p in pasos]
     etapas = outline_.get("etapas") or [{"n": 1, "pasos": order}]
@@ -442,7 +454,7 @@ def select_route(ctx, request, outline_, options, today, tecnico=False, more=Non
                     raise ValueError(f"{o.id}: an exercise set has `funcion` ejercicios")
                 if needs_tramo(o, rules) and o.partes and not 1 <= r["desde"] <= r["hasta"] <= len(o.partes):
                     raise ValueError(f"{o.id}: `desde` and `hasta` must name parts 1-{len(o.partes)} (rule 19)")
-                if o.id in old and not r["razon_vigencia"]:
+                if o.id in old and len("".join(r["razon_vigencia"]).strip()) < MIN_REASON_CHARS:
                     raise ValueError(f"{o.id}: older than {rules.anos_vigencia} years, a reason is required (rule 29)")
             chosen = {by_id[i].tipo for i in ids}
             if any(f not in chosen for f in required):
@@ -534,6 +546,8 @@ def select_route(ctx, request, outline_, options, today, tecnico=False, more=Non
 def audit(picks, formatos, today, tecnico=False, rules=None):
     """Findings (Spanish, one per broken rule) on {step: [Pick]}, whoever built it. Empty list = the rules hold."""
     rules = rules or DEFAULT
+    if _date(today) is None or len(today) != 10:
+        raise ValueError("today must be a YYYY-MM-DD string: the age of a resource is measured against it")
     flat = [(n, p) for n in sorted(picks) for p in picks[n]]
     total, out = len(flat), []
     under = [(n, p) for n, p in flat if p.bajo_umbral or tier(p.option, rules) in UNDER]
