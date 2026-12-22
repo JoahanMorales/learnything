@@ -161,8 +161,8 @@ def find_span(text, quote, limit=VIO_MAX):
         if at == -1:
             return None
         span = text[starts[at]:ends[at + len(needle) - 1]]
-        if (len(span) <= limit and wanted in normalise(span) and not _has_address(span)
-                and not _UNSAFE.search(span)):
+        if (len(span) <= limit and wanted in normalise(span) and not unicodedata.combining(span[0])
+                and not _has_address(span) and not _UNSAFE.search(span)):
             return span
         at = hay.find(needle, at + 1)
     return None
@@ -172,7 +172,9 @@ def find_span(text, quote, limit=VIO_MAX):
 _UNSAFE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]")
 # Shapes of an address that schema.URL_RE, which knows a fixed list of endings, lets through: a dotted name with
 # any ending of two or more letters, an IPv4 literal, a mail address, a local host.
-_ADDRESS_LIKE = re.compile(r"[\w-]+\.[^\W\d_]{2,}|\d{1,3}(?:\.\d{1,3}){3}|\S@\S|\blocalhost\b", re.I)
+_ADDRESS_LIKE = re.compile(r"[\w-]+\.[^\W\d_]{2,}|\d{1,3}(?:\.\d{1,3}){3}|\[[0-9a-f:.]+\]|\S@\S|\blocalhost\b", re.I)
+# Characters that show nothing and that a browser drops from a host name, outside the categories removed below.
+_INVISIBLE = dict.fromkeys(map(ord, "\u115f\u1160\u2800\u3164\uffa0"))
 _DOTS = str.maketrans({"\u3002": ".", "\uff61": ".", "\uff0e": ".", "\u2024": "."})
 
 
@@ -180,7 +182,8 @@ def _has_address(text):
     """True when `text` holds an address or something a reader would take for one. Stricter than the rule for
     model output: this text comes from a third-party page and goes into a route."""
     plain = unicodedata.normalize("NFKC", text.translate(_DOTS)).translate(_DOTS)
-    plain = "".join(ch for ch in plain if unicodedata.category(ch) != "Cf")
+    # format characters and marks (variation selectors, joiners, accents) cannot hide the shape of an address
+    plain = "".join(ch for ch in plain.translate(_INVISIBLE) if unicodedata.category(ch) not in ("Cf", "Mn", "Me"))
     return bool(schema.URL_RE.search(plain) or _ADDRESS_LIKE.search(plain))
 
 
@@ -195,8 +198,9 @@ def _address_refusal(url):
         return "address"
     if _PLACEHOLDER.search(url) or not _HTTP.fullmatch(url) or url[-1] in _TRAILING or _UNSAFE.search(url):
         return "address"
-    if not (urllib.parse.urlsplit(url).hostname or "").isascii():
-        return "address"          # a lookalike name: only the ASCII (punycode) form is written in a practice
+    if not url.isascii():
+        return "address"          # lookalike names and invisible characters: only the ASCII form the fetcher asks
+                                  # for (punycode, percent-encoding) is written in a practice
     host = host.lower().rstrip(".")
     try:
         ipaddress.ip_address(host.strip("[]"))
@@ -210,13 +214,13 @@ def _address_refusal(url):
 
 def _same_site(asked, answered):
     """True when the address that answered is on the site that was asked for: the same name, with or without
-    `www.`, or a name under it or above it."""
+    `www.`, or a name under the one asked. Never a name above it: a tenant is not backed by its platform."""
     try:
-        a = (urllib.parse.urlsplit(asked).hostname or "").lower().removeprefix("www.")
-        b = (urllib.parse.urlsplit(answered).hostname or "").lower().removeprefix("www.")
+        a = (urllib.parse.urlsplit(asked).hostname or "").lower()
+        b = (urllib.parse.urlsplit(answered).hostname or "").lower()
     except ValueError:
         return False
-    return bool(a and b) and (a == b or a.endswith("." + b) or b.endswith("." + a))
+    return bool(a and b) and (a.removeprefix("www.") == b.removeprefix("www.") or b.endswith("." + a))
 
 
 def _doc_refusal(doc, url=None):

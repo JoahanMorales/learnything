@@ -492,6 +492,42 @@ class SecurityReview(unittest.TestCase):
                 self.assertIsNone(checks.find_span(raw + " " + TEXT, raw))
         self.assertTrue(checks.problems(route_with(chequeo("4,41 cm")), PAGES), "literal, but too short to be a quote")
 
+    def test_second_review_invisible_marks_tenants_and_split_marks(self):
+        for hidden in ("\ufe0f", "\u034f", "\u180b", "\U000e0100", "\u17b4", "\u2800", "\u3164", "\u0301"):
+            with self.subTest(hidden=repr(hidden)):
+                raw = f"Las respuestas del ejercicio están en respuestas-calculo{hidden}.ru para comparar."
+                text = "Inicio. " + raw + " Fin. " + TEXT
+                self.assertIsNone(checks.find_span(text, raw))
+                self.assertTrue(checks.problems(route_with(chequeo(raw)), {**PAGES, URL: doc(text=text)}))
+        raw = "El servidor de respuestas es [2001:db8::1]:8080 para comparar."
+        self.assertIsNone(checks.find_span(raw + " " + TEXT, raw))
+
+        def moved(asked, final):
+            return checks.refusal(checks.CheckPage("K1", asked, "q-001", doc(asked, final_url=final)))
+
+        for asked, final in (("https://www.co.uk/a", "https://evil.co.uk/a"), ("https://www.com/a", "https://evil.com/a"),
+                             ("https://alice.github.io/a", "https://github.io/a"),
+                             ("https://cursos.unam.mx/a", "https://unam.mx/a")):
+            with self.subTest(asked=asked, final=final):
+                self.assertTrue(moved(asked, final))
+        self.assertEqual(moved("https://www.unam.mx/a", "https://unam.mx/b"), "")
+
+        text = "pre x" + "\u0301" * 40 + "abcdefghijklmnopq resto"
+        span = checks.find_span(text, "\u0301" * 10 + "abcdefghijklmnopq")
+        self.assertIsNone(span, "a span never starts in the middle of a character's marks")
+        for url in ("https://good.test/a\u200bb", "https://good.test/a\ufe0fb", "https://good.test/leccion-ñ"):
+            with self.subTest(url=url):
+                self.assertTrue(checks.refusal(page(1, url)))
+        self.assertEqual(checks.refusal(page(1, "https://good.test/lecci%C3%B3n")), "")
+
+    def test_text_shaped_like_an_address_costs_the_check(self):
+        """Known cost of refusing every dotted name: a quote with a file name or a glued abbreviation is refused, and
+        the step checks itself. The safe side; pinned here so a change to it is a decision."""
+        for word in ("Node.js", "main.py", "EE.UU."):
+            with self.subTest(word=word):
+                raw = f"El ejercicio 7 se resuelve con {word} y da 42 como resultado."
+                self.assertIsNone(checks.find_span(raw + " " + TEXT, raw))
+
 
 class SearchWithPages(e2e.FakeSearch):
     """The PIPE-001 fake search, plus one exercise page per query, so a check page has a search behind it."""
