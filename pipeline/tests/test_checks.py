@@ -342,6 +342,28 @@ class TypesAndPractice(unittest.TestCase):
         res, _ = run([page(text=wide + " " + TEXT)], answer(cita=wide))
         self.assertEqual((res.chequeo["tipo"], res.chequeo["vio"]), ("autocontenida", None))
 
+    def test_quote_with_control_or_direction_characters_is_refused(self):
+        for mark in ("\x1b[31m", "\u202e", "\x00", "\u2066"):
+            with self.subTest(mark=repr(mark)):
+                raw = f"La respuesta del ejercicio 7 es {mark}42 metros por segundo."
+                self.assertIsNone(checks.find_span(raw + " " + TEXT, raw))
+                self.assertTrue(checks.problems(route_with(chequeo(raw)), {**PAGES, URL: doc(text=raw + " " + TEXT)}))
+        self.assertEqual(checks.find_span("Fila 1:\t42 metros\npor segundo en total.", "Fila 1: 42 metros por segundo"),
+                         "Fila 1:\t42 metros\npor segundo")
+
+    def test_only_the_start_of_a_huge_page_is_searched(self):
+        tail = "La respuesta final del ejercicio 7 es 42 metros."
+        self.assertEqual(checks.find_span("x " * 1000 + tail, tail), tail)
+        self.assertIsNone(checks.find_span("x" * checks.SEARCHED_CHARS + " " + tail, tail))
+
+    def test_page_is_named_by_a_short_id_and_its_text_is_its_own(self):
+        with self.assertRaises(ValueError):
+            checks.refusal(checks.CheckPage(id=URL, url=URL, query_id="q-001", doc=doc()))
+        other = checks.CheckPage(id="K1", url=URL, query_id="q-001", doc=doc("https://otro.test/pagina"))
+        self.assertTrue(checks.refusal(other), "the text of another address cannot back this one")
+        self.assertEqual(checks.plain_placeholders("Abre http://https://HTTP://tu-sitio.test/x ya.", known={URL}),
+                         "Abre tu-sitio.test/x ya.")
+
     def test_budget_stop_is_not_swallowed(self):
         with self.assertRaises(BudgetExceeded):
             run([page()], cap=0.000001)
@@ -421,7 +443,9 @@ class FakeRunRoute(e2e.Case):
         base = self.route()
         # Fields other tasks write (project: PIPE-006; the two passes: PIPE-005), as fixtures, so that what
         # r4_fields.py says here is about this stage: the checks and the practice text.
-        base["proyecto"] = {"pasos": [1, 4], "destino": {"publico": False, "por_que_no": "fixture de la prueba"}}
+        base["proyecto"] = {"titulo": "Serie de 5 fotos", "entregable": "Cinco fotos propias con su ficha.",
+                            "destinatario": "Una persona cercana.", "pasos": [1, 4],
+                            "destino": {"publico": False, "por_que_no": "fixture de la prueba"}}
         base["chequeo_repeticion"] = [{"fixture": True}]
         base["chequeo_prerrequisitos"] = [{"fixture": True}]
 
