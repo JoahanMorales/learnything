@@ -1,11 +1,11 @@
 # yojanmoralesuwu-1
 Agent: yojanmoralesuwu-1
 Started: 1797902610
-Events: 1
-Events-Since-Checkpoint: 1
-Checkpoints: 0
+Events: 2
+Events-Since-Checkpoint: 0
+Checkpoints: 1
 Sessions: 1
-Last-Checkpoint: 0
+Last-Checkpoint: 1797903206
 Human: YojanMoralesUwU
 Last-Session: yojanmoralesuwu-1-1797902608
-Updated: 1797902610
+Updated: 1797903206
