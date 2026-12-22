@@ -10,6 +10,10 @@ What `SafeFetcher.fetch(url)` guarantees, whatever the URL and whatever the site
   `robots.txt` disallows, or that answers 401, 403, 429 or 451, is recorded as not read and never asked again in
   another way. There is no disguise of any kind here: no browser User-Agent, no proxy rotation, no challenge solving.
 - At most 5 MB per page (40 MB for a PDF) and 20 s per fetch; at most 2 requests at a time per host, spaced.
+- A `Crawl-delay` of up to 10 s is obeyed. One of 10 to 60 s is obeyed too, one request at a time, the delay counted
+  from the end of the previous request to that host (`robots.txt` included, `http` and `https` together): at most
+  2 page requests per host and 120 s of such waiting per fetcher (one run), and such a page is never rendered with
+  the browser. Past a limit, or above 60 s, the page is `robots_crawl_delay`. The delay is never shortened.
 - Plain HTTP first. Only an HTML page that came back with under 200 characters of text is read once more with
   headless Chromium, which is started behind `FilteringProxy`: every request of the rendered page, sub-requests
   included, passes the same address check. The browser is killed at 30 s; an empty read is retried once. A response
@@ -62,6 +66,9 @@ PER_HOST = 2
 BROWSER_SLOTS = 2
 HOST_DELAY = 0.5                  # seconds between two requests to one host
 MAX_CRAWL_DELAY = 10              # a robots.txt Crawl-delay above this drops the host's pages instead of stalling
+LONG_CRAWL_DELAY_CAP = 60         # above MAX_CRAWL_DELAY and up to this, the host is read slowly; above it, dropped
+LONG_DELAY_PAGES = 2              # page requests to one such host in one run (a redirect inside it is a request)
+LONG_DELAY_WAIT_SECONDS = 120     # seconds slept for such hosts in one run, all of them together
 MIN_TEXT_CHARS = 200
 NEVER_RETRY = (401, 403, 429, 451)
 REDIRECTS = (301, 302, 303, 307, 308)
@@ -132,6 +139,7 @@ class PageDoc:
     blocked: bool = False         # robots.txt, 401/403/429/451 or a block page: never a check page, never retried
     sha256: str = ""              # of `text`
     seconds: float = 0.0
+    waited_seconds: float = 0.0   # of `seconds`, those slept to space requests to a host (Crawl-delay included)
 
 
 class Fetcher(Protocol):
@@ -648,13 +656,25 @@ class ChromiumBrowser:
 
 
 class _Host:
-    def __init__(self, slots):
+    def __init__(self, slots, slow):
         self.slots = slots        # shared with the proxy through the guard: two requests per host in all
         self.lock = threading.Lock()
         self.robots_lock = threading.Lock()
         self.next_start = 0.0
         self.delay = None
         self.robots = None        # None: not asked yet; a Robots; or the reason no page of this host may be read
+        self.slow = slow          # shared by the host's http and https entries
+
+
+class _Slow:
+    """The pace of one host name once a robots.txt of it declared a long Crawl-delay (`delay` is None until then)."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.turn = threading.Lock()      # one request at a time: the wait starts when the previous one ended
+        self.delay = None
+        self.next_start = 0.0
+        self.pages = 0
 
 
 class _Budget:
@@ -663,6 +683,7 @@ class _Budget:
     def __init__(self, clock):
         self.clock = clock
         self.deadline = clock() + FETCH_SECONDS
+        self.slept = 0.0
 
     def remaining(self):
         left = self.deadline - self.clock()
@@ -670,8 +691,10 @@ class _Budget:
             raise _Drop("timeout")
         return left
 
-    def waited(self, seconds):
+    def waited(self, seconds, slept=True):
         self.deadline += seconds
+        if slept:
+            self.slept += seconds
 
 
 def _decode(body, content_type):
@@ -710,6 +733,8 @@ class SafeFetcher:
         self.clock, self.sleep, self.host_delay, self.on_event = clock, sleep, host_delay, on_event
         self.events = []
         self._hosts = {}
+        self._slow = {}               # host name -> _Slow
+        self._long_waited = 0.0       # seconds slept for long Crawl-delays in the life of this fetcher
         self._lock = threading.Lock()
         self._browser_slots = threading.BoundedSemaphore(BROWSER_SLOTS)
 
@@ -729,8 +754,9 @@ class SafeFetcher:
     def fetch(self, url):
         started = self.clock()
         state = {"final_url": url if isinstance(url, str) else ""}
+        budget = _Budget(self.clock)
         try:
-            fields = self._read(url, state)
+            fields = self._read(url, state, budget)
         except Refused as e:
             fields = {"ok": False, "reason": e.reason}
         except _Drop as e:
@@ -739,11 +765,11 @@ class SafeFetcher:
             fields = {"ok": False, "reason": "internal_error"}
         fields = {**{k: v for k, v in state.items() if k != "final_url"}, **fields}
         doc = PageDoc(url=url if isinstance(url, str) else "", final_url=state["final_url"],
-                      seconds=round(self.clock() - started, 3), **fields)
+                      seconds=round(self.clock() - started, 3), waited_seconds=round(budget.slept, 3), **fields)
         event = {"kind": "fetch", "url": doc.url, "final_url": doc.final_url, "ok": doc.ok, "reason": doc.reason,
                  "http_status": doc.http_status, "content_type": doc.content_type, "method": doc.method,
                  "sign_in": doc.sign_in, "blocked": doc.blocked, "word_count": doc.word_count, "sha256": doc.sha256,
-                 "seconds": doc.seconds}
+                 "seconds": doc.seconds, "waited_seconds": doc.waited_seconds}
         with self._lock:
             self.events.append(event)
         if self.on_event:
@@ -758,8 +784,7 @@ class SafeFetcher:
 
     # -- one page
 
-    def _read(self, url, state):
-        budget = _Budget(self.clock)
+    def _read(self, url, state, budget):
         current = urllib.parse.urldefrag(url)[0] if isinstance(url, str) else url
         for _ in range(MAX_REDIRECTS + 1):
             if isinstance(current, str) and not current.isascii():
@@ -827,8 +852,8 @@ class SafeFetcher:
             source = text.lower()
             if any(mark in source for mark in _CHALLENGE_SOURCE):
                 raise _Drop("blocked_page", blocked=True)      # a challenge is never run, so never rendered
-            if content_type == "text/plain" or self.browser is None:
-                raise _Drop("no_text")
+            if content_type == "text/plain" or self.browser is None or site.slow.delay is not None:
+                raise _Drop("no_text")                         # the browser's requests would not keep a long delay
             parsed, method = self._render(current, url), "browser"
         return {"ok": True, "method": method, "text": parsed.text, "title": parsed.title, "headings": parsed.headings,
                 "links": parsed.links, "word_count": extract.word_count(parsed.text),
@@ -893,27 +918,66 @@ class SafeFetcher:
     # -- per host: robots.txt, two at a time, spaced
 
     def _host(self, scheme, host):
+        host = host.rstrip(".")                        # `host.` is the same site: one robots.txt, one pace, one count
         with self._lock:
             if (scheme, host) not in self._hosts:      # robots.txt is per scheme and host; the slots are per host
-                self._hosts[scheme, host] = _Host(self.guard.slots(host))
+                slow = self._slow.setdefault(host, _Slow())
+                self._hosts[scheme, host] = _Host(self.guard.slots(host), slow)
             return self._hosts[scheme, host]
 
-    def _request(self, site, url, ip, budget, limit):
+    def _request(self, site, url, ip, budget, limit, page=True):
+        if site.slow.delay is not None:
+            return self._request_slowly(site, url, ip, budget, limit, page)
+        return self._take_slot(site, url, ip, budget, limit, spaced=True)
+
+    def _request_slowly(self, site, url, ip, budget, limit, page):
+        """One request to a host that asked for a long Crawl-delay: in turn, the whole delay after the previous one.
+
+        Nothing is sent, and nothing is waited, for a request past the host's page limit or the run's waiting limit.
+        """
+        slow = site.slow
+        budget.remaining()            # a fetch already out of time takes no place and reserves no wait
+        if page:
+            with slow.lock:
+                if slow.pages >= LONG_DELAY_PAGES:
+                    raise _Drop("robots_crawl_delay", blocked=True)
+                slow.pages += 1
+        queued = self.clock()
+        with slow.turn:
+            now = self.clock()
+            budget.waited(now - queued, slept=False)      # another fetch's wait for this host: not this fetch's 20 s
+            with slow.lock:
+                wait = max(0.0, slow.next_start - now)
+            with self._lock:
+                if self._long_waited + wait > LONG_DELAY_WAIT_SECONDS:
+                    raise _Drop("robots_crawl_delay", blocked=True)
+                self._long_waited += wait
+            if wait:
+                self.sleep(wait)
+                budget.waited(wait)
+            return self._take_slot(site, url, ip, budget, limit, spaced=False)
+
+    def _take_slot(self, site, url, ip, budget, limit, spaced):
         if not site.slots.acquire(timeout=FETCH_SECONDS):     # the host's two slots stayed taken (a browser read)
             raise _Drop("host_busy")
         try:
-            return self._send(site, url, ip, budget, limit)
+            return self._send(site, url, ip, budget, limit, spaced)
         finally:
             site.slots.release()
+            slow = site.slow
+            with slow.lock:           # also for a request sent before the host was known to be slow
+                if slow.delay is not None:
+                    slow.next_start = max(slow.next_start, self.clock() + slow.delay)
 
-    def _send(self, site, url, ip, budget, limit):
-        with site.lock:
-            now = self.clock()
-            start = max(now, site.next_start)
-            site.next_start = start + (site.delay if site.delay is not None else self.host_delay)
-        if start > now:
-            self.sleep(start - now)
-            budget.waited(start - now)
+    def _send(self, site, url, ip, budget, limit, spaced=True):
+        if spaced:
+            with site.lock:
+                now = self.clock()
+                start = max(now, site.next_start)
+                site.next_start = start + (site.delay if site.delay is not None else self.host_delay)
+            if start > now:
+                self.sleep(start - now)
+                budget.waited(start - now)
         try:
             return self.transport.request(url, ip, {"User-Agent": USER_AGENT, "Accept-Language": "es,en;q=0.8"},
                                           limit, budget.remaining())
@@ -930,8 +994,10 @@ class SafeFetcher:
                 site.robots = self._load_robots(site, parts, ip, budget)
                 delay = getattr(site.robots, "crawl_delay", None)
                 if delay is not None:
-                    if delay > MAX_CRAWL_DELAY:
+                    if delay > LONG_CRAWL_DELAY_CAP:
                         site.robots = "robots_crawl_delay"
+                    elif delay > MAX_CRAWL_DELAY:
+                        self._slow_down(site.slow, delay)
                     else:
                         site.delay = max(self.host_delay, delay)
         if isinstance(site.robots, str):
@@ -939,6 +1005,12 @@ class SafeFetcher:
         path = urllib.parse.urlunsplit(("", "", parts.path or "/", parts.query, ""))
         if not site.robots.allowed(path):
             raise _Drop("robots_disallowed", blocked=True)
+
+    def _slow_down(self, slow, delay):
+        """From now on every request to this host name waits `delay`; the robots.txt request that just ended counts."""
+        with slow.lock:
+            slow.delay = max(slow.delay or 0.0, delay)
+            slow.next_start = max(slow.next_start, self.clock() + slow.delay)
 
     def _load_robots(self, site, parts, ip, budget):
         """The host's rules, or the reason its pages may not be read. Asked once per host, behind the same checks.
@@ -949,17 +1021,20 @@ class SafeFetcher:
         url = f"{parts.scheme}://{parts.netloc}/robots.txt"
         try:
             for _ in range(MAX_REDIRECTS + 1):
-                answer = self._request(site, url, ip, budget, lambda headers: MAX_ROBOTS_BYTES)
+                answer = self._request(site, url, ip, budget, lambda headers: MAX_ROBOTS_BYTES, page=False)
                 location = answer.headers.get("location")
                 if answer.status in REDIRECTS and location:
                     url = urllib.parse.urldefrag(urllib.parse.urljoin(url, location.strip()))[0]
-                    _, host, _ = check_url(url)
+                    target, host, _ = check_url(url)
                     ip = self.guard.resolve(host)
+                    site = self._host(target.scheme, host)     # the request is paced as one to the host it goes to
                     continue
                 break
             else:
                 return "robots_unavailable"
-        except (Refused, _Drop, ValueError):
+        except _Drop as e:                   # no room left to wait for a slow host is said as such
+            return "robots_crawl_delay" if e.reason == "robots_crawl_delay" else "robots_unavailable"
+        except (Refused, ValueError):
             return "robots_unavailable"
         if 200 <= answer.status < 300:
             return Robots(answer.body[:MAX_ROBOTS_BYTES].decode("utf-8", "replace"))
