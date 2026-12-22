@@ -918,6 +918,7 @@ class SafeFetcher:
     # -- per host: robots.txt, two at a time, spaced
 
     def _host(self, scheme, host):
+        host = host.rstrip(".")                        # `host.` is the same site: one robots.txt, one pace, one count
         with self._lock:
             if (scheme, host) not in self._hosts:      # robots.txt is per scheme and host; the slots are per host
                 slow = self._slow.setdefault(host, _Slow())
@@ -935,6 +936,7 @@ class SafeFetcher:
         Nothing is sent, and nothing is waited, for a request past the host's page limit or the run's waiting limit.
         """
         slow = site.slow
+        budget.remaining()            # a fetch already out of time takes no place and reserves no wait
         if page:
             with slow.lock:
                 if slow.pages >= LONG_DELAY_PAGES:
@@ -953,11 +955,7 @@ class SafeFetcher:
             if wait:
                 self.sleep(wait)
                 budget.waited(wait)
-            try:
-                return self._take_slot(site, url, ip, budget, limit, spaced=False)
-            finally:
-                with slow.lock:
-                    slow.next_start = max(slow.next_start, self.clock() + slow.delay)
+            return self._take_slot(site, url, ip, budget, limit, spaced=False)
 
     def _take_slot(self, site, url, ip, budget, limit, spaced):
         if not site.slots.acquire(timeout=FETCH_SECONDS):     # the host's two slots stayed taken (a browser read)
@@ -966,6 +964,10 @@ class SafeFetcher:
             return self._send(site, url, ip, budget, limit, spaced)
         finally:
             site.slots.release()
+            slow = site.slow
+            with slow.lock:           # also for a request sent before the host was known to be slow
+                if slow.delay is not None:
+                    slow.next_start = max(slow.next_start, self.clock() + slow.delay)
 
     def _send(self, site, url, ip, budget, limit, spaced=True):
         if spaced:
@@ -1023,8 +1025,9 @@ class SafeFetcher:
                 location = answer.headers.get("location")
                 if answer.status in REDIRECTS and location:
                     url = urllib.parse.urldefrag(urllib.parse.urljoin(url, location.strip()))[0]
-                    _, host, _ = check_url(url)
+                    target, host, _ = check_url(url)
                     ip = self.guard.resolve(host)
+                    site = self._host(target.scheme, host)     # the request is paced as one to the host it goes to
                     continue
                 break
             else:

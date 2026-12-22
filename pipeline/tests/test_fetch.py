@@ -1233,6 +1233,44 @@ class LongCrawlDelay(unittest.TestCase):
         self.assertEqual(naps, [60, 60])
         self.assertNotIn(plain + "/robots.txt", [u for u, _, _ in transport.calls])
 
+    def test_long_crawl_delay_holds_for_a_robots_redirect_from_another_host(self):
+        """Security review of 2236716: another host's robots.txt that redirects here is a request to this host."""
+        other = "https://otro.test"
+        fetcher, transport, naps, seen = self.slow_site(30, {SITE + "/a": page(), other + "/robots.txt": redirect(SITE + "/robots.txt"),
+                                                             other + "/x": page()})
+        self.assertTrue(fetcher.fetch(SITE + "/a").ok)
+        fetcher.fetch(other + "/x")
+        self.assertEqual([u for u, _, _ in transport.calls],
+                         [SITE + "/robots.txt", SITE + "/a", other + "/robots.txt", SITE + "/robots.txt", other + "/x"])
+        self.assertEqual(naps, [30, 30, 30], "the redirected request waits this host's delay; then the rules it got apply")
+        self.assertEqual(round(seen[3] - seen[1], 3), 30)
+
+    def test_long_crawl_delay_host_with_a_final_dot_is_the_same_host(self):
+        """Security review of 2236716: `sitio.test.` is `sitio.test`: one pace, one count of pages."""
+        dotted = "https://sitio.test."
+        pages = {SITE + "/a": page(), SITE + "/b": page(), dotted + "/c": page(), SITE + "/viejo": redirect(dotted + "/c")}
+        fetcher, transport, naps, _ = self.slow_site(30, pages)
+        fetcher.guard = AddressGuard(FakeResolver({**DNS, "sitio.test.": [PUBLIC_IP]}))
+        self.assertTrue(fetcher.fetch(SITE + "/a").ok)
+        self.assertTrue(fetcher.fetch(SITE + "/b").ok)
+        doc = fetcher.fetch(dotted + "/c")
+        self.assertEqual((doc.ok, doc.reason), (False, "robots_crawl_delay"))
+        self.assertEqual([u for u, _, _ in transport.calls], [SITE + "/robots.txt", SITE + "/a", SITE + "/b"])
+        self.assertEqual(naps, [30, 30])
+
+    def test_long_crawl_delay_fetch_out_of_time_takes_no_place_and_no_wait(self):
+        """Security review of 2236716: a fetch whose 20 s are gone does not use the host's places or the run's wait."""
+        fetcher, transport, naps, _ = self.slow_site(30, {SITE + "/a": page(), SITE + "/b": page(), SITE + "/c": page()})
+        self.assertTrue(fetcher.fetch(SITE + "/a").ok)
+        site = fetcher._host("https", "sitio.test")
+        late = fetch._Budget(fetcher.clock)
+        fetcher.clock.now += fetch.FETCH_SECONDS + 1
+        with self.assertRaises(fetch._Drop) as dropped:
+            fetcher._request(site, SITE + "/c", PUBLIC_IP, late, fetcher._page_limit)
+        self.assertEqual(dropped.exception.reason, "timeout")
+        self.assertEqual(naps, [30])
+        self.assertTrue(fetcher.fetch(SITE + "/b").ok, "the second place is still free")
+
 
 if __name__ == "__main__":
     unittest.main()
