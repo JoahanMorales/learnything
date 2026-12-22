@@ -3,8 +3,9 @@
 The model sees the step and up to `MAX_PAGES` fetched pages, named `K1`, `K2`, ... with their text as data
 (truncated, every address removed). It answers with a check type, a page ID and a quote. Everything else is code:
 
-- a page that was not read, that `robots.txt` disallows, that answered 401, 403, 429 or 451, that asks for a sign-in
-  or whose address is a placeholder is never offered and never accepted (rules 44, 45; `tools-evaluation.md` D6);
+- a page that was not read, that `robots.txt` disallows, that answered 401, 403, 429 or 451, that asks for a sign-in,
+  whose address is a placeholder or not a public name, or that answered from another site, is never offered and
+  never accepted (rules 44, 45; `tools-evaluation.md` D6);
 - the quote is looked for in the stored page text after Unicode NFKC and whitespace collapsing on both sides, and
   `chequeo.vio` is the page's own span, copied by code (at most 300 characters), never the model's words (D5);
 - the page's address comes from the candidate, is written into the practice by code, and is the only thing with
@@ -16,6 +17,7 @@ The model sees the step and up to `MAX_PAGES` fetched pages, named `K1`, `K2`, .
 """
 import copy
 import ipaddress
+from array import array
 import re
 import unicodedata
 import urllib.parse
@@ -35,7 +37,9 @@ MAX_PAGES = 3                  # pages shown to the model per step
 PAGE_CHARS = 6_000             # of each page; 3 pages are about the 6 thousand tokens of plan.md §3, S7
 PRACTICE_CHARS = 3_000
 MAX_OCCURRENCES = 50
-SEARCHED_CHARS = 2_000_000     # of a page's text; a quote further in is not found (bounds the time of one check)
+SEARCHED_CHARS = 500_000       # of a page's text; a quote further in is not found
+MAPPED_CHARS = 2 * SEARCHED_CHARS   # of its normalised form: a character that expands does not expand the work
+MAX_MARKS = 30                 # combining marks taken with one character (the Unicode stream-safe limit)
 TIPOS = ("autocalificador", "respuestas", "laboratorio", "dato_conocido", "autocontenida", "persona", "publicacion")
 CON_PAGINA = frozenset({"autocalificador", "respuestas", "laboratorio", "dato_conocido", "publicacion"})
 NINGUNA = "ninguna"
@@ -72,6 +76,7 @@ _REASONS = {
     "sign_in": "pide iniciar sesión",
     "robots": "robots.txt no permite leerla",
     "blocked": "el sitio la bloqueó",
+    "moved": "redirige a otro sitio",
     "not_read": "no se pudo leer",
     "no_text": "no mostró texto",
 }
@@ -101,30 +106,38 @@ def normalise(text):
     return " ".join(unicodedata.normalize("NFKC", text).split())
 
 
-def _mapped(text):
-    """`text` normalised character by character, and for each character of the result its (start, end) in `text`.
+def _mapped(text, limit=MAPPED_CHARS):
+    """`text` normalised character by character: (result, starts, ends), where `text[starts[k]:ends[k]]` is the
+    piece of `text` that character `k` of the result came from.
 
-    A character is taken with the combining marks that follow it, so `o` + accent and `ó` come out the same. A run
-    of whitespace is one space that spans the whole run.
+    A character is taken with the combining marks that follow it (at most `MAX_MARKS`, so a hostile run of marks
+    costs in proportion to its length), so `o` + accent and `ó` come out the same. A run of whitespace is one space
+    that spans the whole run. Mapping stops once the result has `limit` characters.
     """
-    chars, spans = [], []
+    pieces, starts, ends = [], array("l"), array("l")
+    after_space = False
     i, n = 0, len(text)
-    while i < n:
+    while i < n and len(starts) < limit:
         j = i + 1
-        while j < n and unicodedata.combining(text[j]):
+        top = min(n, j + MAX_MARKS)
+        while j < top and unicodedata.combining(text[j]):
             j += 1
         piece = text[i] if j == i + 1 and text[i] < "\x80" else unicodedata.normalize("NFKC", text[i:j])
         for ch in piece:
             if not ch.isspace():
-                chars.append(ch)
-                spans.append((i, j))
-            elif chars and chars[-1] == " ":
-                spans[-1] = (spans[-1][0], j)
+                pieces.append(ch)
+                starts.append(i)
+                ends.append(j)
+                after_space = False
+            elif after_space:
+                ends[-1] = j
             else:
-                chars.append(" ")
-                spans.append((i, j))
+                pieces.append(" ")
+                starts.append(i)
+                ends.append(j)
+                after_space = True
         i = j
-    return "".join(chars), spans
+    return "".join(pieces), starts, ends
 
 
 def find_span(text, quote, limit=VIO_MAX):
@@ -132,22 +145,22 @@ def find_span(text, quote, limit=VIO_MAX):
 
     Both sides are compared after NFKC and whitespace collapsing; what is returned is always a literal substring of
     `text`, whole characters only. None when the quote is shorter than `QUOTE_MIN`, is not there, its span is longer
-    than `limit`, or the span holds an address (a page's text can put no link into a route) or a control or
-    text-direction character.
+    than `limit`, or the span holds an address or anything shaped like one (a page's text can put no link into a
+    route) or a control or text-direction character.
     """
     if not isinstance(text, str) or not isinstance(quote, str):
         return None
-    needle = _mapped(quote)[0].strip()
+    needle = _mapped(quote[:8 * limit])[0].strip()
     if len(needle) < QUOTE_MIN or len(needle) > 4 * limit:
         return None
     text = text[:SEARCHED_CHARS]
-    hay, spans = _mapped(text)
+    hay, starts, ends = _mapped(text)
     wanted = normalise(quote)
     at = hay.find(needle)
     for _ in range(MAX_OCCURRENCES):
         if at == -1:
             return None
-        span = text[spans[at][0]:spans[at + len(needle) - 1][1]]
+        span = text[starts[at]:ends[at + len(needle) - 1]]
         if (len(span) <= limit and wanted in normalise(span) and not _has_address(span)
                 and not _UNSAFE.search(span)):
             return span
@@ -156,11 +169,19 @@ def find_span(text, quote, limit=VIO_MAX):
 
 
 # Control characters other than line breaks and tabs, and the characters that reorder how text is displayed.
-_UNSAFE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]")
+_UNSAFE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]")
+# Shapes of an address that schema.URL_RE, which knows a fixed list of endings, lets through: a dotted name with
+# any ending of two or more letters, an IPv4 literal, a mail address, a local host.
+_ADDRESS_LIKE = re.compile(r"[\w-]+\.[^\W\d_]{2,}|\d{1,3}(?:\.\d{1,3}){3}|\S@\S|\blocalhost\b", re.I)
+_DOTS = str.maketrans({"\u3002": ".", "\uff61": ".", "\uff0e": ".", "\u2024": "."})
 
 
 def _has_address(text):
-    return bool(schema.URL_RE.search(unicodedata.normalize("NFKC", text)))
+    """True when `text` holds an address or something a reader would take for one. Stricter than the rule for
+    model output: this text comes from a third-party page and goes into a route."""
+    plain = unicodedata.normalize("NFKC", text.translate(_DOTS)).translate(_DOTS)
+    plain = "".join(ch for ch in plain if unicodedata.category(ch) != "Cf")
+    return bool(schema.URL_RE.search(plain) or _ADDRESS_LIKE.search(plain))
 
 
 # ---------------------------------------------------------------- pages that are never a check
@@ -172,13 +193,30 @@ def _address_refusal(url):
         _, host, _ = fetch.check_url(url)
     except fetch.Refused:
         return "address"
-    if _PLACEHOLDER.search(url) or not _HTTP.fullmatch(url) or url[-1] in _TRAILING or host.lower() == "localhost":
+    if _PLACEHOLDER.search(url) or not _HTTP.fullmatch(url) or url[-1] in _TRAILING or _UNSAFE.search(url):
         return "address"
+    if not (urllib.parse.urlsplit(url).hostname or "").isascii():
+        return "address"          # a lookalike name: only the ASCII (punycode) form is written in a practice
+    host = host.lower().rstrip(".")
     try:
         ipaddress.ip_address(host.strip("[]"))
     except ValueError:
-        return ""
+        last = host.rsplit(".", 1)[-1]
+        # one label, `.localhost`, or a last label that is a number (127.1, 0x7f000001): not a public name
+        odd = "." not in host or last == "localhost" or last.isdigit() or re.fullmatch(r"0x[0-9a-f]*", last)
+        return "address" if odd else ""
     return "" if fetch.public_address(host) else "address"
+
+
+def _same_site(asked, answered):
+    """True when the address that answered is on the site that was asked for: the same name, with or without
+    `www.`, or a name under it or above it."""
+    try:
+        a = (urllib.parse.urlsplit(asked).hostname or "").lower().removeprefix("www.")
+        b = (urllib.parse.urlsplit(answered).hostname or "").lower().removeprefix("www.")
+    except ValueError:
+        return False
+    return bool(a and b) and (a == b or a.endswith("." + b) or b.endswith("." + a))
 
 
 def _doc_refusal(doc, url=None):
@@ -187,6 +225,9 @@ def _doc_refusal(doc, url=None):
         return "not_read"
     if _address_refusal(doc.url):
         return "address"
+    if doc.final_url and doc.final_url != doc.url and (
+            _address_refusal(doc.final_url) or not _same_site(doc.url, doc.final_url)):
+        return "moved"            # what was read is another site's page: it backs nothing said about this address
     if doc.sign_in or doc.http_status == 401:
         return "sign_in"
     if doc.blocked or doc.http_status in REFUSED_STATUS:
@@ -371,6 +412,8 @@ def _literal(pages, url, quote, limit):
         return "falta la cita"
     if len(quote) > limit:
         return f"la cita tiene {len(quote)} caracteres (tope {limit})"
+    if len(normalise(quote)) < QUOTE_MIN:
+        return f"la cita tiene menos de {QUOTE_MIN} caracteres"
     if quote not in doc.text:
         return "la cita no es un fragmento literal del texto guardado de la página"
     if _has_address(quote) or _UNSAFE.search(quote):

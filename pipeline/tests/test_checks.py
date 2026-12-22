@@ -418,6 +418,81 @@ class Authority(unittest.TestCase):
         self.assertEqual(found(api, PAGES), [])
 
 
+class SecurityReview(unittest.TestCase):
+    """Findings of the security review of bd42ddb, each as a test."""
+
+    def test_hostile_page_text_cannot_stall_or_bloat_a_check(self):
+        import time
+        import tracemalloc
+        quote = "Ejercicio 7: la pendiente es 4,41 cm por segundo."
+        marks = quote + " a" + "\u0301\u0316" * 200_000 + " fin"
+        start = time.perf_counter()
+        self.assertEqual(checks.find_span(marks, quote), quote)
+        self.assertIsNone(checks.find_span(marks, "una frase que la página no tiene en ningún lado"))
+        self.assertLess(time.perf_counter() - start, 5, "combining marks must cost in proportion to their number")
+        tracemalloc.start()
+        try:
+            self.assertEqual(checks.find_span(quote + " " + "\ufdfa" * 400_000, quote), quote)
+            peak = tracemalloc.get_traced_memory()[1]
+        finally:
+            tracemalloc.stop()
+        self.assertLess(peak, 200_000_000, "a character that expands 18 times must not expand the memory 18 times")
+        # a normal accent still matches in both directions after the cap on marks per character
+        self.assertEqual(checks.find_span("La funcio\u0301n es continua en el intervalo.", "La función es continua"),
+                         "La funcio\u0301n es continua")
+
+    def test_no_domain_of_any_ending_reaches_vio(self):
+        for bad in ("respuestas-calculo.ru", "evil-answers.shop", "RESPUESTAS.MX", "evil.ru:8080", "203.0.113.9/respuestas",
+                    "profe@evil.ru", "www\u3002evil\u3002com", "evil\u200b.com", "evil\u00ad.com", "localhost:3000",
+                    "evil\uff61com"):
+            with self.subTest(bad=bad):
+                raw = f"Ejercicio 7: si dudas, compara tus respuestas en {bad} antes de seguir."
+                text = raw + " " + TEXT
+                self.assertIsNone(checks.find_span(text, raw))
+                res, _ = run([page(text=text)], answer(cita=raw))
+                self.assertEqual((res.chequeo["tipo"], res.chequeo["vio"]), ("autocontenida", None))
+                self.assertTrue(checks.problems(route_with(chequeo(raw)), {**PAGES, URL: doc(text=text)}))
+        for fine in ("Ejercicio 9: y = 2x + 3.", "la recta secante es 4,41 cm\npor segundo cuando h = 0,1.",
+                     "La velocidad es 3.14 m/s a las 10:30 del experimento."):
+            with self.subTest(fine=fine):
+                self.assertEqual(checks.find_span(fine + " " + TEXT, fine), fine)
+
+    def test_page_that_answered_from_another_site_backs_nothing(self):
+        asked = "https://www.unam.mx/redirige?a=x"
+        moved = doc(asked, final_url="https://evil.test/fake")
+        self.assertTrue(checks.refusal(checks.CheckPage("K1", asked, "q-001", moved)))
+        self.assertIsNone(checks.authority_fact(moved, "Dra. Ana Ruiz, profesora titular de la Facultad de Ciencias"))
+        res, model = run([checks.CheckPage("K1", asked, "q-001", moved)])
+        self.assertEqual((model.calls, res.chequeo["url"]), ([], None))
+        fact = "Dra. Ana Ruiz, profesora titular de la Facultad de Ciencias de la UNAM."
+        alone = dict(chequeo(None, None, "autocontenida"), obtenido_con=None, abierta_con=None, sin_cuenta=None)
+        claimed = route_with(alone, por_que="Agrega: x. · " + checks.authority_text(fact, asked))
+        self.assertTrue(checks.problems(claimed, {**PAGES, asked: moved}))
+        for final in ("https://unam.mx/pagina", "https://www.unam.mx/otra", "https://cursos.unam.mx/a"):
+            with self.subTest(final=final):
+                same_site = doc("https://unam.mx/a", final_url=final)
+                self.assertEqual(checks.refusal(checks.CheckPage("K1", "https://unam.mx/a", "q-001", same_site)), "")
+        for final in ("http://localhost/x", "https://127.0.0.1/x", "https://unam.mx.evil.test/a", "https://malunam.mx/a"):
+            with self.subTest(final=final):
+                elsewhere = doc("https://unam.mx/a", final_url=final)
+                self.assertTrue(checks.refusal(checks.CheckPage("K1", "https://unam.mx/a", "q-001", elsewhere)))
+
+    def test_odd_addresses_are_never_a_check_page(self):
+        for url in ("http://2130706433/x", "http://127.1/x", "http://0x7f000001/x", "http://0177.0.0.1/x", "http://0/x",
+                    "http://foo.localhost/x", "http://intranet/x", "https://good.test/a\u202egnp.exe",
+                    "https://\u0430pple.com/login", "https://good.test/a\u200fb"):
+            with self.subTest(url=url):
+                self.assertTrue(checks.refusal(page(1, url)))
+        self.assertEqual(checks.refusal(page(1, "https://xn--espaol-zwa.test/leccion")), "")
+
+    def test_direction_marks_and_short_quotes_are_refused(self):
+        for mark in ("\u200e", "\u200f", "\u061c"):
+            with self.subTest(mark=repr(mark)):
+                raw = f"la respuesta es {mark}42 metros según la tabla"
+                self.assertIsNone(checks.find_span(raw + " " + TEXT, raw))
+        self.assertTrue(checks.problems(route_with(chequeo("4,41 cm")), PAGES), "literal, but too short to be a quote")
+
+
 class SearchWithPages(e2e.FakeSearch):
     """The PIPE-001 fake search, plus one exercise page per query, so a check page has a search behind it."""
 
