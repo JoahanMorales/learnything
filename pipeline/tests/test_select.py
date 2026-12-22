@@ -76,7 +76,8 @@ class PickModel:
 def run(options, n, model=None, formatos=("video",), **kw):
     model = model or PickModel()
     ctx = Context(model=model, search=None, videos=None, ledger=Ledger(1.0, lambda: 0.0), files=None)
-    sel = select.select_route(ctx, request(formatos), kw.pop("outline_", None) or outline(n), options, TODAY, **kw)
+    with ctx.ledger.stage(select.STAGE, model.name):
+        sel = select.select_route(ctx, request(formatos), kw.pop("outline_", None) or outline(n), options, TODAY, **kw)
     return sel, model
 
 
