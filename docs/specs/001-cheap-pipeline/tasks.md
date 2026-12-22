@@ -176,3 +176,23 @@ owner, and a `--budget-usd` value the owner approved (spec O1, O5).
   - `evals/runs/p2/README.md` (Spanish) has cost, latency (p50, max), first-pass gate rate, share of `autocontenida` checks, what could not be verified, and deviations
 - **Verify:** `python evals/check.py evals/runs/p2`
 - **Next step:** freeze the pipeline commit and commit the scoring plan
+
+## PIPE-010 · Read hosts whose robots.txt asks for a long Crawl-delay, within a time budget
+
+- **Type:** feature
+- **Priority:** P1
+- **Estimate:** 2 h
+- **Rubric / Spec:** `plan.md` §3 S5, §6 (denial of service). Found by the first real-site run of the PIPE-002 fetcher on 2026-12-18: arXiv declares `Crawl-delay: 15`, the fetcher's `MAX_CRAWL_DELAY` is 10, so every arXiv page was dropped as `robots_crawl_delay`
+- **Depends on:** PIPE-002
+- **Paths:** pipeline/fetch.py, pipeline/tests/test_fetch.py
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - a host whose `Crawl-delay` is above `MAX_CRAWL_DELAY` and at most a new long-delay cap (60 s) is read, waiting the declared delay between requests to that host, the `robots.txt` request included
+  - one run reads at most 2 pages from such a host and waits at most 120 s in total for long delays; past either limit the page is dropped with reason `robots_crawl_delay`
+  - a `Crawl-delay` above the long-delay cap still drops the host, as today
+  - the seconds waited are written to the trace, with no cost
+  - the declared delay is never shortened and no second identity or address is used to avoid it
+  - tests use a fake clock; no test sleeps
+- **Tests:** test_long_crawl_delay_host_is_read_after_waiting, test_long_crawl_delay_page_limit_per_run, test_long_crawl_delay_wait_budget_per_run, test_crawl_delay_above_long_cap_drops_host, test_waited_seconds_are_traced
+- **Verify:** `python -m pytest -q pipeline/tests/test_fetch.py`
+- **Next step:** add the five tests to `pipeline/tests/test_fetch.py` with the fake clock and see them fail
